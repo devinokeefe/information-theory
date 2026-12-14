@@ -1,0 +1,48 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{} % No external graphics.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\input{notation}
+\title[Quantum entropy inequalities]{Unconditional Quantum Entropy Inequalities\\and the Classical Entropy Cone}
+\date{14 December 2026}
+\keywords{Quantum entropy inequalities, entanglement, convex cones}
+\subjclass[2020]{Primary 81P17, Secondary 94A17, 52A20}
+\hypersetup{
+  pdftitle={Unconditional Quantum Entropy Inequalities and the Classical Entropy Cone},
+  pdfauthor={},
+  pdfsubject={Quantum entropy cones, exposed classical faces and regularized entanglement},
+  pdfkeywords={quantum information, entropy inequalities, entanglement, convex geometry, classical entropy cone}
+}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We give an infinite family of linear inequalities for the entropies of arbitrary quantum states on eight finite-dimensional systems. One member excludes a table satisfying strong subadditivity and weak monotonicity. Together with finite diagonal examples, the inequalities show that the closed quantum entropy cone and its dual each have a nonsemialgebraic three-dimensional linear section.
+
+For every $k$, the closed classical entropy cone on $k$ variables is an exposed face and an integer linear retract of the closed quantum entropy cone on $3k+1$ systems. Thus every homogeneous linear inequality for classical entropies has an unconditional quantum lift. We prove that discarding one laboratory from a pure state lowers the regularized relative entropy of entanglement by exactly the entropy of that laboratory. This identity helps us construct a single classical distribution from overlapping quantum marginals.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+% Identify the current section on both sides throughout the paper.
+\let\amssection\section
+\renewcommand{\leftmark}{\rightmark}
+\renewcommand{\section}[1]{%
+  \amssection{#1}%
+  \edef\currentsection{\thesection}%
+  \expandafter\sectionheading\expandafter{\currentsection}{#1}}
+\newcommand{\sectionheading}[2]{\markboth{}{\textsc{#1.\enspace #2}}}
+
+\input{introduction}
+\input{basics}
+\input{entanglement}
+\input{transfer}
+\input{extraction}
+\input{faces}
+\input{inequalities}
+\input{conclusion}
+
+\let\section\amssection
+\markboth{}{\textsc{References}}
+\input{references}
+\end{document}

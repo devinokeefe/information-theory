@@ -1,0 +1,294 @@
+\section{Simulating a computation by finite entropy constraints}\label{sec:simulation}
+
+A \emph{form} means a homogeneous linear combination of entropy coordinates. A form has integer coefficients unless otherwise specified. We write $\N=\{0,1,\ldots\}$, and $\cone W$ for the set of finite nonnegative real combinations of elements of $W$, including zero. We do not take the closure in this notation. A set is computably enumerable, or c.e., if there is an algorithm which halts on precisely its members. By a \emph{linear distribution} over a finite field we mean the joint distribution of a list of linear observations of a common uniform vector over that field. In the binary case the input consists of independent fair bits.
+
+\begin{theorem}[Simulation]\label{thm:machine}
+Given a recognizer for a c.e.\ set $W\subseteq\N^a$, $a\ge1$, one can construct a finite list of classical variables and forms $M_1,\ldots,M_a,\delta$, all nonnegative on their entropy cone, with the following properties.
+\begin{enumerate}[(i)]
+\item At every point of the closed classical cone on this list there is $v\in\cone W$ with
+\[
+                 |M_j-v_j|\le D\delta\qquad(1\le j\le a),
+\]
+where $D$ is an explicitly computable positive integer.
+\item For every $g\in W\setminus\{0\}$ a finite family of linear observations of independent fair bits gives $\delta=0$ and $(M_j)_j$ equal to a positive multiple of $g$.
+\item Each $M_j$ is a sum $H(X_1\mid V_{j1})+H(X_2\mid V_{j2})$. In the witnesses of (ii), $X_1,X_2$ are independent uniform binary vectors and each $V_{ji}$ consists solely of a fixed list of coordinates of $X_i$, possibly repeated.
+\end{enumerate}
+\end{theorem}
+
+The difficulty in (i) is the error term. If the condition $\delta=0$ were imposed as a hypothesis, such a simulation would concern only conditional laws. To obtain ordinary inequalities we must control every failure by the \emph{same finite} $\delta$ with a constant independent of the length of a computation. Such a linear penalty need not exist for an arbitrary exact implication \cite{KR,KS}. A related quantitative doubling argument for linear ranks appears in Sun \cite[Lem.~2, Eq.~(5)]{SunRank}, where the normalized error bound grows linearly with the number of doublings. Here on exact data a bounded nonnegative quantity at least doubles at each transition. In the reverse estimate the errors receive geometrically decreasing weights. The resulting bound still depends on the input. A second recurrence will remove that dependence.
+
+\subsection{A finite system of rules}\label{sec:rules}
+Fix a deterministic machine with $b$ nonnegative integer counters, a finite set of states, an initial state $R$ with no incoming transitions and one halting state. The instructions are a no-operation, an increment, and a branch on whether a counter is zero that decrements it on the positive branch. It starts at $(g,0)$, with the first $a$ counters holding $g$ and the rest zero. This suffices for any recognizer. Indeed, a tape is stored as two stacks with the scanned symbol in the finite control. Use nonzero digits in a fixed base, the top digit least significant, and zero for the empty stack. Push multiplies by the base and adds a digit. Pop divides with remainder. Each operation is implemented with a scratch counter, counting fixed groups in the control and transferring back. The $a$ input counters can first be unloaded in unary with separators into a stack. Add a fresh entry and let any rejecting computation loop. We may take $b=a+3$.
+
+A \emph{grade} $f\in\N^b$ is a counter configuration. For each state letter $P$ we shall construct numbers $s(P,f)$ from a single joint law. In describing the desired rules abbreviate them to $P(f)$. For each machine transition from $P$ to $Q$ with displacement $d$, the rule is
+\begin{equation}\label{eq:doubling}
+                  P(f)+P(f)\le Q(f+d)
+\end{equation}
+whenever the branch is enabled. Introduce just one more letter $Y$ and the rule
+\begin{equation}\label{eq:readout}
+         L Y(f)=\sum_{j=1}^a Y(f+e_j)+R(f),\qquad L=2a ,
+\end{equation}
+where $e_j$ denotes a unit vector. Regard this equality as two directed inequalities. We refer to these finitely many templates as rows. Each applies at all eligible grades. The readouts are the values of $Y$ at the neighboring grades $e_j$.
+
+A row has distinct \emph{occurrences} of letters, even when the same letter appears several times. Call the left side the source and the right side the target. Join each source occurrence to each target occurrence by a separate directed edge. The edges of a row have private names. For each edge $s$ its displacement $d_s$ is the change from its source grade to its target grade, either zero or a signed unit vector. A source occurrence can have a guard, meaning that a specified counter is zero or is positive. In \eqref{eq:doubling} this is the branch test. In the reverse of \eqref{eq:readout}, a source at $f+e_j$ has the positive guard on counter $j$. Thus the eligible grades of any one source occurrence determine the corresponding base grade uniquely. This convention is important at the boundary of the counter array.
+
+\subsection{Compiling the rows into entropy forms}\label{sec:compiler}
+We specify the entire list of variables by giving the terms to be added to $\delta$. To \emph{recover $T$ from $S$} means to add $H(T\mid S)$ to $\delta$. To \emph{require independence} of $T,S$ means to add $I(T:S)$. The terminology describes what the term enforces at zero. We will prove an estimate for arbitrary values of these terms.
+
+Start with four variables $X_1,X_2,X_3,X_4$, called carriers. The pairs $(1,2)$ and $(3,4)$ are layers. Corresponding positions $(1,3)$ and $(2,4)$ are tracks. Include the total correlation $\sum_{i=1}^4 H(X_i)-H(X_1X_2X_3X_4)$ in $\delta$. Use both directions of each horizontal pair within a layer and of each vertical pair along a track.
+\begin{enumerate}[1.]
+\item At each position $i$ put a variable $P_i$ for every letter $P$ (its \emph{mask}) and four tests
+$U^c_{0,i},U^c_{1,i},W^c_{0,i},W^c_{1,i}$
+for each counter $c$. Recover each from $X_i$.
+\item For each counter $c$ and vertical pair $m\to i$, put a shift $L^c_{mi}$. Recover it from $X_m,X_i$, require its independence of $X_i$, and recover $X_m$ from $X_i,L^c_{mi}$. For $B=U,W$ recover each of $B^c_{0,m},B^c_{1,i}$ from the other together with this shift.
+\item For every row edge $s$ and horizontal pair $i\to j$, use a label $G^s_{ij}$, a departure variable $V$ at $i$ and an arrival variable $J$ at $j$. These last two variables are indexed by the same edge and ordered pair. One collection suffices for all base grades, which never enter the variable list. Recover $V$ from $X_i$ and $J$ from $X_j$. Recover $G^s_{ij}$ from $X_i,X_j$, require its independence of $X_i$, and recover $V$ from $X_j,G^s_{ij}$. For each $c$ put $u=\max(0,-d_{s,c})$. For $B=U,W$ recover
+\[
+      B^c_{u+d_{s,c},j}\quad\text{from}\quad B^c_{u,i},G^s_{ij}.
+\]
+\item For the positions $m,n$ on the other layer corresponding to $i,j$, recover
+\begin{equation}\label{eq:square}
+        G^s_{mn}\quad\text{from}\quad G^s_{ij}, L^c_{mi}, L^c_{nj}
+\end{equation}
+for every edge, every counter and every directed horizontal pair.
+\item For every row and horizontal pair $i\to j$, use the following recoveries.
+At a source occurrence of $P$ let $F$ consist of $P_i$ together with $U^c_{0,i}$ for a zero guard on $c$, or $W^c_{0,i}$ for a positive guard, or just $P_i$ without a guard. Recover $X_i$ from $F$ and all the outgoing $V$'s of this occurrence. At each target occurrence of $Q$ recover $X_j$ from $Q_j$ and all its incoming $J$'s. Finally for each edge $s$ between these occurrences recover from $F,G^s_{ij}$ the tuple of $Q_j$, all the \emph{other} arrivals at this target occurrence, and $W^c_{0,j}$ if this edge increments counter $c$.
+\end{enumerate}
+This finishes $\delta$. For $j\le a$ let $V_{ji}$ in the statement of the theorem be the observation tuple
+\[
+ V_{ji}=\big(Y_i,U^j_{1,i},W^j_{0,i},(U^c_{0,i})_{c\ne j}\big),
+ \qquad
+ M_j=\sum_{i=1,2} H(X_i\mid V_{ji}).
+\]
+These tuples are unrelated to the individual edge departures. Only the finite control and tests with indices zero and one appear in the forms. With $p$ letters including $Y$, and $t$ machine transitions counting the two branches separately, there are $q=2t+2L(a+1)$ row edges. The list has $4+4p+20b+12q$ variables.
+
+\subsection{One common array for the rows}
+Fix an arbitrary joint law of the listed variables. We construct a bounded nonnegative array $s(P,f)$ that satisfies all rows to controlled accuracy. Only auxiliary conditional draws of the same joint law are used.
+
+The bundle of one layer consists of its two carriers, their tests, and all the internal labels $G$ in that layer. The entropy of a bundle given its carriers is at most $\delta$, by the summed recoveries. Begin with the full law, using the first layer as common depth zero. For each counter $c$ grow a separate chain of layers, alternating the two layer types. In increasing order of depth, with a fixed order of counters within a depth, extend the chain for $c$ as follows. Draw the original joint law afresh conditional on the current bundle of that chain, independently of the rest of the history given this bundle. Keep the opposite bundle and its two shifts for $c$ directed from the new carriers to the old. This preserves the prescribed joint marginal on adjacent bundles and the two connecting shifts. Including the $G$'s in the shared bundle makes \eqref{eq:square} composable.
+
+Write $\mathcal H_h$ for the history through depth $h$, including the original variables, and $\mathcal L_h$ for just the shifts retained in these extensions through depth $h$, with $\mathcal L_0$ empty. In a single extension write $Y'$ for the new pair of carriers, $L'$ for the new pair of shifts and $\mathcal H$ for the previous history. Then
+\begin{align*}
+ H(Y'\mid\mathcal H)&\ge\sum_i H(Y'_i)-2\delta,\\
+ H(Y'\mid L',\mathcal H)&\le 2\delta,\qquad
+ H(L')\le\sum_i H(Y'_i)+4\delta .
+\end{align*}
+For the first bound the conditioning reduces to the old bundle. The total correlation of the original carriers costs at most $\delta$ and the extra bundle information at most $\delta$. The second bound uses recovery from shifts. Each shift has entropy at most that of the corresponding new carrier plus $2\delta$, using independence of the old carrier and determination by the two endpoints. As $H(L'\mid\mathcal H)\ge I(L':Y'\mid\mathcal H)$, we obtain
+\[
+ I(L':\mathcal H)\le H(L')-H(Y'\mid\mathcal H)
+                    +H(Y'\mid L',\mathcal H)\le8\delta.
+\]
+By the chain rule,
+\begin{equation}\label{eq:history}
+ I(\mathcal L_h:\mathcal H_0)\le8bh\delta,\qquad
+ I(\mathcal L_{h+1}\setminus\mathcal L_h:\mathcal H_h)\le8b\delta .
+\end{equation}
+Here the set difference denotes just the appended tuple.
+
+Write $\widehat B^c_i(k)$ for the index-zero test of type $B=U,W$ at depth $k$ in the chain for $c$, on the track starting at $i\in\{1,2\}$. Thus $\widehat U^c_i(0)=U^c_{0,i}$, while $\widehat U^c_i(1)$ is a test one layer away, distinct from $U^c_{1,i}$ in the original law. For a grade $f$ set $h=\max_c f_c$ and define
+\begin{align}
+ K_i(P,f)&=\big(P_i,(\widehat U^c_i(f_c),\widehat W^c_i(0),\ldots,\widehat W^c_i(f_c-1))_{c=1}^b\big),\notag\\
+ s(P,f)&=\sum_{i=1,2} H(X_i\mid K_i(P,f),\mathcal L_h).\label{eq:array}
+\end{align}
+The $W$ list is empty when the coordinate is zero. The definition uses only a finite prefix, and further extensions preserve that prefix. All the numbers are bounded by $H(X_1)+H(X_2)$. In particular the source guard, if any, is available in $K_i$ at every eligible grade.
+
+\begin{lemma}\label{lem:row}
+Let $E=64L(a+1)b$. For each row at an eligible base grade $f$ of maximum coordinate $h$, the source sum of $s$ is at most the target sum plus $E(h+1)\delta$. Moreover
+\begin{equation}\label{eq:neighbor}
+       |M_j-s(Y,e_j)|\le(16b+2)\delta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use common depth $r=h+1$ for the row. A source grade has maximum coordinate $h$ or $h+1$, even in the reversed row. Appending the last shift tuple to a source term costs at most $8b\delta$ per track by \eqref{eq:history}. For a target the conditioning can subsequently be reduced to its prescribed depth with only an increase. In particular the maximum can fall to $h-1$ on a machine decrement.
+
+Fix a row edge $s$ on the first layer from track $i$ to track $j$. Write $K,K'$ for the observations at its source and target grades in \eqref{eq:array}, $G$ for its horizontal label there, and $J_-$ for the other arrivals at its target occurrence. We have
+\begin{align}
+ H(K\mid X_i,\mathcal L_r)&\le[1+b(2r+1)]\delta,\notag\\
+ H(K',J_-\mid K,G,\mathcal L_r)&\le[1+b(3r+2)]\delta .
+ \label{eq:observe}
+\end{align}
+Each recovery costs at most $\delta$, by the chain rule and conditioning.
+For each counter $c$ let $k$ be its value at the \emph{source} and
+put $d=d_{s,c}$.
+On this counter's chain let $B_{i,u}[t]$ denote the index-$u$ test on
+track $i$ at depth $t$, so $B_{i,0}[t]=\widehat B_i^c(t)$.
+The source uses the tests indexed by $(B,t)\in D_k=\{(U,k)\}\cup\{(W,t):0\le t<k\}$.
+To obtain $K$ recover one mask, then for each counter recover the $k$
+successive carriers by item 2 and the $k+1$ tests by item 1.
+This gives the first bound.
+
+For the second, item 5 at depth zero recovers the target mask,
+the other arrivals and, on an increment, $W_{j,0}[0]$ of the incremented
+counter in a single tuple. Indeed its inputs $F,G$ are available from $K,G$.
+For each counter propagate the horizontal label to depths $1,\ldots,r$
+by item 4. The arrows below are numbered by compiler item.
+Item 3 uses the horizontal label at the displayed depth.
+\[
+\begin{array}{cclc}
+d &\text{Range of }(B,t) &\text{Recoveries}&\text{Count}\\ \midrule
+0 &D_k & B_{i,0}[t]\xrightarrow{3} B_{j,0}[t] & k+1\\
++1 &D_k & B_{i,0}[t]\xrightarrow{3} B_{j,1}[t]
+                   \xrightarrow{2} B_{j,0}[t+1] &2(k+1)\\
+-1 &D_k\setminus\{(W,0)\} & B_{i,0}[t]\xrightarrow{2} B_{i,1}[t-1]
+                   \xrightarrow{3} B_{j,0}[t-1] &2k
+\end{array}
+\]
+On an increment $k+1\le r$, and every test in the decrement row
+has $t\ge1$. The final tests, including the one from item 5 on an increment, are exactly those of
+$D_{k+d}$. No depth exceeds $r$. Counting at most $r$ label recoveries
+and $2(r+1)$ test recoveries per counter gives the second bound.
+
+For example, when the coordinate decreases from two to one, the source tests are $\widehat U_i(2),\widehat W_i(0),\widehat W_i(1)$, suppressing the counter. The first and last move back one level by the shift. They then cross horizontally as index-one to index-zero tests, supplying $\widehat U_j(1),\widehat W_j(0)$. The remaining $\widehat W_i(0)$ provides the positive guard.
+
+For the departure variable $V$ of this edge, conditioning on the observations does not create too much dependence on $G$. Indeed
+\begin{align*}
+ I(G:V\mid K,\mathcal L_r)
+ &\le I(G:X_i)+I(\mathcal L_r:G,X_i)+H(K,V\mid X_i,\mathcal L_r)\\
+ &\le[3+b(10r+1)]\delta.
+\end{align*}
+For the first inequality enlarge the second argument to include $K,\mathcal L_r,X_i$ without conditioning, then expand starting with $X_i,\mathcal L_r$. The second inequality uses \eqref{eq:history}, \eqref{eq:observe} and the finite charges. Inserting $G$ and then $X_j$ now gives
+\begin{align}
+ H(V\mid K,\mathcal L_r)
+ &\le H(X_j\mid K',J_-,\mathcal L_r)+H(K',J_-\mid K,G,\mathcal L_r)\notag\\
+ &\qquad+H(V\mid X_j,G)+I(G:V\mid K,\mathcal L_r)\notag\\
+ &\le H(X_j\mid K',J_-,\mathcal L_r)+[5+b(13r+3)]\delta .
+ \label{eq:transport}
+\end{align}
+
+At a source occurrence the sum of the left sides over its departures is at least $H(X_i\mid K,\mathcal L_r)-\delta$ by item 5. At a target with $l$ arrivals put $Z=(K',\mathcal L_r)$. The sum of the corresponding destination terms is at most
+\begin{align*}
+ \sum_s H(X_j\mid Z,J_{-s})
+ &\le l\delta+\sum_s H(J_s\mid Z,J_{-s})\\
+ &\le l\delta+H((J_s)_s\mid Z)
+ \le 2l\delta+H(X_j\mid Z).
+\end{align*}
+The middle bound is the chain rule in any order. The last uses determination of each arrival by its carrier. Thus different arrivals need no independence assumption.
+
+For one orientation $i\to j$, denote the source and target occurrence
+sets by $\mathcal A,\mathcal B$ and the number of edges by $m$.
+For an occurrence $\alpha$ write $K_i^\alpha$ for its observation and
+$z_i(\alpha)$ for the corresponding term of \eqref{eq:array} at its
+prescribed depth. Put $\kappa=5+b(13r+3)$. Summing over edges
+$e=(\alpha,\beta)$ and writing $J_{-e}$ for the other arrivals at $\beta$,
+\begin{align*}
+\sum_{\alpha\in\mathcal A}z_i(\alpha)
+&\le \sum_e H(V_e\mid K_i^\alpha,\mathcal L_r)
+       +(8b+1)|\mathcal A|\delta\\
+&\le \sum_e H(X_j\mid K_j^\beta,J_{-e},\mathcal L_r)
+       +\big[(8b+1)|\mathcal A|+\kappa m\big]\delta\\
+&\le \sum_{\beta\in\mathcal B}z_j(\beta)
+       +\big[(8b+1)|\mathcal A|+(\kappa+2)m\big]\delta .
+\end{align*}
+The first line pays for the extra depth and source recovery.
+The second uses \eqref{eq:transport}. The last groups arrivals by target
+and drops excess conditioning. Since $|\mathcal A|\le m\le L(a+1)$,
+summing both orientations gives loss at most
+$2L(a+1)[8+b(13r+11)]\delta\le Er\delta$.
+Finally, for \eqref{eq:neighbor}, with the first shift tuple present the depth-one $U$ test and the initial index-one test determine each other at cost at most $\delta$ in each direction. Their substitution changes each residual by at most $\delta$. The remaining observations are in the original history, so removing the shifts costs at most $8b\delta$ per track. This proves the lemma.
+\end{proof}
+
+The estimates also hold with a single common array at any point of the closed classical cone. Approximate by rescaled finite laws and rescale their arrays by the same factors. The bounds by the two carrier entropies are uniform along this sequence. Extract a diagonal subsequence on the countable set of entries and pass each row and \eqref{eq:neighbor} to the limit. The limiting array need not itself come from a single law. We choose it once for the given cone point, before selecting any input $g$, path through the readout tree or number of steps.
+
+\subsection{Discounted paths and the common weights}
+In this subsection write $R_g=s(R,(g,0))$ for $g\in\N^a$ and $|g|=\sum_j g_j$. Let $B_0$ be a common bound for the array. If $g\notin W$, follow the infinite run for $N$ steps. The maximum coordinate grows by at most one per step. Iterating \eqref{eq:doubling} with the row estimate gives
+\[
+ R_g\le 2^{-N} B_0+
+ E\delta\sum_{l=0}^{N-1} 2^{-l-1}(|g|+l+1).
+\]
+For all $g$, let $T(g)$ be the number of steps to acceptance, with value $\infty$ if the input is rejected or runs forever. Iterating to the actual stopping time, or taking the limit, gives
+\begin{equation}\label{eq:runtime}
+  r_g=\max\{R_g-E(|g|+2)\delta,0\}\le 2^{-T(g)} B_0,\qquad
+  B_0=H(X_1)+H(X_2).
+\end{equation}
+Thus $r_g=0$ off $W$. The row estimate grows only linearly with depth, so the discounted errors are summable.
+
+Starting at $e_j$, expand \eqref{eq:readout} repeatedly. The remainder at depth $N$ is at most $B_0(a/L)^N=B_0\,2^{-N}$. A path of $m$ increments to $g$ carries weight $L^{-m-1}$ for the terminal value $R_g$. Write $\binom{|g|}{g}=|g|!/\prod_i g_i!$. For nonzero $g$ the number of paths from $e_j$ to $g$ is
+\[
+     \binom{|g|-1}{g-e_j}=\frac{g_j}{|g|}\binom{|g|}{g},
+\]
+interpreted as zero for $g_j=0$. This identity explains why a single scalar recurrence yields all coordinates with the same weights. Set
+\begin{equation}\label{eq:bary}
+ v=\sum_{g\in W\setminus\{0\}}
+       \frac{\binom{|g|}{g} L^{-|g|} r_g}{|g|}\,g .
+\end{equation}
+The sum converges absolutely by boundedness and the geometric factor. At depth $m$ from $e_j$ the row error costs at most $E(m+2)\delta$ per path before weighting, and replacing any terminal $R_g$ by $r_g$ costs at most $E(m+3)\delta$. By \eqref{eq:neighbor},
+\[
+ |M_j-v_j|
+ \le\left(16b+2+\frac{E}{L}\sum_{m\ge0}2^{-m}(2m+5)\right)\delta
+ \le 1024(a+1)b\,\delta .
+\]
+We take $D=1024(a+1)b$.
+
+The vector in \eqref{eq:bary} belongs to $\cone W$ even if this cone is not closed. Here is the finite-dimensional reason. Normalize the nonzero summands by their $\ell^1$ norms and weight the resulting points proportionally to those norms. Their barycenter lies in the closed convex hull. A point in its relative interior lies in the convex hull itself, as one sees by approximating the vertices of a small simplex around the point. At a relative boundary point a supporting hyperplane contains every positive-weight summand, so induction on affine dimension applies. Rescale to obtain a finite conic combination. The zero vector requires no argument. This proves part (i) of Theorem~\ref{thm:machine}.
+
+\subsection{Exact finite witnesses}\label{sec:witness}
+\begin{proof}[Proof of parts (ii) and (iii) of Theorem~\ref{thm:machine}]
+Fix an accepted nonzero $g\in\N^a$. We first assign an integer population $N(P,f)$ to each letter $P$ at each grade $f$. Put $L^{|g|+1}$ nodes at the entry $(R,(g,0))$ and none at other entries. At each of these nodes start a binary tree following the actual finite accepting run. Every nonterminal node has two fresh children at the next state and grade. This realizes \eqref{eq:doubling}, including when several edges enter a state. For $0\le f\le g$ coordinatewise, put
+\[
+       N(Y,(f,0))=L^{|f|}\binom{|g-f|}{g-f}.
+\]
+All unmentioned populations are zero. The last formula satisfies \eqref{eq:readout} by the multinomial recurrence, with the entry population supplying the term at $f=g$.
+
+\paragraph{A short run}
+Take $a=b=2$, $g=(1,1)$ and $L=4$. Let the entry increment the first counter. The next state decrements that counter while it is positive, and takes its zero branch to the halt. The successive grades and their populations are
+\[
+\begin{array}{c|ccccc}
+ \text{grade}&(1,1)&(2,1)&(1,1)&(0,1)&(0,1)\\
+ \text{state}&R&P&P&P&\text{halt}\\ \midrule
+ \text{nodes}&64&128&256&512&1024 .
+\end{array}
+\]
+The $Y$ populations at $(0,0),(1,0),(0,1),(1,1)$ are $2,4,4,16$. At base grade $(0,1)$ the forward readout row sends four lists of size four to the single populated list of size sixteen at $(1,1)$. The reverse row splits the sixteen nodes among four targets, four along each edge of displacement $-e_1$. A node of $Y$ whose own grade is $(0,1)$ cannot depart along any of these four edges. It fails the positive guard on the first counter. The two final forms each read eight bits.
+
+\paragraph{Matching the lists}
+For each directed row and each eligible base grade form one list of nodes per occurrence. Only finitely many such instances have any nodes. Inject the disjoint union of source lists into the disjoint union of target lists, using the integer inequality for that row. Assign a match to the edge between the corresponding occurrences. Repetitions of a letter have different lists. On any one edge the matches form a partial injection of nodes, since the source grade determines the base grade and a fixed displacement takes distinct source grades to distinct target grades. An unused target node poses no restriction.
+
+Let $\mathcal V$ be the finite set of population nodes. Fix an integer $N$ at least three larger than every coordinate of a populated grade. The carriers are independent uniform binary vectors with coordinates in
+\[
+                  \mathcal V\times(\Z/N\Z)^b .
+\]
+Each node has one \emph{active} position, at its assigned grade. The mask $P_i$ shows all coordinates of $X_i$ except active positions of letter $P$. The test $U^c_{u,i}$ shows the positions with $c$th coordinate different from $u$, and $W^c_{u,i}$ shows those with that coordinate equal to $u$. Write $f(v)$ for the assigned grade of node $v$.
+Among active positions of letter $P$, the source observation $F$ hides
+all positions in the absence of a guard, those with $f_c(v)=0$ for
+the zero guard, and those with $f_c(v)>0$ for the positive guard.
+Indeed $U^c_{0,i}$ shows the nonzero residues and $W^c_{0,i}$ the zero
+residue. Active grades lie in $[0,N-3]^b$, so a zero residue there
+means an actual zero. In particular the reverse occurrence at $f+e_j$
+can use exactly those source grades with positive $j$th coordinate.
+
+For a vector $X$ write $(T_c X)(v,f)=X(v,f+e_c)$. For an edge $s$, let $A_s$ send the coordinate of each matched node at \emph{every} $f$ to the matched target node at $f+d_s$, inserting zeros elsewhere. This partial permutation commutes with all $T_c$. On the appropriate pairs take
+\begin{equation}\label{eq:grid}
+       L^c_{mi}=X_m-T_c X_i,\qquad G^s_{ij}=X_j-A_s X_i.
+\end{equation}
+These orientations give the required independence by uniformity and give the square rule by the identity
+\[
+        G^s_{mn}=L^c_{nj}+T_c G^s_{ij}-A_s L^c_{mi}.
+\]
+A matched pair of nodes $v\to w$ satisfies $f(w)=f(v)+d_s$ in $\Z^b$,
+so active images do not wrap. On the whole grid, with $u=\max(0,-d_{s,c})$,
+$(x+d_s)_c\equiv u+d_{s,c}\pmod N$ if and only if
+$x_c\equiv u\pmod N$. Thus the horizontal map respects both the
+selected slice and its complement, with unmatched outputs fixed at zero.
+Vertically, $(x+e_c)_c\equiv1\pmod N$ if and only if $x_c\equiv0\pmod N$.
+
+For each edge let its departure show its matched active source coordinates. They are recovered from $X_j,G^s_{ij}$ by reading the corresponding entries of $A_s X_i$. Together the departures cover all positions omitted by $F$. The offset at a target occurrence is fixed, so each target node is used there at at most one base grade. For each directed horizontal pair and target occurrence, partition all its active nodes across all grades among the incoming edges, assigning every matched node to its matching edge and assigning the unused nodes arbitrarily. Each arrival shows its own part. Thus these arrivals and the target mask recover the target carrier. Given $F,G^s_{ij}$, the only possibly unknown target coordinates are active images matched by this very edge. They are omitted by the target mask and by all other arrivals, and their incremented coordinate, if any, is positive. Thus the last tuple recovery in item 5 holds as well. This verifies every term of $\delta$.
+
+The observation $V_{ji}$ consists of selected carrier bits, with possible repetitions. Its mask hides just the active positions of $Y$. Of those positions the tests hide exactly the ones at grade $e_j$, since $U^j_{1,i}$ leaves residue one unseen, $W^j_{0,i}$ does not reveal it, and each $U^c_{0,i}$ for $c\ne j$ leaves residue zero unseen. The hidden bits are uniform and independent of $(V_{j1},V_{j2})$. Hence
+\[
+    M_j=2N(Y,e_j)=2L\binom{|g|}{g}\frac{g_j}{|g|}.
+\]
+This includes $g_j=0$, when the indicated population is zero. All variables are linear observations of independent fair bits.
+\end{proof}
+
+\paragraph{Checking the whole array}
+By \eqref{eq:history}, the shifts are independent of the initial variables since $\delta=0$.
+Given the shifts, the carrier on track $i$ at depth $k$ in chain $c$ is
+$T_c^kX_i$ plus a known translate. Thus $\widehat U_i^c(k)$ hides
+residue $k\bmod N$ of the original carrier and $\widehat W_i^c(t)$ shows
+residue $t\bmod N$. The hidden residue survives the earlier tests precisely when
+$k\bmod N\notin\{t\bmod N:0\le t<k\}$, equivalently $k<N$.
+Intersecting over counters and with the letter mask therefore leaves
+precisely the active positions of $P$ at grade $f$. The two tracks give
+$s(P,f)=2N(P,f)$ even for grades outside the grid.
+
+\paragraph{Other finite fields}
+Over any finite field of order $q$ the same construction multiplies all entropies in bits by $\log q$. Indeed each output coordinate is a carrier coordinate or a difference of two coordinates. For any subcollection, setting the outputs to zero equates coordinates along edges of a graph, using an extra vertex fixed at zero for single coordinates. The kernel dimension counts the components avoiding that vertex, independently of the field. The grid is finite for every accepting run. For a recognizer of a noncomputable set its size has no computable upper bound in the input length. Even the number of nodes bounds the running time, so such a bound would decide membership by simulation for a bounded time.

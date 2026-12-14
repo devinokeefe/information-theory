@@ -1,0 +1,43 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{} % No external graphics.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\input{notation}
+\title[Universal sections and noncomputable optima]{Universal Sections and Noncomputable Optima\\for Entropy Inequalities}
+\date{14 December 2026}
+\keywords{Entropy inequalities, computable analysis, convex cones}
+\subjclass[2020]{Primary 94A17, Secondary 03D78, 52A20, 81P17}
+\hypersetup{
+  pdftitle={Universal Sections and Noncomputable Optima for Entropy Inequalities},
+  pdfauthor={},
+  pdfsubject={Quantum entropy cones, valid information inequalities and computability},
+  pdfkeywords={quantum information, entropy inequalities, computable analysis, convex geometry, undecidability}
+}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Which sets can be described by requiring a linear entropy inequality with variable coefficients to hold universally? For both Shannon and von Neumann entropy, we characterize the rational affine preimages of the cone of valid laws. At fixed parameter dimension, a single arity suffices for every nonempty effectively closed convex set with rational lineality space. We also characterize the simultaneous supporting values of integer linear forms. With the entropy of the entire quantum state fixed at one bit, two fixed costs suffice to realize every real in $[0,1]$ computably approximable from below. The classical analogue uses one designated variable. Some finite suprema are noncomputable, and even for uniformly computable values the existence of a finite example attaining the optimal ratio is undecidable. The proofs use the simulation and retraction theorems of two companion papers. An essential feature is control of the exact linear image before taking its closure.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+% Identify the current section on both sides throughout the paper.
+\let\amssection\section
+\renewcommand{\leftmark}{\rightmark}
+\renewcommand{\section}[1]{%
+  \amssection{#1}%
+  \edef\currentsection{\thesection}%
+  \expandafter\sectionheading\expandafter{\currentsection}{#1}}
+\newcommand{\sectionheading}[2]{\markboth{}{\textsc{#1.\enspace #2}}}
+
+\input{introduction}
+\input{inputs}
+\input{laws}
+\input{optimization}
+\input{conclusion}
+
+\let\section\amssection
+\markboth{}{\textsc{References}}
+\input{references}
+\end{document}

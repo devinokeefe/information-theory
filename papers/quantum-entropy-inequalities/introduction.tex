@@ -1,0 +1,76 @@
+\section{Introduction}\label{sec:intro}
+
+Can the following numbers be the subsystem entropies of a quantum state? Take two systems of each of four kinds $A,B,C,D$. Assign to each subset of the eight systems a number according to the \emph{distinct} kinds it contains, ignoring multiplicities. The entries are in bits.
+\[
+\begin{array}{c|ccccc}
+ \text{Kinds present}&\varnothing&\text{one}&\text{two, except }CD&CD&\text{three or four}\\ \midrule
+ \text{Assigned entropy}&0&2&3&4&4
+\end{array}
+\]
+Every added system makes a nonnegative contribution, and the contribution can only decrease as the set grows. Thus the table satisfies strong subadditivity and weak monotonicity, including the consequences of grouping and purification. Yet the answer is no. We exhibit a linear form that takes the value $-1$ on this table and is nonnegative on every eight-system state, without any assumption of symmetry or repetition.
+
+Zhang and Yeung \cite{ZY} used the four-letter version of this table to separate classical entropy vectors from monotone submodular functions. Mat\'u\v{s} \cite{Matus} later proved classical nonpolyhedrality. In the quantum setting Peng \cite{Peng} uses the same table with different multiplicities. How can one transfer a classical obstruction to quantum states, whose conditional entropies can be negative? We give two constructions, one tailored to eight systems and one for the full classical entropy cone in any arity.
+
+\subsection{Unconditional quantum inequalities}
+
+Write $\QQ_n$ for the closed conic hull of vectors of subsystem entropies of finite-dimensional states on $n$ systems, with no dimension bound. Its dual inequalities are precisely the homogeneous linear inequalities valid on every such state. Define $\CC_n$ in the same way using finite random variables. Let $\BB_n$ be the outer cone given by the basic quantum inequalities, namely nonnegativity, strong subadditivity and weak monotonicity, with grouping as in Section~\ref{sec:basics}.
+
+The basic description is exact through three systems \cite{Pippenger}. Linden and Winter \cite{LW} and Cadney, Linden and Winter \cite{CLW} found further inequalities under exact entropy equalities. An implication on actual states at equality need not persist under limits of rescaled entropy vectors. This left two questions. Is there an additional \emph{unconditional} law \cite[p.~2 of the preprint]{CLW} (see also \cite{LMRW,Sun})? Can any finite list of linear laws suffice \cite[p.~5 of the preprint]{HHR}?
+
+Peng's contemporaneous preprint \cite[Thms.~1--3, 15]{Peng} reports a separation on twelve systems and nonpolyhedrality on twenty, even for the closure of the image modulo modular functions. In fact, the closure of a three-dimensional image has a nonexposed extreme ray. Under identification of registers its twelve-system law recovers the Zhang--Yeung inequality exactly, and its balanced twenty-system laws recover the first Mat\'u\v{s} family. Peng's proofs compare states with a common marginal and control spectral filters along a path, respectively.
+
+On eight systems we rule out even a finite description by polynomial inequalities. Our classical input is a symmetrized consequence of the exponential family of Dougherty, Freiling and Zeger \cite{DFZ}. For the separating example it already follows by adding two orientations of Zhang--Yeung. Our quantum laws retain correction terms after identification. They are unbalanced, meaning that for some system the coefficients of the terms containing it have nonzero sum.
+
+\begin{principle}\label{prin:8}
+For $n\ge8$, $\QQ_n$ is strictly smaller than $\BB_n$. Both $\QQ_n$ and its dual have nonsemialgebraic three-dimensional linear sections. From nine systems on, the pure-state cone is strictly smaller than the basic cone restricted to total entropy zero and is likewise not semialgebraic.
+\end{principle}
+
+The section dimension is the smallest possible, since every closed convex cone in the plane is polyhedral. In Section~\ref{sec:eight} we specify three integer entropy forms $G,Z,w_A$ on eight systems. For every positive integer $s$ we prove
+\[
+               (2^s-1)G+\big((s-2)2^{s-1}+1\big)Z+w_A\ge0.
+\]
+The opening table gives $(G,Z,w_A)=(-1,0,2)$, so the case $s=2$ fails with value $-1$. Consider the image in the $(G,Z)$ plane. The inequalities force $G\ge0$ on $Z=0$, yet the images of rescaled entropy vectors of diagonal states approach $(-1,0)$. Along this sequence each fixed $s$ gives $\liminf w_A\ge2^s-1$, so $w_A$ tends to infinity. The missing limit excludes polyhedrality, since linear images of polyhedral cones are closed. On $Z=1$, the least cost $w_A$ of achieving $-G\ge t$ in our section is finite for every $t\ge0$ but grows at least exponentially. This excludes a description by a finite Boolean combination of polynomial inequalities.
+
+The underlying classical strategy comes from the four-variable nonsemialgebraicity proof of Takahashi with OpenAI Codex \cite{Takahashi}. It combines a conditional-copy proof of inequalities of Dougherty, Freiling and Zeger \cite{DFZ} with examples having unbounded violation-to-error ratios to rule out polynomial growth. For the quantum application we give an affine encoding in which a parity constraint and an invertible linear system make the correction terms vanish exactly on a sequence of finite examples. Their symmetrizations lie in the same three-dimensional subspace as the opening table. The cases of four to seven unrestricted quantum systems are left undecided.
+
+\subsection{A linear map onto the classical cone}
+
+The general construction starts with a classical distribution on $k$ variables. Repeat each variable in three registers and put the whole tuple in one additional register. Write $J$ for the resulting linear map on entropy vectors. The issue is how to map \emph{every} quantum entropy vector back to the classical cone while recovering the original data on the image of $J$.
+
+\begin{principle}\label{prin:face}
+The image $J\CC_k$ is an exposed face of $\QQ_{3k+1}$. An explicit integer matrix $R$ satisfies
+\[
+                     R\QQ_{3k+1}=\CC_k,\qquad RJ=I.
+\]
+\end{principle}
+
+Thus $c\cdot Rs\ge0$ holds for all quantum entropy vectors $s$ if and only if $c\cdot h\ge0$ holds for every classical entropy vector $h$. In the forward construction the registers genuinely repeat classical data. In the inequality they are arbitrary quantum systems. No register is assumed classical and no operation copies a quantum state. The additional systems and the correction terms in $R$ matter. Cadney, Linden and Winter \cite{CLW} asked about transferring balanced classical laws on the same systems. There are counterexamples, including ones on fully separable states \cite{Sun,Fanizza}.
+
+\subsection{How to extract a classical distribution}
+
+The first step is an identity for the regularized relative entropy of entanglement $\EE$, measured against states fully separable across the displayed laboratories. For a pure state we prove
+\[
+  \EE(A:B_1:\cdots:B_l)=S(A)+\EE(B_1:\cdots:B_l).
+\]
+The right side involves the mixed marginal after deleting $A$. Plenio and Vedral \cite{PV} gave the lower bound and discussed a related tripartite equality under a hypothesis about reversible generation by EPR and GHZ states. That generating hypothesis fails in general \cite{AVC}. We prove an upper bound before regularization with only a logarithmic loss, by dividing a separable comparison state into spectral bands.
+
+The identity expresses conditional mutual information as the sum of two complementary increases of $\EE$. Combined with a permutation argument, it gives a bound valid for every extension of $X_1\cdots X_l$ by $Y_1\cdots Y_l$,
+\[
+  \EE(X_1:\cdots:X_l)\le
+  \sum_{i=1}^l S(X_i\mid Y_i)-S(X_1\cdots X_l\mid Y_1\cdots Y_l).
+\]
+As one consequence, conditional entanglement of mutual information and squashed entanglement can differ by an unbounded factor. For the entropy problem the bound controls the cost of a separable approximation by a linear entropy form.
+
+The next step converts this cost into constraints on ordinary random variables. A decomposition of a separable state supplies product vectors indexed by classical labels. The source need have no such decomposition. Instead we use a superposition of the product vectors and control its coefficients. On many copies we select finite lists of vectors and test their indices against marginal spectral subspaces. This gives constraints on the number of admissible indices and on the mass that can concentrate on any one choice. A packing argument produces a single probability distribution meeting the resulting entropy bounds.
+
+One must be careful about overlapping subsystems. High probability for each of several projections separately does not guarantee a nearby vector meeting all their spectral bounds. Simultaneous quantum typicality can fail \cite{Collins}. In Section~\ref{sec:extract} three registers per label let us schedule tests for all subsets of the labels. The eight-system proof uses only two registers per label. It puts different tests on opposite sides of an inner product and needs only the particular marginals in one family of inequalities.
+
+\paragraph{Guide to the proofs}
+Both results use the entropy tools of Section~\ref{sec:basics} and the entanglement estimates of Section~\ref{sec:ent}. For Theorem~\ref{prin:face}, the transfer bound in Section~\ref{sec:transfer} supplies the costs for the classical extraction theorem of Section~\ref{sec:extract}. The maps and exposing equalities are given in Section~\ref{sec:faces}.
+
+For Theorem~\ref{prin:8}, a shorter route leads to Section~\ref{sec:eight}. After \eqref{eq:split} and Theorem~\ref{thm:cost}, one needs the spectral and frame estimates of Lemmas~\ref{lem:typical} and \ref{lem:empirical}, the separable order bound following \eqref{eq:budgets}, the column appending argument at \eqref{eq:columnrules} and the greedy covering argument at \eqref{eq:packing}. This route bypasses the transfer theorem and the three-color induction. Theorem~\ref{thm:q8} and Corollary~\ref{cor:dual8} give the primal and dual conclusions.
+
+\paragraph{Methodology and data availability}
+The supplement gives the coefficients of the three eight-system forms and checks the maps in small arities, the eight-system identities and the first instance of the affine encoding. The proofs are independent of the computations. No external data are needed.
+
+OpenAI Codex and parallel AI agents were used to develop and check the arguments, survey the literature, write the programs and draft the manuscript. These internal checks provide neither independent human review nor formal verification.

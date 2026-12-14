@@ -1,0 +1,44 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{} % No external graphics.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\title[Linear information inequalities and bag containment]{Undecidability of Linear Information Inequalities\\and Bag Containment}
+\date{14 December 2026}
+\keywords{Shannon entropy, information inequalities, undecidability, bag containment}
+\subjclass[2020]{Primary 94A17, Secondary 03D25, 68P15}
+\hypersetup{
+  pdftitle={Undecidability of Linear Information Inequalities and Bag Containment},
+  pdfauthor={},
+  pdfsubject={Weak validity for Shannon entropy and containment of conjunctive queries},
+  pdfkeywords={information inequalities, Shannon entropy, computability, bag semantics, databases}
+}
+
+\begin{document}
+\raggedbottom
+\begin{abstract}
+It is undecidable whether a single integer linear inequality in Shannon entropies holds for all finite joint distributions. For every fixed $n\ge6048$ the problem on $n$ variables is co-c.e.-complete. Three fixed nonnegative forms suffice, and every invalid instance in this family has a counterexample given by linear observations of independent fair bits. The proof represents a counter machine by finitely many entropy constraints. Two recurrences bound the accumulated error uniformly in both the input and the running time.
+
+We translate validity into a counting inequality for one nonnegative array. This gives co-c.e.-completeness of conjunctive query containment under both bag-set and bag-bag semantics, even for pairs of connected Boolean $\alpha$-acyclic queries over a single relation of fixed arity. The running time also gives a lower bound on the database domain size needed for a twofold violation.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+% Identify the current section on both sides throughout the paper.
+\let\amssection\section
+\renewcommand{\leftmark}{\rightmark}
+\renewcommand{\section}[1]{%
+  \amssection{#1}%
+  \edef\currentsection{\thesection}%
+  \expandafter\sectionheading\expandafter{\currentsection}{#1}}
+\newcommand{\sectionheading}[2]{\markboth{}{\textsc{#1.\enspace #2}}}
+
+\input{introduction}
+\input{simulation}
+\input{laws}
+\input{containment}
+
+\let\section\amssection
+\clearpage
+\markboth{}{\textsc{References}}
+\input{references}
+\end{document}

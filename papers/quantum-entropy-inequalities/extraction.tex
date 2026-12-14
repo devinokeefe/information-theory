@@ -1,0 +1,247 @@
+\section{A classical distribution from overlapping quantum marginals}\label{sec:extract}
+
+Give each label $i\in[k]$ three distinct systems $i_1,i_2,i_3$. We call the subscripts colors. Write $i_*$ for their union and $J_c$ for the systems of color $c$ with labels in $J$. All $3k$ systems are disjoint. No symmetry of the state is imposed. Let
+\begin{equation}\label{eq:budgets}
+ w_i\ge S(i_*)+\EE(i_1:i_2:i_3),\qquad
+ \delta_{ic}=w_i-S(i_c),\qquad \Lambda=\sum_{i,c}\delta_{ic}.
+\end{equation}
+In fact $w_i\ge S(T)$ for every subset $T$ of the systems of label $i$. For a fully separable comparator, $\sigma\ps \sigma_T\otimes I$ by its product decomposition. Take logarithms against the source on each tensor power and use the nonnegativity of relative entropy on $T$. In particular $\delta_{ic}\ge0$.
+
+For a set function $h$ with $h(\varnothing)=0$, write
+\[
+  h^\downarrow(J)=h(J)-\sum_{i\in J}\big(h([k])-h([k]\setminus\{i\})\big).
+\]
+This \emph{tightening} removes all modular summands, meaning functions of the form $\sum_{i\in J}a_i$. It preserves $\CC_k$, as recalled at the end of this section.
+
+\begin{theorem}[Classical extraction]\label{thm:extract}
+With $b(J)=S(J_1)$ there is a set function $g$ such that
+\[
+ g^\downarrow\in\CC_k,\qquad \max_J |b(J)-g(J)|\le (2k+2)\Lambda .
+\]
+In particular, if $\Lambda=0$ then $b\in\CC_k$.
+\end{theorem}
+
+The proof must test many different subsets of the same labels. Each subset has a spectral typical projection, but projections on overlapping subsystems need not commute. We organize the tests into a binary tree. A parent and its two children will act on three different colors. Commutation at these triples will suffice, even when distant vertices of the tree use exactly the same systems.
+
+\subsection{Finite product frames}\label{sec:frames}
+We need a decomposition into almost as few product columns as are permitted by the entropy and the entanglement cost. The decomposition must have a controlled inverse on the source. In the lemma a frame simply means a matrix specified by its list of columns. It need not span the whole output space.
+
+\begin{lemma}\label{lem:empirical}
+Fix a group $Z$ partitioned into laboratories $Z_c$, and $w\ge S(Z)+\EE((Z_c)_c)$. With the conventions of Section~\ref{sec:transfer}, there are $N=2^{nw+o(n)}$ product columns and maps
+\[
+    \overline V\ket z=\bigotimes_c v_c(z),\qquad
+    \overline T:\cH_Z^{\otimes n}\longrightarrow\C^N
+\]
+with $\norm{v_c(z)}\le1$ such that
+\begin{align}
+ &\norm{\overline T}\le 1,\qquad \norm{\overline V\,\overline T}\le1,\qquad
+        \norm{\overline V\,\overline T\psi-\psi}=o(1),\label{eq:rawinverse}\\
+ &\sum_z \proj{v_c(z)}\sr 2^{n(w-S(Z_c))} I\qquad\text{for each }c.
+ \label{eq:rawlab}
+\end{align}
+These choices are possible on a common sequence for any fixed finite list of groups.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:typical}(ii) to choose a separable $\sigma$ with high-success cutoff $J$ on eigenvalues at least $2^{-n(w+\epsilon_n)}$, where $\epsilon_n\downarrow0$ slowly enough that $n\epsilon_n\to\infty$. Draw $N=\lceil 2^{n(w+2\epsilon_n)}\rceil$ independent unit product columns from a decomposition of $\sigma$ and assemble them in a matrix $F$. Repeated draws still have distinct indices. Let
+\[
+             g=\sigma^+ J\psi,\qquad y=F^*g/N ,
+\]
+where $+$ denotes the inverse on the support and zero on the kernel. The reference of $\psi$ is left untouched. The expected covariance $FF^*/N$ is $\sigma$. Since each draw contributes a rank-one projection, independence gives
+\[
+ \E\norm{Fy-J\psi}^2
+     =\frac{\ip{g}{(\sigma-\sigma^2)g}}{N}
+     \le \E\norm y^2
+     =\frac{\ip{g}{\sigma g}}{N}\le 2^{-n\epsilon_n}.
+\]
+Choose a draw making both squared norms $o(1)$. Let $\Pi$ project onto the left singular spaces of $F$ of singular value at least one. Then
+\[
+   \norm{(I-\Pi)\psi}\le \norm{\psi-Fy}+\norm{y}=o(1).
+\]
+Put $\overline T=F^+\Pi$ using the singular value inverse. Thus $F\overline T=\Pi$ and $\norm{\overline T}\le1$.
+
+Finally, for each laboratory cut the corresponding marginal of $FF^*/N$ by the projection $L_c$ from Lemma~\ref{lem:typical}(iii). For the sampled product $\bigotimes_c u_c(z)$ put $v_c(z)=L_c u_c(z)$, so $\overline V=(\bigotimes_c L_c)F$. This proves \eqref{eq:rawinverse} because $\overline V\,\overline T=(\bigotimes_c L_c)\Pi$ is a product of high-success contractions. The empirical marginal before cutting was the average of the unmodified one-laboratory projections. Its compression by $L_c$ alone proves \eqref{eq:rawlab}. The order of the operations matters. The sample consists of unit product columns when the second moments are computed. Cutting the columns before sampling need not preserve this property.
+\end{proof}
+
+\subsection{Column estimates}
+Apply Lemma~\ref{lem:empirical} separately at each label $i$, with laboratories the systems of that label, using the bounds \eqref{eq:budgets}. Write $N_i$ for the number of columns and $v_{ic}(z_i)$ for their factors. For this argument rescale by
+\[
+ m_i=\min_c S(i_c),\qquad
+ \Delta_i=w_i-m_i,\qquad \Delta=\sum_i\Delta_i\le\Lambda,\qquad
+ \mu_i=2^{nm_i}/N_i.
+\]
+Set $V_i=\sqrt{\mu_i}\,\overline V_i$, $T_i=\overline T_i/\sqrt{\mu_i}$. For $V=\bigotimes_i V_i$ and $x=(\bigotimes_i T_i)\psi$ we have
+\begin{equation}\label{eq:preimage}
+             \norm{\psi-Vx}=o(1),\qquad \norm x^2\sr 2^{n\Delta}.
+\end{equation}
+
+Choose one system of each label in $J$. Call this an occurrence of $J$. On that occurrence put
+\[
+ v_J(z_J)=\bigotimes_{i\in J} v_{ic}(z_i),\qquad
+ M_J\ket{z_J}=\sqrt{\mu_J}\,v_J(z_J),\qquad \mu_J=\prod_{i\in J}\mu_i .
+\]
+The chosen $c$ may depend on $i$. We suppress the occurrence in the notation. By \eqref{eq:rawlab}, $M_J M_J^*\sr I$. For an event $H$ on the indices $z_J$ write $D_H$ for its diagonal projection, extended to the other indices when needed. For any operator $K$ on the chosen occurrence,
+\begin{equation}\label{eq:columnrules}
+ \norm{K V D_H}\sr \norm{K M_J D_H},\qquad
+ \norm{K V D_H}\sr\sup_{z_J\in H}\norm{K v_J(z_J)} .
+\end{equation}
+To see the first inequality, appending a vector $u(z)$ to each column of a matrix $M$ costs at most a factor $\max_z\norm{u(z)}$ in norm. First apply $\ket z\mapsto\ket z\otimes u(z)$, then $M\otimes I$. In particular $\norm{V_i}\sr1$ and $\norm V\sr1$. To see the second inequality start from the matrix $M_J$ on a \emph{different} occurrence, disjoint from the one tested, and append the vectors $K v_J(z_J)$ and the unused factors. The bounds continue to hold on restricting the domain on the left to any subset of the indicated cylinder. For an empty event use zero on the right. For fixed source, number of labels and positive slacks, all subexponential factors here are uniform over columns, events and restrictions, since they come from finitely many frame norm bounds.
+
+\subsection{Events and capacities}
+Take a binary tree with one leaf for each nonempty $J\subseteq[k]$, with leaf depths $l_J\le k$ and two children at each internal vertex. Give each vertex a color so that at each branching the three colors are different. For a leaf $J$ use its color $c$ and put
+$b_J^*=S(J_c)$ and $a_J=2^{n b_J^*}$. Fix
+\[
+            \theta>\Delta,\qquad \eta>0,\qquad \tau=2^{-n\theta}.
+\]
+Using the spectral typical projection $P_J$ of that leaf occurrence, define
+\[
+ G_J^0=\{z_J:\norm{P_J v_J(z_J)}\ge\sqrt{\tau}\}.
+\]
+Averaging squared norms gives
+$\mu_J|G_J^0|\sr \tau^{-1} a_J$
+by $M_J M_J^*\sr I$ and the rank of $P_J$.
+
+For an event $H$ on $z_J$ and any occurrence, set
+\[
+ W_J(H)=M_JD_H M_J^*,\qquad
+ \Tr W_J(H)\le \mu_J|H|.
+\]
+Enlarge $H$ to $\mathcal N(H)$ by adjoining every $z_J$ for which
+$\ip{v_J(z_J)}{W_J(H)v_J(z_J)}\ge\tau^2$
+on at least one occurrence. For each occurrence its sum over all $z_J$ is at most $2^{o(n)}\Tr W_J(H)/\mu_J$. Thus
+\begin{equation}\label{eq:enlarge}
+ |\mathcal N(H)|\sr\tau^{-2}|H|.
+\end{equation}
+The number of occurrences is fixed. Superscripts on events count such enlargements. In particular
+$\mu_J|G_J^{l_J}|\sr\tau^{-(2l_J+1)} a_J$.
+
+A small support gives an upper bound on marginal entropy, and a cap on each atom gives a lower bound. We aim to center $H(q_J)$ at $\log a_J-\log\mu_J$. The term $\log\mu_J=\sum_{i\in J}\log\mu_i$ will disappear on tightening.
+
+We claim that for all sufficiently large $n$ in the chosen sequence there is a probability distribution $q$ on the joint indices satisfying, for every leaf,
+\begin{equation}\label{eq:packing}
+ q_J(G_J^{l_J})=1,\qquad
+ q_J(z_J)\le \tau^{-(2l_J+1)}2^{n\eta}\frac{\mu_J}{a_J}.
+\end{equation}
+Here $q_J$ denotes a marginal. To see the precise obstruction, start with zero mass and add mass to any tuple in all the required events whose marginal atoms are all below their caps. Increase its mass until the total reaches one or some marginal atom saturates. There are finitely many atoms. If we stop short of one, let $U_J^0$ be the saturated atoms for $J$. They cover every admissible tuple, and
+\begin{equation}\label{eq:rare}
+ \mu_J|U_J^0|\le\tau^{2l_J+1}2^{-n\eta}a_J,\qquad
+ \mu_J|U_J^{l_J}|\sr\tau 2^{-n\eta}a_J .
+\end{equation}
+
+We show this obstruction is impossible, working along any subsequence where it occurs. At a vertex $v$ of depth $j$ let $B_v$ be the union over its descendant leaves $J$ of
+\begin{equation}\label{eq:badevents}
+             U_J^j\ \cup\ (G_J^{l_J-j})^c ,
+\end{equation}
+regarded as cylinders on the full index set. A leaf counts as its own descendant. The root event contains every tuple. Each constituent event grows along the branch carrying its leaf. In particular $B_v$ is contained in the union of the two child events. At a leaf the two alternatives are membership in a small enlarged set of saturated atoms and failure of the typical projection test. Each level uses one enlargement to relate the index events to projections on physical systems.
+
+\subsection{How the three colors are reused}
+Associate to each vertex $v$ a projection $R_v$ on its own color. We will arrange
+\begin{equation}\label{eq:inside}
+  \norm{(I-R_v)V D_{B_v}}\sr\sqrt\tau,\qquad
+  \norm{R_v\psi}=o(1).
+\end{equation}
+The first bound controls the residual for any combination of the indicated columns in terms of the norm of its coefficient vector. The dependence on this norm matters because the frame need not be well conditioned. The second bound says that the projection nearly rejects the source.
+
+\paragraph{Leaves}
+At the leaf $J$ put
+\[
+ W=W_J(U_J^{l_J}),\qquad
+ R_v=I-P_J+\1_{[\tau,\infty)}(P_J W P_J).
+\]
+The two terms are orthogonal projections with disjoint ranges. Off $G_J^0$ the second rule of \eqref{eq:columnrules} bounds $\norm{P_J V D_{(G_J^0)^c}}$. On $U_J^{l_J}$ the first rule applies, since
+\[
+ \norm{(I-R_v)M_JD_{U_J^{l_J}}}^2
+ =\norm{(I-R_v)P_J W P_J(I-R_v)}\le\tau.
+\]
+Splitting the union into disjoint pieces proves the first estimate in \eqref{eq:inside}. The new projection in $P_J$ has rank at most
+$\tau^{-1}\Tr W\sr 2^{-n\eta}a_J$
+by \eqref{eq:rare}. The compressed true marginal has norm $\sr 1/a_J$. Together with high success of $P_J$ this proves the second estimate.
+
+\paragraph{Internal vertices}
+For any $J,H$ on the current color write
+\[
+   B=W_J(H)+\tau^2 I,\qquad B^\vee=\tau^2 B^{-1}.
+\]
+These two operators allow us to test an event and the exterior of its enlargement with the same estimates. Indeed,
+\begin{equation}\label{eq:reciprocal}
+ \norm{B^{-1/2}V D_H}\sr1,\qquad
+ \norm{B^{1/2} V D_{\mathcal N(H)^c}}\sr\tau .
+\end{equation}
+The first bound follows from $M_JD_HM_J^*\ps B$ and the first column rule. The second follows from the definition of enlargement and the second column rule, since the squared norm of $B^{1/2}v_J(z_J)$ is at most $2\tau^2$ there. Replacing $B$ by $B^\vee$ interchanges the two events in \eqref{eq:reciprocal}.
+
+At a vertex of depth $j$ sum over its descendant leaves, using the current color for every summand,
+\begin{equation}\label{eq:testsum}
+ T_v=\sum_J\left[
+    W_J(U_J^j)+\tau^2 I+
+    \tau^2\big(W_J(G_J^{l_J-j-1})+\tau^2 I\big)^{-1}\right],
+ \qquad R_v=\1_{[\tau,\infty)}(T_v).
+\end{equation}
+All terms act on the indicated subsystems with identities on the rest. For each of the two positive summands $B'$ per leaf we have
+$\norm{(I-R_v)(B')^{1/2}}^2\le\tau$
+by compression of the sum. Split $B_v$ into disjoint pieces assigned to their covering events. By \eqref{eq:reciprocal} the norm of $(B')^{-1/2}V$ restricted to the corresponding piece is $\sr1$. Multiplying and summing gives the first estimate in \eqref{eq:inside}.
+
+On the complement of the union of the two child events $B_{v_1},B_{v_2}$ the indices are outside each $\mathcal N(U_J^j)$ and inside each $G_J^{l_J-j-1}$. For $Y=V D_{(B_{v_1}\cup B_{v_2})^c}$ the other half of \eqref{eq:reciprocal} gives
+\[
+    \tau Y^* R_v Y\ps Y^*T_vY\sr\tau^2 I .
+\]
+Thus $\norm{R_vY}\sr\sqrt\tau$. No simultaneous diagonalization of the terms of $T_v$ was used.
+
+\paragraph{The induction}
+Write $R=R_v$, $Q=R_{v_1}$ and $Q'=R_{v_2}$. The three operators commute because their colors are different. Hence
+\begin{equation}\label{eq:product}
+          \norm{(I-Q)(I-Q')R V}\sr\sqrt\tau .
+\end{equation}
+On $B_{v_1}$ commute $I-Q$ next to $V$ and use the first estimate of \eqref{eq:inside} for $v_1$. On $B_{v_2}\setminus B_{v_1}$ do the same with $I-Q'$. On the remaining indices use the bound on $R_vY$. This proves \eqref{eq:product} by the triangle inequality.
+
+Apply \eqref{eq:product} to $x$ and use \eqref{eq:preimage}. The cost of replacing $Vx$ by $\psi$ is $o(1)$ because all remaining factors are contractions. The other error is at most $2^{-n(\theta-\Delta)/2+o(n)}$. Therefore
+\[
+     \norm{R\psi}\le \norm{Q\psi}+\norm{Q'\psi}+o(1).
+\]
+This proves the second estimate of \eqref{eq:inside} by induction from the leaves. Crucially, each step is evaluated on the original $\psi$. No projections from earlier generations remain. At the root the first estimate and the cover give $\norm{(I-R_{\rm root})\psi}=o(1)$, a contradiction. This proves \eqref{eq:packing}.
+
+\subsection{Recovering classical entropies}
+
+\begin{lemma}[Tightening]\label{lem:tight}
+If $h\in\CC_k$ then $h^\downarrow\in\CC_k$.
+\end{lemma}
+\begin{proof}
+This is the tightening theorem of Mat\'u\v{s} and Csirmaz \cite[Thm.~1]{MatTight}. We give a random-binning proof, in the spirit of Slepian and Wolf \cite{SW}. It suffices to treat a finite distribution of $Z_1,\ldots,Z_k$. Write $p_i=H(Z_i\mid Z_{-i})$. For each $i$ choose $0\le r_i<p_i$ if $p_i>0$ and $r_i=0$ otherwise. On $m$ copies there is a function $B_i$ of $Z_i^m$ with at most $\lceil2^{mr_i}\rceil$ values and
+\[
+            H(B_i\mid Z_{-i}^m)\ge mr_i-o(m).
+\]
+For $r_i=0$ use a constant. Otherwise independently assign each word to a uniform bin. With probability tending to one, the conditional probability of the actual word given the other words is at most $2^{-m(r_i+\epsilon)}$ for some fixed $\epsilon>0$, by the law of large numbers. For each such realization the expected conditional mass of its bin is at most $2^{-m(r_i+\epsilon)}+2^{-mr_i}$. Jensen's inequality for minus log, followed by averaging over the realizations, proves existence. The choices for different $i$ can be made separately.
+
+Put $B=(B_i)_i$. Given $Z_J^m$, the bins in $J$ are known. The chain rule bounds the conditional entropy of the other bins below by the sum of their entropies given all the other words, and above by their log cardinalities. This gives $H(B\mid Z_J^m)=m\sum_{i\notin J}r_i+o(m)$, including $J=\varnothing$. Subtracting $H(B)$ from $H(Z_J^m,B)$ gives
+\[
+  H(Z_J^m\mid B)=m h(J)-m\sum_{i\in J}r_i+o(m).
+\]
+The conditional vector is an average of classical entropy vectors. Divide by $m$ and let the $r_i$ tend to $p_i$. Linearity and closure give the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:extract}]
+For the law in \eqref{eq:packing} set $g_n(\varnothing)=0$ and
+\[
+       g_n(J)=\tfrac1n\big(H(q_J)+\log\mu_J\big).
+\]
+The logarithmic correction is modular, so $g_n^\downarrow\in\CC_k$. The pointwise bound in \eqref{eq:packing} gives a lower bound on the entropy. Its support condition gives the upper bound $\log|G_J^{l_J}|$. Together they yield
+\begin{equation}\label{eq:density}
+ b_J^*-(2l_J+1)\theta-\eta
+ \le g_n(J)\le b_J^*+(2l_J+1)\theta+o(1).
+\end{equation}
+
+To compare colors, for any distinct $b,c,e$ and any tuple $Y$ from other labels, strong subadditivity and weak monotonicity give
+\begin{equation}\label{eq:color}
+ -\delta_{ie}\le S(i_c\mid i_b Y)\le\delta_{ib}.
+\end{equation}
+Indeed, the upper bound uses $S(i_ci_b)\le w_i$ and the lower bound uses $S(i_ci_e)\le w_i$. Subtracting the conditional entropy with $b,c$ interchanged shows that changing the occurrence at label $i$ changes the joint entropy by at most $\sum_c\delta_{ic}$. Changing one label at a time proves $|b_J^*-b(J)|\le\Lambda$. Passing to bounded subsequences in \eqref{eq:density}, first in $n$ and then as $\eta\downarrow0$ and $\theta\downarrow\Delta$, proves the estimate in the theorem. If $\Lambda=0$, then $b^\downarrow\in\CC_k$. Each removed private term $S(i_1\mid ([k]\setminus\{i\})_1)$ is nonnegative by weak monotonicity against $i_2$, since $S(i_1\mid i_2)\le\delta_{i2}=0$. Restoring these terms by independent bits in the cone proves $b\in\CC_k$.
+\end{proof}
+
+\begin{corollary}\label{cor:correct}
+For any choice of the bounds \eqref{eq:budgets}, the vector
+\begin{equation}\label{eq:correction}
+    b+2^k(2k+2)\Lambda \sum_{\varnothing\ne D\subseteq[k]}r_D
+\end{equation}
+belongs to $\CC_k$. In particular, linear choices for $w_i$ give a linear map on the closed quantum cone.
+\end{corollary}
+\begin{proof}
+In the basis \eqref{eq:mobius}, the coefficients of $b$ for $|D|\ge2$ differ from those of $g^\downarrow$ by at most the indicated correction, since tightening changes only singleton coefficients. Each singleton coefficient of $b$ is at least $-\delta_{i2}$ by the last weak monotonicity argument. Hence \eqref{eq:correction} is $g^\downarrow$ plus a nonnegative combination of the $r_D$. For linear bounds extend the conclusion from actual vectors by taking conic combinations and limits.
+\end{proof}

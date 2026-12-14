@@ -1,0 +1,71 @@
+\section{Entropy vectors and local operations}\label{sec:basics}
+
+Here and below the empty coordinate is zero and logarithms have base two, except where indicated. A system is a finite-dimensional complex Hilbert space. We suppress identities in operators and tensor signs between disjoint systems. We use a letter such as $A$ also for a group of systems. For a state $\rho$, write
+\[
+ S(A)=-\Tr\rho_A\log\rho_A,\quad
+ S(A\mid B)=S(AB)-S(B),\quad
+ I(A:B\mid C)=S(A\mid C)-S(A\mid BC).
+\]
+Omitting $C$ gives mutual information. We use $H$ for the corresponding classical entropy. The dimension of every system is allowed to vary. All classical distributions have finite support.
+
+\subsection{Cones, purification and repetition}
+For $[k]=\{1,\ldots,k\}$ the entropy vector of $k$ systems has coordinates indexed by the nonempty $J\subseteq[k]$. Write $\CC_k$ and $\QQ_k$ for the closed conic hulls of classical and quantum entropy vectors. Write $\PP_k$ for the analogous cone of pure states. Tensor products add entropy vectors, with each party keeping its own factors. Consequently every point of any of the three cones is a limit of positive scalar multiples of single entropy vectors. Indeed, approximate the coefficients of a finite conic combination by rationals and clear denominators. This also explains why an inequality on finite states and the same homogeneous linear inequality on the closed cone have identical validity.
+
+In fact, $\CC_k$ and $\QQ_k$ are the closures of the respective sets of entropy vectors. To approximate $\lambda s$ for one such vector $s$ and $\lambda>0$, take $m>\lambda$ independent copies with probability $\lambda/m$ and a fixed product outcome otherwise. Record the choice locally at every party in distinguishable flags. Every nonempty entropy is then $\lambda s(J)$ plus the binary entropy of $\lambda/m$, which tends to zero. This limiting step matters. The set of actual quantum entropy vectors fails to be a cone already on three parties \cite{CDW}.
+
+Every state on $k$ systems has a purification by one system, by the spectral decomposition. The two sides of a pure bipartite state have equal nonzero spectra, by singular value decomposition. Thus the linear map
+\begin{equation}\label{eq:purification}
+  \widehat s(J)=s(J),\qquad
+  \widehat s(J\cup\{k+1\})=s([k]\setminus J)
+  \quad(J\subseteq[k])
+\end{equation}
+takes $\QQ_k$ isomorphically onto $\PP_{k+1}$. Subadditivity and purification imply the triangle inequality
+$|S(A)-S(B)|\le S(AB)$. Thus on the face $S([k])=0$ of $\QQ_k$ complementary entropies coincide. Restricting to $k-1$ systems and applying \eqref{eq:purification} recovers the point, so this exposed face is precisely $\PP_k$.
+We call an inequality \emph{basic} if it follows by positive linear combination from nonnegativity of entropy, strong subadditivity
+$I(A:B\mid C)\ge0$ and weak monotonicity
+\begin{equation}\label{eq:WM}
+ S(A\mid B)+S(A\mid C)\ge0
+\end{equation}
+on disjoint systems, which can include empty groups. On a pure state on $ABCD$ we have $I(A:B\mid C)=S(A\mid C)+S(A\mid D)$, which exchanges the two laws under purification. These conventions include all instances obtained by first passing to \eqref{eq:purification}. Write $\BB_k$ for the resulting outer cone. In particular a monotone submodular set function vanishing at the empty set belongs to $\BB_k$.
+
+A useful basis of the entropy space is indexed by nonempty $D\subseteq[k]$,
+\[
+ r_D(J)=\1_{\{D\cap J\ne\varnothing\}} .
+\]
+This is the entropy vector of a fair bit given to just the parties in $D$. For $h=\sum_D u_D r_D$,
+\begin{equation}\label{eq:mobius}
+ h([k])-h([k]\setminus J)=\sum_{\varnothing\ne D\subseteq J}u_D.
+\end{equation}
+Inversion by inclusion and exclusion proves the basis assertion. In particular, changing every coordinate by at most $t$ changes $u_D$ by at most $2^{|D|}t$, since the constant $h([k])$ cancels. We will use this to turn a uniform approximation into an exact cone map.
+
+\subsection{Relative entropy tools}
+We recall the finite-dimensional facts used in the proof and give details to specify the analytic input. Relative entropy is
+$D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma)$ when $\supp\rho\subseteq\supp\sigma$, and $+\infty$ otherwise. Each logarithm is taken on the support of its argument. In particular, for a state $\rho$ and a positive $\sigma$ of trace at most one, the value is nonnegative. This follows by diagonalizing $\rho$ and applying the scalar Jensen inequality to the diagonal entries of $\log\sigma$ in that basis, then using the classical log-sum inequality. The operator monotonicity of the logarithm follows by integrating the reversed order of the resolvents in
+\[
+  -\ln x=\int_0^\infty \big((x+t)^{-1}-(1+t)^{-1}\big)\,dt .
+\]
+Inequalities involving singular matrices follow by adding a positive scalar multiple of the identity and taking the limit on the requisite supports.
+
+We include a short proof of data processing, the ingredient behind strong subadditivity \cite{LR,Lindblad}. On matrices with the Hilbert--Schmidt inner product let $L_\sigma$ and $R_\rho$ denote left and right multiplication. For positive definite inputs these commute, and
+\[
+  (\ln 2) D(\rho\Vert\sigma)
+  =\ip{\rho^{1/2}}{-\ln(L_\sigma R_\rho^{-1})\rho^{1/2}}.
+\]
+In the integral above the first term of the integrand becomes
+$\ip{\rho}{(L_\sigma+tR_\rho)^{-1}\rho}$.
+This is jointly convex by the identity
+$\ip{x}{B^{-1}x}=\sup_y(2\Re\ip{x}{y}-\ip{y}{By})$
+for $B>0$. The second term is linear in $\rho$. Integration and positive regularization prove joint convexity. Averaging unitary conjugations on one register replaces it by an independent maximally mixed register. To see this, first average diagonal signs, then permutations of the basis. By convexity and unitary invariance, partial trace decreases relative entropy. The same holds for an isometry followed by a partial trace, including a measurement with the outcome recorded. For effects $M_j$ summing to the identity use the isometry $x\mapsto\sum_j\ket{j,j}\otimes\sqrt{M_j}x$ and discard the last two registers. Applying this to
+$I(A:BC)=D(\rho_{ABC}\Vert\rho_A\otimes\rho_{BC})$
+gives strong subadditivity. For two normalized states we also use the trace norm $\norm{X}_1=\Tr\sqrt{X^*X}$ and the bound
+\[
+ \tfrac12\norm{\rho-\sigma}_1^2 \le (\ln2)D(\rho\Vert\sigma).
+\]
+Indeed, measure the positive spectral subspace of $\rho-\sigma$ and its complement. The first outcome probabilities differ by $\norm{\rho-\sigma}_1/2$, and the binary divergence in nats has second derivative at least four in its first argument.
+
+A mixture $\rho=\sum_j p_j\rho_j$ satisfies
+\begin{equation}\label{eq:mix}
+  0\le S(\rho)-\sum_j p_j S(\rho_j)
+  = \sum_j p_j D(\rho_j\Vert\rho)\le H(p).
+\end{equation}
+The upper bound follows from $\rho\suc p_j\rho_j$. These elementary inequalities will suffice even when the number of copies goes to infinity.

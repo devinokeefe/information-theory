@@ -1,0 +1,147 @@
+\section{The cost of a separable approximation}\label{sec:ent}
+
+The argument will call for a classical index that describes three systems at once. A separable state admits such an index through its decomposition into product states. The difficulty is that the state of interest can be entangled. We first control the cost of replacing it by a separable state. Later we recover a distribution on the indices without assuming closeness in trace distance.
+
+For a partition into laboratories, let $\sep$ be the convex hull of unit product projectors across the laboratories. Put
+\[
+ \ER(\rho)=\inf_{\sigma\in\sep}D(\rho\Vert\sigma),\qquad
+ \EE(\rho)=\lim_{n\to\infty}\frac1n\ER(\rho^{\otimes n}).
+\]
+Copies in a laboratory are grouped. A colon separates laboratories, so $\EE(AB:C)$ uses two of them. We write $\EE$ with one laboratory for zero. Subadditivity of $\ER$ under tensor products follows by multiplying comparators. It implies existence of the limit, equal to the infimum of the displayed ratios, and $\EE(\rho^{\otimes j})=j\EE(\rho)$. Our proof needs no additivity assumption for distinct states. Both quantities decrease under local discards. The unregularized one is convex by joint convexity, and differs from its ensemble average by at most the entropy of the mixing law. For the latter assertion, use a comparator for the mixture on every member, then apply \eqref{eq:mix}.
+
+\subsection{A pure-state identity}
+We begin with a bound of Plenio and Vedral \cite{PV}. The upper estimate below proves that their lower bound becomes an identity upon regularization.
+
+\begin{theorem}\label{thm:PV}
+Let $\psi$ be a pure state on $A B_1\cdots B_l$, with $\rho$ its marginal on $B=B_1\cdots B_l$. Put $L=S(B)+\ER(B_1:\cdots:B_l)$. Then
+\begin{equation}\label{eq:pvfinite}
+ 0\le \ER(A:B_1:\cdots:B_l)-L
+ \le 1+\log\big(\e(L+2)\big).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:PV}
+ \EE(A:B_1:\cdots:B_l)=S(A)+\EE(B_1:\cdots:B_l).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Every fully separable state $\Omega$ satisfies $\Omega\ps I_A\otimes\Omega_B$, term by term in a product decomposition. Logarithmic monotonicity gives the lower bound.
+
+For the reverse estimate we use two simple observations. First, if a vector $\xi$ is a sum of unit product vectors $u_i$ with coefficients $c_i$, and $l_0=\sum_i |c_i|$, then
+\begin{equation}\label{eq:l1}
+ \proj{\xi}\ps l_0\sum_i |c_i|\proj{u_i}.
+\end{equation}
+This is Cauchy--Schwarz tested against an arbitrary vector. Second, for a separable state $\sigma=\sum_i p_i\proj{b_i}$ on $B$, let $F$ have columns $\sqrt{p_i}\,b_i$, so $FF^*=\sigma$. If a unit vector $\xi$ on $AB$ has its $B$ support in the spectral subspace $\sigma\ge\lambda>0$, take
+\[
+     x=F^*\sigma^+\xi,\qquad
+     \xi=Fx=\sum_i\sqrt{p_i}\,x_i\otimes b_i .
+\]
+Here $+$ denotes the inverse on the support extended by zero on the kernel, $F$ acts only on the index register, and $x_i$ is a vector on $A$. Then $\sum_i\norm{x_i}^2\le\lambda^{-1}$. Thus $\sum_i\sqrt{p_i}\norm{x_i}\le\lambda^{-1/2}$. By \eqref{eq:l1} there is a fully separable state on all laboratories dominating $\lambda\proj{\xi}$.
+
+Take such a fully separable $\sigma$ on $B$ with $D(\rho\Vert\sigma)<\infty$. Partition its positive spectrum into the bands
+$[2^{-j},2^{1-j})$ for $j=0,1,\ldots$. Write $\psi=\sum_j\sqrt{q_j}\,\psi_j$ using the normalized nonzero orthogonal projections to those bands on $B$. Applying the preceding construction to each $\psi_j$ and mixing gives a fully separable state
+\[
+       \Omega\suc\sum_j q_j 2^{-j}\proj{\psi_j}.
+\]
+The frame $F$ comes from $\sigma$ itself. The spectral projectors can be entangled. Taking logarithms against the original vector gives
+\[
+   \ER(\psi)\le H(q)+\sum_j jq_j,\qquad
+   \sum_j jq_j\le 1-\Tr\rho\log\sigma .
+\]
+A nonnegative integer of mean $m$ has entropy at most $\log(\e(m+1))$, by comparison with a geometric law of that mean. Optimizing over $\sigma$ gives \eqref{eq:pvfinite}. Apply the estimate to powers. The lower bound $L$ for the power is at most linear in its length, and $S(B)=S(A)$, proving \eqref{eq:PV}.
+\end{proof}
+
+The identity gives a useful accounting of conditional mutual information. Suppose $XZPY_1\cdots Y_l$ is pure and write $Y=Y_1\cdots Y_l$. In the next display the $Y$ laboratories always remain separate. Then
+\begin{align}
+ I(Z:Y\mid X)
+ &=\EE(XZ:Y_1:\cdots:Y_l)-\EE(X:Y_1:\cdots:Y_l) \notag\\
+ &\quad+\EE(PZ:Y_1:\cdots:Y_l)-\EE(P:Y_1:\cdots:Y_l).
+ \label{eq:split}
+\end{align}
+Indeed, in \eqref{eq:PV} omit $P$ or $XZ$ from the partition with $XZ$ grouped, and omit $X$ or $PZ$ from the other partition. The sum on the right is $S(XZ)+S(PZ)-S(X)-S(P)$. Each difference is nonnegative. Thus adding a system to one laboratory costs at most its conditional mutual information with all the other laboratories, given that laboratory's former contents.
+
+For a single $Y$ laboratory this one-sided bound is due to Brand\~ao, Christandl and Yard \cite[Lem.~1]{BCY}. See also the matrix proof in \cite[Prop.~6]{BT}. The state redistribution argument \cite{BCY,YD,BHOS} works for the displayed partition of $Y$ as well. With $Y$ as reference, a sender holding $PZ$ can transmit $Z$ to a receiver holding $X$ at asymptotic qubit rate $\tfrac12 I(Z:Y\mid X)$ using shared entanglement. On tracing out the sender, the receiver's share of the initial assistance is independent of $XY$. Adjoining the message increases relative entropy of entanglement by at most twice its log dimension, as follows by comparing with the maximally mixed message tensored with the old comparator. Decoding is local. Continuity as in \eqref{eq:localcontinuity} then gives the bound. The identity \eqref{eq:split} also identifies its precise slack.
+
+\subsection{Forgetting correlations between two lists}
+For arbitrary systems $X_i,Y_i$ in laboratory $i$, put $X=\prod_i X_i$, $Y=\prod_i Y_i$, where a product of system names denotes their joint system. Define the total correlation $\TC(X)=\sum_i S(X_i)-S(X)$ and
+\begin{equation}\label{eq:gamma}
+  \gamma(X\mid Y)=\TC((X_iY_i)_i)-\TC((Y_i)_i)
+   =\sum_i S(X_i\mid Y_i)-S(X\mid Y).
+\end{equation}
+
+The following statement also follows from the asymptotic superadditivity result in \cite[Prop.~5.1]{MSR}. In $\rho_{XY}^{\otimes n}$, $n\ge2$, cyclically shift the $Y$ slots by one position in every laboratory. This preserves $\ER$ and makes every paired slot have marginal $\rho_X\otimes\rho_Y$. The fully separable comparison sets satisfy the hypotheses there, by convexity, compactness, inclusion of the maximally mixed state and stability under products, discards and copy permutations. We give a direct proof for the present application.
+
+\begin{lemma}\label{lem:shuffle}
+With the same laboratories on the two sides,
+\[
+  \EE(\rho_X\otimes\rho_Y)\le\EE(\rho_{XY}).
+\]
+\end{lemma}
+
+\begin{proof}
+First we record a local continuity estimate related to the Wasserstein continuity bound of Mazzola, Sutter and Renner \cite[Prop.~3.1]{MSR}, restated in \cite[Prop.~6]{GLLH}. Suppose states $\alpha,\beta$ agree after deleting a group of local registers of joint dimension $d$, possibly spread across several laboratories. For $u=\frac12\norm{\alpha-\beta}_1$,
+\begin{equation}\label{eq:localcontinuity}
+ |\ER(\alpha)-\ER(\beta)|
+ \le 2u\log d+(1+u)h_2\big(u/(1+u)\big),
+\end{equation}
+where $h_2$ denotes binary entropy. Indeed both values lie within $2\log d$ above the value after deletion. Extend a comparator by an independent maximally mixed register at each site, at cost $\log d$ minus a conditional entropy. For $u>0$ write $\alpha-\beta=u(\alpha'-\beta')$ by normalized positive and negative parts. The new states agree off the same registers. Compare the two mixtures
+$(\alpha+u\beta')/(1+u)=(\beta+u\alpha')/(1+u)$
+using the mixing estimates above. This proves \eqref{eq:localcontinuity}, including the usual global continuity bound by taking the whole system as the deleted group.
+
+In $n$ copies of the state, average the $Y$ positions over all permutations, with the same permutation in every laboratory. Write $\omega$ for the result. This is a mixture of local unitary images, so $\ER(\omega)\le\ER(\rho_{XY}^{\otimes n})$. Its marginals on $X^n,Y^n$ are unchanged. For $\zeta=\rho_X\otimes\rho_Y$ we have
+\begin{equation}\label{eq:shuffle}
+ D(\omega\Vert\zeta^{\otimes n})=I(X^n:Y^n)_\omega
+ \le 2\log\binom{n+d_Y^2-1}{d_Y^2-1}=O(\log(n+1)),
+\end{equation}
+where $d_Y=\dim Y$ is fixed. To see the bound, vectorize $\sqrt\omega$ as a purification, using the conjugate space for the second copy. It is invariant under simultaneous permutation of the $Y$ slots and their purifying partners, because $\sqrt\omega$ commutes with the original permutations. The doubled $Y$ group therefore lies in a symmetric power of a space of dimension $d_Y^2$. Counting multiplicities of basis letters gives the binomial coefficient. Apply data processing to the pure-state mutual information across the doubled groups.
+
+To use the sublinear divergence, change one paired slot at a time. The intermediate states are
+$\omega_{\le j}\otimes\zeta^{\otimes(n-j)}$
+for $0\le j\le n$, ordered by the original pairs of positions. Consecutive terms agree off one slot. Their trace distances $u_j$ obey
+\[
+ 2\sum_j u_j^2\le(\ln2)\sum_j
+ D(\omega_{\le j}\Vert\omega_{<j}\otimes\zeta)
+ =(\ln2)D(\omega\Vert\zeta^{\otimes n}),
+\]
+by telescoping the entropies. Hence the average of $u_j$ tends to zero. Summing \eqref{eq:localcontinuity} at the fixed slot dimension gives
+$\ER(\zeta^{\otimes n})\le\ER(\omega)+o(n)$.
+Division by $n$ proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:cost}
+For every extension by the $Y_i$,
+\begin{equation}\label{eq:cost}
+   \EE(X_1:\cdots:X_l)\le\gamma(X\mid Y).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Append $X_1,\ldots,X_l$ successively to their laboratories, starting with $Y$. By \eqref{eq:split}, purifying whenever needed, the total increase is at most
+\[
+ \sum_i I(X_i:Y_{-i}X_{<i}\mid Y_i)=\gamma(X\mid Y).
+\]
+For two laboratories this bound on the increase is \cite[Eq.~(40) of the preprint]{LiWi}. We need a bound on $\EE(\rho_X)$ itself. The key is that the bound on the increase is unchanged by keeping any independent extra state distributed among the laboratories. For $j\ge1$, keep $j-1$ independent copies of $\rho_X$ as this extra state. Apply Lemma~\ref{lem:shuffle} to separate the fresh $X$ from everything else, then use the preceding estimate to obtain
+\begin{align*}
+ \EE(\rho_X^{\otimes j}\otimes\rho_Y)
+ &\le\EE(\rho_X^{\otimes(j-1)}\otimes\rho_{XY})\\
+ &\le\EE(\rho_X^{\otimes(j-1)}\otimes\rho_Y)+\gamma(X\mid Y).
+\end{align*}
+Iterate, discard $Y$ and divide by $j$. The initial term $\EE(\rho_Y)/j$ tends to zero.
+\end{proof}
+
+In particular, with the convention that conditional entanglement of mutual information is half the infimum of \eqref{eq:gamma} over extensions \cite{YHH}, we have $\EE\le2E_{\rm CEMI}$. We will need \eqref{eq:cost} for explicitly chosen extensions.
+
+\begin{corollary}\label{cor:cemi}
+Bipartite conditional entanglement of mutual information can exceed squashed entanglement by an arbitrarily large factor.
+\end{corollary}
+\begin{proof}
+We use the antisymmetric example of Christandl, Schuch and Winter \cite{CSW}. For the normalized antisymmetric projector $\alpha_d$ on $\C^d\otimes\C^d$, their Corollary~3 gives $\EE(\alpha_d)\ge\tfrac12\log(4/3)$. Thus $E_{\rm CEMI}(\alpha_d)\ge\tfrac14\log(4/3)$.
+
+For comparison, squashed entanglement is half the infimum of $I(A:B\mid R)$ over extensions by a single system $R$. Following \cite[Lem.~6]{CSW}, for even $d$ extend $\alpha_d$ to the normalized projector on the totally antisymmetric subspace of $k=d/2+1$ factors, taking the other $k-2$ factors as $R$. Any $l$ factors have entropy $\log\binom{d}{l}$. Indeed the reduced state is supported on the antisymmetric subspace, and invariance under common diagonal phases and basis permutations makes it a scalar there. Hence half the conditional mutual information is
+\[
+       \tfrac12\log\frac{\binom{d}{k-1}^2}
+          {\binom{d}{k-2}\binom{d}{k}}=\log(1+2/d),
+\]
+which tends to zero. This proves the claim.
+\end{proof}
+
+The comparison of these two extension measures was discussed after Eq.~(101) of \cite{BT}. Wilde \cite[Thm.~6.1]{Wilde} reports that the displayed upper bound on squashed entanglement is exact for even $d$. We use only the upper bound for the separation and only \eqref{eq:cost} in the sequel.

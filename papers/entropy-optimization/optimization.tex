@@ -1,0 +1,206 @@
+\section{Entropy as the unit of optimization}\label{sec:optimization}
+
+Undecidability of exact comparison is compatible with computability of an optimum to arbitrary precision. We now ask about the value itself. For classical variables take as the unit $H_*=H(Z)$, the entropy of one designated variable. For quantum systems take
+\[
+                          H_*=S([n]),
+\]
+the entropy of the entire state, including all auxiliary systems. These normalizations are different. In both cases the slice $H_*=1$ of the closed cone can be unbounded. This will allow noncomputable values of finite suprema.
+
+\subsection{Realizing upper sets without closing the image}
+Write $\R_+=[0,\infty)$. A vector in $\R_+^d$ will be viewed as a list of costs, with smaller values preferred.
+
+\begin{theorem}\label{thm:upper}
+Fix $d\ge1$. For every nonempty c.e.\ list $V$ of rational vectors in $\R_+^d$ there are integer forms $C_1,\ldots,C_d$, nonnegative on $\mathcal E_n$, with $n$ depending only on $d$, such that
+\begin{equation}\label{eq:upper}
+ \{(C_1(h),\ldots,C_d(h)):h\in\mathcal E_n,\ H_*(h)=1\}
+              =\conv V+\R_+^d .
+\end{equation}
+The forms are computable from the list under the nonemptiness promise. Every generator in $V$ is realized as a vector of ratios $C_i/H_*$ by a single finite example.
+\end{theorem}
+
+\begin{proof}
+Use an enumeration of all programs listing rational vectors, ignoring malformed outputs. For the selected program $k$ choose an integer $M\ge1$ with $v^*\le M\1$ coordinatewise for at least one $v^*\in V$, for instance its first output. In Lemma~\ref{lem:tag} use the lists of tuples $p\in\N^{d+1}$ with $p_0>0$ and $(p_1,\ldots,p_d)/p_0$ in the corresponding program's list. Write $M_0,\ldots,M_d$ for the readouts and $T=T_k$ for the error. We have, on the classical cone,
+\begin{equation}\label{eq:sumratios}
+        |M_i-y_i|\le T\quad(0\le i\le d),\qquad
+        y\in\cone\{(1,v):v\in V\}.
+\end{equation}
+
+\paragraph{The denominator bits}
+Write $M_0=H(X_1\mid V_1)+H(X_2\mid V_2)$ as in Theorem~\ref{thm:machine}. Add a fresh variable $Z$ and let
+\[
+      e=I(Z:V_1 V_2)+H(Z\mid X_1 X_2).
+\]
+Conditioning on both observations and adjoining both carriers gives
+\[
+ H(Z)-I(Z:V_1 V_2)\le H(X_1X_2\mid V_1V_2)+H(Z\mid X_1 X_2)
+                   \le M_0+H(Z\mid X_1 X_2).
+\]
+Thus $H(Z)\le M_0+e$. On an exact binary witness take $Z$ to be the concatenation of the bits omitted by $V_1$ and $V_2$ on their respective tracks. Thus $e=0$ and $H(Z)=M_0>0$. This is why the description of the observations, beyond the values in Theorem~\ref{thm:machine}, was needed.
+
+For classical inputs put $E=T+e$. Add $d$ fresh variables $L_i$, ignored in all forms so far. Put
+\begin{equation}\label{eq:uppercost}
+                      C_i=M_i+T+M E+H(L_i).
+\end{equation}
+Thus $H_*\le y_0+E$. Each new variable can by itself increase just one cost at $H_*=0$.
+
+\paragraph{Using the entropy of the whole quantum state}
+Apply $R$ from Theorem~\ref{thm:faces} to the classical list through $Z$, meaning that the classical forms are now evaluated on the result of $R$ on its quantum registers. Add a further quantum system $P$ and pairs $L_i,L'_i$, all outside the input to $R$. Let $a,b$ be the first two occurrences of $Z$, and $c$ all systems other than $a,b$, including the newly added ones. Set
+\begin{equation}\label{eq:dencharge}
+ \Gamma=S(c\mid a)+S(c\mid b),\qquad E=T+e+\Gamma .
+\end{equation}
+Weak monotonicity gives $\Gamma\ge0$. By strong subadditivity and \eqref{eq:subset},
+\[
+    2H_*\le 2 S(ab)+\Gamma,\qquad S(ab)\le (Rh)_Z .
+\]
+Indeed $S(c\mid ab)$ is bounded above by each of $S(c\mid a),S(c\mid b)$. We again have $H_*\le y_0+E$. Use \eqref{eq:uppercost} with $S(L_i)$ in place of $H(L_i)$.
+
+To see equality on witnesses, let $x$ denote the classical tuple, with probability $p(x)$, and $w(x)$ the full string in the diagonal lift $J$ including its one flag. Let $z(x)$ be its $Z$ coordinate. With an environment $G$ prepare the pure state
+\begin{equation}\label{eq:conditionalpur}
+       \sum_x\sqrt{p(x)}\,\ket{w(x)}\ket{x}_P\ket{z(x)}_G
+\end{equation}
+and trace out $G$. Keep the extra pairs pure and initially in a product state. Tracing out $P$ recovers the diagonal lift on the input of $R$. The entropy of the entire retained state equals the entropy of $G$, namely $H(Z)$. Each of $a,b$ is a copy of $Z$, with another such copy on the retained side. Hence $S(ac)=S(bG)=H(Z)$ and $S(bc)=S(aG)=H(Z)$, so $\Gamma=0$. This construction purifies the classical information left over after specifying $Z$, preserving exactly the desired denominator. A pure maximally entangled pair at $L_i,L_i'$ alone increases just $C_i$ at $H_*=0$ and leaves $\Gamma=0$.
+
+\paragraph{The image}
+In both cases the costs are nonnegative and
+\[
+               C_i\ge y_i+M\max\{0,H_*-y_0\}.
+\]
+At $H_*=1$, if $y_0\ge1$ the vector dominates $(y_i/y_0)_{i=1}^d\in\conv V$. If $0<y_0<1$ it dominates the convex combination of that same vector with $v^*$ with respective weights $y_0$ and $1-y_0$. If $y_0=0$ it dominates $v^*$. Conversely the exact examples with $E=0$ give every generator after normalization. Convex combinations and the separate directions supplied by $L_i$ give the entire right side of \eqref{eq:upper}.
+\end{proof}
+
+For either image, the generators can be achieved as ratios using linear observations over any one prime field in the classical case, or mixed stabilizer states over that field in the quantum case. In \eqref{eq:conditionalpur} the pure state for such observations is uniform on a linear subspace of basis strings. It is stabilized by translations by that subspace and diagonal characters from its annihilator. Discarding $G$ gives a normalized stabilizer projector. Indeed the pure projector is the average over its stabilizer. Tracing out $G$ keeps only elements acting trivially there, giving the normalized projector for that subgroup on the retained systems. Thus even this restricted family will suffice for all the supporting values below, when the unit is implemented by division.
+
+\begin{lemma}\label{lem:dilution}
+For any list of linear forms, the supremum of any linear combination of their ratios on $H_*>0$ in the closed cone equals the supremum on actual finite states or laws with $H_*=1$.
+\end{lemma}
+\begin{proof}
+On the positive-denominator domain use density of scaled finite examples and continuity of division. Fix one such finite example with entropy vector $s$ and denominator $u>0$. Repeat the flag construction of Section~\ref{sec:basics} with $m$ copies and probability $p$, now choosing $p$ to enforce the normalization exactly. The new entropy of each nonempty $J$ equals
+\[
+                  h_2(p)+p m s(J)
+\]
+where $h_2$ is binary entropy. For $mu>1$ choose $0<p<1/(mu)$ so $h_2(p)+p m u=1$, by continuity. Then $p\to0$ and $pm\to1/u$. The vectors converge to $s/u$ and satisfy the normalization exactly. This last operation need not preserve the stabilizer or linear restriction.
+\end{proof}
+
+\subsection{All simultaneous supporting values}
+A real is \emph{left-c.e.} if it is the supremum of an increasing computable sequence of rationals, and \emph{right-c.e.} if its negative is left-c.e. We allow non-strict monotonicity. Uniformity in a rational input means that the approximating algorithm is the same for all such inputs. Denote by $\Sigma_d$ the simplex $\{w\in\R_+^d:\sum_i w_i=1\}$.
+
+\begin{theorem}[Support profiles]\label{thm:profiles}
+At a fixed arity depending only on $d$, the finite-valued functions on $\Sigma_d$ of the form
+\begin{equation}\label{eq:profile}
+     g(w)=\sup_{H_*>0}\frac{\sum_{i=1}^d w_i F_i}{H_*}
+\end{equation}
+for integer forms $F_i$ are exactly the lower semicontinuous convex functions with uniformly left-c.e.\ values at rational points. The same forms in the realization work simultaneously for all real weights, including boundary weights. One may use actual finite examples with $H_*=1$ in \eqref{eq:profile}.
+\end{theorem}
+\begin{proof}
+Necessity of convexity and lower semicontinuity follows by taking a supremum of linear functions. The strict tests used in Theorem~\ref{thm:weak}, now requiring a positive denominator, enumerate all rational lower bounds strictly below the supremum, uniformly for rational weights. One can start an increasing sequence upon finding the first bound.
+
+Conversely fix such a $g$ and an integer $B\ge\max_i g(e_i)$. Define on the positive orthant including its boundary
+\[
+   f(w)=\norm w_1\big(B-g(w/\norm w_1)\big)\quad(w\ne0),
+       \qquad f(0)=0 .
+\]
+It is nonnegative, positively homogeneous, concave and upper semicontinuous. Upper semicontinuity at zero follows since $g$ is bounded below by compactness. Superadditivity and nonnegativity give monotonicity in each coordinate. Its values at rational inputs are uniformly right-c.e.
+
+Consider the closed upper set
+\[
+              K=\{x\in\R_+^d:x\cdot w\ge f(w)\ \text{for all }w\ge0\}.
+\]
+It contains $M\1$ for any $M\ge f(\1)$ by monotonicity and homogeneity. In fact
+\begin{equation}\label{eq:dualvalue}
+                  f(w)=\inf_{x\in K}x\cdot w
+\end{equation}
+even for weights with zero components. For $s>f(w)$ separate $(w,s)$ strictly from the closed hypograph cone of $f$. A functional nonnegative on this cone and negative at $(w,s)$ has the form $(u,t)\mapsto x\cdot u-c t$ with $c\ge0$, since $t$ can decrease without bound. Comparing with $(w,f(w))$ gives $c>0$. Normalize $c=1$. Then $x$ belongs to $K$ by testing the hypograph boundary, in particular at the unit vectors, and $x\cdot w<s$.
+
+It remains to enumerate enough points of $K$ using only one-sided approximations. In fact the rational points of its interior are c.e. For each strictly positive rational $x$, search for $N\ge1$ for which
+\[
+           x\cdot q-f(q)>\norm{x}_1/N
+\]
+holds at every $q$ on the denominator-$N$ grid of $[0,1]^d$ with $1\le\norm{q}_1\le1+d/N$. Each finite set of strict tests is semidecidable. For $w\in\Sigma_d$, round its coordinates upwards to such a $q$. Then $f(w)\le f(q)$ and $x\cdot w\ge x\cdot q-\norm{x}_1/N$. The strict margin on the finite grid gives a uniform positive margin on the simplex, hence interior membership. Conversely if $x$ is interior, $x-\epsilon\1\in K$ for some $\epsilon>0$. All tested differences are at least $\epsilon\norm{q}_1\ge\epsilon$, so large enough $N$ works. This argument requires no effective modulus of continuity.
+
+Take these rational interior points as $V$ in Theorem~\ref{thm:upper}. They are dense in $K$, since one may first perturb any point strictly upwards. Now \eqref{eq:dualvalue} and \eqref{eq:upper} give \eqref{eq:profile} with
+\[
+                             F_i=B H_*-C_i .
+\]
+Use Lemma~\ref{lem:dilution} to conclude. The construction is uniform given the integer upper bound $B$.
+\end{proof}
+
+\subsection{Two fixed costs and the attainment problem}
+
+Taking $d=1$ already realizes all finite left-c.e.\ reals. A single pair of costs encodes the entire list of bounded ones.
+
+\begin{corollary}\label{cor:universal}
+For each of the two normalizations there exist two fixed integer forms $A,B$, nonnegative on the cone, for which the numbers
+\begin{equation}\label{eq:cubic}
+      \alpha_k=\sup_{H_*>0}
+          \frac{3k^2 H_*-A-2k^3 B}{H_*},\qquad k=1,2,\ldots,
+\end{equation}
+enumerate all left-c.e.\ reals in $[0,1]$. More generally any uniformly left-c.e.\ sequence in $[0,1]$ can occur as the sequence in \eqref{eq:cubic}.
+\end{corollary}
+\begin{proof}
+Write $\alpha_j=\sup V_j$ for uniformly c.e.\ lists of rationals in $[0,1]$ containing zero. For a universal sequence, enumerate all programs, retain their rational outputs in $[0,1]$ and include zero in every list. Use Theorem~\ref{thm:upper} with the single list
+\[
+               \{(j^2-r,1/j): j\ge1,\ r\in V_j\}.
+\]
+No nonnegative increase of costs improves the objective, and convex combinations cannot improve the supremum over the generators. At a generator the value is
+\[
+      3k^2-j^2+r-2k^3/j
+                   =r-(j-k)^2(1+2k/j).
+\]
+For $j\ne k$ this is strictly negative. For $j=k$ it is $r$.
+\end{proof}
+
+This gives both a numerical and a decision consequence. There are fixed integer objectives whose finite supremum at $H_*=1$ is noncomputable. For example if $U$ is the halting set, the left-c.e.\ real $\sum_{j\in U}4^{-j}$, with indices starting at one, computes membership in $U$ by successive digit tests with a gap. Also, using the sequence of indicators of membership in $U$, it is undecidable whether a promised supremum is zero or one. The gap here is in the units $H_*$, which do not bound the dimensions of the auxiliary registers.
+
+In \eqref{eq:upper} the source cone is closed, but every point of the image is a \emph{finite} convex combination of generators plus a nonnegative vector. Closing the image could change the next conclusion. A decision problem is $\Sigma^0_2$ if it has a description $\exists m\,\forall j\,R(m,j)$ with a decidable predicate, also depending on the input. The set $\mathrm{FIN}$ of indices of c.e.\ sets with finitely many members is complete for this class. Membership uses the existence of a stage after which no new element occurs. Conversely, at stage $s$ output the least $m\le s$ passing the first $s$ tests, or $s+1$ if there is none. This sequence has finite range exactly when a successful $m$ exists.
+
+\begin{corollary}\label{cor:attain}
+Given an integer form $F$ at sufficiently large fixed arity, the question whether $F/H_*$ has a maximum at some finite state or law with $H_*>0$ is $\Sigma^0_2$-complete. There is a computable family of integer forms with suprema in $[0,1]$, uniformly computable as reals, for which this attainment problem is already $\Sigma^0_2$-hard.
+\end{corollary}
+\begin{proof}
+For the upper bound guess the dimensions or alphabet sizes and a positive lower bound $1/m$ for $H_*$. Existence of a state or law in this compact domain with ratio at least every enumerated strict rational lower bound on the supremum is a co-c.e.\ condition. To see this, parametrize states by matrices $M$ with $\Tr(MM^*)=1$ using $MM^*$, or use the probability simplex. These are effectively closed bounded domains. Entropies are computable continuous functions there, for instance by uniform polynomial approximation of $-x\log x$ on $[0,1]$ and taking traces. One can obtain effective approximations by first bounding the function near zero and then using its bounded derivative away from zero. All required inequalities are therefore effectively closed conditions, and emptiness is semidecidable by the compactness test in Section~\ref{sec:laws}. Existence for some such choice is equivalent to attainment.
+
+In particular, a noncomputable finite supremum for an integer form cannot be attained by a finite example. Otherwise fix the dimensions and $m$ of a maximizer. Emptiness of the same compact domain subject to $F\ge rH_*$ semidecides rational strict upper bounds $r$. The strict lower bounds are already enumerable. The resulting value would be computable, even though the required dimensions and $m$ need not be recoverable uniformly.
+
+For hardness run all enumerations in parallel, with at most one new member per individual enumeration at each stage. For index $j$ list $0$, then $1/4$, then the updated partial sum after each increase in
+\begin{equation}\label{eq:liouville}
+       \lambda_j=\frac14+
+        \sum_{\substack{s\ge1\\\text{a new member at stage }s}}
+                              2^{-(s+3)!}
+\end{equation}
+for that enumeration. These reals are uniformly computable by the tail bound. In \eqref{eq:cubic} the supremum for index $k$ is achieved by a finite example if its list has only finitely many increases. If the list has infinitely many increases, every generator gives strictly less than $\lambda_k$. So does every finite convex combination, even after allowing the nonnegative cost increments. By \eqref{eq:upper} attainment then fails even on the unit slice of the closed cone. This reduces $\mathrm{FIN}$ to the stated problem. The question concerns a maximizing ratio at positive denominator. The dilution in Lemma~\ref{lem:dilution} need not transfer attainment to the slice $H_*=1$. For larger arities ignore surplus variables classically. In the quantum setting group the surplus systems with an old one in every form. This preserves total entropy and introduces no new values, while trivial extra systems recover the old ones.
+\end{proof}
+
+\subsection{Exact sets of certifying weights}
+
+For a nonempty effectively closed convex $K\subseteq\Sigma_d$, the function
+$g(w)=\dist(w,K)$ in Euclidean distance is convex and continuous. It is uniformly left-c.e.\ at rational points, since disjointness of a closed rational-radius ball from $K$ is semidecidable by compactness. Its upper bound can be chosen uniformly. Thus the proof of Theorem~\ref{thm:profiles} gives integer forms with
+\begin{equation}\label{eq:metric}
+             \sup_{H_*>0}\frac{\sum_i w_i F_i}{H_*}=\dist(w,K)
+                       \qquad(w\in\Sigma_d).
+\end{equation}
+The forms have $F_i\le0$ on $H_*=0$. Consequently $K$ is precisely the set of weights making $\sum_i w_i F_i\le0$ valid without any condition on the state. On the affine hyperplane $\sum w_i=1$ a negative weight is excluded by testing just its cost direction at $H_*=0$ in Theorem~\ref{thm:upper}. Those directions also prove injectivity of the coefficient map. For a nonempty effectively closed convex $K\subseteq[0,1]^d$, take $d+1$ weights, substitute $w_i=x_i/(d+1)$ for $i\le d$ and complete to sum one. Apply the theorem on the whole simplex to $w\mapsto\dist((d+1)(w_1,\ldots,w_d),K)$. This gives the distance on the original cube, with exactly $K$ as the affine preimage of validity.
+
+Here is the connection with the weight question in \cite{AKKNS,Decision,Dagstuhl}. The assertion
+\begin{equation}\label{eq:maxlaw}
+      \max_i L_i(h)\ge0\qquad(h\in\mathcal E_n)
+\end{equation}
+is equivalent to the existence of $w\in\Sigma_d$ with $\sum_i w_i L_i\ge0$ universally. Indeed, separate the convex image $(L_i(h))_i$ of the cone from the strictly negative orthant. The separating normal is nonnegative, can be normalized to sum one and gives the desired law. The reverse direction is immediate. Finite examples suffice to test \eqref{eq:maxlaw} by homogeneity and continuity.
+
+A form is \emph{balanced} if it vanishes on all modular vectors $h(J)=\sum_{i\in J}a_i$. The balance matrix for a list of forms has entries $L_i(r_{\{j\}})$ in the notation of Section~\ref{sec:basics}.
+
+\begin{corollary}\label{cor:weights}
+Every nonempty effectively closed convex subset of the simplex occurs as the full set of certifying weights in \eqref{eq:maxlaw} for integer forms, and only such sets occur for valid instances. Two forms can require a unique transcendental weight. Existence of a rational certifying weight, and likewise of a real algebraic one, is $\Sigma^0_2$-complete. Hardness persists with only two forms even under a promise of a unique real certificate. For classical entropy the forms can be individually balanced.
+\end{corollary}
+\begin{proof}
+Take $L_i=-F_i$ in \eqref{eq:metric}. Necessity follows from Theorem~\ref{thm:sections}. The two decision problems admit an existential guess of a rational or algebraic vector followed by the co-c.e.\ validity test, since the guessed numbers are computable and their simplex membership decidable.
+
+Use the singleton $\{(\lambda_j,1-\lambda_j)\}$ with \eqref{eq:liouville}. Its complement is effectively open uniformly in $j$. The number is rational if the enumeration is finite and transcendental otherwise. Indeed, after an increase at stage $s$, a truncation with denominator $Q=2^{(s+3)!}$ has positive error at most $2Q^{-(s+4)}$ if infinitely many increases follow. A fixed nonzero integer polynomial of degree $r$ takes absolute value at least $Q^{-r}$ at every such rational where it does not vanish. It has only finitely many roots and bounded derivative on the unit interval, so it cannot vanish at the limit. This proves both hardness statements.
+
+To balance the classical forms, introduce one new variable $T$ and replace every coordinate $h(J)$ on the original $n$ variables by
+\[
+            h(J)-\sum_{i\in J}H(i\mid[n]\setminus\{i\},T).
+\]
+This is the restriction of the tightening of the enlarged vector, obtained by subtracting each variable's entropy conditioned on all the others from every coordinate containing that variable. The tightening theorem of Mat\'u\v{s} and Csirmaz \cite[Thm.~1]{MatTight} shows that the result lies in $\CC_n$. The map kills every modular vector of the enlarged space. Conversely, giving $T$ the full original tuple leaves the original coordinates unchanged under this operation. The entire set of certifying weights is preserved.
+\end{proof}
+
+Individual balance in the last assertion differs from the group balance assumption of \cite[Def.~12 and Thm.~13]{Decision}. The example with two balanced rows has zero balance matrix. The validity of \eqref{eq:maxlaw} itself is co-c.e.-complete at sufficiently large fixed arity, by enumeration of strict violations and the single-row case of Theorem~\ref{thm:weak}. Thus it is many-one equivalent to ordinary weak validity despite the failure of rational certificates.

@@ -1,0 +1,43 @@
+\subsection{An explicit arity bound}\label{sec:interpreter}
+
+We now justify the bound in Theorem~\ref{thm:weak} by specifying $U$. A program is a list of triples $(o,u,v)$ of nonnegative integers. Execution starts at address one, addresses count triples from one, and address zero halts. Three counters $\mathsf X_0,\mathsf X_1,\mathsf X_2$ start at zero. For $i=0,1,2$ the instruction with opcode $o=i$ increments $\mathsf X_i$ and jumps to $u$. Opcode $3+i$ jumps to $v$ on zero and otherwise decrements $\mathsf X_i$ and jumps to $u$.
+
+Flatten the triples in order and encode the empty list by zero and a head $w$ with encoded tail $r$ by $2^w(2r+1)$. Interpret every positive integer as a list of fields, fetching triples as needed. A missing field or invalid opcode in a fetched triple causes an infinite loop. Unused data, including a partial final triple, are ignored. Let $U$ consist of the positive integers on which execution halts. This set is c.e.-complete. Indeed, the two stacks and one scratch counter of Section~\ref{sec:rules} simulate a Turing machine on blank tape with these three counters. An increment followed by a decrement implements a no-operation. The reduction produces complete triples with legal jumps.
+
+To recognize $(1,s,s^2)$ with $s\in U$ use thirteen counters
+\[
+ \mathsf{D,S,T},\qquad \mathsf{J,C,P,M,O,A,B},\qquad
+ \mathsf X_0,\mathsf X_1,\mathsf X_2 .
+\]
+The first three hold the input. Counter $\mathsf P$ holds the current address, and $\mathsf O,\mathsf A,\mathsf B$ receive its fields $o,u,v$. Each test consumes one unit on the positive branch, including a loop test. A requirement is one test with failure leading to the rejection loop. Clearing a counter takes one instruction, looping on the positive branch. Moving a counter into another takes two, a loop test and an increment. To copy a counter into an empty one, consume the source in a loop incrementing both the destination and scratch $\mathsf C$, then move $\mathsf C$ back to the source. This takes five instructions. Jumps are successor addresses and cost no extra instruction.
+
+\paragraph{Reading a field}
+Consume pairs of units from $\mathsf M$, incrementing the initially empty $\mathsf C$ for each pair. If the first test of a pair finds zero, increment the destination, move $\mathsf C$ to $\mathsf M$ and repeat. If the second finds zero, move $\mathsf C$ to $\mathsf M$ and finish. Thus an even value is halved and the final odd value $2r+1$ is replaced by $r$. A read adds $w$ to its destination and leaves the tail in $\mathsf M$. A read with $\mathsf M=0$ loops forever. Each read uses eight instructions, two tests, two increments and two moves.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.79\linewidth}r@{}}
+\toprule
+Interpreter block & Instructions\\
+\midrule
+Require $\mathsf D$ positive, then zero. Require $\mathsf S$ positive, then increment it to restore it. & 4\\
+\addlinespace
+Copy $\mathsf S$ to $\mathsf J$. For each unit consumed from $\mathsf J$, consume $\mathsf S$ in a loop requiring positive $\mathsf T$ and incrementing $\mathsf C$ per unit, then move $\mathsf C$ back to $\mathsf S$. Require zero $\mathsf T$. Increment $\mathsf P$. & 13\\
+\addlinespace
+Fetch. Test $\mathsf P$, halting on zero. Clear $\mathsf M$ and copy $\mathsf S$ into it. For each remaining unit consumed from $\mathsf P$, read three fields into the ignored $\mathsf J$. Then read into $\mathsf O,\mathsf A,\mathsf B$ in order. & $8+6\cdot8$\\
+\addlinespace
+Dispatch by six successive tests of $\mathsf O$. On the first zero take the corresponding one of six counter instructions above. Reject on six positive branches. & 12\\
+\addlinespace
+For a jump to $u$, clear $\mathsf B$ and move $\mathsf A$ to $\mathsf P$, returning to fetch. For $v$ interchange $\mathsf A,\mathsf B$. & 6\\
+\addlinespace
+Rejection loop, a no-operation with itself as successor. & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The entry has no incoming transition. The first two blocks check the input by consuming exactly $s^2$ units from $\mathsf T$ and retaining $s$ in $\mathsf S$. At address $j>0$, fetch skips $j-1$ triples and empties $\mathsf P$. A valid dispatch empties $\mathsf O$, and each jump empties both target counters. Thus the interpreter starts each fetch ready to decode again.
+
+There are $92\le100$ nonhalting instructions, so $p\le102$ including halt and $Y$, and $t\le200$ counting both branches. With $a=3$, $L=6$ and $b=13$, the count in Section~\ref{sec:compiler} gives
+\[
+    4+4p+20b+12(2t+48)=840+4p+24t\le6048 .
+\]

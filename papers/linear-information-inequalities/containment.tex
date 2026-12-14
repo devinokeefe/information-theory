@@ -1,0 +1,65 @@
+\section{Counting answers to conjunctive queries}\label{sec:bags}
+A Boolean conjunctive query consists of a conjunction of relation atoms with all variables existentially quantified. Its value under bag semantics counts the assignments with multiplicity. Over a finite domain, assign a weight to each relation tuple, multiply the weights of the atoms for each assignment, and sum over assignments. In \emph{bag-set} containment inputs use zero-one weights. In \emph{bag-bag} containment they use nonnegative integer weights. In both cases the question is whether the first query has value at most the second on every input. A query is $\alpha$-acyclic if it has a join tree, a tree on the atoms in which those containing each given variable form a connected subtree.
+
+Given Theorem~\ref{thm:weak}, the reduction of Abo Khamis, Kolaitis, Ngo and Suciu \cite[Thm.~3.2]{AKKNS} already gives bag-set hardness with an acyclic containing query. The reduction of Jayram, Kolaitis and Vee \cite[Thm.~1, with zero disequalities]{JKV} then gives general bag-bag hardness. We give a direct construction that yields the same pair of connected acyclic queries for both problems, together with a lower bound on the domain size needed for a twofold violation. It permits self-joins and requires no unions, comparisons or constants. For nearby restricted and extended classes see \cite{KLM,MO}.
+
+\subsection{A counting inequality for a single array}
+The entropy rearrangement and the use of laws with uniform marginals follow the method of Abo Khamis, Kolaitis, Ngo and Suciu \cite[extended version, \S\S4.2 and 5.1--5.3]{AKKNS}. Related marginal moments and a change of measure by a product of weights appear in Noel's recent draft on homomorphism densities \cite[\S\S5--6]{Noel}. We use a single array for all terms on both sides of an arbitrary linear inequality. For a nonnegative array $W$ on a finite product indexed by $[n]$, let $W_S(z)=\sum_{x:x_S=z}W(x)$ be its unnormalized marginal. For a list $\mathcal A$ of subsets of $[n]$ write
+\[
+             C_{\mathcal A}(W)=\sum_x W(x)\prod_{S\in\mathcal A} W_S(x_S).
+\]
+Products and sums over lists count occurrences with multiplicity. Empty products are one.
+
+\begin{proposition}\label{prop:count}
+For lists $\mathcal A,\mathcal B$ of nonempty subsets, with $m=|\mathcal B|$, the following are equivalent.
+\begin{enumerate}[(i)]
+\item $F(h)=\sum_{S\in\mathcal A} h(S)-\sum_{T\in\mathcal B}h(T)\ge0$ on $\CC_n$.
+\item For every finite nonnegative real array $W$,
+\begin{equation}\label{eq:count}
+ C_{\mathcal A}(W)^{m+1}\ \le\
+ C_{\mathcal B}(W)\prod_{S\in\mathcal A}\left(\sum_z W_S(z)^{m+1}\right).
+\end{equation}
+\item The inequality \eqref{eq:count} holds for all zero-one arrays.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose $W$ is nonzero. Take $X$ with probability proportional to the summand of $C_{\mathcal A}(W)$. For nonnegative weights $r$ positive on the support of a random variable $Y$, comparison with the normalized weights gives
+\[
+                 \log\sum_y r(y)\ge H(Y)+\E\log r(Y).
+\]
+Apply this to $C_{\mathcal B}(W)$ with $Y=X$. For each $T\in\mathcal B$ apply it also on the fibers of $X_T$, obtaining
+\[
+       \E\log W_T(X_T)\ge H(X\mid X_T)+\E\log W(X).
+\]
+For each remaining factor in \eqref{eq:count} take $Y=X_S$. The logarithm of the right side is consequently at least
+\begin{align*}
+ &H(X)+\sum_{T\in\mathcal B}H(X\mid X_T)+\sum_{S\in\mathcal A}H(X_S)\\
+ &\qquad +(m+1)\left(\E\log W(X)+\sum_{S\in\mathcal A}\E\log W_S(X_S)\right)
+     =(m+1)\log C_{\mathcal A}(W)+F(h_X),
+\end{align*}
+where $h_X$ is the entropy vector of $X$. This proves (i) implies (ii). The zero array is immediate, as is (ii) implies (iii).
+
+For the converse let $X$ be uniform on a support of size $N$, with every marginal uniform on its support of size $N_S$. For the indicator array of this support, $W_S=N/N_S$ on its support. Substitution shows that the ratio of the right side to the left side of \eqref{eq:count} is exactly $2^{F(h_X)}$. Such laws include all the binary linear witnesses in Theorem~\ref{thm:weak}.
+
+These distributions suffice to test every $F$ by a type-class argument (see also \cite[\S8.1]{Noel}). Approximate any finite law by a rational one and take a uniform word of length $b$ with the prescribed joint symbol counts, for $b$ running through multiples of the common denominator. Regard the $n$ coordinate words as the new variables. Each projection is uniform on its corresponding set of words with fixed counts, by transitivity of position permutations. For marginal frequencies $p_z$ this set has cardinality $b!/\prod_z(bp_z)!$, whose logarithm divided by $b$ tends to $-\sum_z p_z\log p_z$ by the factorial estimate $\ln b!=b\ln b-b+O(\log(b+1))$. Taking limits proves (i).
+\end{proof}
+
+\Needspace{10\baselineskip}
+\subsection{A pair of queries with shallow join trees}
+\begin{corollary}\label{cor:bags}
+For both bag-set and bag-bag semantics, containment of conjunctive queries is co-c.e.-complete. This holds already for pairs of connected Boolean $\alpha$-acyclic queries over a single relation of arity $6050$. They have equally many atoms, no repeated atom, no repeated argument within an atom and join trees of depth at most two. The same holds for nonnegative real tuple weights.
+\end{corollary}
+\begin{proof}
+Take $n=6048$ in Theorem~\ref{thm:weak}. Expand integer coefficients with their signs into the lists in Proposition~\ref{prop:count}, omitting empty sets. This is a computable reduction with no claim on the size of the lists. Take one relation $R(a,x_1,\ldots,x_n,f)$ with a common variable $a$ in all atoms and a fresh private variable $f$ in each atom. At fixed $a$, summing out $f$ gives $W(x)=\sum_f R(a,x,f)$. To realize $W_S$, reuse just the designated variables in positions $S$, filling all other positions with fresh private variables.
+
+The first query has $m+1$ groups of atoms, disjoint except for $a$. Each has a central atom on $x$ and a leaf on $x_S$ for each occurrence $S\in\mathcal A$, in the convention just given. For the second query use one such group with list $\mathcal B$. For each occurrence $S\in\mathcal A$ add a separate group of $m+1$ atoms sharing a new tuple on $S$. Distinct groups share only $a$. Thus the two counts conditional on $a$ are exactly the two sides of \eqref{eq:count}. Use the first central atom as root, attach one central atom of each other group to it and the rest of each group to its own center. In a group sharing a tuple any atom can serve as center. This gives the asserted join trees. Each query has $(m+1)(|\mathcal A|+1)$ atoms.
+
+Validity gives containment by summing over $a$. Conversely any zero-one counterexample in Proposition~\ref{prop:count} is realized using just one value of $a$ and one filler value. All alphabets embed in a common finite domain, with unused tuples assigned zero. This proves hardness simultaneously for the three input conventions. For the upper bounds enumerate finite counterexamples. Even for real weights a strict failure persists for nonnegative rational weights, by polynomial continuity at fixed domain size. For non-Boolean queries also enumerate the output tuple at which containment fails.
+\end{proof}
+
+\subsection{Size of a counterexample}
+The quantitative estimate in Proposition~\ref{prop:runtime} also survives the translation. For the hard family take $F=-P_k$ and write $d$ for the size of the database domain. When $k\in U$, condition on any anchor value with nonzero table. The calculation in Proposition~\ref{prop:count} bounds the log ratio of the first count to the second by
+\[
+                    P_k(h_X)\le H(X)/a_k\le n\log d/a_k .
+\]
+Thus the first count is at most $d^{n/a_k}$ times the second, also after summing over anchors since a zero table contributes zero to both counts. A counterexample by a factor of at least two exists by the integral bit entropies of the binary witness. Every such counterexample needs $d\ge2^{a_k/n}$, even with arbitrary nonnegative real tuple weights.

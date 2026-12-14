@@ -1,0 +1,54 @@
+\section{Introduction}
+Given integers $c_J$, one for each nonempty subset of $[n]=\{1,\ldots,n\}$, ask whether
+\[
+            \sum_{\varnothing\ne J\subseteq[n]} c_J H(X_J)\ \ge\ 0
+            \qquad\text{for every joint law of }X_1,\ldots,X_n.
+\]
+Here $X_J=(X_j)_{j\in J}$ and the alphabets are finite, with no prescribed bound on their sizes. This is the \emph{weak information inequality problem} \cite{AKKNS,Decision,Dagstuhl}. Equality is allowed. Clearing denominators gives the same problem for rational coefficients.
+
+A strict violation persists under small perturbations of a finite law. Thus one can search for a violation by enumerating rational tables. Is there also a search that terminates precisely on the valid inequalities? Theorem~\ref{thm:weak} gives a negative answer to this decidability question \cite[Problem~(8.1)]{Dagstuhl}. Even with the number of variables fixed at $6048$, there are three fixed integer linear forms $A,B,C$, all nonnegative on entropy vectors, such that validity of
+\[
+                            2kB\le k^2A+C
+\]
+is co-c.e.-complete with the positive integer $k$ as the only input. This means that invalidity is computably enumerable and every set with computably enumerable complement reduces to validity by a computable many-one reduction. The bound on the number of variables comes from an explicit interpreter in Section~\ref{sec:interpreter}. The argument leaves the case of four variables open.
+
+Earlier undecidability results concern implications with side conditions \cite{KY,Li} and recognition of points of the closed entropy cone \cite{Yashfe}. The strict-margin problem in the recent draft \cite{Mergen} asks for a positive lower bound proportional to joint entropy. Here a valid inequality can vanish at a law of positive entropy, and no side conditions are imposed.
+
+\subsection{From computations to inequalities}
+To see how to select an input, consider the vectors $g_s=(1,s,s^2)$ for the positive integers $s$ accepted by a fixed machine. The functional $\ell_k=(1-k^2,2k,-1)$ is positive on $g_s$ exactly at $s=k$, since
+\[
+                       \ell_k\cdot g_s=1-k^2+2ks-s^2=1-(s-k)^2 .
+\]
+If these vectors could be realized up to scaling as the outputs of three entropy forms, with all other outputs in their conic hull, this calculation would test acceptance by the failure of one inequality.
+
+Theorem~\ref{thm:machine} achieves a version with an error term. We encode the transitions by a finite list of recoveries and independence conditions. Their total defect is a nonnegative entropy form $\delta$. Every accepted input gives an exact realization with $\delta=0$. For an arbitrary law the output vector is within $D\delta$ in each coordinate of a single finite conic combination of accepted vectors. The constant $D$ depends only on the machine. This allows us to absorb the error into the two forms on the right of the inequality.
+
+The essential point is uniformity. On exact data a bounded nonnegative quantity at least doubles at each machine transition, so an infinite computation forces its initial value to vanish. For input $g$ let $|g|$ be the sum of its counters. At step $\ell$ the error is at most $E(|g|+\ell+1)\delta$ for a fixed $E$. Reading the run backwards weights this error by $2^{-\ell-1}$, for a total of at most $E(|g|+2)\delta$. A second recurrence sums over inputs with the total weight halving at each depth. This removes the dependence on $|g|$.
+
+For an accepted input the same doubling argument controls the size of a violation relative to joint entropy (Proposition~\ref{prop:runtime}). For fixed alphabets an exact algebraic test is available (Proposition~\ref{prop:finite}). Together with undecidability this rules out a computable alphabet bound even for finding an arbitrarily small violation.
+
+\subsection{From inequalities to counting}
+When a query counts assignments, containment asks whether its count is at most that of a second query on every database. We treat both set inputs and inputs with multiplicities. The decidability question goes back to Chaudhuri and Vardi \cite{CV}. The link to information inequalities for set inputs was established in \cite{AKKNS}, and the two input conventions reduce to each other \cite{JKV}.
+
+We prove an exact equivalence between a linear information inequality and a counting inequality in the marginals of one array (Proposition~\ref{prop:count}). In one direction we use a probability law obtained by weighting entries by a product of their marginals. For the converse it suffices to use zero-one arrays. Each side of the counting inequality is realized by a query whose atoms admit a join tree of depth at most two. The same pair of queries works for either input convention and even for nonnegative real weights (Corollary~\ref{cor:bags}).
+
+\subsection{Conventions}
+All logarithms have base two unless otherwise indicated. Write $H(Y)=-\sum_y p(y)\log p(y)$, with $0\log0=0$, and use juxtaposition for tuples. We use the chain rule and nonnegativity of
+\[
+ H(Y\mid Z)=H(YZ)-H(Z),\qquad
+ I(Y:V\mid Z)=H(Y\mid Z)-H(Y\mid VZ).
+\]
+Omitting $Z$ gives mutual information. In particular $H(Y\mid Z)=0$ means that $Z$ determines $Y$ almost surely, and $I(Y:V)=0$ means independence.
+
+One elementary estimate will account for the cost of successive recoveries. If $T$ is approximately determined by $S$ and $Y$ by $T$, then
+\[
+    H(Y\mid S)\le H(T\mid S)+H(Y\mid S,T)\le H(T\mid S)+H(Y\mid T).
+\]
+Thus the errors add. The same argument works with additional information in every conditioning tuple.
+
+Write $h_X(J)=H(X_J)$ and put $h_X(\varnothing)=0$. The closed entropy cone $\CC_n$ is the closed conic hull of the vectors $h_X$. A homogeneous linear inequality holds on $\CC_n$ exactly when it holds on all finite laws. Every point of $\CC_n$ is a limit of positive scalar multiples of single entropy vectors. Indeed, approximate the coefficients of a finite conic combination by nonnegative rationals and clear denominators. Independent products taken coordinatewise add entropy vectors, so the resulting integer sum is itself an entropy vector.
+
+\paragraph{Methodology and data availability}
+The supplement checks the interpreter, finite instances of the simulation and query construction, and selected numerical bounds. The proofs are independent of the computations. No external data are needed.
+
+OpenAI Codex and parallel AI agents were used to develop and check the arguments, survey the literature, write the programs and draft the manuscript. These internal checks provide neither independent human review nor formal verification.

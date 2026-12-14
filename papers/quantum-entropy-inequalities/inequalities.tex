@@ -1,0 +1,471 @@
+\section{Eight systems and polynomial inequalities}\label{sec:eight}
+
+For four labels we can do better than the general retraction. With only two systems per label we can test enough of the marginals to transfer an infinite family of classical inequalities. Sequential tests can leave a vector close to the source while destroying an earlier bound on a reduced density. We therefore use different approximations to the same vector on the two sides of an inner product.
+
+\subsection{A classical inequality and its proof}
+For four variables $A,B,C,D$ put
+\begin{align*}
+ x_E&=I(A:B\mid E),\qquad
+ p_E=I(A:E\mid B)+I(B:E\mid A)\qquad (E=C,D),\\
+ \mathcal I&=I(A:B)-x_C-x_D-I(C:D),\qquad
+ \mathcal L=p_C+p_D .
+\end{align*}
+Thus $\mathcal I$ measures violation of the Ingleton inequality. For integers $s\ge1$ let
+\[
+                a_s=2^s-1,\qquad b_s=(s-2)2^{s-1}+1 .
+\]
+We use a consequence of the exponential family of Dougherty, Freiling and Zeger \cite[Thm.~10]{DFZ}. Adding the two orders of $C,D$ and dropping $-I(C:D)$ from the right side gives
+\begin{equation}\label{eq:DFZ}
+                   a_s\mathcal I\le I(A:B)+b_s\mathcal L .
+\end{equation}
+See also \cite{MR,Csirmaz} on the stability estimate it implies. We give a proof to identify the role of the four error terms.
+
+The case $s=1$ is immediate. Draw $R$ as a copy of $C$ given $AB$, independent of $CD$ given $AB$. Write a subscript $|R$ on a whole expression to condition every term on $R$. Then
+\[
+               \mathcal L_{|R}\le\mathcal L,\qquad
+               \mathcal I_{|R}\ge\mathcal I-p_C .
+\]
+For the first assertion, $I(A:E\mid BR)=I(A:E\mid B)-I(R:E\mid B)$ by copy independence, and likewise with $A,B$ interchanged. For the second, use
+\begin{align*}
+ \mathcal I={}&H(A\mid B)-I(A:C\mid B)-I(A:D\mid B)\\
+              &{}-H(A\mid CD)-I(C:D\mid A).
+\end{align*}
+Conditioning reduces the first term by $I(A:C\mid B)$. The next three terms can only help. The increase in $I(C:D\mid A)$ is at most
+\[
+ I(C:R\mid AD)\le I(CD:R\mid A)\le I(B:R\mid A)=I(B:C\mid A).
+\]
+This proves both assertions.
+
+Apply \eqref{eq:DFZ} at index $s$ conditionally on $R$ and average. We obtain
+$a_s\mathcal I\le x_C+a_s p_C+b_s\mathcal L$.
+Repeat with $C,D$ exchanged and add. As $x_C+x_D\le I(A:B)-\mathcal I$, the resulting coefficients are $2a_s+1$ and $a_s+2b_s$, precisely $a_{s+1},b_{s+1}$. This proves \eqref{eq:DFZ}.
+
+\subsection{Statement of the quantum inequalities}
+Consider an arbitrary state on
+\[
+                        A_1,A_2,B_1,B_2,C_1,C_2,D_1,D_2 .
+\]
+Write $A_*=A_1A_2$ and likewise for the other letters. Put
+\[
+ X_i=A_iB_i,\qquad X=X_1X_2,\qquad P=C_1D_1,\qquad Q=C_2D_2,\qquad
+ U=X_1C_*,\quad V=X_2D_* .
+\]
+We use $\gamma(Y:Y'\mid Z:Z')=I(YZ:Y'Z')-I(Z:Z')$, the two-laboratory instance of \eqref{eq:gamma}. Define
+\begin{align}
+ \epsilon_C&=\gamma(C_1:C_2\mid X_1D_1:X_2D_2),\notag\\
+ \epsilon_D&=\gamma(D_1:D_2\mid X_1C_1:X_2C_2),\notag\\
+ \epsilon&=\epsilon_C+\epsilon_D+I(C_*:D_*)+\gamma(X_1:X_2\mid P:Q)\label{eq:costeight}\\
+ &\quad+I(C_2:X_2D_2\mid X_1 C_1)+I(D_1:X_1C_*\mid X_2 D_2).\notag
+\end{align}
+For $J=A,B,C,D$ let $w_J=S(J_*)+\epsilon$ and
+$\Lambda=\sum_{J,i}(w_J-S(J_i))$, summing over the eight systems. Set
+\begin{align*}
+  a&=S(A_*), & b&=S(B_*), & e&=S(C_*D_*), & r&=S(X),\\
+  u&=S(U)-\epsilon, & v&=S(V)-\epsilon, &
+  s_{AC}&=S(A_1C_1),& s_{BC}&=S(B_1C_2),\\
+  s_{AD}&=S(A_2D_1), &s_{BD}&=S(B_2D_2).
+\end{align*}
+The four quantities $s_{IJ}$ involve disjoint pairs. Define
+\begin{align}
+ G&=r+s_{AC}+s_{BC}+s_{AD}+s_{BD}-a-b-e-u-v+13\Lambda,\notag\\
+ Z&=2G+2r-a-b+2\Lambda .\label{eq:forms8}
+\end{align}
+
+\begin{theorem}\label{thm:q8}
+Every state on the eight systems satisfies $Z\ge0$ and
+\begin{equation}\label{eq:eight}
+                      a_s G+b_s Z+w_A\ge0\qquad(s=1,2,\ldots).
+\end{equation}
+The law $3G+Z+w_A\ge0$ is not basic. The image of $\QQ_8$ under $(G,Z)$ is not closed. For $n\ge8$, $\QQ_n$ has a nonsemialgebraic three-dimensional linear section. The same holds for $\PP_n$ when $n\ge9$.
+\end{theorem}
+
+The laws are unbalanced. For example, give one fair bit only to $A_1$ and keep the other systems trivial. Then $\epsilon=0$, $\Lambda=1$ and $(G,Z,w_A)=(13,29,1)$, so every law in \eqref{eq:eight} has strictly positive slack on this modular vector.
+
+The proof has two parts. First we construct a classical distribution for which $-\mathcal I$, $\mathcal L$ and $I(A:B)$ are bounded above, to the required precision, by $G,Z,w_A$, respectively. Then we give diagonal examples for which $-G/Z$ is arbitrarily large. The exponential dependence on $s$ in \eqref{eq:eight} will put a strong restriction on how this ratio can grow.
+
+\subsection{Two marginal bounds on the same vector}
+We first explain the choice of $\epsilon$. We claim
+\begin{equation}\label{eq:eightcost}
+       \EE(U:V)\le\epsilon,\qquad \EE(J_1:J_2)\le\epsilon
+                           \quad(J=A,B,C,D).
+\end{equation}
+Indeed Theorem~\ref{thm:cost} bounds the last two pair costs by $\epsilon_C,\epsilon_D$. Taking a product of their two separable comparators gives
+$\EE(P:Q)\le\epsilon_C+\epsilon_D+I(C_*:D_*)$.
+The relative entropy to a product is the sum of the marginal relative entropies plus the mutual information, on every tensor power. Next adjoin $X_1,X_2$ to the two laboratories. By \eqref{eq:split} the increase is at most $\gamma(X_1:X_2\mid P:Q)$. Discard $D_1,C_2$, leaving $X_1C_1:X_2D_2$. Adjoin $C_2$ on the first side and then $D_1$ on the second, paying at most the last two conditional mutual informations in \eqref{eq:costeight}, again by \eqref{eq:split}. Each step compares entanglement values on two marginals of the fixed state. There is no assertion of a recovery channel for a discarded system. This proves the first bound, which also implies both remaining pair bounds by local discards. In particular all terms of $\Lambda$ are nonnegative by the separable order bound following \eqref{eq:budgets}.
+
+Fix the state and use the tensor powers and a purification vector $\psi$ as in Section~\ref{sec:transfer}. We need a vector $\psi_0$ within $o(1)$ of $\psi$ such that its unnormalized reduced densities satisfy
+\begin{equation}\label{eq:simul}
+       (\rho_0)_{XC_*}\sr 2^{-nu} I,\qquad
+       (\rho_0)_{XD_*}\sr 2^{-nv} I .
+\end{equation}
+These two marginal tests overlap on $X$. We make no general assumption of simultaneous spectral smoothing.
+
+Choose a separable comparator $\sigma$ across $U:V$ as in Lemma~\ref{lem:typical}(ii) with rate $S(UV)+\epsilon$. Let $J_0$ be its high-success projection, $P_0$ the true typical projection on $UV$, and $H=H_U\otimes H_V$ the cutoffs of its two comparator marginals from part (iii) of that lemma. Put $\psi_0=H J_0 P_0\psi$. Then
+\[
+  (\rho_0)_{UV}\sr 2^{-nS(UV)}H J_0 H
+                        \sr 2^{n\epsilon} H\sigma H.
+\]
+The crucial step is to trace the separable operator before using the order bound. Write $H\sigma H=\sum_j R_j\otimes S_j$ with positive factors on $U,V$. Since $\Tr_{D_*}S_j\ps(\Tr S_j)I_{X_2}$,
+\[
+ \Tr_{D_*}(H\sigma H)\ps
+       \Big(\sum_j (\Tr S_j)R_j\Big)\otimes I_{X_2}
+       \ps (H_U\sigma_U H_U)\otimes I_{X_2}
+       \sr 2^{-nS(U)}I.
+\]
+Tracing $C_*$ instead gives the other estimate in \eqref{eq:simul}. In this way a bound on the entanglement across one cut supplies both density bounds.
+
+\subsection{The two sides of the inner product}
+For each letter $J$ take a frame from Lemma~\ref{lem:empirical} for its two systems at rate $w_J$. In this section write $V_J,T_J^{\rm fr}$ for the maps $\overline V,\overline T$ of that lemma, without rescaling. The numbers of columns are $2^{nw_J+o(n)}$. Denote the factors of a column by $A_1(i),A_2(i)$ and similarly, with indices $i,j,k,l$ for $A,B,C,D$ respectively. Put
+\[
+       \Delta_J=\max_{t=1,2}(w_J-S(J_t)),\qquad
+       \Delta=\sum_{J=A,B,C,D}\Delta_J\le\Lambda .
+\]
+The frame made of either individual factor, and the full frame of that letter, have squared norm $\sr 2^{n\Delta_J}$ by \eqref{eq:rawlab} and the column appending argument.
+
+Write $P_Y$ for a true spectral typical projection of $Y$. On the right take
+\[
+       x=(T_C^{\rm fr}\otimes T_D^{\rm fr})P_{C_*D_*}\psi,\qquad W=V_C\otimes V_D.
+\]
+The $X$ input is kept coherent. We have $\norm x\le1$, $Wx=\psi+o(1)$ in norm and
+$\norm{\bra{k,l}x}^2\sr 2^{-ne}$ for each pair, by compressing the true marginal and using \eqref{eq:rawinverse}.
+
+On the left apply $P_X$ to $\psi_0$. Cut the $A_*,B_*$ marginals of the \emph{resulting vector}, which can be subnormalized, using projections $H_A,H_B$ that discard eigenvalues above $2^{-n(a-2\zeta_n)}$ and $2^{-n(b-2\zeta_n)}$, respectively. Here $\zeta_n\downarrow0$ is a typical width as in Lemma~\ref{lem:typical}, with $n\zeta_n\to\infty$. For example, the discarded $A_*$ space has rank at most $2^{n(a-2\zeta_n)}$. Its mass on the original source is at most the atypical mass plus $2^{-n\zeta_n}$. Thus both cutoffs have high success. They commute, and each preserves the other's marginal upper bound, since a contraction on a traced-out register can only decrease a partial trace. Put
+\[
+         L_0=V_A^*\otimes V_B^*,\qquad
+         T=(T_A^{\rm fr}\otimes T_B^{\rm fr})H_AH_B P_X,\qquad
+         \phi=T\psi_0 ,
+\]
+where the superscript $\rm fr$ denotes the frame inverses, to distinguish them from subsystems and entropy expressions. Then $\norm\phi\le1$ and
+\[
+ L_0^*\phi=(V_A T_A^{\rm fr}\otimes V_B T_B^{\rm fr})H_AH_BP_X\psi_0=\psi+o(1).
+\]
+Indeed the two products in parentheses are contractions with high success. The squared norms on any single index $i$ or $j$ are bounded by $2^{-na+o(n)}$ or $2^{-nb+o(n)}$ respectively. These two bounds use the current marginal cutoffs.
+
+Let $\Pi$ be the projection onto the range of $T$ on the two index spaces, and put $p_{ij}=\bra{i,j}\Pi\ket{i,j}$. Then
+\[
+   0\le p_{ij}\le1,\qquad
+   \sum_{ij}p_{ij}\le\rank P_X\sr 2^{nr},\qquad
+   \norm{\bra{i,j}T}^2\le p_{ij}.
+\]
+The last inequality uses $T=\Pi T$ and $\norm T\le1$. Applying this row on $X$ to \eqref{eq:simul} gives, for the unnormalized vector $\phi_{ij}=\bra{i,j}\phi$,
+\begin{equation}\label{eq:rowcap}
+      (\rho^{ij})_{C_*}\sr p_{ij} 2^{-nu} I,\qquad
+      (\rho^{ij})_{D_*}\sr p_{ij} 2^{-nv} I .
+\end{equation}
+
+Define $Q_C=P_{A_1 C_1}P_{B_1 C_2}$ and $Q_D=P_{A_2 D_1}P_{B_2 D_2}$. These four projections act on disjoint systems. We obtain
+\begin{equation}\label{eq:amplitude}
+       \ip{\phi}{L_0 Q_C Q_D W x}=1+o(1)
+\end{equation}
+by pairing $L_0^*\phi$ with $Q_C Q_D W x$. All approximations so far in this inner product are between vectors converging to the source, with only contractions between them.
+
+\subsection{Truncating the four pair tests}
+For the pair $AC$ form matrices from the first input system of $A$ to the first output system of $C$,
+\[
+       G_{ik}=(\bra{A_1(i)}\otimes I)P_{A_1C_1}
+                        (I\otimes\ket{C_1(k)}),\qquad
+       t^{AC}_{ik}=\Tr G_{ik}^*G_{ik}.
+\]
+Use $H_{jk}$ for the pair $B_1,C_2$ and $\widehat G_{il},\widehat H_{jl}$ for $A_2,D_1$ and $B_2,D_2$. Denote their squared Hilbert--Schmidt norms by $t^{BC}_{jk},t^{AD}_{il},t^{BD}_{jl}$ respectively. For the first family,
+\begin{align}
+    \sum_{ik} t^{AC}_{ik} &\sr 2^{n(s_{AC}+\Delta_A+\Delta_C)},\notag\\
+    \sum_k G_{ik}G_{ik}^* &\sr 2^{n\Delta_C} I,\qquad
+    \sum_i G_{ik}^*G_{ik}\sr 2^{n\Delta_A} I. \label{eq:matrixcaps}
+\end{align}
+For the first inequality multiply the projector on the output and input sides by the respective individual frame maps. The squared Hilbert--Schmidt norm is bounded by its rank times the two squared frame norms. For the two other bounds keep one column vector fixed, of norm at most one, and use the operator norm bound of the other frame. The other three families satisfy the same estimates with their corresponding letters.
+
+Arrange the blocks in rows
+\[
+ M_{ij}=[G_{ik}\otimes H_{jk}]_k,\qquad
+ N_{ij}=[\widehat G_{il}\otimes\widehat H_{jl}]_l .
+\]
+Thus $M_{ij}$ acts from the $k$ index and $X_1$ to $C_*$, and $N_{ij}$ from the $l$ index and $X_2$ to $D_*$. For $x_{kl}=\bra{k,l}x$, the scalar in \eqref{eq:amplitude} is
+\[
+ \sum_{i,j,k,l}\ip{\phi_{ij}}{
+   (G_{ik}\otimes H_{jk}\otimes\widehat G_{il}\otimes\widehat H_{jl})x_{kl}}.
+\]
+Apart from the common purifying reference, $x_{kl}$ lives on $X_1X_2$ and $\phi_{ij}$ on $C_*D_*$. Grouping the inputs as $(k,X_1),(l,X_2)$ makes $L_0 Q_C Q_D W$ the stack of $M_{ij}\otimes N_{ij}$, with output indices $i,j$. Its squared norm is $\sr 2^{n\Delta}$ by the four frame bounds. We also have
+\begin{equation}\label{eq:stack}
+   \sum_{ij} N_{ij}^*N_{ij}\sr 2^{n(\Delta_A+\Delta_B+\Delta_D)}I .
+\end{equation}
+Indeed the stack of the $N_{ij}$ is obtained by applying $V_D$ on the $l$ index, then $Q_D$, then the adjoints of the two individual frames on $A_2,B_2$.
+
+Fix $\theta>\Delta/2$ and $\tau=2^{-n\theta}$. In every $G_{ik},H_{jk}$ retain just singular values at least $\tau$. In the two hatted families use threshold $\tau^2$. Use primes for the resulting blocks and rows. We claim that replacing the stack by the stack of $M'_{ij}\otimes N'_{ij}$ changes it in operator norm by $o(1)$.
+
+First, for each $i,j$ we have
+\begin{equation}\label{eq:rowerror}
+     \norm{M_{ij}-M'_{ij}}^2\sr\tau^2 2^{n\Delta_C},
+       \qquad \norm{N_{ij}-N'_{ij}}^2\sr\tau^4 2^{n\Delta_D}.
+\end{equation}
+For the first change to the $M$ row, its squared error is the norm of
+\[
+    \sum_k (G_{ik}-G'_{ik})(G_{ik}-G'_{ik})^*\otimes H_{jk}H_{jk}^*
+        \ps \tau^2 I\otimes\sum_k H_{jk}H_{jk}^* .
+\]
+For the second change use $G'_{ik}(G'_{ik})^*\ps G_{ik}G_{ik}^*$, and then the triangle inequality. The proof for $N$ is identical at threshold $\tau^2$.
+
+To use these estimates for the whole stack, a sum over the flags is needed. The estimate for the unmodified $N$ family is \eqref{eq:stack}. For the modified $M$ family we prove
+\begin{equation}\label{eq:stackprime}
+       \sum_{ij} (M'_{ij})^*M'_{ij}\sr
+           \tau^{-2} 2^{n(\Delta_A+\Delta_B+\Delta_C)}I.
+\end{equation}
+Let $R_{ik}$ project onto the range of $G'_{ik}$. Then
+$\sum_k R_{ik}\ps\tau^{-2}\sum_k G_{ik}G_{ik}^*\sr\tau^{-2}2^{n\Delta_C} I$.
+For block inputs $\xi=(\xi_k)_k$,
+\[
+ \norm{M'_{ij}\xi}^2\le
+     \norm{\sum_k R_{ik}}\,\sum_k\norm{(G'_{ik}\otimes H'_{jk})\xi_k}^2,
+\]
+by applying the row of projections $[R_{ik}\otimes I]_k$ to the list of outputs. Now sum over $i,j$. For each $k$ the two sums of positive matrices factor, and
+$\sum_i(G'_{ik})^*G'_{ik}\ps\sum_i G_{ik}^*G_{ik}$, with the analogous bound for the $H$ family. Equation \eqref{eq:matrixcaps} proves \eqref{eq:stackprime}.
+
+For a stack of operators $D_{ij}\otimes B_{ij}$, its squared norm is at most
+$\max_{ij}\norm{D_{ij}}^2\,\norm{\sum_{ij}B_{ij}^*B_{ij}}$.
+Thus replacing $M$ first costs squared norm $\sr\tau^2 2^{n\Delta}$ by \eqref{eq:rowerror} and \eqref{eq:stack}. Replacing $N$ next costs squared norm $\sr\tau^4\tau^{-2}2^{n\Delta}$ by \eqref{eq:stackprime}. Both decay exponentially. This explains the use of different thresholds. We did not assume that truncation within individual blocks can only decrease the norm of their stack.
+
+\subsection{Packing a classical distribution}
+Call $i,j,k,l$ admissible if $p_{ij}>0$ and all four truncated blocks at these indices are nonzero. For any $\eta>\Delta$ and all sufficiently large $n$ on our sequence we claim there is a probability distribution $q$ supported on admissible quadruples with marginals satisfying
+\begin{align}
+  q_i&\le 2^{-n(a-\eta)},\qquad q_j\le 2^{-n(b-\eta)},\qquad
+   q_{kl}\le 2^{-n(e-\eta)},\notag\\
+  q_{ijk}&\le p_{ij}t^{AC}_{ik}t^{BC}_{jk}\,2^{-n(u-4\theta-\eta)},\qquad
+  q_{ijl}\le p_{ij}t^{AD}_{il}t^{BD}_{jl}\,2^{-n(v-8\theta-\eta)} .
+ \label{eq:capacities8}
+\end{align}
+For instance, the cap on $ijk$ is the density bound $p_{ij}2^{-nu}$ from \eqref{eq:rowcap} times the rank bound $\tau^{-4}t^{AC}_{ik}t^{BC}_{jk}$ for the truncated block, with a margin $2^{n\eta}$. This is why the diagonal $p_{ij}$ of a projection, of total mass $\rank T$, occurs in the caps.
+
+If the claim fails, the greedy procedure used for \eqref{eq:packing} gives a cover of all admissible tuples by saturated atoms. For each of the five marginal types the sum of the caps of its saturated atoms is at most one. We will then modify the two vectors in \eqref{eq:amplitude} by projections.
+
+On the right delete every saturated $kl$ component of $x$. On the left delete saturated $i$ and $j$ components of $\phi$. The previously proved index bounds show that each deletion costs squared norm $\sr 2^{-n\eta}$. For fixed $i,j$ remove on $C_*$ the span of the ranges of $G'_{ik}\otimes H'_{jk}$ over saturated $ijk$. Its dimension is at most
+\[
+                    \tau^{-4}\sum_{k:\,ijk\ {\rm saturated}}t^{AC}_{ik}t^{BC}_{jk}
+\]
+since $\rank G'_{ik}\le t^{AC}_{ik}/\tau^2$ and likewise for $H'_{jk}$. By \eqref{eq:rowcap} this costs squared norm at most
+$2^{o(n)}2^{-n\eta}$ times the sum of the corresponding caps. For $ijl$ use the same argument on $D_*$ with $\tau^{-8}$. The two range projections operate on disjoint systems conditional on the same orthogonal indices $i,j$. They commute with one another and with the individual index deletions. Thus the total squared norm lost on either side is $\sr 2^{-n\eta}$.
+
+The truncated stack has squared norm $\sr 2^{n\Delta}$, so the change in the inner product from the deletions is at most $2^{-n(\eta-\Delta)/2+o(n)}$. The inner product still tends to one. But all its terms now vanish. For an inadmissible tuple either the left row was already zero or a truncated block is zero. For an admissible tuple one of the deletions kills the contribution, regardless of its input on $X$. This proves \eqref{eq:capacities8}.
+
+\subsection{Entropy accounting}
+Write $g$ for the entropy vector of $i,j,k,l$ under $q$, in units of $n$ bits, with the four indices labeled $A,B,C,D$. Put
+\[
+ p=\tfrac1n\E_q[-\log p_{ij}]\ge0,\qquad
+ W_{AC}=\tfrac1n\E_q[\log t^{AC}_{ik}]
+\]
+and use the corresponding definitions for the other pairs. From \eqref{eq:capacities8}, the column counts and \eqref{eq:matrixcaps},
+\begin{align*}
+   g(A)&\ge a-\eta,\qquad g(B)\ge b-\eta,\qquad
+          g(CD)\ge e-\eta,\qquad g(A)\le w_A+o(1),\\
+   g(AB)&\le r+p+o(1),\\
+   g(AC)&\le s_{AC}+\Delta_A+\Delta_C-W_{AC}+o(1),\\
+   g(ABC)&\ge u+p-W_{AC}-W_{BC}-4\theta-\eta,\\
+   g(ABD)&\ge v+p-W_{AD}-W_{BD}-8\theta-\eta .
+\end{align*}
+The cross-pair bound holds for all four pairs. For the upper bounds compare each marginal with the corresponding weights normalized to sum one, and use nonnegativity of relative entropy.
+
+The accounting has two cancellations. Abbreviate $g(A)$ to $A$ and so on inside the next display. Then
+\begin{align*}
+ -\mathcal I(g)&=AB+AC+BC+AD+BD-A-B-CD-ABC-ABD,\\
+ \mathcal L(g)&=-2\mathcal I(g)+2AB-A-B\\
+ &\hspace{1.1cm}{}-(AC+AD-A-CD)-(BC+BD-B-CD).
+\end{align*}
+The two subtracted parentheses are nonnegative, by classical monotonicity and strong subadditivity. In the first line every $W$ term cancels and the coefficient of $p$ is $-1$. Thus
+\[
+  -\mathcal I(g)\le G-13\Lambda-p+2\Delta+12\theta+5\eta+o(1).
+\]
+In the second line the two copies of $-p$ now cancel the error $2p$ in the upper bound on $2g(AB)$. It follows that
+\[
+ \mathcal L(g)\le 2G+2r-a-b-26\Lambda+4\Delta+24\theta+12\eta+o(1).
+\]
+Fix $s$ and use these estimates in \eqref{eq:DFZ}, with $I_g(A:B)\le g(A)$. First send $n$ to infinity, then decrease $\theta$ to $\Delta/2$ and $\eta$ to $\Delta$. The errors in the two bounds are at most $13\Lambda$ and $28\Lambda$ respectively, since $\Delta\le\Lambda$. This proves \eqref{eq:eight} and, from $\mathcal L(g)\ge0$, also $Z\ge0$. The estimates are linear and therefore hold on the closed cone.
+
+\subsection{The face where the correction vanishes}\label{sec:zero8}
+Repeat a four-letter set function on the eight systems by evaluating each subset at the set of distinct letters represented there. On a repetition, direct substitution gives
+\begin{align}
+ \epsilon&=H(C\mid ABD)+H(D\mid ABC)+I(C:D)+H(AB\mid CD),\notag\\
+ \Lambda&=8\epsilon,\qquad G=-\mathcal I+106\epsilon,\qquad
+ Z=2G+H(A\mid B)+H(B\mid A)+16\epsilon .\label{eq:repetition8}
+\end{align}
+Here the expressions denote linear combinations of four-letter coordinates. The last two conditional mutual informations of \eqref{eq:costeight} vanish by repetition.
+
+For a precise comparison, put $M_E=x_E+p_E-\mathcal I$ for $E=C,D$. For classical entropy vectors, $M_C\ge0$ and $M_D\ge0$ are the two orientations of the Zhang--Yeung inequality obtained by interchanging $C$ and $D$ \cite[Thm.~3]{DFZ}. Peng's twelve-system law \cite[Thm.~15]{Peng} restricts to $M_C$. Adding the two orientations gives
+$M_C+M_D=I(A:B)-I(C:D)+\mathcal L-3\mathcal I$,
+which implies \eqref{eq:DFZ} at $s=2$ for classical variables. On repetitions, substitution from \eqref{eq:repetition8} and the identity for $\mathcal L$ above gives
+\[
+\begin{aligned}
+ 3G+Z+w_A={}&M_C+M_D+I(C:D)+H(A\mid B)+547\epsilon\\
+             &+\sum_{J=A,B}\big(I(C:D\mid J)+H(J\mid CD)\big).
+\end{aligned}
+\]
+All terms added to $M_C+M_D$ are nonnegative on monotone submodular functions. On the opening table, $M_C=M_D=-1$ and the only nonzero extra term is $H(A\mid B)=1$. The point of Theorem~\ref{thm:q8} is that the left side is nonnegative on arbitrary eight-system states, without identifying any registers.
+
+\begin{proposition}\label{prop:face8}
+The equation $\Lambda=0$ exposes a nine-dimensional face of $\QQ_8$ by basic inequalities alone. In both $\BB_8$ and $\QQ_8$, its solutions are precisely the repetitions in the respective cone for which $CD$, all triples and the full set have the common value $H(C)+H(D)$.
+\end{proposition}
+\begin{proof}
+Put $L_i=X_iC_iD_i$. For $J=X,C,D$, let $Y_i=L_i\setminus J_i$. With $\{i,j\}=\{1,2\}$, for any single register $a$ in $J_i$ and its partner $a'$ in $J_j$ we have
+\[
+ \epsilon\ge I(L_i:L_j)-I(Y_i:Y_j)
+       \ge I(J_i:L_j\mid Y_i)\ge I(a:a'\mid Y_i).
+\]
+The first difference is one of the three $\gamma$ terms. Writing $s_a=S(a\mid a')$, we have
+\[
+  2s_a+I(a:a'\mid Y_i)
+    =\big(s_a+S(a\mid Y_i)\big)+\big(s_a-S(a\mid Y_i a')\big)\ge0
+\]
+by weak monotonicity and strong subadditivity. Thus $\Lambda=\sum_a s_a+8\epsilon\ge4\epsilon\ge0$ already on $\BB_8$. At zero all $s_a$ and $\epsilon$ vanish.
+
+Now $S(J_i\mid J_j)\le\sum_{a\in J_i}s_a=0$. The vanishing of $I(J_i:L_j\mid Y_i)$ gives
+\[
+ S(J_i\mid Y_i L_j)=S(J_i\mid Y_i)\ge -S(J_i\mid J_j)\ge0.
+\]
+Every increment on the left is at most zero since the partner is present. Adding any $a$ last shows that its entropy conditioned on all other systems vanishes. Thus the table is monotone, and adding a duplicate costs zero by strong subadditivity. It is a repetition. Each of the four terms of $\epsilon$ in \eqref{eq:repetition8} is now nonnegative, giving the asserted equalities. The converse follows from the same formula.
+
+Only the four singletons and the five pairs other than $CD$ remain free. To see that they span nine dimensions, let $(C,D)$ be a fair bit and zero, zero and a fair bit, or two independent fair bits. For each choice take $E=C\oplus D$ and use $(A,B)=(E,0),(0,E),(E,E)$ in turn. The nine entropy rows in the order $A,B,C,D,AB,AC,AD,BC,BD$ have determinant $-1$. Their repetitions are diagonal examples.
+\end{proof}
+
+\subsection{A three-dimensional section}\label{sec:section8}
+Inside the linear span of this face take the subspace $\mathcal V$ of repetitions given by
+\begin{equation}\label{eq:section8}
+\begin{array}{c|cccc}
+\text{Letters}& A\ \text{or}\ B & C\ \text{or}\ D
+       &\text{pair other than }CD & CD,\ \text{triple or full set}\\ \midrule
+\text{Value}& z & (z+x+2y)/2 & z+x+y & z+x+2y
+\end{array}
+\end{equation}
+with empty value zero. Here $x=I(C:D\mid A)$ and $y=H(CD)-H(AB)$. In these coordinates
+\begin{equation}\label{eq:simple8}
+           (G,Z,w_A)=(2x-y,6x,z).
+\end{equation}
+The opening table is $(x,y,z)=(0,1,2)$. It is monotone and submodular. The increments in any order of distinct letters are two, one or two, zero or one, and zero, and adding an existing letter costs zero. Thus the table belongs to $\BB_8$. Its value in \eqref{eq:eight} for $s=2$ is $-1$.
+
+The next result concerns a section, so all the coordinates outside the three parameters in \eqref{eq:section8} are prescribed. Three is the least possible dimension for a nonsemialgebraic closed convex cone, since every closed convex cone in the plane is polyhedral.
+
+\begin{proposition}\label{prop:section8}
+The section $\QQ_8\cap\mathcal V$ is not definable in any polynomially bounded expansion of the ordered real field. The same holds for the face in Proposition~\ref{prop:face8}. Each law of \eqref{eq:eight} with $s\ge3$ is irredundant relative to all the others, $Z\ge0$ and the basic inequalities, even on $\mathcal V$.
+\end{proposition}
+
+\paragraph{The basic section}
+In the coordinates $(x,y,z)$ consider
+\[
+ P=(0,1,2),\qquad Q=(0,0,1),\qquad U=(1,0,1),\qquad T=(1,2,3).
+\]
+The first is the opening table. The other three are classical. For $Q$ take $A=B=(C,D)$ with $C,D$ independent fair bits and divide entropies by two. For $U$ take independent uniform $C,D$ in $\mathbb F_3$ and $A=C+D,B=C-D$, in units of $\log 3$. For $T$ take independent uniform four-bit strings $C,D$ and
+\[
+ A=(C_1,D_1,C_3\oplus D_3),\qquad B=(C_2,D_2,C_4\oplus D_4),
+\]
+where indices here denote individual bits. Each cross pair and $AB$ have entropy six, and every triple recovers all eight bits.
+
+These four points generate $\BB_8\cap\mathcal V$. Indeed $x,y\ge0$ by strong subadditivity and monotonicity on the face. Also $z-x-y=I(A:B)$ and $z+x-2y=2I(A:B\mid C)$. Hence the following expressions have nonnegative coefficients in their respective ranges,
+\[
+ (x,y,z)=
+ \begin{cases}
+ (x-y/2)U+(y/2)T+(z-x-y)Q,& y\le2x,\\
+ xT+(y-2x)P+(z+x-2y)Q,& y\ge2x .
+ \end{cases}
+\]
+Thus the whole basic sector $G\ge0$ is classical. On the side facing $P$, the laws at $z=1$ require $y\le 2x+(1+6b_s x)/a_s$. Figure~\ref{fig:section} shows the effect of the first few bounds.
+
+\input{section-figure}
+
+\paragraph{Growth forced by the laws}
+For $t\ge0$ put
+\begin{equation}\label{eq:grow}
+ f(t)=\inf\{w_A(h):h\in\QQ_8\cap\mathcal V,\ Z(h)=1,\ -G(h)\ge t\}.
+\end{equation}
+We give finite examples below proving feasibility for every $t$. In fact $(t,f(t))$ describes the boundary of this part of the section in coordinates $(-G,w_A)$ at $Z=1$. There $w_A\ge2(-G)+1/2$ by the second decomposition above. Interpolation with $T/6$ sends a point with $-G>t$ to one with $-G=t$ without increasing $w_A$. The section is closed, so the infimum is attained, and adding multiples of $Q$ fills the epigraph.
+
+For $t\ge2$ take $s=\lfloor 2t\rfloor$. On the feasible set,
+\[
+ w_A\ge (2^s-1)t-(s-2)2^{s-1}-1
+     =2^{s-1}(2t-s+2)-t-1\ge 2^{2t-2}.
+\]
+The last step uses $s\ge2t-1$ and $2^{2t-2}\ge t+1$. The graph of $f$ is definable from the section by specifying that a lower bound can be approached to arbitrary accuracy. The index $s$ appears only in the proof of the estimate. This excludes definability of the section in a polynomially bounded expansion, one in which each definable univariate function is eventually bounded in absolute value by a power of its argument.
+
+In particular the section cannot be semialgebraic. Otherwise quantifier elimination \cite{Tarski} would make the graph semialgebraic. A graph with empty interior defined by finitely many polynomial sign tests lies in the zero set of a nonzero polynomial, by taking the product of the nonzero test polynomials. A root bound in the second coordinate then gives polynomial growth for large first coordinate. The same obstruction applies to the face and the full cone by intersection with $\mathcal V$. It rules out, for example, exact descriptions by finitely many linear matrix inequalities even with finitely many auxiliary real variables, since positivity is tested by principal minors.
+
+\paragraph{Irredundancy}
+For comparison with \cite[Prop.~5]{Peng}, we give separate basic witnesses for the tail of the family. For this calculation use coordinates $(Z,-G,w_A)$, in which $P=(0,1,2)$, $Q=(0,0,1)$ and $U=(6,-2,1)$.
+
+For $s\ge3$ put $v=(2s-1)/4$ and $w=a_s v-b_s-1/4=3\cdot2^{s-2}-s/2-1$. The point
+\[
+ (1,v,w)=(v+1/3)P+U/6+(w-2v-5/6)Q
+\]
+is basic since $w\ge s+1/3=2v+5/6$. The values $L_j=w-a_jv+b_j$ satisfy
+\[
+ L_s=-1/4,\qquad L_{j+1}-L_j=2^j(j/2-v).
+\]
+They decrease to $L_s$ and increase thereafter, and both neighbors exceed $L_s$ by at least one. This proves the assertion about the list. It makes no assertion of facial extremality of its individual laws.
+
+\subsection{Finite witnesses by an affine encoding}\label{sec:encoder}
+The classical nonsemialgebraicity proof of Takahashi with OpenAI Codex \cite{Takahashi} uses opposite translates of a progression-free set, constructed as the graph of a squared norm, and Vandermonde vectors. We adapt these ingredients to meet all the equalities in \eqref{eq:section8}. In particular we require $C,D$ to be independent and together to determine $A,B$. The idea is to change one coordinate of a word, then hide that coordinate from each of two observations. A parity check restores it from their joint observation. One of the observations also encodes a translation of the progression-free set.
+
+\paragraph{The group}
+For an integer $j\ge1$ set $p=2^j+1$, $L=2jp^2+1$ and use the projection
+\[
+ \pi:\mathcal G=(\Z/(3p)\Z)^j\times\Z/L\Z\longrightarrow
+       \mathcal H=(\Z/p\Z)^j
+\]
+which reduces the first $j$ coordinates and drops the last. Let
+\[
+ \mathcal S=\{(v,\textstyle\sum_i v_i^2):v\in\{0,\ldots,p-1\}^j\}.
+\]
+It maps bijectively to $\mathcal H$ and contains no nonconstant three-term arithmetic progression. Indeed, in an equation $s_1+s_2=2s$ there is no wraparound in any coordinate. Strict convexity of the squared norm proves the assertion, as in the construction of Behrend \cite{Behrend}. Write
+\[
+ m=|\mathcal G|,\quad r_0=|\mathcal S|=p^j,\quad
+ M=\log m,\quad R=\log r_0,\quad \delta=M-R=j\log 3+\log L .
+\]
+Thus $R=j^2+O(1)$ and $0<\delta=O(j)$.
+
+\paragraph{The four variables}
+Choose a power of two $m<q\le2m$ and distinct nonzero $x_v\in\mathbb F_q$ for $v\in\mathcal G$. Independently choose $t$ uniform in $\mathcal G$, $s$ uniform in $\mathcal S$, and $A$ uniform on words in $\mathbb F_q^{\mathcal G}$ whose coordinates sum to zero. Define
+\[
+ B=A+e_t,\qquad c=t-s,\qquad d=t+s,\qquad
+ D=(d,(A_v)_{v\notin d-\mathcal S}),
+\]
+where $e_t$ is a unit coordinate vector. Given $(t,s)$ the word $B$ is uniform on words of sum one. Thus $A$ and $B$ separately are independent of the two tags $c,d$. By the progression property,
+\[
+                 (c+\mathcal S)\cap(d-\mathcal S)=\{t\}.
+\]
+
+For each $u\in\mathcal H$ the sets $c'+\mathcal S$ with $\pi(c')=u$ partition $\mathcal G$. In fact the unique member of $\mathcal S$ above $\pi(v)-u$ determines the translate containing $v$. Write $z_u(v)=x_{c'}$ for its tag. Take $\beta\in\mathbb F_q\setminus\{0,1\}$, put $u=\pi(c)$ and set
+\begin{equation}\label{eq:affine8}
+ C=(u,Y_0,\ldots,Y_{r_0-2}),\qquad
+ Y_\ell=\1_{\{\ell=0\}}\beta x_c+
+        \sum_{v\in\mathcal G}(z_u(v)-x_c)x_v^\ell A_v .
+\end{equation}
+The coefficients vanish on $c+\mathcal S$. Both $C$ and $D$ are unchanged if $A$ is replaced by $B$.
+
+\paragraph{Decoding}
+Given $C$ and either word, the affine term recovers $c$, since
+\[
+ Y_0-\sum_v z_u(v)A_v=\beta x_c,\qquad
+ Y_0-\sum_v z_u(v)B_v=(\beta-1)x_c .
+\]
+Given $C,D$, first solve $2\pi(s)=\pi(d)-u$ for $\pi(s)$ using oddness of $p$. This determines $s$, hence $t,c$. Of the positions $d-\mathcal S$ missing from $D$, only $t$ lies in $c+\mathcal S$. After subtracting known terms in \eqref{eq:affine8}, the matrix on the remaining $r_0-1$ unknowns is a square Vandermonde matrix with nonzero column scalings. Solve for those entries and use the sum constraint to recover $A_t$. This gives the entire input. Also $A,B$ give $t$ by subtraction, so either $C$ or $D$ added to $A,B$ determines $s$. Every triple therefore determines the input.
+
+The injection $(A,t,s)\mapsto(C,D)$ is a bijection onto the full product alphabet, by the count
+\[
+           q^{m-1}m r_0=(r_0 q^{r_0-1})(m q^{m-r_0}).
+\]
+As the input is uniform, $C,D$ are independent. Write $N=(m-1)\log q$. Then
+\[
+ H(A)=H(B)=N,\qquad H(CD)=N+M+R .
+\]
+The other five pairs all have entropy $N+M$. For $AB$ one learns $t$ in addition to $A$. For a cross pair, one learns precisely a uniform tag in addition to the given word.
+
+\paragraph{Conclusion of the growth argument}
+Average the entropy vector with the vector obtained by exchanging $C,D$. Twice this average is realized by taking an independent product with the exchanged law. Repeating each letter twice gives a point of $\QQ_8\cap\mathcal V$ with
+\[
+             (x,y,z)=(\delta,R,N),\qquad
+             -G=R-2\delta,\quad Z=6\delta .
+\]
+Thus $-G/Z$ is unbounded, as needed in \eqref{eq:grow}. Taking $j$ a sufficiently large constant times $t$ and dividing by $6\delta$ gives $f(t)\le2^{O(t^2)}$. This completes Proposition~\ref{prop:section8}. The same argument applies to the four-variable classical section before repetition. The exponential lower bound obtained from \eqref{eq:eight} holds also for the full quantum cone, and the witnesses are scaled entropy vectors of finite diagonal states.
+
+Scaling instead by $1/(-G)$ puts $(-1,0)$ in the closure of the image under $(G,Z)$. This point is excluded from the image of the full cone by \eqref{eq:eight} as $s$ tends to infinity. Appending trivial systems embeds the same section at any larger arity, since discarding them maps back into $\QQ_8$. Purification carries it to the pure-state cone one arity higher. The separating table remains basic after purification by \eqref{eq:WM} and taking complements. This proves Theorem~\ref{thm:q8}.
+
+\begin{corollary}\label{cor:dual8}
+For $n\ge8$ the cone of linear laws valid on $\QQ_n$ has a nonsemialgebraic three-dimensional linear section. At $n=8$ one can take the span of $G,Z,w_A$.
+\end{corollary}
+\begin{proof}
+Let $M$ have rows $G,Z,w_A$, ignoring any additional systems, and put $K=\overline{M\QQ_n}$. The lower bounds in \eqref{eq:eight} persist under this closure, and the finite examples still prove feasibility in \eqref{eq:grow} when optimizing over $K$. The same growth argument therefore excludes semialgebraicity of $K$. Its dual is also nonsemialgebraic, since polarity uses only real quantifiers and $K$ equals its bidual. The map $M^\st$ takes this dual isomorphically to the section of the cone of valid laws by the row span of $M$. Indeed the three rows are independent by \eqref{eq:simple8}, and the section contains the independent valid laws $Z,w_A,G+w_A\ge0$.
+\end{proof}

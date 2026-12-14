@@ -1,0 +1,60 @@
+% Coordinates on the z=1 slice. The four lines in the inset have equations
+% y = (2+6 b_s/a_s)x + 1/a_s, for s=6,5,4,3 in order from the origin.
+\begin{figure}[tbp]
+\centering
+\definecolor{witness}{RGB}{27,96,132}
+\definecolor{excluded}{RGB}{162,60,28}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round,
+         axes/.style={->,thin,ink},
+         basic/.style={line width=.8pt,ink},
+         inner/.style={line width=.85pt,witness,densely dashed},
+         bound/.style={line width=1pt,excluded}]
+% Use the same exact intersections in both panels.
+\def\envelope{(0,{1/63}) -- ({1/171},{17/171}) -- ({1/78},{7/39})
+                  -- ({1/33},{1/3}) -- ({5/81},{43/81})}
+\begin{scope}[x=6cm,y=6cm]
+  \coordinate (Q0) at (0,0);
+  \coordinate (P0) at (0,.5);
+  \coordinate (T0) at ({1/3},{2/3});
+  \coordinate (U0) at (1,0);
+  \fill[witness!17] (Q0)--(T0)--(U0)--cycle;
+  \fill[excluded!22] \envelope -- (P0) -- cycle;
+  \draw[basic] (Q0)--(P0)--(T0)--(U0)--cycle;
+  \draw[inner] (Q0)--(T0);
+  \draw[bound] \envelope;
+  \draw[axes] (0,0)--(1.10,0) node[right] {$x$};
+  \draw[axes] (0,0)--(0,.76) node[above] {$y$};
+  \draw[thin,densely dotted,ink] (.075,0)--(.075,.58)--(0,.58);
+  \fill[ink] (Q0) circle (1.5pt) node[below left] {$Q$};
+  \fill[excluded] (P0) circle (1.5pt) node[left] {$P/2$};
+  \fill[ink] (T0) circle (1.5pt) node[above] {$T/3$};
+  \fill[ink] (U0) circle (1.5pt) node[below] {$U$};
+  \node[text=witness] at (.49,.21) {$G\ge 0$};
+  \node at (.166,.509) {$G<0$};
+\end{scope}
+\begin{scope}[shift={(8.15cm,0)},x=74cm,y=7.7cm]
+  \fill[witness!17] (0,0)--(.075,.15)--(.075,0)--cycle;
+  \fill[excluded!22] \envelope -- (0,.5) -- cycle;
+  \draw[basic] (0,0)--(0,.5)--(.075,.5375);
+  \draw[inner] (0,0)--(.075,.15);
+  \draw[bound] \envelope;
+  \draw[axes] (0,0)--(.081,0) node[right] {$x$};
+  \draw[axes] (0,0)--(0,.593) node[above] {$y$};
+  \draw[thin,densely dotted,ink] (.075,0)--(.075,.58)--(0,.58);
+  \node[below left] at (0,0) {$0$};
+  \foreach \x in {.025,.050,.075}
+    \draw[ink] (\x,0) -- ++(0,-1mm) node[below,font=\footnotesize] {$0\x$};
+  \draw[ink] (0,.25)--++(-1mm,0) node[left] {$1/4$};
+  \fill[excluded] (0,.5) circle (1.5pt) node[left] {$1/2$};
+  \node[excluded] at (.017,.39) {excluded};
+  \foreach \x/\y/\u/\v/\s in {
+      .0029/.0573/.008/.069/6,
+      .0093/.1391/.015/.114/5,
+      .0215/.2559/.028/.225/4,
+      .0460/.4320/.052/.402/3}
+    \draw[excluded,thin] (\x,\y)--(\u,\v) node[right,font=\footnotesize] {$s=\s$};
+\end{scope}
+\end{tikzpicture}
+\caption{The section \eqref{eq:section8} at $z=1$, with the dotted rectangle enlarged on the right. The basic inequalities give the quadrilateral. The triangle below the dashed line is classical. Points strictly above the broken line in the quadrilateral violate at least one of \eqref{eq:eight} for $s=3,4,5,6$. The white region between the two lines is left undecided by this comparison. The whole family forces $y=0$ at $x=0$.}
+\label{fig:section}
+\end{figure}

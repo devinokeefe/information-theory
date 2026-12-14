@@ -1,0 +1,88 @@
+\section{Weak validity and the size of violations}\label{sec:laws}
+
+\subsection{A family with three fixed forms}
+
+\begin{theorem}\label{thm:weak}
+For each fixed $n\ge6048$, weak validity is complete for the complements of c.e.\ sets under computable many-one reductions. Three fixed integer forms $A,B,C$, nonnegative on $\CC_n$, suffice, with inputs of the form
+\begin{equation}\label{eq:threeforms}
+                       2kB\le k^2 A+C,\qquad k=1,2,\ldots .
+\end{equation}
+Every invalid instance in this family has a finite binary linear counterexample.
+\end{theorem}
+
+\begin{proof}
+Invalidity is c.e.\ \cite[Thm.~7]{Decision}. Enumerate rational probability tables on all finite alphabets. Their entropies are computable to arbitrary accuracy. Search in parallel at increasing precision for a strict violation. Every failure of validity has a finite witness and persists in a neighborhood on the same alphabets by continuity, so this search detects it.
+
+For hardness fix a c.e.-complete set $U$ of positive integers. Apply Theorem~\ref{thm:machine} to the set
+\[
+                 W=\{g_s=(1,s,s^2):s\in U\}.
+\]
+Use the forms
+\[
+ A=M_1+3D\delta,\qquad B=M_2,\qquad C=M_3-M_1+3D\delta.
+\]
+For any cone point take $v$ as in Theorem~\ref{thm:machine}(i). Since $v_3\ge v_1$, we have $C\ge v_3-v_1+D\delta\ge0$. Put $P_k=2kB-k^2A-C$ and $\ell_k=(1-k^2,2k,-1)$. Then
+\begin{equation}\label{eq:selector}
+ P_k\le \ell_k\cdot v-\delta,\qquad
+ \ell_k\cdot g_s=1-(s-k)^2 .
+\end{equation}
+Indeed $P_k=\ell_k\cdot M-3(k^2+1)D\delta$ with $M=(M_1,M_2,M_3)$, while $\norm{\ell_k}_1=k^2+2k$ and $3(k^2+1)-\norm{\ell_k}_1\ge1$. If $k\notin U$, then $\ell_k\cdot v\le0$. If $k\in U$, the witness for $g_k$ in Theorem~\ref{thm:machine}(ii) has $M$ a positive multiple of $g_k$ and $\delta=0$, giving a strict violation. Thus validity is equivalent to $k\notin U$.
+
+For the choice of $U$ in Section~\ref{sec:interpreter}, the construction uses at most $6048$ variables. Extra variables can be ignored and set to constants in every witness.
+\end{proof}
+
+Only the coefficients depend on $k$. The recognizer for $W$, the list of variables and the forms $A,B,C$ are constructed once. Each coefficient of $P_k$ is an integer polynomial in $k$ of degree at most two, so its bit length is $O(\log(k+1))$. The running time of the recognizer on $g_k$ enters the size of a witness, as we will see in Proposition~\ref{prop:runtime}.
+
+No sound, computably enumerable proof system can certify every valid rational inequality at those arities. If it could, searching for a proof and for a strict violation in parallel would decide validity. This rules out completeness by finite proofs even when arbitrary finite auxiliary constructions with checkable certificates are permitted. It makes no assertion about the closure of the set of provable inequalities.
+
+\input{interpreter}
+
+\subsection{Running time and violation size}
+\begin{proposition}\label{prop:runtime}
+Use the forms in Theorem~\ref{thm:weak} and the fixed machine with $b=13$ counters in Section~\ref{sec:interpreter}. For $k\in U$ let $m=|g_k|$, let $T=T(g_k)$ be its running time on $g_k$ and put
+\[
+             a_k=\frac{m\,6^m}{\binom{m}{g_k}}\,2^T .
+\]
+If $H_{\rm all}$ denotes the joint entropy, then
+\begin{equation}\label{eq:timebounds}
+ a_k\ \le\ \inf_{P_k>0}\frac{H_{\rm all}}{P_k}
+      \ \le\ 6(m+T+3)^b\,a_k .
+\end{equation}
+The bounds apply to all finite laws and still hold on restricting to binary linear distributions.
+\end{proposition}
+\begin{proof}
+Use exactly the vector \eqref{eq:bary}. By \eqref{eq:selector} only the $k$th summand can be positive. Since $L=6$, \eqref{eq:runtime} gives
+\[
+  P_k\le \frac{\binom{m}{g_k}6^{-m}}{m}\,r_{g_k}-\delta
+      \le\frac{H(X_1)+H(X_2)}{a_k}-\delta
+      \le\frac{H_{\rm all}}{a_k}.
+\]
+The last inequality uses $I(X_1:X_2)\le\delta$ and $a_k\ge1$, since $\binom{m}{g_k}\le3^m$.
+
+In the witness of Section~\ref{sec:witness}, there are $6^{m+1}(2^{T+1}-1)$ machine nodes. The number of $Y$ nodes is at most $\sum_{j=0}^m 6^{m-j}3^j<2\cdot6^m$ by grouping terms according to $|g_k-f|=j$. The modulus $m+T+3$ suffices. Multiply the total population by four times the $b$th power of this modulus to get $H_{\rm all}$, since the carriers are independent and all other observations are determined by them. Dividing by $P_k=12\binom{m}{g_k}/m$ gives the upper bound.
+\end{proof}
+
+For linear observations of a uniform vector over a field of order $q$, each entropy is the rank of the corresponding linear map times $\log q$. Thus $P_k>0$ implies $P_k\ge\log q$, and \eqref{eq:timebounds} forces the joint rank $H_{\rm all}/\log q$ to be at least $a_k$. No computable function of the input length bounds the minimum such rank. Such a bound would also bound $T$ on all accepting inputs, deciding membership in $U$ by bounded simulation.
+
+\subsection{Fixed alphabets}
+
+For arbitrary finite laws there is a separate way to rule out a computable bound on the alphabet sizes needed for \emph{any} strict violation, however small. The bounded-alphabet test and its implication for computable cutoffs are due to the contribution \cite{AIT}. We give the simplex case of its rational-polytope argument in full.
+
+\begin{proposition}\label{prop:finite}
+Given a nonempty finite list of allowed joint outcomes and an integer form $F$ in their marginal entropies, the numbers $2^{\max F}$ and $2^{\min F}$ on distributions supported on the list are effectively real algebraic. The extrema can be realized by algebraic probabilities.
+\end{proposition}
+\begin{proof}
+Write $F=\sum_J c_J H(X_J)$. For joint probabilities $p_x$ and marginals $p_J$, put
+\[
+  U_x=\prod_{c_J<0}p_J(x_J)^{-c_J},\qquad
+  V_x=\prod_{c_J>0}p_J(x_J)^{c_J}
+\]
+for each allowed outcome $x$. On the positive support both products are positive, and $F=\sum_{p_x>0}p_x\log(U_x/V_x)$. At either extremum transfer an infinitesimal amount of probability between two supported outcomes. Within this face of the simplex all positive marginal cells remain positive and all zero cells stay zero. Differentiating, the constant terms cancel, so the logarithms of the ratios at the two outcomes agree. Thus each extremum is $\log\lambda$ for some solution of
+\[
+   p_x\ge0,\qquad \sum_x p_x=1,\qquad
+   \lambda>0,\qquad p_x(U_x-\lambda V_x)=0 \quad\text{for every }x .
+\]
+Conversely every such solution has value $\log\lambda$. This includes single-outcome supports. Real quantifier elimination \cite{Tarski} gives the two extreme values of $\lambda$ and algebraic sample points.
+\end{proof}
+
+If every invalid member of \eqref{eq:threeforms} had a violation with alphabet sizes bounded by a computable function of the coefficients, applying Proposition~\ref{prop:finite} to the product of those alphabets would decide validity. Indeed one would only have to test $2^{\max P_k}>1$ by algebraic comparison. This argument allows arbitrary real probabilities.

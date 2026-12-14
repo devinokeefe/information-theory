@@ -1,0 +1,94 @@
+\section{Entropy cones and two input theorems}\label{sec:basics}
+We use base-two logarithms, $0\log0=0$ and empty entropy zero. Write $H$ for Shannon entropy of finite random variables and $S$ for von Neumann entropy of finite-dimensional states. Groups of systems are also systems. Use $H(X\mid Y)=H(XY)-H(Y)$ and $I(X:Y)=H(X)-H(X\mid Y)$, and likewise with $S$. Strong subadditivity $S(X\mid YZ)\le S(X\mid Y)$ implies weak monotonicity $S(X\mid Y)+S(X\mid Z)\ge0$ for disjoint groups by purification \cite{LR}.
+
+\subsection{Coordinates and validity}
+For $[k]=\{1,\ldots,k\}$ the entropy vector of $k$ systems has coordinates indexed by the nonempty $J\subseteq[k]$. Write $\CC_k$ and $\QQ_k$ for the closed conic hulls of classical and quantum entropy vectors. Tensor products add entropy vectors, with each party keeping its own factors. Consequently every point of either cone is a limit of positive scalar multiples of single entropy vectors. Indeed, approximate the coefficients of a finite conic combination by rationals and clear denominators. This also explains why an inequality on finite states and the same homogeneous linear inequality on the closed cone have identical validity.
+
+In fact, $\CC_k$ and $\QQ_k$ are the closures of the respective sets of entropy vectors. To approximate $\lambda s$ for one such vector $s$ and $\lambda>0$, take $m>\lambda$ independent copies with probability $\lambda/m$ and a fixed product outcome otherwise. Record the choice locally at every party in distinguishable flags. Every nonempty entropy is then $\lambda s(J)$ plus the binary entropy of $\lambda/m$, which tends to zero. 
+
+A useful basis of the entropy space is indexed by nonempty $D\subseteq[k]$,
+\[
+ r_D(J)=\1_{\{D\cap J\ne\varnothing\}} .
+\]
+This is the entropy vector of a fair bit given to just the parties in $D$. For $h=\sum_D u_D r_D$,
+\begin{equation}\label{eq:mobius}
+ h([k])-h([k]\setminus J)=\sum_{\varnothing\ne D\subseteq J}u_D.
+\end{equation}
+Inversion by inclusion and exclusion proves the basis assertion. 
+
+For the rest of the paper write $\mathcal E_n$ for either $\CC_n$ or $\QQ_n$. Use the negative polar convention
+\[
+ K^\circ=\{u:u\cdot x\le0\text{ for all }x\in K\},\qquad
+ \pcone_n=\mathcal E_n^\circ .
+\]
+Membership $u\in\pcone_n$ means that $u\cdot h\le0$ is a valid law without hypotheses. Membership of an integer vector in $\pcone_n$ is the \emph{weak} information inequality problem. Equivalently one can allow rational coefficients. No promise is made about strictness or about the distance to the boundary.
+
+
+\subsection{The simulation theorem}
+A \emph{form} means a homogeneous linear combination of entropy coordinates. A form has integer coefficients unless otherwise specified. We write $\N=\{0,1,\ldots\}$, and $\cone W$ for the set of finite nonnegative real combinations of elements of $W$, including zero. We do not take the closure in this notation. A set is computably enumerable, or c.e., if there is an algorithm which halts on precisely its members. A set is co-c.e.\ if its complement is c.e. Completeness is for computable many-one reductions. By a \emph{linear distribution} over a finite field we mean the joint distribution of a list of linear observations of a common uniform vector over that field. In the binary case the input consists of independent fair bits.
+
+The following is the simulation theorem of \cite[Thm.~2.1]{Simulation}.
+
+\begin{theorem}[Simulation]\label{thm:machine}
+Given a recognizer for a c.e.\ set $W\subseteq\N^a$, $a\ge1$, one can construct a finite list of classical variables and forms $M_1,\ldots,M_a,\delta$, all nonnegative on their entropy cone, with the following properties.
+\begin{enumerate}[(i)]
+\item At every point of the closed classical cone on this list there is $v\in\cone W$ with
+\[
+                 |M_j-v_j|\le D\delta\qquad(1\le j\le a),
+\]
+where $D$ is an explicitly computable positive integer.
+\item For every $g\in W\setminus\{0\}$ a finite family of linear observations of independent fair bits gives $\delta=0$ and $(M_j)_j$ equal to a positive multiple of $g$.
+\item Each $M_j$ is a sum $H(X_1\mid V_{j1})+H(X_2\mid V_{j2})$. In the witnesses of (ii), $X_1,X_2$ are independent uniform binary vectors and each $V_{ji}$ consists solely of a fixed list of coordinates of $X_i$, possibly repeated.
+\end{enumerate}
+\end{theorem}
+
+The construction at the end of \cite[\S2]{Simulation} gives a useful refinement. Every output coordinate of a witness is a carrier coordinate or a difference of two such coordinates, and the carriers are independent uniform vectors. The observations work over any finite field of size $q$, multiplying all entropies by $\log q$. Indeed, setting a list of outputs to zero imposes only equalities between coordinates or with a distinguished zero. The kernel dimension counts equivalence classes avoiding zero, independently of the field. In particular the hidden coordinates in (iii) remain independent of the displayed ones.
+
+The constant $D$ is independent of the running time. Even for limits of rescaled laws the vector $v$ belongs to the finite conic hull itself. A bound on distance to its closure would suffice for testing individual inequalities but could lose the difference between a maximum and a supremum.
+
+\subsection{The retraction theorem}
+The second input is \cite[Thm.~6.1 and Cor.~5.4]{Quantum}. We include the marginal bound needed for the normalization in Section~\ref{sec:optimization}.
+
+\begin{theorem}[Retraction]\label{thm:faces}
+For $k\ge1$ there are explicit integer linear maps $J,R$ with
+\begin{equation}\label{eq:equiv}
+       J\CC_k\subseteq\QQ_{3k+1},\qquad R\QQ_{3k+1}=\CC_k,
+       \qquad RJ=I .
+\end{equation}
+On classical laws $J$ repeats each variable in three systems and puts the full tuple in one additional system, all diagonal in the chosen bases. For every $h\in\QQ_{3k+1}$ and the first two registers $a,b$ of label $i$,
+\begin{equation}\label{eq:subset}
+                   h(ab)\le(Rh)_i .
+\end{equation}
+No assumption about copies is made on the input of $R$.
+\end{theorem}
+
+To verify the last bound, write $w_i$ for the quantity in \cite[Eq.~(5.1) and proof of Thm.~6.1]{Quantum}. It dominates the entropy of every subset of the three systems of that label. The correction in \cite[Eq.~(5.16)]{Quantum} adds to $h(a)$ a multiple of a sum of nonnegative deficits, including $w_i-h(a)$. The multiplier at this coordinate is $2^k(2k+2)2^{k-1}\ge1$. Hence $(Rh)_i\ge w_i\ge h(ab)$, also after taking conic combinations and limits.
+
+\subsection{Weak validity in both settings}
+\begin{theorem}\label{thm:weak}
+Weak validity is co-c.e.-complete under computable many-one reductions for each fixed $n\ge6048$ classically and $n\ge18145$ quantumly. In either case this holds for a family
+\begin{equation}\label{eq:threeforms}
+                   2kB\le k^2 A+C,\qquad k=1,2,\ldots,
+\end{equation}
+with three fixed integer forms nonnegative on the entropy cone. Each invalid member has a binary linear witness, diagonal in the quantum case.
+\end{theorem}
+\begin{proof}
+The classical assertion is \cite[Thm.~3.1]{Simulation}. We recall the argument to specify the witnesses needed below. Invalidity is c.e., as in the classical argument of \cite[Thm.~7]{Decision}. Enumerate all rational probability tables, or all normalized nonzero matrices $MM^*/\Tr(MM^*)$ with rational real and imaginary parts in $M$, in all finite dimensions. These are dense in each dimension. Their entropies are computable to arbitrary accuracy, for instance by isolating the algebraic eigenvalues and using continuity of $-x\log x$ at zero. In parallel search these tables to increasing precision for a strict violation. Every violation is strict on some finite state and persists on a neighborhood in that fixed dimension.
+
+For hardness let $U$ be the c.e.-complete set of positive integers coding halting programs for the interpreter of \cite[\S3]{Simulation}. Apply Theorem~\ref{thm:machine} to the set
+\[
+                 W=\{g_s=(1,s,s^2):s\in U\}.
+\]
+Use the classical forms
+\[
+ A=M_1+3D\delta,\qquad B=M_2,\qquad C=M_3-M_1+3D\delta.
+\]
+Nonnegativity of $C$ follows from $v_3\ge v_1$. Put $P_k=2kB-k^2A-C$ and $\ell_k=(1-k^2,2k,-1)$. Then
+\begin{equation}\label{eq:selector}
+ P_k\le \ell_k\cdot v-\delta,\qquad
+ \ell_k\cdot g_s=1-(s-k)^2 .
+\end{equation}
+Indeed $\norm{\ell_k}_1=k^2+2k$ and $3(k^2+1)-\norm{\ell_k}_1\ge1$. If $k\notin U$ the right side is nonpositive. Otherwise a witness in Theorem~\ref{thm:machine}(ii) gives a strict violation. For quantum entropies compose the three forms with $R$ from Theorem~\ref{thm:faces}. The diagonal construction $J$ simply repeats the observations and records their tuple, preserving linearity. The classical bound uses the fixed interpreter in \cite[\S3]{Simulation}. Since $3\cdot6048+1=18145$ the quantum bound follows. Extra systems may be ignored.
+\end{proof}
+
+In particular there can be no sound, computably enumerable proof system certifying all valid rational inequalities in either setting at those arities. Otherwise simultaneous searches for a proof and a violation would decide validity.

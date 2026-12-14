@@ -1,0 +1,22 @@
+# LaTeX byproducts and local builds
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.lof
+*.lot
+*.nav
+*.snm
+main.pdf
+
+# Python and editor state
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db

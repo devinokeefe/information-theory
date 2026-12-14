@@ -1,0 +1,82 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,needspace}
+\usepackage[shortlabels]{enumitem}
+\usepackage[margin=27mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{xcolor,microtype}
+\definecolor{inklink}{RGB}{20,66,107}
+\usepackage[colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  bookmarksnumbered,bookmarksdepth=3,pdflang={en-US}]{hyperref}
+\usepackage{bookmark}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}%
+  \z@{.23\linespacing\@plus.2\linespacing}{-.45em}{\normalfont\itshape}}
+\makeatother
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlist{itemsep=2pt,topsep=4pt,parsep=1pt}
+\setlength{\emergencystretch}{12pt}
+\setlength{\aboverulesep}{.30ex}
+\setlength{\belowrulesep}{.42ex}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\theoremstyle{plain}
+\newtheorem{principle}{Theorem}
+\renewcommand{\theprinciple}{\Alph{principle}}
+\AddToHook{env/principle/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/theorem/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{3\baselineskip}}
+\newcommand{\bits}{\log}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\lvert #1\rangle\!\langle #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\st}{\mathsf{T}}
+\newcommand{\sep}{\mathrm{Sep}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cZ}{\mathcal Z}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\TC}{TC}
+\DeclareMathOperator{\ran}{ran}

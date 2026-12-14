@@ -1,0 +1,101 @@
+\section{From two auxiliary systems to three laboratories}\label{sec:transfer}
+
+The next estimate uses two systems $U,V$ outside the three laboratories of interest. Even when $U$ and $V$ are entangled with one another, they can provide a useful product decomposition.
+
+\begin{theorem}\label{thm:transfer}
+For any state on disjoint systems $A,B,C,U,V$, put
+\[
+ w=S(UV)+\EE(U:V),\qquad \delta_U=w-S(U),\quad \delta_V=w-S(V).
+\]
+Then
+\begin{equation}\label{eq:transfer}
+ \EE(A:B:C)\le S(A\mid U)+S(B\mid V)+\delta_U+\delta_V.
+\end{equation}
+There is no term involving the size of $C$.
+\end{theorem}
+
+We establish a convention for asymptotic estimates that we will use throughout the next sections. Work at a \emph{fixed} finite-dimensional state and take $n$ independent copies. Write $a_n\sr b_n$ for $a_n\le 2^{o(n)} b_n$, and similarly for positive operators in the semidefinite order. We may pass to a common subsequence. Matrix norms without subscripts are operator norms. A projection or contraction $P$ has high success if $\norm{P\psi-\psi}=o(1)$ for a purification vector $\psi$ of the power. Any fixed finite product of such contractions has high success, by telescoping. All operators on subsystems act as the identity elsewhere.
+
+\begin{lemma}[Spectral cutoffs]\label{lem:typical}
+For a fixed finite list of marginals $Z$ we can make all the following choices on a common sequence of powers. Success refers to each test on the original source. We are not asserting simultaneous spectral bounds on any one modified source.
+\begin{enumerate}[(i)]
+\item There are spectral projections $P_Z$ of $\rho_Z^{\otimes n}$ with high success,
+$P_Z\sr 2^{nS(Z)}\rho_Z^{\otimes n}$, $\rank P_Z\sr 2^{nS(Z)}$ and
+$P_Z\rho_Z^{\otimes n}P_Z\sr 2^{-nS(Z)}I$.
+\item Given a partition of $Z$ and $w\ge S(Z)+\EE(Z)$ for that partition, there are fully separable states $\sigma$ across its laboratories with a high-success spectral projection $J$ on eigenvalues at least $2^{-n(w+o(1))}$.
+\item Given any positive operator $\omega$ of trace at most one on $Z^n$, there is a spectral projection $L$ of $\omega$ with high success on the true source and $L\omega L\sr 2^{-nS(Z)}I$. The success estimate is uniform in $\omega$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i), apply the law of large numbers to the negative logarithm of an eigenvalue drawn with its spectral weight. Use an interval of width $2\epsilon$ about $S(Z)$ for the per-copy value, letting $\epsilon$ tend to zero slowly. For (iii), remove the eigenspaces of $\omega$ above $2^{-n(S(Z)-2\epsilon)}$. Their combined rank is at most $2^{n(S(Z)-2\epsilon)}$, so their true mass is bounded by $2^{-n\epsilon}$ plus the atypical mass in (i).
+
+For (ii), first fix a block size $b$ with a separable comparator $\sigma_b$ satisfying
+\[
+  -\Tr\rho_Z^{\otimes b}\log\sigma_b \le b(w+\epsilon).
+\]
+This is the definition of regularization. A common multiple of successful block sizes works for the entire list by tensoring the comparators. Now take many independent blocks. Measuring each block of the source in the eigenbasis of $\sigma_b$ gives a finite random variable $-\log\lambda$ of the indicated mean, with no weight on zero eigenvalues. The law of large numbers gives (ii) with threshold $2^{-n(w+2\epsilon)}$ for $\sigma=\sigma_b^{\otimes n/b}$. Choose a sequence of decreasing $\epsilon$ and then sufficiently many blocks for each $\epsilon$. In particular $n\epsilon$ may be required to dominate $\log(n+1)$. Nothing here requires the various marginals or the source and comparator to commute.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Use Lemma~\ref{lem:typical}(ii) for $U:V$. In a product decomposition of $\sigma$, apply local cutoffs $L_U,L_V$ from (iii) for its two marginals. Write $L=L_U\otimes L_V$. We obtain a matrix $F$ with rows $\sqrt{m_j}\bra{u_j v_j}$ such that
+\begin{align}
+ F^*F &= 2^{nw}L\sigma L,\qquad LJL\sr F^*F, \label{eq:dualF}\\
+ \sum_j m_j\proj{u_j}&\sr 2^{n\delta_U}I,\qquad
+ \sum_j m_j\proj{v_j}\sr 2^{n\delta_V}I. \label{eq:crosscaps}
+\end{align}
+The $m_j$ are $2^{nw}$ times the original probabilities. The vectors $u_j,v_j$ are the two factors after projection, of norm at most one. In \eqref{eq:crosscaps} only one factor at a time is projected. There is no weight from the norm of the opposite factor. By \eqref{eq:dualF} there is a map $D$ of norm $\sr1$ with $DF=JL$. Define $D$ on the range by $Fz\mapsto JLz$ and extend it by zero on the orthogonal complement.
+
+Put $a=S(A\mid U)$, $b=S(B\mid V)$, $Q=P_U P_{AU}$ and $R=P_V P_{BV}$. These are contractions with high success. Also $\delta_U,\delta_V\ge0$. Indeed, for a union $T$ of laboratories in $Z$, a fully separable comparator satisfies $\sigma\ps\sigma_T\otimes I$. For comparators with $D(\rho_Z\Vert\sigma)<\infty$, which suffice for the infimum, this gives
+\[
+ S(T)\le -\Tr\rho_T\log\sigma_T\le S(Z)+D(\rho_Z\Vert\sigma).
+\]
+Apply this on powers of $UV$, optimize and divide by the number of copies. On the typical range of $AU$ the eigenvalues are at least $2^{-n(S(AU)+o(1))}$. Consequently
+\[
+ \Tr_A QQ^* \sr 2^{nS(AU)} P_U\rho_U^{\otimes n}P_U
+ \sr 2^{na} I_U .
+\]
+Here and in the rest of this proof the names of registers also denote their powers. Set $Q_j=\bra{u_j}Q$ and $R_j=\bra{v_j}R$, maps with outputs $A$ and $B$ respectively. The displayed bounds and \eqref{eq:crosscaps} imply
+\begin{equation}\label{eq:cross}
+\begin{aligned}
+ \norm{Q_j}_2^2&\sr 2^{na}, & \sum_j m_j Q_j^*Q_j&\sr 2^{n\delta_U}I,\\
+ \norm{R_j}_2^2&\sr 2^{nb}, & \sum_j m_j R_j^*R_j&\sr 2^{n\delta_V}I ,
+\end{aligned}
+\end{equation}
+where $\norm{\cdot}_2$ is the Hilbert--Schmidt norm.
+
+Fix $\eta>0$. Retain only the singular values of $Q_j$ above $2^{-n(\delta_V+\eta)/2}$, giving a map $\bar Q_j$ of rank $\sr2^{n(a+\delta_V+\eta)}$. Form
+\[
+      g=\sum_j\sqrt{m_j}\ket{j}\otimes \xi_j,
+      \qquad \xi_j=(\bar Q_j\otimes R_j)\psi .
+\]
+The key is that the discarded singular values are controlled by the \emph{opposite} side of the frame. Namely,
+\[
+  \norm{g-FQR\psi}^2
+  \le 2^{-n(\delta_V+\eta)}\sum_j m_j\norm{R_j\psi}^2
+  \sr 2^{-n\eta}.
+\]
+Hence $Dg=JLQR\psi+o(1)=\psi+o(1)$ in norm. Only an exponentially small error was multiplied by $D$.
+
+Let $W$ contain the remaining purifying registers. Expand $\bar Q_j\psi$ in an orthonormal basis of the range of $\bar Q_j$ and the right singular vectors of $R_j$, leaving coefficient vectors on $CW$. After applying $R_j$ we obtain a product expansion of $\xi_j$ across $A:B:CW$ with absolute coefficient sum at most
+\[
+   l_j=\sqrt{\rank\bar Q_j}\,\norm{R_j}_2\,\norm{\bar Q_j\psi}.
+\]
+Indeed each singular value of $R_j$ occurs at most $\rank\bar Q_j$ times in Cauchy--Schwarz. Using $\bar Q_j^*\bar Q_j\ps Q_j^*Q_j$ and \eqref{eq:cross} gives
+\[
+  \sum_j m_j l_j^2\sr 2^{n(a+b+\delta_U+\delta_V+\eta)}.
+\]
+Upon tracing out $UV$, the rank-one operator $\proj{Dg}$ is dominated by
+$\norm{D}^2\sum_j m_j\proj{\xi_j}$, as is seen by testing against any vector. Apply \eqref{eq:l1}, trace out $W$, and divide by $\norm{Dg}^2=1+o(1)$. Its $ABC$ marginal is dominated by a fully separable state times $2^{n(a+b+\delta_U+\delta_V+\eta)+o(n)}$. Taking logarithms bounds its relative entropy of entanglement. By \eqref{eq:localcontinuity} the same bound with an $o(n)$ change holds for the original power, since the one-copy dimension is fixed. Divide by $n$ and let $\eta$ decrease to zero.
+\end{proof}
+
+Here is the form of the estimate used below. In a pure state on $ABCUV$, suppose $F$ is a subsystem of $V$. Set
+\begin{align}
+ \eta &= S(U\mid F)+S(A\mid B)-S(UA\mid FB)+I(U:BC\mid A),\notag\\
+ r &= S(A\mid U)+S(B\mid V)+S(V)-S(U)+2\eta .
+ \label{eq:purecost}
+\end{align}
+Then $\EE(A:B:C)\le r$. Indeed, \eqref{eq:cost} bounds $\EE(U:A)$ by the first three terms of $\eta$, and \eqref{eq:split} gives $\EE(U:ABC)\le\eta$. By \eqref{eq:PV} applied to the three groups $U,V,ABC$,
+\[
+ S(UV)+\EE(U:V)=S(V)+\EE(U:ABC).
+\]
+Substitution in \eqref{eq:transfer} proves the bound. In particular $r$ is a nonnegative linear entropy form on pure states, although its individual conditional entropies can have either sign.

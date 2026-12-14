@@ -1,0 +1,45 @@
+\section{Introduction}\label{sec:intro}
+Fix a list of integer linear expressions in the entropies of subsets of a family of random variables. How should one weight the expressions so that their average is nonnegative for \emph{every} joint distribution? For two expressions, the answer must be a closed interval in $[0,1]$, possibly empty or a single point. Even in this case the unique possible weight can be transcendental. For more expressions the solution set can be any effectively closed convex subset of the simplex. Both phenomena persist for the entropies of quantum systems, with the inequality required on arbitrary states.
+
+These questions arise in the study of maximum information inequalities \cite{AKKNS,Decision}. Separation gives a real convex certificate, but the existence of rational certificates in general was left open \cite[Problem~(4.3)]{Dagstuhl}. We prove that existence of a rational certificate is $\Sigma^0_2$-complete in the arithmetical hierarchy. Hardness persists even with two forms and a unique real certificate. The same conclusions hold for real algebraic certificates.
+
+\subsection{Universal sections}
+Write $\pcone_n$ for the cone of coefficients $u$ for which $u\cdot h\le0$ on all entropy vectors $h$ of $n$ variables or systems, in the chosen theory. We take alphabet sizes and quantum dimensions finite but unbounded. A set is effectively closed if its complement is a computably enumerable union of rational open boxes. The lineality space of a nonempty closed convex set consists of its directions of translation invariance. A subspace is rational if it has a rational basis.
+
+\begin{principle}\label{prin:geometry}
+For every $d\ge1$ there is an $n$ such that the nonempty sets
+\[
+                   \{z\in\R^d:c+Bz\in\pcone_n\},
+                  \qquad c,B\text{ rational},
+\]
+are precisely the nonempty effectively closed convex sets with rational lineality space. This holds for both classical and quantum entropy.
+\end{principle}
+
+The lineality space is exactly the kernel of $B$. Thus a set containing no line occurs as a section in rational affine coordinates. The arity depends only on the dimension of the parameter space. The classification is existential in general. We specify which constructions are uniform in Section~\ref{sec:laws}.
+
+At sufficiently large fixed arity the cone of laws consequently has continuum many extreme rays. Either the entropy cone or its polar, used as a predicate over the ordered real field, defines the integers without real parameters. The same section theorem holds for linear ranks in every fixed characteristic and for mixed stabilizer states of any fixed prime local radix.
+
+\subsection{Numerical universality}
+The impossibility of deciding exact validity leaves open whether each optimization problem has a computable answer to arbitrary precision. We study two normalizations that allow other entropy coordinates to remain unbounded. For quantum states take $H_*$ to be the total entropy, and for classical laws the entropy of one designated variable. A real is left-c.e.\ if it is the limit of a nondecreasing computable sequence of rationals.
+
+\begin{principle}\label{prin:values}
+In each theory there are two fixed integer linear forms $A,B$, nonnegative on all entropy vectors, such that the numbers
+\[
+            \sup_{H_*=1}\big(3k^2H_*-A-2k^3B\big),\qquad k=1,2,\ldots,
+\]
+range over all left-c.e.\ reals in $[0,1]$. The suprema can be taken over actual finite examples.
+\end{principle}
+
+In particular a \emph{single} linear objective can have a noncomputable finite supremum. Both unit slices can be unbounded. The corresponding computability question for compact normalizations, including total classical entropy, remains open here. We prove a simultaneous version in Theorem~\ref{thm:profiles}. With the weights varying over a simplex, the possible finite supporting values are precisely the lower semicontinuous convex functions with uniformly left-c.e.\ values at rational points. We also distinguish a supremum on the unit slice from attainment of a ratio at a finite example of positive denominator.
+
+\subsection{Inputs and method}
+Two companion manuscripts supply the inputs. The first \cite{Simulation} proves undecidability of weak validity for classical entropy by simulating computations with a uniform linear error bound. The second \cite{Quantum} proves an integer linear retraction from quantum to classical entropy vectors after taking closures. We state exactly what we use in Section~\ref{sec:basics}. In particular their combination gives co-c.e.-completeness of weak quantum validity for every fixed $n\ge18145$. Weak validity includes boundary laws. The strict problem studied in \cite{Mergen} requires a positive margin proportional to total classical entropy.
+
+The essential step here is to make a single simulation select an entire enumerable list by changing only coefficients. A quadratic penalty removes contributions from the wrong list and pays for every approximation error. This yields exact linear images even when the desired image is not closed. For optimization we must also control the denominator. A diagonal quantum encoding keeps the entropy of the full classical tuple. We instead purify the information left over after specifying the designated variable and bound the error on arbitrary states by weak monotonicity. This gives the same exact image in both settings.
+
+Our interest is in classification at fixed large arity. The more specific low-dimensional obstructions are separate results. Takahashi with OpenAI Codex \cite{Takahashi} proved nonsemialgebraicity for four classical variables. Sun \cite{SunRank} established it for linear ranks at eleven variables. Peng \cite{Peng} reports separation from the basic quantum inequalities at twelve systems. At twenty he obtains nonpolyhedrality even after quotienting by modular functions and taking the closure. The quantum companion \cite{Quantum} proves nonsemialgebraicity on three-dimensional sections at eight systems. None of these small-arity assertions is needed for the classification here.
+
+\paragraph{Methodology and data availability}
+The supplement checks finite entropy and polynomial identities, error estimates and a rational grid example. The two results used from the companion manuscripts \cite{Simulation,Quantum} are stated in Section~\ref{sec:basics}. The proofs are independent of the computations. No external data are needed.
+
+OpenAI Codex and parallel AI agents were used to develop and check the arguments, survey the literature, write the programs and draft the manuscript. These internal checks provide neither independent human review nor formal verification.

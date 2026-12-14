@@ -1,0 +1,33 @@
+# Information theory
+
+Research on classical and quantum information theory, with LaTeX sources and programs for checking finite examples.
+
+## Entropy inequalities
+
+The three manuscripts below are review copies dated 14 December 2026.
+
+| Paper | Pages | Materials |
+| --- | ---: | --- |
+| [Undecidability of Linear Information Inequalities and Bag Containment](papers/linear-information-inequalities/undecidability-of-linear-information-inequalities-and-bag-containment.pdf) | 16 | [Source and checks](papers/linear-information-inequalities/) |
+| [Unconditional Quantum Entropy Inequalities and the Classical Entropy Cone](papers/quantum-entropy-inequalities/unconditional-quantum-entropy-inequalities.pdf) | 29 | [Source and checks](papers/quantum-entropy-inequalities/) |
+| [Universal Sections and Noncomputable Optima for Entropy Inequalities](papers/entropy-optimization/universal-sections-and-noncomputable-optima.pdf) | 15 | [Source and checks](papers/entropy-optimization/) |
+
+### Reading guide
+
+The first two papers can be read independently.
+
+- **Classical validity and databases.** Theorem 2.1 encodes a computation with a uniform bound on the error in the entropy constraints. Theorem 3.1 applies it to weak validity of a single linear information inequality. Section 4 translates validity into containment of conjunctive queries under bag semantics.
+- **Quantum entropy.** Theorem 6.1 realizes the classical entropy cone as an exposed face and an integer linear retract of a larger quantum entropy cone. For the eight-system inequalities and the three-dimensional sections, the end of Section 1 gives a shorter route to Section 7. The [coefficient table](papers/quantum-entropy-inequalities/eight-system-forms.tsv) specifies the three forms used there.
+- **Geometry and optimization.** Section 2 states the inputs from the first two papers. The classical results use the simulation theorem. Their quantum counterparts also use the retraction. Section 4 explains how fixing total quantum entropy or the entropy of one designated classical variable can give noncomputable finite suprema.
+
+### Reproducing the manuscripts
+
+Each paper has its own directory. From that directory, run the following command three times to resolve the contents and cross-references.
+
+```sh
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+```
+
+The result is `main.pdf`. The named PDF in the same directory is the review copy. Each paper's README lists its TeX dependencies and explains how to run the optional checks with Python 3.10 or later. The [SHA-256 manifest](SHA256SUMS) covers the files under `papers/`.
+
+The manuscripts disclose the use of AI in developing and reviewing the arguments. The programs test finite instances and identities. The general proofs remain subject to independent review.

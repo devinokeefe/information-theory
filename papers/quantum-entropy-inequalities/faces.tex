@@ -1,0 +1,86 @@
+\section{The classical cone as an exposed face}\label{sec:faces}
+
+Embedding a classical distribution as a diagonal state places its entropy vector in the quantum cone. The converse below is more restrictive. It identifies a face on which the entire quantum entropy vector is classical information in prescribed coordinates. The face is exposed by basic inequalities alone.
+
+\begin{theorem}\label{thm:faces}
+For $k\ge1$ there are explicit integer matrices $J$ and $R$ satisfying
+\[
+   J\CC_k\subseteq\QQ_{3k+1},\qquad
+   R\QQ_{3k+1}\subseteq\CC_k,\qquad RJ=I .
+\]
+The image $J\CC_k$ is an exposed face of $\QQ_{3k+1}$. Its purification is an exposed face of both $\PP_{3k+2}$ and $\QQ_{3k+2}$.
+\end{theorem}
+
+\begin{proof}
+Use three colors as before and two systems $F_1,F_2$, called flags. Write $D_c=[k]_c$ for a whole color, and $\lambda(T)$ for the set of labels represented by an ordinary subset $T$. Let $\widehat J h$ have values
+\begin{equation}\label{eq:lift}
+ (\widehat J h)(T)=
+ \begin{cases}
+   h(\lambda(T)) & \text{if neither flag is present},\\
+   h([k]) & \text{if exactly one is present}.
+ \end{cases}
+\end{equation}
+With both flags use the value on the complement. The map $J$ drops $F_2$. For the classical entropy vector of a law $p$ this prescription is realized by
+\begin{equation}\label{eq:purifiedlift}
+  \sum_x\sqrt{p(x)}
+  \left(\bigotimes_{i=1}^k\ket{x_i}_{i_1}\ket{x_i}_{i_2}\ket{x_i}_{i_3}\right)
+       \ket{x}_{F_1}\ket{x}_{F_2}.
+\end{equation}
+Tracing either flag leaves a classical mixture. This proves inclusion after taking conic combinations and limits.
+
+For an arbitrary input on the $3k+1$ systems use \eqref{eq:purification} to restore $F_2$. For each $i$ take
+\[
+  A=i_1,\quad B=i_2,\quad C=i_3,\quad U=F_1,\quad F=F_2,
+  \quad V=(ABCU)^c
+\]
+in \eqref{eq:purecost}. Let $r^{(i)}$ denote the resulting form $r$ and set $w_i=S(i_*)+r^{(i)}$. Thus \eqref{eq:budgets} holds. Define $R$ by \eqref{eq:correction}. All coefficients are integers, including those from replacing the purifier by complements. By Corollary~\ref{cor:correct}, $R$ takes values in $\CC_k$.
+
+On \eqref{eq:lift}, $S(A)=S(AB)=S(ABC)=h(i)$. All the flagged entropies used in \eqref{eq:purecost} equal $h([k])$. In particular, the complements of $UF$ and $UAFB$ still contain a complete color. Thus $r^{(i)}=0$ and $\Lambda=0$. It follows that $RJh=h$ on the entire coordinate space.
+
+To prove exposure impose, on the pure vector, the equalities
+\begin{align}
+ S(a\mid v)+S(a\mid w)&=0,\label{eq:chargea}\\
+ S(F_1\mid D_1)+S(F_1\mid D_2)&=0.\label{eq:chargeF}
+\end{align}
+In \eqref{eq:chargea}, $a$ runs through the ordinary systems and $v,w$ run through distinct members of the two other systems of its label and the two flags. Each left side is nonnegative by weak monotonicity, and each is zero on the lift. Their sum exposes the common zero set.
+
+At any point of that set, all four conditional entropies in the pairwise sums for $a$ vanish individually. In a group without flags the conditional entropy of adding another occurrence of an existing label is at most zero by strong subadditivity and at least zero by weak monotonicity against a flag. Hence occurrences can be exchanged freely by adding and deleting duplicates. In a group with one flag, adding any ordinary system costs zero, by conditioning on that flag and using the other flag for the reverse bound. Purity equates the two resulting flag entropies, and \eqref{eq:chargeF} equates their common value to the entropy of a complete color. The last condition excludes entanglement confined to the flags. The values with both flags follow by purity. Thus the vector has the form $\widehat J h$, and application of $R$ gives $h\in\CC_k$. All arguments were linear inequalities on the closed cone. Substitution of complements gives exposure on $\QQ_{3k+1}$, and adding the total entropy to the exposing form gives exposure on $\QQ_{3k+2}$.
+\end{proof}
+
+There are two distinct consequences. First, $JR$ is a linear projection preserving the quantum cone. Second, for any classical coefficient vector $c$,
+\begin{equation}\label{eq:equiv}
+  c\cdot h\ge0\ \text{on }\CC_k
+  \quad\Longleftrightarrow\quad
+  c\cdot Rs\ge0\ \text{on }\QQ_{3k+1}.
+\end{equation}
+The inequality on the right has no side conditions on the state. Every classical violation lifts to a diagonal violation. The existence of a face alone would not supply the explicit unconditional inequality in \eqref{eq:equiv}.
+
+\begin{corollary}[Identification of registers]\label{cor:identify}
+Let $\iota h$ repeat each of $k$ labels four times, evaluating a subset of the $4k$ systems at the set of labels it contains. Then $\iota\CC_k$ is an exposed face of $\QQ_{4k}$. There is an integer map $R'$ with $R'\QQ_{4k}=\CC_k$ and $R'\iota=I$ on all set functions vanishing at the empty set.
+\end{corollary}
+\begin{proof}
+Group the fourth occurrences into one register and apply $R$. The grouping takes $\iota h$ to $Jh$. For exposure, purify by one more system and impose \eqref{eq:chargea} for each physical system $a$, now with $v,w$ drawn from its three partners and the purifier. On a repetition the conditional entropy given the purifier is zero since deleting one occurrence loses no label. Conversely the equations force all four individual conditional entropies to vanish. As above, in any subset of physical systems a duplicate can be added at zero cost, by strong subadditivity against its partner and weak monotonicity against the purifier. This gives a repetition, and $R'$ puts its underlying vector in $\CC_k$.
+\end{proof}
+
+In the terminology of \cite[\S14]{Peng}, every classical law is therefore the restriction of a quantum law under identification of registers if one drops the requirement that the \emph{quantum} law be balanced. Indeed the lift $c\cdot R'$ restricts to $c$ identically. Balance means vanishing on modular functions. In general our correction does not preserve it. On the modular input consisting of one fair bit at an ordinary first occurrence and trivial systems elsewhere, $\Lambda\ge2$ in \eqref{eq:correction}. Even the classical form $I(1:2)$ for $k\ge2$ then has strictly positive lifted value, since its value on $\sum_D r_D$ is $2^{k-2}$.
+
+\subsection{A version without flags}
+Call $h$ tight if $h=h^\downarrow$. With $3k$ systems in a pure state, take, for each label $i$,
+\[
+ A=i_1,\quad B=i_2,\quad C=i_3,\quad
+ U=D_1\setminus A,\quad F=D_2\setminus B,\quad V=(ABCU)^c
+\]
+in \eqref{eq:purecost}. The same correction, followed by tightening, maps $\PP_{3k}$ onto the tight part of $\CC_k$.
+
+To see surjectivity, take classical laws whose suitably scaled entropy vectors tend to a tight $h$. Omit the flags in the pure state \eqref{eq:purifiedlift}. For the entropy vector $h_p$ of a single law, the entropy of any cut $T,T^c$ of this state lies between
+\begin{equation}\label{eq:cutbounds}
+ h_p(\lambda(T))+h_p(\lambda(T^c))-h_p([k])
+ \quad\text{and}\quad \min\{h_p(\lambda(T)),h_p(\lambda(T^c))\}.
+\end{equation}
+Dephasing either side gives the upper bound. For the lower bound measure one side in the given basis. The conditional states of the other side are pure, so the mutual information of the outcome with the other side equals the cut entropy. Measuring that side also gives the classical mutual information on the left of \eqref{eq:cutbounds}, which can only be smaller.
+
+For every coordinate used in \eqref{eq:purecost}, \eqref{eq:budgets} or a monochromatic test, some side represents all labels or all but one. Thus the two bounds agree in the limit. In particular $S(A),S(AB),S(ABC)$ tend, with the chosen scaling, to $h(i)$, and
+\[
+ S(U),S(V),S(F),S(UF),S(UA),S(UABC),S(FB),S(UAFB),S(BV)
+\]
+all tend to $h([k])$. The costs vanish in the limit. All other coordinates are bounded by \eqref{eq:cutbounds}, so a subsequence yields the required point of $\PP_{3k}$. We need no formula for the other coordinates of that point. It follows by Lemma~\ref{lem:tight} that balanced classical inequalities can already be tested on $3k-1$ arbitrary quantum systems using the linear map just described and purification. Here again balance is a condition on the classical input law.
