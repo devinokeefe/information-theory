@@ -21,16 +21,39 @@ For an $A$ label at each site, an $a$ by $4$ matrix over $\F_q$, take the span o
                \prod_{t=0}^{r-1}\frac{q^{a/2}-q^t}{q^a-q^t}
                   \le q^{-ar/2}.
 \]
-Thus survival of a label with word $W$ costs at most $7^{-d_W/2}$. There are at most $7^{4K+O(n)}$ words, by the subspace count in dimension four over $\F_q$.
+Thus survival of a label with word $W$ costs at most $7^{-d_W/2}$. There are at most $7^{w_0}$ words, with
+$w_0=4K+n$. In fact the Gaussian coefficient for $j$-spaces in four
+dimensions is at most $q^{j(4-j)}/\prod_{i=1}^j(1-q^{-i})$.
+The denominator is at least $1-\sum_{i\ge1}q^{-i}\ge5/6$.
+Summing over the five values of $j$ gives at most $6q^4$ choices at a
+site.
 
-Use $F(W,V)$ here for the purity times $D_0$ of the output with \emph{column} masks $W,V$ on the two sides. The normalized purity of any masked output is the sum of squared input Weyl expectations over retained labels. For terms where the $A$ labels have exact row spans $W$, enlarge to all labels in the expansion of $W$. Lemma~\ref{t:mask} and Proposition~\ref{t:forms}(a) give
+Use $F(W,V)$ here for the purity times $D_0$ of the output with
+\emph{column} masks $W,V$ on the two sides. Parseval in the Weyl basis
+expresses this number as the sum of the squared moduli of input Weyl
+expectations over the retained labels. The radicals of the two direct
+sums together have dimension at most $2G_a$. By Lemma~\ref{t:mask},
+\[
+        F(W,V)\le 7^{(d_W+d_V)/2+G_a}.
+\]
+For the actual random rows group the nonnegative terms with exact $A$
+row spans $W$. Each survives with probability at most $7^{-d_W/2}$.
+The sum before this survival factor is bounded by $F(W,V)$, since all
+its labels belong to those column spaces. Consequently
 \begin{align}
  \E 7^{X_V}
     &=7^{-d_V/2}\E_{\uu} D_0 \Tr\rho_{\uu,V}^2 \notag\\
     &\le\sum_W 7^{-(d_V+d_W)/2} F(W,V)
-                               \le 7^{4K+o(K)}.                    \label{e:volume}
+                      \le 7^{w_0+G_a}.                    \label{e:volume}
 \end{align}
-This is uniform over $V$ and the input. In particular $\E (X_V)_+=O(K)=o(N)$. Later we will sharpen this estimate to $o(K)$ on the inputs of interest.
+For any $x\ge0$ the tail above $w_0+G_a+x$ is at most $7^{-x}$.
+Integration gives
+\[
+             p_+=\sup_V\E(X_V)_+\le w_0+G_a+1/\ln7 .
+\]
+The right side divided by $N$ tends to zero. Its ratio to $K$ need not
+tend to zero. Section~\ref{s:sharpen} will improve the estimate on $p_+$
+for the inputs under consideration.
 
 \subsection{Prescribing an arbitrary column array}
 
@@ -44,39 +67,147 @@ Under~\eqref{e:inverse-in} and~\eqref{e:upperassume},
 $\sup_V\E|X_V|=o(s_0)$.
 \end{lemma}
 \begin{proof}
-Put $g(V)=h(V)-d_V/2$. This is supermodular under coordinatewise sum and intersection by Lemma~\ref{t:mask} and the dimension formula. It is bounded above by $o(s_0)$ uniformly. For $V$ an array of independent uniform planes, $\E_V g(V)\ge-o(s_0)$ by~\eqref{e:inverse-in}, since $d_V=N$. Call this property of a random array saturation. For any two coupled saturating arrays, both their intersection and sum saturate. Indeed the sum of their mean $g$ values can only increase under this operation, and each resulting mean still has the same uniform upper bound. A bounded number of such operations preserves saturation.
+Write $g(V)=h(V)-d_V/2$ in this proof, with an array as its argument.
+The entropy deficit is supermodular by Lemma~\ref{t:mask} applied with
+the same row mask on both operands, followed by averaging in that
+mask. The dimension term is modular. We have $g(V)=\E X_V\le p_+$.
+For the array of independent uniform planes, $d_V=N$ and
+$\E_V g(V)\ge-u_0$ by Section~\ref{s:inverse}.
 
-Here is an explicit construction with the same operations at all sites, using independent randomness between sites. An intersection of two uniform planes coupled to meet in a line gives a uniform line, by applying a uniform change of basis to a fixed pair. Given instead a prescribed line $L$, sample two distinct planes through $L$ in an invariant way and in each choose two distinct lines other than $L$, uniformly. Each of these four lines is uniform among the lines other than $L$, by transitivity of the stabilizer of $L$. Summing the two lines in each plane and intersecting the resulting planes produces $L$. The same two sums and intersection can produce zero, using a uniform ordered complementary pair of planes and two uniform distinct lines within each. Finally, sum four such results to produce any prescribed space, padding a basis with zero choices. All sums with more than two inputs can be taken successively.
+Say that a law has loss $l$ if its mean of $g$ is at least $-l$.
+For two arrays of losses $l_1,l_2$ with \emph{any} coupling, their
+coordinatewise sum and intersection each have loss at most
+$l_1+l_2+p_+$. Indeed their two means sum to at least $-l_1-l_2$,
+and the other mean is at most $p_+$. We now give the complete list of
+operations producing any fixed array from uniform planes, allowing
+one small change of distribution.
 
-The required random lines at the start of these operations have uniform marginals at each site, up to the exclusion of a single specified line. Couple each such line to a uniform one with discrepancy probability $O(q^{-3})$ per site. This can be done by independent randomization given each initial line, independently between sites, without requiring independence between the different arrays. The change in mean $g$ per array is $O(Nq^{-3})=o(K)$, since one site costs $O(m)$ by Lemma~\ref{t:mask}. Thus those arrays also saturate. The fixed construction proves saturation for every deterministic $V$, uniformly. This and~\eqref{e:upperassume} give the claim.
+At each site apply a uniform change of basis to two fixed planes
+meeting in a line. The marginals are uniform planes and their
+intersection is a uniform line. Independent choices between sites
+give loss at most $2u_0+p_+$ for a uniform line array. At any chosen
+sites we may exclude one prescribed line from the law. Redraw only
+when that line was sampled, using the uniform law on the remainder.
+The mismatch probability is $1/(q^3+q^2+q+1)$ per such site. In
+comparing two choices, the dimension term is unchanged. At fixed other
+coordinates the change of $h$ is at most $2m$, by comparison with the
+zero space at that site. Thus the modified line arrays have loss
+\[
+       l_1=2u_0+p_++\frac{2N}{q^3+q^2+q+1}.
+\]
+
+To prescribe a line $L$ at a site, sample uniformly two distinct
+planes through $L$, and in each plane sample two distinct lines other
+than $L$ uniformly. Each of the four marginal lines has the required
+modified law, by transitivity of the stabilizer of $L$ on the other
+lines. The sum in each pair is its plane and the intersection of the
+two planes is $L$. To prescribe zero instead, use a uniform ordered
+pair of complementary planes and in each two distinct uniform lines.
+These four lines have unmodified uniform marginals and the same
+operations give zero. Therefore, using independent choices between
+sites with the specified operation at each one, any array of lines
+and zeros has loss at most $l_2=4l_1+3p_+$.
+
+Finally choose a basis at each site of a prescribed array, padding it
+with zeros to four entries. Summing the four corresponding arrays
+costs three further binary operations and gives loss
+$l_3=4l_2+3p_+$. This bound is uniform and
+\[
+            \sup_V \E |X_V|\le r_{20}:=2p_++l_3,
+\]
+because $|x|=2x_+-x$. For either chosen scale with
+$p_+/s_0\to0$, also $r_{20}/s_0\to0$. This includes the change of law
+since $N/(Kq^3)=2a/q^3\to0$.
 \end{proof}
 
 \subsection{Operators nearly fixing the vector}
 
-Take spectral projections $P_{\uu,V}$ on eigenvalues with
+At the current scale put
 \[
-                        \log(D_0\gamma)\ge d_V/2-z
+       z_{s_0}=\mathcal D_{s_0}(r_{20}),\qquad
+       \alpha_{s_0}=\sqrt{r_{20}/z_{s_0}} .
 \]
-where $z=o(s_0)$ is large enough that the missed mean mass tends to zero, uniformly by Lemma~\ref{t:transfercolumns}. Each projection belongs to the retained algebra and has normalized trace at most $7^{-d_V/2+z}$. Therefore the positive contractions
+Here $z_{s_0}/s_0\to0$ and $\alpha_{s_0}\to0$.
+Take spectral projections $P_{\uu,V}$ on eigenvalues with
+$\log(D_0\gamma)\ge d_V/2-z_{s_0}$. The mean missed mass is at most
+$\alpha_{s_0}^2$ by Markov's inequality. Functional calculus places
+each projection in the retained algebra. Its normalized trace is at
+most $7^{-d_V/2+z_{s_0}}$ since the eigenvalues sum to one.
+Self-adjointness of a Weyl mask for the trace pairing gives
+$\langle\psi,P_{\uu,V}\psi\rangle=\Tr(P_{\uu,V}\rho_{\uu,V})$.
+Since $0\le T_V\le I$ implies $(I-T_V)^2\le I-T_V$, we have
 \begin{equation}\label{e:fixing}
-                  T_V=\E_{\uu}P_{\uu,V},\qquad
-                          \|T_V\psi-\psi\|=o(1)
+                T_V=\E_{\uu}P_{\uu,V},\qquad
+                   \|T_V\psi-\psi\|\le\alpha_{s_0}.
 \end{equation}
-nearly fix the \emph{input} vector, since the conditional expectation preserves the expectation of a retained projection. Any bounded-length ordered product of these contractions also nearly fixes it by telescoping.
+For a product of $L$ such operators in any order, subtract its
+successive shorter products, dropping the rightmost factor at each
+step. The complete product on $\psi$ therefore costs at most
+$L\alpha_{s_0}$ in norm.
 
-Group the Weyl expansion of $T_V$ according to the exact $A$ word $W$, writing the pieces $T_{W,V}$. They are supported on the column algebras of $W,V$ and satisfy
+For the next calculation allow \emph{any} real threshold parameter $z$
+in place of $z_{s_0}$, keeping just the trace bound. Write $T_{W,V}$
+for the sum of the Weyl terms of $T_V$ with exact $A$ word $W$.
+For one such label let $c_{\uu}$ be the coefficient in $P_{\uu,V}$.
+It vanishes off the event of retention, so
+\[
+       |\E_{\uu}c_{\uu}|^2
+                  \le 7^{-d_W/2}\E_{\uu}|c_{\uu}|^2 .
+\]
+Sum over these labels and use Parseval. The sum of the squared
+coefficients before averaging, even over all labels, is the normalized
+trace of $P_{\uu,V}^2=P_{\uu,V}$. This proves
 \begin{equation}\label{e:HSnormalized}
                    D_0^{-1}\|T_{W,V}\|_{\hs}^2
                           \le 7^{-(d_W+d_V)/2+z}.
 \end{equation}
-Indeed for each Weyl coefficient of $P_{\uu,V}$ apply Cauchy--Schwarz to the expectation with the indicator that this coefficient is allowed. The indicator costs at most $7^{-d_W/2}$ in the squared bound. Sum the mean squares by orthonormality for normalized trace and use the trace bound for the projections. This argument holds with any real $z$ and no concentration assumption.
 
-Enlarge each column space to a nondegenerate one, adding at most $o(k)$ dimensions per site using Proposition~\ref{t:forms}(a). Pair each radical basis with dual vectors in the orthogonal complement of a maximal nondegenerate part. Use the same $B$ enlargement at a given $V$ for every $W$, and no enlargement at all on the special spaces. Each $T_{W,V}$ now acts as an operator on a tensor factor of Hilbert dimension $7^{(d_W+d_V)/2+o(K)}$, times identity. On this \emph{active factor} the ordinary Hilbert--Schmidt norm of the operator is at most
+The $A,B$ labels of the piece belong to the two column algebras
+$W,V$. Enlarge each local column space to a nondegenerate one. In the
+orthogonal complement of a maximal nondegenerate part, choose dual
+vectors to a basis of its radical using nondegeneracy of the ambient
+form. The resulting pairing matrix on the radical and these vectors
+has blocks $0,I,-I$ and an arbitrary alternating last block, so is
+invertible. This adds at most $g(a)$ label dimensions per site. Make
+the choice at $B$ depend only on $V$ and keep the special spaces
+unchanged. On both sides together the enlarged labels have dimension
+at most $d_W+d_V+2G_a$. Therefore $T_{W,V}$ is an operator on an
+active tensor factor of dimension at most
+$7^{(d_W+d_V)/2+G_a}$ times the identity elsewhere. Its normalized
+Hilbert--Schmidt norm agrees with that on the whole space.
+Multiplying~\eqref{e:HSnormalized} by the active Hilbert dimension
+gives, for the ordinary norm on this factor,
 \begin{equation}\label{e:HSactive}
-                                7^{z/2+o(K)} .
+             \|T_{W,V}\|_{\hs,\mathrm{active}}
+                    \le 7^{(z+G_a)/2}.
 \end{equation}
-This follows by multiplying the normalized square by the active Hilbert dimension.
 
-At scale $N$ there are only $7^{o(N)}$ words, and we can truncate each active operator at a sufficiently small singular value $7^{-o(N)}$. More precisely choose the cutoff exponent to dominate $4K+O(n)$ by a diverging factor while staying $o(N)$. The total operator norm error then tends to zero. By~\eqref{e:HSactive} the number of retained singular terms and the sum of their coefficients are both $7^{o(N)}$. The same assertion holds for a bounded ordered product of $T_V$ after expanding. First control the truncation errors on the complete factors, of norm at most one before truncation, and then multiply out. The individual terms are products of rank-one maps on successive active factors, with identities on their complements.
+\anote{First expansion, at scale $N$}
+Now use $z=z_N$. Set $a_{20}=(z_N+G_a)/2$,
+$t_{20}=\mathcal D_N(w_0+2a_{20})$ and
+$\varepsilon_{20}=7^{w_0-t_{20}}$. In each active singular value
+decomposition keep only singular values at least $7^{-t_{20}}$.
+The full sum over words changes in operator norm by at most
+$\varepsilon_{20}$, since each discarded matrix has operator norm at
+most the threshold. The count per word is at most
+$7^{2a_{20}+2t_{20}}$ by the sum of squares. The coefficient sum per
+word is at most $7^{2a_{20}+t_{20}}$ by dividing the sum of squares by
+the threshold.
 
-At scale $K$ the word count prevents this direct truncation. We will return to~\eqref{e:HSactive} after the first use of the inverse argument.
+For any fixed upper bound $L$ on the number of factors, this gives an
+expansion of the unit input by products of rank-one active maps with
+identities on the complementary factors. Indeed each truncated
+\emph{whole} operator has norm at most $1+\varepsilon_{20}$.
+Telescoping before multiplying out the singular terms, and using
+\eqref{e:fixing}, gives admissible parameters
+\[
+ \begin{split}
+ b_{20}&=1+L(w_0+2a_{20}+2t_{20}),\\
+ e_{20}&=L\alpha_N+L(1+\varepsilon_{20})^{L-1}\varepsilon_{20}.
+ \end{split}
+\]
+The first bounds the log of the count plus the coefficient sum, and
+the second bounds the norm error. We have $b_{20}/N\to0$ and
+$e_{20}\to0$. At scale $K$ the log count $w_0$ alone would exceed the
+allowable loss. We keep~\eqref{e:HSactive} for that scale and defer the
+expansion until we have restricted the set of words.

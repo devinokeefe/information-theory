@@ -21,4 +21,608 @@
 
 \noindent\textit{Quantifiers.} In the inverse theorem the number of positions is arbitrary as the local dimension grows. In Part III we fix one sufficiently large dimension. All uses of tensor powers in the channel and state proofs then concern the same finite systems. The label spaces are enormous even before specifying the control alphabet. No claim of computational efficiency is intended.
 
+\noindent\textit{Use in the capacity-gaps construction.}
+The companion argument uses the particular displacement average
+\eqref{e:mask}, as well as Theorem~\ref{t:entropy} and
+Corollary~\ref{t:oneboolean}. The finite rational law
+on the masks is relevant in addition to the numerical value of the
+entropy infimum.
 
+\clearpage
+\bookmarksetupnext{startatroot,level=1}
+\markboth{}{\textsc{External inputs and their use}}
+\subsection*{External inputs and their use}
+
+\noindent We give the statements used from the literature and the substitutions
+in the proofs. Pages refer to the linked preprints unless indicated.
+The last part lists methods with local proofs.
+
+\subsection*{Coding and entanglement}
+
+\anote{Channel codes, Sections 4--7, 37--39 and 41--44}
+For a finite memoryless channel take an isometry with outputs $B,E$.
+Bob receives $B$ and the whole of $E$ is available to an eavesdropper.
+For $n$ uses write $B,E$ also for the two blocks. With vanishing error,
+no assistance and arbitrary inputs on the block, the three rates in
+\eqref{e:qcap}--\eqref{e:ccap} are the limits of $1/n$ times
+\[
+ \max_\rho[S(B)-S(E)],\qquad
+ \max_{\{p_x,\rho_x\}}[I(X:B)-I(X:E)],\qquad
+ \max_{\{p_x,\rho_x\}} I(X:B),
+\]
+respectively. The letters can be mixed. All rates here are in nats.
+A rate in bits, qubits or singlets is multiplied by $\log 2$.
+For each of the three maxima, independently choosing the inputs or
+ensembles on two blocks adds the objective values. A superadditive
+sequence $u_n$ bounded above linearly satisfies
+$\lim u_n/n=\sup_j u_j/j$ by writing $n=qj+r$ and bounding
+$u_n\ge q u_j+u_r$ with $u_0=0$. This gives the suprema used here.
+Negating the sequence gives the subadditive version for costs and minima.
+
+\begin{itemize}[leftmargin=1.45em]
+\item For quantum transmission use \cite[Theorem~5, (36), p.~11,
+and Proposition~7, (53), pp.~14--15]{Devetak}. The first gives the
+entanglement generation rate. The second identifies it with
+subspace transmission at rate $(\log\dim\hh)/n$ as defined after
+(51). The references to Lloyd and Shor~\cite{Lloyd,Shor}
+give the history of the coherent information approach.
+\item For private messages use the displayed formula preceding (30)
+and (30)--(31) in \cite[Section~3, p.~9]{Devetak}. The model on
+p.~3 permits a public message. The converse covers that larger
+class and the direct coding proof on p.~5 dispenses with it.
+For mean $\bar\rho=\sum_x p_x\rho_x$ the difference of mutual
+informations is
+$\ic(\bar\rho)-\sum_x p_x\ic(\rho_x)$. Minimizing the second term at
+fixed mean and then maximizing over the mean gives exactly the stated
+ensemble maximum.
+\item For classical messages \cite[theorem on p.~131 and Sections VI--VII]{SW}
+gives achievability for a fixed prior on a finite alphabet of arbitrary
+signal states $\sigma_x$. The theorem in \cite[(5), p.~3]{Holevo}
+gives the capacity of the resulting classical-input channel as the
+maximum over priors of
+$S(\sum p_x\sigma_x)-\sum p_x S(\sigma_x)$. Set
+$\sigma_x=N^{\otimes n}(\rho_x)$ and use a block as a letter.
+For the converse any length-$n$ code already supplies such an ensemble.
+Data processing through the decoder and Fano's inequality bound
+$(1-\eps)\log M$ by $I(X:B)+\bin(\eps)$ for $M$ equiprobable messages
+at error $\eps$. Here $\bin$ denotes binary entropy.
+\end{itemize}
+
+\anote{Formation, Sections 8 and 44}
+For any finite bipartite state $\rho$, \cite[Theorem~1, (7),
+pp.~2--3]{HHT} gives the asymptotic singlet cost of preparing copies by
+local operations and classical communication (LOCC) with vanishing
+error. In our units it is
+$\Ec(\rho)=\lim_n\Ef(\rho^{\otimes n})/n$, where $\Ef$ minimizes the
+mean marginal entropy over pure-state ensembles of the specified state.
+The source uses Bures distance. With root fidelity
+$F=\|\sqrt{\rho}\sqrt{\sigma}\|_1$ and $\delta=\|\rho-\sigma\|_1/2$,
+$1-F\le\delta\le\sqrt{1-F^2}$ by the
+\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.3.pdf}{Fuchs--van de
+Graaf inequalities, Watrous, Theorem~3.33}. The vanishing-error
+condition is therefore unchanged. The lower bound on every vector in
+a support and the construction of ensembles with the required mean are
+separate arguments here.
+
+\anote{One-way distillation, Sections 8, 39 and 41--44}
+For $\xi=\rho_{AB}^{\otimes n}$ write $b$ for Alice's block dimension.
+Communication is from Alice to Bob. In
+\cite[Theorem~13, p.~9]{DW} (journal Theorem~3.4, pp.~222--223) choose an instrument
+$(\calT_\ell)$ on $A$ with quantum output $A'$ and publicly announced
+outcome $\ell$. Let $p_\ell\xi_\ell=(\calT_\ell\otimes\id)(\xi)$
+with $\xi_\ell$ normalized for each positive $p_\ell$. Then
+\[
+ D_\to^{(1)}(\xi)=
+ \max_{(\calT_\ell)}\sum_\ell p_\ell [S(B)-S(A'B)]_{\xi_\ell},
+ \qquad
+ \dto(\rho)=\lim_{n\to\infty} D_\to^{(1)}(\xi)/n .
+\]
+One can take at most $b^2$ outcomes, each with one Kraus operator.
+Polar decomposition then permits $A'$ of dimension $b$.
+Convexity of $-S(A'|B)$ permits arbitrary branch refinements for
+an upper bound, and processing at Bob can only decrease it.
+
+\anote{One-way key, Sections 8, 39 and 41--44}
+In \cite[Theorem~8, p.~5]{DW} take a purification $\xi_{ABE}$, a
+POVM $(Q_x)$ at Alice and a public channel $R(t|x)$ on the outcome.
+For $X,T$ classical the $(x,t)$ block on $BE$ is
+\[
+ R(t|x)L_x,\qquad
+ L_x=\Tr_A\!\left[\xi_{ABE}(Q_x\otimes I_{BE})\right],\qquad
+ p_x=\Tr L_x .
+\]
+Thus the block is equally $R(t|x)p_x$ times the normalized conditional
+state $L_x/p_x$ when $p_x>0$. Null blocks contribute zero. This fixes the
+normalization of the state display in the source, where an explicit
+$p_x$ appears beside the partial trace. The measured state immediately
+before Theorem~8 already has blocks $L_x$. Using both $p_x$ and the
+unnormalized $L_x$ would give total trace $\sum_x p_x^2$.
+With Eve holding $E$ the formula is
+\[
+ K_\to^{(1)}(\xi)=\max_{Q,R}[I(X:B|T)-I(X:E|T)],
+ \qquad K_\to(\rho)=\lim_{n\to\infty}K_\to^{(1)}(\xi)/n .
+\]
+The printed Theorem~8 in version~1 omits $1/n$ in the limit.
+The journal Theorem~2.8 on p.~216 includes it. It is also the
+normalization of Theorem~6 of version~1 for a classical input and of
+the converse starting from $nR$ on p.~6. Each one-copy functional applied
+to $\xi$ is a block total. One can take $|X|\le b^4$, $|T|\le b^2$
+and deterministic $T$ given $X$. The bounds are used in
+Section~\ref{s:slow}.
+
+Here is a direct check of the outcome counts. Absorb $R$ into the
+effects $Q_{xt}=R(t|x)Q_x$ and include $t$ in the fine outcome.
+For an effect $Q$ write $f(Q)$ for the trace of its block times
+$S(B)-S(E)$ on the normalized block, or zero at zero trace. The objective is
+$\sum_t f(\sum_xQ_{xt})-\sum_{x,t} f(Q_{xt})$.
+At each $t$ with more than $b^2$ nonzero effects, take a nonzero real
+linear dependence among them and vary their scalar multipliers from
+one along it, preserving their sum. The dependence has both signs,
+so the feasible interval has two finite endpoints. Homogeneity
+makes the objective affine along this line. One endpoint loses no
+value and removes an effect. Repeat, then use dependences among the
+sums over $x$, scaling each group together. This leaves at most
+$b^2$ groups of at most $b^2$ effects each. For distillation, after
+single-Kraus refinement, vary dependent effects $A_\ell^\dagger A_\ell$
+by scaling each $A_\ell$ by the square root of its
+multiplier. The branch average is again affine.
+
+\anote{Public communication and continuity}
+For $\delta\le\eps\le1$, \cite[Lemma~2, pp.~2--3]{Winter} gives
+\[
+ |S(A|B)_\rho-S(A|B)_\sigma|
+ \le 2\eps\log|A|+(1+\eps)\bin\bigl(\eps/(1+\eps)\bigr).
+\]
+Here $|A|$ is a dimension. Use Alice's final key $K$ of size $M$ as $A$,
+and Eve and the public transcript as $B$. The ideal conditional entropy
+is $\log M$. For Bob, adjoining the error bit to the decoded key
+bounds the conditional entropy of $K$ by
+$\bin(\eps)+\eps\log M$ at error $\eps$.
+Subtracting the two bounds and taking Alice's full classical output as
+$X=(K,T)$ gives the one-way key converse with an error independent of
+the transcript alphabet. This explains why a communication-rate bound
+in the protocol definition of the source is unnecessary here.
+
+\anote{Two-way key, Section 45}
+For a finite state with Eve holding a purification, use
+\cite[Theorem~5, pp.~22--23, and Theorem~9, (159), p.~27]{HHHO}.
+The first identifies the vanishing-error secret-key rate under public
+discussion with the LOCC rate of approximating private states of matching
+key size. Only convergence of errors to zero is used. In the conversion
+by purifications in (124)--(127), an initial full trace-norm error $\eps$
+gives root fidelity at least $1-\eps/2$, hence full trace-norm error at most
+$2\sqrt{\eps}$ after conversion. With half trace distance throughout,
+the corresponding bound is $\sqrt{2\eps}$. This specifies the convention
+needed when reading (123) alongside (13). The second theorem gives
+\[
+ K_{\leftrightarrow}(\rho)\le E_R^\infty(\rho)
+  =\lim_n E_R(\rho^{\otimes n})/n\le E_R(\rho),
+ \qquad E_R(\rho)=\inf_{\sigma\ {\rm separable}}D(\rho\|\sigma).
+\]
+The last inequality uses product comparisons.
+
+One can check the rate bound directly after the first conversion.
+For a private state with key size $M$, untwist the shield and test the
+maximally entangled key projector. The private state passes with certainty.
+On a product vector $\sum_i\ket i u_i\otimes\sum_j\ket j v_j$ of unit
+local norms the acceptance probability is at most
+$M^{-1}(\sum_i\|u_i\|\,\|v_i\|)^2\le M^{-1}$, since each diagonal
+key block applies a unitary to the shield. Convexity covers separable
+states. If the produced state passes with probability $p$, data processing
+through LOCC and this binary test gives
+$E_R(\rho^{\otimes n})\ge p\log M-\bin(p)$.
+As $p\to1$ this yields the stated rate inequality with arbitrary shield
+size. Section~\ref{s:twoway} constructs its protocol and its separable
+comparison for general coherent label weights. The private-state
+bounds with uniform key labels in \cite[Theorems~3 and~4]{HHHO}
+are background.
+
+\subsection*{The estimates in the fixed-dimension argument}
+
+\anote{Uniform smoothness, Section 14}
+For two complex matrices $U,V$ of the same size, including rectangular
+matrices, and real $2\le p<\infty$, the ordinary Schatten norms satisfy
+\[
+ \left(\frac{\|U+V\|_p^p+\|U-V\|_p^p}{2}\right)^{2/p}
+ \le \|U\|_p^2+(p-1)\|V\|_p^2 .
+\]
+This is \cite[Fact~4.1, (4.3), p.~6, with conventions on p.~5]{HNTW},
+which credits Tomczak-Jaegermann and Ball, Carlen and Lieb.
+Lemma~\ref{t:annorth} takes $p=2+2k^{-40}$ and embeds a field $U_s$
+as a direct sum with blocks
+$(\Pr(s)R^{n k^{-40}})^{1/p} U_s$. The $p$th power of its Schatten
+norm is the required weighted trace sum. The paper derives the
+one-sided inequality by taking a tangent at a stationary point, then
+pays the factor $p-1$ only when a pair differs from the reference.
+
+\anote{Additive energy, Section 21}
+For a nonempty finite set $A$ in an abelian group take $E(A)$ to count
+ordered quadruples with $a_1+a_2=a_3+a_4$.
+If $E(A)\ge |A|^3/K'$, $K'\ge1$ and $0<\eps<1/2$,
+\cite[Theorem~1.2, p.~2]{RS} gives $S\subseteq A$ with
+\[
+ |S|\ge(1-\eps)|A|/\sqrt{K'},\qquad
+ |S-S|\le 2^{33}\eps^{-9}(K')^4|S| .
+\]
+For the threshold set $A=\Gamma$ in Section~\ref{s:clifford},
+$D=7^h$, $\tau=\lceil t\rceil\ge1$,
+$D7^{-5\tau}\le |A|\le D7^{5\tau}$ and
+$E(A)\ge D^3 7^{-20\tau}$. Thus $K'=7^{35\tau}$ and
+$\eps=1/4$ work. The size is at least $D7^{-24\tau}$ and the
+difference bound is $2^{51}7^{140\tau}|S|\le 7^{160\tau}|S|$.
+The minimizing-subset argument there gives
+$|S+S|\le7^{320\tau}|S|$.
+
+\anote{Bounded torsion, Section 21}
+For a nonempty finite set $S$ in an abelian group killed by an integer
+$m\ge2$, with $|S+S|\le K''|S|$,
+\cite[Theorem~1.1, p.~1]{GGMT} covers $S$ by at most
+$(2K'')^{O(m^3)}$ cosets of one subgroup of size at most $|S|$.
+Only the cover and size are used. Here $m=7$ and
+$K''=7^{320\tau}$. Fix an integer $C_{\rm cov}\ge1$ bounding the
+exponent for $m=7$, independently of the dimension. The subgroup is
+$\Fseven$-linear. One coset then has at least
+$D7^{-(24+321 C_{\rm cov})\tau}$ elements of $S$.
+The extraction of an isotropic subspace, character and overlap from
+these data is proved in Section~\ref{s:clifford}. The argument needs
+no numerical value for $C_{\rm cov}$.
+
+\subsection*{Computability}
+
+\anote{The imported game theorem, Section 36}
+By \cite[Theorem~2.31, p.~20, and Remark~5.8, p.~133]{BCV}, one
+polynomial-time algorithm produces from a machine $M$ a finite tailored
+game given by a verifier. If $M$ halts on empty input, there is a
+perfect Z-aligned signed-permutation strategy commuting along edges.
+Otherwise the supremum of the success probability of finite-dimensional
+synchronous strategies is at most $1/2$. The theorem prints a strict
+inequality. The weak inequality in the remark suffices even if a
+supremum is unattained. The following details fix the model.
+
+\begin{itemize}[leftmargin=1.45em]
+\item Definitions 2.16, 2.18, 2.21 and 2.24 on pp.~15--17 use one
+projective measurement $(P^x_a)_a$ per question in a common finite
+dimension $d$. On a supported ordered edge $xy$ the probability of
+$a,b$ is $\Tr(P^x_aP^y_b)/d$. In the completeness case the bit
+observables are signed permutations, diagonal on readable bits
+(Definition~2.27, p.~18). Definitions 2.11--2.15 on p.~14 realize them
+on the odd functions of a doubled set with a common sign flip $J$.
+The soundness supremum allows all the projective measurements above.
+\item Definitions 2.39--2.48 on pp.~25--27 specify the sampler,
+lengths, constraint processor and decider. Lemma~2.61 on p.~32 and
+Remark~5.8 give the terminating machines for this verifier. Exploring
+the finite sampler tree yields exact probabilities by summing $2^{-r}$
+for paths of $r$ fair bits. Definition~4.16 on p.~86 also describes
+sampling by a pushforward of a uniform string. Only finite tables on
+supported inputs are required.
+\item The format check of Definition~2.45 rejects malformed inputs and
+allows an empty constraint list. Definition~2.48 uses the inconsistent
+row $J$ for malformed output. On a repeated question the probability
+of differing answers is zero by orthogonality. In two answer slots
+evaluate the readable parts at the same answer and substitute
+$(a,a,1)$ into each parity row. This adds the two bit coefficient lists
+modulo two and retains the last coefficient once. This agrees with a
+predicate on the single set $S_x$ in Definitions~2.16 and~2.24 and
+Remark~2.17. Section~\ref{s:score} then uses a fresh dummy with
+one possible answer.
+\end{itemize}
+
+\anote{The reduction proved here}
+Definition~1.4 on p.~8 of \cite{BCLV} takes the supremum over
+permutations of finite sets, sampling the stabilizer of a uniform
+point. A word belongs to that stabilizer exactly when it fixes the
+point. Definition~7.1, Check~4 on p.~38 uses an ordered product with
+a single $J$ term and one list per endpoint. The dummy construction
+keeps the two lists disjoint. For comparison, Theorem~7.3 on p.~39,
+with maximum answer length $\Lambda>0$, gives perfect finite
+completeness under the signed-strategy hypothesis and converts test
+success at least $1-\eps$ to game success at least
+$1-C\Lambda^4 2^{6\Lambda}\eps$ for a universal $C$. Theorem~7.4
+there records the game theorem. A finite-action gap also appears in
+\cite[Proposition~2 and Appendix~B]{Xiao}.
+In Section~\ref{s:score} a single strategy wins at least the fraction
+passing the character checks on all supported edges, and the perfect
+case lifts exactly. Reducing $k$ names to three divides the supremum
+by $k$, giving $a_M=1/k$, $g_M=1/(2k)$ in~\eqref{e:externalgap}.
+The interpreter and weighted sum are subsequent steps.
+
+\anote{Effective finite optimization, Sections 1, 37 and 39}
+In a real affine space of dimension $r$, Carath\'eodory's theorem
+(\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.1.pdf}{Watrous,
+Theorem~1.9}) allows $r+1$ points in a convex combination.
+A trace-one Hermitian matrix on dimension $b$ and one real objective
+coordinate give $r\le b^2$. The resulting $b^2+1$ bound applies to
+the letter ensembles and pure formation ensembles of
+Section~\ref{s:slow}. The two one-way tasks use the separate bounds
+above. For real polynomial equalities and inequalities with effectively
+given real algebraic coefficients, first-order quantifiers can be
+eliminated effectively
+(\href{https://arxiv.org/pdf/1409.1534v1}{Basu, Theorem~2.27, p.~16}).
+One can also encode the coefficients by integer polynomials and
+isolating intervals. Thus existence of a point with polynomial
+objective above a rational threshold on the given compact domains
+is decidable. Section~\ref{s:slow} supplies polynomial approximations,
+with explicit tail bound, before this decision step.
+
+For comparison, \cite[Theorem~2.1 and Corollary~2.2, pp.~3--4]{DM}
+give, for computable finite channel data, error $2^{-k}$ in the
+normalized $n$-block coherent information in bits and enumeration of
+the strict lower cut of $Q$. Theorem~21 on p.~16 of \cite{BBD}
+identifies finite normalized limits of computable superadditive and
+subadditive sequences with left and right computably enumerable reals,
+respectively. Here successive maxima of certified block lower bounds
+enumerate the lower cut directly. A halting oracle decides membership
+by testing the enumerator, so bisection computes the real. The marker
+argument for the index problem and the eventual lower bound on
+approximation lengths are given in Sections~37 and~39.
+
+\subsection*{Standard finite-dimensional tools}
+
+\anote{Channels and entropy, Sections 2--8 and 41--45}
+In Watrous, \emph{The Theory of Quantum Information},
+\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.2.pdf}{Theorem~2.12
+and Corollaries~2.24 and~2.27}, a channel is equivalently given by a
+positive Choi matrix with output partial trace equal to input identity
+(unnormalized convention), Kraus operators with $\sum A_i^\dagger A_i=I$,
+or a partial trace of an isometry. Dividing the Choi matrix by the input
+dimension gives the state convention. Two purifications, or two
+isometric dilations of the same channel, are related by a unitary on
+the purifying or discarded system after padding to equal dimensions.
+The maximum absolute overlap of purifications is root fidelity
+(\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.3.pdf}{Theorem~3.22}).
+
+For states use
+\href{https://cs.uwaterloo.ca/~watrous/TQI/TQI.double.5.pdf}{Watrous,
+Theorems~5.35--5.36},
+\[
+ D(\Phi\rho\|\Phi\sigma)\le D(\rho\|\sigma),\qquad
+ S(A|BC)\le S(A|B),
+\]
+for any channel $\Phi$ and any tripartite state in the second inequality.
+Relative entropy is $+\infty$ outside support inclusion. Taking a
+constant channel gives nonnegativity. Comparison with $\pi$ or with
+the product of marginals gives the log-dimension bound and subadditivity.
+Purifying and applying subadditivity gives
+$|S(A)-S(B)|\le S(AB)$. Discarding a classical conditioning label gives
+concavity of conditional entropy and of entropy. For a classical
+label $X$ with ensemble $\{p_x,\rho_x\}$ the joint entropy is
+$H(p)+\sum_xp_x S(\rho_x)$ by the block spectrum. Thus
+$I(X:B)=S(\bar\rho)-\sum_xp_x S(\rho_x)\le H(p)$, the last bound by
+processing a copy of $X$ into $\rho_x$. In particular a random unitary
+mixture raises entropy by between zero and $H(p)$. The scalar identity
+$\max_p[H(p)+\sum_i p_i u_i]=\log\sum_i e^{u_i}$ follows by subtracting
+relative entropy from the normalized exponential weights.
+
+\anote{Matrix estimates, Sections 7, 10, 14--18 and 20--29}
+For $X>0$, $\langle v,X^{-1}v\rangle$ is the supremum over $w$ of
+$2\Re\langle v,w\rangle-\langle w,Xw\rangle$. Inversion is therefore
+operator decreasing and convex. Integrating
+$(1+s)^{-1}I-(X+sI)^{-1}$ over $0<s<\infty$ gives the increasing
+concave operator logarithm. For $0<r<1$ the scalar identity
+\[
+ x^r=
+ \frac{\int_0^\infty s^{r-1}x/(x+s)\,ds}
+      {\int_0^\infty s^{r-1}/(1+s)\,ds}
+\]
+follows by scaling. Since $X(X+sI)^{-1}=I-s(X+sI)^{-1}$, this
+gives operator monotonicity of $X^r$ also at zero. For $P_i$
+orthogonal projections summing to $I$ and $X\ge0$,
+$X\le m\sum_{i=1}^m P_i X P_i$ by Cauchy--Schwarz applied to
+$\sum_i\sqrt X P_i v$. Pinching on a factor of dimension $m$ in a basis
+therefore gives $X\le mI\otimes\Tr_1 X$.
+
+For $1<p<\infty$ and $1/p+1/p'=1$ we use
+$|\Tr X^\dagger Y|\le\|X\|_p\|Y\|_{p'}$ with equality for appropriate
+polar powers. Indeed, in two singular value decompositions the matrix
+of absolute products of the left and right vector overlaps has row and
+column sums at most one by Cauchy--Schwarz. Apply scalar H\"older with
+these weights to the two lists of singular values. A further scalar
+H\"older gives the duality with identical trace weights on fields.
+The four-factor bound with four exponents $4$ also follows by
+Hilbert--Schmidt Cauchy--Schwarz on two products, then on their squared
+norms. The dual extension in Section~\ref{s:transfer} uses Hahn--Banach
+for a functional on a subspace with no increase of norm. In
+differentiating $\Tr|X|^p$ for $p\ge2$ the real derivative in direction
+$Y$ is $p\Re\Tr |X|^{p-2} X^\dagger Y$. To see this, approximate the
+continuous derivative of $t^{p/2}$ uniformly on a bounded spectral interval
+by polynomials and integrate. Trace cyclicity gives the formula for the
+polynomial approximants at $X^\dagger X$ and their derivatives converge
+uniformly on bounded line segments.
+
+The scalar three-lines bound used in Sections~14 and~17 is
+$|f(t)|\le M_0^{1-t}M_1^t$ for $0\le t\le1$, for bounded analytic
+functions in the open strip continuous on its closure with respective
+edge bounds $M_j$. Divide by $M_0^{1-z}M_1^z$ for positive bounds,
+multiply by $e^{\eta z(z-1)}$ and use the maximum modulus principle on
+expanding rectangles. Let $\eta$ decrease to zero, taking positive
+bounds down to zero if necessary. The polar powers in the paper are
+bounded on this strip, zero singular subspaces being omitted.
+The coefficient bound for a polynomial with values in a normed space
+follows by integrating the polynomial on a circle against one Fourier
+character and dividing by the corresponding power of its radius.
+
+\anote{Algebra, Parts I, IV and V}
+Every complex $*$-automorphism of a full matrix algebra is unitary
+conjugation. For the images $F_{ij}$ of matrix units and a unit vector
+$u$ in the range of $F_{11}$, the vectors $F_{i1}u$ form an orthonormal
+basis with matrix units $F_{ij}$. This justifies the Clifford changes
+of coordinates. For rationality, $\Phi_7(X)=1+\cdots+X^6$ is irreducible
+by the Eisenstein test at seven after $X\mapsto X+1$. Averaging the
+six substitutions $\zeta\mapsto\zeta^\kappa$ fixes rationals and sends
+each power $\zeta^a$ with $7\nmid a$ to $-1/6$. This also works over
+the rational function field of an independent parameter.
+
+The roots of $X^{7^k}-X$ in a splitting field are distinct and form
+the field of $7^k$ elements, with Frobenius $x\mapsto x^7$. The trace
+pairing is nondegenerate by the polynomial argument in Section~34.
+For an alternating form, split off a pair of vectors pairing to one
+and recurse on the orthogonal complement until the radical remains.
+This gives even rank and, in a nondegenerate ambient space, extension
+of isotropic bases by choosing dual partners successively.
+In Section~32 rational canonical form means that a matrix over $\Fseven$
+is specified up to similarity by its monic invariant factors of positive
+degrees summing to its size. This follows by diagonal reduction of
+$xI-Y$ over $\Fseven[x]$ using polynomial division. Clear a row and
+column by dividing by a nonzero pivot, replacing it by each nonzero
+remainder of smaller degree. If the pivot fails to divide a remaining
+entry, add its row to the pivot row and reduce again. The resulting
+divisibility-ordered diagonal presents the space with $x$ acting as
+$Y$, as a sum of cyclic modules. Over a splitting field, separating
+coprime factors gives modules for powers of $x-\lambda$, each a
+Jordan block. The counting and rank estimates are derived in Part~V.
+
+\anote{Probabilities and limits}
+We use
+$\Pr(X\ge a)\le \E X/a$ for $X\ge0$, $a>0$, also applied to squared
+deviations. In Section~45 each frequency has variance at most $1/(4n)$,
+so the stated tolerance $n^{-1/4}$ excludes probability tending to zero.
+For alphabet size $d$, a type $q$ has at least
+$(n+1)^{-d}e^{nH(q)}$ equiprobable sequences. Under law $q$ this type
+is most probable by the multinomial formula, among at most $(n+1)^d$
+types. At a rate $R$ below the source entropy, typical types split into
+groups of size $\lfloor e^{nR}\rfloor$ with a vanishing remainder.
+The index within a full group is uniform and private when the sequence
+is private. Grouping Schmidt indices of a maximally entangled pair
+and measuring the group locally gives the target rank on full groups.
+
+\subsection*{Methods with local proofs}
+
+\anote{Weyl masks, Sections 2, 4, 12 and 20}
+The Bell encoding and the increasing differences of entropy deficits in
+\cite[Supplement, Sections S1.2 and S2.2, pp.~6 and~10]{WangAdd}
+occur in a construction with $\ln p\ge336$. Lemma~\ref{t:mask}
+derives its lattice inequality at $p=7$ by relative entropy data
+processing. Section~\ref{s:switch} uses second differences under the
+Bernoulli law. In \cite[Sections III.A and III.C, pp.~6--8 and 10--11]{WangDelay}
+a Fourier control selects conjugate Weyl phases and at zero resamples
+uniformly among nonzero modes. Section~\ref{s:consequences} uses a
+tracial replacement at zero and verifies the capacity comparisons
+for its selector.
+
+For the purity calculation, \cite[Appendix A.4, pp.~17--18]{WangEC}
+works with qubit Paulis. On a label subspace of dimension $d$ with
+radical dimension $a$, adjoining $a$ dual partners bounds the sum
+of squared expectations by $2^{(d+a)/2}$. In (A6)--(A7) an active
+block $i$ of dimension $2b_i$ has weight $2^{-b_i-3}$. Grouping by
+the active set $T$ at each site and enlarging to its full label
+subspace gives at most $Z_*^n$ with
+$Z_*=\sum_T8^{-|T|}2^{a_T/2}<3$ for the chosen forms, where $a_T$
+is the radical dimension there. Here Lemma~\ref{t:mask} proves
+$d_{\rm Hilbert}\Tr\mn_S(\rho)^2\le7^{(\dim S+\dim\rad S)/2}$
+by multiplicity spaces. Section~\ref{s:coarse} groups exact row spans
+$W$ and uses survival at most $7^{-d_W/2}$ before enlarging the sum.
+The resulting bound is~\eqref{e:volume}. The qubit bound on $Z_*$
+plays no role in this calculation.
+
+\anote{Projection polynomials, Section 15}
+The following checks relate three earlier versions to
+Lemma~\ref{t:poly}.
+\begin{itemize}[leftmargin=1.45em]
+\item In \cite[Lemma~1, (17)--(19), p.~10]{WuYang} the grid is
+$i/M$, $1\le i\le M$, with counting measure. Equivalently, among
+polynomials of degree at most $L$ and value one at zero, for
+$1\le L<M$ the minimum sum of squares on the grid is
+\[
+ d^2=\left(\frac{\binom{M+L+1}{L+1}}{\binom{M}{L+1}}-1\right)^{-1}.
+\]
+Rescale the grid by $M=n$ and let $L=l$. To fit the indicator of
+zero on the enlarged grid with free value $c$ at zero, minimize
+$(1-c)^2+c^2d^2$. The result is
+$d^2/(1+d^2)=\prod_{i=0}^l(n-i)/(n+1+i)$.
+For $l=0$ the best constant is $1/(n+1)$, with squared residual
+$n/(n+1)$.
+\item In \cite[Lemma~3, (42)--(43), p.~10]{BT} the projections
+act on distinct copies of $B\otimes E$. For $3\le D\le n$ a sum
+with terms supported on at most $D$ pairs fixes the product range
+and approximates the product in operator norm within $2^{-cD^2/n}$
+for an absolute $c>0$. For $D\le n/2$ the projective tensor norm is
+at most $(2\kappa)^D 2^{n h_2(D/n)}$ with
+$\kappa=\min\{(\dim B)^2,(\dim E)^2\}$ and binary entropy $h_2$ in
+bits. Our calculation needs only an operator error and a count of
+product terms.
+\item The proof of \cite[Proposition~6, pp.~26--27]{Wang}
+computes the squared residual by a Gram determinant ratio and counts
+$\sum_{j=0}^l\binom nj(d_*^2-1)^j$ strings using the smaller local
+dimension $d_*$. Section~\ref{s:transfer} proves the determinant
+identity, takes the square root for operator error, and substitutes
+$\sum_i(I-P_i)$ for arbitrary commuting orthogonal projections.
+In the subsequent local application the log dimensions on both sides
+are at most $d_0=k^3$. The bound
+$\sum_{j=0}^l\binom nj e^{2d_0j}$ suffices for Schmidt rank.
+\end{itemize}
+The permutation encoding and match estimates in
+\cite[Sections III--VII]{Wang} are further antecedents. The proofs
+of Theorems~\ref{t:entropy}, \ref{t:packing} and~\ref{t:inverse}
+derive their own estimates. The hardness theorems of \cite{Xiao,Wang}
+are comparisons.
+
+\anote{Private information, Sections 7, 42 and 43}
+For a switch $S$ known at both outputs, the two $I(X:S)$ terms
+cancel by the chain rule, as in \cite[Lemma~1, pp.~2--3]{ES}.
+The displayed maximum in that lemma prints $1\le s<n$ while the
+components in the proof are indexed $1,\ldots,n$. Cancellation uses
+every supported value. Proposition~21 on p.~7 of \cite{WY} gives
+additivity of the one-use private information of a Hadamard channel
+with any other channel. An identity factor is the special case with
+constant complement. Section~\ref{s:triple} proves its identity-factor
+estimate directly and the product converses treat the sector counts
+explicitly.
+
+\anote{Images, references and local flags, Sections 8 and 44}
+In \cite[Theorem~1, (7), p.~4]{MSW} the one-use Holevo optimum is
+the supremum of $S(\sigma_B)-\Ef(\sigma)$ over states on the
+Stinespring range. In Section~7, (15)--(18), p.~11, irreducible
+compact group actions on the range and output intertwine the partial
+trace. The normalized range projector then has formation equal to
+the minimum pure entanglement there. In \cite[Lemma~4 and following
+argument, p.~5]{WangEC}, for $\tau=V\pi V^\dagger$ and
+$s=S(N(\pi))$, one gets $\Ef(\tau)\ge s-\chi(N)$ and
+$\Ec(\tau)\ge s-C(N)$. A finite input twirl to $\pi$ with output
+unitary covariance gives equality. Sections~8 and~44 exhibit ensembles
+at the required means for the actual mode strings.
+
+For normalized Choi states,
+\cite[Proposition~II.4 and Lemmas~II.5--II.6, pp.~6--7]{ASW}
+relate the maximum coherent information to the best normalized
+postselected branch at Alice. This postselected quantity and the
+ordinary one-use distillation functional vanish together.
+For a channel of input dimension $d$,
+\cite[Theorem~5.2, (36)--(39), p.~13]{S2}
+bounds the Choi state's $\dto,K_\to$ by $Q,\prv$, respectively.
+A positive $n$-use coherent information or private difference gives
+a lower bound on the corresponding rate after division by
+$n d^n\|\bar\rho\|_\infty$, using input or mean input $\bar\rho$.
+At $\bar\rho=I/d^n$ this divisor is $n$. Section~\ref{s:states}
+realizes a whole tracial-mean ensemble by effects
+$d^n p_x\rho_x^\top$ summing to $I$.
+
+For two states with orthogonal Alice supports,
+\cite[Theorem~III.4, (28), and Lemma~III.5, pp.~9--10]{ASW}
+obtains the one-use lower bound by reading the label. Equality with
+the regularized rate in that theorem assumes the additive upper
+bound for every binary product string. For cost the fair local flag
+identity \cite[(13), p.~3]{BHPV}, \cite[Lemma~7, (9), p.~9]{WangEC}
+gives $\Ec$ of the mixture as $\Ec(\alpha\otimes\beta)/2$ for
+branches $\alpha,\beta$ each of probability $1/2$.
+Section~\ref{s:jointformation} conditions on entire strings
+in finite-block formation and regularizes afterwards. Its one-way
+converses use the bounds of Sections~42--43 at arbitrary counts.
+
+\anote{Comparisons in Sections 1, 38 and 39}
+In bits, \cite[Theorem~1, (2), p.~1]{WangAdd} gives
+$\chi(P\otimes Q)-C(P)-C(Q)\ge m/(2p)$ for a prime $p$ with
+$\ln p\ge336$, all sufficiently large even $m$ and constructed
+channels on input dimension $p^{m/2}$ each. In
+\cite[Theorem~S17, (S104), PDF p.~30]{ZhuWangA} one fixed $\Lambda$
+gives $Q(M\otimes\Lambda)>0$ whenever the finite channel $M$ has
+$\prv(M)>0$. Proposition~5 on p.~6 of \cite{Bhalerao} gives a one-use
+coherent information above the sum of the quantum capacities for
+amplitude damping at $1/2$ paired with qubit depolarization at total
+nonidentity Pauli probability $0<p\le0.0444$.
+
+Section~39 cites attainment questions in \cite[Question~2]{BMZ},
+\cite[Remark~V.7]{WuWang}, \cite[Section~6.4]{Iyer} and
+\cite[Section~V, p.~11]{DW}. The varying-channel delays of
+\cite{CEMOPS,ES,WangDelay,Mergen,Bhalerao} and the uniform hardness
+results surveyed in Section~1 are background. Our blocklength bound
+uses Theorem~\ref{t:score}.

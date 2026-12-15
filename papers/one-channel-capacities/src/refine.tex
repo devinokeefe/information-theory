@@ -1,93 +1,701 @@
 \section{Recovering a signed permutation of sites}\label{s:refine}
 
-Fix one of the two terminal types for now. On $Z_c$ measure the characters of $X$ on the two sides, denoting the observed arrays by $x,y$ on $A,B$ respectively. Each is a column of $n$ blocks of length $\ell$. At the other terminal measure the characters of $R^{-1}X$ on $Z_\infty$ in the coordinates obtained using $R=R_{c,\infty}$. This subspace is Lagrangian. Indeed the form pulled back along $R^{-1}$ is the original form with $H_{c,\infty}^{-1}$ in one argument by alternating adjointness. This operator preserves $X$ by~\eqref{e:nil} and~\eqref{e:angles}.
+Fix $h=c$ or $h=\infty$. We use the expansions of
+Corollary~\ref{t:graphlist} for this terminal, indexed by $E\subseteq[n]$.
+Write $e=\varepsilon_{\rm pack}$ and put
+\[
+       \Lambda=\mathcal D_K(1+L_{\rm pack}+\Omega_f+\delta_{B,K}).
+\]
+We have $e\to0$ and $\Lambda/K\to0$ as $a$ tends to infinity through
+even integers with $k=a^4$ and arbitrary $n\ge1$. For sufficiently
+large $a$, $\Lambda$ bounds $L_{\rm pack}$, the logarithm bound
+for the count plus the sum of coefficient moduli. It also bounds
+each rank error $\Omega_f$ and the smoothing loss
+$\delta_{B,K}$. We keep the fixed species order from
+Section~\ref{s:eliminate}. Row blocks refer to $A$ sites and column
+blocks to $B$ sites in maps from $B$ to $A$.
 
-For any graph packet of Corollary~\ref{t:graphlist} the outcome $y$ is uniform and the joint outcome is supported on a union of at most $7^{o(K)}$ equations
+\anote{The full measurement}
+For each side $\sigma\in\{A,B\}$ and $u\in\Fseven^d$, use the labels
+\[
+ \begin{aligned}
+ \iota_c^\sigma u&=(u,0)\in X_\sigma\oplus Z'_\sigma=Z_c^\sigma,\\
+ \iota_\infty^\sigma u&=R_\sigma^{-1}\iota_c^\sigma u
+                     \in Z_\infty^\sigma,\qquad R_\sigma=R^\sigma_{c,\infty}.
+ \end{aligned}
+\]
+These maps are direct sums over sites. Their ranges are Lagrangian
+on each side. At $c$ this follows from the standard alternating
+form. At $\infty$ use the formula at the end of
+Section~\ref{s:eliminate} for the form pulled back by
+$R_\sigma^{-1}$. The matrix
+$(H^\sigma_{c,\infty})^{-1}=I+(M^\sigma_{c,\infty})^{-1}$ preserves
+$X_\sigma$ since $M^\sigma_{c,\infty}$ preserves $X_\sigma$ and is
+invertible. Thus the pulled-back form vanishes on the
+half-dimensional $X_\sigma$. Reversing the sign of the form on $B$
+does not affect isotropy.
+
+Measure the characters on the two ranges. Write the outcomes as
+columns $x,y\in\Fseven^d$ on $A,B$ respectively. Their characters
+on labels $\iota_h^A u,\iota_h^B u$ are $\zeta^{x^\top u}$ and
+$\zeta^{y^\top u}$ with $\zeta=\exp(2\pi i/7)$. Each outcome
+column has $n$ blocks of length $\ell$. We first reason about this
+full measurement as a probability law. Later we apply projections
+reading only selected linear functions of its outcomes.
+
+Take one normalized packet on the list for $E$, with graph map
+$F_h\colon Z_h^B\to Z_h^A$ and matrices $C\colon X_B\to X_A$ and
+$D'=C^{-\top}\colon Z'_B\to Z'_A$ as in~\eqref{e:blockform}.
+The space
+\[
+        U=\ker(F_h\iota_h^B-\iota_h^A C)
+\]
+has codimension at most $\Omega_f$ in $\Fseven^d$. At $c$ this is
+the restriction of the stated rank comparison to the first
+coordinate half. At $\infty$ the comparison is with
+$R_A^{-1}\diag(C,D')R_B$. Indeed
+\[
+    R_A^{-1}\diag(C,D')R_B\iota_\infty^B
+          =R_A^{-1}\diag(C,D')\iota_c^B=\iota_\infty^A C.
+\]
+For every $u\in U$ the packet has a fixed
+character on $(\iota_h^A C u,\iota_h^B u)$. Hence every outcome
+of positive probability on the packet satisfies
+\[
+                         x^\top C u+y^\top u=\lambda(u)
+                                     \qquad(u\in U)
+\]
+for the corresponding linear functional $\lambda$ on $U$. Indeed
+the two measured character projections select the character on
+this graph subgroup as well, so a conflicting character gives
+zero projection. All functionals extending $\lambda$ can be written
+$u\mapsto z^\top u$, with at most $7^{\Omega_f}$ possible $z$ by
+extending a basis. Here $x$ is in the dual coordinates of $X_A$
+and $y,z$ are in those of $X_B$. Thus $C^\top x+y=z$ is an
+equation on the $B$ side. Applying $D'=(C^\top)^{-1}$ to $z-y$
+gives the list of equations
 \begin{equation}\label{e:Dpredict}
-                           x=-D'y+v,\qquad D'=C^{-\top}.
+                           x=-D'y+v,\qquad D'=C^{-\top},
 \end{equation}
-In fact on a subspace of $X$ of codimension $o(K)$ the graph test says $x^\top C u+y^\top u$ is a fixed linear functional of $u$. Complete this functional arbitrarily on the remaining coordinates, including all completions. For the other terminal apply the same argument in the transported coordinates, using the rank agreement there. We keep the \emph{original} packet, without projecting onto individual equations. Thus the exact uniform marginal is preserved.
+where $v=D'z$. The outcome $y$ is uniform on the original packet by
+its tracial marginal and the rank-one character projections of a
+Lagrangian. We will use this uniformity before conditioning on any
+particular equation.
 
 \subsection{Agreement for a typical observation}
 
-Take the full measurement on $\psi$ and choose a fixed baseline path of the given type, say $E=\varnothing$. With probability $1-o(1)$ some equation of its list holds, since the full approximant is supported there. Choose the first such equation, defining a candidate $C$. For every other prescribed $E$ some equation of its own path also holds with probability $1-o(1)$. Two equations with matrices differing by rank $w$ can coincide only on at most $7^{d-w}$ values of $y$. For any set of that size the $B$ estimate~\eqref{e:smoothed} at scale $K$ gives probability at most $7^{-w+o(K)}$ on the smoothed vector. Taking a union over all pairs on the two lists and paying the smoothing error just once, we find agreement to rank $o(K)$ with probability $1-o(1)$, uniformly in the second path. Here the rank distance of two $D'$ matrices equals that of the corresponding $C$ matrices, by inversion and transposition.
+The complete list for a cut $E$ has at most
+$7^{L_{\rm pack}+\Omega_f}\le7^{2\Lambda}$ equations. Each equation
+retains its packet's matrices and target subset $E'$ from
+\eqref{e:cutconj}. On $\psi$ the probability that no equation of
+this list holds is at most $e^2$. The projection onto that event
+kills the complete approximating sum, so its norm on $\psi$ is at
+most the error $e$.
 
-By averaging over cuts and then Markov's inequality, with observation probability $1-o(1)$ the baseline $C$ obeys~\eqref{e:cutconj} on a $1-o(1)$ fraction of all $E$, with some $E'$ for each and uniform tolerance $o(K)$. It also satisfies~\eqref{e:comm3}. We next show how these statements identify $C$ without summing over permutations.
+For any $Y\subseteq\Fseven^d$, the event $y\in Y$ has rank
+$|Y|7^{N-d}$ on all of $B$, since the unmeasured $B$ factor has
+dimension $7^{N-d}$. By~\eqref{e:smoothed} with $\phi_K$ from
+Section~\ref{s:eliminate},
+\[
+        \Pr_\psi(y\in Y)\le |Y|7^{-d+\Lambda}+2\eta_{B,K}.
+\]
+In fact the smoothed vector contributes at most the rank times
+$7^{-N+\delta_{B,K}}$. For any projection $P$ the squared norms on
+$\phi_K,\psi$ differ by at most
+$\|\phi_K-\psi\|(\|\phi_K\|+\|\psi\|)\le2\eta_{B,K}$. We apply this
+estimate to unions of events so that the norm error is paid once.
+
+Fix the lists for all cuts in advance. Use $E=\varnothing$ as
+the baseline list. Given the outcome choose its
+first satisfied equation in a fixed order, leaving the choice undefined
+if none holds. Compare to the list at any one prescribed cut $E$.
+Set
+\[
+     t=\mathcal D_K(5\Lambda),\qquad
+     f=2e^2+2\eta_{B,K}+7^{5\Lambda-t},\qquad
+     u=\Lambda+2t .
+\]
+For two equations with matrices $D'_1,D'_2$ the possible common
+$y$ satisfy $(D'_1-D'_2)y=v_1-v_2$. If the difference has rank
+greater than $t$ there are at most $7^{d-t}$ such values. Over all
+pairs on the two lists the union has size at most
+$7^{4\Lambda+d-t}$. Its probability is bounded by
+$7^{5\Lambda-t}+2\eta_{B,K}$. Together with the two support failures
+this gives an exceptional probability at most $f$.
+
+On the remaining event the baseline choice is defined. Its matrix
+$C$ and the matrix $C_E$ of any satisfied equation on the second
+list obey $\rank(C-C_E)\le t$. Indeed
+$C^{-1}-C_E^{-1}=C^{-1}(C_E-C)C_E^{-1}$ and transposition preserves
+rank. Thus for the target subset $E'$ of that equation,
+\[
+             \rank(C P_E^B-P_{E'}^A C)\le u .
+\]
+Replacing $C_E$ costs at most $t$ in each of the two occurrences,
+and the original comparison has error at most $\Lambda$. For the
+rest of the cut argument write $P_E$ for the coordinate projection
+on the indicated side. In expressions $CP_E$ the projection acts
+on $X_B$, and in $P_{E'}C$ it acts on $X_A$.
+Here $t/K\to0$, $u/K\to0$ and $f\to0$ since
+$(1+5\Lambda)/t\to0$.
+
+Average the fraction of cuts for which this conclusion fails over
+the observation, counting every cut as a failure if the baseline
+choice is undefined. Interchanging the two finite averages bounds
+the expectation by $f$. By Markov's inequality, except with
+probability at most $\sqrt f$, the fraction of failures is at most
+$\sqrt f$. In particular, except with probability at most
+$e^2+\sqrt f$, the baseline choice is defined and its matrix obeys
+the last rank bound with some target for at least a $1-\sqrt f$
+fraction of all cuts. Call a baseline matrix with this deterministic
+property good. Every baseline matrix also satisfies
+\eqref{e:comm3} with each rank error at most $\Lambda$.
+We will only need $1-\sqrt f>1/2$ in the next lemma.
 
 \begin{lemma}\label{t:boolalign}
-If an invertible $C$ satisfies~\eqref{e:comm3} and the preceding cut comparisons, there is a species-preserving signed permutation $P$ of the sites, acting identically within each block apart from its sign, with
+For each good invertible $C$ satisfying these three comparisons,
+there is a species-preserving signed permutation $P$ of the sites
+acting identically within each block apart from its sign, with
 \[
-                             C\simi P,\qquad D'\simi P
-                          \quad\text{at scale } K .
+                      \rank(C-P)=\rank(D'-P)\le r
 \]
+for the uniform integer $r=o(K)$ given in the proof.
 \end{lemma}
 \begin{proof}
-As for~\eqref{e:Hcut}, write every cut as a symmetric difference of two good cuts and use the symmetric difference of their images. This gives a choice $\pi(E)$ of target set for every $E$ with
+\anote{Comparing every cut}
+Let $\mathcal G$ be the family of cuts with a target at rank cost
+at most $u$. Choose one such target $J_E$ for each $E\in\mathcal G$.
+Given a cut $E$, the families $\mathcal G$ and
+$\{E\triangle H:H\in\mathcal G\}$ each have more than half the
+subsets of $[n]$, so they intersect. Thus $E=U\triangle V$ for
+some $U,V\in\mathcal G$. Fix one representation and set
+$\pi(E)=J_U\triangle J_V$. Over $\Fseven$ the block projections obey
 \[
-                          \rank(C P_E-P_{\pi(E)} C)\le w=o(K).
+ P_{U\cap V}=P_U P_V,\qquad
+ P_{U\triangle V}=P_U+P_V-2P_U P_V.
 \]
-Composing and adding the corresponding comparisons shows that $\pi$ respects intersections and symmetric differences up to $O(w/\ell)$ bits uniformly, because two block projections differ by rank $\ell$ times their Hamming distance. Also
-$\big||\pi(E)|-|E|\big|\le w/\ell$ by invertibility.
-
-Here are details of the linearity argument with its error scale. Identify subsets with binary vectors, and for output site $j$ put $f_j(E)=(-1)^{\pi(E)_j}$. For independent uniform $E,H$,
+The comparison for the product has error at most $2u$, by writing
 \[
- \sum_j\big(1-\E f_j(E)f_j(H)f_j(E+H)\big)=O(w/\ell),
+ C P_U P_V-P_{J_U}P_{J_V}C
+     =(C P_U-P_{J_U}C)P_V+P_{J_U}(C P_V-P_{J_V}C).
 \]
-where addition is binary. The expectation for an individual $j$ equals $\sum_\alpha\widehat f_j(\alpha)^3$ in normalized Fourier coordinates. It is at most $\max_\alpha\widehat f_j(\alpha)$ since the squares sum to one. Use a maximizing frequency in each row to form a binary linear map $Q$. Then $\E|\pi(E)\triangle Q E|=O(w/\ell)$, writing $|\cdot|$ for cardinality. The estimate holds uniformly in $E$ by writing $E=H+(E+H)$ with $H$ uniform and using the uniform symmetric-difference bound.
-
-It follows that $Q$ respects intersections up to $O(w/\ell)$ errors. A row $r^\top$ can fail this test precisely when
+The two single terms in the symmetric difference cost at most $u$
+each. We obtain, for every $E$,
 \[
-                         E^\top(\diag r+rr^\top)H=1
+      \rank(CP_E-P_{\pi(E)}C)\le w,\qquad w=4u,\qquad d_0=w/\ell .
 \]
-over the binary field. A nonzero bilinear form takes value one with probability at least $1/4$ on independent uniform inputs. Thus only $O(w/\ell)$ rows can have weight greater than one. Applying size preservation to the all-ones vector shows that only $O(w/\ell)$ rows vanish. Apply it also to the set of all inputs unused by the weight-one rows. There are at most $O(w/\ell)$ such inputs. Repairing the exceptional rows and duplicates gives a permutation with uniform error $O(w/\ell)$ in the action on sets.
+We use $d_0$ as a real bound on numbers of sites, so a bound smaller
+than one forces the count to be zero.
 
-Relabeling by this permutation makes every cut commutator of $C$ have rank $O(w)$. Lemma~\ref{t:completion} gives a block permutation matrix with arbitrary $\ell$ by $\ell$ blocks differing from $C$ by rank $O(w)$. For this matrix the three errors in~\eqref{e:comm3} sum blockwise to $o(K)$ since products by fixed matrices do not increase rank. By Proposition~\ref{t:forms}(d), blocks with error at most $c_0m$ match species and differ from a signed identity by rank bounded by a constant times one plus the error. The total cost is $O(n)+o(K)=o(K)$. The remaining sites have total dimension $o(K)$, and can be rematched arbitrarily respecting species since the two multiplicities agree for every species. Thus $C\simi P$ for the signed permutation so obtained. Since $P^{-\top}=P$, the same holds for $D'$.
+Two coordinate projections differ by rank $\ell$ times the size
+of the symmetric difference of their site sets. Invertibility
+of $C$ and subadditivity of rank give
+\[
+ \ell\big||E|-|\pi(E)|\big|
+       =|\rank(CP_E)-\rank(P_{\pi(E)}C)|
+       \le \rank(CP_E-P_{\pi(E)}C)\le w .
+\]
+For the comparison on $E\cap H$, its own error is at most $w$ and
+the product of the separate comparisons costs at most $2w$.
+Subtract the two identities and cancel the invertible $C$ on the
+right. For $E\triangle H$ the two costs are $w$ and $4w$.
+This gives
+\[
+ \begin{split}
+       \big||\pi(E)|-|E|\big|&\le d_0,\\
+       |\pi(E\cap H)\triangle(\pi(E)\cap\pi(H))|&\le3d_0,\\
+       |\pi(E\triangle H)\triangle(\pi(E)\triangle\pi(H))|&\le5d_0 .
+ \end{split}
+\]
+
+\anote{A binary linear map close on every input}
+Identify subsets with vectors in $\F_2^n$, using addition for
+symmetric difference. For output row $j$ let
+$f_j(E)=(-1)^{\pi(E)_j}$. With $E,H$ independent uniform, the last
+bound gives
+\[
+         \sum_{j=1}^n\big(1-\E f_j(E)f_j(H)f_j(E+H)\big)
+                                   \le10d_0,
+\]
+since a disagreement contributes two. Define
+$\widehat f_j(\alpha)=\E_E f_j(E)(-1)^{\alpha^\top E}$.
+The binary characters form an orthonormal basis for uniform measure,
+since a nontrivial character sums to zero by translation. Expanding
+the three factors gives
+\[
+ \E f_j(E)f_j(H)f_j(E+H)
+     =\sum_\alpha\widehat f_j(\alpha)^3
+     \le \max_\alpha\widehat f_j(\alpha).
+\]
+The equality keeps only equal frequencies by averaging first in $E$
+and then in $H$. The inequality uses
+$\sum_\alpha\widehat f_j(\alpha)^2=1$ and holds also for negative
+coefficients. Choose a maximizing $\alpha^\top$ for row $j$ of a
+binary matrix $Q$. Its disagreement probability with $\pi(E)_j$
+is $(1-\widehat f_j(\alpha))/2$. Summing gives
+$\E_E|\pi(E)\triangle QE|\le5d_0$, viewing $QE$ again as a subset.
+
+For fixed $E$ write $E=H+(E+H)$ with $H$ uniform. The discrepancy
+between $\pi(E)$ and $\pi(H)+\pi(E+H)$ is at most $5d_0$ for every
+$H$. Replacing each summand by its linear approximation costs at
+most $5d_0$ in expectation since both arguments are uniform.
+The linear sum is $QE$, so
+\[
+        |\pi(E)\triangle QE|\le15d_0,\qquad
+                 \big||QE|-|E|\big|\le16d_0
+                       \qquad\text{for every }E .
+\]
+
+\anote{From rows to a permutation}
+The intersection discrepancy for $Q$ is at most $48d_0$ on every
+pair. Indeed the discrepancy for $\pi$ costs $3d_0$, changing
+$\pi(E\cap H)$ costs $15d_0$ and changing the two sets being
+intersected costs at most $30d_0$. For a row $a_0^\top$ of $Q$ a
+discrepancy is the event
+\[
+                    E^\top(\diag a_0+a_0a_0^\top)H=1
+                             \quad\text{over }\F_2 .
+\]
+The diagonal term is the row applied to the intersection and the
+second term is the product of the two row values. The matrix is
+nonzero precisely when the row has at least two ones, by inspecting
+its off-diagonal entries. For such a matrix the chance that its
+product with uniform $H$ is nonzero is at least $1/2$. Conditional
+on that product, the dot product with independent uniform $E$ is
+one with probability $1/2$. Averaging the discrepancy thus bounds
+the number of rows of weight at least two by $192d_0$.
+
+Applying size control to the all-ones input shows that at most
+$16d_0$ rows are zero. Let $U_0$ be the set of input coordinates
+unused by all weight-one rows. The set $QU_0$ is supported on rows
+of weight at least two, so $|U_0|\le |QU_0|+16d_0\le208d_0$.
+Keep one weight-one row for each input outside $U_0$. There are
+$n-|U_0|$ such rows and the remaining $|U_0|$ rows can be bijected
+arbitrarily to $U_0$. The resulting permutation $\pi_0$ of input
+sites onto output sites changes at most $208d_0$ rows of $Q$.
+Consequently
+\[
+      |\pi(E)\triangle\pi_0(E)|\le223d_0\quad\text{for every }E .
+\]
+
+\anote{Completing the diagonal and using the three forms}
+Let $\Pi$ be the unsigned permutation acting by the identity within
+blocks of length $\ell$. Return to $\Fseven$. Since
+$\Pi P_E=P_{\pi_0(E)}\Pi$, we have
+\[
+ \rank\big((\Pi^{-1}C)P_E-P_E(\Pi^{-1}C)\big)
+   =\rank(CP_E-P_{\pi_0(E)}C)\le w+223\ell d_0=224w.
+\]
+The rows in $E$ and columns in $E^c$ of this commutator give the
+negative of that submatrix of $\Pi^{-1}C$. Lemma~\ref{t:completion}
+therefore gives a block diagonal matrix within rank $v_0=6\cdot224w$
+of $\Pi^{-1}C$. Multiplying it by $\Pi$ gives a matrix $C_*$ with
+one allowed block $C_i$ from input $i$ to output $\pi_0(i)$, and
+$\rank(C-C_*)\le v_0$. These blocks may be singular.
+
+Retain the source and target convention of~\eqref{e:comm3}.
+Replacing $C$ by $C_*$ in $C^\top\mathsf T_A C-\mathsf T_B$
+changes that difference by
+\[
+       (C_*-C)^\top\mathsf T_A C_*+
+                              C^\top\mathsf T_A(C_*-C),
+\]
+of rank at most $2v_0$. In either comparison $C M_B-M_A C$,
+where $M_\sigma=\mathsf K_\sigma\mathsf T_\sigma$ or
+$M_\sigma=\mathsf S_\sigma\mathsf T_\sigma$, the change is
+$(C_*-C)M_B-M_A(C_*-C)$, also of rank at most $2v_0$. The first
+new difference is block diagonal on the inputs. Each of the other
+two has only the allowed blocks $i\to\pi_0(i)$, so its rank is
+the sum of the corresponding block ranks. In the congruence, input block
+$i$ has difference
+$C_i^\top\mathsf T_{A,\pi_0(i)} C_i-\mathsf T_{B,i}$.
+In each of the other two comparisons the block from $i$ to
+$\pi_0(i)$ is $C_i M_{B,i}-M_{A,\pi_0(i)}C_i$.
+Thus~\eqref{e:rigid3} has source species at $B$ site $i$ and
+target species at $A$ site $\pi_0(i)$. Let $u_i$ be the largest
+of these three ranks. Summing the three global bounds yields
+\[
+                        \sum_i u_i\le l_0=3(\Lambda+2v_0).
+\]
+
+Write $C_{\rm loc}$ for the constant in Proposition~\ref{t:forms}(d).
+If $u_i\le c_0m$ that proposition ensures matching species and
+gives a sign such that $C_i$ differs from the signed identity by
+rank at most $C_{\rm loc}(1+u_i)$. The cost on all such blocks is
+at most $C_{\rm loc}(n+l_0)$. At most $l_0/(c_0m)$ inputs remain.
+After the already matched inputs and outputs are removed the two
+remaining multisets of species agree. Match those sites within each
+species and choose any signs. Changing all the remaining columns of
+$C_*$ has rank cost at most $\ell l_0/(c_0m)=l_0/(2c_0)$. We have
+constructed a species-preserving signed permutation $P$ with
+\[
+     \rank(C-P)\le
+       r=\left\lceil v_0+C_{\rm loc}(n+l_0)+l_0/(2c_0)\right\rceil .
+\]
+On the dual coordinates the corresponding signed map has the same
+matrix $P$, since $P^{-\top}=P$. Inverting and transposing preserve
+the rank of a difference of invertible matrices, so
+$\rank(D'-P)=\rank(C-P)$. This proves the
+lemma with $r/K\to0$, using $w/K\to0$, $\Lambda/K\to0$,
+$n/K=1/k\to0$ and the fixed one-site constants.
 \end{proof}
 
-For each good baseline $C$ choose a single $P$ in this lemma. Enlarge the shift list in~\eqref{e:Dpredict} by the image of $D'-P$, using at most $7^{o(K)}$ shifts per original equation. We have proved that on $\psi$, with probability $1-o(1)$, the complete outcome satisfies one of $7^{o(K)}$ predictions
+Choose one such $P$ for each good baseline matrix, before observing
+the outcomes. For an equation~\eqref{e:Dpredict} with that matrix,
+include every $v'\in v+\im(P-D')$ in the list of predictions
 \begin{equation}\label{e:Ppredict}
                                 x=-P y+v' .
 \end{equation}
-This is a statement about classical measurement statistics. We must recover constraints on the vector while preserving its phases. Measuring the full arrays need not preserve those phases.
+At most $7^r$ shifts occur per equation, and any solution of the
+original equation satisfies the prediction with $v'=v+(P-D')y$.
+The new list has size at most $7^M$ for
+\[
+                              M=2\Lambda+r .
+\]
+With probability at least $1-e^2-\sqrt f$ on $\psi$ some prediction
+is correct for the entire outcome. This statement concerns classical
+probabilities. Conditioning the vector on a full outcome could destroy
+the phase information needed to recover Bell characters.
+
 
 \subsection{Two small measurements}
 
-A signed Hamming distance counts positions with different partners or different signs, using the output rows for indexing. If two signed permutations have distance $j$, their difference on the site indices has rank at least $j/2$. Indeed multiply by the inverse of one of them. Each cycle of length at least two has fixed-space dimension at most one, and an isolated sign change costs rank one.
+For signed permutations $P,Q$ let $d_\pm(P,Q)$ count output rows
+where the input partner or the sign differs. Write $\bar P,\bar Q$
+for the signed matrices of size $n$ over $\Fseven$, so that
+$P=\bar P\otimes I_\ell$, $Q=\bar Q\otimes I_\ell$. We use
+\[
+                \rank(\bar P-\bar Q)\ge d_\pm(P,Q)/2 .
+\]
+Indeed multiply the difference on the right by $\bar Q^\top$ to
+compare $\bar P\bar Q^\top$ with the identity. The changed rows
+are exactly those in cycles of length at least two or in one-cycles
+of sign $-1$. In a cycle of length $j\ge2$ the fixed-vector
+equations determine every coordinate from one of them, so the
+rank there is at least $j-1\ge j/2$. A negative one-cycle has
+rank one in the difference since $2\ne0$ in $\Fseven$. Summing
+gives the bound.
 
-Choose an integer $b=o(k)$ and $\epsilon\downarrow0$ so slowly that $\epsilon b n$ dominates by a diverging factor $n$ and all earlier $o(K)$ logarithmic costs, rank errors and the smoothing slack. This is possible since $k\to\infty$ and $K=kn$. In particular $b\to\infty$.
-\begin{enumerate}[leftmargin=*]
-\item Read the same $b$ scalar coordinates at every site of both arrays. Choose the first prediction~\eqref{e:Ppredict} passing these tests, calling its assignment $P_0$. Reject if none exists. Except with probability $o(1)$ there is a full correct prediction at signed distance at most $\epsilon n$ from $P_0$. Indeed a more distant coincidence on the tested rows costs rank at least $b\epsilon n/2$ on $y$. Apply~\eqref{e:smoothed} and a union bound over the prediction pairs, again paying the norm error once.
-\item At each output site choose $b$ linear functionals of the $\ell$ coordinates. Read them on $x$ at that site and on $y$ at the input selected by $P_0$. Accept if a prediction~\eqref{e:Ppredict} within signed distance $\epsilon n$ of $P_0$ passes these comparisons, with its specified shift, outside the sites where its assignment differs from $P_0$. For every fixed choice of the functionals the probability of acceptance is $1-o(1)$ by the first assertion.
-\end{enumerate}
-These are commuting measurements, with the second set of tests allowed to depend on the first outcomes. Each complete branch is a projection corresponding to at most $4bn$ scalar equations on $x,y$. Distinct branches are orthogonal.
+Put
+\[
+      \epsilon=\left(\frac{M+\Lambda+n}{K}\right)^{1/4},
+               \qquad b=\lceil k\epsilon\rceil,\qquad
+               \theta=\epsilon b n .
+\]
+Since $M/K,\Lambda/K,n/K\to0$, we have $\epsilon\to0$ and
+$b/k\to0$. Also $\epsilon\ge k^{-1/4}$, so $b$ tends to infinity
+and is at most $\ell$ eventually. The bounds
+\[
+ \frac{\theta}{K}\le\epsilon^2+\frac{\epsilon}{k},
+ \qquad
+ \frac{M+\Lambda+n}{\theta}\le\epsilon^2
+\]
+follow from $k\epsilon\le b\le k\epsilon+1$. Thus $\theta$ dominates
+the preceding costs by a diverging factor and $\theta/K\to0$.
+A size bound on a set of sites always uses the integer part.
+
+\anote{First readings}
+Read the first $b$ scalar coordinates in each site block of $x$
+and of $y$. Choose the first prediction~\eqref{e:Ppredict} passing
+these tests in a fixed list order, and denote its assignment by
+$P_0$. Reject if none passes. For any two predictions whose signed
+distance exceeds $\epsilon n$, simultaneous passage imposes an
+affine equation on $y$ of rank greater than $\theta/2$. Indeed
+write $S$ for the projection onto the first $b$ coordinates of
+a block. Subtracting the tested equations gives linear part
+$(\bar P-\bar Q)\otimes S$, of rank
+$b\rank(\bar P-\bar Q)$, since $S$ has rank $b$.
+Thus the union of such coincidences involves at most
+$7^{2M+d-\theta/2}$ values of $y$. By the smoothed probability
+bound, it has probability at most
+$2\eta_{B,K}+7^{2M+\Lambda-\theta/2}$ on $\psi$.
+It follows that except with probability at most
+\[
+         e_{\rm rej}=e^2+\sqrt f+2\eta_{B,K}
+                                  +7^{2M+\Lambda-\theta/2}
+\]
+there is a prediction correct on the whole outcome with assignment
+within distance $\epsilon n$ of $P_0$. Indeed any such full
+prediction passes the first test, and the excluded coincidence
+prevents it from being farther away. We have $e_{\rm rej}\to0$
+by the bound on $(M+\Lambda+n)/\theta$.
+
+\anote{Second readings}
+For each output site $j$ choose a matrix $S_j$ of $b$ linear
+functionals on $\Fseven^\ell$. These matrices will be fixed below.
+Write $i_0(j)$ and $\sigma_0(j)$ for the input partner and sign in
+row $j$ of $P_0$. Read $S_jx_j$ and $S_j y_{i_0(j)}$.
+Accept if some prediction $(P,v')$ at signed distance at most
+$\epsilon n$ from $P_0$ satisfies
+\[
+              S_j x_j+\sigma_0(j)S_j y_{i_0(j)}=S_j v'_j
+\]
+on all rows where the assignments $P,P_0$ agree. The other rows are
+ignored for this prediction. On the event just proved, the correct
+full prediction passes, for every choice of the $S_j$. Hence the
+rejection probability is at most $e_{\rm rej}$.
+
+Both stages read functions of commuting characters. A branch
+records the first outcomes and the second outcomes under the
+choice made from the first. For a fixed first outcome this second
+measurement is fixed. The complete branches are orthogonal,
+since two different branches disagree in a first reading or in
+a second reading with the same first outcome. Acceptance and the
+choice of $P_0$ depend only on the readings. There are at most
+$7^{4bn}$ accepting branches and each of their projections specifies
+at most $4bn$ linear equations on $x,y$. The probabilities just
+computed from the full law apply to this measurement, since each branch
+projection is the sum of the full measurement projections for the
+outcomes satisfying those readings.
 
 \begin{lemma}[Rank sampling]\label{t:ranksample}
-The functionals in the second step may be fixed so that the following holds. Call $L=D'-P_0$ bad if, even after deleting any $\lfloor3\epsilon n\rfloor$ output sites, its remaining rows have rank greater than $\epsilon b n$. Here $D'$ is from the baseline list and $P_0$ from the predictions. For every bad $L$ and every ignored set of at most $\epsilon n$ output sites, the sampled rows of $L$ on the remaining sites have rank at least $\epsilon b n/4$.
+The matrices $S_j$ can be fixed so that the following holds.
+Call $L=D'-P_0$ bad if deleting any $\lfloor3\epsilon n\rfloor$
+output sites leaves rank greater than $\theta$. Here $D'$ is from
+the baseline list and $P_0$ from the predictions. For every bad
+$L$ and every ignored set $I$ of at most $\epsilon n$ output
+sites, the rows obtained by applying $S_j$ to row block $j$ of
+$L$ for all $j\notin I$ have rank at least $\theta/4$.
 \end{lemma}
 \begin{proof}
-Choose the functionals independently and uniformly at each site, also independently between sites. Fix the matrix and ignored set. Expose the remaining rows successively. Whenever the site's row space is not contained in the present span, call the trial eligible. The conditional chance of gaining rank is then at least $1-1/7$. If the final rank is below the claimed threshold, more than $\lfloor3\epsilon n\rfloor$ sites have row spaces not contained in the final span, by badness. Outside the ignored set these give at least $\epsilon b n$ eligible trials, since every trial at such a site was eligible. This reasoning includes $\epsilon n<1$. The probability of so few increases on the first $\lceil\epsilon b n\rceil$ eligible trials is $\exp(-\Omega(\epsilon b n))$ by the binomial lower tail. Formally eligibility is predictable and one may append independent trials if the process ends early. Union bound over both lists and at most $2^n$ ignored sets proves the assertion.
+Choose all the row functionals independently and uniformly,
+allowing repetitions and zeros. Fix $L,I$. At site $j$ write $U_j$
+for the span of its original rows. Every sampled row there is
+uniform on $U_j$ because the linear map onto the row space has equal
+fibre sizes. Expose the $b$ samples of every nonignored site in a
+fixed order. A trial is eligible if its row space $U_j$ is not
+contained in the span of the preceding samples. Eligibility is
+known before the trial. At such a trial the probability of failing
+to increase the rank, conditional on the past, is at most $1/7$,
+since the intersection with that span is proper in $U_j$.
+
+For large $a$ we have $3\epsilon<1$. Suppose the final span has
+dimension less than $\theta/4$. Write $V$ for this span.
+More than $\lfloor3\epsilon n\rfloor$ sites of the whole matrix
+must satisfy $U_j\not\subseteq V$. Otherwise one could delete all
+these sites
+and pad the deletions to $\lfloor3\epsilon n\rfloor$, leaving rank
+less than $\theta/4$ in contradiction to badness. Removing $I$
+from those sites leaves more than $2\epsilon n$ sites, because
+$\lfloor3\epsilon n\rfloor+1>3\epsilon n$ and $|I|\le\epsilon n$.
+At each of them every trial was eligible, as the preceding spans
+are contained in the final span. In particular at least
+$q_0=\lceil\theta\rceil$ eligible trials occurred, since their
+number exceeds $2\epsilon nb=2\theta$ and is integral. This includes
+$\epsilon n<1$.
+
+Consider the first $q_0$ eligible trials, appending independent
+auxiliary trials of success probability $6/7$ if there are too few.
+One can append them after the original fixed number of exposures,
+declaring them always eligible. For any designated eligible trial
+in this ordered list the conditional failure bound still holds.
+Indeed the event that its exposure time is a given step is known
+immediately before that step. If $A$ specifies failures at earlier
+positions of the eligible list and $\tau$ is the exposure time of
+the present position, then $A\cap\{\tau=j\}$ is known before step
+$j$. Consequently
+\[
+   \Pr(A\text{ and failure at }\tau)
+      =\sum_j\Pr(A,\tau=j,\text{ failure at }j)
+      \le \tfrac17\sum_j\Pr(A,\tau=j)=\tfrac17\Pr(A).
+\]
+Iterating backwards through any fixed set of $j$ positions shows
+that all of them fail with probability at most $7^{-j}$. On the event of small final
+rank none of the first $q_0$ trials is auxiliary and there are fewer
+than $\theta/4\le q_0/4$ increases. A union over possible failure
+sets bounds this probability by
+\[
+                         2^{q_0}7^{-3q_0/4}.
+\]
+There are at most $7^{2\Lambda+M}$ candidate matrices and $2^n$
+ignored sets. The product of these counts with the last bound tends
+to zero because $\log 2<3/4$ in base seven and
+$(M+\Lambda+n)/\theta\to0$. A single choice of all the $S_j$ works
+for every indicated pair of matrix and ignored set.
 \end{proof}
 
 \subsection{Keeping the vector information}
 
-For each accepting branch apply its projection to the baseline expansion, discarding those packets bad relative to its $P_0$. In the orthogonal direct sum over branches this costs $o(1)$ in norm. To verify it, consider one original normalized packet. For any fixed first prediction, further prediction and packet equation~\eqref{e:Dpredict}, acceptance requires on the nonignored sites a specified sampled value of $(D'-P_0)y$. If bad, this has probability at most $7^{-\epsilon b n/4}$ by Lemma~\ref{t:ranksample} and uniformity of $y$ on that packet. These probabilities are computed \emph{before} selecting the branch. It is enough to sum over the lists, with no count of possible measured values. Take the square root of this union bound and multiply by the sum of the original coefficient moduli. Our choice of $\epsilon b n$ proves the asserted norm bound. The complete expansion's original error is paid just once by orthogonality of the branches, and rejection costs $o(1)$ on $\psi$.
-
-For a remaining packet let $G$ project onto the output sites outside a set of at most $3\epsilon n$ sites for which
+\anote{Discarding the bad matrices}
+Use the fixed matrices of Lemma~\ref{t:ranksample}. Let $B_z$ be
+the projection for an accepting branch $z$ and write $P_0(z)$ for
+its selected assignment. Write the baseline expansion as
+$\sum_\alpha c_\alpha\xi_\alpha$, of error at most $e$. For each
+accepting branch form
 \[
-                               \rank G(D'-P_0)=o(K) .
+   s_z=\sum_{\alpha:\ D'_\alpha-P_0(z)\ {\rm not\ bad}}
+                                 c_\alpha B_z\xi_\alpha .
 \]
-The corresponding row estimate holds for $C$ too. Indeed $D'\mathsf T\simi\mathsf T C$ by~\eqref{e:comm3}, $G$ respects the site blocks of $\mathsf T$, and $P_0$ respects the species. Importantly we also have the estimates on the good \emph{input columns}, including in the exceptional output rows. For example,
-\[
-                      C(D'-P_0)^\top G=(I-CP_0^\top)G
-\]
-has rank $o(K)$, and similarly with $C,D'$ exchanged. Thus on the input sites selected by $P_0$ for the good outputs, both maps agree to rank $o(K)$ with $P_0$. By~\eqref{e:blockform} this holds for the full graph map on the corresponding terminal complement. At $\infty$ the same conclusion uses that $R$ is sitewise and identical between matched species, so $R^{-1}P_0 R=P_0$ in the two sets of coordinates.
+The error from discarding bad terms will be bounded in the direct
+sum over branches. Fix one original normalized packet $\xi_\alpha$
+and consider the full measurement on it. Its outcomes satisfy
+one of at most $7^\Lambda$ equations~\eqref{e:Dpredict} with
+matrix $D'_\alpha$, and $y$ is uniform on $\Fseven^d$.
 
-Consequently the graph of the packet contains all but $o(K)$ dimensions of the signed Bell graph restricted to those good pairs on this terminal. Resolve the remaining characters of that restricted graph at a cost of $7^{o(K)}$ terms. There is no cost proportional to the dimension of the exceptional sites. Apply the branch projection by Fourier expansion of its at most $4bn$ linear equations. It is a sum of at most $7^{4bn}$ Weyls with coefficients of modulus at most one. Each merely shifts the characters. There are at most $7^{4bn}$ branches. Summing the surviving projected expansions gives a norm approximation, by orthogonality before Fourier expansion. We have shown the following.
+Fix a first prediction with assignment $P_0$ such that
+$D'_\alpha-P_0$ is bad. Fix also a further prediction $(P,v')$
+within distance $\epsilon n$ certifying acceptance, and one packet
+equation with shift $v$. The ignored rows are precisely the set
+$I$ where $P,P_0$ differ, so $|I|\le\epsilon n$.
+On all other rows acceptance together with that equation requires
+\[
+            S_j\big((D'_\alpha-P_0)y\big)_j=S_j(v_j-v'_j)
+                         \qquad (j\notin I).
+\]
+By the sampling lemma this affine constraint has rank at least
+$\theta/4$ and hence probability at most $7^{-\theta/4}$ for
+uniform $y$. We computed this bound on the original packet, before
+choosing a branch or an equation. The ignored set is fixed by the
+two predictions. Summing over the shifts of the packet and the
+two prediction lists bounds
+\[
+     \sum_{z:\ D'_\alpha-P_0(z)\ {\rm bad}}\|B_z\xi_\alpha\|^2
+           \le p_{\rm bad}=7^{\Lambda+2M-\theta/4}.
+\]
+This sum is over accepting branches. The probability calculation
+already includes all measured values leading to each indicated
+choice, so no factor for the number of branches is needed.
+
+Take square roots and use the triangle inequality in the direct
+sum. Since $\sum_\alpha|c_\alpha|\le7^\Lambda$, the discarded terms
+cost at most $7^\Lambda\sqrt{p_{\rm bad}}$ in norm. Applying the
+branch projections to the error of the original expansion costs
+at most $e$ in this direct sum by orthogonality. Each $s_z$ lies in
+the range of $B_z$, so addition of the branch vectors preserves
+the direct sum norm. Including the rejected part of $\psi$ gives
+\[
+    \left\|\psi-\sum_z s_z\right\|\le
+    e_{28}=\sqrt{e_{\rm rej}}+e+7^\Lambda\sqrt{p_{\rm bad}} .
+\]
+This tends to zero since
+$7^\Lambda\sqrt{p_{\rm bad}}=7^{3\Lambda/2+M-\theta/8}$ and
+$(M+\Lambda)/\theta\to0$.
+
+\anote{Bounds on all rows of the good input columns}
+Fix one retained occurrence of a packet on a branch. Suppress the
+indices and write $P_0=P_0(z)$. Since $D'-P_0$ is not bad, there
+is a set of at most $\lfloor3\epsilon n\rfloor$ output sites outside
+which the row restriction has rank at most $\theta$. Let $G_A$ be
+the block projection on the other, good output sites and put
+$G_B=P_0^\top G_A P_0$, the projection onto their input partners.
+We use the same block projections $G_A,G_B$ on the corresponding
+$X$ coordinates and their dual coordinates. The signed map $P_0$
+also has the same matrix on these two pairs of spaces. Thus
+$\rank G_A(D'-P_0)\le\theta$.
+
+Premultiply the first difference in~\eqref{e:comm3} by
+$D'=C^{-\top}$. Since $D'C^\top=I$ on $Z'_A$, we obtain
+\[
+    \rank(\mathsf T_A C-D'\mathsf T_B)
+        =\rank\big(D'(C^\top\mathsf T_A C-\mathsf T_B)\big)
+        \le\Lambda .
+\]
+The matrix
+$\mathsf T_A$ commutes with $G_A$ by its site decomposition, and
+$\mathsf T_A P_0=P_0\mathsf T_B$ since $P_0$ respects species and
+uses a scalar sign on each site. Therefore
+\[
+       \mathsf T_A G_A(C-P_0)
+         =G_A(\mathsf T_A C-D'\mathsf T_B)
+                            +G_A(D'-P_0)\mathsf T_B .
+\]
+Invertibility of $\mathsf T_A$ gives
+$\rank G_A(C-P_0)\le\theta+\Lambda$.
+
+The two bounds give control on the input columns even in rows of
+the discarded output sites. In fact, using
+$C(D')^\top=D'C^\top=P_0P_0^\top=I$, we have
+\[
+ \begin{split}
+     (C-P_0)G_B&=-C(D'-P_0)^\top G_A P_0,\\
+     (D'-P_0)G_B&=-D'(C-P_0)^\top G_A P_0 .
+ \end{split}
+\]
+The first right side has rank at most $\theta$ and the second at
+most $\theta+\Lambda$, since $G_A^\top=G_A$. These column estimates
+are needed for the complete image of a good input label.
+
+Denote by $P_0^{(h)}$ the signed map on the full terminal labels
+at $h$ and by $G_B^{(h)}$ the site projection there. In the
+$c$ coordinates these are $\diag(P_0,P_0)$ and $\diag(G_B,G_B)$.
+Corollary~\ref{t:graphlist} and the two column estimates yield
+\[
+        \rank\big((F_h-P_0^{(h)})G_B^{(h)}\big)
+                       \le 2\theta+2\Lambda .
+\]
+Indeed for $h=c$ the cost of replacing $F_c$ by $\diag(C,D')$
+is at most $\Omega_f\le\Lambda$, after which the block ranks add.
+For $h=\infty$ use $R_\sigma=R^\sigma_{c,\infty}$ on each side.
+They act sitewise and use identical coordinates for matched species.
+Consequently $R_A P_0^{(\infty)}=P_0^{(c)}R_B$ and
+$R_B G_B^{(\infty)}=G_B^{(c)}R_B$. Subtracting $P_0^{(\infty)}$
+from $R_A^{-1}\diag(C,D')R_B$ and restricting to the good input
+columns gives rank at most $2\theta+\Lambda$ by these identities.
+Replacing this conjugate by $F_\infty$ costs at most $\Lambda$.
+
+\anote{Resolving the remaining characters}
+Write $a_{28}=\lceil2\theta+2\Lambda\rceil$. Consider the signed
+graph
+\[
+       \Gamma=\{(P_0^{(h)}u,u): u\in\im G_B^{(h)}\}.
+\]
+The kernel on $\im G_B^{(h)}$ of $F_h-P_0^{(h)}$ has codimension
+at most $a_{28}$. Restricting the graph parametrization of
+$\Gamma$ to this kernel gives a common subgroup of the packet graph
+and $\Gamma$, of codimension at most $a_{28}$ in $\Gamma$.
+The original packet has a fixed character on this subgroup. Resolve it into the orthogonal projections for all
+extensions of this character to $\Gamma$. There are at most
+$7^{a_{28}}$ such extensions and the projected vectors are subunit.
+In this step we imposed no new constraint on the exceptional sites,
+whose full label dimension could be much larger than $a_{28}$.
+
+We perform this resolution on the packet before applying $B_z$.
+Every scalar reading at a fixed branch asks for an eigenvalue
+$\zeta^\alpha$ of a Weyl $W_v$ on the measured isotropic labels. Its
+projection is
+\[
+                         7^{-1}\sum_{j=0}^{6}\zeta^{-j\alpha} W_{jv}.
+\]
+The product for at most $4bn$ readings is a sum of at most
+$7^{4bn}$ Weyls with coefficients of modulus at most one. This
+remains true for dependent equations, by leaving repetitions in
+the sum. A Weyl sends each character space for $\Gamma$ to another
+one for the same subgroup by the commutation law in
+Section~\ref{s:weyl}. Thus we can expand the branch projection
+after the character resolution without losing any of the restricted
+graph labels.
+
+There are at most $7^{4bn}$ branches. Omitting zero vectors and
+absorbing the norms of the subunit vectors into the coefficients,
+both the count and the coefficient sum grow by factors at most
+$7^{a_{28}+8bn}$ from their respective baseline values. These
+expansions are exact in each $s_z$. The norm estimate for their
+sum was proved while the branch projections were still intact.
+Set
+\[
+            B=\Lambda+a_{28}+8bn,\qquad
+            p_{28}=\lfloor3\epsilon n\rfloor .
+\]
+Then $B/K\to0$ since $\theta/K,\Lambda/K,b/k\to0$ and
+$p_{28}/n\le3\epsilon\to0$.
+
 \begin{corollary}\label{t:partialterminal}
-For each $h=c,\infty$ separately, $\psi$ admits an expansion~\eqref{e:packets} at scale $K$ in unit packets, each with a species-preserving signed assignment $P$ and a fixed character on
+For each $h=c,\infty$ separately, $\psi$ admits an expansion of
+the form~\eqref{e:packets} at scale $K$ with $e_{23},b_{23}$
+replaced by $e_{28},B$. Every normalized packet has a
+species-preserving signed assignment $P$ and a fixed character on
 \[
                 \{(P u,u): u\in Z_h,\ u\text{ supported on good input sites}\}.
 \]
-Here $P$ acts by the same sign on every coordinate of a matched site. The exceptional set may vary between packets, and has size uniformly $o(n)$. On the good $B$ sites of $Z_h$ the marginal of a normalized packet is exactly tracial.
+Here $P$ acts by the same sign on every coordinate of a matched site.
+The exceptional set may vary between packets and has size at most
+$p_{28}$. The marginal of a normalized packet on the good $B$ sites
+of $Z_h$ is exactly tracial.
 \end{corollary}
-The traciality assertion uses just the exact graph on the good pairs, which fixes a pure maximally entangled factor.
+
+For the last assertion the displayed graph is Lagrangian on the
+two systems of good sites together, with trivial intersection with
+the $B$ labels alone. Its character selects a rank-one factor there.
+Tracing out the good $A$ sites in that projector leaves only the
+identity Weyl term, hence the normalized identity on all the good
+$B$ sites of $Z_h$ together.

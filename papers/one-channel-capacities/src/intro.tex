@@ -96,3 +96,17 @@ The proof at fixed dimension uses uniform smoothness of Schatten norms~\cite[Fac
 We use the algorithm of Bowen, Chapman and Vidick~\cite[Theorem~2.31 and Remark~5.8]{BCV}. A machine that halts yields a perfect signed-permutation strategy for the associated finite game. Otherwise the supremum over finite-dimensional synchronous strategies is at most $1/2$. Section~\ref{s:score} gives the passage to one finite Boolean test per machine, with explicit loss in the reduction to three generators, and then to one fixed score. No attainment assumption in the nonhalting case is needed.
 
 The comparison with growing families concerns the order of quantifiers. In the inverse estimate the blocklength may vary while the dimension grows. The conclusion of Part~III permits fixing a sufficiently large finite dimension \emph{before} taking the supremum over blocklengths. The algorithmic obstruction concerns the resulting capacities, even if all these finite choices have already been made.
+
+\anote{Scale of the construction}
+The requirement that $a$ be sufficiently large is non-effective here.
+Proposition~\ref{t:exactF} rules out an unbounded sequence of bad
+even $a$ without extracting a numerical cutoff. The scales in this
+proof are astronomical. In Section~\ref{s:clifford} the bound
+$2^{33}\epsilon^{-9}(K')^4$ from~\cite[Theorem~1.2]{RS} enters a
+covering argument with exponent $C_{\rm cov}$ from
+\cite[Theorem~1.1]{GGMT}. We leave that exponent unspecified.
+The resulting constants include
+$C_1=4(24+321 C_{\rm cov})+32$ and
+$A_*=256(C_1+1)$ in Section~\ref{s:spectator}.
+Even one slot has Hilbert dimension $7^{2ak}=7^{2a^5}$.
+This gives no lower bound on the dimension of the smallest example.

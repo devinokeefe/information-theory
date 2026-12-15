@@ -1,6 +1,6 @@
 \section{Finite checks and their scope}\label{s:checks}
 
-The following tests use Python integer arithmetic. From the directory containing \texttt{src} and \texttt{checks}, run \texttt{python -I -B -W error checks/verify.py} with assertions enabled. The file \texttt{CHECKS.md} gives the commands and transcripts for all tests.
+The first tests use Python integer arithmetic. From the directory containing \texttt{src} and \texttt{checks}, run \texttt{python -I -B -W error checks/verify.py} with assertions enabled. The file \texttt{CHECKS.md} gives the commands and transcripts for all tests.
 
 \begin{enumerate}[leftmargin=*]
  \item \texttt{pencils.py} implements~\eqref{e:Gred} and~\eqref{e:anglepen} over $\Fseven$. It checks the two substitutions in Section~\ref{s:pencils} on the $64+54+54$ required ordered tests, printing the misses on the first substitution and the determinants on the second. It skips the four prescribed exceptional pencils. Their actual kernels follow from~\eqref{e:nil}.
@@ -10,4 +10,40 @@ The following tests use Python integer arithmetic. From the directory containing
 
 A separate integer test, \texttt{orbit\_check.py}, evaluates parity constraints at repeated questions and checks the use of one measurement per question in a four-point example over all triples of bit permutations for two specified sign actions. The local rules and control program use the same convention as the companion construction for the interference channel. They specify the fixed test and require no oracle.
 
-Additional tests using NumPy check small modular pullbacks in Part V and numerically evaluate the marginal in Section~\ref{s:joint} and the trace norm in~\eqref{e:five}. These checks leave the analytic and computability arguments to the proofs. They give no dimension threshold or numerical estimate of any capacity.
+\paragraph{Rank formulas and derivatives}
+The program \texttt{compile\_check.py} compares the rank formulas
+in Sections~11 and~13 with direct elimination over the prime field.
+It includes $1024$ coincident triangle cases and $310$ sampled cases
+over the two fields of orders seven and forty-nine. It also checks
+the affine offsets, conditional laws and penalties for inconsistent
+permutation names. The program \texttt{differential\_check.py} tests
+the Bell-mode and switching identities in Sections~12 and~13 and
+the weighted Schatten derivative in Section~15. Its examples include
+singular marginals and a high-precision diagonal calculation with
+a tangent direction that changes rank.
+
+\paragraph{The fixed-dimension estimate}
+For stabilizer inputs the output rank is a power of seven computed by a
+subspace intersection. Two-pair and three-pair tests use this description
+to compare entropy with the moment estimate of Proposition~\ref{t:exactF}.
+A deliberately excluded case takes $a=4$ and $k=1$. There the same-side
+example has positive entropy margin and fails the moment bound. A second
+control uses a product form whose restriction to a column half vanishes.
+That form fails Proposition~\ref{t:forms}(a). These cases illustrate why
+the scale of the moment and the choice of form both matter.
+
+\paragraph{Transport and alternating forms}
+The remaining algebraic tests exercise transport along words, extraction
+of labels by a cubic polynomial, recovery at the final readout and the
+small modular rank calculations in Part V. In particular, a difference
+of two local angle matrices can be singular even though the corresponding
+polynomial projections distinguish the two labels. The scripts include
+a singular example and check the projection on it. Other tests compare
+restriction ranks, radicals and elementary changes of basis. The last
+numerical check evaluates the marginal in Section~\ref{s:joint} and the
+trace norm in~\eqref{e:five}.
+
+The sixteen documented commands cover finite instances. They supply no
+numerical dimension threshold, proof of uniformity over blocklengths or
+numerical estimate of any capacity.
+

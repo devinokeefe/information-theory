@@ -20,32 +20,101 @@ there is a partial assignment $H$ on all but $o(n)$ pairs such that
 
 Equivalently the assignment is a matching with fixed signs and characters except on $o(n)$ free pairs. It may depend on the entire input. The change of logarithm base between Parts III and IV does not affect the little-oh hypotheses.
 
-\subsection{Why two scales enter}
+\subsection{Quantifiers, tolerances and the two passes}
 
-Suppress the conditioning that a random $A$ row mask avoids $Z$. This changes the mean entropy in~\eqref{e:inverse-in} by at most $O(Nq^{2-a/2})=o(K)$, by Lemma~\ref{t:mask} and slotwise coupling. We need only the inverse in this unconditioned model. The argument in Part III giving the \emph{exact} bound still uses the actual conditioned masks.
+Fix the number of arms first. Take \emph{any} sequence of even $a\to\infty$
+and choose the one-site data of Proposition~\ref{t:forms} at each $a$,
+before specifying $n$, the allocation or the input. All assertions below
+hold along the sequence with an arbitrary choice of these last three data
+at every index, subject to the stated entropy hypothesis. No limit in $n$
+at fixed $a$ is needed in this part. In particular $n$ can stay bounded
+or outgrow every prescribed function of $a$. In the notation of
+Section~\ref{s:stability} the pair count there is now $n$. The letter $N$
+now measures the log dimension on one side.
 
-The proof uses a scale $s_0$ equal to either $N$ or $K$. We call these the coarse and fine scales. At the indicated scale our estimates allow
+Set
 \[
- \begin{array}{ll}
-  \text{dimension or rank error}&o(s_0),\\
-  \text{number of terms and sum of their norms}&7^{o(s_0)},\\
-  \text{error in a vector approximation}&o(1).
- \end{array}
+ u_{\rm in}=\big(\E_s S(\rho_s(\psi))-3N/2\big)_+,\qquad
+ u_Z=2N q^{2-a/2},\qquad u_0=u_{\rm in}+u_Z.
 \]
-In particular a norm error $o(1)$ can be much larger than the norm of an individual term. Whenever discarding errors we first compare complete vectors or use contractions, unless the error is exponentially small enough to absorb the preceding coefficients. If finitely many quantities are $o(s_0)$, a further positive slack tending to infinity, still $o(s_0)$, can be chosen to dominate their sum by an unbounded factor. The proof will do this in successive order. Bounds on a family indexed by masks or cuts are uniform where indicated. Equivalently one can argue by selecting a worst member on every term of a violating sequence. We use $U\simeq V$ at the stated scale to mean rank difference $o(s_0)$ for matrices, or distance
-\[
-                  \dim U+\dim V-2\dim(U\cap V)=o(s_0)
-\]
-for subspaces. For a map $F$ and subspace $U$, call $\dim(U+FU)-\dim U$ the leakage of $U$ under $F$.
+Use the actual calibrated law in $u_{\rm in}$. For an unconditioned
+uniform $a/2$-space, a specified nonzero vector has inclusion probability
+$(q^{a/2}-1)/(q^a-1)\le q^{-a/2}$. A union over the nonzero vectors
+of $Z$ costs at most $q^{2-a/2}$. Independently at each $A$ slot, resample
+from the conditional law only on this event. Varying one retained space
+changes the entropy by at most $2m$ in our units, by comparison with
+retaining no labels at that site in Lemma~\ref{t:mask}. Telescoping in the
+slots bounds the absolute change of the mean by $u_Z$. Thus for
+unconditioned row masks the upper excess is at most $u_0=o(K)$, since
+$N/K=2a$. This replacement concerns the inverse implication only.
+Part III uses the conditioned law in its fixed-dimension estimate.
 
-Here is the order of the proof.
+We use $s_0=N$ first and $s_0=K$ second. A named tolerance $x=o(s_0)$
+is a nonnegative sequence with $x/s_0\to0$. A bound on a family is a bound
+on its supremum at that index, unless an exceptional fraction is given.
+In particular there is no simultaneous union bound over all coordinate
+cuts. A convenient larger tolerance for $x=o(s_0)$ is
+\[
+            \mathcal D_{s_0}(x)=\left\lceil
+                    \sqrt{s_0(1+x)}\right\rceil .
+\]
+Indeed $\mathcal D_{s_0}(x)/s_0\to0$ and
+$(1+x)/\mathcal D_{s_0}(x)\to0$. This allows a fixed finite number of
+successive choices. The number of applications below is bounded
+independently of $n,a$. Integer dimensions and counts can be compared
+directly with real bounds.
+
+An expansion at the indicated scale has two distinct parameters.
+For subunit vectors $\xi_i$ its requirements are
+\[
+  \left\|\psi-\sum_i b_i\xi_i\right\|\le e,\qquad
+  \#\{i\}+\sum_i|b_i|\le7^{b},\qquad e\longrightarrow0,\quad b=o(s_0).
+\]
+The norm error $e$ is paid once on the complete vector. If an
+individual summand is changed by norm at most $7^{-t}$ the total
+cost is at most $7^{b-t}$. We choose such a $t$ after bounding $b$.
+When applying a contraction to the complete expansion the norm error
+stays at most $e$. A probability computed using that expansion changes
+by at most $e(2+e)$, by subtracting the two quadratic forms and using
+$\|\psi\|=1$. These distinctions matter even when the expansion has
+subexponentially many terms at its stated scale.
+
+For matrices $U\simeq V$ denotes rank difference bounded by the
+indicated tolerance at the chosen scale. For subspaces we use
+\[
+ \Delta(U,V)=\dim U+\dim V-2\dim(U\cap V)
+\]
+and $U\simeq V$ means that this distance is within the indicated
+tolerance. The leakage of $U$ under $F$ is
+$\dim(U+FU)-\dim U$, the rank of $U\to\mathrm{ambient}/U$ induced by $F$.
+Restricting the domain to $U\cap V$ and comparing both quotient
+targets with the quotient by $U+V$ shows that replacing $U$ by $V$
+changes leakage by at most $\Delta(U,V)$. A restriction rank of a
+bilinear form changes by at most $2\Delta(U,V)$, since deleting a row
+and a column costs at most two. Images and intersections with a fixed
+space do not increase $\Delta$.
+
+The order of use is as follows.
 \begin{enumerate}[leftmargin=*]
- \item Expand a family of operators nearly fixing $\psi$ as sums of operators supported on column spaces. There are $7^{O(K)}$ choices. This is acceptable only at the coarse scale.
- \item At a transition between two such spaces, use a four-vector inverse for Clifford operators. Its version with extra tensor factors forces the $B$ marginal to be close, in a spectral sense, to tracial at the coarse scale.
- \item Use this bound twice. It removes the column count from a spectral estimate, and it restricts the surviving paths of column spaces to lists of size $7^{o(K)}$. Repeat the spectral argument at the fine scale.
- \item On the remaining paths, successive Clifford transitions transport a symplectic map. A family of coordinate cuts forces it to be close in rank to signed permutations of sites. Sparse measurements allow two terminal observations to be combined without paying for the whole dimension of exceptional sites.
+\item At scale $N$ the log number of column choices is at most $4K+O(n)$.
+Sections~\ref{s:coarse}--\ref{s:adjacent} therefore give stabilizer
+expansions for pairs of neighbouring cuts. Section~\ref{s:tracial} gives
+a spectral bound on $B$ with exponent loss $\delta_{B,N}=o(N)$.
+\item Section~\ref{s:sharpen} uses \emph{that} bound to control the upper
+spectral tail at scale $K$. It uses the coarse loss only between
+well-separated column words. The diagonal estimate there must retain
+the fine scale.
+\item The first application of transport also uses the coarse bound.
+It restricts the column words to lists with log size $o(K)$.
+Only then can the two-cut expansion and the spectral bound be used
+at scale $K$, giving a new loss $\delta_{B,K}=o(K)$.
+\item Transport at scale $K$ and a family of coordinate cuts yield
+nearly block-permutation maps. Sparse observations and two terminal
+tests produce a single partial matching with the claimed overlap.
 \end{enumerate}
-The proofs use the following properties of the one-site forms. We isolate the construction in Part V.
+The one-site forms for both passes are the same. The proof of their
+existence in Part V uses only finite-dimensional linear algebra from
+Part IV and no inverse implication.
 
 \subsection{Comparison of two subspaces}
 
@@ -58,7 +127,31 @@ Suppose $V,U$ are complementary and their cross pairing is nondegenerate. In $V\
   M_{VU}=J_{Z_V}^{-1}L^\top J_V L,\qquad
        H_{VU}=M_{VU}(I+M_{VU})^{-1}.
 \end{equation}
-Indeed the $Z_V$ block of $P_U$ is $(I+M_{VU})^{-1}$ by the graph formula for its form. All the maps $R_{VU},M_{VU},I+M_{VU}$ are invertible. $R_{UV}$ is the alternating adjoint of $R_{VU}$. These formulas are unchanged on reversing the overall sign of the form. Perturbing nondegenerate halves by rank distance $b$ changes their projections by rank $O(b)$, since the projections agree on the intersections of the images and on those of the kernels. In comparing matrices with different domains one may identify common nondegenerate parts identically and complete the identification on the remaining $O(b)$ dimensions. Indeed a subspace of codimension $b$ in a nondegenerate space has radical of dimension at most $b$.
+To check the second equality let $A_U=\left(\begin{smallmatrix}L\\ I\end{smallmatrix}\right)$ be the inclusion of
+the graph. Its form is
+$A_U^\top J A_U=J_{Z_V}(I+M_{VU})$, nonsingular because $U$ is
+nondegenerate. The projector onto $U$ is
+$A_U(A_U^\top J A_U)^{-1}A_U^\top J$. On an input $(0,z)$ its
+$Z_V$ component is $(I+M_{VU})^{-1}z$. Replacing this projector by
+$I-P_U$ gives $H_{VU}$. Invertibility of $L$ and nondegeneracy of the
+two factors give invertibility of $M_{VU}$, hence of $H_{VU}$ and of
+both factors $R_{VU},R_{UV}$. Also $I-H_{VU}=(I+M_{VU})^{-1}$,
+so $M_{VU}=H_{VU}(I-H_{VU})^{-1}$. The two $R$'s are alternating
+adjoints since each orthogonal projector is self-adjoint for the form.
+Multiplying all forms by $-1$ leaves the formulas unchanged.
+
+For later perturbations let $\Delta(U,U')=b$ for two nondegenerate
+subspaces. Their orthogonals have the same distance, by taking the
+orthogonal of a sum. The projectors agree on
+$(U\cap U')\oplus(U^\perp\cap U'^\perp)$, of codimension $b$.
+Their rank difference is therefore at most $b$. For equal-dimensional
+subspaces the intersection has codimension $b/2$ in either and radical
+of dimension at most $b/2$, since its annihilator there has that
+dimension. A nondegenerate part common to the two has shortfall at
+most $b$ on each side. Identify it identically and pair symplectic
+bases of the remaining orthogonal complements. This explains how we
+compare maps on two different nondegenerate domains of the same
+dimension.
 
 \subsection{The required forms}
 
@@ -105,5 +198,32 @@ For the indicated pairs the squared differences vanish in either orientation bef
 \end{enumerate}
 In (e) and (f), complementary choices mean expansions of complementary planes over $\F_q$ as at the start of this section. The two coordinates use the same change of basis in Section~\ref{s:switching}. The original labels determine the exceptions. Adjustments by $o(k)$ dimensions are harmless in the rank bounds, keeping a special centre fixed in (f).
 \end{proposition}
+
+
+\anote{Uniform local errors}
+Write $g(a)$ for one plus the maximum over all arms, species, and
+column choices of the three integer defects in (a). These are the
+radical dimension, the shortfall in pairing rank and, in the unequal
+case, the radical dimension of the larger kernel. Let $G_a=n g(a)$.
+Then $g(a)=o(k)$ and $G_a/K=g(a)/k\to0$ for every allocation.
+In (e) one can use a stronger uniform bound on the unadjusted pencil
+of~\eqref{e:anglepen}. Write $g_{\rm pen}(a)$ for its maximum
+nonexceptional nullity. With $b_0=\lceil k^{2/3}\rceil$ Part V gives
+\[
+        g(a)\le 1+21b_0,\qquad g_{\rm pen}(a)\le21b_0 .
+\]
+For equal-dimensional replacements with a specified upper bound $v(a)$
+on the sum of the two distances, we may use
+$g_{\rm eig}(a)=g_{\rm pen}(a)+v(a)$ in (e). Indeed choosing bases
+agreeing on the intersections changes at most $v(a)/2$ rows and
+$v(a)/2$ columns of the pencil. Its nullity after adjustment is the
+required eigenspace dimension. In (f) a fixed centre determines a
+single graph domain. A replacement of the other half at distance $b$
+changes the graph map by rank at most $b/2$, since the common vectors
+project injectively to the domain. The matrix in~\eqref{e:angles}
+then changes by rank at most $b$. Thus one may first establish positive
+linear lower bounds on the unadjusted graphs and then decrease $c_0$
+once for the permitted adjustments. Here $v(a)/k\to0$ is fixed before
+taking a maximum over the choices of replacements.
 
 The construction below needs both large fields and small ones. We sample subspaces in the extension field, so a single disagreement is very likely to be seen. The rigidity and inverse results concern the prime field. In particular the operators in~\eqref{e:nil} have no required linearity over the extension.

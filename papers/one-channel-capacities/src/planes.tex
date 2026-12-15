@@ -1,72 +1,157 @@
 \section{All extension spaces at once}\label{s:planes}
 
-Write $J$ for the current pullback in the two coordinates $R\oplus R$. A subspace $R\otimes\alpha$, with $\alpha$ a line in $\Fseven^2$, is just a doubled line. A two by two scalar matrix acts on the coordinate index, commuting with $(P,P)$. It preserves the family of column spaces under images and inverse images. Use the trace pairing to identify the dual indices with the extension dual indices. The ordinary annihilator $V^{\rm ann}$ of an expanded space is then the expansion of its extension annihilator, by the same argument as in Lemma~\ref{t:detect}.
+Fix one arm and work first with its positive form. Denote the initial physical matrix by $J^{(0)}$ and the current pullback on $R^2$ by
+\[
+            J=\widehat P^\top J^{(0)}\widehat P,\qquad
+                            \widehat P=\diag(P,P).
+\]
+For a line $\alpha\le\Fseven^2$, write $R_\alpha=R\otimes\alpha$. These are precisely the doubled lines of Section~\ref{s:inverse}. For a two by two scalar matrix $C$ we use the same letter for its action on the two coordinate indices, leaving the $R$ factor alone. It commutes with $\widehat P$ and preserves the family of column spaces under images and inverse images. Indeed before restriction of scalars it acts on $\F_q^4$ by combining its two copies of $\F_q^2$ with the entries of $C$. An expanded space requires each row to lie in a fixed extension subspace, so images and inverse images are the expansions of those on the row values.
+
+\anote{The dual coordinates}
+Use $V^{\rm ann}$ for the ordinary annihilator of $V$ in the dual. Under the field trace it is the expansion of the extension annihilator when $V$ is a column space. To see this, a prime-field functional on the array space is uniquely the trace of an extension-linear functional. The trace pairing is nondegenerate since $x+x^7+\cdots+x^{7^{k-1}}$ is a nonzero polynomial of degree below $q$ and multiplication by a nonzero field element is bijective. Thus the map on functionals is injective and dimensions agree over the prime field. On an extension subspace, a functional taking any nonzero extension value takes every scalar multiple of it, including one of nonzero trace. Hence trace vanishing on that subspace is equivalent to extension vanishing. In row coordinates this makes $V^{\rm ann}$ a dual column space. In particular the dual doubled lines are the annihilators of the original doubled lines, since an index line has a one-dimensional annihilator in the dual index.
 
 \subsection{All rectangular pairings}
 
-Apply Lemma~\ref{t:rankchange} to the pairing of any two column spaces. The supports of each of the two lists on either large kernel have dimension at least one, since $J$ is nonsingular. This gives~\eqref{e:nofall}. If~\eqref{e:der} fails, all of $K'_L$ lies in $R\otimes U_L$ and annihilates $R\otimes U_R$ under $J$, and conversely for $K'_R$. This would give a pairing with both kernels large between two coordinate subspaces. If one coordinate support is full, the kernel on the other side is zero. If both are lines the defect is at most $\lceil\sqrt\ell\rceil$ by Section~\ref{s:pencils}, unchanged under the common $P$. Both alternatives contradict $\dim K'_L,\dim K'_R\ge4b/5$.
+Apply Lemma~\ref{t:rankchange} with $h=2$ and $b=b_0$ to $J$ between two fixed column spaces. If the defect is at least $b_0$, each restricted kernel has dimension at least $4b_0/5$. For either kernel both coordinate supports have positive dimension, the first by the dimension of the kernel and the second by invertibility of $J$. Thus the four dimensions in~\eqref{e:nofall} sum to at least four.
 
-The same reasoning applies to $J^{-1}$ on the dual, where the uniform change is $P^{-\top}$. For the two scalar lines needed there, take annihilators of two original scalar lines. The defect for the inverse pairing equals the original defect, since
+If~\eqref{e:der} fails, $JK'_L$ annihilates $R\otimes U_R$ and $JK'_R$ annihilates $R\otimes U_L$. Since $K'_L\subset R\otimes U_L$ and $K'_R\subset R\otimes U_R$, these are large kernels for the pairing between the two entire coordinate subspaces. If $U_R$ has dimension two then $JK'_L=0$, which is impossible. If $U_L$ has dimension two then $JK'_R=0$, also impossible. Otherwise both supports are lines. By Section~\ref{s:pencils}, their pairing has nullity at most $b_{\rm line}$ even if the lines coincide. This bound persists under $\widehat P$ since it acts invertibly on both doubled lines. For large $a$, $b_{\rm line}<4b_0/5$, giving the contradiction. Thus $\beta=0$ suffices.
+
+We also need the pairing of dual column spaces by
 \[
-      \dim\{x\in U:Jx\in V^{\rm ann}\}
-          =\dim\{f\in V^{\rm ann}:J^{-1}f\in U\} .
+                   J^{-1}=\widehat P^{-1}(J^{(0)})^{-1}\widehat P^{-\top}.
 \]
-Both sides are kernels of half-dimensional pairings, with sides interchanged. Thus with failure probability at most $7^{-\Omega(b_0^2)}$ every rectangular test on the original and dual spaces has defect at most $O(b_0)$. This includes the radicals of individual spaces.
+This is a pullback on two copies of $R^*$ by the uniform $P^{-\top}$, and $J^{-1}$ is alternating and nonsingular. For primal doubled lines $U,V$ the map $x\mapsto Jx$ gives a bijection
+\[
+ \{x\in U:Jx\in V^{\rm ann}\}
+       \longrightarrow \{f\in V^{\rm ann}:J^{-1}f\in U\}.
+\]
+The right side is the kernel on $V^{\rm ann}$ for pairing to $U^{\rm ann}$, since the annihilator of $U^{\rm ann}$ is $U$. Both pairings have equal side dimensions $m$. Thus every dual doubled pairing has defect at most $b_{\rm line}$. For the dual rectangular test the two restricted kernels and their images under $J^{-1}$ have positive dimension, giving~\eqref{e:nofall}. Failure of~\eqref{e:der} would force one kernel to vanish if the opposite coordinate support were full, or give two dual doubled lines with defect at least $4b_0/5$. This gives $\beta=0$ for the dual tests too.
 
-We will often use the following implication. If $W$ is a column space of dimension at least $m$ and $Jz$ annihilates $W$, then a space of such $z$ of dimension larger than the rectangular error must have full two-coordinate support. Otherwise this is a large kernel on a doubled line paired with $W$. Likewise, if $v$ ranges over a space of dimension larger than the error inside $V$ with $\dim V\le m$, then $Jv$ has full support. Indeed $J^{-1}(Jv)$ pairs to zero with $V^{\rm ann}$, which has dimension at least $m$.
+Each test now has probability at most $7^{-b_0^2/320}$ of defect above $e_2=3b_0$. Taking the union over the two families of ordered pairs gives an exceptional probability at most
+\[
+                             \beta_2=2L_a\,7^{-b_0^2/320}.
+\]
+No independence of the primal and dual events was used. Pairing a space with itself bounds its radical.
+
+\anote{Two consequences on the rectangular success event}
+We will use both statements below on subspaces of vectors, allowing arbitrary dependence of the subspaces on $P$.
+\begin{enumerate}[leftmargin=*]
+\item Suppose $\dim W\ge m$ for a column space $W$. If $z$ ranges over a space of dimension greater than $e_2$ with $Jz\in W^{\rm ann}$, its two-coordinate support is full. Otherwise all such $z$ lie in one doubled line. Its pairing to $W$ has kernel dimension at most $e_2$ on the line, since that side has dimension $m$.
+\item Suppose $\dim V\le m$ for a column space $V$. If $v$ ranges over a subspace of $V$ of dimension greater than $e_2$, then the covectors $Jv$ have full two-coordinate support. Indeed $V^{\rm ann}$ has dimension at least $m$ and $J^{-1}(Jv)=v$ is killed by every member of $V^{\rm ann}$. If all $Jv$ were in a dual doubled line, they would belong to the kernel on that line for the pairing to $V^{\rm ann}$ by $J^{-1}$. Its dimension is at most $e_2$, while $v\mapsto Jv$ is injective.
+\end{enumerate}
 
 \subsection{The kernel on the larger side}
 
-Let $\dim W>\dim V$ with $V\ne0$, $W$ proper. Thus $\dim W\ge m$, $\dim V\le m$. For $V=0$ the desired assertion is the radical estimate on $W$. For $W$ full the kernel is the alternating orthogonal complement of $V$ and has the same radical as $V$. On the external sum $W\oplus V$ test the restriction of the four-coordinate form
+Suppose $\dim W>\dim V$ for two column spaces. Our target is the radical of the restriction of $J$ to
+\[
+                            K=W\cap J^{-1}V^{\rm ann}.
+\]
+If $V=0$ this is the radical of $W$. If $W$ is the entire space, then $K=V^\perp$ and $\rad K=V^\perp\cap V=\rad V$ by nondegeneracy of the ambient form. Both cases are covered by $e_2$. For $V\ne0$ and $W$ proper we have $\dim W\ge m$, $\dim V\le m$, since the possible dimensions are $0,\ell,2\ell,3\ell,4\ell$.
+
+On the external direct sum $W\oplus V$, retaining separate copies even when $W$ and $V$ intersect, test the restriction of the alternating form
 \begin{equation}\label{e:excess}
                          \begin{pmatrix}J&J\\J&0\end{pmatrix}.
 \end{equation}
-Its radical consists of $(w,v)$ satisfying, with $z=w+v$,
+This is an $h=4$ test with the same $P$ on all four coordinates. Its radical consists of $(w,v)\in W\oplus V$ with
 \[
-                           Jz\in W^{\rm ann},\qquad
-                              Jw\in V^{\rm ann}.
+                      z=w+v,\qquad Jz\in W^{\rm ann},
+                                   \qquad Jw\in V^{\rm ann}.
 \]
-Projection to $w$ has image precisely the radical of the restricted form on $W\cap J^{-1}V^{\rm ann}$. For the nontrivial inclusion, a functional on $W$ vanishing on that intersection belongs to the image of the map $v\mapsto (Jv)|_W$ by transposition. Apply this to $-(Jw)|_W$ for $w$ in the radical.
+We use $z$ here for a vector in $R^2$.
 
-On the kernel of~\eqref{e:excess} each of the three maps to $w,v,z$ has nullity bounded by the previous rectangular error. When $w=0$ use the smaller side of the pairing. When $v=0$ use the radical of $W$. When $z=0$ use the radical of $V$. Choose $b$ a sufficiently large multiple of $b_0$. On any restricted kernel $K'$ of dimension at least $4b/5$ the two-coordinate support of $z$ is full by the preceding implication. That of $Jv$ is full as well. These are combinations from the first and second lists respectively, the latter by subtracting $Jw$ from $Jz$. Hence both supports in the four coordinates have dimension at least two. Since the left and right restrictions coincide this gives~\eqref{e:nofall}.
+\anote{Projection of the radical}
+Its image under projection to $w$ is exactly $\rad K$. Indeed $w\in K$. For $y\in K$ we have $y^\top Jz=0$ as $y\in W$, and $y^\top Jv=-v^\top Jy=0$ as $Jy$ annihilates $V$. Thus $y^\top Jw=0$ for all $y\in K$. Conversely the image in $W^*$ of $v\mapsto(Jv)|_W$ has annihilator in $W$ exactly $K$, by alternation. In finite dimension this image comprises all functionals on $W$ vanishing on $K$. For $w\in\rad K$ the functional $-(Jw)|_W$ is one of these, so there exists $v\in V$ with $J(w+v)$ annihilating $W$. That lifts $w$ to the radical of~\eqref{e:excess}. Bounding the latter dimension therefore suffices.
 
-Failure of~\eqref{e:der} would make these two supports orthogonal, hence each of dimension exactly two. The projection of the first support to the $z$ coordinates is therefore an isomorphism. For a two by two scalar matrix $C$ we have on $K'$
-\[
-                    w=Cz,\qquad v=(I-C)z .
-\]
-Annihilation of this entire coordinate support by the second gives
+\anote{The two supports}
+Work on the rectangular success event. On the radical of~\eqref{e:excess}, each projection to $w,v,z$ has kernel dimension at most $e_2$.
+When $w=0$, $Jv$ annihilates $W$ with $v\in V$, giving the smaller-side kernel of the pairing. When $v=0$, $w\in\rad W$. When $z=0$, $v=-w$ and $Jw$ annihilates $V$, so $w\in\rad V$.
+
+Set $b=b_4=10b_0$ in Lemma~\ref{t:rankchange}. If the radical has dimension at least $b$, take the common restricted kernel $K'$ of dimension at least $8b_0$. Each of the three images just discussed has dimension at least $8b_0-e_2=5b_0>e_2$. The first rectangular consequence makes the $z$ support full. The second makes the $Jv$ support full. Write $U_*,V_*$ for the four-coordinate supports of $K'$ and its image under~\eqref{e:excess}. The first projects onto the support of $z$ by adding the two coordinate pairs. The second projects onto the support of $Jv$ by subtracting the two covector pairs $Jz,Jw$. Both supports thus have dimension at least two. Using each twice gives~\eqref{e:nofall}.
+
+\anote{Excluding orthogonal supports}
+Failure of~\eqref{e:der} means $V_*$ annihilates $U_*$. Their dimensions then sum to at most four, so both are exactly two. The index projection $(w,v)\mapsto w+v$ is an isomorphism from $U_*$ onto the two-dimensional index of $z$. Its inverse has the form $z\mapsto(Cz,(I-C)z)$ for a two by two scalar matrix $C$. In particular $w=Cz,\ v=(I-C)z$ on $K'$. The image $(Jz,Jw)$ in the second list annihilates every vector of $R\otimes U_*$, including $(Cy,(I-C)y)$ for every $y\in R^2$. This gives
 \begin{equation}\label{e:singpencil}
-                   \big(C^\top J+(I-C)^\top J C\big)z=0 .
+                    \big(C^\top J+(I-C)^\top J C\big)z=0 .
 \end{equation}
-If $C$ is invertible, then $z\in C^{-1}W$ with $Jz$ annihilating $W$, contrary to the equal-size rectangular estimate. If $C=0$ use the bound on the kernel of the map to $w$. In the remaining case choose a basis $e_0,e_1$ of the coordinate indices with $Ce_0=0$, $Ce_1\ne0$. In this basis the alternating matrix in~\eqref{e:singpencil} has zero upper left block. The upper right block is exactly the pairing of $R\otimes e_0$ and $R\otimes C e_1$, of nullity at most $\lceil\sqrt\ell\rceil$ even if these are the same line. The lower left block is its negative transpose. The whole matrix has nullity at most $2\lceil\sqrt\ell\rceil$, a contradiction. Lemma~\ref{t:rankchange} proves the required uniform bound on~\eqref{e:excess} and hence part (a) of Proposition~\ref{t:forms}.
+
+If $C$ is invertible, $z$ belongs to the column space $C^{-1}W$ of dimension $\dim W$, with $Jz$ annihilating $W$. The rectangular bound for $C^{-1}W,W$ gives a space of dimension at most $e_2$, contradicting the $z$ image bound. If $C=0$, $w$ vanishes on $K'$, contradicting the $w$ image bound.
+
+It remains that $C$ has rank one. Take an index basis $e_0,e_1$ with $Ce_0=0$ and $Ce_1\ne0$. The matrix of~\eqref{e:singpencil} is alternating, being $C^\top J+JC-C^\top JC$. In this basis its top left block vanishes and its upper right block $A$ is the pairing from $R\otimes e_0$ to $R\otimes Ce_1$. Indeed on a first argument in the $e_0$ coordinate the $C^\top$ terms vanish, leaving $JC$. The lower left block is $-A^\top$. Even if the two lines coincide, $A$ has nullity at most $b_{\rm line}$. For a kernel vector $(z_0,z_1)$ the first row requires $Az_1=0$. In the kernel of the projection to $z_1$ the second row requires $A^\top z_0=0$. The whole nullity is thus at most $2b_{\rm line}$, below $5b_0$ for sufficiently large $a$. This contradicts the dimension of the $z$ image and completes the verification of~\eqref{e:der}.
+
+For each test the assumptions of Lemma~\ref{t:rankchange} now hold outside a set of probability at most $\beta_2$. Over the $L_a$ possible ordered pairs the probability of exceeding $e_4=21b_0$ in these four-coordinate tests is at most
+\[
+                \beta_{\rm excess}
+                    =L_a\big(7^{-b_4^2/1280}+80m\beta_2\big).
+\]
+Together with the rectangular event and the special-space calculations in Section~\ref{s:forms}, this proves (a) on their common success event. The maximum of the three defects is at most $21b_0$ there.
 
 \subsection{The exceptional projection products}
 
-Consider two complementary column spaces $W,V$ of dimension $m$ each. Fix $w_0=\lambda$ or $\mu$, writing $\theta=w_0/(1+w_0)$. The first row of blocks in~\eqref{e:anglepen} is scaled by $(1+w_0)^{-1}$ to give the alternating restriction to $W\oplus V$ of
+Let $W,V$ be complementary column spaces of dimension $m$ each. Fix $w_0=\lambda$ or $\mu$ and put $\theta=w_0/(1+w_0)$, so $\theta\ne0,1$. In~\eqref{e:anglepen} take $W$ first and $V$ second. Scaling the first block row by $(1+w_0)^{-1}$ gives the restriction to $W\oplus V$ of the alternating form
 \begin{equation}\label{e:fourpencil}
                  \begin{pmatrix}-\theta J&J\\ J&-J\end{pmatrix}.
 \end{equation}
-Here $\theta\ne0,1$. The radical has equations
+The radical equations for $(w,v)\in W\oplus V$ are
 \[
           z=-\theta w+v,\qquad Jz\in W^{\rm ann},
                        \qquad J(w-v)\in V^{\rm ann}.
 \]
-The maps to $w,v$ have kernels of dimension $O(b_0)$ by the rectangular tests. The map to $z$ is injective by complementarity. As above $z$ and $Jv$ have full two-coordinate supports on a large restricted kernel. To see that $Jv$ is read from the second list use the invertibility of the scalar matrix in~\eqref{e:fourpencil}. Condition~\eqref{e:nofall} follows again. Failure of~\eqref{e:der} again forces both supports to have dimension two, and now
-\[
-                        w=Cz,\qquad v=(I+\theta C)z
-\]
-on $K'$. Both matrices must be singular. An invertible one puts $z$ in a column space of dimension $m$ whose pairing to $W$ has a large kernel. Thus $C$ has distinct eigenvalues $0,-1/\theta$, and the two displayed matrices have distinct image lines $\alpha,\gamma$. The first support fills $\alpha\oplus\gamma$ since it has dimension two. Annihilation by the second support says that $K'$ lies in the radical of the restriction to the two \emph{entire} doubled lines
-\[
-                       R_\alpha=R\otimes\alpha,\qquad
-                       R_\gamma=R\otimes\gamma .
-\]
-By Section~\ref{s:pencils} only a prescribed pair at $w_0$ can have this property.
+We must bound the radical dimension unless the ordered pair comes from the prescribed unordered pair for $w_0$. No invertibility of the restricted forms on $W,V$ is assumed in the test.
 
-On a prescribed pair the radical of~\eqref{e:fourpencil} has dimension exactly $m/2$ and projects injectively to either line by Section~\ref{s:forms} and the special cross pairings. Each projected space, originally fixed, is a uniform $m/2$-space in its line after the common change $P$. If $W\ne R_\alpha$, then $W\cap R_\alpha$ has dimension at most $m/2$ by extension dimension. The probability its intersection with the projected space has dimension at least $b_0$ is at most
-\[
-                   O(7^{b_0(m/2-b_0)})\,O(7^{-b_0 m/2})
-                                  =O(7^{-b_0^2}),
-\]
-by counting $b_0$-spaces it could contain. Use the other projection if $V\ne R_\gamma$. The marginal probabilities suffice for a union over all tests. Include these events with failures of the rectangular tests in the bad set of Lemma~\ref{t:rankchange}. Outside it, for every pair other than the prescribed ones the alleged $K'$ cannot occur. Thus the nullities on all such pairs are $O(b_0)$ simultaneously with probability tending to one.
+\anote{A separate event for the prescribed lines}
+For a fixed $w_0$ write $(\alpha,\gamma)$ for either order of the two prescribed index lines. On $R_\alpha\oplus R_\gamma$ the radical of~\eqref{e:fourpencil} has dimension exactly $\ell=m/2$. Indeed by Section~\ref{s:forms} the nullity in~\eqref{e:anglepen} is that of the prescribed nilpotent difference, of rank $\ell$ in dimension $2\ell$, in both orders. Both projections of this radical to the individual lines are injective. With $w=0$ the equation on the second line forces $v=0$ by nondegeneracy there. With $v=0$ the equation on the first line forces $w=0$ by nondegeneracy there and $\theta\ne0$.
 
-As observed after~\eqref{e:anglepen}, the nullities change by $o(k)$ under any of the allowed $o(k)$ adjustments of the spaces. We give the details of the available adjustments below. The exceptional pairs themselves need none. This proves (e).
+For the initial form the two projected spaces are fixed. Under the pullback each is carried by $P^{-1}$ in its copy of $R$, because the four-coordinate change of basis preserves $R_\alpha\oplus R_\gamma$ and acts separately on its two coordinates. Thus each projection is a uniform $m/2$-space in its own $m$-dimensional line, by transitivity of $\gl(R)$. We use only these marginal distributions.
+
+If $W\ne R_\alpha$, the intersection $W\cap R_\alpha$ has dimension at most $m/2$. Indeed the underlying distinct extension planes have intersection of extension dimension at most one, and the expanded intersection is obtained by requiring each row to lie there. For a fixed $b_0$-space in the intersection, its probability of containment in a uniform $m/2$-space of $R_\alpha$ is
+\[
+             \prod_{i=0}^{b_0-1}\frac{7^{m/2}-7^i}{7^m-7^i}
+                           \le7^{-b_0m/2}.
+\]
+The formula follows by counting independent $b_0$-tuples in the random space and in the ambient line, since each tuple has equal containment probability. There are at most $(6/5)7^{b_0(m/2-b_0)}$ candidate $b_0$-spaces when the intersection has dimension at least $b_0$, and none otherwise. Hence the first projection meets $W$ in dimension at least $b_0$ with probability at most $(6/5)7^{-b_0^2}$. If $V\ne R_\gamma$, the intersection $V\cap R_\gamma$ also has dimension at most $m/2$ by the extension-plane count. The second projection is uniform in $R_\gamma$, so its intersection with $V$ has probability at most $(6/5)7^{-b_0^2}$ of dimension at least $b_0$ by the tuple and subspace bounds just proved.
+
+For every ordered pair $W,V$, each of the two $w_0$, and both orientations $\alpha,\gamma$, exclude these large intersections on each side whose space differs from its prescribed line. A union over at most $8L_a$ comparisons costs at most
+\[
+                   \beta_{\rm proj}=8L_a\cdot\tfrac65\,7^{-b_0^2}.
+\]
+
+\anote{The support test for every other pair}
+Suppose the rectangular bounds and the preceding projection bounds hold. Fix a nonexceptional $(W,V,w_0)$. The kernel of the map $(w,v)\mapsto w$ on the radical of~\eqref{e:fourpencil} has dimension at most $e_2$, because $w=0$ requires $Jv$ to annihilate $W$. The kernel of the map to $v$ has dimension at most $e_2$ because $v=0$ requires $Jw$ to annihilate $V$. The map to $z$ is injective since $z=0$ gives $v=\theta w\in W\cap V=0$ and $\theta\ne0$.
+
+Use $h=4,b=b_4$ in Lemma~\ref{t:rankchange}. If the radical has dimension at least $b_4$, its common restricted kernel $K'$ has dimension at least $8b_0$. The $z$ image has dimension at least $8b_0$, and the $v$ image at least $5b_0$, both greater than $e_2$. Thus the $z$ support and the $Jv$ support are full by the two rectangular consequences. The first comes from a scalar combination of the two vector coordinates, and the second is read from the two covector coordinates by
+\[
+                  Jv=\frac{Jz+\theta J(w-v)}{1-\theta}.
+\]
+The four-coordinate supports $U_*,V_*$ of $K'$ and its image under~\eqref{e:fourpencil} each have dimension at least two. This proves~\eqref{e:nofall}.
+
+If~\eqref{e:der} failed, $V_*$ would annihilate $U_*$, forcing both dimensions to equal two. The index map $(w,v)\mapsto-\theta w+v$ would then be an isomorphism on $U_*$ since its image has full dimension two. Writing its inverse by a scalar two by two matrix $C$ gives
+\[
+                            w=Cz,\qquad v=(I+\theta C)z
+\]
+on $K'$. If $C$ is invertible, the $z$ image lies in $C^{-1}W$ and $Jz$ annihilates $W$. These two column spaces have equal dimension $m$, so the image has dimension at most $e_2$. If $I+\theta C$ is invertible, the $z$ image lies in $(I+\theta C)^{-1}V$, another column space of dimension $m$, and $Jz$ still annihilates $W$. This also bounds the image dimension by $e_2$. Both conclusions contradict injectivity on $K'$.
+
+Thus $C$ and $I+\theta C$ are singular. The matrix $C$ has eigenvalues $0$ and $-1/\theta$, distinct in $\Fseven$. Its image is the eigenline $\alpha$ of $-1/\theta$, and the image of $I+\theta C$ is the eigenline $\gamma$ of zero for $C$. These statements follow by acting on the two eigenvectors, which form an index basis. Consequently $U_*\subset\alpha\oplus\gamma$, with equality since $U_*$ has dimension two. So $K'$ lies in $R_\alpha\oplus R_\gamma$ and its image under~\eqref{e:fourpencil} annihilates that entire space. Thus $K'$ lies in the radical on the two entire doubled lines.
+
+When $\{\alpha,\gamma\}$ is not the prescribed pair for $w_0$, the doubled pencil bound is $b_{\rm line}<8b_0$. When it is the prescribed pair, $W\ne R_\alpha$ or $V\ne R_\gamma$ since our test is nonexceptional. In the first case the injective projection of $K'$ lies in the intersection of $W$ with the first radical projection, of dimension below $b_0$. In the second it lies under the other injective projection in the intersection of $V$ with the second radical projection, also of dimension below $b_0$. Each case contradicts $\dim K'\ge8b_0$. This proves~\eqref{e:der}.
+
+\anote{Combining the bounds}
+The two excluded events have total probability at most $\beta_2+\beta_{\rm proj}$. Applying Lemma~\ref{t:rankchange} and counting the two choices of $w_0$ and the ordered pairs gives failure probability at most
+\[
+      \beta_{\rm pen}=2L_a\big(7^{-b_4^2/1280}
+                              +80m(\beta_2+\beta_{\rm proj})\big)
+\]
+for the unadjusted nonexceptional pencil bound $e_4=21b_0$. The sum
+\[
+                \beta_2+\beta_{\rm excess}+\beta_{\rm proj}+\beta_{\rm pen}
+\]
+tends to zero for each arm by the comparison of $m,L_a,b_0$ at the end of Section~\ref{s:switching}. Negation preserves all the ranks and the projected radicals. The union over $D$ arms therefore costs at most $D$ times this sum.
+
+On the simultaneous success event we obtain the quantities of Section~\ref{s:inverse} with
+\[
+                    g(a)\le 1+21b_0,\qquad g_{\rm pen}(a)\le21b_0.
+\]
+For any allowed repairs of the two halves with sum of distances at most $v(a)=o(k)$, Section~\ref{s:forms} bounds the adjusted nullity in (e) by
+\[
+          g_{\rm eig}(a)=g_{\rm pen}(a)+v(a)\le21b_0+v(a)=o(k).
+\]
+Indeed the change of pencil costs at most $v(a)$ in rank, and on the repaired halves the eigenvalue equation is equivalent to that pencil. In particular $g_{\rm eig}(a)=o(m)$. The two prescribed pairs use the exact spaces and have the square-zero differences already proved in both orders. We discuss the existence of the repairs after the fixed-centre tests.

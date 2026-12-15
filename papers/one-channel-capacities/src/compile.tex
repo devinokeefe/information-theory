@@ -2,43 +2,378 @@
 
 \subsection{Reduction to products of names}
 
-We allow a family of local tables $\phi_\nu$, affine with rational coefficients in a parameter $\nu$ in a fixed rational polytope. It suffices to take one table for Theorem~\ref{t:entropy}, or a line segment for Remark~\ref{r:line}. For a string $\boldsymbol\nu=(\nu_x)_{x=1}^{n_0}$ let $V(\boldsymbol\nu)$ be the supremum of the mean of the local rewards $\phi_{\nu_x}$ over arbitrary actions on any positive number of repetitions of this string. In particular for a single parameter it is $v(\phi_\nu)$. We require the same words at all parameter values, using zero coefficients where necessary.
+We allow local tables $\phi_\nu$ on a common finite list of
+fixed-point queries, affine with rational coefficients in a
+parameter $\nu$ in a fixed nonempty rational polytope $\mathcal P$.
+A point suffices for Theorem~\ref{t:entropy} and a line segment
+for Remark~\ref{r:line}. Include all words used anywhere in the
+family, ignoring the unused bits at a particular parameter.
+Choose a positive integer $B$ bounding $|\phi_\nu|$ on the entire
+Boolean cube and on $\mathcal P$. This needs only the finitely many
+Boolean inputs and the vertices of $\mathcal P$, by affinity.
 
-Use names for the generators, their formal inverses, the identity and successive products in the queried words. To evaluate a fixed-point bit use the representative arm for the completed word. For each inverse impose that its product with the generator is the identity name. For each new product impose its defining relation using a triangle as in Section~\ref{s:design}. The identity name is required to fix the point. For every copy use the indicated links. Take the multilinear expansion of the reward table and deduct a fixed positive penalty at every violation of the identity, product and link conditions.
+For a parameter string $\boldsymbol\nu=(\nu_x)_{x=1}^{n_0}$ and
+$r\ge1$, write $\nu_x$ on $[rn_0]$ for its periodic extension.
+Define
+\[
+ V(\boldsymbol\nu)=
+   \sup_{r\ge1}\ \max_{P_1,\ldots,P_g\in S_{rn_0}}
+       \frac1{rn_0}\sum_{x=1}^{rn_0}\phi_{\nu_x}((z_w(x))_w).
+\]
+The permutations may move points between repetitions. If a string
+of species signs $\boldsymbol\epsilon$ is prescribed, let
+$V_{\boldsymbol\epsilon}(\boldsymbol\nu)$ be the same supremum
+restricted to permutations preserving the periodic extension of
+those signs. The parameter at a point may change under such a
+permutation. Only the signs have to agree for this restriction.
+In particular $V_{\boldsymbol\epsilon}\le V$ and a constant sign
+string gives equality.
 
-We justify that fixed finite penalties suffice even when $\nu_x$ varies. Use normalized Hamming distance on permutations, invariant under composition on either side. Replacing the identity name by the identity changes it by exactly its failure fraction. Replacing the inverse names by true inverses costs at most their product failure fractions plus the identity error. Proceed through the products in their construction order. Each correction is at most the corresponding failure fraction plus the two errors in its previously constructed factors. By induction the sum of the errors is bounded by a fixed multiple of the sum of the original failure fractions. This bounds also the fraction of points where any tested fixed-point bit changes. Hence, with the arms for each name identified, a sufficiently large integer penalty makes correction nondecreasing for the total penalized score, using the uniform bound on the original tables. To enforce the identifications themselves, first replace each occurrence and intermediate arm by its representative. Their Hamming errors are bounded by the sums of the failures along their link paths. The product test changes on at most the sum of the errors at its three occurrences. Choose a still larger common link penalty to pay for this first replacement. This proves the exact reduction at every finite size. All true actions realize the constraints with zero penalty. If the permutations respect a given sign partition, all corrections preserve it.
+\anote{The finite list of conditions}
+Use names for the identity, the generators and their formal inverses.
+For each inverse require the product of the inverse with its
+generator to equal the identity name. Read every queried word
+from right to left, introducing a fresh name for each successive
+product together with one defining product request. For example
+the next letter acting after a partial product multiplies it on
+the left. This gives an ordering of the names in which every new
+partial product depends only on earlier names. An empty word uses
+the identity name and a word of length one uses its letter. The
+fixed-point bit of a completed word is read on its representative
+arm. The identity name itself is required to fix the point.
+Use the triangle and four links of Section~\ref{s:design} for
+each product request, including the inverse requests.
+
+Denote the identity representative by $o$, the set of triangles by
+$\calT$ and the set of links by $\mathcal E$ in this section.
+For an arm $v$ put $Z_v(x)=[P_v x=x]$. For a link $e=(v,w)$ put
+$L_e(x)=[P_vx=P_wx]$, and for $\Delta=(i,j,l)\in\calT$ put
+$T_\Delta(x)=[P_jP_ix=P_lx]$. Write $\Phi_\nu(Z(x))$ for
+$\phi_\nu$ evaluated on the indicated completed-word bits.
+Before the conditions are enforced, these are just bits of the
+representative arms. With $s$ the number of names, take the two
+integer penalties
+\[
+                    p=1+2B\,3^s,\qquad p'=p+1 .
+\]
+The penalized score at a point is
+\[
+ \begin{aligned}
+   \Psi_\nu(x)={}&\Phi_\nu(Z(x))-p(1-Z_o(x))\\
+    &-p\sum_{\Delta\in\calT}(1-T_\Delta(x))
+        -p'\sum_{e\in\mathcal E}(1-L_e(x)).
+ \end{aligned}
+\]
+We show that its maximum mean at each fixed length and each
+parameter string is exactly that of the original score on genuine
+actions. This holds both without a sign constraint and for any
+fixed sign partition.
+
+\anote{First correction, identifying the copies}
+At length $n$ let $d_H(P,Q)=n^{-1}|\{x:Px\ne Qx\}|$.
+Composition on either side by a permutation preserves $d_H$, by
+injectivity on the left and a change of variable on the right.
+In particular
+\[
+             d_H(P_jP_i,Q_jQ_i)\le d_H(P_j,Q_j)+d_H(P_i,Q_i).
+\]
+The mean failure of a product test is $d_H(P_jP_i,P_l)$.
+Its absolute change under replacement by $Q_i,Q_j,Q_l$ is bounded
+by the sum of the three replacement distances, by the triangle
+inequality.
+
+Replace all occurrences and the intermediate arm of each triangle
+by their representatives. In that triangle the distance for $i$
+is at most the sum of the two link failure fractions on its path
+through the intermediate arm. For $j$ and $l$ the distances are
+their direct link failure fractions. The intermediate arm itself
+occurs in no product test. Let $\delta_{\rm link}$ be the sum of
+the failure fractions of all links. Since the four links are
+dedicated to their triangle, the sum of possible increases in
+product failure fractions is at most $\delta_{\rm link}$.
+All links are now satisfied. Representative bits and the identity
+test are unchanged. The mean score has increased by at least
+$(p'-p)\delta_{\rm link}\ge0$.
+
+\anote{Second correction, computing the words}
+Keep each generator permutation. Replace the identity name by
+the actual identity, inverse names by the true inverses, and
+successive product names by the indicated products of the corrected
+factors. Copy each corrected name to all its arms. Write $\delta_o$
+for the identity failure fraction after the first correction.
+For an inverse name or a product name $v$ write $\delta_v$ for
+its request's failure fraction at that same stage. For a generator
+put $\delta_v=0$. Each product request is charged once in this
+notation. Put $\delta=\sum_v\delta_v$ over the names.
+
+Let $e_v$ be the replacement distance of name $v$ in this second
+correction. We have $e_o=\delta_o$ and zero distance for generators.
+For an inverse name $v$ of a generator $g$, with $P_o$ the current
+identity name,
+\[
+            d_H(P_v,P_g^{-1})=d_H(P_v P_g,I)
+            \le d_H(P_v P_g,P_o)+d_H(P_o,I)=\delta_v+\delta_o .
+\]
+For a product name $v$ of earlier names $i,j$, first compare its
+current permutation with $P_jP_i$ and then replace both factors.
+This gives $e_v\le\delta_v+e_j+e_i$, including a possible repetition
+$i=j$. Ordering the identity first, then generators, inverses and
+product names, the accumulated distance $E_b$ through the first
+$b$ names obeys $E_b\le3E_{b-1}+\delta_v$ when adding name $v$,
+starting at $E_0=0$. Hence $\sum_v e_v=E_s\le 3^s\delta$.
+
+The fraction of points at which any queried bit changes is at
+most $\sum_v e_v$, since a change of a fixed-point bit at $x$
+requires a changed permutation value at $x$. On that set the
+reward can decrease by at most $2B$ per point, with its original
+parameter $\nu_x$ still in force. All identity and product
+penalties disappear and the links remain satisfied. The mean
+change in score is at least $(p-2B\,3^s)\delta\ge0$.
+Both corrections preserve any imposed sign partition, since a
+representative respects it and permutations respecting it are
+closed under composition and inversion. After correction the
+representatives compute a genuine action, for which the penalized
+score equals the original reward at every point. Conversely every
+genuine action gives such an assignment directly. This proves the
+claimed equality of maxima and hence also of their suprema over
+repetitions.
 
 \subsection{Choosing the offer probabilities}
 
-The resulting expression is a constant term, positive coefficients on the link and product equalities, and signed coefficients on fixed-point monomials, including the reward for the identity name. Keep the coefficients that arise by expansion on the formal bits, even if the corresponding words obey relations. No simplification is needed except removing repeated factors in a monomial. Let $c_I(\nu)$ denote the coefficient on a monomial. The coefficient on the constant monomial is allowed to vary affinely.
+On the formal Boolean variables $Z_v$ of the representatives use
+the multilinear expansion of $\Phi_\nu$. Explicitly, the coefficient
+on a set $I$ is
+$\sum_{J\subseteq I}(-1)^{|I|-|J|}\Phi_\nu(\ind_J)$, with
+$\ind_J$ the bit string supported on $J$. Summing these coefficients
+over $I$ contained in a set $K$ cancels all terms except
+$\Phi_\nu(\ind_K)$, proving the expansion. This uses no relations
+between the named words. Repeated occurrences of a representative
+in a monomial give one bit since its positive powers agree.
+In particular keep the fixed-point variable of the identity name
+as a formal variable even though on genuine actions it is one.
 
-Divide each desired positive link and product coefficient by $\epsilon_*^2$ and $d_*\epsilon_*^2$ respectively, from~\eqref{e:linkgain}--\eqref{e:trigain}. For a monomial put $b_I(\nu)=c_I(\nu)/\epsilon_*^{|I|}$ and choose a fixed rational $B_I\ge\max_\nu |b_I(\nu)|$. Use the two multipliers
+Including the penalties, write
 \[
-     \frac{B_I+b_I(\nu)}2,\qquad
-     \frac{B_I-b_I(\nu)}2
+ \Psi_\nu(x)=c_\varnothing(\nu)
+    +\sum_{I\ne\varnothing}c_I(\nu)\prod_{v\in I}Z_v(x)
+    +p'\sum_{e\in\mathcal E}L_e(x)+p\sum_{\Delta\in\calT}T_\Delta(x).
 \]
-for its two offers, each multiplied by its sign factor from~\eqref{e:mongain}. Multiply all the resulting quantities by one common rational $\mu>0$ small enough that their sum at every realization of the signs and every parameter is at most one. These are the probabilities of the single categorical probe choice. The null offer takes the residual. All flags have affine probabilities with rational coefficients, since all other random choices have fixed rational probabilities. Crucially, the sum of the two multipliers is constant, so the unsigned part of~\eqref{e:mongain} contributes no parameter-dependent offset.
-
-It follows that the expected deficit on a reference vector in units of $\log 7$ is
+Here
 \[
-             \sum_x a_0(\nu_x)+\lambda
-                   \sum_x\big(\text{penalized reward at }x\big),
-                 \qquad \lambda=ku\mu>0 .
+          c_\varnothing(\nu)=\Phi_\nu(0)-p(1+|\calT|)-p'|\mathcal E|
 \]
-Here $a_0$ is rational affine, coming from the constant terms of the rank formulas and subtraction of the constant terms in the penalized score. It is constant if the formal constant coefficient in $\phi_\nu$ is constant. Each equality uses exactly its prescribed coefficient, and changing the monomial weights at one position affects only that position's contribution to this sum. This is why all the $B$ offers and link probabilities were kept independent of $\nu$.
+and the singleton coefficient of $\{o\}$ includes the extra $p$.
+Every $c_I$ is rational affine in $\nu$. We may include every
+nonempty set of representatives as a probe set, using two types
+per set, even when its coefficient vanishes. This fixes the list
+of activation parameters independently of $\nu$ and of the
+weights to be chosen.
 
-\Needspace{26\baselineskip}
+Fix the calibration dimension and the positive rational probabilities
+$f,u$ from Section~\ref{s:switch}. In particular $\epsilon_*,d_*>0$
+in Section~\ref{s:design}. Define rational weights
+\[
+       a_{\rm link}=\frac{p'}{\epsilon_*^2},\qquad
+       a_{\rm tri}=\frac{p}{d_*\epsilon_*^2},\qquad
+       b_I(\nu)=\frac{c_I(\nu)}{\epsilon_*^{|I|}} .
+\]
+For each nonempty $I$ choose a rational
+$B_I\ge\max_{\nu\in\mathcal P}|b_I(\nu)|$ by bounding the values
+at the vertices. Set
+\[
+   \mu=\left(1+|\mathcal E|a_{\rm link}+|\calT|a_{\rm tri}
+                     +2\sum_{I\ne\varnothing}B_I\right)^{-1} .
+\]
+At source $x$ the categorical choice offers each link with
+probability $\mu a_{\rm link}$ and each triangle probe with
+probability $\mu a_{\rm tri}$. For each monomial use the two
+probabilities
+\[
+            \mu\,\frac{B_I\pm b_I(\nu_x)}2\,(1\pm\Xi_I(x)),
+            \qquad \Xi_I(x)=\prod_{v\in I}\xi_v(x).
+\]
+Both are nonnegative. Their sum is
+$\mu(B_I+b_I(\nu_x)\Xi_I(x))\le2\mu B_I$, so the remaining
+probability for the null offer is nonnegative at every realization
+of the signs. The activation coins are drawn with the fixed
+probabilities $u,f$ independently of the offers.
+
+The complete one-position flag can record each random choice.
+Only one categorical outcome in it has a probability depending on
+$\nu_x$, with the signs already fixed when this choice is made.
+Its probability is rational affine, including for the null outcome.
+All other conditional probabilities are fixed rationals. Thus the
+law on the full finite flag list is affine with rational coefficients,
+and so is its pushforward to the mask list if identical masks are
+combined. Across positions the flags have the independent product
+law. The entropy considered here is the average of the entropies
+conditional on these flags.
+
+\anote{The constant part of the expected deficit}
+Let $b_e^0$ denote the constant part of~\eqref{e:linkgain} for
+link $e$, let $b_{\rm tri}^0$ be that of~\eqref{e:trigain}, and
+let $b_I^0$ be the common unsigned part of~\eqref{e:mongain}.
+Explicitly,
+\[
+ \begin{aligned}
+ b_e^0&=H_*^2-f^2+[e\text{ has a first arm}]\,d_*H_*^2,\\
+ b_{\rm tri}^0&=H_*^2-f^2+d_*H_*^2,\qquad
+ b_I^0=H_*^{|I|}-f^{|I|}.
+ \end{aligned}
+\]
+Put $\lambda=ku\mu>0$. The link term after averaging is
+$\lambda(a_{\rm link} b_e^0+p' L_e(x))$ and the triangle term
+is $\lambda(a_{\rm tri} b_{\rm tri}^0+p T_\Delta(x))$, by
+the chosen denominators. Adding the two monomial contributions
+from~\eqref{e:mongain} gives
+\[
+ \begin{aligned}
+ &\lambda\sum_{\sigma=\pm1}
+      \frac{B_I+\sigma b_I(\nu_x)}{2}
+       \left(b_I^0+\sigma\epsilon_*^{|I|}
+                              \prod_{v\in I} Z_v(x)\right)\\
+ &\hspace{20mm}=\lambda\left(B_I b_I^0+
+                       c_I(\nu_x)\prod_{v\in I} Z_v(x)\right).
+ \end{aligned}
+\]
+The factor $1+\sigma\Xi_I(x)$ was already included in the
+expectation~\eqref{e:mongain}. In particular the unsigned part
+has coefficient $B_I$ independent of $\nu_x$.
+
+The base and bridge contributions are $D B_{\rm pair}$ and
+$|\calT| B_{\rm bridge}$ per source position, by the two means
+in Section~\ref{s:design}. Define
+\[
+ \begin{aligned}
+   a_{\rm fix}={}&D B_{\rm pair}+|\calT|B_{\rm bridge}\\
+    &+\lambda\left(a_{\rm link}\sum_{e\in\mathcal E} b_e^0
+       +|\calT|a_{\rm tri} b_{\rm tri}^0
+       +\sum_{I\ne\varnothing} B_I b_I^0\right),\\
+   a_0(\nu)={}&a_{\rm fix}-\lambda c_\varnothing(\nu).
+ \end{aligned}
+\]
+On a reference vector at length $n$ the expected total deficit
+in units of $\log7$ is therefore
+\[
+                      \sum_{x=1}^n\big(a_0(\nu_x)
+                                             +\lambda\Psi_{\nu_x}(x)\big).
+\]
+This identity holds before any corrections of the permutations.
+The dependence on $\nu_x$ comes only from the probe choice at
+$x$. The $B$ choices and the link and triangle weights are the
+same at all positions. The offset $a_0$ is rational affine and
+is constant whenever the formal constant coefficient of the local
+reward is constant.
+
 \subsection{Modes and conclusion}
 
-For a nonzero mode $\kappa$ at a position write $\kappa=\epsilon c^2$, where $\epsilon=\pm1$ and $c\in\Fseven^\times$. This is possible since $-1$ is a nonsquare. Multiply the labels at that position by $c$. The multiplication rule of the mode-$\kappa$ Weyls then agrees with the one for the species of sign $\epsilon$. The corresponding identification of matrix algebras is unitary by Section~\ref{s:weyl}. All retained spaces at that position are linear and are unchanged as sets under this rescaling, including the joint directions of bridges and probes. Thus the preceding proof applies to any mode string. The restriction to permutations preserving the species signs can only lower the supremum of the corrected score. At a constant mode every permutation is available.
+\anote{Passing to the signs used by calibration}
+For a nonzero mode $\kappa\in\Fseven^\times$ write
+$\kappa=\epsilon c^2$, $\epsilon=\pm1$, $c\in\Fseven^\times$.
+Indeed the squares are $1,2,4$ and their negatives give the
+other three nonzero elements. Use the same $c$ on all arms and
+both sides at this position. In the mode-$\kappa$ Weyl law the
+phase exponent for two labels is $\kappa[z,z']/2$, with the
+original form on the indicated slot. In the species of sign
+$\epsilon$ the phase exponent for $cz,cz'$ is
+$\epsilon[cz,cz']/2=\kappa[z,z']/2$. Adjoint and identity are
+preserved as well. The Weyl bases therefore give a complex-linear
+matrix algebra isomorphism preserving adjoints, implemented by a
+unitary as in Section~\ref{s:weyl}. This changes the realization
+of the data and the coordinates of labels. An arbitrary input
+density is carried by unitary conjugation, preserving its entropy.
 
-Write $d=7^{2mD}$ for the dimension at a position. We have proved by~\eqref{e:master} that
+All masks at the position are linear, and scaling all their labels
+by the same $c$ preserves each mask as a set. In~\eqref{e:bridge}
+the two entries still use one common scalar $ct$, and
+in~\eqref{e:probe} all entries use $cg$. The orthogonal complements
+in~\eqref{e:mask} are preserved under this identification because
+the paired forms agree after scaling. Tensoring the identifications
+over positions gives the experiment of Sections~\ref{s:stability}--\ref{s:switch}
+with the sign string $\boldsymbol\epsilon$ determined by the modes.
+At constant mode take the same $c$ everywhere. In this case pulling
+a signed Bell graph back to the original labels scales both ends
+by the same inverse, so it is again a signed Bell graph with the
+transported character.
+
+\anote{The repeated reference optimization}
+A position contains $2mD$ seven-level particles, so write
+$d=7^{2mD}$. For $r$ repetitions of the given parameter string and
+its mode string, the sum of the offsets is
+$r\sum_{x=1}^{n_0}a_0(\nu_x)$. By the finite-length correction
+argument the largest mean penalized reward on reference vectors
+is precisely the maximum for the sign-preserving actions at
+length $rn_0$. The arbitrary Bell signs and characters leave the
+rank formulas unchanged. Since entropy is the full log dimension
+minus the deficit, taking the infimum over $r$ gives exactly the
+quantity in~\eqref{e:master},
+\[
+   H_{\rm ref}=\log d-\left(\frac1{n_0}\sum_{x=1}^{n_0}a_0(\nu_x)
+                      +\lambda V_{\boldsymbol\epsilon}(\boldsymbol\nu)\right)\log7 .
+\]
+We have used $\lambda>0$ and the definition of a supremum, allowing
+the best finite score to depend on $r$.
+Using $V_{\boldsymbol\epsilon}\le V$ in~\eqref{e:master} yields
 \begin{equation}\label{e:hetero}
  \E_s S(\mn_s(\rho))\ge
        n_0\log d-\left(\sum_{x=1}^{n_0} a_0(\nu_x)
                   +n_0\lambda V(\boldsymbol\nu)\right)\log7
                      +\alpha S(\rho).
 \end{equation}
-Conversely at any one constant mode every finite action on any repetition is implemented by the ideal representatives and their copies. Its pure input realizes the indicated expression with its own mean in place of the supremum, at that repeated length. In particular use the same parameter at all $n_0$ positions for the lower bound at arbitrary length, and take $n_0=1$ with repetitions for the infimum. This proves Theorem~\ref{t:entropy} and Remark~\ref{r:line}, subject only to Theorem~\ref{t:packing}. The number of particles $m_0$ there is $2mD$ and $a$ there is the offset $a_0$, distinct from the row parameter of this part.
+This lower bound holds for every density matrix on the block and
+every prescribed mode string.
 
-We emphasize the order of choices. The words and product checks fix the number of arms. Then choose $a$ sufficiently large and the forms supplied by Theorem~\ref{t:packing}. The constants of the list and spectral comparisons are uniform over the subsequent offers. Choose $f,u$ by~\eqref{e:pay}, then price the monomials. Each chosen parameter is finite. The argument remains existential because it does not give an explicit numerical threshold for the calibration theorem.
+\anote{Realizing finite means and approaching the infimum}
+At a constant mode the sign constraint is empty. Every finite action
+on $r$ repetitions gives representative permutations and their
+copies satisfying every condition. The corresponding pure product
+of Bell vectors has expected entropy per position
+\[
+             \log d-\left(\frac1{n_0}\sum_{x=1}^{n_0}a_0(\nu_x)
+                               +\lambda\,\bar\phi\right)\log7 ,
+\]
+where $\bar\phi$ is that finite action's mean on the repeated
+string. This also gives the limit of the optimal entropy rates
+with $\bar\phi$ replaced by $V(\boldsymbol\nu)$. To see the upper
+bound at all sufficiently large repetition counts, fix $\delta>0$
+and choose an action on $r_0$ repetitions with mean at least
+$V(\boldsymbol\nu)-\delta$. For $r$ repetitions take disjoint
+copies of this action on $\lfloor r/r_0\rfloor$ consecutive
+blocks of $r_0$ repetitions and the identity action on the fewer
+than $r_0$ remaining repetitions. Every word stays in the block
+of its starting point, and the parameter order repeats there.
+The mean is at least $V(\boldsymbol\nu)-\delta-2B r_0/r$.
+Thus the upper limit of the infimal entropy per position is at
+most the claimed value plus $\lambda\delta\log 7$. For the lower
+bound use~\eqref{e:hetero} on the repeated string itself. Its
+supremum is at most $V(\boldsymbol\nu)$ since any repetition of it
+is also a repetition of the original string. Drop $\alpha S(\rho)\ge0$,
+then let $\delta$ decrease to zero in the upper bound.
+
+For a constant parameter $\nu$ we have
+$V((\nu,\ldots,\nu))=v(\phi_\nu)$ at every string length $n_0$.
+One inequality follows by restricting the lengths in the supremum
+for $v$. For the other, take the disjoint union of $n_0$ copies
+of any finite action to put its unchanged mean at a multiple of
+$n_0$. Applying~\eqref{e:hetero} at arbitrary length gives
+Theorem~\ref{t:entropy}(i). The finite construction with $n_0=1$
+and its limiting argument give part (ii). The offset called $a$
+there is $a_0(\nu)$, distinct from the row parameter here, and
+$m_0=2mD$. Choosing a line segment for $\mathcal P$ proves
+Remark~\ref{r:line}.
+
+\anote{Order of choices}
+The words, names and requests fix the number of arms. The probe
+sets fix the finite list of ordinary activation parameters. Choose
+$a$ sufficiently large and the forms supplied by
+Theorem~\ref{t:packing}. The uniform comparison constants in
+Section~\ref{s:switch} depend on this dimension and the fixed
+architecture. The lower bound for the calibration component there
+is independent of the later offer weights. Choose positive rational
+$f,u$ satisfying~\eqref{e:pay}. The definitions of $\epsilon_*,d_*$
+and the offer weights now determine $\mu,\lambda,a_0$. The positive
+$\alpha$ from~\eqref{e:weights} and $\lambda$ are rational and
+independent of the parameter, and rational parameter values give
+rational flag probabilities. This proves the representation subject
+to Theorem~\ref{t:packing}. The choice of calibration dimension is
+existential.

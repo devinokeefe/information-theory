@@ -79,14 +79,46 @@ For all sufficiently large $k$ in the calibration family and every length and al
 Consequently~\eqref{e:exactcal} holds.
 \end{proposition}
 \begin{proof}
-Suppose the conclusion fails for a sequence of $k$ tending to infinity. At each such $k$ there exist arbitrarily large records with $nG_n$ arbitrarily large. Indeed, starting with one positive record, either larger record values occur indefinitely or the final value is achieved on all tensor powers of a maximizing vector. Choose records with $nG_n\to\infty$ and $n$ sufficiently large to apply Lemma~\ref{t:dualent} at each $k$.
+Suppose the conclusion fails for a sequence of $k$ tending to infinity. At each such $k$ there exist arbitrarily large records with $nG_n$ arbitrarily large. Indeed, starting with one positive record, either larger record values occur indefinitely or the final value is achieved on all tensor powers of a maximizing vector. More explicitly, the unit sphere is compact and there
+are finitely many allocations at each length. Write $G_*>0$ for a
+value already reached. Every strict increase is a record of value at
+least $G_*$. If there are only finitely many, choose a record of
+length $l$ attaining the last value. For its $b$th tensor power the
+allocation is still admissible, the weights multiply and each matrix
+norm is multiplicative. Thus the normalized value at $bl$ is the same,
+and the final record is attained at arbitrarily large lengths.
+For each bad $k$ choose a record beyond the length threshold of
+Lemma~\ref{t:dualent} with $nG_n\ge k$. This makes no uniformity
+assumption on the threshold or on $G_*$ as $k$ varies.
 
 Write $\xi$ for a corresponding unit maximizer and $G=G_n$. Differentiating the $p$th power of its norm on the sphere gives
 \begin{equation}\label{e:norming}
      T=\E_s V_s^\dagger\left((R^n\rho_s(\xi))^\theta\otimes I\right)V_s,
               \qquad T\xi=F(\xi)^p\xi .
 \end{equation}
-In fact the real differential in direction $x$ is $p\Re\langle x,T\xi\rangle$. By Schatten H\"older followed by scalar H\"older,
+To check the derivative even at singular densities, fix a real
+variation $\xi+t x$ and write
+$A(t)=Y_s(\xi+t x)Y_s(\xi+t x)^\dagger$. For a polynomial $f$,
+cyclicity gives
+\[
+ \Tr f(A(t))-\Tr f(A(0))
+       =\int_0^t\Tr[f'(A(v))A'(v)]\,dv .
+\]
+The identity holds for $f(z)=z^{1+\theta}$ by uniformly approximating
+the continuous $f'$ by polynomials on a compact interval containing
+the spectra for $|v|\le1$ and integrating the polynomials from zero.
+The matrices have finite size here. Differentiating at zero and
+including the weights gives the real differential
+$p\Re\langle x,T\xi\rangle$. It vanishes for every real tangent
+direction, and $\langle\xi,T\xi\rangle=F(\xi)^p$ fixes the multiplier.
+The claim uses $p=2+2\theta$.
+
+In $\langle x,Ty\rangle$ the trace has factors
+$Y_s(x)^\dagger,\rho_s(\xi)^\theta,Y_s(y)$ and weight $R^{n\theta}$.
+Use Schatten H\"older with exponents $p,p/(p-2),p$, followed by
+scalar H\"older with the same exponents and weighted measure.
+The middle norm after averaging equals $F(\xi)^{p-2}$ since
+$\theta p/(p-2)=p/2$. Hence
 \begin{equation}\label{e:tholder}
       |\langle x,Ty\rangle|\le F(\xi)^{p-2}F(x)F(y).
 \end{equation}
@@ -100,12 +132,24 @@ On a further layer there must be at least $t$ misses on $E$. Its Hilbert norm is
         e^{-kt/4+G(j+r+t)}Le^{\omega t}
               \le e^{-kt/8}e^{Gn}L .
 \end{align*}
-Indeed $r/t\le 2/(c\theta)$, so the first two factors have combined logarithm $O(t(1+\log(1/\theta)))=o(kt)$. Apply~\eqref{e:tholder} by linearity to these layers in $\langle v,T\xi\rangle=F(\xi)^pL$, and use~\eqref{e:ann} and $F(\xi)=e^{Gn}$. Cancelling gives
+Indeed $t>\lfloor c\theta r/2\rfloor$ gives $r/t<2/(c\theta)$.
+The logarithms of the first two factors sum to at most
+\[
+ t\left(\frac2c+\theta+
+       \frac{1+\log(1+2/(c\theta))}{2}\right)
+\]
+by $\log(p-1)\le 2\theta$ and
+$\binom{r+t}{t}\le(e(1+r/t))^t$. Divided by $kt$, this
+tends to zero as $k\to\infty$, uniformly in $r,t,n$.
+Also $\omega=k/1000$ and $j+r+t\le n$. Apply~\eqref{e:tholder} by linearity to these layers in $\langle v,T\xi\rangle=F(\xi)^pL$, and use~\eqref{e:ann} and $F(\xi)=e^{Gn}$. Cancelling gives
 \[
       1\le e^{-G(n-j-r)}e^{-c\theta\omega r}
                     \left[e^{\omega t_0}+\sum_{t\ge1}e^{-kt/8}\right].
 \]
-The last two factors together are bounded and the first tends to zero. This contradiction proves the norm bound at all lengths for sufficiently large $k$.
+Because $\omega t_0\le c\theta\omega r/2$, the last two factors
+together are at most $1/(1-e^{-k/8})$. On the chosen sequence
+$j+r=o(n)$ and $nG\ge k$, so the first factor is eventually at most
+$e^{-k/2}$. This contradiction proves the norm bound at all lengths for sufficiently large $k$.
 
 Finally sample the flags and then an eigenvalue $\lambda$ of $\rho_s(x)$ with spectral probabilities, for any unit input. We have
 $\E (R^n\lambda)^\theta=F(x)^p\le1$. Take logarithms and use Jensen to obtain~\eqref{e:exactcal}.

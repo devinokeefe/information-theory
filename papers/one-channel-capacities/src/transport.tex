@@ -1,16 +1,44 @@
 \section{Transport along a path of cuts}\label{s:transport}
 
-In this section we use a single scalar of a single product. A path has $B$ labels $V_0,\ldots,V_l$ as in Section~\ref{s:adjacent}, $1\le l\le l_{\max}$ with $l_{\max}$ fixed. The $A$ words are $W_0,\ldots,W_l$. Use subunit rank-one factors at the nodes after the exact changes in Section~\ref{s:repair}. Include the prescribed identifications and Weyl displacements on the complements. Let $D$ be this product, starting at node $0$.
+Take a path with $B$ labels $V_0,\ldots,V_l$ and $A$ words
+$W_0,\ldots,W_l$ as in Section~\ref{s:adjacent}, where
+$1\le l\le l_{\max}$ and $l_{\max}$ is fixed. We study one scalar of
+one product $D$, with the initial node $0$ acting first. Use one term of
+the exact change at each node in Section~\ref{s:repair}, with the scalar
+coefficients kept outside $D$. Thus the node acts by
+\[
+                  |u_i\rangle\langle v_i|\otimes U_i
+\]
+in its incoming and outgoing splittings. The kept vectors $u_i,v_i$
+are subunit. The complementary unitary $U_i$ implements the prescribed
+symplectic identification followed by a Weyl displacement. Both act
+separately on $A,B$. A change of coordinates at an edge expresses the
+output of one node in the input splitting of the next.
+
+Use $s_0=N$ or $s_0=K$, with $a$ tending to infinity through even
+integers, $k=a^4$ and $n\ge1$ arbitrary. We use the site bound
+$h(a)=o(k)$ of Section~\ref{s:repair} for changes of spaces and for
+the codimension of the common nondegenerate part fixed by a node
+identification. Write $H_a=n h(a)$, so $H_a/K=h(a)/k$ tends to zero.
+All dimensions and codimensions in the proof concern label spaces
+unless a Hilbert dimension is specified.
 
 \begin{proposition}\label{t:transport}
-Fix either scale $s_0$. Suppose the subunit input $\phi$ and unit test $y$ satisfy
+Suppose a subunit input $\phi$ and a unit test $y$ satisfy
 \[
-      \rho_B(\phi)\le 7^{-N+o(s_0)}I,\qquad
-                         |\langle y,D\phi\rangle|\ge 7^{-o(s_0)} .
+       \rho_B(\phi)\le 7^{-N+\delta}I,\qquad
+                  |\langle y,D\phi\rangle|\ge 7^{-b},
+       \qquad \delta,b\ge0,\qquad (\delta+b)/s_0\longrightarrow0 .
 \]
-There is a set of exceptional $A$ sites of size $o(s_0/m)$ outside which every consecutive pair consists of complementary two-planes. Replace the words at exceptional sites by any sequence of complementary two-planes on consecutive edges. Use nondegenerate adjustments at cost $o(k)$ per site as in Section~\ref{s:repair}, with special pairs as on $B$ left exact. Then there exist symplectic maps, in the comparison convention,
+There is a set of exceptional $A$ sites outside which every adjacent
+pair consists of complementary two-planes. On the exceptional sites
+replace the words by any sequence of two-planes complementary on
+consecutive edges. Use the nondegenerate adjustments of
+Section~\ref{s:repair}, leaving special pairs of the types on $B$ exact.
+For the completed words, still denoted by $W_i$, there are symplectic
+maps in the comparison convention
 \[
-              F_i: Z_{V_i}\ \longrightarrow\ Z_{W_i}
+                    F_i\colon Z_{V_i}\longrightarrow Z_{W_i}
 \]
 such that in \emph{both} orders of every adjacent pair $i,j$,
 \begin{equation}\label{e:transport}
@@ -19,48 +47,640 @@ such that in \emph{both} orders of every adjacent pair $i,j$,
         F_i M_{V_i V_j}&\simi M_{W_i W_j}F_i .
  \end{split}
 \end{equation}
-Moreover $y$ has projection norm at least $7^{-o(s_0)}$ onto a character space for the isotropic graph
+Moreover $y$ has a projection onto a character space for the isotropic graph
 \begin{equation}\label{e:terminal}
                 \{(F_l x,x):x\in Z_{V_l}\}
-                          \ \subset\ Z_{W_l}\oplus Z_{V_l}.
+                          \ \subset\ Z_{W_l}\oplus Z_{V_l},
 \end{equation}
-In particular the extra factors of the test are unrestricted. All tolerances are uniform for given uniform input bounds.
+with no restriction on the other factors. There is a uniform integer
+$\tau=o(s_0)$ bounding the number of exceptional sites times $m$,
+both rank errors in~\eqref{e:transport} and the negative logarithm
+of the projection norm. It depends only on $b,\delta,H_a$, the
+fixed length bound and absolute constants.
 \end{proposition}
 
-Here the complementary label space $Z_W$ on $A$ has the same meaning as $Z_V$ on $B$. If the adjustments at a node are different for its two incident edges we use a fixed reference for the node and identify the two adjusted complements by symplectic maps agreeing with the identity on a common nondegenerate part. The first equation uses the appropriate edge choices under these identifications. This convention changes ranks by $o(K)$ at most. If a repeated label is special we may always use the given special space at the node as reference.
+\anote{Which coordinates are compared}
+An incidence $(i,e)$ is a node $i$ together with one of its incident
+edges $e$. The two edges meeting an internal node may require
+different adjustments at that node. For the completed words let
+$Y_{i,e}$ denote the actual adjusted $A$ complement on incidence
+$(i,e)$. All these spaces are subspaces of the same physical $A$
+label space. Each is a sum of nondegenerate $m$-spaces at the sites.
+At each node choose \emph{one} nondegenerate reference complement
+$Z_{W_i}$, also sitewise of dimension $m$, and on every incidence
+use a sitewise symplectic identification
+\[
+                    I_{i,e}\colon Z_{W_i}\longrightarrow Y_{i,e}.
+\]
+We can use one incident complement as reference, or the exact
+complement at a special label. More generally we allow a reference
+at distance at most $h(a)$ per site from the orthogonal of the
+corresponding unadjusted word. The proof constructs the
+identifications on large common parts and bounds the cost of
+changing them. On $B$ we always use the actual $Z_{V_i}$ and the
+identity at every incidence.
+
+For either ordering $i,j$ of the ends of $e$, the notation on $A$
+in~\eqref{e:transport} means
+\[
+ \begin{split}
+  R_{W_iW_j}
+    &=I_{i,e}^{-1}(P_{Y_{i,e}}|_{Y_{j,e}})I_{j,e},\\
+  H_{W_iW_j}
+    &=R_{W_iW_j}R_{W_jW_i}
+      =I_{i,e}^{-1}\big(P_{Y_{i,e}}P_{Y_{j,e}}|_{Y_{i,e}}\big)I_{i,e},\\
+  M_{W_iW_j}&=(I-H_{W_iW_j})^{-1}-I .
+ \end{split}
+\]
+The two orders use the same $I_{i,e},I_{j,e}$, which gives the
+cancellation in the second line. The last two maps are therefore
+the incidence maps of~\eqref{e:angles} conjugated into the reference
+at $i$. The index $e$ is suppressed in $R,H,M$. Different occurrences
+of the same letters can initially use different adjustments.
+Both edges at $i$ will use the very same $F_i$ with values in
+$Z_{W_i}$.
 
 \begin{proof}
-Write the kept rank-one maps as $|u_i\rangle\langle v_i|$. Initially the vector on the complement, after contracting $\phi$ with $v_0$ and passing to the outgoing complement, is subunit and has density on $Z_{V_0}$ at most
-\begin{equation}\label{e:forward}
-                                7^{-d+o(s_0)} I .
-\end{equation}
-Indeed the density after the bra is bounded by the partial trace over the other factors, since $\proj{v_0}\le I$, and tracing out the kept $B$ factor costs $7^d$. The complementary identification acts separately on $A,B$, as do the Weyls.
-
-\anote{One edge}
-Suppose this bound holds at node $i$, with scalar of modulus at least $7^{-o(s_0)}$ against the remaining product and $y$. The four legs for the edge $i$ to $j=i+1$ are now, in order,
-\begin{enumerate}[leftmargin=*]
- \item this forward vector on the outgoing complement at $i$,
- \item $u_i$ on the outgoing kept factor,
- \item $v_j$ on the incoming kept factor,
- \item the test obtained backwards from $y$ down to the incoming complement at $j$, including contraction with $u_j$ and the complementary change there.
-\end{enumerate}
-They are subunit. Apply Lemma~\ref{t:spectator} first. There is projection of norm at least $7^{-o(s_0)}$ on the first leg onto an active stabilizer, tensored with the spectator identity. If its Lagrangian $L$ meets $Z_{V_i}$ in dimension $r$, the stabilizer on $B$ is supported on a subspace of rank $7^{d-r}$ by~\eqref{e:leakB}. By~\eqref{e:forward} this forces $r=o(s_0)$. On the other hand
+Use the absolute integer $A_*$ of Section~\ref{s:spectator}. For
+a scalar of modulus at least $7^{-t}$, $t\ge1$, the projection
+norm in Lemma~\ref{t:spectator} is at least
+$7^{-A_*t/2}\ge7^{-A_*t}$. For Lemma~\ref{t:compatible} the two
+overlap exponents and the codimension of the intersection
+in~\eqref{e:compat} are each bounded by
+$18(4C_1+2)\lceil t\rceil\le A_*t$. Set
 \[
-                           r\ge (N-\dim D_A)/2
+ \begin{split}
+ t_0&=1+\lceil b+\delta\rceil,\qquad
+ p_i=A_*(3+4A_*)t_i,\qquad t_{i+1}=t_i+3p_i
+                      \quad(0\le i<l_{\max}),\\
+ T&=t_{l_{\max}} .
+ \end{split}
 \]
-by projecting $L$ to the active $A$ labels $D_A$, since $\dim L=(N+\dim D_A)/2$. Thus $N-\dim D_A=o(s_0)$. Each site without complementary two-planes contributes at least $m/2$ to this shortfall. All spectator factors on this edge together therefore have log dimension $o(s_0)$.
+Thus $T/s_0\to0$ since the number of multiplications by the fixed
+factor $1+3A_*(3+4A_*)$ is bounded.
 
-Only now expand those factors in bases, and choose one tuple of indices retaining a scalar of modulus at least $7^{-o(s_0)}$. No renormalization is needed. The first slice still satisfies~\eqref{e:forward}. Apply Lemma~\ref{t:compatible} on the active factors. We obtain simultaneous overlaps at least $7^{-o(s_0)}$ on legs $1,4$, and compatible directions $L_1,\ldots,L_4$ as in~\eqref{e:compat}. The new $L_1$ again has intersection dimension $o(s_0)$ on $B$ by~\eqref{e:forward}. The block taking output leg $4$ to input leg $1$ is the projection between their complements. On the active parts it is invertible and acts separately on $A,B$. By~\eqref{e:compat} it sends $L_4$ to $L_1$ up to distance $o(s_0)$, and the analogous assertion holds for the reverse projection. Hence $L_4$ too has intersection dimension $o(s_0)$ on $B$.
+\anote{Forward and backward vectors}
+The initial forward vector $f_0$ on the outgoing complement is obtained
+by contracting $\phi$ with $v_0$ and applying $U_0$. It has norm at
+most one and
+\begin{equation}\label{e:forward}
+               \rho_{Z_{V_0}}(f_0)\le 7^{-d+t_0}I .
+\end{equation}
+Indeed inserting $\proj{v_0}$ on the kept factors and tracing them out
+is dominated, on the remaining marginal, by inserting the identity.
+This follows by testing the two marginals on each positive operator on
+$Z_{V_0}$. The latter marginal is obtained by tracing out the kept
+$B$ factor in $\rho_B(\phi)$, at cost $7^d$. We used $N=2d$, and
+$U_0$ acts on the $B$ complement by a unitary.
 
-Put the fourth stabilizer, tensored with the selected fourth spectator basis vector, in place of the forward vector on the incoming complement at $j$. The remaining scalar is the witnessed fourth overlap in modulus. Pass it through the complementary identification and Weyl there. The new forward vector satisfies~\eqref{e:forward} by the flat stabilizer marginal with $r=o(s_0)$. This completes the induction. All losses are bounded by fixed multiples and sums of the given rank and logarithmic errors and the local adjustment costs, since the path length is bounded.
+For a node $i$ let $B_i$ send a vector $w$ on its outgoing
+complement to the final output by adjoining $u_i$ and applying
+all the remaining nodes. In particular $B_l w=u_l\otimes w$.
+These maps are contractions, and $B_0 f_0=D\phi$. For the edge
+from $i$ to $j=i+1$ put
+\[
+                 e_j=U_j^\dagger B_j^\dagger y .
+\]
+This is a subunit vector on the incoming complement at $j$. Let
+$\mathcal U_{ij}$ express the outgoing splitting at $i$ in the
+incoming splitting at $j$. Order the legs as outgoing complement,
+outgoing kept factor, incoming kept factor, incoming complement.
+Thus, including the reordering of tensor factors in the change,
+\[
+ \begin{split}
+    B_i f_i&=B_j U_j(\bra{v_j}\otimes I)
+                            \mathcal U_{ij}(f_i\otimes u_i),\\
+    \langle y,B_i f_i\rangle
+        &=\langle v_j\otimes e_j,\mathcal U_{ij}(f_i\otimes u_i)\rangle .
+ \end{split}
+\]
+All four legs are subunit. We maintain a forward vector $f_i$ for
+which the last modulus is at least $7^{-t_i}$ and
+$\rho_{Z_{V_i}}(f_i)\le7^{-d+t_i}I$. These hold at node zero by the
+hypotheses and~\eqref{e:forward}. We change the forward vector at each
+step and keep the original backward tests.
+
+\anote{The number of spectator coordinates}
+Write $D_A$ for the active $A$ labels on the first leg of the edge.
+With $s$ as in Section~\ref{s:repair} at each site, put
+\[
+                  \Delta_i=N-\dim D_A=\sum_{\text{sites}}(m-s).
+\]
+The first active leg has label dimension $2N-\Delta_i$. Its $B$ part
+is all of $Z_{V_i}$, and every spectator is on $A$.
+Apply Lemma~\ref{t:spectator} to the four full legs. The first vector
+has projection norm at least $7^{-A_*t_i}$ onto one stabilizer on its
+active part, with direction $L$, tensored with the spectator identity.
+
+For any such direction write $r=\dim(L\cap Z_{V_i})$. Its character
+on this intersection forces the $B$ complement into a subspace of
+Hilbert rank $7^{d-r}$, by the isotropic character formula in
+Section~\ref{s:weyl}. The squared projection norm is therefore at most
+$7^{d-r}7^{-d+t_i}=7^{t_i-r}$. Projecting $L$ onto $D_A$ also gives
+\[
+     \Delta_i/2=(N-\Delta_i/2)-(N-\Delta_i)
+             \le r\le(1+2A_*)t_i .
+\]
+Every site whose original pair fails to consist of complementary
+two-planes contributes at least $m/2$ to $\Delta_i$ by
+Section~\ref{s:repair}. There are at most $2\Delta_i/m$ such sites
+on this edge.
+
+The four unchanged spaces in~\eqref{e:wires} have total label
+dimension $2m-2s$ per site. They connect legs $(2,3),(2,4),(1,3)$
+and $(1,4)$, respectively. Each carries one shared index. Expanding
+the four spectator factors in orthonormal bases
+therefore gives exactly $7^{\Delta_i}$ tuples before omitting zeros.
+The spectator unitaries can be absorbed into these bases. Some tuple
+has scalar modulus at least $7^{-t_i-\Delta_i}$ by the triangle
+inequality. We keep the slices with their original norms. In
+particular the first slice still satisfies the marginal bound with
+$t_i$, since taking a slice inserts a projection on $A$.
+
+\anote{The two directions on an edge}
+The active scalar now has exponent at most
+$t_i+\Delta_i\le(3+4A_*)t_i$. Lemma~\ref{t:compatible} gives directions
+$L_1,\ldots,L_4$ with codimension in~\eqref{e:compat} at most $p_i$
+and unit stabilizers $\gamma_1,\gamma_4$ on $L_1,L_4$ with respective
+overlaps of modulus at least $7^{-p_i}$ on the first and fourth slices.
+The first direction here may differ from $L$ above. Applying the
+support bound to the first slice gives
+\[
+                 r_1=\dim(L_1\cap Z_{V_i})\le t_i+2p_i .
+\]
+
+Let $G$ be the pullback of the active labels in~\eqref{e:clifford}.
+For a subspace of codimension at most $p_i$ in $L_4$, the vector
+$G(0,x)$ lies in $L_1\oplus L_2$. Indeed the inverse image of the
+intersection in~\eqref{e:compat} has codimension at most $p_i$ in
+$L_3\oplus L_4$, and restriction to $0\oplus L_4$ cannot increase
+this codimension. The first component of $G(0,x)$ is the projection
+of $x$ from the active complement at $j$ to the active complement at
+$i$. It is invertible on the active spaces and splits into its $A,B$
+parts by Section~\ref{s:adjacent}. On $B$ it is $R_{V_iV_j}$. In the
+other direction restrict the intersection itself to $L_1\oplus0$,
+then apply $G^{-1}$ and take the fourth component. This gives the
+reverse projection, with the same codimension bound for taking $L_1$
+into $L_4$. In particular the first projection takes a subspace of
+codimension at most $p_i$ of $L_4\cap Z_{V_j}$ injectively into
+$L_1\cap Z_{V_i}$. Thus
+\[
+       r_4=\dim(L_4\cap Z_{V_j})\le r_1+p_i\le t_{i+1}.
+\]
+
+Let $w_j$ be $\gamma_4$ tensored with the selected unit fourth
+spectator basis vector. We have
+$|\langle e_j,w_j\rangle|\ge7^{-p_i}$. Use $f_j=U_j w_j$ as the next
+forward vector. Then
+$\langle y,B_j f_j\rangle=\langle e_j,w_j\rangle$, which maintains
+the scalar bound because $p_i\le t_{i+1}$. Before applying
+$U_j$ the $B$ marginal on the complement is $7^{r_4-d}\Pi_{L_4\cap Z_{V_j}}$.
+Indeed the partial trace of the rank-one stabilizer projector keeps
+precisely the Weyls in this intersection, with the scalar fixed by
+trace one. The extra unit spectator vector is on $A$. Applying $U_j$
+preserves the largest eigenvalue. This proves the required marginal
+and scalar bounds at $j$ when $j<l$. At $j=l$ it gives the subunit
+witness
+\[
+        |\langle y,u_l\otimes U_l w_l\rangle|\ge 7^{-T}.
+\]
 
 \anote{Compatibility at a node}
-Ignore the union of the exceptional sites found on all edges, of total label dimension $o(s_0)$ on $A$. Restrict the incident directions by setting those coordinates to zero. This loses at most $o(s_0)$ dimensions. At an internal node the previous fourth stabilizer, after the complementary change, still has the indicated stabilizers on the remaining coordinates. Slicing on the next spectators preserves them, since those spectators are at exceptional sites. The overlap on the next first leg thus shows that the restricted directions have mutual pairing rank $o(s_0)$ by Lemma~\ref{t:comm}. Extend each to a Lagrangian in the common complement. This adds only $o(s_0)$ dimensions and hence increases the pairing rank by at most $o(s_0)$. For two Lagrangians the pairing rank is the codimension of their intersection in either one. This proves agreement up to distance $o(s_0)$ at the node. Symplectic identifications made on the small altered dimensions incur only the rank cost specified before the proof.
+We first reconcile the two adjustments of each original word.
+This calculation is local at every node, including sites at which
+the two original column choices on an edge have different dimensions.
+We then restrict the resulting common parts to the sites on which
+all the original edges join complementary two-planes.
 
-\anote{Passing to graphs}
-Complete the words arbitrarily as in the statement. At each node the restricted direction has dimension $N-o(s_0)$ and kernel of projection onto $A$ of dimension $o(s_0)$. The other kernel is small as well. Indeed the projection to $A$ has codimension $o(s_0)$, and every pure $A$ label in the direction is orthogonal to that projection. Take a complement to the sum of both kernels. It is the graph of an isomorphism of large subspaces, preserving forms after reversing the sign on $B$ by isotropy. Remove the radical on one side and correspondingly on the other, at a cost at most the codimension. Extend the isomorphism of nondegenerate parts by a symplectic identification of their remaining orthogonal complements. These are the $F_i$.
+For subspaces $Y,Y'$ of one physical label space, write
+$\iota_Y,\iota_{Y'}$ for the inclusions. For an isomorphism
+$S\colon Y\to Y'$ put
+\[
+        d_{\rm amb}(S)=\rank(\iota_{Y'} S-\iota_Y)
+                    =\dim Y-\dim\{x\in Y:Sx=x\}.
+\]
+This measures the change of actual labels independently of the
+bases in which the two spaces are written. We have
+$d_{\rm amb}(S^{-1})=d_{\rm amb}(S)$ by substituting $Sx$ for the
+argument of the inverse. For $T'\colon Y'\to Y''$ an isomorphism,
+\[
+ \iota_{Y''}T'S-\iota_Y
+    =(\iota_{Y''}T'-\iota_{Y'})S+(\iota_{Y'}S-\iota_Y),
+\]
+so these rank costs are subadditive under composition. They add
+exactly over a direct sum of sites.
 
-On either orientation of an edge the complement projection sends one graph within $o(s_0)$ of the other. Projecting a graph vector on the two sides therefore gives the first equation of~\eqref{e:transport}, since the $B$ projection is invertible. Multiplication of the two equations gives the comparison of $H$ in~\eqref{e:angles}. Since $M=H(I-H)^{-1}$ and $I-H$ is invertible, this proves the second equation.
+Write $\widehat Y_{i,e}$ for the $A$ complement used in the actual
+product $D$, before any exceptional sites are replaced. Denote the
+incoming and outgoing edges at node $i$ by $e_-$ and $e_+$.
+At an endpoint use its single edge for both coordinate systems.
+The label identification in $U_i$ on $A$ is a sitewise symplectic map
+\[
+           \Theta_i\colon\widehat Y_{i,e_-}
+                                   \longrightarrow\widehat Y_{i,e_+}.
+\]
+Section~\ref{s:repair} takes this map to be the identity at an
+endpoint. On the full complement the label identification is
+$\Theta_i\oplus I_{Z_{V_i}}$. We keep the Weyl factor of $U_i$
+separate from this identification.
 
-The last fourth overlap gives a projection of $y$ of norm at least $7^{-o(s_0)}$ on the corresponding character subspace, since the contraction with $u_l$ and a spectator slice has norm at most one. Keep the common subgroup with the final graph, accounting for the final complementary identification and Weyl. It has codimension $o(s_0)$ in the graph. Resolving its character into graph characters uses at most $7^{o(s_0)}$ orthogonal projections. One still has the required norm. This argument uses rank comparisons of directions throughout. It does not require nearby stabilizer vectors in Hilbert space.
+\anote{A simultaneous choice for the two incident edges}
+Work at one site, temporarily suppressing the site index. Let the
+original kept letter at $i$ have dimension $u$, and put $d_i=2m-u$.
+Its orthogonal $Z_i^{\rm orig}$ has dimension $d_i$ even if it
+is degenerate. Each $\widehat Y_{i,e}$ has this same dimension
+by Section~\ref{s:repair} and meets $Z_i^{\rm orig}$ in codimension
+at most $50g(a)$ in each. Take a nondegenerate $d_i$-dimensional
+reference $\widehat Z_i$ at distance at most $h(a)$ from
+$Z_i^{\rm orig}$. Either incidence is such a choice, since
+$2\cdot50g(a)\le h(a)$. Each of the two incident complements
+and the reference thus meets $Z_i^{\rm orig}$ in codimension at
+most $h(a)$. Any two of the three meet in codimension at most
+$2h(a)$ in either, by intersecting inside $Z_i^{\rm orig}$.
+
+Use the nondegenerate common part $D_0$ fixed by $\Theta_i$ in
+Section~\ref{s:repair}. It has codimension at most $202g(a)\le h(a)$
+in both incident complements. At an endpoint we can take the entire
+incident complement. We need a part of $D_0$ also in the
+reference. The subspaces $D_0$ and
+$\widehat Y_{i,e_-}\cap\widehat Z_i$ have codimensions at most
+$h(a)$ and $2h(a)$ in $\widehat Y_{i,e_-}$. Thus their intersection
+$D_0\cap\widehat Z_i$ has dimension at least $d_i-3h(a)$.
+Its orthogonal inside the nondegenerate $\widehat Z_i$ has
+dimension at most $3h(a)$ and contains its radical. Take a vector
+space complement of this radical in $D_0\cap\widehat Z_i$, calling
+it $\widehat Q_i$ at this site. Its form is nondegenerate, since
+any vector annihilating this complement and belonging to it
+annihilates the whole intersection. We have
+\[
+ \widehat Q_i\subset
+       \widehat Z_i\cap\widehat Y_{i,e_-}\cap\widehat Y_{i,e_+},
+ \qquad \dim\widehat Q_i\ge d_i-6h(a),\qquad
+           \Theta_i|_{\widehat Q_i}=I .
+\]
+
+Choose a symplectic isomorphism
+$\widehat I_{i,e_-}\colon\widehat Z_i\to\widehat Y_{i,e_-}$
+equal to the identity on $\widehat Q_i$. For this, match symplectic
+bases of its orthogonals inside the two spaces. They have equal
+dimension $d_i-\dim\widehat Q_i$. Set
+\[
+                    \widehat I_{i,e_+}
+                             =\Theta_i\widehat I_{i,e_-}.
+\]
+This map also fixes $\widehat Q_i$. At an endpoint the prescription
+gives the same map twice. Taking direct sums over sites now gives
+\[
+ \begin{split}
+  d_{\rm amb}(\Theta_i)&\le H_a,\qquad
+                d_{\rm amb}(\widehat I_{i,e})\le6H_a,\\
+  \widehat I_{i,e_+}^{-1}\Theta_i\widehat I_{i,e_-}
+                            &=I_{\widehat Z_i}.
+ \end{split}
+\]
+We can make these choices at all nodes at once. An edge from $i$
+to $j$ uses the outgoing map at $i$ and the incoming map at $j$,
+each chosen at its own node. The physical projection on the edge
+connects the two spaces. There is no requirement that the maps
+chosen at its two ends be equal.
+
+If the two identifications at a node are chosen separately with
+$d_{\rm amb}\le8H_a$ each, subadditivity still gives
+\[
+ d_{\rm amb}\big(\widehat I_{i,e_+}^{-1}
+                \Theta_i\widehat I_{i,e_-}\big)\le17H_a .
+\]
+We use the simultaneous choice for the directions and characters
+below. The bound for changing either end of a projection will be
+given after that argument.
+
+\anote{Separating the changes of word labels}
+Let $\mathcal B$ be the union over edges of the sites whose original
+pair fails to consist of complementary two-planes. The recursion
+gives $\Delta_i\le t_{i+1}\le T$, whence
+\[
+        m|\mathcal B|\le 2l_{\max}T,\qquad
+        q_0=2l_{\max}T+8H_a .
+\]
+Make the completions in the statement at the sites of $\mathcal B$.
+They specify new comparison spaces. The operator $D$, its witnesses
+and all active directions obtained from the scalars stay in their
+original physical coordinates.
+
+Outside $\mathcal B$ each $d_i=m$ and the entire incidence
+complement on $A$ is active on either edge. There use
+$Z_{W_i}=\widehat Z_i$, $Y_{i,e}=\widehat Y_{i,e}$ and
+$I_{i,e}=\widehat I_{i,e}$ site by site. On a replaced site each
+new incident complement and the chosen reference have dimension
+$m$ and meet the orthogonal of the new letter in codimension at
+most $h(a)$. In the reference, intersecting with each of the
+two new incident complements costs at most $2h(a)$ dimensions.
+The triple intersection therefore has codimension at most $4h(a)$
+and radical dimension at most $4h(a)$ in the reference. Fix a
+nondegenerate part of dimension at least $m-8h(a)$ in both
+identifications $I_{i,e}$ and match symplectic bases on the
+remaining orthogonals. In total $d_{\rm amb}(I_{i,e})\le8H_a$.
+On replaced sites the old value $2m-u$ may differ from $m$.
+We will use only the zero $A$ label there in comparing the old
+directions with the completed spaces.
+
+Let $Q_i$ be the direct sum of the $\widehat Q_i$ parts outside
+$\mathcal B$ and zero on $\mathcal B$. This common nondegenerate
+part satisfies
+\[
+           \dim Q_i\ge N-m|\mathcal B|-6H_a\ge N-q_0 .
+\]
+Both the node identification $\Theta_i$ and each reference map
+$I_{i,e}$ are the physical identity on $Q_i$. They are also the
+identity on $Z_{V_i}$ when extended to the $B$ complements.
+The cost of reconciling adjustments at fixed letters is at most a
+fixed multiple of $H_a$, with $H_a/K\to0$.
+The separate term $m|\mathcal B|$ is controlled at the scalar's
+scale $s_0$ by $T/s_0\to0$.
+
+For an incidence let $\widehat Y^{\rm act}_{i,e}$ denote the
+active $A$ part of $\widehat Y_{i,e}$ on that edge. It contains
+$Q_i$ by construction. Write $\mathcal L_{i,e}$ for its incident
+active direction on $\widehat Y^{\rm act}_{i,e}\oplus Z_{V_i}$,
+namely $L_4$ at the incoming end or $L_1$ at the outgoing end.
+Restrict it to $Q_i\oplus Z_{V_i}$ and denote the intersection
+by $L_i^-$ or $L_i^+$, respectively. Use only the available
+direction at an endpoint. On an edge of deficit $\Delta$ the
+dimension of $\widehat Y^{\rm act}_{i,e}$ is $N-\Delta$ and that
+of $\mathcal L_{i,e}$ is $N-\Delta/2$. Cutting its $A$ component
+down to $Q_i$ costs at most $N-\Delta-\dim Q_i$ conditions.
+Thus each available restriction has dimension at least
+\[
+       N-\Delta/2-(N-\Delta-\dim Q_i)\ge N-q_0 .
+\]
+Its intersection with $Z_{V_i}$ has dimension at most $T$ by
+the estimates for $r_1,r_4$.
+
+\anote{Pairing the restrictions}
+At an internal node $w_i$ has the incoming fourth character, say
+$\chi_-$ on $L_i^-$. For an incoming complementary label $z$ the
+definition of $U_i$ gives
+\[
+ U_i W(z) U_i^\dagger
+      =\omega_i(z)\,W\big((\Theta_i\oplus I)z\big)
+\]
+with a scalar character $\omega_i$, including the effect of the
+Weyl displacement. Here each $W$ denotes the Weyl in its indicated
+coordinates. For $z\in L_i^-$ the label on the right is physically
+$z$. Hence $f_i=U_i w_i$ has character
+$\chi_-(z)\overline{\omega_i(z)}$ on this same isotropic space.
+The outgoing spectator slice of $f_i$ keeps that character. Indeed
+$L_i^-\subset Q_i\oplus Z_{V_i}$ acts on outgoing active factors,
+so contracting the spectator factors commutes with these Weyls.
+
+Write $P_-$ for the incoming character projector with this phase
+change on the outgoing active factors, and $P_+$ for the outgoing
+character projector of $\gamma_1$ restricted to $L_i^+$ there.
+For the subunit first slice $a_i$ used on the outgoing edge we have
+$P_-a_i=a_i$ and $P_+\gamma_1=\gamma_1$. Therefore
+\[
+       7^{-p_i}\le|\langle\gamma_1,a_i\rangle|
+               =|\langle\gamma_1,P_+P_- a_i\rangle|
+               \le\|P_+P_-\|_{\op}.
+\]
+Lemma~\ref{t:comm} bounds the rank of the pairing between
+$L_i^-,L_i^+$ by $2p_i\le2T$. This rank is unchanged on viewing
+both restrictions inside $Z_{W_i}\oplus Z_{V_i}$, since their
+labels belong to the common physical part and the form there is
+the same. We now take orthogonals in this nondegenerate reference
+space of dimension $2N$.
+
+The subspace $L_i^-\cap(L_i^+)^\perp$ has codimension at most $2T$ in
+$L_i^-$. Its quotient by $L_i^-\cap L_i^+$ injects into
+$(L_i^+)^\perp/L_i^+$, of dimension $2N-2\dim L_i^+\le2q_0$.
+Consequently $\dim(L_i^-\cap L_i^+)\ge N-q_0-2T-2q_0$.
+Use $D_i=L_i^-\cap L_i^+$ internally and the one available restriction
+at each endpoint. Thus all $D_i$ are isotropic and
+\[
+       \dim D_i\ge N-v_0,\qquad
+       \dim(D_i\cap Z_{V_i})\le T,\qquad v_0=3q_0+2T .
+\]
+
+\anote{From a direction to a symplectic graph}
+The projection of $D_i$ onto $Z_{W_i}$ has dimension at least
+$N-v_0-T$. Its orthogonal there contains $D_i\cap Z_{W_i}$ by
+isotropy, so $\dim(D_i\cap Z_{W_i})\le v_0+T$. Take a complement in
+$D_i$ to the direct sum of the two pure-coordinate kernels. Both
+projections are injective on this complement, of dimension at least
+$N-2v_0-2T$. It is the graph of an isomorphism between subspaces
+of the two factors. The isomorphism preserves their restricted
+alternating forms in the comparison convention. Indeed the physical
+sum of the two pairings on graph vectors is zero, and the convention
+negates the $B$ form.
+
+The domain may be degenerate. Its radical has dimension at most
+$2v_0+2T$, by the bound on its codimension, and is carried onto the
+radical of the range. Restrict the isomorphism to a nondegenerate
+complement of the domain radical and its image. Extend between the
+orthogonals using symplectic bases. This yields $F_i$ whose graph
+$\Gamma_i$ contains a subspace $D_i^0\subset D_i$ with
+\[
+                 \dim D_i^0\ge N-v_1,\qquad v_1=4v_0+4T .
+\]
+In particular this subspace has a physical realization inside every
+incident active direction at the node. These estimates concern labels.
+The construction imposes no closeness in norm of the associated
+stabilizer vectors.
+
+\anote{Projecting graphs at adjoining nodes}
+Fix either ordering $i,j$ of the ends of an edge $e$. In the old
+active coordinates the projection from $j$ to $i$ is
+\[
+     (u,x)\longmapsto
+       \big(P_{\widehat Y^{\rm act}_{i,e}}u,\ R_{V_iV_j}x\big),
+       \qquad (u,x)\in\widehat Y^{\rm act}_{j,e}\oplus Z_{V_j}.
+\]
+By the two edge projection statements above it sends
+$\mathcal L_{j,e}$ into $\mathcal L_{i,e}$ after restriction to a
+subspace of codimension at most $T$ in the source direction.
+
+Start with $x\in Z_{V_j}$. Requiring $(F_jx,x)\in D_j^0$ costs
+at most $v_1$ conditions. This vector is now in $\mathcal L_{j,e}$.
+Requiring its projected vector to be in $\mathcal L_{i,e}$ costs
+at most $T$ more conditions. Finally $D_i^0$ is contained in
+$\mathcal L_{i,e}$ and has codimension at most $v_1$ there,
+since the direction has dimension at most $N$. Requiring the
+projected vector to be in $D_i^0$ costs at most $v_1$ more
+conditions. Each count follows by mapping into the corresponding
+quotient. On this domain the projected vector equals
+$(F_i R_{V_iV_j}x,R_{V_iV_j}x)$, since $D_i^0\subset\Gamma_i$.
+
+To pass to the completed edge, $F_jx$ belongs to $Q_j$ and
+$F_iR_{V_iV_j}x$ to $Q_i$. At the source the identification
+$I_{j,e}$ fixes $F_jx$. Outside $\mathcal B$ the old active
+projection on $A$ is precisely the completed incidence projection.
+On $\mathcal B$ the source $A$ label vanishes and both projections
+give zero, since the projections act sitewise. At the target the
+identification $I_{i,e}$ fixes $F_iR_{V_iV_j}x$. We have proved
+\[
+        P_{Y_{i,e}} I_{j,e} F_jx
+              = I_{i,e} F_iR_{V_iV_j}x .
+\]
+Applying $I_{i,e}^{-1}$ now gives
+$R_{W_iW_j}F_jx=F_iR_{V_iV_j}x$ on a subspace of codimension
+at most $v_2=2v_1+T$. This bounds the rank error in either order
+of the edge. The subspace of equality can depend on the ordered
+edge. The maps $F_i,F_j$ were fixed at their nodes before choosing
+this subspace.
+
+For any bound $r$ on these two rank errors the corresponding
+comparison of $H$ has rank error at most $2r$. Indeed subtract
+$R_{W_iW_j}R_{W_jW_i}F_i$ from $F_i R_{V_iV_j}R_{V_jV_i}$ by passing
+through $R_{W_iW_j}F_j R_{V_jV_i}$. By~\eqref{e:angles},
+$I-H$ is invertible and $M=(I-H)^{-1}-I$. For invertible $B_0,A_0$
+the identity
+\[
+ F B_0^{-1}-A_0^{-1}F=A_0^{-1}(A_0F-FB_0)B_0^{-1}
+\]
+preserves the rank of the comparison. Apply it with $B_0=I-H_{V_iV_j}$
+and $A_0=I-H_{W_iW_j}$ to get the second bound in~\eqref{e:transport}.
+
+\anote{The projection on the original test}
+The terminal witness $u_l\otimes U_l w_l$ lies in one character
+space for $D_l^0$ in the physical system. This follows from the
+incoming fourth character and the identity on $Q_l\oplus Z_{V_l}$
+at that node, allowing the Weyl shift. It holds even when some
+replaced spaces have changed dimension, since the $A$ components
+of the labels in $D_l^0$ vanish on every replaced site. By Cauchy--Schwarz the projection
+of $y$ onto that character has norm at least $7^{-T}$. Every character
+of $D_l^0$ extends to $\Gamma_l$ by choosing values on an extended
+basis. There are $7^{N-\dim D_l^0}\le7^{v_1}$ extensions, whose
+orthogonal projections sum to the old projection by character
+orthogonality. Some graph projection of $y$ has norm at least
+$7^{-T-v_1/2}$, with all factors outside the graph system unrestricted.
+
+\anote{Costs of changing either end of every comparison}
+We record a bound also used in Section~\ref{s:eliminate}. Change
+the completed words on at most $p$ sites in total, maintaining
+complementary planes on adjacent edges. Here $p$ bounds the size
+of the union over nodes of the sites where letters change. On
+all other sites we may choose fresh adjustments and references at
+the stated distances from the same letters. This includes the
+case that a new choice on a neighbouring node changes the adjustment
+at the present node. Allow new reference identifications at
+$d_{\rm amb}$ cost at most $8h(a)$ per incidence per site.
+Write tildes for the new objects. We will use a single sitewise
+symplectic map $S_i\colon Z_{W_i}\to Z_{\widetilde W_i}$ at each
+node, simultaneously on its two edges, such that
+\[
+  \rank(S_i R_{W_i W_j}-R_{\widetilde W_i\widetilde W_j}S_j)
+                  \le \pi_{\rm rep}(p),\qquad
+  \pi_{\rm rep}(p)=mp+50H_a
+\]
+for every ordered edge.
+
+On an unchanged site the two references meet in codimension
+at most $2h(a)$ in either by comparison with the orthogonal of
+the raw letter. Their intersection has radical of dimension at
+most $2h(a)$ inside a nondegenerate reference. Choose $S_i$ to
+fix a nondegenerate part of this intersection of codimension
+at most $4h(a)$ in both, matching symplectic bases of the
+orthogonals. This choice uses the two references at $i$ only.
+On changed sites choose any symplectic identification, giving
+$d_{\rm amb}(S_i)\le mp+4H_a$ over all sites.
+
+For edge $e$ define the induced maps between the old and new
+incidence complements by
+\[
+          T_{i,e}=\widetilde I_{i,e}S_i I_{i,e}^{-1},
+          \qquad
+          T_{j,e}=\widetilde I_{j,e}S_j I_{j,e}^{-1}.
+\]
+On an unchanged site the cost $d_{\rm amb}$ of each is at most
+$(8+4+8)h(a)=20h(a)$. Write $P_i=P_{Y_{i,e}}$ and
+$\widetilde P_i=P_{\widetilde Y_{i,e}}$ for the physical
+projections at the target. The two incidence spaces meet in
+codimension at most $2h(a)$ in either, again by the common raw
+letter. Their orthogonals have the same intersection codimension,
+by taking the orthogonal of the sum. The projections agree both
+on the intersection of their images and on the intersection of
+their kernels. These two intersections form a direct sum since
+$Y_{i,e}$ is nondegenerate. Thus
+$\rank(P_i-\widetilde P_i)\le4h(a)$ on the site.
+All projections in this calculation have nondegenerate ranges.
+
+In the incidence coordinates the difference to be bounded is
+\[
+ \begin{split}
+ &\widetilde I_{i,e}
+   (S_iR_{W_iW_j}-R_{\widetilde W_i\widetilde W_j}S_j) I_{j,e}^{-1}\\
+ &\hspace{15mm}=\big(T_{i,e}P_i-\widetilde P_iT_{j,e}\big)
+                                               \big|_{Y_{j,e}} .
+ \end{split}
+\]
+For $z\in Y_{j,e}$ decompose the right side applied to $z$ in
+the physical space as
+\[
+ (T_{i,e}P_i z-P_i z)+(P_i-\widetilde P_i)z
+                 +\widetilde P_i(z-T_{j,e}z).
+\]
+At an unchanged site the three ranks are bounded by $20h(a)$,
+$4h(a)$ and $20h(a)$ respectively. This counts both adjoining
+adjustments even if they were made independently. At a changed
+site the whole difference has rank at most the source dimension
+$m$. The identifications on the left preserve rank. Summing over
+sites gives the claimed bound $\pi_{\rm rep}(p)$.
+
+For the round trip $H$, insert
+$R_{\widetilde W_i\widetilde W_j} S_jR_{W_jW_i}$ between
+$S_iH_{W_iW_j}$ and $H_{\widetilde W_i\widetilde W_j}S_i$.
+The error is at most $2\pi_{\rm rep}(p)$ by the two orders of
+the preceding comparison. The inverse identity already proved
+gives the same bound for $M$. When we use $\widetilde F_i=S_iF_i$,
+the first rank error in~\eqref{e:transport} thus increases by at
+most $\pi_{\rm rep}(p)$ and the second by at most
+$2\pi_{\rm rep}(p)$. These estimates apply to both edges incident
+at a node with the same $\widetilde F_i$.
+
+\anote{Total rank cost for adjustments at fixed letters}
+In particular take $p=0$. The sum of the ranks of the changes in
+the comparisons for $R,H,M$, over all $2l$ ordered edges, is at most
+\[
+             2l(50+100+100)H_a=500lH_a .
+\]
+Even counting the identifications separately gives a fixed multiple
+of $H_a$. At each of the $2l$ incidences the three maps
+$\widehat I_{i,e}, I_{i,e},\widetilde I_{i,e}$ cost at most
+$(6+8+8)H_a$ together. At each of the $l+1$ nodes $\Theta_i$ and
+$S_i$ cost at most $(1+4)H_a$. Adding even the $17H_a$ discrepancy
+bound per node for separately chosen identifications gives a total
+including the displayed comparison costs bounded by
+\[
+          C_{\rm adj}=600(l_{\max}+1)H_a,\qquad
+          \frac{C_{\rm adj}}{K}=600(l_{\max}+1)\frac{h(a)}k
+                                      \longrightarrow0 .
+\]
+Here the costs of maps between different physical subspaces are
+measured by $d_{\rm amb}$. This estimate concerns the adjustments
+of given letters on the whole path at either scale. Replacing
+letters on $p$ sites contributes the separate $mp$ term in
+$\pi_{\rm rep}(p)$. Likewise the loss $m|\mathcal B|$ when first
+passing to the completed words was included in $q_0$. In particular
+$m|\mathcal B|/s_0\le2l_{\max}T/s_0\to0$ with $s_0=N$ in the first
+use and $s_0=K$ in the second.
+
+\anote{Changing the terminal projection}
+Return to arbitrary $p$. The old and new physical terminal graphs
+meet in codimension at most $mp+4H_a$ in either. Indeed the condition
+$S_l F_l x=F_l x$ imposes at most $d_{\rm amb}(S_l)$ equations.
+Restrict the old character to the intersection. The projection
+onto this restriction contains the old character range and is
+the orthogonal sum of the projections onto all extensions to the
+new graph. There are at most $7^{mp+4H_a}$ such extensions.
+Choosing one with largest norm on $y$ increases the negative log
+of the witnessed projection norm by at most $(mp+4H_a)/2$.
+
+For the proposition itself we may take $p=0$ at this last change,
+since the completions on $\mathcal B$ were arbitrary. For example
+\[
+      \tau=2l_{\max}T+2(v_2+50H_a)+T+v_1+4H_a
+\]
+bounds all stated losses. It is an integer and $\tau/s_0\to0$ by
+the bounds on $T,H_a$. All estimates depend on the scalar and
+marginal only through their initial bounds.
 \end{proof}

@@ -84,7 +84,31 @@ Writing $Q=p/2=1+\theta$, the block pinching inequality used in Lemma~\ref{t:wey
 \]
 The second estimate uses $\Gamma^\theta\le P^\theta$ before averaging. Include the local weight $R^{t\theta}\le e^{d_0t\theta}$. On the remaining masks use the triangle inequality in weighted Schatten $Q$ for $P$, bounding each squared matrix norm by~\eqref{e:record} applied to its input coefficient. The sum of the squared input norms is $\|v_D\|^2$. This proves~\eqref{e:miss1} since $2d_0\theta=o(k)$.
 
-For the event of at least $t$ misses on a given side, the sector projector is bounded above by the sum of those for its $t$-subsets. On the other reduced density the insertion of an effect on the given side is positive and linear. The triangle inequality in weighted Schatten $Q$ thus gives a factor at most $\binom{|D|}{t}$ on the squared norm. Further projections as stated can only reduce the corresponding matrix norms. Combine the patterns using~\eqref{e:annorth}.
+Here is the passage to unspecified locations. Fix $D$, discarding
+the term if $|D|<t$. For output misses let $P_{\ge t}$ be the
+event projector and $P_T$ the projector imposing a miss at every
+member of $T\subseteq D$, with $|T|=t$. All are diagonal in the
+same sector decomposition. Hence $P_{\ge t}\le\sum_T P_T$.
+With $A_s=Y_s(v_D)$ we have, mask by mask,
+\[
+         A_s^\dagger P_{\ge t} A_s\le
+            \sum_T A_s^\dagger P_T A_s .
+\]
+These are matrices on the environment. Monotonicity on positive
+matrices and the triangle inequality in weighted Schatten $Q$ give
+\[
+  \|P_{\ge t}A\|_{p,w}^2
+    =\|A^\dagger P_{\ge t} A\|_{Q,w}
+    \le\sum_T\|P_T A\|_{p,w}^2
+    \le\binom{|D|}{t}e^{-kt/2+2G(j+|D|)}\|v_D\|^2 .
+\]
+For environment misses apply the same argument to $A_s^\dagger$.
+Further restrictions on the chosen side commute with its event
+projector. They and the opposite-side projection can only reduce
+the norm, by contraction on the left and right. The resulting fields
+are selections of Bell words, so~\eqref{e:annorth} applies across
+$D$. Bound $|D|$ by $r$, sum $\|v_D\|^2$ and take a square root.
+This gives~\eqref{e:miss2} with the square root of the count.
 \end{proof}
 
 \subsection{Interpolation on a maximizing cylinder}
@@ -109,7 +133,16 @@ For an absolute $c>0$ and all sufficiently large $k$, every normalized component
 \end{equation}
 \end{lemma}
 \begin{proof}
-For $r=0$ strip the reference factors. For $r>0$ put $\delta=1/100$. At each mask split the matrix into row sectors $A$ recording the detected differences on $Y$ outside $J$ and column sectors $B'$ recording the corresponding detections on $E$. From a pattern $D$ we have $A,B'\subseteq D$. Keep the blocks with both $|D\setminus A|$ and $|D\setminus B'|$ at most $\delta r$. By~\eqref{e:miss2} with $t=\lfloor\delta r\rfloor+1$ the discarded field has norm at most $e^{G(j+r)-c_0kr}$ for some absolute $c_0>0$. For this estimate take first the row failures, then the column failures among the remaining rows.
+For $r=0$ strip the reference factors. For $r>0$ put $\delta=1/100$. At each mask split the matrix into row sectors $A$ recording the detected differences on $Y$ outside $J$ and column sectors $B'$ recording the corresponding detections on $E$. From a pattern $D$ we have $A,B'\subseteq D$. Keep the blocks with both $|D\setminus A|$ and $|D\setminus B'|$ at most $\delta r$. With $t=\lfloor\delta r\rfloor+1$, take first the row failures, then
+the column failures among the remaining rows. Each part satisfies
+\eqref{e:miss2}, since the additional restriction in the second part
+is a row projection for each pattern. After dividing by $e^{G(j+r)}$
+the sum of their bounds is at most
+\[
+             2(p-1)^{r/2}2^{r/2}e^{-k\delta r/4}
+                       \le e^{-k\delta r/8}
+\]
+for all sufficiently large $k$, uniformly in the integer $r\ge1$.
 
 Let $M$ be the retained field and write $X_{AB'}=\|M_{AB'}\|_{p,w}$, a scalar matrix with nonnegative entries. For each fixed $D$ there is a list of at most
 \[
@@ -140,7 +173,27 @@ For detail, on each nonzero block write $M_{AB'}=X_{AB'} U |M_0|$ by polar decom
 \[
                      X_{AB'} U |M_0|^{p((1-z)/2+z/4)}
 \]
-on the strip $0\le\Re z\le1$, leaving zero singular values at zero. At either boundary the norm of the block with the corresponding exponent is $X_{AB'}$. On the first boundary the squared field norm is the sum of the block squares. On the second one, expand the fourth moment on cycles of row and column indices. Each trace is bounded by the product of the four norms by H\"older, with the same weights across all blocks. This gives the scalar fourth moment in~\eqref{e:block4}. Apply the three-lines inequality, for example pairing with the analogous field of powers of a unit dual vector for $p'$ at the conjugate exponents. At $\gamma$ we recover $M$.
+on the strip $0\le\Re z\le1$, leaving zero singular values at zero. At either boundary the norm of the block with the corresponding exponent is $X_{AB'}$. On the first boundary the squared field norm is the sum of the block squares. On the second one, expand the fourth moment on cycles of row and column indices. Each trace is bounded by the product of the four norms by H\"older, with the same weights across all blocks. This gives the scalar fourth moment in~\eqref{e:block4}. For the scalar three-lines argument take any field $U_1H_1$ in polar
+form of unit $p',w$ norm. Pair the analytic block matrix in the
+weighted trace with the analytic left factor
+$H_1^{p'(1/2+z/4)}U_1^\dagger$, zero on the kernel. Its boundary
+norms are one at exponents $2$ and $4/3$, respectively. The fields
+are bounded on the strip since the spaces are finite. At $\gamma$
+we recover $M$ and the adjoint of the chosen dual field. Three-lines
+and duality prove the displayed interpolation bound.
 
-We have proved $\|M\|_{p,w}\le C_r^{1/2} e^{-\gamma\omega r/4}$. Since $\log(p-1)=O(\theta)$, $1-2/p=O(\theta)$, $\gamma$ is comparable to $\theta$, and $\omega\to\infty$, this proves~\eqref{e:ann} also after adding back the discarded part. In the last step one can decrease the absolute constant $c$. The discarded exponential is smaller than the margin even at $r=1$ since $\theta^{-1}$ is polynomial in $k$.
+It follows that $\|M\|_{p,w}\le C_r^{1/2}e^{-\gamma\omega r/4}$.
+Since $\log(p-1)\le 2\theta$, $1-2/p\le\theta$,
+$\gamma=2\theta/(1+\theta)\ge\theta$ and $\omega\to\infty$,
+the right side is at most $e^{G(j+r)-\theta\omega r/8}$
+for all sufficiently large $k$. Put $z=\theta\omega r/16$.
+Adding back the discarded part costs at most $e^{-k\delta r/8}$
+in units of $e^{G(j+r)}$. For $r\ge1$ and large $k$,
+\[
+    e^{-k\delta r/8+2z}\le e^{-k\delta/16}
+       \le\theta\omega/16\le z\le e^z-1.
+\]
+The second inequality uses $\theta=k^{-40}$. Thus the sum in these
+units is at most $e^{-2z}+e^{-2z}(e^z-1)=e^{-z}$.
+This proves~\eqref{e:ann} with $c=1/16$.
 \end{proof}

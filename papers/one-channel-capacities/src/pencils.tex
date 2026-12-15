@@ -1,26 +1,51 @@
 \section{Two scalar substitutions for all doubled tests}\label{s:pencils}
 
-We show that on the doubled lines every ordinary pairing, and every pencil~\eqref{e:anglepen} on a distinct pair except the prescribed cases, has nullity at most $\lceil\sqrt\ell\rceil$ with probability tending to one. There is a short finite calculation. We include its details to separate scalar substitutions from the random-matrix argument.
+Put $b_{\rm line}=\lceil\sqrt{\ell}\rceil$. We will require nullity at most $b_{\rm line}$ for every ordinary pairing on two doubled lines, including a line with itself. For~\eqref{e:anglepen} we impose this bound on distinct doubled lines except for the prescribed unordered pair at each value of $w$. In particular we test the prescribed pair for $\lambda$ at $w=\mu$ and the prescribed pair for $\mu$ at $w=\lambda$. We first do a calculation over seven scalars and then give a probability bound for the matrix tests.
 
-Write the two labels homogeneously as $(a_1,b_1),(a_2,b_2)$ with finite $t$ giving $(1,t)$ and infinity giving $(0,1)$. Write $g=(a_1+b_1)(a_2+b_2)+\mu a_1a_2+\lambda b_1b_2$. Multiply each block $G_{tu}$ by $\diag(\mathsf T^{-1},I)$ on the left and $\diag(I,\mathsf T)$ on the right. One obtains
+\subsection{Reduction of the blocks}
+
+Write the two labels as $(a_1,b_1),(a_2,b_2)$, using $(1,t)$ at finite $t$ and $(0,1)$ at infinity. The basis map into the orthogonal splitting of Section~\ref{s:forms} is
+\[
+                      y\longmapsto((a_i I+b_i B)y,(a_i+b_i)y).
+\]
+Thus its pairing block with the other label is
+\[
+ G_{tu}=(a_1 I+b_1 B)^\top J_c(a_2 I+b_2 B)
+                          +(a_1+b_1)(a_2+b_2)J_*.
+\]
+Multiply this block on the left by $\diag(\mathsf T^{-1},I)$ and on the right by $\diag(I,\mathsf T)$, obtaining $\widehat G_{tu}$. Applying the left factor on each block row and the right factor on each block column preserves the rank of the entire pencil as well.
+
+Write $h=\mathsf K\mathsf T$, $s=\mathsf S\mathsf T$, $f=-\lambda+h/(2\lambda)$, with scalar entries denoting multiples of $I$. For the labels $0,\infty$ the four blocks are
+\begin{align*}
+ \widehat G_{00}
+    &=\begin{pmatrix}-2&1+\mu\\-1-\mu&0\end{pmatrix},&
+ \widehat G_{0\infty}
+    &=\begin{pmatrix}1&1+f+\mu s\\-1&-\mu\lambda\end{pmatrix},\\
+ \widehat G_{\infty0}
+    &=\begin{pmatrix}1&1\\-1-f+\mu s&-\mu\lambda\end{pmatrix},&
+ \widehat G_{\infty\infty}
+    &=\begin{pmatrix}0&1+\lambda\\-1-\lambda&-h\end{pmatrix}.
+\end{align*}
+Indeed the centre contributions are $J_c,J_c B,B^\top J_c,B^\top J_c B$ in that order. In the second block the upper right centre entry becomes
+$\mathsf T^{-1}(-2\lambda I+\mu D_1)\mathsf T=f+\mu s$.
+In the third the lower left centre entry is $2\lambda I-\mu D_1^\top=-f+\mu s$. The complement contributes $J_*$ to each reduced block.
+
+Take the linear combination of these four blocks with coefficients $a_1a_2,a_1b_2,b_1a_2,b_1b_2$. With $g=(a_1+b_1)(a_2+b_2)+\mu a_1a_2+\lambda b_1b_2$ the result is
 \begin{equation}\label{e:Gred}
+ \widehat G_{tu}=
  \begin{pmatrix}
  a_1b_2+b_1a_2-2a_1a_2 & g+a_1b_2(f+\mu s)\\
  -g-b_1a_2(f-\mu s) &-\mu\lambda(a_1b_2+b_1a_2)-b_1b_2 h
- \end{pmatrix},\qquad f=-\lambda+h/(2\lambda),
+ \end{pmatrix}.
 \end{equation}
-where $h=\mathsf K\mathsf T$, $s=\mathsf S\mathsf T$ and scalars denote multiples of $I$. To verify the formula, expand the pairing of the two maps
-\[
-                     y\mapsto((a_i I+b_iB)y,(a_i+b_i)y).
-\]
-The cross term $J_c B$ has blocks $\mathsf T,-2\lambda I+\mu D_1,0,-\mu\lambda\mathsf T^{-1}$ in row order, and $B^\top J_c B$ is the leading coefficient in~\eqref{e:num}. This gives~\eqref{e:Gred}.
 
-\anote{Finite check}
-Treat $h,s$ in~\eqref{e:Gred} as scalars. For all $64$ ordered ordinary blocks, and the $54$ ordered pencils for each of $w=1,2$ after excluding identical labels and the two prescribed orientations at that $w$, at least one of
+\subsection{The finite determinant test}
+
+For this calculation alone regard $h,s$ as scalars in $\Fseven$. We use two substitutions, in order,
 \[
-                              (h,s)=(5,1),\quad(0,0)
+                        (h,s)=(5,1),\qquad (h,s)=(0,0).
 \]
-gives nonzero determinant. Here is the entire list of failures for $(5,1)$, with the determinants at $(0,0)$ in the last column. Use $7$ to encode infinity.
+There are $8^2=64$ ordinary blocks and $8\cdot7-2=54$ ordered pencils for each $w$. The following table lists every zero determinant at the first substitution. Its last column gives the determinants at the second substitution in the order of the pairs listed. We use $7$ for infinity.
 \begin{center}
 \begin{tabular}{cll}
 \toprule
@@ -33,14 +58,59 @@ $w=2$    & $(3,7),(7,3)$ & $2,2$\\
 \bottomrule
 \end{tabular}
 \end{center}
-One can reproduce the table by looping over both labels from $0$ to $7$, filling the four entries of~\eqref{e:Gred} with $f=4h-1$, and for the pencils arranging the four blocks as in~\eqref{e:anglepen}. In the loop for $w=1$ omit the unordered pair $\{6,7\}$, and for $w=2$ omit $\{6,0\}$, in addition to the diagonal. The accompanying script \texttt{checks/pencils.py} uses the permutation formula for determinants.
-
-\anote{Why this controls nullity}
-All matrices just considered have the form
+Here are full enumeration rules for the table. They require only determinants of sizes two and four.
+\begin{enumerate}[leftmargin=*]
+\item For each substitution put $f=4h-1$, using $1/2=4$ in $\Fseven$. For $t,u$ running independently from $0$ through $7$ fill $D_{tu}$ by~\eqref{e:Gred} with $\lambda=1,\mu=2$. Record $\det D_{tu}$.
+\item For each $w=1,2$ run through the ordered pairs again. Skip $t=u$. Skip $\{t,u\}=\{6,7\}$ at $w=1$ and $\{t,u\}=\{6,0\}$ at $w=2$. Form the array
 \[
-                 A_0\otimes I+A_1\otimes\mathsf K\mathsf T+
+              A=\begin{pmatrix}
+                 -wD_{tt}&(1+w)D_{tu}\\ D_{ut}&-D_{uu}
+                 \end{pmatrix}.
+\]
+In particular $D_{ut}$ is evaluated from its own labels. Record the sum
+\[
+  \sum_{1\le i<j\le4}(-1)^{3+i+j}
+    (A_{1i}A_{2j}-A_{1j}A_{2i})(A_{3p}A_{4r}-A_{3r}A_{4p}),
+\]
+where $p<r$ are the two remaining column indices. This is the determinant expanded along rows $1,2$.
+\item Reduce all recorded values modulo seven and retain the tests with first value zero. Place their second values in the table.
+\end{enumerate}
+For instance at $(t,u,w)=(3,7,2)$ the arrays at the two substitutions are
+\[
+ \begin{pmatrix}6&2&3&0\\2&2&0&5\\1&0&0&5\\4&4&2&5\end{pmatrix},
+ \qquad
+ \begin{pmatrix}6&1&3&4\\6&3&0&1\\1&0&0&5\\1&5&2&0\end{pmatrix},
+\]
+with determinants $0,2$. The accompanying script \texttt{checks/pencils.py} evaluates the determinants by the permutation formula. All $172$ tests have a nonsingular scalar substitution.
+
+\subsection{From a scalar substitution to a kernel bound}
+
+Return to the random matrices. Every reduced test has the form
+\[
+           \mathsf A=A_0\otimes I+A_1\otimes\mathsf K\mathsf T+
                                       A_2\otimes\mathsf S\mathsf T
 \]
-for scalar matrices of size $j=2$ or $4$. Fix a vector $v\in\Fseven^j\otimes\Fseven^\ell$, let $W$ be the smallest scalar subspace such that $v\in W\otimes\Fseven^\ell$, and set $Q=A_1 W+A_2 W$. Write $v=\sum_i e_i\otimes v_i$ in a basis of $W$ so that the $v_i$ are independent. For membership in the kernel it is necessary that $A_0W\subseteq Q$. In that case $\dim Q\ge\dim W$ by the nonsingular scalar substitution. This inference does not require that the scalar substitutions themselves be admissible choices of the two random matrices.
+with scalar matrices of size $j=2$ or $4$. We have found scalars $h_*,s_*$ with $A_0+h_*A_1+s_*A_2$ invertible. We will use this only as a statement about the $A_i$. The substitutions are allowed to lie outside the supports of the matrix distributions.
 
-If $\mathsf K,\mathsf S$ were unrestricted independent uniform matrices, the random part on $v$ would be uniform in $Q\otimes\Fseven^\ell$ since $\mathsf T v_i$ are independent. With the skew and symmetric constraints, the restrictions to their span are uniform on spaces of codimension at most $10$ each. Indeed in a basis beginning with the prescribed vectors, using congruence on the matrices, only the upper left square of the prescribed columns is constrained. Hence the kernel probability is at most $7^{20-\ell\dim Q}$. For each $W$ at most $7^{\ell\dim W}$ vectors are considered, and the number of $W$ is bounded absolutely. This gives bounded expected kernel size. Markov's inequality proves the simultaneous nullity assertion for the fixed list.
+Fix $v\in\Fseven^j\otimes\Fseven^\ell$ and let $W$ be the span of all contractions of $v$ on the second factor. Thus $W$ is the smallest space with $v\in W\otimes\Fseven^\ell$. Write
+\[
+                 v=\sum_{i=1}^r e_i\otimes v_i,\qquad
+                 Q=A_1W+A_2W,
+\]
+where $e_1,\ldots,e_r$ is a basis of $W$. The $v_i$ are independent. A dependence would give a nonzero functional on $W$ annihilating every contraction, contrary to its definition. The random part of $\mathsf A v$ lies in $Q\otimes\Fseven^\ell$. If $\mathsf A v=0$, projecting to the quotient by $Q$ in the first factor gives
+$\sum_i(A_0 e_i+Q)\otimes v_i=0$. Independence forces $A_0 W\subseteq Q$. In this case the invertible scalar substitution maps $W$ into $Q$, so $\dim Q\ge r$. If the containment fails the kernel probability is zero.
+
+The inputs $\mathsf T v_i$ are independent. For two unrestricted independent uniform matrices, their outputs on those inputs would be $2r$ independent uniform vectors. The map from the outputs to the random part of $\mathsf A v$ is surjective onto $Q\otimes\Fseven^\ell$, since the vectors $A_1e_i,A_2e_i$ span $Q$. The chance of any specified value would be $7^{-\ell\dim Q}$.
+
+For the actual matrices complete the inputs to the columns of an invertible matrix $P$. Passing to $P^\top\mathsf K P$ and $P^\top\mathsf S P$ amounts to an invertible change by $P^\top$ of all output coordinates. The first $r$ columns are uniform subject only to the skew or symmetric constraints on the leading $r$ by $r$ square. Indeed all entries below that square are free and all allowed choices have the same number of completions. For the skew matrix this costs $r(r+1)/2$ linear conditions and for the symmetric matrix $r(r-1)/2$. Independence between matrices shows that imposing the constraints increases the probability of any event by a factor at most $7^{r^2}$. Thus
+\[
+                         \Pr(\mathsf A v=0)\le 7^{r^2-\ell r}.
+\]
+This includes $v=0$ with $r=0$.
+
+For each $W$ of dimension $r$ there are at most $7^{\ell r}$ candidate vectors. There are at most $7^{j^2}$ subspaces $W$ in total, since each can be spanned by a list of $j$ vectors with zero padding. Consequently
+\[
+       \E|\ker\mathsf A|\le 7^{2j^2}\le 7^{32},\qquad
+       \Pr(\dim\ker\mathsf A>b_{\rm line})\le 7^{32-b_{\rm line}}.
+\]
+The last bound follows from $|\ker\mathsf A|=7^{\dim\ker\mathsf A}$ and Markov's inequality. A union bound costs at most $172D\,7^{32-b_{\rm line}}$ over the tests and arms, tending to zero. Negating the physical form multiplies each entire block or pencil by $-1$, so the same success event covers the negative species.

@@ -1,37 +1,334 @@
 \section{Combining the two terminal measurements}\label{s:readout}
 
-This section concludes Theorem~\ref{t:inverse} given Proposition~\ref{t:forms}. We combine the two expansions in Corollary~\ref{t:partialterminal}, without requiring the paths or their intermediate choices to agree. Write $L_h$ for the single-site complement at $h=c,\infty$, so $Z_h$ is formed by these site spaces. The two $L_h$ span the whole label space at each site, since $c$ and $\infty$ are complementary. Their cross pairing is nondegenerate by~\eqref{e:angles}.
+We now conclude Theorem~\ref{t:inverse} assuming
+Proposition~\ref{t:forms}. Use the two expansions of
+Corollary~\ref{t:partialterminal}, each with norm error at most
+$e_{28}$, count plus coefficient sum at most $7^B$ and at most
+$p_{28}$ exceptional pairs per packet. They may come from different
+paths and use different assignments. The bounds in
+Section~\ref{s:refine} apply to both terminals. If two choices give
+different bounds, take their maxima.
+
+For one species write $L_h$ for the single-site complement at
+$h=c,\infty$, of dimension $m$. The spaces $L_c,L_\infty$ span
+the whole site. Indeed, writing $V_c,V_\infty$ for the two
+complementary kept spaces,
+$L_c\cap L_\infty=(V_c+V_\infty)^\perp=0$. The cross
+pairing between the two complements is nonsingular. A vector of
+$L_\infty$ orthogonal to $L_c$ has projection onto $L_c$ equal to
+zero, and $R_{c,\infty}$ is invertible by~\eqref{e:angles}. Both
+claims apply separately at each species. The two copies on $A,B$
+have opposite physical forms.
 
 \subsection{Predicting the two assignments simultaneously}
 
-Choose new parameters $b=o(k)$ and $\eta\downarrow0$ such that $\eta b n$ dominates $n$ and the logs of the counts and coefficient sums of the two expansions by a diverging factor. Require also that all exceptional sets have size $o(\eta n)$. These requirements are compatible by taking $\eta$ to zero sufficiently slowly. At each species choose an isotropic $b$-space in $L_c$ and an isotropic $b$-space in $L_\infty$ orthogonal to the first. This is possible since the subspace available for the second has dimension at least $m-b$ and hence has an isotropic part of dimension at least $(m-b)/2$. Use the same choices and bases throughout a species on both sides. Measure all these commuting characters on $A,B$, with branch projections $D_z$. Both the number of outcomes and the number of Weyls in the Fourier expansion of each projection are at most $7^{4bn}$.
+\anote{Sizes of the measurements}
+With $\epsilon$ from Section~\ref{s:refine} choose
+\[
+  \eta=\max\left\{\sqrt{3\epsilon},
+                       \left(\frac{B+n}{K}\right)^{1/4}\right\},
+      \qquad b'=\lceil k\eta\rceil,\qquad
+      \theta'=\eta b'n,\qquad \eta'=\sqrt{\eta}.
+\]
+For the same limit of even $a\to\infty$, $k=a^4$ and arbitrary
+$n\ge1$, we have $\eta,\eta'\to0$ and $b'/k\to0$, since
+$\epsilon,B/K,n/K\to0$. More precisely
+\[
+ \frac{p_{28}}{n}\le3\epsilon\le\eta^2,\qquad
+ \frac{B+n}{\theta'}\le\eta^2,\qquad
+ \eta^2\le\frac{\theta'}K\le\eta^2+\frac{\eta}{k}.
+\]
+The first bound makes the preceding exception fraction small
+compared with $\eta$. The second follows from $B+n\le K\eta^4$
+and $b'\ge k\eta$. In particular $\theta'\to\infty$.
 
-For each terminal type, the corresponding $b$-coordinate readings in a packet give an exact signed affine prediction on its own good output sites. The $B$ readings for this type on its good input sites alone are uniform. For each type and outcome choose the first compatible packet prediction, including its specified exception set, if one exists. Denote the two chosen signed assignments by $P_h(z)$.
+\anote{Commuting characters at the two terminals}
+At every species choose an isotropic $b'$-space $U_c\subset L_c$
+using a symplectic basis. For large $a$ we have $3b'\le m$.
+The space $W=L_\infty\cap U_c^\perp$ has dimension at least $m-b'$
+because orthogonality to $U_c$ imposes at most $b'$ conditions.
+Its form can be degenerate. If the radical has dimension $r_W$,
+take the sum of that radical and a Lagrangian in a nondegenerate
+complement of it in $W$. This gives an isotropic space of dimension
+$(\dim W+r_W)/2\ge(m-b')/2\ge b'$. Choose $U_\infty$ of dimension
+$b'$ in this space. Thus $U_c,U_\infty$ are mutually orthogonal,
+each isotropic, and their intersection is zero by that of $L_c,L_\infty$.
 
-From the expansion for type $h$ projected by $D_z$, discard terms farther than $\eta n$ in signed Hamming distance from $P_h(z)$. If there is no prediction the projected sum is zero. For a fixed original normalized packet and a competing prediction at distance exceeding $\eta n$, restrict the comparisons to rows good for both and for which both input partners are good in the original packet. At most $o(\eta n)$ rows were lost by bijectivity. Before the deletions, the rank of the assignment difference on the tested coordinates was at least $b\eta n/2$. Deletion costs $o(b\eta n)$ in rank. Thus the probability of the competing prediction on this packet is at most $7^{-b\eta n/3}$ for sufficiently large parameters. Marginalize over the other terminal type in this estimate. As before, sum over predictions, take square roots, and use the coefficient sums. The resulting vectors $s_{h,z}$ satisfy
+Use the same choices and ordered bases on both sides and at every
+site of a given species. Measure the characters of
+$U_c\oplus U_\infty$ at each site on $A$ and $B$. All the labels lie in
+one isotropic direct sum $\mathcal U$ of dimension $4b'n$.
+For a joint outcome $z$ write $\chi_z$ for the corresponding
+character and $D_z$ for the projection. Explicitly
+\[
+       D_z=7^{-4b'n}\sum_{v\in\mathcal U}
+                                   \overline{\chi_z(v)}\,W_v .
+\]
+There are $7^{4b'n}$ mutually orthogonal projections summing to
+the identity. The expansion of each projection has $7^{4b'n}$
+terms and sum of coefficient moduli one.
+
+For a terminal $h$, write $x_j,y_i\in\Fseven^{b'}$ for its readings
+at output $j$ and input $i$ on $A$ and $B$. The other terminal's
+readings are left implicit. Let a normalized packet of type $h$
+have signed assignment $P$ with input partner $i_P(j)$ and sign
+$s_P(j)$ in row $j$. Use the good output sites to index its good
+pairs. On such a site $j$ the graph character applied on the $b'$
+chosen basis vectors gives
+\[
+           s_P(j)x_j+y_{i_P(j)}=w_j,\qquad
+           x_j=-s_P(j)y_{i_P(j)}+v_j,\qquad v_j=s_P(j)w_j ,
+\]
+where $w_j$ is fixed by the packet. This follows by evaluating the
+character on each graph label $(s_P(j)u,u)$, since the matched
+species have identical chosen bases. We call the second equation,
+on all the indicated sites, this packet's prediction. The full
+assignment including the exceptional sites is recorded with the
+prediction. Each list has at most $7^B$ predictions. On the packet
+all the $y_i$ at its good inputs for this type are jointly uniform
+by the tracial marginal. In fact all characters on their measured
+isotropic subspace have equal rank. This is a marginal statement,
+summing over the readings of the other terminal and over all other
+unneeded outcomes.
+
+For each $z$ select the first prediction in each list consistent with
+the corresponding readings, if one exists. Denote its full assignment
+by $P_h(z)$. Write $\sum_\alpha c_{h,\alpha}\xi_{h,\alpha}$ for the
+expansion at $h$, with assignments $P_{h,\alpha}$. Retain on the
+branch only packets of this expansion at signed distance at most
+$\eta n$ from $P_h(z)$, setting
+\[
+  s_{h,z}=\sum_{\alpha:\ d_\pm(P_{h,\alpha},P_h(z))\le\eta n}
+                       c_{h,\alpha}D_z\xi_{h,\alpha}.
+\]
+If there is no prediction, set $s_{h,z}=0$. In that case every
+$D_z\xi_{h,\alpha}$ vanishes, since the graph character forces
+the packet's own prediction.
+
+\anote{Norm lost by this selection}
+Fix an original normalized packet with assignment $P$ on one list.
+Consider a competing prediction with assignment $Q$ of that type
+at distance greater than $\eta n$. For both predictions to hold,
+their equations must agree wherever both specify a value. The comparison
+will omit the union of three sets of output sites.
+\begin{enumerate}[leftmargin=*]
+ \item the exceptional outputs of the original packet,
+ \item the exceptional outputs of the competing prediction,
+ \item the outputs whose partner under $Q$ is an exceptional
+       input of the original packet.
+\end{enumerate}
+At most $3p_{28}$ sites are lost since $Q$ is a bijection.
+The remaining rows use only jointly uniform inputs of the original
+packet. Indeed for such a row $j$, the original input $i_P(j)$
+is good by the first deletion and the other input $i_Q(j)$ is good
+by the third. Subtracting the two affine predictions on these rows
+specifies the difference
+$s_P(j)y_{i_P(j)}-s_Q(j)y_{i_Q(j)}$. The full linear map before
+the row deletions is $(\bar P-\bar Q)\otimes I_{b'}$, of rank
+$b'\rank(\bar P-\bar Q)>b'\eta n/2$ by the cycle argument in
+Section~\ref{s:refine}. Each removed row block costs at most $b'$.
+There is no further loss upon restricting to the original good
+input columns, as all omitted columns are already zero in the
+remaining rows. The resulting affine constraint thus has rank
+at least
+\[
+        b'\eta n/2-3b'p_{28}
+              \ge\theta'(1/2-3\eta)\ge\theta'/3
+\]
+for sufficiently large $a$. Uniformity of the good $y_i$ bounds
+the probability of this constraint by $7^{-\theta'/3}$.
+This calculation uses the marginal law on the packet before branch
+selection. In particular it imposes no conditional uniformity
+after the other terminal is read.
+
+Summing over the competing list, the total squared norm of the
+projection of this packet onto branches discarding it is at most
+$7^{B-\theta'/3}$. Branches with no prediction contributed zero.
+Take the square root, multiply by the coefficient moduli, and
+use the triangle inequality in the direct sum over $z$. The
+original error has direct sum norm at most $e_{28}$ by
+$\sum_z D_z=I$ and orthogonality. We obtain
 \begin{equation}\label{e:jointbranch}
-                        \sum_z\|D_z\psi-s_{h,z}\|^2=o(1),
-                                 \qquad h=c,\infty .
+ \begin{split}
+     \sum_z\|D_z\psi-s_{h,z}\|^2&\le e_{29}^2\qquad(h=c,\infty),\\
+     e_{29}&=e_{28}+7^B\,7^{(B-\theta'/3)/2}.
+ \end{split}
 \end{equation}
-By Fourier expansion of each $D_z$, each $s_{h,z}$ is still a sum of packets of the same terminal type and exceptions, with characters possibly changed. Even summed over all branches the counts and coefficient sums are at most $7^{o(K)}$.
+Here $e_{29}\to0$ since $B/\theta'\to0$.
+
+Expand each retained $D_z$ by the Weyl formula above. The identity
+$W_u W_v=\zeta^{[u,v]}W_v W_u$ shows that $W_v$ sends a packet to a
+unit packet for the same terminal graph and assignment, multiplying
+its character at $u$ by $\zeta^{[u,v]}$. Its exceptional set is
+unchanged. For each $h$, summed over all $z$, the count plus sum
+of coefficient moduli of these representations of $s_{h,z}$ is
+at most $7^{B_{29}}$ with
+\[
+                              B_{29}=B+8b'n .
+\]
+Indeed each occurrence in the initial expansion has at most
+$7^{4b'n}$ branches and at most $7^{4b'n}$ Weyl terms in a branch,
+each coefficient of modulus at most one before multiplying by the
+initial coefficient. In particular $B_{29}/K\le B/K+8b'/k\to0$.
 
 \subsection{The cost of incompatible assignments}
 
-For assignments $P,Q$ on the two types, first ignore exceptions. The rank of the commutator pairing between their graphs is
+Fix two terms in these representations at one branch, with
+assignment $P$ at terminal $c$ and $Q$ at terminal $\infty$.
+For the rank calculation first use the two graph directions on
+all their sites, without imposing any character on an exceptional
+pair. For a given species $s$ let
+$J_{c,\infty}$ denote the nonsingular cross matrix between $L_c$
+and $L_\infty$ in the $A$ form of that species. The $B$ form
+gives its negative. Denote by $\bar P_s,\bar Q_s$ the signed
+permutation matrices on the sites of this species. The pairing of
+the two graphs on that species, in their input parameters, has matrix
 \[
-                            m\,\rank(I-P^\top Q),
+                (\bar P_s^\top\bar Q_s-I)\otimes J_{c,\infty}.
 \]
-with the rank on the right taken on the $n$ site indices. Indeed within each species the pairing is the tensor product of the difference of the two site pairings with the nonsingular cross form between $L_c,L_\infty$. The ranks add over species. Removing the exceptional labels costs at most $m$ times the total number of exceptional sites, by restriction. By Lemma~\ref{t:comm} this bounds the modulus of the overlap of unit packets by seven to the power minus half the remaining rank.
+Indeed the $A$ terms pair the two signed images, and the $B$ terms
+subtract the original pairing. Different species are orthogonal
+and both assignments preserve species. The rank of this pairing
+over all sites is therefore
+\[
+                  m\rank(\bar P^\top\bar Q-I)
+                 =m\rank(\bar Q-\bar P)
+                 \ge m\,d_\pm(P,Q)/2 .
+\]
+Removing the exceptional pairs of the first term restricts the
+row parameter space by at most $mp_{28}$ dimensions. For the
+second term the column restriction costs at most $mp_{28}$ more.
+Thus the pairing of the actual graph subgroups of these terms
+has rank at least $m(d_\pm(P,Q)/2-2p_{28})$. Lemma~\ref{t:comm}
+bounds the modulus of the overlap of the two unit terms by seven
+to the power minus half the pairing rank. This applies to every
+character arising in the two Fourier expansions.
 
-Take $\eta'\downarrow0$ sufficiently slowly that $\eta=o(\eta')$ and $m\eta' n$ dominates the log costs including the projections. Where both predictions exist but are at distance above $\eta'n$, all pairs of retained packets are at distance above $(\eta'-2\eta)n$. By the preceding bound and the cycle estimate their overlaps are at most $7^{-\Omega(m\eta' n)}$. Thus the sum over these branches of $|\langle s_{c,z},s_{\infty,z}\rangle|$ tends to zero. When a prediction is missing the inner product vanishes. By~\eqref{e:jointbranch} and Cauchy--Schwarz, the total input probability on all these branches tends to zero as well.
+Let $\mathcal Z_*$ be the set of branches on which both predictions
+exist and
+$d_\pm(P_c(z),P_\infty(z))\le\eta'n$. Where either is missing,
+$\langle s_{c,z},s_{\infty,z}\rangle=0$. On the remaining branches
+outside $\mathcal Z_*$, any pair of retained assignments has
+distance greater than $(\eta'-2\eta)n$ by the triangle inequality
+for $d_\pm$. Its pairing rank is at least
+\[
+       mn\big(\eta'/2-\eta-2\eta^2\big)\ge mn\eta'/4
+\]
+for sufficiently large $a$, because $p_{28}/n\le\eta^2$ and
+$\eta/\eta'=\sqrt\eta\to0$. The absolute sums of coefficients
+over all branches on each side are at most $7^{B_{29}}$.
+Bounding their products by the product of the two sums gives
+\[
+     \sum_{z\notin\mathcal Z_*}
+          |\langle s_{c,z},s_{\infty,z}\rangle|
+                       \le 7^{2B_{29}-mn\eta'/8}.
+\]
+This bound tends to zero. Indeed
+\[
+       \frac{B_{29}}K\le\eta^4+8\eta+8/k,\qquad
+       \frac{mn\eta'}K=2a\sqrt{\eta}.
+\]
+Since $\eta\ge k^{-1/4}$, we have $1/(k\sqrt\eta)\to0$,
+so $B_{29}/(mn\eta')\to0$ and $mn\eta'\to\infty$.
+
+Put $t_z=D_z\psi$. Its direct sum norm over all branches is one.
+By~\eqref{e:jointbranch} the direct sum norm of $(s_{c,z})_z$
+is at most $1+e_{29}$. To compare squared norms with the preceding
+inner products use
+\[
+  \|t_z\|^2-\langle s_{c,z},s_{\infty,z}\rangle
+       =\langle t_z-s_{c,z},t_z\rangle
+                       +\langle s_{c,z},t_z-s_{\infty,z}\rangle .
+\]
+Cauchy--Schwarz over any subset of branches bounds the sum of the
+absolute differences by $e_{29}+(1+e_{29})e_{29}$. In particular
+\[
+      \sum_{z\notin\mathcal Z_*}\|t_z\|^2
+          \le p_{\rm out}
+             =7^{2B_{29}-mn\eta'/8}+e_{29}(2+e_{29})
+                    \longrightarrow0.
+\]
 
 \subsection{One partial Bell product}
 
-On every remaining branch use $P_c(z)$ as a common assignment. In each term of either expansion drop the stabilizers on its exceptional pairs and on pairs where its assignment differs from this one. This discards constraints on only $o(n)$ pairs and requires no decomposition. All remaining character subspaces belong to subgroups of the \emph{same} signed Bell graph, so their projections commute. Let $Q_{h,z}$ project onto the sum of the indicated character spaces for each list. By~\eqref{e:jointbranch} and $I-QR\le (I-Q)+(I-R)$ for commuting projections,
-\[
-            \sum_{\text{remaining }z}\|Q_{c,z}Q_{\infty,z}D_z\psi\|^2
-                                                       =1-o(1).
-\]
-The product projection is the join of at most the product of the two list sizes of pairwise intersections. On every common good pair the two terminal label spaces span the full space. Hence every nonzero intersection is contained in a partial Bell character space, unrestricted on just $o(n)$ pairs. Indeed the two sets of compatible characters fix the character on the span, and the matching and signs there are common.
+On a branch $z\in\mathcal Z_*$ use $P_c(z)$ as the common signed
+assignment. In each Fourier term of $s_{h,z}$ retain only those
+output sites that are good for the term and where its signed row
+equals the corresponding row of $P_c(z)$. Restrict its prescribed
+character to the graph on these pairs. At $c$ at most
+$p_{28}+\eta n$ sites are excluded, since its assignment was within
+$\eta n$ of $P_c(z)$. At $\infty$ at most
+$p_{28}+(\eta+\eta')n$ sites are excluded by comparison first
+with $P_\infty(z)$ and then with $P_c(z)$. Restricting a character
+only enlarges its eigenspace, so the same vector lies in that
+space without any further expansion.
 
-By the union bound for commuting projections and the $7^{o(K)}$ count, some branch and partial Bell projector satisfy $\|P_H D_z\psi\|\ge 7^{-o(K)}$. Expand $D_z$ in at most $7^{4bn}$ Weyls with coefficients of modulus at most one. One term retains a bound $7^{-o(K)}$. Undo its Weyl by changing the graph characters. This gives the required projection on $\psi$ itself and proves Theorem~\ref{t:inverse} subject to the one-site construction.
+Every resulting subgroup on the branch lies in the full signed
+Bell graph of $P_c(z)$, which is isotropic in the physical form.
+Consequently all their character projectors commute, by their
+Weyl formulas. Let $Q_{h,z}$ be the orthogonal projector onto the
+sum of their ranges for the terms of $s_{h,z}$, using zero for an
+empty sum. These two projectors commute as well, since the sum of
+ranges of finitely many commuting projections $P_i$ has projector
+$I-\prod_i(I-P_i)$. We have $Q_{h,z}s_{h,z}=s_{h,z}$, and hence
+\[
+       \sum_{z\in\mathcal Z_*}\|(I-Q_{h,z})t_z\|^2
+           \le \sum_z\|t_z-s_{h,z}\|^2\le e_{29}^2 .
+\]
+For commuting projections $Q,R$ the inequality
+$I-QR\le(I-Q)+(I-R)$ follows from $(I-Q)(I-R)\ge0$. Thus
+\[
+       \sum_{z\in\mathcal Z_*}
+               \|Q_{c,z}Q_{\infty,z}D_z\psi\|^2
+                \ge 1-p_{\rm out}-2e_{29}^2 .
+\]
+No commutation between $D_z$ and the character projectors was used.
+
+In a simultaneous eigenbasis of the commuting character projectors,
+$Q_{c,z}Q_{\infty,z}$ selects precisely the basis vectors included
+by at least one projector from each list. It is therefore bounded
+above by the sum of the products over all pairs of projectors, one
+from each list. Each product projects onto their intersection.
+For any nonzero intersection the common good sites omit at most
+\[
+                     p_{\rm Bell}=2p_{28}+(2\eta+\eta')n
+\]
+outputs. On each common good pair the two graph subgroups are
+the signed images of $L_c$ and $L_\infty$ under the same matching.
+These subspaces span the full single-pair Bell graph since
+$L_c+L_\infty$ is the whole input label space. On an isotropic
+graph the Weyl multiplication law has no extra phase. Hence the two
+characters determine one character on the span, as any two expressions
+for a given label must act identically on a nonzero vector in the
+intersection. The intersection is contained in the corresponding
+partial Bell space, with all other pairs free. Denote its projector
+by $P_H$, with the partial assignment $H$ allowed to depend on
+the branch and on the two projectors.
+
+Over all these branches there are at most $7^{2B_{29}}$ pairs of
+terms, by the product of the two total counts. Since
+$1-p_{\rm out}-2e_{29}^2\ge1/2$ for sufficiently large $a$, the
+sum of $\|P_H D_z\psi\|^2$ over these branch and term pairs is
+at least $1/2$, with zero intersections omitted. Some branch
+and partial assignment therefore satisfy
+\[
+                     \|P_H D_z\psi\|\ge 2^{-1/2}7^{-B_{29}} .
+\]
+Finally use the normalized Weyl expansion of $D_z$. Its coefficients
+have absolute sum one, so
+\[
+                \|P_H D_z\psi\|\le
+                      \max_{v\in\mathcal U}\|P_H W_v\psi\|.
+\]
+For a maximizing $v$, conjugation $W_v^\dagger P_H W_v$ changes
+only the characters on the assigned pairs by the Weyl commutation
+law. It leaves the matching, signs and set of free pairs unchanged.
+Calling this partial assignment $H'$, we conclude
+\[
+       \|P_{H'}\psi\|\ge7^{-(B_{29}+1)},\qquad
+       \frac{p_{\rm Bell}}{n}\le6\epsilon+2\eta+\eta'\to0,\qquad
+       \frac{B_{29}+1}{K}\to0 .
+\]
+These bounds also cover bounded $n$, when a bound below one on the
+number of free pairs forces a full assignment. This proves
+Theorem~\ref{t:inverse} subject to the one-site construction of Part V.

@@ -1,71 +1,727 @@
 \section{Adjacent cuts and stabilizer marginals}\label{s:adjacent}
 
-A cut keeps the column factors on the two sides $A,B$ and has their orthogonal complement as its other factor. For this purpose use nondegenerate choices. An operator of the form
+A cut decomposes the full label space as the orthogonal sum of a
+nondegenerate kept space and its symplectic orthogonal complement.
+Each has a Hilbert factor as in Section~\ref{s:weyl}. At a node of a
+path we start with a map
 \[
                          |u\rangle\langle v|\otimes I
 \]
-at a cut has subunit vectors on its kept factor and passes the other factor unchanged. Consider products of such operators on a bounded sequence of cuts, in order of application from right to left. At a node the $A$ spaces can be arbitrary column spaces with the enlargements of Section~\ref{s:coarse}. The $B$ spaces are always special, and on every edge at every $B$ site the two labels are $c$ and a distinct special label, in either order. Use $Z_V$ for the sum of the $B$ complements when the label array is $V$. Its label dimension is $N$ and its Hilbert dimension is $7^d$.
+where $u,v$ are subunit vectors on the kept factor. The two vectors
+can be entangled across its sites and across sides $A,B$. The identity
+acts on the complementary factor. A path applies the maps from
+right to left, with one edge for each change of cut. We allow at most
+$L$ nodes for a fixed $L\ge2$.
+
+The initial kept choices on $A$ are arbitrary column spaces with
+the nondegenerate enlargements of Section~\ref{s:coarse}. On $B$ the
+labels are special, and at each site of every edge one label is $c$
+and the other a distinct special label, in either order. These $B$
+spaces need no enlargement. For an array $V$ of such labels write
+$Z_V$ for the direct sum of their $B$ complements. It has label
+dimension $N$ and Hilbert dimension $7^d$ with $d=N/2$.
+
+The local estimates below use $g=g(a)$ and $G_a=ng(a)$ from
+Section~\ref{s:inverse}. Define
+\[
+                      h(a)=1000g(a),\qquad J_a=3n h(a).
+\]
+The local bound $h(a)/k\to0$ and the bound $J_a/K\to0$ hold as
+$a$ tends to infinity through even integers with $k=a^4$ and
+arbitrary $n\ge1$. The estimates apply to all sites and all choices
+of the adjacent column spaces.
 
 \subsection{Separating unchanged factors}\label{s:repair}
 
-Here and below errors of $o(k)$ in a local label dimension are uniform. At a single $A$ site on an edge let the original column spaces be $W,W'$, of prime-field dimensions $u,v$, with intersection dimension $e$. Write
+At one $A$ site of an edge let $W,W'$ be the original column spaces
+before enlargement, in their order on the path. Write
 \[
-                                  s=\min(u,v)-e .
+                 u=\dim W,\qquad v=\dim W',\qquad
+                 e=\dim(W\cap W'),\qquad s=\min(u,v)-e .
 \]
-We may change both spaces by $o(k)$ dimensions so that their dimensions are still $u,v$, and they have the following exact orthogonal decomposition.
+The ambient label space has dimension $2m$. The nondegenerate
+enlargements used to write the operator are set aside for this
+label calculation. In particular $e$ is the dimension of the
+intersection \emph{before} adding any directions. We will replace
+$W,W'$ by nondegenerate spaces of dimensions exactly $u,v$.
+Each replacement meets its original space in codimension at most
+$50g$ in either one. After the construction we return to the
+operator on the enlarged factors and express it in the new
+coordinates by an exact linear identity. The ambient space for the
+replacements has the following orthogonal splitting.
 \begin{itemize}[leftmargin=*]
-\item There are four nondegenerate summands of label dimensions
+\item Four nondegenerate summands have respective label dimensions
 \begin{equation}\label{e:wires}
-                   e,\quad (u-v)_+,\quad (v-u)_+,\quad 2m-u-v+e,
+                   e,\quad (u-v)_+,\quad (v-u)_+,\quad 2m-u-v+e .
 \end{equation}
-respectively kept in both, only the first, only the second, or neither.
-\item On the remaining summand of dimension $2s$ the two spaces keep complementary nondegenerate halves with nonsingular cross pairing.
+They are kept by both replacements, only the first, only the second,
+and neither, respectively.
+\item The remaining summand has dimension $2s$. The two replacements
+keep complementary nondegenerate halves in this summand, with
+nonsingular cross pairing.
 \end{itemize}
-In particular $s\le m$, with equality exactly for complementary extension two-planes. In all other cases $s\le m/2$. Indeed $s/\ell$ is the smaller of the two extension dimensions after dividing by the intersection, and their sum is at most $4-e/\ell$.
+A zero summand represents a one-dimensional Hilbert factor.
+The dimensions in~\eqref{e:wires} and $s$ are even, since sums and
+intersections of expanded column spaces are the expansions of the
+corresponding sums and intersections, and $\ell=ak$ is even.
+Indeed one may take a basis in the first tensor coordinate of the
+expansion and perform those operations independently in every
+copy of the second coordinate.
 
-\begin{proof}[Proof of the decomposition]
-All prescribed dimensions are even. Take a maximal nondegenerate part of $W\cap W'$ and also of $(W+W')^\perp$. They are orthogonal and have the prescribed dimensions up to shortfalls $o(k)$ by Proposition~\ref{t:forms}(a), since the sum and intersection are column spaces. For $u>v$, the kernel in $W$ of pairing with $W'$ has dimension $u-v+o(k)$ and radical of dimension $o(k)$. Take a nondegenerate part of dimension at most $u-v$ missing $o(k)$ of that size. It is orthogonal to both previous choices. For $u<v$ interchange the masks. In the orthogonal complement of the choices fill the shortfalls by mutually orthogonal nondegenerate spaces of the required sizes.
+After dividing by the intersection, the two dimensions over the
+extension field, before expansion, are $(u-e)/\ell$ and $(v-e)/\ell$.
+Their sum is at most $4-e/\ell$. Thus $s\le2\ell=m$, with equality
+exactly when both are two and $e=0$, namely for complementary
+two-planes. In every other case $s\le\ell=m/2$.
 
-Before filling the shortfalls, each mask splits off its indicated kept parts and is orthogonal to the other chosen factors. The residual masks have dimensions $s+o(k)$ and meet in dimension $o(k)$. Their restricted forms and cross pairing have nullities $o(k)$, by splitting off the common nondegenerate part and the one-sided kernels in the original pairings. Projecting away the added $o(k)$ dimensions keeps these assertions, by taking intersections with the new orthogonal complement first.
+\begin{proof}[Proof of the splitting and replacement bounds]
+A subspace with radical of dimension $r$ has a nondegenerate part
+of codimension $r$, obtained by taking a vector space complement to
+the radical. Any smaller even dimension is possible inside this
+part by choosing symplectic pairs. Restricting an alternating form
+to a subspace of codimension $b$ increases the radical dimension
+by at most $b$, since deletion of $b$ rows and $b$ columns decreases
+the rank by at most $2b$ while the dimension drops by $b$.
+For a pairing between two spaces, restricting one side by $b$
+dimensions increases the nullity on the other side by at most $b$.
 
-In the remaining space of dimension $2s$, retain a nondegenerate part of the first residual mask of dimension at most $s$ and at least $s-o(k)$ and complete to a nondegenerate half. The two projections of the second residual mask onto this half and its complement have kernels of dimension $o(k)$, by the cross pairing and the intersection bound. Retain in it a nondegenerate subspace on which both projections are injective, missing $o(k)$ dimensions. To do so first take a complement to the sum of the kernels, then remove the radical. Restriction to codimension $b$ increases radical dimension by at most $b$.
+\anote{The four prescribed summands}
+For the proof name the larger and smaller spaces $W_+,W_-$, using
+$W$ first in a tie unless we specify a preferred member. Write
+$u_+=\max(u,v)$ and $u_-=\min(u,v)$, so $s=u_- -e$.
+Take maximal nondegenerate parts $K_c$ of $W_+\cap W_-$ and
+$K_o$ of $(W_++W_-)^\perp$. The sum has dimension $u+v-e$, so
+its orthogonal has dimension $2m-u-v+e$. Denote the deficits of
+$K_c,K_o$ from dimensions $e,2m-u-v+e$ by $d_c,d_o$. Both deficits
+are at most $g$ by Proposition~\ref{t:forms}(a). Indeed the
+intersection and sum are expanded column spaces, and a space and its
+orthogonal have the same radical. The two parts are orthogonal
+because $K_c\subseteq W_++W_-$ and $K_o\subseteq(W_++W_-)^\perp$.
+Both deficits are even by the dimension divisibility above and
+evenness of the rank of an alternating form.
 
-Complete this last subspace to dimension $s$ by independent uniform vectors in the remaining ambient space. Failure of either projection to be invertible has probability at most $\sum_{j\ge1}7^{-j}=1/6$ for each, by sequential exposure. For nondegeneracy project the new vectors off the retained nondegenerate subspace. The resulting alternating Gram matrix on the new vectors can be coupled to a uniform alternating matrix except with probability at most $1/6$. Indeed each successive list of pairings is uniform conditional on the preceding vectors so long as these are independent, and their dependence probability is bounded by the same sequential sum. For even size $b>0$ a fixed nonzero vector is in the kernel of the uniform alternating matrix with probability $7^{1-b}$. Singularity gives at least $7^2-1$ nonzero kernel vectors, so its probability is below $1/6$. Size zero is harmless. The union bound gives the simultaneous completion.
+When $u_+>u_-$ write the rank of the pairing of $W_+$ with
+$W_-$ as $u_- -\delta$ with $0\le\delta\le g$. Its kernel on the
+larger side is $W_+\cap W_-^\perp$, of dimension
+$u_+-u_-+\delta$. Its radical has dimension at most $g$ by the
+unequal dimension assertion of Proposition~\ref{t:forms}(a).
+The rank of the restricted form is therefore at least
+$u_+-u_-+\delta-g$. Take a nondegenerate subspace $K_b$ there of
+dimension $u_+-u_- -d_b$, with $0\le d_b\le g$. This is possible by taking
+the smaller of the rank of the restricted form and $u_+-u_-$,
+both even. It is orthogonal to $K_c$ because $K_c\subset W_-$
+and to $K_o$ because $K_b\subset W_+$. For $u_+=u_-$ take
+$K_b=0$ and $d_b=0$. This accounts for the one-sided summand on
+the larger side, the one on the smaller side having dimension zero.
+
+Let $H=(K_c\oplus K_o\oplus K_b)^\perp$. All three summands are
+nondegenerate and mutually orthogonal, so $H$ is nondegenerate and
+their orthogonal direct sum with $H$ is the full space. With
+$f=d_c+d_o+d_b\le3g$ we have
+\[
+   \dim H
+     =2m-\big[e+(2m-u-v+e)+(u_+-u_-)-f\big]
+     =2(u_- -e)+f=2s+f .
+\]
+The original spaces split as orthogonal sums
+\[
+ \begin{aligned}
+    W_+&=K_c\oplus K_b\oplus X_0,& X_0&=W_+\cap H,
+              &\dim X_0&=s+d_c+d_b,\\
+    W_-&=K_c\oplus Y_0,& Y_0&=W_-\cap H,
+              &\dim Y_0&=s+d_c.
+ \end{aligned}
+\]
+Indeed each contains the displayed kept parts, is orthogonal to the
+other chosen parts, and splits off its own nondegenerate parts
+by projection. Thus $\dim(X_0\cap Y_0)=d_c$ and each restricted
+form on $X_0,Y_0$ has radical dimension at most $g$.
+The rank of the cross pairing on the original two spaces equals
+$\dim K_c$ plus that on $X_0,Y_0$, since $K_b$ pairs to zero with
+$W_-$. In particular the nullity on the $Y_0$ side is at most $g$.
+
+\anote{Filling the prescribed dimensions and removing the added directions}
+All three deficits are even. In a symplectic basis of $H$ allocate
+$d_c/2,d_o/2,d_b/2$ disjoint pairs to subspaces $F_c,F_o,F_b$
+respectively. Set
+\[
+ \widehat K_c=K_c\oplus F_c,\quad
+ \widehat K_o=K_o\oplus F_o,\quad
+ \widehat K_b=K_b\oplus F_b,\qquad
+ F=F_c\oplus F_o\oplus F_b .
+\]
+These three enlarged summands are mutually orthogonal,
+nondegenerate and of the exact dimensions
+$e,\,2m-u-v+e,\,u_+-u_-$. The remaining $s$ symplectic pairs in
+$H$ span $H'=H\cap F^\perp$, of dimension $2s$. In particular
+$H=F\oplus H'$ is an orthogonal direct sum.
+
+Write $P_F$ for the projection in this decomposition onto $F$.
+We remove the added coordinates on both sides by retaining precisely
+the vectors with zero projection onto $F$,
+\[
+ \begin{aligned}
+    X&=\ker(P_F|_{X_0})=X_0\cap H',
+         &\dim X&=s+d_c+d_b-\rank(P_F|_{X_0}),\\
+    Y&=\ker(P_F|_{Y_0})=Y_0\cap H',
+         &\dim Y&=s+d_c-\rank(P_F|_{Y_0}).
+ \end{aligned}
+\]
+This keeps actual vectors of the original spaces and their pairings.
+Each rank is at most $f\le3g$. Consequently
+\[
+ \begin{gathered}
+       s-3g\le\dim X,\dim Y\le s+2g,\qquad
+       \dim(X\cap Y)\le d_c\le g,\\
+       \dim\rad X,\dim\rad Y\le4g,\qquad \dim(Y\cap X^\perp)\le4g .
+ \end{gathered}
+\]
+For the radical bounds apply the restriction estimate to $X_0,Y_0$.
+For the last bound, the space of vectors of $Y_0$ annihilating
+$X_0$ has dimension at most $g$. On replacing $X_0$ by $X$ its
+dimension increases by at most $3g$, and intersecting with $Y$
+cannot increase it. All these assertions include the case that a
+lower bound on a dimension is negative.
+
+\anote{Retained subspaces in the active summand}
+Choose a nondegenerate $X_*\subseteq X$ of dimension the smaller
+of $s$ and the rank on $X$. Thus $\dim X_*\ge s-7g$. In $H'$
+the orthogonal of $X_*$ is nondegenerate of dimension
+$2s-\dim X_*$. Add $(s-\dim X_*)/2$ symplectic pairs from this
+orthogonal to form the nondegenerate $s$-space $X_1$. Throughout
+this step take orthogonals within $H'$. Thus
+$H'=X_1\oplus X_1^\perp$ with both dimensions exactly $s$.
+Project $Y$ along each of these two summands onto the other. The
+kernel dimensions obey
+\[
+ \begin{aligned}
+ \dim(Y\cap X_1^\perp)
+    &\le\dim(Y\cap X^\perp)+\dim X-\dim X_*\le13g,\\
+ \dim(Y\cap X_1)
+    &\le\dim(Y\cap X)+\dim X_1-\dim X_*\le8g .
+ \end{aligned}
+\]
+For the first inequality use $X_1^\perp\subseteq X_*^\perp$ and the
+restriction cost for the pairing. For the second, pass to the
+quotient of $X_1$ by $X_*$. The two kernels have zero intersection
+because $X_1$ is nondegenerate. In $Y$ take a vector space
+complement to their sum. Its codimension in $Y$ is at most
+$13g+8g=21g$, so its dimension is at least $s-24g$, and its
+radical has dimension at most $4g+21g=25g$. A maximal nondegenerate
+part $Y_*$ of that complement therefore has dimension at least
+$s-49g$. Both projections are injective on $Y_*$, so its dimension
+is at most $s$.
+
+\anote{Simultaneous completion}
+Let $b=s-\dim Y_*$. It is even and $0\le b\le49g$.
+If $b=0$, take $Y_1=Y_*$. Otherwise choose $b$ independent uniform
+random vectors in $H'$ and adjoin them to $Y_*$. For either
+projection onto an $s$-space, the projected vectors are independent
+uniform samples. If the first $j$ have increased the projected
+dimension by $j$, the chance that the next lies in the current
+span is $7^{s-b+j-s}=7^{j-b}$. For each projection the chance of
+failing to give dimension $s$ is at most
+$\sum_{j=0}^{b-1}7^{j-b}<1/6$.
+
+For nondegeneracy subtract from each random vector its projection
+onto $Y_*$ in $H'$. This leaves its span together with $Y_*$
+unchanged. The remaining vectors $z_1,\ldots,z_b$ are independent
+uniform samples in $Y_*^\perp$ by surjectivity and equal fibre
+sizes. This nondegenerate space has dimension
+$2s-\dim Y_*=s+b$. If their alternating Gram matrix is nonsingular,
+their span has dimension $b$ and is nondegenerate and orthogonal
+to $Y_*$. The enlarged space then has dimension $(s-b)+b=s$.
+For any nonzero coefficient vector in $\Fseven^b$, extend it to
+a basis and change the list of samples by this invertible matrix,
+using the given combination as the first vector. The new list
+is still uniform on the product space. The coefficient vector
+is in the kernel of the old Gram matrix exactly when the first
+new vector is orthogonal to every new vector. This event has
+probability
+\[
+                     7^{-(s+b)}+(1-7^{-(s+b)})7^{1-b},
+\]
+since a nonzero first vector imposes one independent constraint on
+each of the other $b-1$ vectors. Summing over the nonzero coefficient
+vectors gives expected nonzero kernel size less than $7^{-s}+7\le8$.
+A singular alternating matrix of positive even size has nullity at
+least two, so has at least $7^2-1=48$ nonzero kernel vectors.
+The singularity probability is therefore below $1/6$.
+The union of the three failures has probability less than one.
+Choose a successful completion and call the resulting space $Y_1$.
+
+The projection of $Y_1$ onto $X_1$ is bijective, so the pairing of
+$Y_1$ with $X_1$ is nonsingular by nondegeneracy of $X_1$. The
+projection onto $X_1^\perp$ is bijective, so $Y_1\cap X_1=0$ and
+the two halves are complementary. This covers $s=0$ as well,
+with both halves zero.
+
+\anote{Exact dimensions and distance from the original masks}
+The final two spaces are
+\[
+ \begin{aligned}
+  \widehat W_+&=\widehat K_c\oplus\widehat K_b\oplus X_1,
+     &\dim\widehat W_+&=e+(u_+-u_-)+s=u_+,\\
+  \widehat W_-&=\widehat K_c\oplus Y_1,
+     &\dim\widehat W_-&=e+s=u_- .
+ \end{aligned}
+\]
+Each is an orthogonal sum of nondegenerate spaces. Their intersection
+is exactly $\widehat K_c$ since $X_1\cap Y_1=0$, and the orthogonal
+of their sum is exactly $\widehat K_o$ since $X_1+Y_1=H'$.
+The common subspace of $W_+$ and $\widehat W_+$ contains
+$K_c\oplus K_b\oplus X_*$, so its codimension in either is at most
+\[
+          d_c+d_b+s-\dim X_*\le9g .
+\]
+For $W_-$ and $\widehat W_-$ the corresponding included space is
+$K_c\oplus Y_*$, giving codimension at most
+$d_c+s-\dim Y_*\le50g$. Their orthogonal complements have the same
+respective codimension bounds, since the intersection of two
+orthogonals is the orthogonal of the sum. Restoring the order
+$W,W'$ gives the four dimensions in~\eqref{e:wires}, including
+a zero summand for the smaller side alone.
+
+For complementary two-planes, $H'$ is the entire site. A prescribed
+nondegenerate member can be kept exactly by placing it first in the
+tie, since then $X_*=X_1$ is that member. If both members are already
+nondegenerate with nonsingular cross pairing, take the original pair.
+In particular the special pairs used on $B$ also remain exact
+whenever they occur on $A$.
 \end{proof}
 
 \anote{Changing a node in a product}
-At a node the two incident edges can require different choices. Use the first edge's adjustment on entry and the second's on exit, with one choice at either end of the path. The following exact expansion costs $7^{o(K)}$ terms and at most that much in sum of coefficient moduli. Each term uses a rank-one map from the incoming kept factor to the outgoing kept factor and, on the complementary factors, a Weyl times a fixed symplectic identification. The identifications may be taken to be the identity on common nondegenerate parts missing just $o(k)$ dimensions per $A$ site, and everywhere on $B$.
+At an internal node use the preceding edge's adjustment on entry and
+the following edge's adjustment on exit. At either endpoint use the
+single incident adjustment on both entry and exit. The original
+operator is expressed exactly as a sum of maps of the form
+\[
+                   |u_{\rm out}\rangle\langle v_{\rm in}|
+                            \otimes W_z\mathcal I .
+\]
+The two vectors are subunit on the respective adjusted kept factors.
+The unitary $\mathcal I$ implements a fixed symplectic identification
+from the incoming complement to the outgoing complement and $W_z$
+is a Weyl on the latter. We can choose the identification sitewise,
+equal to the identity on all $B$ sites and on common nondegenerate
+parts missing at most $h(a)$ dimensions per $A$ site. We choose the
+identity at endpoints. Both the number of terms and the sum of the
+moduli of their scalar coefficients are at most $7^{J_a}$ per node.
 
-Indeed on $A$ take common nondegenerate parts of all three kept spaces (two adjustments and the original enlargement), and similarly of the three orthogonal complements. Only $o(k)$ dimensions remain per site by intersection and removal of radicals. Fix symplectic coordinates on each remaining factor. The incoming and outgoing adjusted kept dimensions agree, and likewise the complementary dimensions. On the original small kept part expand each of the two vectors of the rank-one operator in an orthonormal basis, leaving subunit slices on the common kept space. Each resulting contraction on the small space, viewed between the new coordinates, expands in matrix units on the kept part and Weyls after the identification on the complementary part. Each coefficient has modulus at most one by normalized trace on that complementary part. The numbers of slices and terms have the stated bounds since the entire small space has label dimension $o(K)$. This argument respects arbitrary entanglement in the original vectors. All the changes can be made independently at the nodes before multiplying out. A complementary Weyl only shifts a stabilizer character. When passed across a change of cut it is again a product of Weyls.
+\anote{The common factors and the exact remaining dimensions}
+At one $A$ site write $W$ for the original column choice of dimension
+$u$ and $E\supseteq W$ for its nondegenerate enlargement in
+Section~\ref{s:coarse}. Write $U_-,U_+$ for the incoming and outgoing
+adjustments at the node. Both have dimension $u$. The excess
+$r=\dim E-u$ satisfies $0\le r\le g$ and is even. Each $U_\pm$
+meets $W$ in codimension at most $50g$ on either side. Thus
+\[
+   \dim(E\cap U_-\cap U_+)\ge u-100g,\qquad
+   \dim(E+U_-+U_+)\le u+101g .
+\]
+For the first inequality intersect the two subspaces $W\cap U_\pm$
+inside $W$. For the second, the images of $U_-,U_+$ modulo $E$
+each have dimension at most $50g$. The common kept intersection
+has codimension at most $100g$ in the nondegenerate space $U_-$.
+Its radical has dimension at most this codimension, since it lies
+in the orthogonal of the intersection within $U_-$. Hence it
+contains a nondegenerate part $C_0$ of dimension at least $u-200g$.
+The common complementary space $(E+U_-+U_+)^\perp$ has codimension
+at most $101g$ in the nondegenerate space $U_-^\perp$. Its radical
+therefore has dimension at most $101g$. Choose a nondegenerate part
+$D_0$ of dimension at least $2m-u-202g$ in this common complementary
+space.
+
+The two parts are orthogonal. Put $H_0=(C_0\oplus D_0)^\perp$ at
+this site, so $\dim H_0\le402g\le h(a)$. For
+$U\in\{E,U_-,U_+\}$ we have exact orthogonal sums
+\[
+       U=C_0\oplus(U\cap H_0),\qquad
+       U^\perp=D_0\oplus(U^\perp\cap H_0).
+\]
+Indeed $U$ contains $C_0$ and is orthogonal to $D_0$. Subtracting
+the projection onto $C_0$ from a vector in $U$ leaves a vector
+in $U\cap H_0$. For $U^\perp$ subtract the projection onto $D_0$.
+The two residual spaces are nondegenerate, mutually orthogonal and
+sum to $H_0$ since the original two spaces sum to the entire site.
+
+Combine the $C_0$ parts with the kept $B$ spaces and the $D_0$
+parts with the complementary $B$ spaces. Denote the corresponding
+common Hilbert factors by $\mathcal C,\mathcal D$. All remaining
+labels belong to $H_{\rm sm}$, the direct sum of the $H_0$ over $A$
+sites. With subscripts $j$ for sites write
+\[
+ w=\dim H_{\rm sm}\le n h(a),\qquad
+ w_1=\sum_j(u_j-\dim C_{0,j}),\qquad
+ r_\Sigma=\sum_j r_j\le G_a .
+\]
+Use indices $0,-,+$ for the enlarged, incoming and outgoing
+coordinates. Let $\mathcal K_\sigma,\mathcal R_\sigma$ be the
+kept and complementary Hilbert factors inside $H_{\rm sm}$.
+Their log dimensions are half their label dimensions, namely
+\[
+ \begin{array}{c|cc}
+   \sigma & \log\dim\mathcal K_\sigma & \log\dim\mathcal R_\sigma\\ \hline
+   0 & (w_1+r_\Sigma)/2 & (w-w_1-r_\Sigma)/2\\
+   -,\,+ & w_1/2 & (w-w_1)/2 .
+ \end{array}
+\]
+For example the enlarged kept part at site $j$ has
+label dimension $u_j+r_j-\dim C_{0,j}$. In particular
+$0\le w_1\le w_1+r_\Sigma\le w$. After adjustment the total
+kept and complementary label dimensions at this node, including
+$B$, are $N+\sum_j u_j$ and $3N-\sum_j u_j$, respectively.
+The removed $r_\Sigma$ dimensions have passed from the kept side
+to the complementary side. The full operator still acts on the
+original Hilbert space.
+
+Use tensor coordinates in the order
+$\mathcal C,\mathcal K_\sigma,\mathcal R_\sigma,\mathcal D$.
+We can fix the same coordinates on $\mathcal C,\mathcal D$ in all
+three choices by using the same symplectic bases there. Write
+$Q_{\sigma\tau}$ for the unitary from
+$\mathcal K_\tau\otimes\mathcal R_\tau$ coordinates to
+$\mathcal K_\sigma\otimes\mathcal R_\sigma$ coordinates. These maps
+express the same physical space $H_{\rm sm}$ in different symplectic
+bases by Section~\ref{s:weyl}. We can take $Q_{\sigma\tau}$ to be
+the coordinate map for $\sigma$ composed with the inverse coordinate
+map for $\tau$. The phases therefore compose consistently.
+The change on the full space acts by the identity on the two common
+factors. If the original kept vectors were given in a different
+basis of the enlarged kept factor, express them in these coordinates
+first. A change within the enlarged complement fixes its identity
+operator.
+
+Each site has equal incoming and outgoing complementary dimensions
+inside $H_0$. Match symplectic bases of these two spaces at each
+site and let $I_0\colon\mathcal R_-\to\mathcal R_+$ implement these
+identifications. Put $\mathcal I=I_0\otimes I_{\mathcal D}$.
+The underlying map fixes $D_0$ at each $A$ site, which has
+codimension at most $202g$ in each adjusted complement. It fixes
+every $B$ complementary label as well. At an endpoint choose the
+same adjusted coordinates and $I_0=I$.
+
+\anote{An operator basis for the changed node}
+Put $p_0=(w_1+r_\Sigma)/2$ and fix an orthonormal basis
+$(|i,0\rangle)_{i=1}^{7^{p_0}}$ of $\mathcal K_0$. The enlarged
+kept vectors in $\mathcal C\otimes\mathcal K_0$ have expansions
+\[
+    u=\sum_i u_i\otimes |i,0\rangle,\qquad
+    v=\sum_j v_j\otimes |j,0\rangle .
+\]
+Here $\sum_i\|u_i\|^2,\sum_j\|v_j\|^2\le1$, so every slice is
+subunit regardless of entanglement. Express the augmented matrix
+unit on the remaining space in the two adjusted coordinates by
+\[
+     A_{ij}=Q_{+0}
+       \big(|i,0\rangle\langle j,0|\otimes I_{\mathcal R_0}\big)
+                  Q_{0-}.
+\]
+This is a contraction from $\mathcal K_-\otimes\mathcal R_-$ to
+$\mathcal K_+\otimes\mathcal R_+$. In the indicated order the
+original node, with incoming coordinates on the domain and outgoing
+coordinates on the range, is exactly
+\[
+       \sum_{i,j}|u_i\rangle\langle v_j|\otimes A_{ij}
+                                             \otimes I_{\mathcal D}.
+\]
+
+Choose orthonormal bases $|\alpha,+\rangle,|\beta,-\rangle$ for
+$\mathcal K_+,\mathcal K_-$ respectively. For $z$ in the label
+space of $\mathcal R_+$ use the following basis of operators
+from the small incoming space to the small outgoing space,
+\[
+       |\alpha,+\rangle\langle\beta,-|\otimes W_z I_0 .
+\]
+The kept matrix units are orthonormal for ordinary trace. On maps
+from $\mathcal R_-$ to $\mathcal R_+$ the operators $W_z I_0$ are
+orthonormal for the inner product
+$(A,B)\mapsto 7^{-(w-w_1)/2}\Tr(A^\dagger B)$, by Weyl orthogonality
+and unitarity of $I_0$. Thus the displayed tensor products are
+orthonormal for ordinary trace divided by $7^{(w-w_1)/2}$.
+Their count is $7^{w_1}7^{w-w_1}=7^w$, the full dimension of the
+operator space because both small Hilbert spaces have dimension
+$7^{w/2}$.
+
+The $(\alpha,\beta)$ block and its coefficients in the Weyl basis
+are explicitly
+\[
+ \begin{aligned}
+   B^{ij}_{\alpha\beta}
+      &=(\langle\alpha,+|\otimes I_{\mathcal R_+})
+                    A_{ij}(|\beta,-\rangle\otimes I_{\mathcal R_-}),\\
+   c_{ij\alpha\beta z}
+      &=7^{-(w-w_1)/2}\Tr_{\mathcal R_+}
+                    (W_z^\dagger B^{ij}_{\alpha\beta} I_0^\dagger).
+ \end{aligned}
+\]
+The block has norm at most one by insertion and contraction of
+unit vectors. Its product with the two unitaries in the trace is
+a contraction, and its trace is bounded in modulus by
+$\dim\mathcal R_+=7^{(w-w_1)/2}$. Hence $|c_{ij\alpha\beta z}|\le1$.
+Expanding $A_{ij}$ and grouping the two kept and the two
+complementary factors now gives the node formula
+\[
+ \sum_{i,j,\alpha,\beta,z} c_{ij\alpha\beta z}
+  \big(|u_i\rangle\otimes|\alpha,+\rangle\big)
+  \big(\langle v_j|\otimes\langle\beta,-|\big)
+       \ \otimes\ (W_z\otimes I_{\mathcal D})\mathcal I .
+\]
+Here the Weyl on the outgoing complement has zero label on the
+common complementary part. Each ket and each bra has norm at
+most one. All the sums remain valid for a one-dimensional factor
+using its single basis vector or its zero Weyl label.
+
+\anote{Cost of a product}
+For one node the number of terms and the sum of their coefficient
+moduli are each bounded by
+\[
+          7^{2p_0}7^{w_1}7^{w-w_1}
+             =7^{w_1+r_\Sigma+w}\le 7^{2w}\le7^{J_a}.
+\]
+Every term is a contraction after separating its scalar coefficient.
+When the next node uses a different cut, its incoming coordinates
+are obtained by a unitary change from the previous outgoing
+coordinates. These changes cancel against the coordinate maps in
+the node identities when returning to physical coordinates. They
+cost no terms or scalar factors. Distributing a product over the
+node sums multiplies the term counts. The sum of the moduli of
+the products of coefficients is the product of the respective
+sums of moduli, before any terms are combined. Thus each bound
+for at most $L$ nodes is $7^{LJ_a}$, with
+\[
+                  \frac{LJ_a}{K}=\frac{3Lh(a)}{k}\longrightarrow0 .
+\]
+In particular for a sum of products the previous count plus
+coefficient sum increases by at most the factor $7^{LJ_a}$.
+All identities above are exact. A complementary Weyl conjugates
+a displacement by a scalar character, so it changes only the
+character of a stabilizer. A change of symplectic coordinates
+sends a Weyl to a Weyl up to phase, and a Weyl in an orthogonal
+sum is a tensor product on its summands.
 
 \subsection{The last transition of a product}
 
-At either end of an edge the active space for the \emph{complementary} leg consists of $Z_V$ on $B$ and a space $D_A$ of dimension $\sum s$ on $A$, from the complementary halves above. The other three active legs have the same dimension. The four unchanged types in~\eqref{e:wires} give exactly the four spectator factors. On active spaces the comparison of coordinates is a Clifford operator with all four blocks invertible. Indeed, between two nondegenerate halves, a projection of the second onto the first is invertible by nonsingularity of the cross pairing, and onto its orthogonal complement by transversality. The same statements hold for the other two projections by taking orthogonal complements. We use here the usual implementation of a symplectic basis change by a unitary. One may take a common eigenbasis for the second half of a symplectic basis and use translations from the first half to fix all phases.
+For an edge put $s_A=\sum_{j=1}^n s_j$, with $s_j$ the number $s$
+at the $j$th $A$ site. The active label space of each of the four
+legs has dimension $N+s_A$. Indeed on $B$ the entire site is active
+and each leg gets a half of dimension $m$. On $A$ each leg gets
+a half of dimension $s_j$ in the residual $2s_j$-space. In particular
+the active part of the final complement is
+\[
+                    X=Z_V\oplus D_A,\qquad \dim D_A=s_A ,
+\]
+where $D_A$ is the sum of the active complementary halves on $A$.
+The active Hilbert dimension of each leg is $7^{(N+s_A)/2}$.
+The four summands of~\eqref{e:wires} pass unchanged, each between
+one of the two factors at one end and one at the other. Their total
+label dimension at site $j$ is $2(m-s_j)$, so the product of the
+four spectator Hilbert dimensions over the edge is $7^{N-s_A}$.
 
-For arrays $V,U$ at the final and penultimate $B$ cuts, let $M_{VU}$ mean the direct sum in~\eqref{e:angles}. Define $M_A$ the same way on the active $A$ halves at the final cut. We will use the following assertion at either scale.
+Let $U,V$ denote the penultimate and final $B$ arrays. On the
+active portion let $Y$ be the final kept space and $T$ the
+penultimate kept space. The active ambient space is
+$X\oplus Y=T\oplus T^\perp$, with $X=Y^\perp$ there.
+The spaces $T,Y$ are complementary with nonsingular cross pairing
+by the splitting on $A$ and Proposition~\ref{t:forms}(a) on $B$.
+The unitary expressing the final splitting in the penultimate
+coordinates pulls labels in $T\oplus T^\perp$ back to their
+components in $X\oplus Y$. It is Clifford on the active factors,
+since the coordinate change identifies the same physical symplectic
+space in two symplectic bases. One may implement this identification
+by the Weyl algebra isomorphism in Section~\ref{s:weyl}.
+The blocks of~\eqref{e:clifford} in this order are
+\[
+        A=P_X|_T,\qquad B=P_X|_{T^\perp},\qquad
+        C=P_Y|_T,\qquad D'=P_Y|_{T^\perp}.
+\]
+They have equal domain and range dimensions. The kernel of $A$
+is $T\cap Y=0$. The kernels of $B$ and $C$ are respectively
+$T^\perp\cap Y$ and $Y^\perp\cap T$, both zero by the cross pairing.
+The kernel of $D'$ is $(T+Y)^\perp=0$. This proves all four
+invertibilities. The inverse change uses the alternating adjoints
+of these blocks, as in Section~\ref{s:clifford}.
+
+Write $M_{VU}$ for the direct sum of~\eqref{e:angles} over $B$,
+with $V$ the reference half. On $A$ write $M_A$ for the corresponding
+sum in the active summands with the final kept halves as reference.
+All these maps act on the complementary halves of the reference
+cut. We will use the following estimate at both scales.
 
 \begin{lemma}\label{t:lastedge}
-Suppose $\psi$ is approximated in norm to $o(1)$ by a sum of products of the above rank-one factors applied to subunit inputs, with bounded path lengths of at least one edge, and common final $B$ edge $U$ to $V$. Suppose their number and sum of coefficient moduli are $7^{o(s_0)}$. Then
+Fix $s_0=N$ or $K$. Suppose $\psi$ has a norm approximation with
+error at most $e_{\rm in}$ by a sum of products of the rank-one
+factors above applied to subunit inputs. Suppose each path has
+between two and $L$ nodes and a common final $B$ edge $U$ to $V$.
+Let the count plus the sum of coefficient moduli be at most $7^b$,
+where $b\ge0$. Assume $b/s_0\to0$ and $e_{\rm in}\to0$ as $a$
+tends to infinity through even integers, allowing $n$ to vary
+arbitrarily. Put
+\[
+ \begin{aligned}
+ b'&=b+LJ_a,& T_{23}&=\mathcal D_{s_0}(b'),\\
+ b_{23}&=b'+2(A_*+1)T_{23},&
+ e_{23}&=e_{\rm in}+2\cdot7^{b'-T_{23}} .
+ \end{aligned}
+\]
+Then
 \begin{equation}\label{e:packets}
-                  \psi=\sum_\alpha b_\alpha\,\xi_\alpha+o_{\rm norm}(1),
-       \qquad \#\{\alpha\}+\sum_\alpha |b_\alpha|\le 7^{o(s_0)} ,
+ \left\|\psi-\sum_\alpha b_\alpha\,\xi_\alpha\right\|\le e_{23},
+       \qquad \#\{\alpha\}+\sum_\alpha |b_\alpha|\le 7^{b_{23}} .
 \end{equation}
-where each $\xi_\alpha$ is a unit vector factoring as a stabilizer on $Z_V\oplus D_A$ times a vector on the other factors. The space $D_A$ may vary. If $L$ is the Lagrangian of this stabilizer and $R=L\cap Z_V$, then
+Each $\xi_\alpha$ is a unit vector factoring as a stabilizer on
+$Z_V\oplus D_A$ times a unit vector on the other factors, where
+$D_A$ may vary with $\alpha$. For its Lagrangian $\calL$, put
+$R=\calL\cap Z_V$ and $r=\dim R$. Then
 \begin{equation}\label{e:leakB}
-  \dim(R+M_{VU} R)-\dim R=o(s_0),\qquad
-             \rho_{Z_V}(\xi_\alpha)=7^{r-d}\Pi_R,\quad r=\dim R .
+  \dim(R+M_{VU} R)-\dim R\le A_*T_{23},\qquad
+             \rho_{Z_V}(\xi_\alpha)=7^{r-d}\Pi_R .
 \end{equation}
-Here $\Pi_R$ selects fixed characters on the isotropic space $R$ and has rank $7^{d-r}$. In particular the density on all of $B$ is $7^{r-d}\Pi_R\otimes\sigma_\alpha$ for some state on the kept $B$ factor.
+Here $\Pi_R$ selects the restricted character on the isotropic space
+$R$ and has rank $7^{d-r}$. The density on all of $B$ is
+$7^{r-d}\Pi_R\otimes\sigma_\alpha$ for a state $\sigma_\alpha$ on the
+kept $B$ factor. The bounds satisfy $b_{23}/s_0\to0$,
+$A_*T_{23}/s_0\to0$ and $e_{23}\to0$, uniformly whenever the
+input bounds are uniform.
 \end{lemma}
 \begin{proof}
-Make the changes of cut just described. Fix a resulting term and test the vector on the final complement immediately before the final complementary Weyl, absorbing any identification in the test. All earlier factors give a subunit vector on the penultimate complement after contraction with the penultimate bra. The scalar is the conjugate of a four-vector scalar from Section~\ref{s:spectator}, with legs ordered as
-\[
-  \text{final complement},\quad \text{final kept},\quad
-  \text{penultimate kept},\quad \text{penultimate complement}.
-\]
-In particular the test itself is leg $1$, the final bra supplies the second vector and the penultimate ket the third. If the scalar has modulus at least $7^{-t}$, Lemma~\ref{t:spectator} supplies a stabilizer on active leg $1$ with test projection norm at least $7^{-O(t)}$. The block $A$ in~\eqref{e:clifford} projects the penultimate kept labels to the final complement, since labels on the output coordinates pull back by expressing them in the input splitting. Its inverse is exactly the graph parametrization in~\eqref{e:angles} on the active space. Thus the pulled-back form in~\eqref{e:formpull} is the original form with $I+(M_{VU}\oplus M_A)$ in one argument. On $L$ the identity term pairs to zero and $L^\perp=L$. Consequently the leakage of $L$ under $M_{VU}\oplus M_A$ is $O(t)$. On $R$ this gives the first estimate of~\eqref{e:leakB} with error $O(t)$, since images of $R$ stay on $B$.
+After the exact change at every node the count plus coefficient
+sum is bounded by $7^{b'}$. If the products are already in the
+adjusted coordinates with the prescribed identifications and
+Weyls, the same bound holds without another change. Fix one
+adjusted product and leave its scalar coefficient outside the
+argument.
 
-Choose $t=o(s_0)$ so that the sum of coefficient moduli times $7^{-t}$ tends to zero. Apply~\eqref{e:support} for this test family, including all characters and all directions with this leakage bound. The final kept ket and complementary Weyl preserve the assertion, normalizing terms and absorbing scalars as needed. The same argument applies to each product independently. This gives~\eqref{e:packets}. The marginal formula follows by tracing out $D_A$ in the Weyl expansion of a stabilizer, which leaves precisely the terms on $R$. Since the stabilized factor was pure, the full $B$ marginal has the claimed tensor form.
+\anote{Which vector is tested}
+Use the order of the two splittings just described, now including
+the spectators. Let $\mathcal U$ express the ordered final factors
+in the ordered penultimate factors. Its four legs in order are
+\[
+ \begin{array}{ll}
+    1\ \text{final complement},&2\ \text{final kept},\\
+    3\ \text{penultimate kept},&4\ \text{penultimate complement}.
+ \end{array}
+\]
+For the four summands in~\eqref{e:wires} the corresponding pairs
+of legs are $(2,3),(1,3),(2,4),(1,4)$, since the first cut of this
+edge is penultimate. They give exactly the identity contractions of
+Section~\ref{s:spectator}, after matching bases. Coordinates can be
+chosen for each incident edge separately because the node maps
+already include their complementary identifications.
+
+After the penultimate node the vector has the form $p\otimes q$
+on legs $3,4$, where $p$ is the penultimate kept ket. The vector
+$q$ results from contraction with the penultimate bra followed
+by the complementary identification and Weyl there. All earlier
+maps are contractions on a subunit input, so $\|q\|\le1$ and
+$\|p\|\le1$. Write $\bra v$ for the final kept bra and $\ket u$
+for the final kept ket. The complementary vector just before the
+final complementary Weyl is
+\[
+               x=(I\otimes\bra v)\mathcal U^\dagger(p\otimes q).
+\]
+It is subunit. For any unit vector $y$ on the final complement,
+\[
+               \langle y,x\rangle
+                =\overline{\langle p\otimes q,\mathcal U(y\otimes v)\rangle}.
+\]
+Thus a large test on $x$ places $y$ on \emph{input leg 1} of the
+spectator inverse, with the active label change exactly the one
+computed above.
+
+\anote{Rank of the pulled-back form}
+Put $t=T_{23}$ for this application. If
+$|\langle y,x\rangle|\ge7^{-t}$, Lemma~\ref{t:spectator} gives a
+unit stabilizer $\gamma$ on $X$ of direction $\calL$, with
+\[
+             \|(\proj\gamma\otimes I)y\|^2\ge7^{-A_*t}.
+\]
+The identity here acts on the spectators of leg $1$. The rank of
+the form $(x_1,x_2)\mapsto [A^{-1}x_1,A^{-1}x_2]_T$ on
+$\calL\times\calL$ is at most $A_*t$.
+
+In coordinates ordered as $Y\oplus X$, the map
+$A^{-1}:X\to T$ is $z\mapsto(Fz,z)$ with $F=CA^{-1}$. The two
+terms belong to orthogonal summands. Thus the matrix of the
+pulled-back form is
+\[
+              J_X+F^\top J_Y F=J_X(I+M),\qquad
+              M=M_{VU}\oplus M_A .
+\]
+Indeed $F$ acts separately on all active sites, and
+$J_X^{-1}F^\top J_Y F$ on each site is the matrix in~\eqref{e:angles}.
+The simultaneous reversal of the two forms on $B$ leaves this
+matrix unchanged. On $\calL$ the identity contribution vanishes
+by isotropy. The kernel in the second variable of the remaining
+form consists of $z\in\calL$ with $Mz\in\calL^\perp=\calL$.
+Consequently the rank is that of the map $z\mapsto Mz\bmod\calL$
+on $\calL$, giving
+\[
+                      \dim(\calL+M\calL)-\dim\calL\le A_*t .
+\]
+Restricted to $R=\calL\cap Z_V$, the kernel consists of the elements
+of $R$ carried into $R$ by $M_{VU}$, since $M$ preserves $Z_V$.
+The rank of a restriction cannot increase. This proves the leakage
+bound of~\eqref{e:leakB} for the chosen direction.
+
+\anote{Producing a vector expansion}
+For this product take all projections $\proj\gamma\otimes I$ on the
+final complement with all Lagrangians meeting the last leakage
+bound on $\calL$ and all their characters. This is a finite family
+independent of $y$. For every unit test above threshold some such
+projection has norm on $y$ at least $7^{-A_*t/2}\ge 7^{-A_*t}$.
+Use~\eqref{e:support} and its sampling conclusion with exponent
+$A_*t$ for the projection norm. Since $A_*,t$ are positive
+integers, we get a norm approximation of $x$ to error
+$2\cdot7^{-t}$ with at most $7^{2(A_*+1)t}$ unit terms and sum of
+coefficient moduli at most $7^{A_*t}$. Each unit term in the
+range of such a projection is $\gamma$ tensored with a unit vector
+on the spectators of leg $1$, by the rank-one active projection.
+
+The final complementary identification is the identity, and the
+complementary Weyl factors across $X$ and its spectators. It preserves
+the active stabilizer direction since conjugating any active
+displacement by it only changes a phase. Tensor with the final
+kept ket $u$, discarding the term if $u=0$ and otherwise absorbing
+$\|u\|\le1$ in the coefficient. This yields the asserted unit
+vectors and cannot increase the norm error. Let $b_{\rm num}$ be
+the number of adjusted products and $b_{\rm sum}$ the sum of their
+coefficient moduli. The combined count and coefficient sum are at
+most
+\[
+    b_{\rm num}7^{2(A_*+1)t}+b_{\rm sum}7^{A_*t}
+        \le (b_{\rm num}+b_{\rm sum})7^{2(A_*+1)t}
+        \le7^{b_{23}} .
+\]
+The added norm error is at most $2b_{\rm sum}7^{-t}\le2\cdot7^{b'-t}$
+by the triangle inequality. The original approximation error enters
+only once, which gives~\eqref{e:packets}.
+
+\anote{Marginal and scale}
+For the stabilizer of a resulting term put $h_X=(N+s_A)/2$ and
+write $\theta$ for its character. The projector on $X$ is
+$7^{-h_X}\sum_{z\in\calL}\overline{\theta(z)}W_z$.
+Tracing out the active $A$ factor eliminates the terms off $Z_V$
+and contributes $7^{s_A/2}$ on the others. The resulting density is
+\[
+               7^{-d}\sum_{z\in R}\overline{\theta(z)}W_z
+                 =7^{r-d}P_{R,\theta|_R}.
+\]
+The trace of $P_{R,\theta|_R}$ is $7^{d-r}$, as only the identity
+displacement contributes. This is the projection $\Pi_R$ in
+\eqref{e:leakB}. The only $B$ system outside $X$ is the kept
+$B$ factor. The tensor factorization across $X$ gives the asserted
+product marginal on all of $B$.
+
+Finally $b'/s_0\to0$ because $J_a/K\to0$, $s_0\ge K$ and $L$ is
+fixed. The definition of $\mathcal D_{s_0}$ gives $T_{23}/s_0\to0$
+and $(1+b')/T_{23}\to0$, so $T_{23}-b'\to\infty$.
+The displayed estimates for $b_{23},e_{23}$ and the rank now give
+all the stated limits.
 \end{proof}
 
-At scale $N$,~\eqref{e:fixing} and the truncation after~\eqref{e:HSactive} already give the hypotheses for every one of these edges. At scale $K$ we will use longer products ending in the required edge.
+For $s_0=N$ use the expansion following~\eqref{e:HSactive} with
+$b=b_{20}$ and $e_{\rm in}=e_{20}$. A path of two nodes suffices
+for any of the prescribed final edges. At $s_0=K$ the later path
+argument will provide the corresponding input bounds for longer
+products.

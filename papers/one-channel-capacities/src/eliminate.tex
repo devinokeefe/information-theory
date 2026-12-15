@@ -1,76 +1,869 @@
 \section{Classifying words before the fine estimate}\label{s:eliminate}
 
-An excursion $t$ denotes the two steps $c,t,c$, with endpoints shared between successive excursions. The paths we use are
+An excursion $t$ denotes the two steps $c,t,c$, with endpoints shared
+between successive excursions. The paths we use are
 \begin{align}
    &\infty,\ 0,\ t,\qquad
-           t\in\{\infty,0,1,\sigma_E\},                        \label{e:short}\\
+           t\in\{\infty,0,1,\sigma_E\},                         \label{e:short}\\
    &\infty,\ 0,\ \sigma_E,\ 1,\ \infty,\ 0
              \quad\text{with an optional extra step to }\infty . \label{e:long}
 \end{align}
-The entries denote excursions, apart from the optional step. Thus each path starts at $c$, and the short paths end at $c$. The order is that of application.
+The entries denote excursions, apart from the optional step. Thus
+each path starts at $c$, and each short path ends at $c$. The order
+is that of application. There are at most thirteen edges, so we
+may take $L=14$ as the bound on the node count in
+Section~\ref{s:adjacent} and $l_{\max}=L-1$ in
+Section~\ref{s:transport}. In particular the
+estimates concern one path at a time even when $E$ ranges over all
+subsets of $[n]$.
 
 \subsection{Reading a path from the projections}
 
+Order $A$ sites and $B$ sites once in matching species order, possible
+because the multiplicities agree. For $\sigma\in\{A,B\}$ use
+$Z_h^\sigma$ for the complement at a prescribed special label $h$
+and $R^\sigma_{h,t}\colon Z_t^\sigma\to Z_h^\sigma$ for the
+projection in~\eqref{e:angles}. The operators $H^\sigma_{h,t}$ and
+$M^\sigma_{h,t}$ act on $Z_h^\sigma$. Use the same coordinates for
+each species on both sides, reversing the physical form on $B$
+for comparisons. The two copies of a prescribed matrix then have
+the same entries in matching species order. We retain the side
+indices to specify domains and ranges.
+
+In particular $Z_c^\sigma=X_\sigma\oplus Z'_\sigma$ has the
+standard alternating matrix of Proposition~\ref{t:forms}(b).
+Each half has dimension $d$. The pairing identifies $Z'_\sigma$
+with the dual of $X_\sigma$. In these coordinates
+$\mathsf T_\sigma\colon X_\sigma\to Z'_\sigma$ is the direct sum
+of the site matrices of the skew forms,
+$\mathsf K_\sigma,\mathsf S_\sigma\colon Z'_\sigma\to X_\sigma$
+are the corresponding direct sums, and $P_E^\sigma$ projects
+$X_\sigma$ onto its sites in $E$. At a node with label $c$ on
+both sides,~\eqref{e:transport} gives a map from $Z_c^B$ to $Z_c^A$.
+Throughout, rows of a map from $B$ to $A$ are indexed by output
+sites on $A$ and columns by input sites on $B$.
+
 \begin{lemma}\label{t:classify}
-Suppose the conclusions of Proposition~\ref{t:transport} hold on a path~\eqref{e:short} or~\eqref{e:long}. Up to $o(s_0/m)$ sites every $A$ label at every node is a doubled line. On~\eqref{e:long} they are the prescribed labels, with the possible change of $\sigma_E$ to $\sigma_{E'}$ for some set $E'$. Identify all $c$ complements in the prescribed coordinates. On this long path all central maps satisfy
+Suppose the conclusions of Proposition~\ref{t:transport} hold on a
+path~\eqref{e:short} or~\eqref{e:long} with tolerance $\tau$. There
+is an integer $\Omega=o(s_0)$ specified in the proof such that outside
+a common set of at most $\Omega/m$ sites every $A$ label at every
+node is a doubled line. On~\eqref{e:long} they are the prescribed
+labels, allowing $\sigma_E$ on $B$ to become $\sigma_{E'}$ on $A$
+for some set $E'$. Use the prescribed labels to repair the
+exceptional sites. On this long path, in the fixed $c$ coordinates,
+all central maps $F\colon Z_c^B\to Z_c^A$ satisfy
 \begin{equation}\label{e:blockform}
-           F\simi\diag(C,D'),\qquad D'=C^{-\top}
+ \begin{aligned}
+        F&\simi\diag(C,D'),\\
+        C&\colon X_B\longrightarrow X_A,\qquad
+        D'=C^{-\top}\colon Z'_B\longrightarrow Z'_A
+ \end{aligned}
 \end{equation}
-for a single invertible matrix $C$ on $d$ coordinates. It satisfies
-\begin{align}
-   C^\top\mathsf T C&\simi\mathsf T,\qquad
-       C\mathsf K\mathsf T\simi\mathsf K\mathsf T C,\qquad
-                  C\mathsf S\mathsf T\simi\mathsf S\mathsf T C, \label{e:comm3}\\
-   C P_E&\simi P_{E'} C .                                      \label{e:cutconj}
-\end{align}
-At the optional endpoint the map is within rank $o(s_0)$ of
-$R^{-1}\diag(C,D')R$ with $R=R_{c,\infty}$. All references to full fixed labels here allow arbitrary repairs of the exceptional sites at total rank cost $o(s_0)$.
+for a single invertible matrix $C$ of size $d$. Its site blocks
+may mix different sites. Its three comparisons are
+\begin{equation}\label{e:comm3}
+ \begin{aligned}
+       C^\top\mathsf T_A C&\simi\mathsf T_B,\\
+       C\mathsf K_B\mathsf T_B&\simi\mathsf K_A\mathsf T_A C,\\
+       C\mathsf S_B\mathsf T_B&\simi\mathsf S_A\mathsf T_A C .
+ \end{aligned}
+\end{equation}
+The cut comparison is
+\begin{equation}\label{e:cutconj}
+                  C P_E^B\simi P_{E'}^A C .
+\end{equation}
+At the optional endpoint the map is within rank $\Omega$ of
+$R_A^{-1}\diag(C,D')R_B$ where $R_\sigma=R^\sigma_{c,\infty}$.
+The same $\Omega$ bounds all the displayed rank errors and the negative
+logarithm of the terminal projection norm after these repairs.
 \end{lemma}
 
 \begin{proof}
-An intertwining comparison to rank $o(s_0)$ persists for every fixed polynomial by telescoping. An $\infty$ edge on $B$ has $(M-\lambda I)^2=0$ in either orientation. By Proposition~\ref{t:forms}(e) every wrong unordered edge on $A$ contributes $m-o(m)$ to the corresponding squared rank, since squaring at most doubles nullity. Thus apart from $o(s_0/m)$ exceptions the unordered edge is $\{c,\infty\}$. Likewise a $0$ edge gives $\{c,0\}$. The central node shared by these excursions must be $c$, so the ordered labels follow in both directions. This fixes the two initial excursions, the last two of~\eqref{e:long}, and the optional step. For $\sigma_E$ use
+Use $h(a),H_a$ from Section~\ref{s:transport}. In the uniform
+bound $g_{\rm eig}(a)$ of Section~\ref{s:inverse} use
+$v(a)=4h(a)$, covering both adjusted spaces of any one edge.
+Since $g_{\rm eig}(a)/m\to0$, take $a$ large enough that
+$4g_{\rm eig}(a)\le m/2$. Use $c_0>0$ from
+Proposition~\ref{t:forms}(f) for these adjustments. To apply (f) we
+keep the specified centre fixed. This is possible in
+Section~\ref{s:repair} for complementary two-planes with a
+nondegenerate centre. There are then no unchanged factors, the first
+half can be taken to be the whole centre, and only the second half
+requires the injectivity and nondegeneracy completion. When a pair
+is one of the exact special pairs we use both original spaces.
+
+\anote{Counting changes}
+We successively mark sites, replacing their entire $A$ paths by the
+prescribed $B$ paths in the chosen species order. The initial marks
+are the exceptions of Proposition~\ref{t:transport}. At any stage we
+can compare directly with its original completed path using the
+change of comparisons proved there. This includes any fresh choices
+of adjustments and exact special references. If $p$ is the total
+number of marks then the rank error for $R$ is bounded by
+$\tau+mp+50H_a$ and that for $M$ by twice this bound. The terminal
+projection exponent is bounded by $\tau+(mp+4H_a)/2$.
+
+For the five stages use integers $\gamma_j,r_j,\beta_j$ defined by
 \[
-                              (z-\lambda)^2(z-\mu)^2 .
+\begin{split}
+ \gamma_0&=1+\tau+50H_a,\qquad
+ r_j=4\gamma_j,\qquad \beta_j=(1+2L)r_j \quad (0\le j\le4),\\
+ \gamma_1&=\gamma_0+8Lr_0,\qquad
+ \gamma_2=\gamma_1+\lceil11\beta_1/c_0\rceil,\\
+ \gamma_3&=\gamma_2+4r_2,\qquad
+ \gamma_4=\gamma_3+\lceil4r_3/c_0\rceil,\qquad
+ \Omega=40\beta_4 .
+\end{split}
 \]
-The sum of the nullities bounds the nullity of a product. Hence at each step the two types of unordered edges above are the only possible ones outside the exceptions. Starting at $c$ fixes the intermediate label as either $0$ or $\infty$ per site and the return as $c$.
+We show $mp\le\gamma_j$ at the start of each stage $j$. This holds
+initially. It gives the common bound $r_j$ on both edge errors and
+the terminal exponent at that stage. A stage adding no marks also
+respects the next bound. The constants $L,c_0$ are fixed, so
+$\Omega/s_0\to0$ whenever $\tau/s_0\to0$, since $H_a/K\to0$.
 
-If both $A$ ends of an excursion have label $c$, its two central maps agree to rank $o(s_0)$ by~\eqref{e:transport}. Indeed both compare to the same intermediate map via the same invertible projections, allowing the rank cost for identifications. This applies also when the intermediate $A$ and $B$ labels differ. In particular the central map $F$ after the first two excursions intertwines both nilpotents of~\eqref{e:nil} with themselves. Their respective images are the two coordinate halves. Thus the off-diagonal blocks of $F$ have rank $o(s_0)$, since $F$ preserves these images up to that error. By invertibility we may make the upper left block invertible with a rank $o(s_0)$ change, calling the result $C$. Symplecticity gives~\eqref{e:blockform}. The lower nilpotent now yields $D'\mathsf T\simi\mathsf T C$, and the upper yields $C\mathsf K\simi\mathsf K D'$. This gives the first two comparisons in~\eqref{e:comm3}.
+For any ordered edge let $M_A,M_B$ be its two matrices at the
+starting node of the ordered pair and let $F$ be that node's map.
+A polynomial $p_0$ of degree $b$ satisfies
+\[
+      \rank\big(Fp_0(M_B)-p_0(M_A)F\big)\le b r_j.
+\]
+Indeed the difference for a power of degree $u\ge1$ is the sum of
+$M_A^v(FM_B-M_AF)M_B^{u-1-v}$ for $0\le v<u$. All the images for
+degrees up to $b$ lie in the sum of the $b$ spaces
+$M_A^v\im(FM_B-M_AF)$, $0\le v<b$. In particular the two polynomial
+ranks differ by at most $b r_j$, since $F$ is invertible. Also the
+nullity of a product $UV$ is at most the sum of the two nullities,
+because $V$ maps $\ker(UV)$ into $\ker U$ with kernel $\ker V$.
+Iterating this bound covers repeated factors.
 
-On the outward step of excursion $1$,~\eqref{e:third} and preservation of $X$ imply that the lower left block of the combined $A$ operator has rank $o(s_0)$. Proposition~\ref{t:forms}(f) leaves only $1,\infty$ as possible intermediate labels outside the exceptions. For the remaining ambiguity compare the ranks of $(M-\lambda I)^2$ on both sides. Order the sites of $A,B$ by species in the same order, possible because their multiplicities agree. Outside the exceptions every $1$ block on $A$ makes \emph{exactly the same} contribution as the corresponding $B$ block, using the fixed special spaces. Every $\infty$ block instead contributes zero, losing $m-o(m)$ from that site's $B$ contribution. The total rank difference is $o(s_0)$, as is the entire size of all preceding exceptions. Cancel the matching blocks before estimating the loss. Each remaining mismatch costs at least $m/2$ for large $m$, uniformly over the finitely many species. Thus their number $r$ satisfies $rm/2\le o(s_0)$ and hence $r=o(s_0/m)$. No nullity error is charged on the matching blocks.
+\anote{Homogeneous and mixed edges}
+At stage zero use $(z-\lambda)^2$ on every $\infty$ edge and
+$(z-\mu)^2$ on every $0$ edge, in both cases with $c$ at the other
+end. These polynomials vanish on $M_B$ by
+Proposition~\ref{t:forms}(e). Every $A$ site with the wrong unordered
+pair has rank at least $m-2g_{\rm eig}(a)\ge m/2$ for the respective
+polynomial. On each mixed edge use
+\[
+                           (z-\lambda)^2(z-\mu)^2 .
+\]
+It vanishes on every block of $M_B$. For an unordered $A$ pair different from
+both $\{c,\infty\}$ and $\{c,0\}$ the two nullities are bounded by
+$g_{\rm eig}(a)$, so this polynomial has rank at least
+$m-4g_{\rm eig}(a)\ge m/2$ at that site. These are direct sums in
+the edge coordinates, and conjugating into reference coordinates
+preserves their ranks. Thus each tested edge has at most $8r_0/m$
+incorrect sites. Marking their union costs at most $8Lr_0$ after
+multiplication by $m$, giving the bound $\gamma_1$.
 
-In the long path the return from $1$ already ends at $c$ by the subsequent homogeneous excursions. For the short path ending in excursion $1$ we need only a finite list of possible final labels per site. At the preceding centre $F$ intertwines $M_{c,1}$ with itself and hence also $H_{c,1}$. With $R_1=R_{c,1}$, the intermediate map is $R_1^{-1}FR_1$ up to rank $o(s_0)$ and therefore commutes up to this error with $H_{1,c}=R_1^{-1}H_{c,1}R_1$. Consequently it intertwines $M_{1,c}$ with itself. The outward comparison from this intermediate node on the return edge forces the $A$ operator there to agree with $M_{1,c}$ to rank $o(s_0)$. Proposition~\ref{t:forms}(f) shows that only doubled lines are possible as final labels outside the allowed exceptions.
+The node shared by the first $\infty$ and $0$ excursions must be $c$
+at every unmarked site, since it belongs to both unordered pairs.
+Its immediate neighbours are then $\infty$ and $0$, respectively,
+and the outer ends of these excursions are $c$. The same intersection
+at the last two homogeneous excursions of~\eqref{e:long} fixes
+their common centre at $c$. Moving one step to each side gives
+the intermediate labels $\infty,0$, and moving one more step gives
+the two remaining centres at $c$. Hence the optional last edge from
+this final centre ends at $\infty$. A short third homogeneous excursion
+starts at a known $c$, which forces its intermediate label and the
+return to $c$. A mixed excursion also starts at a known $c$.
+Its intermediate value must be $0$ or $\infty$ at each site, and
+either intermediate value permits only $c$ on the return. This yields
+the set $E'$ of sites with the value $0$ in that excursion. At marked
+sites the replacements already have the required order, and we update
+$E'$ there after any later marks. The only excursion still requiring
+analysis is the one through $1$, when present.
 
-For~\eqref{e:long}, comparing on $X$ in~\eqref{e:third} now gives the last comparison in~\eqref{e:comm3}. On the mixed edge at $c$ apply a polynomial equal to $1$ modulo $(z-\mu)^2$ and $0$ modulo $(z-\lambda)^2$, which exists since the scalars differ. It gives exactly the two coordinate projections on $B,A$, so on the first coordinate half this yields~\eqref{e:cutconj}. The optional step has the stated map by the first equation in~\eqref{e:transport}. All replacements of exceptional sites cost $o(s_0)$ since there are a bounded number of nodes.
+\anote{A comparison at the centre}
+Suppose an excursion has $A$ labels $c$ at both ends. Choose the
+same adjustments on its two edges in reverse order, with the same
+reference identifications at their common intermediate node. Keep
+the $c$ centres exact and use the identity as each of their reference
+identifications. This is possible since the intermediate label is
+complementary to $c$. The corresponding projections are
+invertible. Denote the projections from the intermediate complements
+to the central ones on this excursion by $\mathcal R_B,\mathcal R_A$.
+For the two central maps $F_-,F_+$ and the intermediate map $F_t$,
+both $F_-\mathcal R_B$ and $F_+\mathcal R_B$ differ from
+$\mathcal R_A F_t$ by rank at most $r_j$. Thus
+$\rank(F_--F_+)=\rank((F_--F_+)\mathcal R_B)\le2r_j$.
+This comparison works with different intermediate labels on $A$
+and $B$. On any chain of these excursions the central maps differ
+by rank at most $Lr_j$ because every excursion has two edges.
+
+When an excursion through $1$ is present, let $F$ be the map at $c$
+just before it. The chain preceding it includes the first two
+homogeneous excursions. More generally, whenever all central nodes
+are known, take a single $F$ on the chain containing those excursions.
+For any central comparison on the chain we may replace its central
+map by $F$ at an increase of at most $2Lr_j$ in the rank error for
+$M$, since the map occurs twice. The resulting error is at most
+$\beta_j$. In particular, for each of the first two homogeneous
+excursions let $N_\sigma$ be the nilpotent term of~\eqref{e:nil}
+on side $\sigma$. The scalar parts cancel in the comparison, giving
+$\rank(FN_B-N_A F)\le\beta_j$. Write
+\[
+   F=\begin{pmatrix}C_0&U\\ V&D'_0\end{pmatrix}
+              \colon X_B\oplus Z'_B\longrightarrow X_A\oplus Z'_A .
+\]
+For the upper nilpotents the lower right block of the difference
+is $V\mathsf K_B$. For the lower nilpotents the upper left block
+is $-2U\mathsf T_B$. Since both $\mathsf K_B$ and $\mathsf T_B$
+are invertible, we obtain $\rank V,\rank U\le\beta_j$.
+
+Invertibility of $F$ makes $V$ injective on $\ker C_0$, so we can
+replace $C_0$ by an invertible $C\colon X_B\to X_A$ at rank cost
+at most $\beta_j$. Indeed keep $C_0$ on a complement of its kernel
+and map the kernel isomorphically onto a complement of its image.
+For the standard matrices $J_A,J_B$ on $Z_c^A,Z_c^B$ in the
+comparison convention, the upper right block of $F^\top J_A F=J_B$ gives
+$C_0^\top D'_0-V^\top U=I$. Hence
+$C^\top D'_0-I=(C-C_0)^\top D'_0+V^\top U$ has rank at most
+$2\beta_j$. The transpose $C^\top$ goes from $Z'_A$ to $Z'_B$,
+so its inverse $D'=C^{-\top}$ goes from $Z'_B$ to $Z'_A$.
+With $F_*=\diag(C,D')$ we get
+\[
+          \rank(D'_0-D')\le2\beta_j,\qquad
+          \rank(F-F_*)\le5\beta_j .
+\]
+The first bound follows by multiplying $C^\top D'_0-I$ by $D'$
+on the left. The second adds the four block errors.
+Using $F_*$ at each of the above central comparisons now costs at
+most $\beta_j+2\cdot5\beta_j=11\beta_j$ in total rank error.
+
+For the lower nilpotents the lower left block of $F_*N_B-N_A F_*$
+is $-2(D'\mathsf T_B-\mathsf T_A C)$. For the upper nilpotents the
+upper right block is $C\mathsf K_B-\mathsf K_A D'$. Put
+\[
+     E_T=D'\mathsf T_B-\mathsf T_A C,\qquad
+     E_K=C\mathsf K_B-\mathsf K_A D' .
+\]
+Each rank is at most $11\beta_j$. The identities
+\[
+ \begin{split}
+    C^\top\mathsf T_A C-\mathsf T_B &=-C^\top E_T,\\
+    C\mathsf K_B\mathsf T_B-\mathsf K_A\mathsf T_A C
+                                      &=E_K\mathsf T_B+\mathsf K_A E_T
+ \end{split}
+\]
+bound the ranks of these two differences by $11\beta_j$ and
+$22\beta_j$ respectively.
+
+\anote{The excursion through $1$}
+At stage one use the chain up to the preceding centre. On the outward
+edge toward $1$ let $M_A$ be the matrix at that centre with its
+current $A$ neighbour. Since $M^B_{c,1}$ preserves $X_B$ by
+\eqref{e:third}, the lower left block of
+$F_* M^B_{c,1}-M_A F_*$ is $-(M_A)_{21}C$. Its rank is at most
+$11\beta_1$. Since $C$ is invertible, the same bound holds for
+$(M_A)_{21}$. The exact $c$ coordinates express this block as
+a direct sum, so its rank is the sum of the individual site ranks. Each intermediate label other
+than $1,\infty$ costs at least $c_0m$ by
+Proposition~\ref{t:forms}(f). Mark all such sites, at additional
+cost in $mp$ at most $11\beta_1/c_0$, giving $\gamma_2$.
+
+Now at stage two the pairs on this outward edge are exact special
+pairs. Apply the polynomial $(z-\lambda)^2$ at the centre. At
+every $A$ site with neighbour $1$ its rank is exactly the rank of
+the corresponding $B$ block, since the species order matches.
+At every site with neighbour $\infty$ it is zero on $A$, whereas
+the $B$ block with neighbour $1$ has rank at least
+$m-2g_{\rm eig}(a)\ge m/2$. Subtract the two total ranks. The
+matching blocks cancel exactly, so there is no error proportional
+to $n g_{\rm eig}(a)$ in this subtraction. The rank difference is
+at most $2r_2$. Thus at most $4r_2/m$ sites have neighbour $\infty$,
+and marking them gives the bound $\gamma_3$.
+
+On the long path the return already ends at $c$ by the next two
+homogeneous excursions. On a short path ending in the excursion
+through $1$, use stage three with the intermediate $1$ kept exact
+on the return edge as well. Denote the preceding central map by
+$F_c$, the intermediate one by $F_1$, and put
+$R_1^\sigma=R^\sigma_{c,1}$. The outward edge gives
+\[
+ \begin{split}
+   \rank(F_cM^B_{c,1}-M^A_{c,1}F_c)&\le r_3,\\
+   \rank\big(F_1-(R_1^A)^{-1}F_c R_1^B\big)&\le r_3 .
+ \end{split}
+\]
+For the second bound multiply $F_cR_1^B-R_1^A F_1$ by
+$(R_1^A)^{-1}$ on the left. Using $H=I-(I+M)^{-1}$ and the
+inverse identity of Section~\ref{s:transport}, we obtain
+$\rank(F_cH^B_{c,1}-H^A_{c,1}F_c)\le r_3$.
+For each side,
+\[
+    (R_1^\sigma)^{-1}H^\sigma_{c,1}R_1^\sigma
+                  =R^\sigma_{1,c}R^\sigma_{c,1}=H^\sigma_{1,c}.
+\]
+Multiplying the $H$ comparison on the left by $(R_1^A)^{-1}$ and
+on the right by $R_1^B$ therefore gives the bound $r_3$ for
+$(R_1^A)^{-1}F_cR_1^B$ between $H^B_{1,c}$ and $H^A_{1,c}$.
+Replacing this map by $F_1$ in its two occurrences costs at most
+$2r_3$. Passing back by $M=(I-H)^{-1}-I$ gives
+$\rank(F_1M^B_{1,c}-M^A_{1,c}F_1)\le3r_3$.
+
+If $U'$ is the current final $A$ word, the return edge gives
+$\rank(F_1M^B_{1,c}-M^A_{1,U'}F_1)\le r_3$. Subtraction and
+invertibility of $F_1$ show
+$\rank(M^A_{1,U'}-M^A_{1,c})\le4r_3$. Every final label other than a
+doubled line costs at least $c_0m$ by Proposition~\ref{t:forms}(f)
+with this fixed centre. Marking these sites gives $\gamma_4$ and
+finishes the assertion about the short paths.
+
+\anote{The long path in fixed coordinates}
+At stage four every central $A$ label is $c$ and every central
+edge uses exact special spaces. Apply the central comparison to the
+whole chain at this stage, using one $F$ and its $F_*$ for that
+chain. Every central map differs from $F_*$ by rank at most
+$Lr_4+5\beta_4\le6\beta_4$. This proves~\eqref{e:blockform} and
+gives the first two bounds of~\eqref{e:comm3} with the same $C$.
+
+For the neighbour $1$, let $Q_\sigma=M^\sigma_{c,1}|_{X_\sigma}$.
+The upper left block of the comparison gives
+$\rank(CQ_B-Q_A C)\le11\beta_4$. By~\eqref{e:third},
+\[
+ \begin{split}
+  4(CQ_B-Q_A C)
+    &-\frac{C\mathsf K_B\mathsf T_B-\mathsf K_A\mathsf T_A C}{2\lambda}\\
+    &=-\mu(C\mathsf S_B\mathsf T_B-\mathsf S_A\mathsf T_A C).
+ \end{split}
+\]
+The rank on the left is at most $11\beta_4+22\beta_4=33\beta_4$.
+Since $\mu\ne0$ this proves the last comparison in~\eqref{e:comm3}.
+
+For the mixed neighbour set $u=(z-\lambda)/(\mu-\lambda)$ and use
+$p_0(z)=3u^2-2u^3$. It is divisible by $(z-\lambda)^2$, and
+$1-p_0=(1-u)^2(1+2u)$ is divisible by $(z-\mu)^2$. By~\eqref{e:nil}
+$p_0(M^B_{c,\sigma_E})$ projects onto both halves of the sites
+of $E$ on $B$, and $p_0(M^A_{c,\sigma_{E'}})$ projects onto both
+halves of the sites of $E'$ on $A$. The degree-three comparison
+for $F_*$ has rank error at most $33\beta_4$. Restricting to
+$X_B$ and taking the $X_A$ component gives~\eqref{e:cutconj}.
+For the optional endpoint, the preceding central map $F_c$
+obeys $\rank(F_cR_B-R_A F_\infty)\le r_4$. Multiplying on the
+left by $R_A^{-1}$ and replacing $F_c$ by $F_*$ gives
+\[
+      \rank(F_\infty-R_A^{-1}F_*R_B)\le r_4+6\beta_4 .
+\]
+
+These estimates and the terminal exponent at stage four are bounded
+by $\Omega$. The proof used the prescribed labels on the marked
+sites to obtain exact fixed special coordinates. Any other valid
+completion can be compared to this one by the rank and character
+bounds at the end of Section~\ref{s:transport}.
 \end{proof}
 
 
 \subsection{Two uses of the path argument}
 
-Fix any path in~\eqref{e:short} or~\eqref{e:long}. Start with a subunit $\phi$ within $o(1)$ of $\psi$ satisfying~\eqref{e:smoothed} at scale $N$. The full product $T_{V_l}\cdots T_{V_0}$ on $\phi$ approximates $\psi$ in norm to $o(1)$ by contractivity and~\eqref{e:fixing}. Expand first only into words $W_i$ using the pieces $T_{W_i,V_i}$ at the fine threshold. There are at most $7^{4(l+1)K+o(K)}$ tuples, with individual operator norms at most $7^{o(K)}$. Discard tuples whose product on $\phi$ has norm less than $7^{-b_*K}$, with $b_*=10(l+1)$. The total norm cost tends to zero.
+We continue with the fine-threshold operators $T_V$ of
+Section~\ref{s:sharpen}. We first use transport at scale $N$ to
+control the number of tuples of original words in a product of these
+operators. The resulting count allows the spectral argument of
+Section~\ref{s:tracial} at scale $K$. With this finer bound on the
+input marginal, we will use transport at scale $K$ to obtain the
+terminal graph projections.
 
-For any one remaining tuple truncate each of its pieces to singular values at least $7^{-2b_*K}$. By~\eqref{e:HSactive} there are at most $7^{4b_*K+o(K)}$ singular pairs per piece, and the operator norm error of this product is at most $7^{-2b_*K+o(K)}$. Expand those pairs and make the changes of Section~\ref{s:repair}. By the triangle inequality one rank-one product between $\phi$ and a unit test has scalar of modulus $7^{-O(K)}$ or larger. Use Proposition~\ref{t:transport} at scale $N$, since $K=o(N)$. Lemma~\ref{t:classify} shows that outside $o(n)$ sites the entire tuple uses only the finite doubled list. These conclusions are uniform in the surviving tuple and the path.
-
-Consequently the number of surviving tuples is at most
+\anote{Order of choices}
+Fix the number of arms and the one-site data as in
+Section~\ref{s:inverse}. Take any sequence of even $a\to\infty$,
+with $k=a^4$, arbitrary $n\ge1$, allocations and unit inputs $\psi$
+satisfying~\eqref{e:inverse-in}. We allow every choice below to vary
+along this sequence. At an index, $z_K,\alpha_K$ and the operators
+$T_V$ are already determined using the original input $\psi$. We keep
+these operators for both uses of transport. Put
 \[
-                       7^{O(n)+O(k)o(n)}=7^{o(K)} ,
+   \delta_{\rm sel}=\delta_{B,N}+K,\qquad
+   \Phi_a=\{\phi:\|\phi\|\le1,\,
+                     \rho_B(\phi)\le7^{-N+\delta_{\rm sel}}I\}.
 \]
-by choosing exceptional sites and using the original word counts there. Keep the \emph{original} products on these tuples. No term or coefficient selected for the large scalar need occur in the next expansion. Truncate each piece afresh, at $7^{-w}$ with $w=o(K)$ dominating the log count and the log norm bounds by a diverging factor. By telescoping on each tuple and then summing, the error is $o(1)$. By~\eqref{e:HSactive} there are now only $7^{o(K)}$ rank-one products and their coefficient moduli sum to at most $7^{o(K)}$, also after the changes of cut.
+We have $\delta_{\rm sel}/N\to0$ since $K/N=1/(2a)$. Membership
+in $\Phi_a$ suffices for the count. To approximate $\psi$ we will
+also require $\|\phi-\psi\|\le\eta$. First we take the coarse
+approximation of~\eqref{e:smoothed} with $\eta=\eta_{B,N}$.
+The definition of $\Phi_a$ leaves room to take the fine approximation
+later.
 
-\anote{First consequence}
-The short paths end with the edges to $c$ in Proposition~\ref{t:tracial}, and the optional step of a long path gives the other edge. Thus Lemma~\ref{t:lastedge} and Proposition~\ref{t:tracial} give~\eqref{e:smoothed} at scale $K$.
+Let $\mathfrak p=(V_0,\ldots,V_l)$ denote any path of
+\eqref{e:short} or~\eqref{e:long}, with all choices of $E$ and both
+choices of endpoint allowed. We have $l+1\le L=14$. For one path
+and any such approximation $\phi$, contractivity and~\eqref{e:fixing}
+give
+\[
+   \|T_{V_l}\cdots T_{V_0}\phi-\psi\|\le\eta+L\alpha_K.
+\]
+Indeed the whole product costs at most $\eta$ in replacing the
+input by $\psi$, and on $\psi$ each dropped rightmost factor costs
+at most $\alpha_K$. We take this norm estimate before separating
+any terms.
 
-\anote{Second consequence}
-Start again with this finer smoothing on each long path. The whole preceding tuple argument remains applicable. For a rank-one product in the final expansion test its output against an arbitrary unit $y$. At threshold $7^{-t}$, choosing $t=o(K)$ so that $7^{-t}$ times the sum of coefficient moduli tends to zero, Proposition~\ref{t:transport} now applies at scale $K$ whenever the scalar reaches threshold. This gives~\eqref{e:terminal} with the conclusions of Lemma~\ref{t:classify}. At a terminal exceptional site replace $W_l$ by the prescribed special label. This changes $o(K)$ total dimensions. Extend the terminal map to the new complement by a symplectic identification as before. Passing to its graph costs at most $7^{o(K)}$ characters by restriction to the common subspace. In particular we use the exact special terminal spaces on both sides.
+\anote{One threshold for the original words}
+Expand only into products
+\[
+        A_{\mathfrak p,\boldsymbol W}
+           =T_{W_l,V_l}\cdots T_{W_0,V_0},
+          \qquad \boldsymbol W=(W_0,\ldots,W_l).
+\]
+Here $W_i(j)$ is the original column choice at site $j$ of node $i$,
+before the nondegenerate enlargement or any change of cut. By
+Section~\ref{s:coarse} there are at most $7^{Lw_0}$ tuples per path,
+where $w_0=4K+n\le5K$. Even taking the union over paths gives at
+most $(3+3\cdot2^n)7^{Lw_0}$ path and tuple pairs. Indeed the short
+paths have three constant choices and $2^n$ mixed choices, and
+the long paths have two choices for each cut. The log of this last
+bound is at most $1+n+Lw_0$. All expansions and all norm estimates
+for their sums will be for one path at a time.
 
-All these choices have uniform bounds. For every test above threshold there is thus a projection of norm at least $7^{-u}$ on that test, with $u=o(K)$ uniform, into a character space of one of these graphs. Apply~\eqref{e:support} with $7^u$ in place of $7^{Ct}$ and with sample count at least $7^{2(u+t)}$. Summing over products we have proved the following.
+By~\eqref{e:HSactive} each piece $T_{W_i,V_i}$ has ordinary active
+Hilbert--Schmidt norm at most $7^{a_K}$, where
+\[
+                a_K=\lceil (z_K+G_a)/2\rceil,\qquad a_K/K\to0 .
+\]
+This also bounds the operator norm since adjoining the inactive
+identity preserves that norm. Use the common exponent $B_*=10LK$.
+In fact the proof works for any shared integer exponent $B_*$
+with $B_*\ge10LK$ and $B_*/N\to0$, fixed before choosing any path,
+tuple or $\phi$. To count tuples passing a common
+threshold $7^{-b_{\rm cut}}$ where $b_{\rm cut}\ge0$ and
+$b_{\rm cut}/N\to0$, one may take
+$B_*=\max\{10LK,\lceil b_{\rm cut}\rceil\}$ and count the resulting
+superset.
+
+For each $\phi\in\Phi_a$ retain the set
+\[
+ \mathcal W_*(\mathfrak p,\phi)
+   =\{\boldsymbol W:\|A_{\mathfrak p,\boldsymbol W}\phi\|\ge7^{-B_*}\},
+ \qquad
+ \mathcal G_{\mathfrak p}
+   =\bigcup_{\phi\in\Phi_a}\mathcal W_*(\mathfrak p,\phi).
+\]
+Dropping the other tuples for a fixed $\mathfrak p,\phi$ costs
+\[
+ \left\|\sum_{\boldsymbol W\notin\mathcal W_*(\mathfrak p,\phi)}
+                      A_{\mathfrak p,\boldsymbol W}\phi\right\|
+ \le 7^{Lw_0-B_*}\le 7^{-5LK}.
+\]
+This is where we sum over as many as $7^{Lw_0}$ original tuples.
+For the classification we will bound the larger finite set
+$\mathcal G_{\mathfrak p}$, whose elements are tuples of labels.
+The same tuple is counted once however many vectors witness it.
+
+\anote{A witness for any retained tuple}
+Fix a path and $\boldsymbol W\in\mathcal G_{\mathfrak p}$. Choose
+$\phi\in\Phi_a$ witnessing this membership and abbreviate
+$A_{\mathfrak p,\boldsymbol W}$ to $A_{\boldsymbol W}$.
+For any integer cutoff exponent $v\ge1$, truncate
+each active piece of that tuple at singular value $7^{-v}$, meaning
+we keep values at least $7^{-v}$. The number of retained singular
+pairs in a piece is at most $7^{2a_K+2v}$, since each contributes
+at least $7^{-2v}$ to the squared Hilbert--Schmidt norm. Every
+singular coefficient has modulus at most $7^{a_K}$. The truncated
+pieces still have norm at most $7^{a_K}$ and differ from the originals
+in operator norm by at most $7^{-v}$. Replacing one factor at a time
+shows that the truncated product differs in operator norm by at most
+\[
+                          L\,7^{-v+(L-1)a_K}.
+\]
+This estimate allows noncommuting pieces and different active spaces.
+
+First take $v=2B_*$. For all sufficiently large $a$ the last error is
+at most $7^{-B_*}/2$, because $(L-1)a_K+\log(2L)\le B_*$. For a
+retained tuple test its truncated output on $\phi$ against the unit
+vector $A_{\boldsymbol W}\phi/\|A_{\boldsymbol W}\phi\|$. The scalar
+modulus is at least $7^{-B_*}/2$. Expand this truncated product into
+the singular pairs and make the exact changes of
+Section~\ref{s:repair}. In that expansion use $J_a=3n h(a)$ as the
+per-node bound on the log count and the log sum of absolute
+coefficients for a changed rank-one factor. The total count for this
+one tuple is at most $7^{L(2a_K+4B_*+J_a)}$ and the sum of coefficient
+moduli at most $7^{L(3a_K+4B_*+J_a)}$. Indeed at each node one sums
+over its singular pairs, multiplies their coefficient bound by the
+cost of the exact changes, and then multiplies the node bounds.
+For clarity, write $\sum_\nu d_\nu D_\nu$ for this truncated,
+adjusted product, with every scalar coefficient outside $D_\nu$.
+If $y=A_{\boldsymbol W}\phi/\|A_{\boldsymbol W}\phi\|$, then
+\[
+  \frac{7^{-B_*}}2
+     \le\left|\sum_\nu d_\nu\langle y,D_\nu\phi\rangle\right|
+     \le 7^{L(3a_K+4B_*+J_a)}
+                      \max_\nu|\langle y,D_\nu\phi\rangle|.
+\]
+Thus some product $D$ in the sense of Section~\ref{s:transport}
+satisfies
+\[
+  |\langle y,D\phi\rangle|\ge7^{-b_{\rm sel}},\qquad
+  b_{\rm sel}=1+B_*+L(3a_K+4B_*+J_a).
+\]
+This uses only the coefficient sum for the chosen tuple. We have
+$b_{\rm sel}/N\to0$ since $a_K/K,J_a/K\to0$ and $B_*/N\to0$.
+The witnesses $\phi,y,D$ can vary with the tuple. All have the
+same bounds $b_{\rm sel},\delta_{\rm sel}$.
+
+\anote{A common radius from a worst tuple}
+Let $\mathcal L_{\rm dbl}$ denote the eight doubled lines. For the original
+words put
+\[
+   S(\boldsymbol W)=\{j\in[n]: W_i(j)\notin\mathcal L_{\rm dbl}
+                                      \text{ for some }0\le i\le l\}.
+\]
+Its cardinality is the least number of sites on which one must
+change the tuple to have doubled lines at every node. Indeed each
+listed site needs a change, and replacing all its letters by $c$
+suffices. We seek a bound on that number for each tuple, allowing
+the actual sites to vary.
+
+Compute $\tau_{\rm sel}$ from Proposition~\ref{t:transport} with
+$s_0=N$, $l_{\max}=L-1$, $\delta=\delta_{\rm sel}$ and $b=b_{\rm sel}$.
+Use this $\tau_{\rm sel}$ in the five stages of
+Lemma~\ref{t:classify} to compute $\Omega_{\rm sel}$. These choices
+can be made before examining any witnesses. In fact the recursion
+of the proposition starts at
+$1+\lceil b_{\rm sel}+\delta_{\rm sel}\rceil$ and runs to $L-1$
+edges, including when the actual path is shorter. Its remaining
+bounds use only this recursion, $H_a$ and fixed constants.
+The stages of the lemma use only $\tau_{\rm sel},H_a,L,c_0$.
+Since $H_a/K\to0$, both $\tau_{\rm sel}/N$ and
+$\Omega_{\rm sel}/N$ tend to zero. Set
+\[
+ \begin{split}
+  p_{\rm sel}&=\min\{n,\lfloor\Omega_{\rm sel}/m\rfloor\},\\
+  M_a&=\max\Big(\{0\}\cup
+      \{|S(\boldsymbol W)|:\mathfrak p\text{ allowed},\,
+                         \boldsymbol W\in\mathcal G_{\mathfrak p}\}\Big).
+ \end{split}
+\]
+The maximum exists because the paths and label tuples form a finite
+set. Empty families contribute zero. Membership in
+$\mathcal G_{\mathfrak p}$ requires just one witnessing vector.
+
+We claim $M_a\le p_{\rm sel}$ eventually. Otherwise restrict to the
+subsequence where $M_a>p_{\rm sel}$. At each such index choose
+one path and one tuple attaining $M_a$, then choose a witnessing
+$\phi$. Take $y=A_{\boldsymbol W}\phi/\|A_{\boldsymbol W}\phi\|$
+and a term $D_\nu$ maximizing $|\langle y,D_\nu\phi\rangle|$ in
+the expansion at cutoff $2B_*$. Write $D=D_\nu$.
+Along this single sequence
+\[
+   \frac{b_{\rm sel}+\delta_{\rm sel}}{N}\longrightarrow0,\qquad
+   \rho_B(\phi)\le7^{-N+\delta_{\rm sel}}I,\qquad
+   |\langle y,D\phi\rangle|\ge7^{-b_{\rm sel}}.
+\]
+The choices may change at every index, including the cut, the
+length and the singular term. Proposition~\ref{t:transport} applies
+to precisely such a sequence. Its exceptional sites are included
+among the initial marks of Lemma~\ref{t:classify}. That lemma
+includes every subsequent replacement of a word label in the
+marked set as well. At an unmarked site the classified letters
+therefore agree with the original ones, and all are doubled lines.
+It follows that $S(\boldsymbol W)$ is contained in the marked set.
+For all sufficiently large indices of this subsequence we obtain
+$mM_a\le\Omega_{\rm sel}$, contradicting the choice of $M_a$.
+
+This proves the simultaneous bound
+\[
+             \frac{M_a}{n}\le\frac{p_{\rm sel}}n
+                       \le\frac{\Omega_{\rm sel}}{N}\longrightarrow0 .
+\]
+For bounded $n$ eventually $p_{\rm sel}=0$. Only one witness per
+index was used on the subsequence. Thus the argument incurs no sum
+of errors over witnesses. Each tuple keeps its own exceptional set.
+
+\anote{Counting the original labels}
+For a fixed path, first choose a subset of at most $p_{\rm sel}$
+sites. There are at most $2^n$ choices. At each of the other sites
+allow any of the eight doubled lines at each node. At each selected
+site allow any original letter at each node, at most $7^{4k+1}$
+possibilities by Section~\ref{s:coarse}. This covers
+$\mathcal G_{\mathfrak p}$ by taking the selected set to be
+$S(\boldsymbol W)$ for each tuple. Thus for all $\mathfrak p,\phi$,
+\[
+ \begin{split}
+ \#\mathcal W_*(\mathfrak p,\phi)
+   &\le\#\mathcal G_{\mathfrak p}
+   \le \sum_{j=0}^{p_{\rm sel}}\binom nj
+             8^{(l+1)(n-j)}7^{(l+1)(4k+1)j}\\
+   &\le 2^n\,8^{Ln}\,7^{L(4k+1)p_{\rm sel}}\le 7^{L_{\rm sel}},\\
+ L_{\rm sel}&=(1+2L)n+L(4k+1)p_{\rm sel}.
+ \end{split}
+\]
+Indeed $2\le7$ and $8\le7^2$. In particular
+\[
+     \frac{L_{\rm sel}}K
+        =\frac{1+2L}{k}+L(4+1/k)\frac{p_{\rm sel}}n
+                       \longrightarrow0 .
+\]
+Only original tuples index the operator sum. Multiple possible
+witnesses, adjustments and classifications of a tuple introduce
+no additional terms.
+
+\anote{A fresh truncation}
+Fix a path and a vector $\phi\in\Phi_a$ with $\|\phi-\psi\|\le\eta$.
+Return to the original products $A_{\mathfrak p,\boldsymbol W}$
+on $\mathcal W_*(\mathfrak p,\phi)$. The truncations at $2B_*$
+have served only to count the tuples. Put
+\[
+ \begin{split}
+  x_K&=L_{\rm sel}+L(1+3a_K+J_a)+n+H_a,\\
+  w_K&=\mathcal D_K(x_K),\qquad
+  P_K=1+L_{\rm sel}+L(3a_K+2w_K+J_a).
+ \end{split}
+\]
+Every summand in $x_K$ divided by $K$ tends to zero, so
+$w_K/K\to0$, $(1+x_K)/w_K\to0$ and $P_K/K\to0$.
+Apply the product truncation bound at $v=w_K$ to each retained
+tuple. This time the errors enter the vector approximation.
+Their sum after application to $\phi$ is bounded in norm by
+\[
+  \#\mathcal W_*(\mathfrak p,\phi)\, L7^{-w_K+(L-1)a_K}
+                \le L\,7^{L_{\rm sel}-w_K+(L-1)a_K}.
+\]
+The exponent is at most $x_K-w_K\to-\infty$.
+
+Expand the truncated products into rank-one kept maps and make
+the exact changes of cut. For each tuple there are at most
+$7^{2a_K+2w_K}$ singular pairs per node and each coefficient has
+modulus at most $7^{a_K}$. Each node change multiplies
+the bounds on the count and on the coefficient sum by at most
+$7^{J_a}$ each.
+Multiplying along the path and adding over tuples gives
+\[
+  \#\{\nu\}\le7^{L_{\rm sel}+L(2a_K+2w_K+J_a)},\qquad
+  \sum_\nu|c_\nu|\le7^{L_{\rm sel}+L(3a_K+2w_K+J_a)} .
+\]
+The extra unit in $P_K$ covers adding these two bounds. Immediately
+before the changes of cut, the same calculation with the $J_a$
+terms omitted gives $7^{P_K-LJ_a}$ for the combined bound.
+The changes are exact, so the norm error is the same at both
+stages. For the adjusted products $D_\nu$ this proves
+\[
+ \begin{split}
+ \left\|\psi-\sum_\nu c_\nu D_\nu\phi\right\|
+    &\le e_K(\eta),\qquad
+    \#\{\nu\}+\sum_\nu|c_\nu|\le7^{P_K},\\
+ e_K(\eta)&=\eta+L\alpha_K+7^{Lw_0-B_*}
+                       +L\,7^{L_{\rm sel}-w_K+(L-1)a_K}.
+ \end{split}
+\]
+The first two costs concern the complete product, the third the
+discarded tuples and the last the retained ones. Thus $e_K(\eta)\to0$
+whenever $\eta\to0$, with the same bound on both path families.
+
+\anote{First use of the reduced count}
+With $\eta=\eta_{B,N}$ use the expansion before the exact changes
+in Lemma~\ref{t:lastedge}. Take the parameters of that lemma to be
+\[
+ s_0=K,\qquad b=P_K-LJ_a,\qquad e_{\rm in}=e_K(\eta_{B,N}) .
+\]
+Indeed omitting the node changes subtracts $LJ_a$ from our log
+bound. The lemma performs these changes itself, so $b'=P_K$ and
+$T_{23}=\mathcal D_K(P_K)$. Its output parameters for this use are
+\[
+ \begin{split}
+    b_{23}&=P_K+2(A_*+1)T_{23},\qquad \lambda_0=A_*T_{23},\\
+    e_{23}&=e_K(\eta_{B,N})+2\cdot7^{P_K-T_{23}},
+ \end{split}
+\]
+where $\lambda_0$ bounds the leakage. They satisfy
+$(b_{23}+\lambda_0)/K\to0$ and $e_{23}\to0$ since
+$P_K/K\to0$ and $(1+P_K)/T_{23}\to0$.
+The final edges of~\eqref{e:short} have initial label
+$\infty,0,1,\sigma_E$ respectively and terminal label $c$. The
+optional step of~\eqref{e:long} supplies the edge from $c$ to
+$\infty$. The same count and error estimates hold for each of the
+required choices. Hence Proposition~\ref{t:tracial} applies at
+scale $K$. Write $\phi_K$ for its subunit smoothing with
+\[
+        \|\phi_K-\psi\|\le\eta_{B,K},\qquad
+        \rho_B(\phi_K)\le7^{-N+\delta_{B,K}} I,\qquad
+        \eta_{B,K}\to0,\qquad \delta_{B,K}/K\to0 .
+\]
+The order is important. The fine operator threshold was already
+available from the coarse smoothing. The fine vector smoothing has
+just been obtained using the reduced count.
+
+\anote{Second use of the reduced count}
+For every long path carry out the tuple selection and fresh
+truncation with $\phi=\phi_K$ and $\eta=\eta_{B,K}$. This is
+permitted because $\delta_{B,K}\le K\le\delta_{\rm sel}$ for
+sufficiently large $a$. The surviving tuples may change. The bounds
+$P_K,e_K(\eta_{B,K})$ still hold, and now we use the products
+$D_\nu$ after the exact changes. Put
+\[
+            t=\mathcal D_K(P_K+x_K+\delta_{B,K}).
+\]
+Then $t/K\to0$ and $(1+P_K+x_K+\delta_{B,K})/t\to0$.
+
+The exponent $t$ is common to all the long paths, products and
+unit tests. Before choosing any of them, compute $\tau_f$ in
+Proposition~\ref{t:transport} with $s_0=K$, $l_{\max}=L-1$,
+$b=t$ and $\delta=\delta_{B,K}$. Use $\tau_f$ in
+Lemma~\ref{t:classify} to obtain $\Omega_f$. The same fixed
+recursions now give $\tau_f/K,\Omega_f/K\to0$.
+
+For a long path $\mathfrak p$ with cut $E$ and terminal label
+$h=c$ or $h=\infty$, take the family $\mathcal P_{\mathfrak p}$ of
+character projections on the graphs~\eqref{e:terminal} in the
+prescribed terminal coordinates. Allow all characters for a symplectic
+terminal map $F_h$ if some invertible $C$ and some $E'$ satisfy
+\eqref{e:comm3} and~\eqref{e:cutconj} with errors at most $\Omega_f$
+and, writing $F_*=\diag(C,C^{-\top})$ and $R_\sigma=R^\sigma_{c,\infty}$,
+\[
+ \begin{cases}
+  \rank(F_c-F_*)\le\Omega_f &\text{if }h=c,\\
+  \rank(F_\infty-R_A^{-1}F_*R_B)\le\Omega_f &\text{if }h=\infty .
+ \end{cases}
+\]
+Take the identity on the other factors and
+include the zero projection. This family is finite since the
+label field is finite. Its definition uses the path and the
+common bounds, independently of $\nu$ and of the test vector.
+
+For $v_\nu=D_\nu\phi_K$ and any unit $y$ we have the implication
+\[
+ |\langle y,v_\nu\rangle|\ge7^{-t}
+  \quad\Longrightarrow\quad
+ \max_{P\in\mathcal P_{\mathfrak p}}\|Py\|\ge7^{-\Omega_f}.
+\]
+Indeed apply Proposition~\ref{t:transport} to this scalar, and then
+Lemma~\ref{t:classify}. The replacement of word labels affects at most
+$\min\{n,\lfloor\Omega_f/m\rfloor\}$ sites and gives exactly the
+prescribed terminal coordinates. The terminal projection belongs
+to $\mathcal P_{\mathfrak p}$ with the asserted norm bound. To see
+the quantifier over all tests explicitly, suppose the implication
+failed at arbitrarily large indices. Choose one failing path,
+product and unit test at each of those indices. Along the resulting
+subsequence the hypotheses hold with the same $t,\delta_{B,K}$
+and hence the same $\tau_f,\Omega_f$ at each index. The two results
+then give the required projection for all sufficiently large
+indices of that subsequence. Thus the implication holds eventually
+for every path, product and unit test, even though the character
+and the map selected can depend on all three.
+
+Since $v_\nu$ is subunit, homogeneity gives
+\[
+       |\langle y,v_\nu\rangle|
+           \le 7^{-t}\|y\|+7^{\Omega_f}
+                    \max_{P\in\mathcal P_{\mathfrak p}}\|Py\|
+                  \qquad\text{for every }y .
+\]
+For $y\ne0$ the first term covers the case below threshold on
+$y/\|y\|$. At or above threshold the second term is at least $\|y\|$.
+For $y=0$ both sides vanish. The support function argument
+of~\eqref{e:support} therefore puts every $v_\nu$ in
+\[
+  7^{-t}\mathcal B+7^{\Omega_f}
+       \operatorname{conv}\Big(\bigcup_{P\in\mathcal P_{\mathfrak p}}
+                                           \mathcal B_P\Big),
+\]
+where $\mathcal B$ is the closed unit ball and $\mathcal B_P$ its
+intersection with the range of $P$. In fact the right side of the
+preceding inequality is the maximum of
+$\operatorname{Re}\langle y,\cdot\rangle$ over this compact convex
+set, so separation proves membership. Both radii $7^{-t}$ and
+$7^{\Omega_f}$ are uniform. Neither depends on the number of
+projections or on the number of tests.
+
+For one product, sample its convex combination independently
+\[
+                         b_f=7^{2(t+\Omega_f)}
+\]
+times and use its empirical average. Both exponents are integers.
+After scaling by $7^{\Omega_f}$ the expected squared error of the
+average is at most $7^{2\Omega_f}/b_f=7^{-2t}$, since each sampled
+vector is subunit and the centred cross terms have expectation zero.
+One sample list thus approximates $v_\nu$ to within $2\cdot7^{-t}$
+including the initial ball. Omit zero vectors, normalize the others
+and absorb their norms into the coefficients. The count is at most
+$b_f$ and the sum of coefficient moduli at most $7^{\Omega_f}$.
+
+Choose one successful sample list separately for each product.
+There are finitely many products at a fixed index, so these
+existence statements give a list for each without any common
+random choice. Multiplication by $c_\nu$ and summation cost at most
+\[
+  2\cdot 7^{-t}\sum_\nu |c_\nu|\le 2\cdot 7^{P_K-t}
+\]
+in norm. The new count is at most $7^{P_K} b_f$ and the new
+coefficient sum at most $7^{P_K+\Omega_f}$. Thus we may take
+\[
+ \begin{split}
+     L_{\rm pack}&=1+P_K+2(t+\Omega_f),\\
+     \varepsilon_{\rm pack}
+                 &=e_K(\eta_{B,K})+2\cdot7^{P_K-t}.
+ \end{split}
+\]
+The complete vector error $e_K(\eta_{B,K})$ enters once. We have
+$L_{\rm pack}/K\to0$ and $\varepsilon_{\rm pack}\to0$ uniformly
+over cuts and both terminals, since $P_K-t\to-\infty$.
+
 \begin{corollary}\label{t:graphlist}
-For either terminal $h\in\{c,\infty\}$ and every cut $E$, there is an expansion~\eqref{e:packets} at scale $K$. Each normalized packet has a fixed character on the graph~\eqref{e:terminal} of a symplectic map $F_h$ from the $B$ terminal complement to the $A$ terminal complement, using the sign convention of Section~\ref{s:inverse}. For some invertible $C$ associated to this packet, set $D'=C^{-\top}$ and $R=R_{c,\infty}$. Then
+For either terminal $h\in\{c,\infty\}$ and every cut $E$, there is
+an expansion of the form~\eqref{e:packets} at scale $K$ with
+$e_{23},b_{23}$ there replaced by
+$\varepsilon_{\rm pack},L_{\rm pack}$, respectively. Each normalized
+packet has a fixed
+character on the graph~\eqref{e:terminal} of a symplectic map $F_h$
+from the $B$ terminal complement to the $A$ terminal complement,
+in the sign convention of Section~\ref{s:inverse}. For some
+invertible $C\colon X_B\to X_A$ associated to this packet, set
+$D'=C^{-\top}\colon Z'_B\to Z'_A$ and
+$R_\sigma=R^\sigma_{c,\infty}$. Then
 \[
  \begin{array}{ll}
- \operatorname{rank}\big(F_c-\diag(C,D')\big)=o(K) & (h=c),\\[2pt]
- \operatorname{rank}\big(F_\infty-R^{-1}\diag(C,D')R\big)=o(K) & (h=\infty).
+ \rank\big(F_c-\diag(C,D')\big)\le\Omega_f & (h=c),\\[2pt]
+ \rank\big(F_\infty-R_A^{-1}\diag(C,D')R_B\big)\le\Omega_f & (h=\infty).
  \end{array}
 \]
-The literal conjugate at $\infty$ need not be symplectic. The matrix $C$ satisfies~\eqref{e:comm3} and~\eqref{e:cutconj} for some $E'$. The packet's $B$ terminal complement is exactly tracial. Estimates are uniform over $E$.
+The literal conjugate at $\infty$ need not be symplectic. The matrix
+$C$ satisfies~\eqref{e:comm3} and~\eqref{e:cutconj} for some $E'$,
+with all rank errors bounded by $\Omega_f$. The packet's $B$
+terminal complement is exactly tracial. All estimates are uniform
+over $E$.
 \end{corollary}
-Indeed, on a path with the extra step,~\eqref{e:transport} gives $F_cR\simi RF_\infty$ for the preceding central map $F_c$. Applying~\eqref{e:blockform} and multiplying by $R^{-1}$ preserves the rank error. The terminal repairs above also cost rank $o(K)$. For the traciality assertion use the actual symplectic graph. It is maximal isotropic and has trivial intersection with the $B$ labels alone. Consequently every nonidentity Weyl on that complement has zero expectation in the fixed character space.
+
+To verify the traciality assertion, use the actual symplectic
+$F_h$ of the packet. The graph has dimension $N$ in a nondegenerate
+space of dimension $2N$ and is isotropic in the physical form.
+It is therefore Lagrangian there. Its prescribed character fixes a
+rank-one factor on the two terminal complements, even with the
+remaining factors unrestricted. The only graph vector supported
+on the $B$ complement alone is zero by injectivity of $F_h$.
+In the partial trace of the stabilizer projector over the $A$
+complement, all nonidentity Weyls consequently disappear. Trace one
+then gives $7^{-d}I$ on the $B$ terminal complement.
+
+To see why the last rank estimate uses a nearby symplectic map,
+write $F_*=\diag(C,C^{-\top})$ and $H_\sigma=H^\sigma_{c,\infty}$.
+Use the comparison forms on both sides. For
+$x,y\in Z_c^\sigma$ the form pulled back by $R_\sigma^{-1}$ is
+\[
+   [R_\sigma^{-1}x,R_\sigma^{-1}y]_\infty^\sigma
+               =[x,H_\sigma^{-1}y]_c^\sigma .
+\]
+Indeed the alternating adjoint of $R_\sigma$ is
+$R^\sigma_{\infty,c}$, so
+$(R_\sigma^{-1})^\sharp R_\sigma^{-1}
+=(R_\sigma R_\sigma^\sharp)^{-1}=H_\sigma^{-1}$.
+Since $F_*$ carries the form on $Z_c^B$ to the form on $Z_c^A$,
+for $x,y\in Z_c^B$ we have
+\[
+ [F_*x,H_A^{-1}F_* y]_c^A
+                   =[x,F_*^{-1}H_A^{-1}F_*y]_c^B .
+\]
+Thus $R_A^{-1}F_*R_B$ is symplectic exactly when
+$F_*H_B=H_A F_*$, or equivalently
+$F_*M^B_{c,\infty}=M^A_{c,\infty}F_*$ by~\eqref{e:angles}.
+The rank estimates allow this equality to fail.
+
+For example, in matching species order take $C$ diagonal with
+first entry $2$ and all others $1$. It differs from the coordinate
+identification by rank one. The two copies of each site matrix
+have identical entries, so the three defects in~\eqref{e:comm3}
+have rank at most two, and~\eqref{e:cutconj} is exact with $E'=E$.
+Yet the first row of $C\mathsf K_B-\mathsf K_A C^{-\top}$ is nonzero.
+Indeed in columns after the first it is the first row of
+$\mathsf K_B$ there, since $2-1=1$. The diagonal entry of
+$\mathsf K_B$ is zero by skew symmetry and the row is nonzero by
+invertibility. This explains the use of the symplectic $F_\infty$
+in the character and marginal argument.
+

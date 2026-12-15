@@ -1,25 +1,33 @@
 \section{Randomizing two coordinates together}\label{s:switching}
 
-Put $R=\F_q^a\otimes_{\F_q}\F_q^2$ considered over $\Fseven$, so $\dim R=m$. In the two original coordinates $R\oplus R$ of Section~\ref{s:forms} pull the form back by $(P,P)$ with $P$ uniform in $\gl(R)$ over the prime field. This preserves every doubled line as a space. In general we need $h$ copies of $R$ with the \emph{same} $P$ in each, where $h=2$ or $4$. In this section $B$ denotes the current pullback of a fixed alternating form on these $h$ copies.
+Let $R=\F_q^a\otimes_{\F_q}\F_q^2$, viewed as an $m$-space over $\Fseven$ using a fixed basis. In the original coordinates $R\oplus R$ pull the initial form back by $(P,P)$ for a uniform $P\in\gl(R)$ over $\Fseven$. For every $t\in\Fseven$ this sends $(x,tx)$ to $(Px,tPx)$ and sends $(0,x)$ to $(0,Px)$. Thus all doubled spaces are preserved, and the preceding computations apply in the bases transported from the initial space.
 
-Fix subspaces on the left and right in $R^h$. Let $A$ be the matrix of the pairing $B$ between them, keeping fixed bases. Take either an arbitrary such pairing with $h=2$, or an alternating restriction, with both spaces the same, with $h=4$. Let
+We need a probability estimate for tests in which the same $P$ occurs in $h$ coordinates, $h=2$ or $4$. Write $R^h=R\otimes\Fseven^h$ and let $B$ denote the current pullback of any fixed alternating form on $R^h$ by $P$ acting on each copy of $R$. We also use $B$ for its matrix, so $(Bx)(y)=B(y,x)$. The estimate uses the following two types of test.
+\begin{itemize}[leftmargin=*]
+\item For $h=2$, fix arbitrary subspaces $E_L,E_R$ of $R^h$ and form the matrix $A$ of $B$ between them in fixed bases, with the first space on the rows.
+\item For $h=4$, take $E_L=E_R$ and the same basis on each side. Then $A$ is the alternating restriction to this subspace.
+\end{itemize}
+Let
 \[
-              z=\min(\#\text{rows},\#\text{columns})-\rank A.
+                  z=\min(\dim E_L,\dim E_R)-\rank A.
 \]
-The two kernels $K_L,K_R$ have dimensions at least $z$. The following observation on how $z$ varies with $P$ will give simultaneous estimates for all the extension spaces.
+Write $K_L\subset E_L$, $K_R\subset E_R$ for the left and right kernels, regarded as subspaces of $R^h$. Their dimensions are $\dim E_L-\rank A$ and $\dim E_R-\rank A$, both at least $z$. In the alternating test they coincide.
 
 \subsection{Supports of a large kernel}
 
-Suppose $z\ge b$. On either kernel $K$ consider the two lists of coordinate maps
+Suppose $z\ge b>0$. On either kernel $K$ consider the two lists of coordinate maps
 \[
                  X_i x=x_i\in R,\qquad
                        Y_i x=(Bx)_i\in R^*,\qquad 1\le i\le h .
 \]
-Here $Bx$ is the covector $y\mapsto B(y,x)$. If a scalar combination within either list has rank positive but below $b/(10h)$, restrict to its kernel and repeat. At most $2h$ restrictions occur since each adds a linear relation to one list. On the remaining subspace $K'$ of dimension at least $4b/5$ choose minimal coordinate supports $U,V$ satisfying
+If a scalar linear combination within one list has positive rank less than $b/(10h)$ on the current subspace, restrict to its kernel. The space of scalar relations on that list increases in dimension by at least one, while no relation on either list is lost. The two relation spaces have total dimension at most $2h$, so there are at most $2h$ restrictions. We obtain a space $K'$ of dimension at least $b-2h\cdot b/(10h)=4b/5$. Every remaining scalar combination from a single list either vanishes or has rank at least $b/(10h)$.
+
+Use the smallest coordinate supports $U\le\Fseven^h$, $V\le(\Fseven^h)^*$ with
 \[
-                   K'\subset R\otimes U,\qquad BK'\subset R^*\otimes V .
+                   K'\subset R\otimes U,\qquad
+                   BK'\subset R^*\otimes V .
 \]
-Thus $U\le\Fseven^h$, $V\le(\Fseven^h)^*$, and each scalar observation of either list not identically zero has rank at least $b/(10h)$. Use subscripts $L,R$ to indicate the side, choosing identical restrictions in the alternating case.
+Explicitly, $U$ is the span of the vectors $(f(x_i))_i$ over $x\in K'$ and $f\in R^*$, and $V$ is the span of the covectors $((Bx)_i(v))_i$ over $x\in K'$ and $v\in R$. Indeed evaluations on a dual basis extract all coefficients in a basis of the first tensor factor. A functional on the coordinate index that is nonzero on $U$ therefore gives a nonzero combination of the $X_i$, and an index vector evaluated nontrivially by $V$ gives a nonzero combination of the $Y_i$. Use subscripts $L,R$ for the two sides. In the alternating test choose identical restrictions on both sides.
 
 \begin{lemma}[A rank estimate from the two supports]\label{t:rankchange}
 Suppose that except on a set of probability at most $\beta$, for each $P$ with $z\ge b$ the restricted kernels above can be chosen to satisfy
@@ -28,38 +36,106 @@ Suppose that except on a set of probability at most $\beta$, for each $P$ with $
         V_L(U_R)\ne0\qquad&\text{or}\qquad V_R(U_L)\ne0 .
                                                       \label{e:der}
 \end{align}
-If $\log m=o(b)$ and $b\to\infty$, then
+Here $V_L(U_R)\ne0$ means that some member of $V_L$ takes a nonzero value on some member of $U_R$. If $\log m=o(b)$ and $b\to\infty$, then for all sufficiently large $m$,
 \[
-                   \Pr(z\ge2b+2h)\le 7^{-\Omega(b^2)}+O(m)\beta.
+              \Pr(z\ge2b+2h)\le 7^{-b^2/(80h^2)}+80m\beta .
 \]
 \end{lemma}
 
 \begin{proof}
-Sample independent uniform $v\in R,\ f\in R^*,\ t\in\Fseven$. Change $P$ to $P(I+t vf)$ if invertible, leaving it unchanged otherwise. This preserves the uniform law. In fact at fixed $v,f$, sending $t$ to $-t/(1+t f(v))$ permutes the permissible parameters and inverts their changes.
+\anote{A stationary change of basis}
+Sample $v\in R$, $f\in R^*$ and $t\in\Fseven$ independently and uniformly, independently of $P$. Put $T_t=I+t vf$, where $vf$ sends $x$ to $v f(x)$. Replace $P$ by $PT_t$ if $T_t$ is invertible and otherwise leave $P$ unchanged. For each fixed triple this transformation is a permutation of $\gl(R)$, so the uniform distribution is stationary. At most one $t$ is excluded for fixed $v,f$. Indeed $T_t$ has inverse $I-tv f/(1+t f(v))$ when $1+t f(v)\ne0$, and if the denominator vanishes then $v\ne0$ and $T_t v=0$.
 
-For an arbitrary vector $x$ put $C_i(x)=f(x_i)$ and $D_i(x)=(Bx)_i(v)$. On each $K'$ the map $x\mapsto(C(x),D(x))$ surjects onto $U\oplus V$ with failure probability at most $O(7^{-b/(10h)})$ over $v,f$. To see this, a nonzero linear functional on that target uses a nonzero scalar observation from at least one of the lists. Conditional on the other random variable, its vanishing on $K'$ prescribes the corresponding functional on an image of dimension at least $b/(10h)$. Take the union over at most $7^{2h}$ functionals and over both sides. We need no independence between the two surjections.
-
-For a permissible $t$ the difference of pairings factors through the two maps $(C,D)$, on the left transposed, with middle matrix
+Fix $P$ outside the exceptional set with $z\ge b$, and fix witnessing restrictions before choosing $v,f,t$. For $x\in R^h$ define
 \[
-           \begin{pmatrix}t^2 B_v&t I\\ -tI&0\end{pmatrix}
+              C(x)=(f(x_i))_i,\qquad D(x)=((Bx)_i(v))_i.
 \]
-where $B_v$ pairs the copies of $v$ in the $h$ coordinates. This follows by expanding $B$ on the two changed vectors. The middle matrix is invertible for $t\ne0$. When both surjections hold,~\eqref{e:nofall} prevents a rank decrease. Indeed, writing the updated matrix as $A+L_0 R_0$ with inner dimension $2h$, consider
+On $K'$ the map $(C,D)$ takes values in $U\oplus V$. To bound the chance it fails to be onto, fix a nonzero functional on $U\oplus V$ and extend its two components to index coordinates. If the component on $U$ is nonzero, the corresponding combination $X$ of the $X_i$ has rank at least $b/(10h)$. Conditional on $v$, vanishing of the functional on the entire image prescribes $f$ on $\im X$ or is inconsistent. This has probability at most $7^{-b/(10h)}$. If the component on $U$ vanishes, the one on $V$ is nonzero. The corresponding combination $Y$ of the $Y_i$ has rank at least $b/(10h)$. Vanishing requires that every member of $\im Y$ kill $v$, again of probability at most $7^{-b/(10h)}$. Any proper image is killed by some nonzero functional. There are at most $7^{2h}$ functionals on each target, so both surjections hold except with probability at most
 \[
-                    \begin{pmatrix} A&L_0\\-R_0&I\end{pmatrix}.
+                         p=2\cdot 7^{2h-b/(10h)}.
 \]
-Its rank is $2h+\rank(A+L_0 R_0)$. Eliminating the pivots of $A$ instead gives a lower bound of $\rank A$ plus the ranks of $L_0^\top$ and $R_0$ on the respective kernels. The remaining upper left block is zero, so these two ranks add, and the surjections give the required sum.
+The two surjections may be dependent.
 
-In addition,~\eqref{e:der} gives kernel vectors, one on each side, with nonzero first derivative of their pairing at zero. Choose one with pure $C$ observation and the other with pure $D$ observation. In the rectangular case append these to the rows and columns of an invertible minor of full old rank, using adapted bases. The determinant has nonzero linear coefficient. Its degree in $t$ is at most $2h=4$ by multilinearity, since the varied parts of all row vectors lie in one space of dimension at most $h$, and likewise for columns. In the alternating case take a nondegenerate part and append both kernel vectors. Use the Pfaffian of that restriction. Its linear coefficient is the Pfaffian of the nondegenerate part times the derivative pairing up to sign. The Pfaffian of a pairing on a list of vectors is alternating multilinear in that list, by the matching expansion. Its degree is thus at most $h=4$ here. In both cases among seven values of $t$, excluding at most one singular change, a positive fraction give strict rank increase.
+\anote{No loss of rank when both maps are onto}
+Let $B_v$ have $(i,j)$ entry equal to $B$ on the vector with $v$ in coordinate $i$ and the vector with $v$ in coordinate $j$, all other coordinates zero. For a permissible $t$, the change in $B(x,y)$ is
+\begin{align*}
+   &t C(x)^\top D(y)-t D(x)^\top C(y)+t^2 C(x)^\top B_v C(y)\\
+   &\qquad =
+    \begin{pmatrix}C(x)\\D(x)\end{pmatrix}^{\!\top}
+    \underbrace{\begin{pmatrix}t^2B_v&tI\\-tI&0\end{pmatrix}}_{S_t}
+    \begin{pmatrix}C(y)\\D(y)\end{pmatrix}.
+\end{align*}
+The two linear terms arise by changing one argument at a time, with the minus sign from alternation. For $t\ne0$ the bottom row of blocks of $S_t$ kills the first coordinate of any kernel vector, then the top row kills the second. Thus $S_t$ is invertible.
 
-Consequently at a good point with $z\ge b$, an increase of $z$ has probability at most $O(7^{-b/(10h)})$ and a decrease has probability bounded below by a positive constant. All jumps have size at most $2h$. For $s\ge b+2h$, stationarity equates fluxes out of and into $\{z\ge s\}$. All strict decreases from $z=s$ leave this set, and entries start at $z\ge s-2h$. Hence
+Let $D_L,D_R$ be the matrices of the entire map $(C,D)$ on $E_L,E_R$. The new matrix is $A+L_0R_0$ where $L_0=D_L^\top S_t$ and $R_0=D_R$. In particular the rank changes by at most $2h$, whether or not the surjections hold. Consider the augmented matrix
 \[
-           \Pr(z=s)\le C\big(7^{-b/(10h)}\Pr(z\ge s-2h)+\beta\big).
+                        \begin{pmatrix} A&L_0\\-R_0&I\end{pmatrix}.
 \]
-Sum over $s\ge r$ at a cost $O(m)$, since the tested spaces have dimension at most $hm$. The coefficient on the preceding tail is still $7^{-\Omega(b)}$. Iterate from $r=2b+2h$ for $\lfloor b/(2h)\rfloor$ steps. The additive terms are bounded by a geometric series, giving the claim.
+Eliminating the identity block gives rank $2h+\rank(A+L_0R_0)$. Alternatively choose bases on the two spaces so that $A$ has an invertible block of size $\rank A$ and is zero elsewhere, with the remaining rows and columns indexed by $K_L,K_R$. Eliminate that invertible block. The residual matrix has the shape
+\[
+                          \begin{pmatrix}0&L_1\\-R_1&H\end{pmatrix},
+\]
+where $L_1^\top$ and $R_1$ are the restrictions of $L_0^\top$ and $R_0$ to the two kernels in the chosen coordinates. Its rank is at least $\rank L_1+\rank R_1$. The first group of columns spans a space of dimension $\rank R_1$ with zero top coordinates, while the projection of the remaining columns to the top coordinates has rank $\rank L_1$. For $t\ne0$ the surjections on the restricted kernels and invertibility of $S_t$ give
+\[
+          \rank L_1\ge\dim U_L+\dim V_L,\qquad
+          \rank R_1\ge\dim U_R+\dim V_R.
+\]
+Comparing the two eliminations and using~\eqref{e:nofall} yields $\rank(A+L_0R_0)\ge\rank A$. For $t=0$ or an excluded change the matrix stays fixed.
+
+\anote{A strictly increasing minor}
+Continue to assume both surjections. If $V_R(U_L)\ne0$ take $u\in U_L$, $\xi\in V_R$ with $\xi(u)\ne0$. Choose $x\in K'_L$ with $(C,D)(x)=(u,0)$ and $y\in K'_R$ with $(C,D)(y)=(0,\xi)$. The coefficient of $t$ in the changed pairing of $x,y$ is $\xi(u)$. If $V_L(U_R)\ne0$ choose $\xi\in V_L$, $u\in U_R$ with $\xi(u)\ne0$ and lift $(0,\xi)$ on the left and $(u,0)$ on the right. The coefficient is then $-\xi(u)$. In either case we obtain a nonzero coefficient, denoted by $\gamma$. We regard the changed pairing as a polynomial in $t$ even at a value excluded from the actual change of basis.
+
+For $h=2$ choose row and column vectors giving an invertible minor $A_*$ of size $\rank A$, then append $x$ to the row list and $y$ to the column list. The original last row and column vanish because $x,y$ are kernel vectors. In the determinant of the changed pairing the linear coefficient is $\det(A_*)\gamma$, since a term using separate entries in the last row and column requires at least two powers of $t$. Use determinant one for the empty minor. The determinant is multilinear and alternating in each of its two lists of vectors. Under $T_t$ each vector is its old value plus $t$ times a vector in the space of copies of $v$, of dimension at most $h$. A term with more than $h$ changed vectors in either list vanishes by dependence in that list. The degree is at most $2h=4$. A nonzero determinant gives rank at least $\rank A+1$.
+
+For $h=4$ the two vectors are in the same kernel and are independent by their independent images under $(C,D)$. Choose a complement to this kernel in $E_L=E_R$. Its form is nondegenerate since a vector in its radical would pair to zero with both the complement and the kernel. Append $x,y$ to a basis of the complement. We test the Pfaffian on the resulting even list of $\rank A+2$ vectors.
+
+For clarity, on $2d$ vectors the Pfaffian is the sum over partitions into pairs of the product of the pairings, with the sign of the permutation listing the pairs. Write the smaller index first in each pair and order the pairs by their first indices. Reversing a pair changes both the permutation sign and the sign of its pairing, and exchanging whole pairs has even sign. It follows by relabelling that the function is alternating in the list, and each vector occurs once per term, so it is multilinear. Under basis change it multiplies by the determinant, by expanding the new list and dropping repeated vectors. A nondegenerate form has nonzero Pfaffian in a symplectic basis, where only the matching of partners contributes. A degenerate form has zero Pfaffian in a basis beginning with a radical vector. Thus the test detects nonsingularity, with value one by convention on the empty list.
+
+At $t=0$ the last two vectors pair to zero with the entire list. Terms matching them to separate partners carry at least two powers of $t$, and the terms matching them together give linear coefficient $\gamma$ times the old nondegenerate Pfaffian up to sign. This is nonzero. Now there is only one list. The changed parts of its vectors lie in a space of dimension at most $h$, so multilinearity and alternation bound the degree by $h=4$. A nonzero Pfaffian gives rank at least $\rank A+2$.
+
+In either test the nonzero polynomial of degree at most four has at most four roots among the seven choices of $t$. At most one further value is excluded by singularity of $T_t$. Thus at least two choices strictly increase the rank whenever the surjections hold.
+
+\anote{From one change to a probability bound}
+Write $z'$ for the new defect. Every step has $|z'-z|\le2h$. At a fixed nonexceptional $P$ with $z\ge b$, we have for all sufficiently large $b$
+\[
+       \Pr(z'>z\mid P)\le p,\qquad
+       \Pr(z'<z\mid P)\ge (1-p)\frac27\ge\frac17.
+\]
+The last inequality uses $p\le1/2$. Let $F(r)=\Pr(z\ge r)$. At an integer $s\ge b+2h$, stationarity gives
+\[
+            \Pr(z\ge s,\ z'<s)=\Pr(z<s,\ z'\ge s).
+\]
+The left side is at least $(\Pr(z=s)-\beta)/7$ by counting strict decreases from good points with $z=s$. On the right, entries start at $z\ge s-2h\ge b$. The exceptional set costs at most $\beta$, while the other entries require a strict increase of $z$ of conditional probability at most $p$. Therefore
+\[
+                  \Pr(z=s)\le7p F(s-2h)+8\beta .
+\]
+For $r\ge b+2h$ sum over integers $s\ge r$. There are at most $hm+1\le5m$ possible values, giving
+\[
+                   F(r)\le35m p F(r-2h)+40m\beta .
+\]
+As $\log m=o(b)$ and $h\le4$, for all sufficiently large $m$ the coefficient $\rho=35m p$ is at most $7^{-b/(20h)}$ and at most $1/2$. Starting at $r=2b+2h$, apply the recurrence $j=\lfloor b/(2h)\rfloor$ times. Each starting argument in these applications is at least $b+2h$. The last tail is at most one, hence
+\[
+ F(2b+2h)\le \rho^j+40m\beta\sum_{i=0}^{j-1}\rho^i
+             \le7^{-b^2/(80h^2)}+80m\beta ,
+\]
+where $j\ge b/(4h)$ once $b\ge4h$. This proves the lemma.
 \end{proof}
 
-We use a bounded number of applications in succession, with $b$ a sufficiently large fixed multiple of $b_0=\lceil k^{2/3}\rceil$ at each step. This choice satisfies
+\subsection{Tolerances for the applications}
+
+Set
 \[
-                  \sqrt m=o(b_0),\qquad b_0=o(k),\qquad k=o(b_0^2).
+          b_0=\lceil k^{2/3}\rceil,\qquad b_4=10b_0,\qquad
+          e_2=3b_0,\qquad e_4=21b_0 .
 \]
-The number of column spaces is $7^{O(k)}$, since each is specified in a four-dimensional extension space. Even after a union over fixed-length tuples, the tail $7^{-\Omega(b_0^2)}$ remains of this order. We may include failures at preceding steps in $\beta$ and enlarge the fixed multiplier of $b_0$ to dominate all preceding rank tolerances by any needed constant.
+We use $b=b_0$ in the two-coordinate tests and $b=b_4$ in the four-coordinate tests. For $b_0\ge8$ the two thresholds $2b+2h$ are at most $e_2$ and $e_4$, respectively. As $m=2a^5$ and $k=a^4$, the powers of $a$ in $\sqrt m,b_0,k,b_0^2$ are $5/2,8/3,4,16/3$, in increasing order. In particular
+\[
+      \log m=o(b_0),\qquad b_{\rm line}=o(b_0),\qquad
+      e_4=o(k),\qquad k=o(b_0^2).
+\]
+
+The count of $r$-spaces in $\F_q^4$ is at most $(6/5)q^{r(4-r)}$. Indeed the ordered basis count in Section~\ref{s:generic} works with $q$ in place of seven since $\sum_{j\ge1}q^{-j}\le1/6$. Summing over $0\le r\le4$ bounds the number of column choices by $6\cdot7^{4k}$. Thus even a union over all ordered pairs costs at most
+\[
+                            L_a=36\cdot7^{8k}
+\]
+per test type and arm. For any fixed $\eta>0$ and fixed nonnegative integers $i,j$, $m^i L_a^j 7^{-\eta b_0^2}\to0$, as its base-seven logarithm is $-\eta b_0^2+O(k+\log m)$. This also permits the exceptional probability from one application of Lemma~\ref{t:rankchange} to enter the next application as part of $\beta$.

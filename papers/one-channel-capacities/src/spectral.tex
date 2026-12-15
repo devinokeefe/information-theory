@@ -140,5 +140,23 @@ If each $s$ has the same flat rank $e^{a_s}$ on \emph{all} the reference vectors
 even when no ordinary component is present.
 \end{corollary}
 \begin{proof}
-For a rank-$e^z$ test, on $a_s>z+Bb$ the estimate~\eqref{e:smalloutput} for the list vectors makes the projection of their sum $o(1)$ in norm, provided $B>C_0L+4L+1$. Apply~\eqref{e:list} once and integrate as in~\eqref{e:cdf}.
+Set $\eta_{\rm list}=\|\psi-\sum_i u_i\|$, which tends to zero in
+the repetition limit for each fixed $\delta>0$ in~\eqref{e:list}.
+Take $B>C_0L+4L+1$. On $a_s>z+Bb$, for any projection $R_s$ of rank
+at most $e^z$, the triangle inequality and~\eqref{e:smalloutput} give
+\[
+ \|(R_s\otimes I)V_s\psi\|
+ \le\eta_{\rm list}+e^{Lb}e^{(C_0L-B)b/4}
+ \le\eta_{\rm list}+e^{-b/4}.
+\]
+Choose the spectral projector at $e^{-z}$. The distribution function
+of the negative log eigenvalue is at most
+$\Pr_s(a_s\le z+Bb)+(\eta_{\rm list}+e^{-b/4})^2$.
+The bound is uniform in $z$. Integrating its complementary lower
+bound up to the log output dimension $d_{\rm out}$ gives a lower
+bound on mean entropy of
+$\E_s(a_s-Bb)_+-d_{\rm out}(\eta_{\rm list}+e^{-b/4})^2$.
+Here $d_{\rm out}=O(n)$, $a_s\le d_{\rm out}$ and $b\ge\delta n$.
+Thus the last loss divided by $n$ tends to zero. This argument has no
+step using the environment detectors.
 \end{proof}

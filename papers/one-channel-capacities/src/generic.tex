@@ -1,62 +1,317 @@
 \section{Expansion and rigidity in the central coordinates}\label{s:generic}
 
-We prove parts (c) and (d) of Proposition~\ref{t:forms} for the initial family, with probability tending to one. All constants here are numerical. We use that the number of $r$-subspaces of an $l$-space is within an absolute factor of $7^{r(l-r)}$, by the ordered basis formula and the positive product $\prod_{i\ge1}(1-7^{-i})$. Matrices of size $l$ and rank at most $u$ number at most $7^{2lu}$ by factoring through dimension $u$.
+We next prove (c) and (d) of Proposition~\ref{t:forms} with failure probability tending to zero under the initial, unconditioned sampling. We can take $C=100$ and $c_0=1/200$ in these two assertions for all sufficiently large $a$. We use the following counting bounds over $\Fseven$.
+
+The number of ordered independent $r$-tuples in a space of dimension $l\ge r$ is
+\[
+          \prod_{i=0}^{r-1}(7^l-7^i)=7^{lr}\prod_{i=0}^{r-1}(1-7^{i-l}).
+\]
+The last product is between $1-\sum_{j\ge1}7^{-j}=5/6$ and $1$. Dividing by the number of ordered bases in dimension $r$ bounds the number of $r$-spaces above by $(6/5)7^{r(l-r)}$. Also, there are at most $7^{2lu}$ square matrices of size $l$ and rank at most $u$ for an integer $u\ge0$. Each factors as an $l$ by $u$ matrix times a $u$ by $l$ matrix, allowing zero columns and rows.
 
 \subsection{Nearly invariant isotropic subspaces}
 
-Consider an $r$-space $H$ with all three defects of (c) at most $u$. Then $r\le(\ell+u)/2$, since $\dim(H\cap H^{\perp_{\mathsf T}})\ge r-u$. The number of choices for $H$ obeying the form test is at most
+Fix $r\ge\lceil\sqrt\ell\rceil$, $r\le\ell$, and set $u=\lfloor r/100\rfloor$. We bound the probability that some $r$-space $H$ has all three individual defects of (c) at most $u$. The form test requires
 \[
-                          7^{r(\ell-r)-r(r-1)/2+O(\ell(1+u))} .
+      \dim(H\cap H^{\perp_{\mathsf T}})\ge r-u,\qquad 2r\le\ell+u,
 \]
-Indeed choose an isotropic $(r-u)$-space inside it if $u<r$, then extend arbitrarily. In choosing an ordered isotropic basis of size $j$ we have $\ell-i$ free coordinates after $i$ choices by nondegeneracy of $\mathsf T$. Divide by the number of bases, within a constant of $7^{j^2}$. An extension uses at most $\ell u$ further scalar entries.
+since $\dim H^{\perp_{\mathsf T}}=\ell-r$. When the dimension inequality fails there is no such $H$.
 
-For a fixed $H$, the restriction of $\mathsf K$ to $\mathsf T H$ is uniform on a space of dimension $\ell r-r(r+1)/2$. The probability of leakage at most $u$ under $\mathsf K\mathsf T$ is at most
+Put $j=r-u$. An eligible $H$ contains a totally isotropic $j$-space for $\mathsf T$, obtained inside the displayed radical. Count ordered isotropic bases of size $j$. After $i$ independent choices the next vector lies in an orthogonal complement of dimension $\ell-i$. Counting even the choices in the previous span gives an upper bound $\prod_{i=0}^{j-1}7^{\ell-i}$. Divide by at least $(5/6)7^{j^2}$ bases per $j$-space. Extending by $u$ arbitrary vectors covers every eligible $H$. The number to test is at most
 \[
-                7^{-\ell r+r(r+1)/2+r^2+O(\ell u)} .
+  \frac65\,7^{\ell j-j(j-1)/2-j^2+\ell u}
+     \le \frac65\,7^{\ell r-3r^2/2+r/2+3ru}.
 \]
-Choose $u$ vectors supplementing $H$ and allow the restricted map to land anywhere in the enlarged space. The independent estimate for $\mathsf S$ has $r(r-1)/2$ in place of $r(r+1)/2$. Multiplying both and the subspace count gives exponent at most
-\[
-                       -\ell r+3r^2/2+O(\ell(1+u)).
-\]
-For $r\ge\sqrt\ell$ and $u\le c_1 r$ with a sufficiently small absolute $c_1>0$, this is at most $-c_2\ell r$ for large $\ell$ and some $c_2>0$, using $2r\le\ell+u$. The union bound proves (c). Negating the species changes neither the restricted rank nor the two products.
+
+For any one $H$, the possible restrictions of $\mathsf K$ to $\mathsf T H$ form a space of dimension $\ell r-r(r+1)/2$, with uniform law. In a basis beginning with $\mathsf T H$ the first $r$ columns have a skew top square and arbitrary entries below. The symmetric case gives dimension $\ell r-r(r-1)/2$ by the free diagonal. The operators $\mathsf K\mathsf T,\mathsf S\mathsf T$ on $H$ have these restriction counts since $\mathsf T$ is injective.
+
+Leakage at most $u$ means that the image lies in the span of $H$ and at most $u$ extra vectors. Allow $7^{\ell u}$ lists of those vectors and $7^{r(r+u)}$ maps from $H$ into each resulting space. Counting maps even if they fail the transpose constraints gives upper bounds for the two probabilities,
+\begin{align*}
+ \Pr\big(\dim(H+\mathsf K\mathsf T H)-r\le u\big)
+      &\le 7^{\ell u+r(r+u)-\ell r+r(r+1)/2},\\
+ \Pr\big(\dim(H+\mathsf S\mathsf T H)-r\le u\big)
+      &\le 7^{\ell u+r(r+u)-\ell r+r(r-1)/2}.
+\end{align*}
+The events are independent for the fixed $H$. Multiplying these bounds by the count of $H$ gives at most $(6/5)7^E$ where
+\begin{align*}
+ E&=-\ell r+\tfrac32 r^2+\tfrac12r+5ru+2\ell u\\
+  &\le -\tfrac14\ell r+\tfrac12 r+\tfrac{31}{4}\ell u
+     \le -\tfrac18\ell r.
+\end{align*}
+The first inequality uses $2r\le\ell+u$ in the quadratic term and $r\le\ell$ in the remaining error. The second uses $u\le r/100$ and $\ell\ge16$. Summing over $r$ costs at most $(6/5)\ell\,7^{-\ell^{3/2}/8}$ per arm. Outside this event an $H$ of dimension at least $\sqrt\ell$ has sum of defects greater than $\dim H/100$. A smaller $H$ already has dimension less than $\sqrt m$. This proves (c), including the negative species since negating $\mathsf T$ preserves its restricted rank and both products are unchanged.
 
 \subsection{The commutator count within one arm}
 
-For a matrix $C$ write $z$ for the dimension of its matrix centralizer. We allow singular $C$. Suppose the two commutators with $\mathsf K\mathsf T,\mathsf S\mathsf T$ have rank at most $u$. These two independent random matrices are uniform on the complementary spaces of self-adjoint and skew-adjoint maps for $\mathsf T$. The kernels of the two restricted commutator maps have dimensions summing to at most $z$, since their direct sum embeds in the centralizer. Thus for fixed $C$ the joint probability is at most
+Write $F=\mathsf K\mathsf T$ and $G=\mathsf S\mathsf T$ for the two random operators of an arm. For the matrix $C'$ in~\eqref{e:rigid3} use the letter $Y$, allowing singular $Y$. For two species in the same arm with signs $\epsilon_i,\epsilon_j$ the three rank conditions at tolerance $u$ become
+\[
+  \rank(Y^\top\mathsf T Y-\delta\mathsf T)\le u,\qquad
+  \rank(YF-FY)\le u,\qquad \rank(YG-GY)\le u,
+  \qquad \delta=\epsilon_i\epsilon_j .
+\]
+This follows by multiplying the first error by $\epsilon_j$ and using the sign formulas of Section~\ref{s:forms}. For a fixed $Y$ let $z$ be the dimension of its matrix centralizer, the space of all matrices commuting with $Y$.
+
+The alternating adjoint $A\mapsto\mathsf T^{-1}A^\top\mathsf T$ is an involution. Its $+1$ and $-1$ spaces are complementary since the characteristic is odd. The map $\mathsf K\mapsto F$ sends skew matrices injectively into the $+1$ space, as $(\mathsf K\mathsf T)^\top=\mathsf T\mathsf K$. The map $\mathsf S\mapsto G$ sends symmetric matrices injectively into the $-1$ space, as $(\mathsf S\mathsf T)^\top=-\mathsf T\mathsf S$. The source dimensions sum to $\ell^2$, so the images fill the two spaces. Hence $(F,G)$ is uniform on a space of dimension $\ell^2$.
+
+On these two spaces the kernels of $A\mapsto YA-AY$ have direct sum of dimension at most $z$, by adding their elements in the centralizer. Each prescribed pair of commutator values therefore has at most $7^z$ preimages. Allowing all errors of rank at most $u$ on both sides gives
 \begin{equation}\label{e:comprob}
-                                7^{z-\ell^2+4\ell u}.
+        \Pr\big(\max\{\rank(YF-FY),\rank(YG-GY)\}\le u\big)
+                           \le 7^{z-\ell^2+4\ell u}.
 \end{equation}
 
-We count elements in its general linear conjugacy class that in addition satisfy
-\[
-                      \rank(C^\top\mathsf T C-\delta\mathsf T)\le u,
-                                \qquad \delta=1\text{ or }-1 .
-\]
-Indeed for $P^{-1}CP$ the test is equivalent to $\rank(C^\top A C-\delta A)\le u$ where $A=P^{-\top}\mathsf T P^{-1}$.
+\subsection{Counting conjugates that pass the form test}
 
-\anote{Invariant alternating forms}
-The dimension of the solution space to $C^\top A C=\delta A$ on alternating $A$ is at most $z/2+\ell/2$. This dimension can be computed over an algebraic closure since the system is linear. The nilpotent summands pair to zero with everything by iterating. On the invertible part the dimension of all invariant bilinear forms is the intertwiner dimension for $C$ and $\delta C^{-\top}$. For matrices with Jordan column counts $b_{\alpha,j},b'_{\alpha,j}$, meaning numbers of blocks of eigenvalue $\alpha$ of length at least $j$, the intertwiner dimension is
+Fix a general linear conjugacy class with representative $Y$. Conjugation preserves $z$. For $P\in\gl_\ell(\Fseven)$, the form test on $P^{-1}YP$ becomes
 \[
-                                  \sum_{\alpha,j} b_{\alpha,j} b'_{\alpha,j}.
+        \rank(Y^\top A Y-\delta A)\le u,\qquad
+                            A=P^{-\top}\mathsf T P^{-1},
 \]
-Indeed a pair of Jordan blocks contributes zero for different eigenvalues, and the smaller of their sizes for equal eigenvalues by the possible images of a cyclic generator. For the full matrix we have $z=\sum b_{\alpha,j}^2$. On the invertible part inversion and scaling permute the eigenvalues without changing block lengths, so the bilinear dimension is at most $z$ by Cauchy--Schwarz. In the alternating case each pair of distinct blocks has its two opposite rectangular entries determined by one of them, and the diagonal blocks contribute at most the sum of their lengths. This gives the asserted half bound.
+by multiplying the error on the left by $P^{-\top}$ and on the right by $P^{-1}$. We count the possible $A$, then the possible $P$ for each $A$, and finally divide out the repetitions of each conjugate.
 
-Allowing the rank error $u$ gives at most $7^{z/2+\ell/2+2\ell u}$ alternating matrices by counting errors first. For each nonsingular $A$ there are at most $7^{(\ell^2+\ell)/2}$ choices of $P$ by counting symplectic bases. To pass to distinct conjugates divide by the number of invertible members of the centralizer, at least $7^{z-\ell}$. For that estimate restrict the determinant polynomial to $z$ coordinates of the centralizer and reduce by $x_i^7=x_i$. The resulting polynomial is nonzero at the identity, with total degree at most $\ell$ and each individual degree below seven. It is nonzero on at least $7^{z-\ell}$ inputs. Induct on the variables using the leading nonzero coefficient in the last variable. Wherever this coefficient is nonzero, a leading power $j$ leaves at least $7-j\ge7^{1-j}$ choices there.
-
-Therefore the number of qualifying conjugates for one sign is at most
+\anote{The space of exact solutions}
+For any square $Y$ of size $\ell$ and either $\delta=1$ or
+$\delta=-1$, we will prove
 \[
-                          7^{(\ell^2-z)/2+2\ell+2\ell u}.
+ \dim\{A\text{ alternating}\mid Y^\top A Y=\delta A\}
+                  \le \frac z2+\frac\ell2,\qquad
+ z=\dim\{Z: ZY=YZ\}.
 \]
-There are at most $7^{2\ell}$ conjugacy classes, by counting degree lists and monic polynomials for rational canonical forms. Multiplying by~\eqref{e:comprob} and taking the union shows, with probability tending to one, that all matrices meeting the three rank tests for either sign satisfy
+The bound includes singular $Y$ and singular $A$.
+We first count all bilinear forms satisfying the equation and
+then impose alternation.
+
+\anote{Scalar extension and the zero eigenvalue}
+The equations for $Z$ and for an unrestricted matrix $A$ are
+linear systems over $\Fseven$. For the alternating system we
+can use the entries strictly above the diagonal as variables,
+put the negatives of these entries below the diagonal and set
+the diagonal equal to zero. Extending the field to a splitting
+field of the characteristic polynomial of $Y$ preserves the rank
+of each of these three systems. Indeed every vanishing minor
+remains zero and a nonzero minor of maximal order remains nonzero.
+The number of variables is unchanged, so all three solution
+dimensions are preserved.
+
+Use a basis giving the Jordan blocks of $Y$ over this splitting
+field, as described in Section~\ref{s:intro}. Write $S$ for this
+basis change. The matrices $Y,Z$ become $S^{-1}YS,S^{-1}ZS$ and
+the form becomes $S^\top A S$. The two linear systems in these
+coordinates are equivalent to the original ones because
+\[
+ \begin{aligned}
+ (S^{-1}ZS)(S^{-1}YS)-(S^{-1}YS)(S^{-1}ZS)
+                                  &=S^{-1}(ZY-YZ)S,\\
+ (S^{-1}YS)^\top(S^\top A S)(S^{-1}YS)-\delta S^\top A S
+                                  &=S^\top(Y^\top A Y-\delta A)S.
+ \end{aligned}
+\]
+Congruence also preserves alternation. Write the space as a
+direct sum of block spaces $E_i$, with $\dim E_i=d_i$ and
+$Y_i=\alpha_i I+N_i$ on $E_i$, where $N_i$ is one nilpotent
+block. In particular $\sum_i d_i=\ell$.
+
+For the bilinear function $B_A(x,y)=x^\top A y$, iteration of the
+equation gives
+\[
+                B_A(Y^r x,Y^r y)=\delta^r B_A(x,y)
+                                  \qquad(r\ge1).
+\]
+If $x$ belongs to a block with $\alpha_i=0$, take $r=d_i$.
+Since $\delta^r\ne0$ we get $B_A(x,y)=0$ for every $y$, and
+exchanging the arguments gives $B_A(y,x)=0$. Thus the corresponding
+block rows and columns of $A$ are forced to zero. They impose no
+further conditions on the other blocks because $Y$ is block
+diagonal. The zero eigenvalue blocks still enter the computation
+of $z$.
+
+\anote{The dual block}
+For $\alpha_i,\alpha_j\ne0$ regard the rectangular block
+$A_{ij}$ as a map $E_j\to E_i^*$ sending $y$ to the functional
+$x\mapsto x^\top A_{ij}y$ on $E_i$. Its equation is
+\[
+       Y_i^\top A_{ij}Y_j=\delta A_{ij},
+       \qquad\text{equivalently}\qquad
+       A_{ij}Y_j=D_i A_{ij},\quad D_i=\delta Y_i^{-\top}.
+\]
+Thus $D_i$ acts on the dual by sending a functional $f$ to
+$\delta f\circ Y_i^{-1}$. Only the individual invertible block
+is inverted. To determine its Jordan type, observe that
+\[
+ \begin{aligned}
+  D_i-(\delta/\alpha_i)I
+        &=-(\delta/\alpha_i)Y_i^{-\top}N_i^\top,\\
+  (D_i-(\delta/\alpha_i)I)^r
+        &=(-\delta/\alpha_i)^r (Y_i^{-\top})^r(N_i^\top)^r .
+ \end{aligned}
+\]
+The factors commute because $N_i^\top=Y_i^\top-\alpha_i I$.
+The prefactor of $(N_i^\top)^r$ is invertible and transposition
+preserves rank. Therefore the kernel dimension in the second line
+is $\min(r,d_i)$, the number of basis vectors lost on shifting
+$r$ steps in a chain of length $d_i$. The shift at $r=d_i$ is zero
+and the kernel at $r=1$ is one-dimensional. This proves that $D_i$
+has one block of length $d_i$ at $\delta/\alpha_i$. The argument
+works for arbitrarily long blocks in characteristic seven.
+
+\anote{Intertwiners and the column counts}
+Let the target operator $T_i$ be a single block of length $d_i$
+and eigenvalue $\beta_i$. We need both $T_i=Y_i$ and
+$T_i=D_i$ on their respective spaces. Choose a cyclic vector $w$
+for $N_j$ so that $w,N_jw,\ldots,N_j^{d_j-1}w$ is a basis of $E_j$.
+For an intertwiner $L$ the equation $LY_j=T_i L$ forces
+\[
+     L(N_j^r w)=(T_i-\alpha_j I)^r v\quad(0\le r<d_j),\qquad
+     (T_i-\alpha_j I)^{d_j}v=0,\qquad v=Lw .
+\]
+Conversely the first formula defines a linear map on this basis
+for every $v$ satisfying the kernel condition. It intertwines
+$N_j$ and $T_i-\alpha_j I$ on the first $d_j-1$ basis vectors by
+the defining formula, and on the last by the kernel condition.
+Hence its choice is exactly that of $v$ in the specified kernel.
+For $\beta_i\ne\alpha_j$ the shifted target is invertible, being
+a nonzero scalar times the identity plus a nilpotent. For
+$\beta_i=\alpha_j$ the kernel has dimension $\min(d_i,d_j)$.
+This also applies to two zero eigenvalue blocks in the centralizer.
+
+Write $h$ for the dimension of all bilinear solutions. Since $Y$
+is block diagonal, each unrestricted block equation uses only
+that block, and the solution dimensions add. For $ZY=YZ$ the block equation is
+$Z_{ij}Y_j=Y_i Z_{ij}$. For $A$ the dual calculation above gives
+the condition $\alpha_j=\delta/\alpha_i$ for a nonzero block.
+Thus
+\[
+ z=\sum_{i,j:\,\alpha_i=\alpha_j}\min(d_i,d_j),\qquad
+ h=\sum_{i,j:\,\alpha_i\alpha_j=\delta}\min(d_i,d_j).
+\]
+For $t\ge1$ let $b_{\alpha,t}$ count the blocks at $\alpha$ of
+length at least $t$. Use the finite set of all eigenvalues
+together with $\delta/\alpha$ for the nonzero eigenvalues,
+setting absent counts to zero. Since $\min(d_i,d_j)$ counts
+the levels $t$ reached by both blocks, we obtain
+\[
+ \begin{aligned}
+   z&=\sum_{\alpha,t}b_{\alpha,t}^2,
+        &\ell&=\sum_{\alpha,t}b_{\alpha,t},\\
+   h&=\sum_{\alpha\ne0,t} b_{\alpha,t} b_{\delta/\alpha,t}
+        \le\sum_{\alpha\ne0,t} b_{\alpha,t}^2\le z .
+ \end{aligned}
+\]
+For the inequality use $2bc\le b^2+c^2$ on the integer counts
+and the involution $\alpha\mapsto\delta/\alpha$ of the nonzero
+index set. This includes each fixed point of the involution.
+
+\anote{Imposing alternation}
+Let $h_{ij}$ be the unrestricted solution dimension of block
+$A_{ij}$. Transposing its equation gives the equation for
+$A_{ji}$, so $h_{ji}=h_{ij}$. For $i<j$ the choice of $A_{ij}$
+forces $A_{ji}=-A_{ij}^\top$ in an alternating form, and this
+forced block satisfies the transposed equation. The pair therefore
+contributes $h_{ij}$ dimensions in place of $2h_{ij}$.
+For the diagonal blocks we can use their full unrestricted
+dimension as an upper bound. The block calculation gives
+\[
+       h_0=\sum_i h_{ii}=\sum_{i:\,\alpha_i^2=\delta} d_i\le\ell .
+\]
+Combining the off-diagonal and diagonal contributions bounds
+the desired dimension by
+\[
+   \sum_{i<j} h_{ij}+h_0
+       =\frac{h-h_0}{2}+h_0
+       \le\frac{z+\ell}{2}.
+\]
+The division by two here is a count of dimensions. Scalar
+extension preserved the dimension over $\Fseven$, proving the
+claim in the original coordinates.
+
+\anote{Allowing form errors}
+For a prescribed error $E$, if an alternating $A_0$ satisfies
+$Y^\top A_0 Y-\delta A_0=E$, subtracting $A_0$ identifies all
+alternating solutions for this $E$ with the exact solution space.
+Thus there are at most $7^{(z+\ell)/2}$ choices, including when
+the system is inconsistent. The number of possible $E$ of rank
+at most $u$ is at most $7^{2\ell u}$ by the matrix count at the
+start of the section. Multiplication gives at most
+\[
+                      7^{(z+\ell)/2+2\ell u}
+\]
+possible alternating $A$. For any nonsingular such $A$ we have $P^\top A P=\mathsf T$. Choose a fixed symplectic basis for $\mathsf T$. Its images must form a symplectic basis for $A$, and determine $P$. In a space of dimension $2j$ there are at most $7^{2j}$ choices of the first nonzero vector of a symplectic pair, then $7^{2j-1}$ choices of a partner pairing to one. Their plane is nondegenerate and its orthogonal complement has dimension $2j-2$. Iterating gives at most
+\[
+                \prod_{j=1}^{\ell/2}7^{4j-1}=7^{(\ell^2+\ell)/2}
+\]
+choices of $P$. A singular $A$ has no such $P$.
+
+\anote{Multiplicity of each conjugate}
+Two matrices $P_1,P_2$ give the same conjugate exactly when $P_2P_1^{-1}$ commutes with $Y$. Every passing conjugate is therefore counted once per invertible element of the centralizer. We show there are at least $7^{z-\ell}$ such elements, including when $Y$ is singular.
+
+Choose $z$ linear coordinates on the centralizer. The determinant restricted to it is a polynomial of total degree at most $\ell$, nonzero at the identity. Replace each power $x_i^j$ with $j\ge7$ by $x_i^{j-6}$ repeatedly, using $x_i^7=x_i$ on the field. This preserves all evaluations, keeps total degree at most $\ell$, and makes each individual degree at most six.
+
+A nonzero polynomial in $v$ variables with those individual degrees and total degree at most $d$ is nonzero on at least $7^{v-d}$ points. For $v=0$ this follows from the nonzero constant. For $v>0$ take the leading power $j$ in the last variable. Its coefficient is a nonzero polynomial of degree at most $d-j$ in $v-1$ variables. Induction gives at least $7^{v-1-d+j}$ choices with that coefficient nonzero. Each leaves at least $7-j\ge7^{1-j}$ choices of the last variable by the univariate root bound. Multiplication proves the estimate. Taking $v=z,d=\ell$ proves the multiplicity bound.
+
+\anote{Union over conjugacy classes}
+Multiplying the counts of $A$ and $P$ and dividing by this multiplicity gives at most
+\[
+                     7^{(\ell^2-z)/2+2\ell+2\ell u}
+\]
+passing members in the class for a fixed $\delta$. There are at most $7^{2\ell}$ classes. Indeed a rational canonical form is specified by a list of monic invariant factors with positive degrees summing to $\ell$. There are at most $2^{\ell-1}$ ordered degree lists, by choosing breaks between $\ell$ units, and $7^\ell$ lists of monic polynomials for each such list even before divisibility requirements.
+
+Multiply the class bound by~\eqref{e:comprob}. For fixed $u,\delta$ the probability that some matrix passes all three tests but violates
 \begin{equation}\label{e:classrigid}
                                \ell^2-z\le16\ell(u+1)
 \end{equation}
-simultaneously for $0\le u\le\ell$. Indeed the excluded union for fixed $u,\delta$ is bounded by $7^{-8\ell(u+1)+4\ell+6\ell u}$.
+is at most
+\[
+   7^{-8\ell(u+1)+4\ell+6\ell u}=7^{-4\ell-2\ell u}.
+\]
+Indeed the combined exponent for any class is $-(\ell^2-z)/2+2\ell+6\ell u$, and the class count contributes another $2\ell$. Summing over both signs and all integers $0\le u\le\ell$ costs at most $2\cdot7^{-4\ell}/(1-7^{-2\ell})$ per arm.
 
-Since $\sum b_{\alpha,j}=\ell$,~\eqref{e:classrigid} implies that a single eigenvalue has geometric multiplicity at least $\ell-16(u+1)$. When $u+1<\ell/40$ it belongs to the ground field by uniqueness and Frobenius invariance. Thus $C$ is within rank $16(u+1)$ of a scalar $\alpha I$. Necessarily $\alpha^2=\delta$ since $32(u+1)+u<\ell$. This excludes opposite species of the same arm, as $-1$ is nonsquare, and gives the asserted sign and error for the same species.
+\anote{Recovering the scalar and the sign}
+Assume~\eqref{e:classrigid} and $u\le m/200=\ell/100$. For all sufficiently large $\ell$ we have $u+1<\ell/40$. If $b_{\max}$ is the largest Jordan column count, then
+\[
+              \ell^2-16\ell(u+1)\le z\le b_{\max}\ell.
+\]
+Since $b_{\alpha,1}\ge b_{\alpha,t}$ for every $t$, an eigenvalue $\alpha$ has eigenspace dimension at least $\ell-16(u+1)>\ell/2$. There can be only one eigenvalue with eigenspace dimension above $\ell/2$. The Frobenius map permutes the eigenvalues preserving their eigenspace dimensions, as the entries of $Y$ are in $\Fseven$. Thus $\alpha^7=\alpha$, giving $\alpha\in\Fseven$. We have
+\[
+                         \rank(Y-\alpha I)\le16(u+1).
+\]
+The difference $Y^\top\mathsf T Y-\alpha^2\mathsf T$ is
+$(Y-\alpha I)^\top\mathsf T Y+\alpha\mathsf T(Y-\alpha I)$.
+Its rank is at most $32(u+1)$. The form test now implies
+\[
+                     \rank((\alpha^2-\delta)\mathsf T)
+                              \le 32(u+1)+u<\ell .
+\]
+Nonsingularity of $\mathsf T$ forces $\alpha^2=\delta$. The squares in $\Fseven$ are $0,1,2,4$. Thus opposite signs within an arm are impossible, and equal signs require $\alpha=1$ or $-1$. This gives the desired distance to one of the two signed identities.
 
 \subsection{Different arms}
 
-For distinct arms the auxiliary matrices are independent. The form comparison forces nullity at most $u$ for $C$. Correct it to an invertible matrix at rank cost at most $u$, increasing each allowed error to $3u$. There are at most $7^{(\ell^2+\ell)/2+6\ell u}$ such invertible matrices satisfying the relaxed form test, by counting its errors and symplectic bases. Condition on the source arm. Each of the two comparisons with the target now fixes its matrix up to rank $3u$, since the multiplying matrices are invertible. The probability for fixed $C$ is at most $7^{-\ell^2+12\ell u}$ using both comparisons. For $u\le\ell/50$ the product of the two bounds is exponentially small in $\ell^2$. The sign choices make no difference to the estimate.
+Fix an ordered pair of species in different arms. Write $F_i=\mathsf K_i\mathsf T_i$, $G_i=\mathsf S_i\mathsf T_i$ for the source and $F_j,G_j$ for the target, in the sign conventions of Section~\ref{s:forms}. Set $u_*=\lfloor\ell/100\rfloor$. It suffices to rule out a simultaneous solution $Y$ at tolerance $u_*$ since every smaller tolerance is included.
 
-Taking a finite union and decreasing $c_0$ in Proposition~\ref{t:forms} as needed proves (d). Together with the positive probability in Section~\ref{s:forms} and the high probability in Section~\ref{s:pencils} this allows us to \emph{fix} the initial forms from now on.
+If $\rank(Y^\top\mathsf T_jY-\mathsf T_i)\le u_*$, restricting that error to $\ker Y$ gives $-\mathsf T_i$ there, an injection. Hence $\dim\ker Y\le u_*$. Make $Y$ invertible by leaving its action on a complement of $\ker Y$ unchanged and mapping $\ker Y$ isomorphically onto a complement of $\im Y$. The resulting $\widetilde Y$ differs from $Y$ by rank at most $u_*$. Replacing $Y$ by $\widetilde Y$ in the form error changes it by
+\[
+    (\widetilde Y-Y)^\top\mathsf T_j\widetilde Y
+                        +Y^\top\mathsf T_j(\widetilde Y-Y),
+\]
+of rank at most $2u_*$. The change in the $F$ error is
+$(\widetilde Y-Y)F_i-F_j(\widetilde Y-Y)$ and that in the $G$ error is
+$(\widetilde Y-Y)G_i-G_j(\widetilde Y-Y)$. Each has rank at most $2u_*$. We need only exclude invertible solutions at tolerance $3u_*$.
+
+There are at most $7^{6\ell u_*}$ choices of the error in
+$\widetilde Y^\top\mathsf T_j\widetilde Y-\mathsf T_i$.
+For each, the right side of the resulting congruence is fixed. It must be a nonsingular alternating form. Counting the images of its symplectic basis in the form $\mathsf T_j$ gives at most $7^{(\ell^2+\ell)/2}$ invertible solutions. These candidate matrices are determined by the fixed forms and the tolerance.
+
+Condition on the source arm. For any one candidate, the equation
+$\widetilde Y F_i-F_j\widetilde Y=E_F$ determines
+$F_j=(\widetilde Y F_i-E_F)\widetilde Y^{-1}$ from the error. The equation with $G$ determines $G_j=(\widetilde Y G_i-E_G)\widetilde Y^{-1}$. The two errors allow at most $7^{12\ell u_*}$ target pairs. The target law, independent of the source, is uniform on $7^{\ell^2}$ pairs by the complementary adjoint spaces. This count holds for either sign, as changing the sign in one arm leaves its two products unchanged. The union probability is therefore at most
+\[
+        7^{(\ell^2+\ell)/2+6\ell u_*}\,7^{-\ell^2+12\ell u_*}
+             \le 7^{-\ell^2/4}
+\]
+for $\ell\ge8$, using $u_*\le\ell/100$. This excludes different arms after a union over the $4D(D-1)$ ordered choices of distinct arms and signs. Together with the within-arm result this proves (d).
+
+\anote{Fixing the first stage}
+For all $D$ arms the probability of the nonsingularity conditions of Section~\ref{s:forms} is at least $3^{-D}$. From this subtract at most
+\[
+  172D\,7^{32-b_{\rm line}}
+   +\tfrac65 D\ell\,7^{-\ell^{3/2}/8}
+   +\frac{2D\,7^{-4\ell}}{1-7^{-2\ell}}
+   +4D(D-1)7^{-\ell^2/4}.
+\]
+These are the failure bounds for the doubled tests, (c), the within-arm comparisons and the different-arm comparisons. They all tend to zero with $D$ fixed. No independence from the nonsingularity tests is required. For each sufficiently large even $a$, fix any successful set of initial forms. From here on all probabilities concern the common change of coordinates or auxiliary randomness used to analyze it.

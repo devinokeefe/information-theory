@@ -1,27 +1,172 @@
 \section{Comparisons at a fixed centre}\label{s:assembly}
 
-It remains to prove (f) of Proposition~\ref{t:forms}. Keep a fixed doubled centre $V$, either $c$ or $1$. In coordinates on that doubled line and a second doubled line, every complementary expanded plane has the form
+It remains to prove (f) of Proposition~\ref{t:forms} and justify the adjustments in (e) and (f). Fix one arm, its positive initial form, and a doubled centre $V$ of label $c$ or $1$. We use all the initial coordinates by transporting the current space forward by $\widehat P$. In particular $V$ becomes a fixed space with a fixed alternating orthogonal complement $Z_V$. The coordinate choices used in (b)--(d) are transported by this same identification.
+
+\subsection{A random conjugate in the graph map}
+
+Choose a second doubled line distinct from $V$. Let $\iota,\kappa$ be the embeddings of $R$ onto $V$ and the second line using fixed nonzero index vectors. The concatenation of these embeddings gives coordinates on the ambient space since their index vectors are independent. These coordinates are extension-linear before restricting scalars. Every complementary column plane $U$ is therefore of the form
 \[
-                      (Ay,y),\qquad A=I_a\otimes A_0,\qquad
-                                     A_0\in M_2(\F_q).
+   \{\iota(Ay)+\kappa(y):y\in R\},\qquad
+             A=I_a\otimes A_0,\qquad A_0\in M_2(\F_q).
 \]
-The expression for $A$ is over the extension field, but its action is viewed over the prime field. Map forward by the common $P$ into the initial space with its fixed form. The new graph in the two doubled lines is that of $P A P^{-1}$. In the alternating splitting $V\oplus Z_V$ of the initial space the graph map is
+Indeed projection to the second coordinate on the extension plane is an isomorphism since the plane is complementary to the first. Expanding its graph acts by the same map $A_0$ in every row. A doubled line other than $V$ is exactly the case $A=uI$ for $u\in\Fseven$, since the two index vectors form a prime-field basis. Thus for a plane other than a doubled line we have
+\[
+                        \rank(A-uI)\ge ak=m/2
+                       \qquad\text{for every }u\in\Fseven .
+\]
+For each such $u$, $A_0-uI$ has extension rank at least one. Repetition on $a$ rows and restriction of scalars multiply this rank by $ak$.
+
+Mapping the graph forward by $\widehat P$ gives vectors
+$\iota(PAP^{-1}y)+\kappa(y)$ after changing the parameter to $Py$. Let $\pi_V,\pi_Z$ be projection in the fixed splitting $V\oplus Z_V$. The map $\pi_Z\kappa$ is an isomorphism since the second line is complementary to $V=\ker\pi_Z$. Set
+\[
+               G=(\pi_Z\kappa)^{-1},\qquad F=\iota,\qquad
+               L_0=\pi_V\kappa G .
+\]
+Here $G$ maps $Z_V$ onto $R$ and $F$ maps $R$ onto $V$. For a given $z\in Z_V$ the graph parameter must equal $Gz$, so the graph map into $V$ is
 \begin{equation}\label{e:affgraph}
-                      L=L_0+F P A P^{-1} G
+                       L=L_0+F P A P^{-1} G .
 \end{equation}
-with $L_0,F,G$ fixed and $F,G$ invertible. Indeed projection to $Z_V$ kills the centre coordinate and is an isomorphism on the second line. Invert this latter map to give $G$. Projection from the centre to itself is an isomorphism in the chosen coordinates, giving $F$. All coordinates used for (b)--(d) can and will be transported by the same identification with the initial space. For a doubled line $U$ the graph map to $V$ is fixed in these coordinates.
+In particular each doubled line has fixed graph map, since $P(uI)P^{-1}=uI$.
 
-If $U$ is not a doubled line, $\rank(A-uI)\ge m/2$ for every $u\in\Fseven$, since $A_0-uI$ has extension rank at least one. Fix $j=\lfloor m/8\rfloor$ independent vectors $e_i$ in $Z_V$. The vectors $x_i=P^{-1}G e_i$ are a uniform frame. With failure probability $O(7^{2j-m/2})$ the $2j$ vectors $x_i,A x_i$ are independent. Indeed for independent uniform draws a prescribed nonzero linear relation has probability at most $7^{-m/2}$ by the rank bound on at least one coefficient matrix. Conditioning the draws to be a frame costs a bounded factor. Take a union over relations.
-
-Conditional on the $x_i$ and this independence, the vectors $P A x_i$ are uniform extensions of the fixed frame $G e_i$. Their joint probabilities are bounded by a constant times those of independent uniform vectors, since $2j\le m/4$. By~\eqref{e:affgraph} the same domination holds for the vectors $L e_i$. On independent uniform draws in $V$, successive pairings with earlier draws under the fixed nonsingular form $J_V$ are uniform so long as those earlier vectors are independent. Failure of that independence has probability $O(7^{j-m})$. A uniform alternating $j$ by $j$ matrix has rank less than $j/2$ with probability $7^{-\Omega(j^2)}$. Indeed a fixed $r$-space is killed with probability $7^{-rj+r(r+1)/2}$, and one may take $r=\lceil j/2\rceil$ and sum over such spaces. Subtracting any fixed alternating matrix does not change this estimate. We conclude that for any fixed alternating matrix $H$ on the test vectors,
+Use the matrix
 \[
-   \Pr\big(\rank((e_i^\top L^\top J_V L e_l)_{i,l}-H)<j/2\big)
-            \le O(7^{2j-m/2}+7^{j-m})+7^{-\Omega(j^2)} .
+                    \widehat M_{V,U}=J_{Z_V}^{-1}L^\top J_V L
+\]
+on all these graphs. This equals $M_{VU}$ whenever the hypotheses of~\eqref{e:angles} hold. For the other graphs we will first establish the rank comparisons and then make the adjustments.
+
+\subsection{Testing the graph on a fixed list of vectors}
+
+Take a plane other than a doubled line. Let $j=m/8$, an integer since $m=2a^5$ and $a$ is even. In fact $j$ is even. Fix independent $e_1,\ldots,e_j$ in $Z_V$ before drawing $P$. Also fix an arbitrary alternating $j$ by $j$ matrix $H$. We estimate the probability that
+\[
+          \rank\left(\big(e_i^\top L^\top J_V L e_l\big)_{i,l=1}^j-H\right)
+                           <j/2 .
 \]
 
-There are at most $7^{4k}$ choices of $A_0$. Since $m/k\to\infty$ the bound holds outside a common exceptional event of probability tending to zero, for any prescribed choice of the test and $H$ at each plane. At $V=c$ take the test inside $X$ and $H=0$. The restriction of $L^\top J_c L$ there is a restriction of the lower left block of $J_*^{-1}L^\top J_c L$, by the displayed form of $J_*$. At $V=1$ take any such test and subtract the restriction for the doubled line $c$. Multiplication by the fixed invertible $J_{Z_1}^{-1}$ preserves the full rank of the difference. This gives the two lower bounds on the original graphs. For $V=c$ the required remaining doubled lines were treated directly in~\eqref{e:num}.
+\anote{Independence of the two lists}
+Put $x_i=P^{-1}G e_i$. These form a uniform ordered independent list in $R$, by transitivity of $\gl(R)$ on such lists. First draw $x_i$ independently and uniformly in $R$ without conditioning. For a fixed nonzero choice of $2j$ coefficients a dependence of the combined list $(x_i)_i,(Ax_i)_i$ would have the form
+\[
+                      \sum_{i=1}^j (u_i I+v_i A)x_i=0 .
+\]
+Choose an index with $(u_i,v_i)\ne(0,0)$. If $v_i=0$ the coefficient matrix has rank $m$. If $v_i\ne0$ it is $v_i$ times $A-(-u_i/v_i)I$ of rank at least $m/2$. Conditional on all other $x_l$, the probability of the equation is at most $7^{-m/2}$ since the image of a uniform vector is uniform on the range. The union over fewer than $7^{2j}$ choices gives $7^{2j-m/2}$. The chance the first list is independent is at least $5/6$ by the ordered basis count. Conditioning on that independence gives the actual law of $(x_i)_i$, so the probability of any combined dependence is at most
+\[
+                               \tfrac65\,7^{2j-m/2}.
+\]
 
-\anote{Adjustments and simultaneous choice}
-The decomposition in Section~\ref{s:repair} used only (a), now established. For complementary halves, a prescribed nondegenerate first half can be kept exactly in that proof. The complementary graph changes by rank $o(k)$ under an adjustment of $o(k)$ dimensions keeping that centre, since the common part projects injectively to the domain. Hence the last two estimates persist, decreasing $c_0$ if necessary. The special pairs need no adjustment.
+\anote{Conditional law of the graph values}
+Fix a first list for which the combined list is independent. Given those $x_i$, $P$ is uniform among isomorphisms sending $x_i$ to $G e_i$. The images $PAx_i$ are uniform among the lists extending $(G e_i)_i$ to an independent list of length $2j$. Each extension permits the same number of completions to a basis map. For independent uniform draws of $j$ vectors the probability of such an extension is
+\[
+                      \prod_{i=j}^{2j-1}(1-7^{i-m})\ge5/6
+\]
+because $2j\le m$. Thus every event for $(PAx_i)_i$ has probability at most $6/5$ times its probability under those independent draws. By~\eqref{e:affgraph}, $Le_i=L_0 e_i+FPAx_i$. The map $F$ is invertible between the two spaces, and the shifts are prescribed. Hence the same factor $6/5$ applies to the law of $(Le_i)_i$ compared with independent uniform vectors of $V$.
 
-Take the union of the exceptional events over the fixed number of arms, using a common $P$. Negating the form preserves all rank tests with this $P$ and the adapted central coordinates of Section~\ref{s:forms}. The initial positive probability and subsequent high probability give simultaneous choices for all sufficiently large even $a$, completing Proposition~\ref{t:forms} and the inverse theorem.
+\anote{An alternating Gram matrix}
+Let $y_1,\ldots,y_j$ be independent uniform draws in $V$. Generate a uniform alternating matrix $D_*$ by sampling its entries above the diagonal a column at a time. At column $l$, if $y_1,\ldots,y_{l-1}$ are linearly independent, take the entries $y_i^\top J_V y_l$ for $i<l$. Their conditional law is uniform on $\Fseven^{l-1}$, since $J_V$ is nonsingular and the $l-1$ linear functionals are independent. If the previous list is dependent take fresh uniform entries instead. This constructs the asserted uniform matrix, as every new column has the uniform law conditional on the past. Its disagreement probability with the actual Gram matrix is at most
+\[
+                   \sum_{i=0}^{j-1}7^{i-m}<\tfrac16\,7^{j-m},
+\]
+by counting at each step the chance of the next vector lying in the span of its predecessors.
+
+Translation by $H$ preserves the uniform alternating law of $D_*$. Put $r=j/2$. If $\rank(D_*-H)<j/2$, its kernel contains an $r$-space. In a basis beginning with a prescribed $r$-space, killing that space fixes the $r(j-r)$ entries of the cross block and the $r(r-1)/2$ entries above the diagonal of the leading square. Congruence by the basis change preserves uniformity. A union over the possible $r$-spaces gives
+\[
+  \Pr(\rank(D_*-H)<j/2)
+       \le \tfrac65\,7^{r(j-r)}7^{-r(j-r)-r(r-1)/2}
+       =\tfrac65\,7^{-r(r-1)/2}.
+\]
+
+Combining the three estimates gives a failure bound for the fixed $A,e_i,H$ of
+\[
+   p_{\rm graph}
+       =\tfrac65\,7^{2j-m/2}
+          +\tfrac65\left(\tfrac16\,7^{j-m}
+                            +\tfrac65\,7^{-r(r-1)/2}\right).
+\]
+There are $q^4=7^{4k}$ choices of $A_0$ for each centre. For any one prescribed list and target $H$ per test, the union over both centres and all arms costs at most $2D\,7^{4k}p_{\rm graph}$. This tends to zero since $2j-m/2=-m/4$, $j-m=-7m/8$, $r=m/16$ and $m/k=2a\to\infty$. This union uses the original distribution of $P$, without conditioning on the preceding rectangular or pencil tests.
+
+\subsection{The two choices of test}
+
+At $V=c$ choose $e_1,\ldots,e_j$ in $X$, possible since $\dim X=m/2$, and take $H=0$. In the splitting $Z_c=X\oplus Z'$ the lower left block of $J_*^{-1}L^\top J_c L$ is the upper left block of $L^\top J_c L$. The tested matrix is a restriction of this block to the span of the $e_i$, so rank at least $j/2$ there implies rank at least $m/16$ for the block. This covers every complementary plane other than a doubled line. Among doubled lines complementary to $c$, the ones required by (f) have finite $t\ne c,1$. Section~\ref{s:forms} gives the lower left block $2(t-1)\mathsf T/(1+t)^2$, of rank $\ell=m/2$, for every such $t$.
+
+At $V=1$ choose any fixed independent list of length $j$ in $Z_1$. Let $L_c$ be the graph map of the doubled line $c$ in this splitting, fixed by~\eqref{e:affgraph}. Take
+\[
+                       H=(e_i^\top L_c^\top J_1 L_c e_l)_{i,l=1}^j.
+\]
+The rank of $L^\top J_1 L-L_c^\top J_1 L_c$ is at least the rank of the tested restriction. Left multiplication by $J_{Z_1}^{-1}$ preserves that rank, so
+\[
+                       \rank(\widehat M_{1,U}-M_{1,c})\ge m/16
+\]
+for every complementary plane other than a doubled line outside the common failure event.
+
+Negating the physical form leaves the splitting fixed and changes both $J_{Z_V}$ and $J_V$ by a sign. The formula for $\widehat M_{V,U}$ in the original bases is unchanged. At $c$ the adapted domain basis of the negative species conjugates this matrix by $E=\diag(I,-I)$ of Section~\ref{s:forms}. The lower left block changes by a sign, preserving its rank. At $1$ a common change of domain basis conjugates the entire difference and preserves its rank. Thus the bounds use the same event for the two species of each arm.
+
+\subsection{Repairs of complementary planes}
+
+We give a direct repair bound for (e) and (f), using only (a). This also shows why a nondegenerate centre can be kept fixed. Write $g=g(a)$ and suppose $V,U$ are complementary column spaces of dimension $m$ each. We will construct complementary nondegenerate spaces $V',U'$ with nonsingular cross pairing and
+\[
+                   \Delta(V,V')+\Delta(U,U')\le16g .
+\]
+When $V$ is already nondegenerate we will have $V'=V$ and $\Delta(U,U')\le6g$. More general repairs in Section~\ref{s:repair} may have a larger allowance. The perturbation bounds use the actual sum of distances.
+
+\anote{Repairing the first half}
+Let $d_V=\dim\rad V\le g$. Take a vector space complement $V_0$ of the radical inside $V$. It is nondegenerate since a vector there orthogonal to $V_0$ is orthogonal to all of $V$, hence is in the radical as well. Its dimension is $m-d_V$, even since it is the rank of the alternating form. In the nondegenerate $V_0^\perp$ take a nondegenerate subspace of dimension $d_V$, using $d_V/2$ symplectic pairs. Add it to $V_0$ to obtain $V'$ of dimension $m$. This gives $\Delta(V,V')\le2d_V$ and leaves $V$ fixed when $d_V=0$.
+
+Write $Z=(V')^\perp$. On $U$ consider the projections to $V'$ and $Z$. The kernel of the first is $U\cap Z$, of dimension at most $g+d_V$. Indeed the pairing of $U$ with $V$ has rank at least $m-g$, and restricting the latter to $V_0\subset V'$ loses at most $d_V$ in rank. The kernel of the second is $U\cap V'$, of dimension at most $d_V$ since $U\cap V_0=0$ and $V_0$ has codimension $d_V$ in $V'$.
+
+\anote{Retaining a large part of the second half}
+Let $s$ be the dimension of the sum of these kernels in $U$, so $s\le g+2d_V$. Choose a complement to their sum in $U$. Both projections are injective there. Its restricted radical has dimension at most $g+s$, since restriction by codimension $s$ deletes $s$ rows and $s$ columns, dropping rank by at most $2s$ and dimension by $s$. Split off the radical by taking a complement inside this restricted space. The resulting nondegenerate space $U_0\subset U$ has dimension $m-t$ with
+\[
+                         0\le t\le g+2s\le3g+4d_V .
+\]
+The number $t$ is even and both projections are injective on $U_0$.
+
+If $t=0$, take $U'=U_0$. Otherwise append $t$ independent uniform draws from the ambient space to a basis of $U_0$. Under either projection their images are independent uniform draws in a space of dimension $m$. The original image has dimension $m-t$. The probability of failing to extend it to a basis is at most
+\[
+                 \sum_{i=0}^{t-1}7^{m-t+i-m}<1/6
+\]
+for each projection, by the first failed addition. No independence between the two projected lists is needed.
+
+For nondegeneracy project the new vectors orthogonally to $U_0^\perp$, of dimension $m+t$. These projections are independent uniform draws there. The span of the full list is the sum of $U_0$ and the projected span, since the differences lie in $U_0$. Thus a nonsingular alternating Gram matrix of the projected list suffices for the full span to be nondegenerate of dimension $m$. The column construction earlier in this section, with ambient dimension $m+t$ and list length $t$, couples this Gram matrix to a uniform alternating $t$ by $t$ matrix with disagreement probability at most
+\[
+                         \sum_{i=0}^{t-1}7^{i-(m+t)}<7^{-m}/6 .
+\]
+Since $t>0$ is even, the uniform alternating matrix is singular with probability less than $7/48$ by the kernel-vector count in Section~\ref{s:forms}. Adding these two probabilities and the two projection bounds gives a sum strictly below one. Fix a successful completion $U'$.
+
+Projection of $U'$ onto $Z$ being bijective gives $U'\cap V'=0$, and bijectivity onto $V'$ gives the nonsingular cross pairing because $V'$ is nondegenerate. Since $U_0\subset U\cap U'$, the cost is
+\[
+   \Delta(V,V')+\Delta(U,U')\le2d_V+2t
+              \le6g+10d_V\le16g.
+\]
+For $d_V=0$ this is at most $6g$. If the original pair already has all required properties, choose it unchanged. This applies in both orientations to each pairing of $c$ with $\infty,0,1$.
+
+\subsection{Effect of repairs and simultaneous choice}
+
+For a fixed nondegenerate centre $V$, two complementary graphs $U,U'$ with maps $L,L'$ on $Z_V$ meet exactly over $\ker(L-L')$. Hence
+\[
+  \rank(L-L')=\tfrac12\Delta(U,U'),\qquad
+  \rank(\widehat M_{V,U}-\widehat M_{V,U'})\le\Delta(U,U').
+\]
+For the second inequality, expand the difference of the two forms as
+$(L-L')^\top J_V L+(L')^\top J_V(L-L')$ and multiply by $J_{Z_V}^{-1}$. Restricting to a block cannot increase the rank of an error. At $V=1$ we keep the comparison graph $c$ fixed. If that graph is also changed, its own distance can be added to the error by the triangle inequality for rank.
+
+Fix a uniform total distance allowance $v(a)=o(k)$ before taking maxima over repairs. For existence the preceding construction permits $v(a)=16g(a)$, and any larger allowance still of order $o(k)$ is valid. Section~\ref{s:planes} gives the nonexceptional bound $21b_0+v(a)$ for (e). At either centre in (f) the lower bound on the required rank after repair is at least $m/16-v(a)$. Since $v(a)/m\to0$, this exceeds $m/200$ for all sufficiently large $a$. Thus $c_0=1/200$ works together with the choices in Section~\ref{s:generic}. All exceptions are determined by the original column labels.
+
+The following bounds summarize the local estimates for use in Part IV. The first two rows are before any repair. The third and fourth allow all repairs within the stated $v(a)$, keeping the centre fixed in (f).
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Test & Quantity & Bound\\
+\midrule
+(a) & Radical and rectangular defects & $\le3b_0$\\
+(a) & Radical dimension of the larger kernel & $\le21b_0$\\
+(e) & Nonexceptional eigenspace dimension & $\le21b_0+v(a)$\\
+(f) & Rank in either comparison & $\ge m/16-v(a)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the sum of the first bound over $n$ sites is at most $3nb_0$, and the sum of the third is at most $n(21b_0+v(a))$. Dividing by $K=kn$ removes $n$ in both ratios, which tend to zero for every sequence of allocations.
+
+Finally, fix the initial forms for each sufficiently large even $a$ as in Section~\ref{s:generic}. Over the single common $P$ the total probability to exclude is at most
+\[
+        D\big(\beta_2+\beta_{\rm excess}+\beta_{\rm proj}+\beta_{\rm pen}\big)
+                     +2D\,7^{4k}p_{\rm graph}.
+\]
+This tends to zero by Sections~\ref{s:switching} and~\ref{s:planes} and the graph estimate above. Choose one successful $P$. The signs use opposite physical forms and the same change of basis, and the transported central coordinates preserve (b)--(d). Every estimate is uniform in the column choices and independent of the later allocation of slots. This proves Proposition~\ref{t:forms} and supplies the one-site data used to conclude Theorem~\ref{t:inverse}.
