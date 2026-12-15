@@ -79,4 +79,4 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ~~~
 
-This produces the 22-page `src/main.pdf`. The third pass settles the cross-references. To regenerate the two included vector figures before compiling, run `python -B figures.py` inside `src` with ReportLab installed. The [figure generator](src/figures.py) uses standard PDF fonts.
+This produces the 23-page `src/main.pdf`. The third pass settles the cross-references. To regenerate the two included vector figures before compiling, run `python -B figures.py` inside `src` with ReportLab installed. The [figure generator](src/figures.py) uses standard PDF fonts.
