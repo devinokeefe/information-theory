@@ -1,0 +1,85 @@
+\section{The channel and its boundary}\label{s:channel}
+We can now specify both maps. With the constants in~\eqref{e:constants} and~\eqref{e:action}, choose
+\begin{align*}
+ q&=32K_4,\quad \delta=\log((q+1)/q),&
+ L_1&=5L\,2^{k+w},\quad L_2=6q\,2^m,\\
+ A&=m+\log q+\log L_1,&
+ B&=\log L+k+w+\log L_2 .
+\end{align*}
+In particular $B-A=\log(6/5)$ and $q>100$.
+
+\subsection{Alphabets and maps}
+In one use sender 1 gives $V,U\in\bits^m$, a private symbol $I\in[L_1]$, a bonus symbol $b\in[q+1]$ and an extra bit $E$. Sender 2 gives all fields from Section~\ref{s:reports}, including $Z$, and in addition a private payload $M\in\bits^w$, a private symbol $I'\in[L_2]$ and a selector bit $S$. Write $s=q+\raw>0$ for the bonus size. Use $[s]=\{0,\dots,s-1\}$, and set $[b]_s=b$ if $b<s$ and $[b]_s=0$ otherwise. Write $E_S=E$ when $S=1$ and $E_S=\perp$ when $S=0$. The outputs are exactly
+\begin{align}
+ Y_1&=(C,Z,S,s,\ V_{C\comp},U_Z,\ I,[b]_s,E_S),\notag\\
+ Y_2&=(t,T,S,I',\ U_Z,\ M+V_C) . \label{e:maps}
+\end{align}
+The last addition is coordinatewise modulo two. Both selected subwords in $Y_2$ are given in their respective increasing orders. The second output does not include the masks as separate fields.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.95\linewidth]{subwords.pdf}
+\caption{An eight-position illustration of the subword identity. With $U=P_*V$ and $Z=P_* C$, the dark positions of $U$ give precisely the omitted bits of $V$. Decoder 2 reorders $b,g,e$ to $b,e,g$ before removing the mask on its payload. The actual channel uses the larger forest of Section~\ref{s:forest}.}\label{fig:subwords}
+\end{figure}
+
+Figure~\ref{fig:subwords} illustrates the role of the two selected subwords. If $U$ is a fixed permutation of $V$ over a block and the masks are perfectly aligned, then $U_Z$ fills precisely the missing bits at decoder 1. Decoder 2 uses the same subword as a key to recover $M$. The converse bounds uncertainty about $V_C$ given $U_Z$ and forces a match of the masks. It need not force equality of the bits. For example, for uniform $V$ and $Z=P_*C$, complementing every bit of $P_*V$ preserves the zero conditional entropy of $V_C$ given $U_Z$ at fixed masks.
+
+\subsection{A converse for arbitrary codes}
+Take deterministic encoders on a block of length $n$ and independent uniform messages $M_1,M_2$. Let $\mathcal I_i=I(M_i;Y_i^n)$. Concatenate raw bits and masks as before, so $N=mn$. Use~\eqref{e:loss} and let
+\[
+             z_0=nw-\E H(U_Z),\qquad p=n^{-1}\E|S^n| .
+\]
+Then $z_0\ge0$ and $N-\E H(V_{C\comp},U_Z)=d_1+z_0$. The side information $C,Z,S^n,s^n$ in $Y_1^n$ depends only on the second message. Conditioning on it and using the independence of messages gives
+\begin{align}
+ \mathcal I_1
+ &\le N-d_1-z_0+n\log L_1+\sum_i\E\log(q+\raw_i)+np\notag\\
+ &\le n(A+p)-d_1-z_0+\delta\sum_i\E\raw_i. \label{e:bound1}
+\end{align}
+The last step uses $\log(q+j)\le\log q+j\delta$ for every integer $j\le1$ with $q+j>0$, by discrete concavity. It is exact for $j=0,1$.
+
+The two subwords in $Y_2^n$ have total entropy at most $2nw$. Given $M_2$ the masks and the added payload are fixed, so their conditional joint entropy is exactly
+\[
+           \E H(U_Z,V_C)=nw-z_0+e.
+\]
+The entropy of the tag and probes together is $n(\log L+k)-d_2$ and the selector has entropy at most $nh(p)$. Hence
+\begin{equation}\label{e:bound2}
+             \mathcal I_2\le n(B+h(p))-d_2+z_0-e .
+\end{equation}
+These bounds allow arbitrary correlation within either encoder, including use of any of its fields to convey additional information.
+
+Combine~\eqref{e:action}, \eqref{e:bound1} and~\eqref{e:bound2}. For $1\le\lambda\le4$ the excess over $n[\lambda(A+p+\delta\val)+B+h(p)]$ is at most
+\[
+           \lambda\delta K_4D-\lambda d_1-(\lambda-1)z_0-d_2-e
+                 \le0,
+\]
+since $\delta\le2/q$ and $D=d_1+d_2+e$. Keeping $z_0$ separate is what makes this argument work even at $\lambda=1$. As the maximum of $\lambda p+h(p)$ is $\log(1+2^\lambda)$ at $p=2^\lambda/(1+2^\lambda)$, Fano's inequality for the two messages gives~\eqref{e:support} as an outer bound for $\CC_{\rm av}$. Explicitly, for average error $\epsilon$ each message count obeys $(1-\epsilon)\log|\mathcal M_i|\le\mathcal I_i+1$, so the error terms disappear upon normalization and taking the limit.
+
+\subsection{Zero-error achievability}\label{s:zero}
+Choose a finite action of size $n_0$ with all checks passing and mean score $v_0$. These means approach $\val$ by Theorem~\ref{t:score}. Fix the automorphism and the truthful reports from Proposition~\ref{t:reports}. Repeat this block. On each block sender 1 sends all bits of $V$ freely and sets $U=P_*V$, using the convention $U_{P_*j}=V_j$. Sender 2 sends all tags, probes and bits of $M$ freely. It forms the reports by the fixed action and the three-colourings, constructs $C$, and uses $Z=P_* C$. This is possible for all independently chosen messages.
+
+Decoder 1 sees both masks. It recovers $V$ from $V_{C\comp}$ and $U_Z$ using $P_*$. Decoder 2 can reconstruct both masks from its own clean tags and probes and the known code. It reorders $U_Z$ over the entire block to recover $V_C$ and subtracts that subword to get $M$. The private symbols transmit freely. At time $i$ the bonus size is $q$ or $q+1$ according to the fixed action, independent of the actual second message. Sender 1 uses that entire alphabet. Thus before adding the selector and extra bit the pair of rates is $(A+\delta v_0,B)$, with zero error.
+
+For any fixed $0<p<1$, take $n$ a large multiple of $n_0$ and allow selectors of weight $\lfloor np\rfloor$. For $0<\epsilon<p$, take a random binary linear encoder sending $\lfloor n(p-\epsilon)\rfloor$ bits to $n$ bits in the extra port, using a matrix with independent fair entries. For each given selector the probability that the selected positions do not determine the message is at most
+\[
+                       2^{\lfloor n(p-\epsilon)\rfloor-\lfloor np\rfloor}
+\]
+by a union bound over nonzero kernel vectors. Fix a matrix such that at most this fraction of selectors fail. Use only the successful selectors as the second user's additional messages. Decoder 1 sees the selector and the selected bits, and decoder 2 sees the selector itself. Every message pair is decoded with zero error. For fixed $\epsilon>0$ the fraction excluded tends to zero as $n$ runs through multiples of $n_0$. The binomial coefficient estimate gives extra rates tending to $(p-\epsilon,h(p))$. Taking $\epsilon$ to zero gives the claimed pair in the closure.
+
+Take means tending to $\val$ and choose $p=2^\lambda/(1+2^\lambda)$. This proves~\eqref{e:support} for the zero-error closure and hence for all three regions. Differentiability of the support as a function of $\lambda$ gives uniqueness of the maximizing first coordinate in the open interval, then of the second. This proves the exposure assertion.
+
+\subsection{Computing in both directions}
+Setting $\lambda=1$ gives
+\[
+                    \sumcap=A+B+\delta\val+\log 3 .
+\]
+There is exactly one $p_*\in(0.8,0.9)$ satisfying
+\[
+            p_*-h(p_*)=B-A-\delta\val .
+\]
+Indeed the left side increases strictly from less than $0.08$ to more than $0.43$, while the right side lies between $\log(6/5)-\log(101/100)$ and $\log(6/5)$. The point with $p=p_*$ is supported by $\lambda_*=\log(p_* /(1-p_*))\in(2,4)$. It has equal coordinates, whence
+\begin{equation}\label{e:common}
+                  \eqcap=A+\delta\val+p_*=B+h(p_*).
+\end{equation}
+The support inequality excludes every larger common rate.
+
+Both capacities are computable from $\val$. In the other direction, use the sum formula or first invert $h$ on $[0.8,0.9]$ at $\eqcap-B$ and then use the first equality in~\eqref{e:common}. The slopes on the relevant intervals are bounded away from zero, so these inversions are effective. This proves Theorem~\ref{t:channel}. The same degree assertion holds for every computable $\lambda$ in~\eqref{e:support}. On the entire arc no point has two computable coordinates. Indeed $h$ has derivative of magnitude at least one on $[2/3,16/17]$, so the second coordinate determines $p$ effectively. The first would then compute $\val$. In particular no finite code attains a point of this arc exactly, since its rates are normalized logarithms of integers.

@@ -1,0 +1,13 @@
+checks/check_score.py
+{'colours': 352, 'fixed': 84, 'binary_steps': 1515, 'tracks': 354762}
+command rows 8192
+{'colours': 352, 'fixed': 84, 'binary_steps': 1515, 'tracks': 354762, 'commands': 8192, 'vertices': 1344, 'targeted_bit_flips': 8668, 'permutation_swaps': 111, 'lp_cost_per_bad': 863.9999999999998}
+
+checks/optimize_masks.py
+all_maps_N2 {'n': 2, 'count': 256, 'exact_zero_count': 8, 'worst_ratio': 1.3333333333333333, 'smallest_positive_K': 0.25, 'min_margin_positive_K': 338.25, 'witness_k': 1.5, 'witness_gap': 2.0}
+all_bijections_N3 {'n': 3, 'count': 40320, 'exact_zero_count': 48, 'worst_ratio': 2.6666666666666665, 'smallest_positive_K': 0.25, 'min_margin_positive_K': 338.25, 'witness_k': 0.75, 'witness_gap': 2.0}
+arbitrary_joint_N2 {'worst_ratio': 1.9999970560942086, 'K': 1.0000000121029244, 'gap': 1.999997080300022, 'evaluations': 13604}
+near_permutations_N3 {'count': 1789, 'k_under_nontrivial_threshold': 806, 'worst_ratio': 0.7785888077858881, 'max_violation': -1.5425521970868772e-11, 'K': 1.1407541578023483e-14, 'gap': 8.881784197001252e-15, 'precision_bits': 53}
+near_permutations_N4 {'count': 1797, 'k_under_nontrivial_threshold': 825, 'worst_ratio': 0.8000041874003487, 'max_violation': -4.039002396427627e-09, 'K': 8.219160074762755e-11, 'gap': 6.575362476723967e-11, 'precision_bits': 53}
+
+Passed 2 programs.

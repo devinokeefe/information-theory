@@ -1,0 +1,145 @@
+\section{One local score of full halting degree}\label{s:score}
+
+A \emph{finite action} consists of finitely many named permutations of a nonempty finite set $\Omega$. Each point can also carry a colour in $\bits^r$. A walk is a word in the names and their inverses. A \emph{local score} is a function of finitely many bits at a starting point. It can read the colour at any prescribed endpoint and whether any prescribed walk fixes the starting point. This includes equality of two endpoints by following one walk and the inverse of the other. The value of a score is the supremum of its uniform mean over all finite actions and colours. We use only integer or rational scores.
+
+\begin{theorem}\label{t:score}
+There are fixed local bits $z,\bad$, on $63$ permutations with $38$ bits of colour, such that
+\begin{equation}\label{e:value}
+ \val=\sup_{\Omega}\frac1{|\Omega|}\sum_{x\in\Omega}
+                  \big(z(x)-1024\,\bad(x)\big)
+          =\frac1{28}\sum_{j\ge1}8^{-\tau_j}v_j .
+\end{equation}
+Here the $v_j\in[0,1]$ are the values of an effective enumeration of Boolean subgroup tests on three generators and the $\tau_j$ form a strictly increasing computable sequence of positive integers. The supremum is unchanged if $\bad$ must vanish everywhere. The number $\val$ has degree $\Dzero$. For each machine $M$ one can compute $i(M)$ and positive rationals $a_M,g_M$ such that
+\begin{equation}\label{e:externalgap}
+\begin{aligned}
+ M\text{ halts}&\ \Longrightarrow\ v_{i(M)}=a_M,\\
+ M\text{ never halts}&\ \Longrightarrow\ v_{i(M)}\le a_M-g_M .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\subsection{The external input and two reductions}
+A finite rational subgroup test evaluates a rational table in $[0,1]$ on the fixed-point bits of finitely many words. Averaging over a finite rational distribution of challenges gives such a table. Sampling the stabilizer of a uniform point of a finite action gives exactly these fixed-point bits, so our supremum agrees with the sofic value of \cite[Definition~1.4]{BCLV}. Theorems~7.3--7.4 there give a reduction from halting. We spell out a direct variant using larger tests, to specify the gap without any unspecified constants.
+
+\paragraph{The game.}
+By \cite[Theorem~2.31 and Remark~5.8]{BCV}, one algorithm maps a machine $M$ on empty input to a finite tailored game. For each question $x$ its answer consists of bits indexed by $S_x$, disjoint for distinct questions. A synchronous strategy assigns one projective measurement $(P^x_a)_a$ to each question, all on the same finite-dimensional space. Equivalently its bits are commuting unitary involutions within each question, with eigenvalue $(-1)^{a_X}$ for bit $X$. On an ordered edge $xy$ the weight of answers $a,b$ is $\operatorname{Tr}(P^x_a P^y_b)/d$ in dimension $d$. If $M$ halts, a perfect strategy exists with signed permutation observables, diagonal on the readable bits and commuting across each edge. Otherwise the supremum over \emph{all} finite-dimensional synchronous strategies is at most $1/2$. We use just this weak inequality as in \cite[Remark~5.8]{BCV}.
+
+Explore the sampler's finite computation tree to termination, summing the weights $2^{-r}$ of leaves reached after $r$ coin tosses to obtain the exact mass of each supported edge. Compute the unary lengths for its endpoints and tabulate the checks for every valid readable assignment \cite[Definitions~2.39--2.48, Lemma~2.61 and Definition~4.16]{BCV}. Termination uses the specific verifier of Remark~5.8. Only supported questions and well-formed inputs are needed. Follow the canonical decider's format check. Malformed constraint output gives the always-reject row $J$ for that assignment. A malformed length makes every incident edge reject, so an empty answer suffices at that question. Unused questions may be discarded and later given deterministic answers.
+
+For $x=y$ there is one answer on $S_x$, since $P^x_aP^x_b=0$ for $a\ne b$ \cite[Definition~2.16, Remark~2.17 and Definition~2.24]{BCV}. In a two-slot encoding supply its readable part twice. Replace each parity row $u\cdot a+v\cdot b+j=0$ by $(u+v)\cdot a+j=0$ over $\mathbb F_2$, retaining the constant (the coefficient of $J$) once. A row already on $S_x$ is used once. Put this unary predicate on $x d_x$ with the same mass and a fresh dummy question $d_x$ whose only answer is the empty string, denoted by $0$. Its projection is the identity. Extension and restriction preserve the success probability and the perfect signed strategy condition. This also gives disjoint variable sets in \cite[Definition~7.1, Check~4]{BCLV}.
+
+\paragraph{A finite Boolean test.}
+Use one permutation name per answer bit and one common name $J$. For each supported edge put $L=S_x\cup S_y\cup\{J\}$. From a point $p$ form the endpoints $p_v$ of the products selected by $v\in\mathbb F_2^L$ in a fixed order, with $p_0=p$. Require
+\[
+       Jp\ne p,\qquad Xp_v=p_{v+e_X}\quad(X\in L,\ v\in\mathbb F_2^L).
+\]
+Reject if any of these checks fails. Otherwise put $H=\{v:p_v=p\}$. For every linear functional $\gamma$ vanishing on $H$ with $\gamma(e_J)=1$, require the original predicate to accept the bits $\gamma(e_X)$ for $X\ne J$. Conjoin these tests over \emph{all} supported edges. This is a computable finite Boolean function of fixed-point bits. The first checks make the displayed endpoints a whole orbit of translations of $\mathbb F_2^L/H$. Indeed each generator permutes that set by addition of its basis vector. Hence $H$ is the stabilizer subspace, constant throughout this orbit, and $J$ acts freely. Both checks for the edge then hold throughout its orbit if they hold at $p$.
+
+Lift a perfect signed strategy to permutations of the signed basis vectors, with $J$ exchanging the two signs \cite[Definitions~2.11--2.15]{BCV}. This preserves products, and the odd functions under $J$ carry the original representation. Edge commutation gives the translations above. On each edge orbit the functions $p_v\mapsto(-1)^{\gamma(v)}$ for the indicated $\gamma$ form an orthogonal basis of the odd subspace. They are the characters of the quotient with sign $-1$ at $J$. A rejected character would give a rejecting joint eigenspace of positive trace on a supported edge. Thus the test has mean one.
+
+Conversely take any finite action on $N$ points with passing fraction $\alpha>0$. Work on the odd functions on the union of all two-cycles of $J$, of dimension at most $N/2$ and positive by the checks. For each question $x$ separately use the permutation action on the odd subspaces of those $\{J\}\cup S_x$ orbits on which the generators are commuting involutions with $J$ free. On the orthogonal remainder take all bit observables for $x$ to be the identity. This defines one measurement per question independent of its partner. No commutation across questions is assumed on the remainder.
+
+For a supported edge the orbits passing its checks cover at least $\alpha N$ points. Each is a union of valid question orbits for either endpoint. Its odd subspace therefore reduces both measurements, and the character check gives acceptance throughout that subspace. Together these subspaces have dimension at least $\alpha N/2$. On the common orthogonal complement every outcome contributes nonnegative weight, since $\operatorname{Tr}(PQ)=\operatorname{Tr}(PQP)\ge0$ for projections. The strategy wins with probability at least $\alpha$ on each edge. This bounds every test mean by the game value, trivially also when $\alpha=0$. Thus the uncoloured Boolean test has value one for halting and at most $1/2$ otherwise.
+
+\paragraph{Two changes of alphabet.}
+First make the reward Boolean without changing its supremum. Write the possible scores as $\ell/K$ for one positive integer $K$. Add two permutations $r,d$. A good $r$-cycle has length exactly $K$, has exactly one $d$-fixed point, and has constant old score. On a good cycle accept the first $\ell$ positions starting with the marked point, and reject everywhere else. All conditions are Boolean fixed-word tests. To read fixed points at other locations use conjugation. A good cycle has the prescribed mean and all other cycles make zero contribution. To realize equality take $K$ copies, rotate the copy index, and have $d$ fix exactly slice zero. An extra copy of the whole construction allows $d$ to swap the two copies off that slice. The old permutations act within each copy.
+
+Next reduce the number of generators from $k\ge1$ to three at a known factor $1/k$. For three permutations $a,b,c$, call $x$ eligible if $cx=x$ and $c$ moves $a^ix$ for $1\le i<k$. Along the $a$-cycles the intervals of length $k$ starting at eligible points are disjoint and each contains $k$ points. Simulate generator $i$ by $a^{-i}ba^i$ for $0\le i<k$, using rightmost-first composition. Require eligibility at the start and after every simulated step in each queried word. If any requirement fails, reject. On the eligible set each of the simulated permutations restricted to edges with both endpoints eligible is a partial bijection. Complete them arbitrarily to permutations of that set. Every accepted simulation retains all its paths. For an inverse step the reversed edge has both endpoints eligible, hence belongs to the same restriction. A simulated step leaving the set already forces rejection. The intermediate legs of $a^{-i}ba^i$ are evaluated in the original action and do not have to stay eligible. If the eligible set is empty the new score is zero. Otherwise its size bound gives an upper bound of the old value divided by $k$. Equality follows by rotating $k$ slices with $a$, acting by the $i$th permutation on slice $i$ with $b$, and making $c$ fix exactly slice zero using a duplicate as before. Applying this directly to the Boolean game test on $k$ names gives~\eqref{e:externalgap} with $a_M=1/k$ and $g_M=1/(2k)$, once an index for the resulting test is found. The reduction only chooses a test in the enumeration. Neither the interpreter nor any of its local queries depends on $M$.
+
+\subsection{One interpreter}
+We use a fixed counter program with a control independent of the answers. It enumerates all Boolean combinations of fixed-point tests in disjunctive normal form. At each tick a counter can change by $-1,0,1$ using only zero tests. We use four work counters and two clocks, denoted by $s,u$, for a total of $h_0=6$. The intended initial clocks are $0,t$ for a history of duration $t$. Each forward tick increases $s$ by one and decreases $u$ by one. The ordinary counters start at zero. In addition to these counters there is a permutation register $W$ and two Boolean bits at every point, the current term and the accumulated answer. The register starts at the identity, the term at one and the answer at zero.
+
+The program reads the digits of successive positive integers $j$ from least to most significant. Each digit is a command. Zero resets $W$ to the identity, the six digits $1$ through $6$ left-compose $W$ by one of three generators or inverses, $7,8$ conjoin the term with the assertion that $W$ fixes or moves the current point, and $9$ disjoins the term into the answer and resets the term to one. Each new integer starts with a reset of the register and both bits to their initial values. Every desired finite list of commands can be used by appending a final harmless digit $1$ after the last disjunction. In particular the resulting tests have the property required above. At tick $\tau_j$ the state is $\done$ with the answer for $j$. All other ticks output zero. The program in Appendix~\ref{s:spec} uses sixteen states, with a fixed control sequence for all actions.
+
+\subsection{Local certificates for integers}\label{s:beads}
+We detail the checks since a small fraction of corrupt data must have only a linear effect, even for unbounded time. The vertex types are records, beads of one of the six counter types, and unused vertices. A record has a control state, the term and answer, and a signal bit. The score uses a single bit $\bad$ at a point, equal to one if any check there fails.
+
+For each counter $j$ there is one permutation $F_j$. A value $v\ge0$ at a record $x$ is represented by a list of $v+1$ beads following $x$ under $F_j$. Require a record's image to be a first bead of type $j$. Require each nonfinal bead of type $j$ to have a nonfirst successor of that type. First and final flags are independent. The zero test reads the final flag at $F_jx$, whether or not a later bead is corrupt. A valid list follows the rules through a final bead. Distinct records have disjoint such paths up to the first failed outgoing check, including the source of that failure. In fact $F_j$ is injective, a record cannot lie inside a list, and a valid path starting at a record cannot enter a cycle of nonfinal beads. Paths of distinct types use disjoint beads. Thus a defective list can be charged to its record or a bead private to that record.
+
+We shall require comparisons across specified edges $x\to Px$ from flagged records. For each type $(P,j)$ there is a fresh permutation $Z_{P,j}$ and one activity bit on beads. To check a change $\Delta\in\{-1,0,1\}$ of counter $j$, skip the first bead on the side prescribed to be longer, if any. Check that this bead was nonfinal. Require the first remaining source bead to be active and to map to the first remaining target bead by $Z_{P,j}$. On every active bead of that type require its image to have the same type and final flag. If nonfinal require the successor to be active and
+\[
+              Z_{P,j}F_jx=F_jZ_{P,j}x .
+\]
+These are bounded-length local checks. With valid endpoint lists a false comparison forces a violation at the source record or a bead on its source list. For a true comparison the required matching of suffixes is a partial injection, collectively for all its sources, since $P$ is injective and both families of lists are disjoint. Extend it arbitrarily to a permutation. Use a separate activity bit for each comparison type so overlaps between types cause no constraints.
+
+\subsection{The record rules}
+We use the term root for a record passing the local test $s=0$, and terminal for one testing $u=0$. For every record, even a malformed one, these local tests only inspect final flags. In this section functional composition is rightmost first.
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item \textit{Time.} The time permutation $D$ takes each nonterminal record to a record with the next control state and Boolean bits given by the program. Require its six counter changes by the comparisons just described. Each nonroot record has a nonterminal record as its $D$-predecessor. At roots check the initial state, both initial Boolean bits, zero work counters and $Wx=x$. The initial $u$ is free.
+\item \textit{Data.} For each $G$ in the three names $G_1,G_2,G_3$, require $Gx$ to be a record at unchanged $s,u$ when $x$ is a record. On nonterminal records require $DGx=GDx$. The update at such a record for the permutation register is one of
+\[
+        WDx=Dx,\qquad WDx=DWx,\qquad WDx=G^{\pm1}DWx ,
+\]
+according to the reset, hold or letter command. Every literal uses the test $Wx=x$. No separate counter comparison is required for $W$.
+\item \textit{Durations.} A nonterminal root must map, by four separate permutations, to four roots with $u$ decreased by one. For the $d$th such permutation the target's duration slot label must be $d$. This makes the requested targets distinct across those permutations. Within each permutation injectivity is automatic. A terminal root has $\cs=4(h_0+1)=28$ analogous requests via fresh permutations to vertices of \emph{any} type, with a separate slot label. No comparison is needed there.
+\item \textit{Signals.} A signalled terminal must have state $\done$ and answer one. Each signalled nonterminal record has two requests by two fresh permutations to signalled records with $s$ increased by one. Again require separate target slot labels. The other clock need not agree.
+\end{enumerate}
+There are $6+6+4+2=18$ comparison types. Each of the three kinds of incoming slot labels uses its own field. The bit $z(x)$ is one precisely at a signalled root.
+
+\subsection{The total cost of errors}
+Let $N=|\Omega|$ and $E=\sum_x\bad(x)$. Mark every record with an invalid list, a failed record rule, or a false required comparison between valid lists. There are at most $E$ such records. A record whose checks all pass but which belongs to this list of exceptions must have a failing bead in its own lists. Indeed the disjointness argument in Section~\ref{s:beads} applies across the comparison types, since a single bead can belong to only one record. Also mark any record that points to a record with an invalid list under one of $D,D^{-1}$, the three data permutations, the four duration matches, or the two signal matches. Each of these permutations adds at most $E$ records. This is a single marking step. We can use the loose upper bound
+\[
+                        B_0=32 E
+\]
+on the number of marked records. In particular the cost is independent of all counter lengths.
+
+A complete history of duration $t$ starts at a root $x$ with valid lists and $u=t$ and has all its $t+1$ vertices $D^s x$, $0\le s\le t$, unmarked records. They have clocks $(s,t-s)$ and the prescribed program transitions. Write $U_t$ for the set of these roots. For each $0\le s\le t$, at most $(2t+1)B_0$ records with valid lists and clocks $(s,t-s)$ are outside $D^sU_t$. To see this, follow predecessors $s$ times and successors $t-s$ times until a marked record is met. At an unmarked nonroot the predecessor is a nonterminal record with valid lists. If unmarked too, the predecessor's forward rule gives the clock change. The forward argument is the same. Hence an exceptional record lies in some $D^j$-translate of the marked set with $|j|\le t$.
+
+For each data generator $G$, restrict it to those edges with both endpoints in $U_t$ and complete the restriction to a permutation $g$ of $U_t$, whenever this set is nonempty. The restricted domain misses at most $(2t+1)B_0$ points. Indeed $G$ maps each complete root to a record with valid lists at the same clocks. On the restricted domain the commuting squares along the complete history give
+\[
+                     GD^s x=D^s g x,\qquad 0\le s\le t .
+\]
+The inverse identity holds on the restricted image with the same bound on exceptions. Run the ideal permutation register $W_s^*$ on the three completed permutations. Then
+\[
+                 WD^s x=D^s W_s^*x\quad(0\le s\le t)
+\]
+simultaneously except for at most $t(2t+1)B_0$ roots $x\in U_t$. At time zero this holds for all of them. Reset and hold preserve the induction, and a letter command can add errors only if $W_s^*x$ lies in the exceptional set for that letter or its inverse. This costs at most $(2t+1)B_0$ roots per tick since $W_s^*$ is a permutation. The command sequence is blind to answers. On the retained histories every fixed-point reading, and hence both Boolean bits, are correct. An empty $U_t$ simply contributes zero.
+
+Let $R_t$ count the roots with valid lists and $u=t$. The slot checks give
+\[
+         \cs(R_0-B_0)\le N,\qquad 4(R_t-B_0)\le R_{t-1}\quad(t>0),
+         \qquad R_t\le\frac{N}{\cs4^t}+2B_0 .
+\]
+For the middle estimate, each unmarked source has four distinct targets with valid lists, all disjoint across sources. The last estimate follows by summing the geometric series. Write $a_t=v_j$ at $t=\tau_j$ and $a_t=0$ otherwise. The number $T_t$ of signalled terminals with valid lists and $s=t$ satisfies
+\begin{align*}
+ T_t &\le a_t|U_t|+(t+1)(2t+1)B_0\\
+     &\le a_t N/(\cs4^t)+\big[2+(t+1)(2t+1)\big]B_0.
+\end{align*}
+Indeed noncomplete histories and erroneous register simulations account for the two error terms in the first line, with the output of the ideal computation bounded by $a_t|U_t|$.
+
+Let $S_s$ count all signalled records with valid lists and clock $s$. Apart from at most $B_0$ marked sources every signalled nonterminal requests two disjoint signalled successors at clock $s+1$. It follows that
+\[
+                         S_s\le T_s+B_0+\tfrac12 S_{s+1}.
+\]
+Iterate using $S_s\le N$ and include at most $B_0$ root signals with invalid lists. We obtain
+\begin{align*}
+ \sum_{x\in\Omega} z(x)
+ &\le S_0+B_0\\
+ &\le\frac{N}{\cs}\sum_{j\ge1}8^{-\tau_j}v_j+
+       B_0\left(1+\sum_{s\ge0}2^{-s}[3+(s+1)(2s+1)]\right).
+\end{align*}
+The parenthesis equals $27$. Since $27\cdot32<1024$, this proves the upper bound in~\eqref{e:value}.
+
+\subsection{Exact finite witnesses}
+Fix a cutoff $T$. At each $0\le t\le T$ choose a finite action of the three data permutations with mean as close to $v_j$ as desired for $t=\tau_j$, an arbitrary action otherwise. Take $N_0$ divisible enough that $N_t=N_0/4^t$ is the size of a disjoint union of copies of that action, with the number of copies a multiple of $2^t$. Start $N_t$ roots of duration $t$ and give each its own history of $t+1$ records. At every level use the same action and the actual program register. This gives the required partial bijections for $D$ and all data updates. For each $t>0$ the four duration slots from the roots of duration $t$ can together cover the roots of duration $t-1$ bijectively.
+
+Signal every accepting terminal. Moving back through a duration group, signal half as many records at each preceding level. The divisibility guarantees integer counts. Match the two outgoing slots jointly bijectively to the signalled next level. The particular records chosen at a preceding level need have no relation to the computation at the signalled targets, which is allowed by the rules.
+
+All counters are at most $t$ during a history of duration $t$. The cost of records and their private lists is bounded by
+\[
+ N_0(h_0+1)\sum_{t\ge0}(t+1)^2/4^t
+       =\frac{80}{27}N_0(h_0+1)<\cs N_0.
+\]
+Pad to exactly $\cs N_0$ points. Fill the $\cs$ outgoing slots from all duration-zero roots jointly bijectively onto the entire set. Their slot field is independent of all other fields. Use the list matchings of Section~\ref{s:beads}, making only the required source beads active. All partial permutations extend separately to permutations and every rule passes. The mean of $z$ is the sum in~\eqref{e:value} truncated at time $T$, with the finite-action means replacing $v_j$. Increasing the cutoff and improving the approximations proves equality.
+
+\subsection{Recovering all the values}
+Put $w_j=8^{-\tau_j}/28$. At stage $t\ge1$, for each $j\le t$ let $l_j$ be the largest mean of test $j$ on actions of size at most $t$, by finite enumeration. Put $l_j=0$ for $j>t$. Then $0\le l_j\le v_j$ and the finite rational sums $\sum_j w_j l_j$ increase to $\val$ by monotone convergence.
+
+Given a Cauchy oracle for $\val$, an index $i$ and a rational $\epsilon>0$, at stage $t$ add $2^{-t}$ to the oracle's approximation of precision $2^{-t}$. Stop when this upper bound minus the lower sum is less than $\epsilon w_i$. The search terminates and gives $v_i-l_i<\epsilon$, since every summand deficit is nonnegative. With $i=i(M)$ and $\epsilon=g_M/2$, the rational inequality $l_i>a_M-g_M/2$ now decides halting by~\eqref{e:externalgap}. Conversely a halting oracle decides $\val>r$ for rational $r$ by testing the search for a lower sum exceeding $r$. Bisection on $[0,1]$ computes $\val$. This completes the proof of Theorem~\ref{t:score}.
+
+\begin{corollary}\label{t:oneboolean}
+A single uncoloured Boolean subgroup test on three permutations has value of degree $\Dzero$.
+\end{corollary}
+\begin{proof}
+Use the rescaled score $(z-1024\,\bad+1024)/1025$ in $[0,1]$. Represent each colour bit by the fixed-point set of a fresh permutation. Every colour assignment is realized after doubling the system, swapping the two copies exactly on the zero bits. The old generators act separately in both copies. Conversely every such family of permutations defines colours. Read a bit at a prescribed endpoint by conjugating its fixed-point test. The cycle construction uses denominator $1025$ and gives $63+38+2=103$ names. Reducing these to three yields Boolean value $(\val+1024)/(1025\cdot103)$, of the same degree.
+\end{proof}

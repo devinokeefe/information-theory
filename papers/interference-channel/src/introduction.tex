@@ -1,0 +1,65 @@
+\section{The result and its scope}\label{s:intro}
+
+A deterministic two-user interference channel is a pair of maps
+\[
+      f_i:\mathcal X_1\times\mathcal X_2\longrightarrow\mathcal Y_i,
+      \qquad i=1,2,
+\]
+on finite sets. In a block of $n$ uses, encoder $i$ maps a private uniform message $M_i$ to a word in $\mathcal X_i^n$. The messages are independent. Decoder $i$ estimates $M_i$ from its own output word, which is obtained by applying $f_i$ separately at each position. The encoders and decoders may agree on a code in advance. There is no feedback, shared state or communication between encoders.
+
+We use logarithms to base two, and write $h$ for binary entropy. Rates are the logarithms of the message counts divided by $n$. Let $\CC_{\rm av}$ be the closed achievable rate region for vanishing average probability that at least one decoder errs. Define $\CC_{\max}$ with the maximum over message pairs, and $\CC_0$ with no errors allowed, taking closures in each case. Write $\sumcap$ for the maximum of $R_1+R_2$ and $\eqcap$ for the maximum $R$ with $(R,R)$ in the region. We construct deterministic zero-error codes. For the outer bound we need only the average-error criterion. If random seeds independent of both messages are allowed, fixing all seeds at a suitable joint realization gives a deterministic code of no larger average error, with the same rates. This step need not preserve maximal error. We use the inclusions $\CC_0\subseteq\CC_{\max}\subseteq\CC_{\rm av}$.
+
+Recall that an oracle for a real number gives rational approximations of any requested accuracy $2^{-j}$. A real has degree $\Dzero$ if such an oracle decides the halting problem and a halting oracle can compute the real. A real is \emph{lower semicomputable} if some computable sequence of rational numbers increases to it.
+
+\begin{theorem}\label{t:channel}
+There is a single explicitly specified deterministic two-user interference channel such that in each of $\CC_0,\CC_{\max},\CC_{\rm av}$ the sum capacity and the equal-rate capacity have degree $\Dzero$. The values of both capacities are unchanged across the three regions.
+
+More precisely, there are computable constants $A,B,\delta$ with $\delta>0$ and $B-A=\log(6/5)$, and a lower semicomputable $\val\in[0,1]$ of degree $\Dzero$, such that for each of the three regions $\CC$,
+\begin{equation}\label{e:support}
+ \max_{(R_1,R_2)\in\CC}(\lambda R_1+R_2)
+  =\lambda(A+\delta\val)+B+\log(1+2^\lambda)
+       \quad (1\le\lambda\le4).
+\end{equation}
+The curve
+\[
+           (A+\delta\val+p,\ B+h(p)),\qquad 2/3\le p\le16/17,
+\]
+is on the boundary of each region. Its interior points are exposed.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.91\linewidth]{arc.pdf}
+\caption{The known part of the boundary after subtracting $(A+\delta\val,B)$. In these coordinates the curve is $(p,h(p))$. The dashed lines support it at the sum-rate point and at the other endpoint of the proved interval.}\label{fig:arc}
+\end{figure}
+
+The channel depends only on finite integer parameters and Boolean operations. The number $\val$ enters the \emph{analysis} of the channel. No entries of its transition law require approximating $\val$. The alphabets are large. For example, a letter of the first input carries two binary words, each of length $354\,762$. Section~\ref{s:channel} and Appendix~\ref{s:spec} give the specification.
+
+A nonnegative sequence $\epsilon_j$ is \emph{effectively null} if there is a computable $m$ such that $\epsilon_j<2^{-i}$ whenever $j\ge m(i)$. A sequence of reals $b_j$ is uniformly computable if one algorithm, given $j,i$, approximates $b_j$ to within $2^{-i}$.
+\begin{theorem}\label{t:gap}
+Let $c$ be either of the two capacities of Theorem~\ref{t:channel}, or the support in~\eqref{e:support} for any fixed computable $\lambda\in[1,4]$. For every uniformly computable sequence $b_j\le c$ and every effectively null $\epsilon_j$,
+\[
+                         c-b_j>\epsilon_j
+                  \quad\text{for all sufficiently large }j .
+\]
+In particular the normalized Han--Kobayashi optima on the $n$-fold product channel converge to $c$ and are strictly less than $c$ for every finite $n$. The least $n$ that gives a normalized gap at most $2^{-j}$ eventually exceeds every total computable function of $j$. This last statement also holds for the least block length of a zero-error code attaining that accuracy.
+\end{theorem}
+
+\subsection{Context}
+Ahlswede~\cite[\S4]{Ahl} pointed out the difficulty of computing the interference region. The coding scheme of Han and Kobayashi~\cite{HK,CMGE} splits each message so that the unintended receiver can decode part of it. Applying it to groups of $n$ uses yields normalized inner bounds converging to the average-error region \cite[Remark~2]{NN}. Nair, Xia and Yazdanpanah~\cite{NXY} give a two-letter improvement over one letter for the objective $2R_1+R_2$. Their numerical comparison is independent of our proof. In their clean Z-interference class the sum capacity itself is achieved at one letter \cite[Proposition~2]{NXY}.
+
+A recent problem catalogue~\cite{AIT} asks if every channel has a finite grouping that gives the whole region. An unrefereed construction there, dated 12 December 2026, proposes a channel depending on a prescribed finite cutoff with improvements up to that cutoff. Theorem~\ref{t:gap} uses one channel where \emph{every} finite grouping falls short even for the sum. We need no strict increase between successive group sizes. We make no claim about equality of the three error regions away from the arc, or about a strong converse at fixed positive error.
+
+Elkouss and P\'erez-Garc\'ia~\cite{EP} prove uniform inapproximability for channels with memory. Agarwal~\cite[\S5.2]{Agarwal} raises a related question for memoryless networks with fixed alphabets. Boche, Schaefer and Poor~\cite{BSP} give an individual compound channel with noncomputable capacity, where codes must work for a countably infinite set of possible channel laws. Li~\cite{Li} proves undecidability of network coding solvability. Leditzky et al.~\cite[Proposition~8]{LALS} study exact membership of a rate pair before closure for transmitters sharing finite-dimensional entanglement. Here the encoders are unassisted and the single deterministic transition table is known. The varying input to an approximation algorithm is the desired precision. The theorem excludes any general characterization giving certified numerical estimates to arbitrary precision. No reduction to a single confusability graph in Shannon's zero-error problem is claimed.
+
+The closest related method is Wang's use of permutations of channel uses to represent finite actions in a family of quantum channels \cite[\S\S III--VII and Appendix~A]{Wang}. There the matching may depend on the observed arrays, and rescaling along the family controls a bounded residual error. Here a single permutation determined by the input law has to work before the messages are drawn. Our estimate has no additive error independent of the entropy losses. This permits an exact limiting formula at fixed channel parameters.
+
+\subsection{How a block code comes to represent a finite action}
+The construction has three parts.
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \textit{One finite score.} A subgroup test reads finitely many fixed-point conditions on permutations at a uniformly chosen point. A reduction of Bowen, Chapman, Lubotzky and Vidick~\cite{BCLV,BCV} supplies a family of tests indexed by machines. The number of generators can be fixed \cite[Theorem~8]{LTV}. We combine the values into one test with all queried words fixed. Two branching rules control the mass at long computations and the propagation of spurious acceptances. This yields a linear bound in the number of failed rules, uniform in the computation length.
+\item \textit{Matching the masks of two subwords.} Sender 1 supplies raw strings $V,U$. Sender 2 specifies subsets $C,Z$ of equal size. Decoder 1 gets $V_{C\comp},U_Z$. Decoder 2 sees $U_Z$ and a payload masked by $V_C$. Near the rate of interest, $V_{C\comp}$ must retain almost all its entropy given $U_Z$, while $V_C$ must be almost predictable from $U_Z$. We show that a single permutation $P$ of bit positions must then approximately match the two masks. The raw bit values themselves may differ. The argument uses entropy submodularity, a coupling on tags, and a Fourier calculation on the Boolean cube.
+\item \textit{Permutations of time.} The tags in the second user's transmitted information force $P$ to respect copies of a fixed forest. An asymmetric component can be sent to another time but has no internal symmetry. Each such component therefore specifies a permutation of time. Reversible components provide declarations fixed independently of the second user's particular message. A local test of reports rewards the score of the resulting action. Its gain from cheating is at most a constant times the total information loss. A large integer baseline for the reward absorbs that constant.
+\end{enumerate}
+
+Section~\ref{s:score} constructs the observable. Sections~\ref{s:metric}--\ref{s:reports} prove the matching and simulation estimates for arbitrary block distributions. Section~\ref{s:channel} gives the two maps and proves Theorem~\ref{t:channel}. Section~\ref{s:grouping} establishes the quantitative claim.

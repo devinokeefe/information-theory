@@ -1,0 +1,88 @@
+\section{A fixed specification}\label{s:spec}
+
+The following choices remove freedom in the construction. The files \texttt{observable.py} and \texttt{channel.py} implement the finite one-letter alphabets and maps symbolically. No search for actions is used to define them.
+
+\subsection{Program}
+Index counters $s,u,J_0,X,R,B$ in that order. The latter four begin at zero. The state numbers are $0$ for $\ttstate{start}$, $1$ for $\ttstate{copy}$, $2$ for $\ttstate{restore}$, $3$ for $\ttstate{more}$, $4+d$ for $\ttstate{div}_d$ with $0\le d\le9$, $14$ for $\ttstate{move}$ and $15$ for $\done$. The initial state is $\ttstate{start}$. Each forward transition increments $s$ and decrements $u$. Other fields hold unless mentioned. In Table~\ref{tab:counter} each line describes a single tick, with executing a digit part of that tick. A prime denotes the next value.
+\begin{table}[htbp]
+\centering
+\caption{The blind control program. The guard tests the current value.}\label{tab:counter}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+State & Guard & Additional changes & Next state\\
+\midrule
+$\ttstate{start}$ & always & $J_0'=J_0+1$, reset register and bits & $\ttstate{copy}$\\
+$\ttstate{copy}$ & $J_0>0$ & $J_0'=J_0-1,\ X'=X+1,\ R'=R+1$ & $\ttstate{copy}$\\
+ & $J_0=0$ & none & $\ttstate{restore}$\\
+$\ttstate{restore}$ & $R>0$ & $R'=R-1,\ J_0'=J_0+1$ & $\ttstate{restore}$\\
+ & $R=0$ & none & $\ttstate{more}$\\
+$\ttstate{more}$ & $X>0$ & none & $\ttstate{div}_0$\\
+ & $X=0$ & none & $\done$\\
+$\ttstate{div}_d$ & $X>0$ & $X'=X-1,\ B'=B+\ind_{\{d=9\}}$ & $\ttstate{div}_{(d+1)\bmod 10}$\\
+ & $X=0$ & execute digit $d$ & $\ttstate{move}$\\
+$\ttstate{move}$ & $B>0$ & $B'=B-1,\ X'=X+1$ & $\ttstate{move}$\\
+ & $B=0$ & none & $\ttstate{more}$\\
+$\done$ & always & none & $\ttstate{start}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A reset sets the term to one and the answer to zero. Digit $0$ resets only $W$. Digits $1$ through $6$ use the three data generators in order, each followed by its inverse in this list. Digits $7,8,9$ update only the bits as in Section~\ref{s:score}. The copy and restore loops leave $J_0$ intact and put it in $X$. Each division reads $X\bmod10$ and replaces $X$ by its quotient, with both scratch counters cleared on returning to $\ttstate{more}$. This verifies the enumeration. For example the first nine completion times from tick zero are $10,24,41,61,84,110,139,171,206$.
+
+\subsection{Names, fields and queries}
+Give the permutation names the indices shown below, in increasing order within each group.
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Indices & Permutations\\
+\midrule
+$1$ & time $D$\\
+$2$--$4$ & three data permutations\\
+$5$ & register $W$\\
+$6$--$11$ & list successors $F_j$ in counter order\\
+$12$--$15$ & duration matches\\
+$16$--$17$ & signal matches\\
+$18$--$45$ & duration-zero padding matches\\
+$46$--$63$ & comparison permutations $Z_{P,j}$ in lexicographic order of $(P,j)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison pairs are time with every counter, data with $s,u$, duration with $u$, and signal with $s$. Use zero-based bit indices and store integers least significant bit first. Bits $0$--$2$ encode kind, with unused zero, record one and bead $2+j$ for counter $j\in[6]$. Bits $3,4$ are first and final. Bits $5$--$8$ store the control. Bits $9,10,11$ are term, answer and signal. Bits $12$--$13$, $14$, and $15$--$19$ give the three independent slot fields for duration, signal and padding, respectively. Label slots from zero within each family. Bits $20$--$37$ are the activity bits in the comparison order. Fields not used by a rule are unrestricted.
+
+For the next two lists use \emph{walking order}, so $P F_j$ means first traverse $P$ and then $F_j$. Negative indices mean backwards. Include all the listed queries even when their guards are false. The nonlocal colour fields to read are
+\begin{itemize}[leftmargin=*]
+\item kind, first and final at $F_j$ for each counter,
+\item kind at $D^{-1}$, final at $D^{-1}F_u$, and kind, control, term and answer at $D$,
+\item kind at each data name,
+\item kind and duration slot at each duration match $P$, and final at $P F_s$,
+\item padding slot at each padding match,
+\item kind, signal and signal slot at each signal match,
+\item for each $(P,j)$, the corresponding activity bit at $F_j$ and $F_jF_j$, final at $PF_j$, and kind and final at $Z_{P,j}$.
+\end{itemize}
+For endpoint equality of walks $L,R$ query the fixed point of $L$ followed by the reversed walk of $R$ with signs negated. Use the following pairs, with $\varnothing$ denoting the empty walk.
+\begin{itemize}[leftmargin=*]
+\item $W$ against $\varnothing$,
+\item $DW$ against $D$, $WD$, and each $WDG^{\pm1}$ for the three data names $G$,
+\item $DG$ against $GD$ for each data name,
+\item for $(P,j)$ abbreviate $F_j$ by $F$ and $Z_{P,j}$ by $Z$. Test $FFZ$ against $PF$, $FZ$ against $PF$, $FZ$ against $PFF$, and $FZ$ against $ZF$.
+\end{itemize}
+These implement the rules, including all three possible displacements of a counter and the active-bead successor rule. The shift tests apply only when the comparison is enabled with that shift. The successor rule applies on every nonfinal active bead. A score error counts once at a vertex regardless of the number of failed implications.
+
+After free reduction order walks lexicographically by signed indices, placing a proper prefix first. For colour reads break ties by bit index. Use first the colour-read chains, next the probe chains, then the three-colour chains. Within each chain append to the data for its generator in chain processing order, low bit first. Put the local colour bits before the moved bits on the declaration paths. Number tags first by vertex in quadruples, then by unordered nonedge in lexicographic order of increasing endpoints, forcing tag before partner. Number all vertices, masks and subwords in the forest order of Section~\ref{s:forest}.
+
+\subsection{Dimensions and checks}
+There are $352$ transported colour bits and $84$ fixed-point queries. The resulting numbers $d_g$ are
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+$g$ & $1$ & $2$--$4$ & $5$ & $6$ & $7$ & $8$--$11$ & $12$--$15$ & $16$--$17$ & $18$--$45$ & $46$--$63$\\
+\midrule
+$d_g$ & 139 & 35 & 48 & 213 & 278 & 39 & 16 & 15 & 5 & 19\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $J=1516$, the number of cells is $1700$, $m=354\,762$, $w=10\,200$ and $L=125\,856\,431\,776$. The remaining integers are given by~\eqref{e:constants}, \eqref{e:action} and Section~\ref{s:channel}.
+
+The program \texttt{verify.py} checks the interpreter, both decoders and a small truncation before the first acceptance. A separate accepting history omits duration packing. At duration $206$, \texttt{check\_truncation.py} checks packing and injections by interval counts, yielding one signalled root among $28\cdot8^{206}$ points without enumerating the permutations. The proofs use no numerical experiments.

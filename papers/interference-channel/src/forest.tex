@@ -1,0 +1,101 @@
+\section{A finite alphabet of masks}\label{s:forest}
+
+We now specify the subsets that the channel may use. Each use has $m$ bit positions. There are $b$ named permutations to be implemented, with $d_g$ binary data bits assigned to name $g$, and $a$ declaration bits. In the final channel $b=63$ and $a=122$. The data and declarations can depend arbitrarily on the sender's message. The sole purpose of the following forest is to recover a fixed action of the permutations from the information estimates.
+
+\subsection{Cells and bits}
+Form a forest $\HH$ of maximum degree three. Its components are as follows.
+\begin{itemize}[leftmargin=*]
+\item For each $1\le g\le b$ take a tree on $m_g=200(d_g+1)$ vertices. It has one branch vertex and three arms of edge lengths $1,g+1,m_g-g-3$. We use $b\le63$, so the lengths are positive, strictly increasing, and the trees have trivial automorphism group. Order the vertices by the branch vertex followed by the arms in this order outward from the branch. Split the list into consecutive cells of $200$ vertices. The first $d_g$ cells carry the data and the last carries a zero.
+\item For each $0\le j<a$ take a path on $200+2j$ vertices as a single cell in path order. This carries a declaration. Its only automorphisms are the identity and reversal.
+\end{itemize}
+All component types are pairwise nonisomorphic. Order them as listed. Write
+\[
+              m=\sum_g m_g+\sum_{j=0}^{a-1}(200+2j),
+      \qquad w=6\left(\sum_g(d_g+1)+a\right).
+\]
+A mask is a subset of the $m$ positions independent in $\HH$ and selecting six vertices per cell. In each cell split the vertices into two consecutive halves. Select four in the first half and two in the second for a zero, and the reverse counts for a one. This makes the bit recoverable from the mask. An input mask $C$ carries input data and all-zero declarations. An output mask $Z$ carries output data and the submitted declarations. Any mask $Z$ with those bits is allowed.
+
+\subsection{Tags}
+The mask $C$ is a deterministic function of the input data and a tag. There are
+\[
+       L=4m+2\left(\binom m2-|E(\HH)|\right)
+\]
+tags, in disjoint groups. The following properties hold for \emph{all} input data, even if different data are used for every tag.
+\begin{enumerate}[leftmargin=*,label=(\alph*)]
+\item For each vertex $x$ there is a group $A_x,B_x,C_x,D_x$ of four tags. The first two force the inclusion of $x$, and their possible masks intersect only at $x$. Any other two distinct tags of this group have disjoint possible masks.
+\item For each unordered pair of distinct nonadjacent vertices there is a group of two tags. One forces both vertices to be present. Its partner has possible masks disjoint from its possible masks.
+\end{enumerate}
+In particular a tag can force either membership or nonmembership of each vertex. The tag $C_x$ in this paragraph is just a name, independent of the notation for masks.
+
+Here is a deterministic filling procedure. Within each group reserve the forced vertices. In each cell, visit the tags in order. For both possible bit values fill the tag's own forced set to the two half counts, using the first available vertices in the first half and then in the second. Forbid both end positions of each half as fillers. Forbid all forced vertices of the group and their neighbours as fillers, all previous tags' fillers in this cell under either bit, and the neighbours of vertices already selected for this bit and tag. Two forced vertices suffice for any group, so neither half count is exceeded at the outset. At most eight positions are forbidden by forced neighbourhoods, at most $36$ by prior tags, at most $20$ by choices for the current bit, and two by the end exclusions in each half. There are at least $100$ positions per half. Every edge between cells is on a long arm joining consecutive positions, since the two shorter arms and the branch fit in the first half. Thus the exclusions prevent adjacency even across cells. The choices for one tag in a cell depend only on its own bit there. This proves the required properties.
+
+\subsection{Quantities for a block}
+Let $n$ be the block length and $N=mn$. Treat $C,Z$ now as the concatenated masks on $N$ slots. Each has weight $nw$. Write $t^n$ for the tags and $T^n$ for $k$ additional binary probes at each time. Their joint law and the choice of data determining $C,Z$ are arbitrary, independent of the pair of $N$-bit words $V,U$. Define
+\begin{align}
+ d_1&=N-nw-\E H(V_{C\comp}\mid U_Z),&
+ e&=\E H(V_C\mid U_Z),\notag\\
+ d_2&=n(\log L+k)-H(t^n,T^n),&
+ D&=d_1+d_2+e. \label{e:loss}
+\end{align}
+The first line uses expectations of entropies at fixed masks. These quantities are nonnegative. The tag deficit alone and the probe deficit alone are each at most $d_2$. We use the following integer constants, with $\ell=2L+4$ and $\eta=(8\ell^2L)^{-1}$,
+\begin{align}
+ K_0&=64mL^2,\qquad
+ K_1=2^{28}\big((2\ell+1)K_0+m\ell\eta^{-2}\big),\notag\\
+ K_2&=6L^2K_1+12mL^4,\qquad
+ K_3=K_1+6mK_2. \label{e:constants}
+\end{align}
+
+\begin{lemma}[Recovery of the forest]\label{t:forest}
+There is a fixed automorphism $P_*$ of the disjoint union of $n$ copies of $\HH$ such that
+\begin{equation}\label{e:recovery}
+                 \E|Z+P_* C|\le K_3 D .
+\end{equation}
+It depends only on the block law. In particular it is independent of the particular tags, probes and data drawn in a realization.
+\end{lemma}
+\begin{proof}
+We first relate~\eqref{e:loss} to the deficits of $V,U$. We repeatedly use the following consequence of Pinsker's inequality in bits. A change by $\epsilon$ in the probability of an event relative to a uniform law forces entropy deficit at least $\epsilon^2$. Also the sum of the entropy deficits of coordinate groups of maximum overlap $r$ is bounded by $r$ times the full deficit. Indeed order the coordinates, expand each group deficit by the chain rule, and replace each conditioning set by the full preceding string, which only increases the deficit.
+
+Except at most $4L^2d_2$ times, each tag has probability at least $1/(2L)$. At such good times each position is both present and absent with probability at least $1/(2L)$. Write $H_i=H(V_i\mid V_{<i})$. At fixed masks,
+\[
+ \sum_{i\notin C}H_i\ \ge\ H(V_{C\comp}\mid V_C)
+       \ \ge\ H(V_{C\comp}\mid U_Z)-H(V_C\mid U_Z).
+\]
+The first inequality is the chain rule with more conditioning on the right. For the second, condition on $U_Z$ as well and use the chain rule again. Averaging the resulting estimate on $\sum_{i\notin C}(1-H_i)$ gives
+\[
+               d_V\le 2L(d_1+e)+4mL^2d_2 .
+\]
+Similarly $H(V_C\mid U_Z)\ge\sum_{i\in C}H(V_i\mid U,V_{<i})$, whence $H(V\mid U)\le 2Le+4mL^2d_2$. Now $d_U\le d_V+H(V\mid U)$ and $H(U_Z\mid V_C)\le H(V_C\mid U_Z)+d_V$ by equal weight. In particular
+\begin{equation}\label{e:k0}
+                 d_U+d_V+\E d(C,Z)\le K_0D .
+\end{equation}
+
+\paragraph{Producing a uniform mask.}
+Consider a fixed expression on $\ell$ masks, a union of $\ell/4$ intersections of four masks each. We construct $\ell$ coupled copies of the mask law such that the expression on their $C$ masks differs from a uniform mask $X$ by at most $m\ell\eta^{-2}d_2$ in expected Hamming distance.
+
+At one time, prescribe any $x\in\bits^m$. Pair all $L$ tags. In the quadruple for vertex $j$ use $(A_j,B_j),(C_j,D_j)$ if $x_j=1$, or $(A_j,C_j),(B_j,D_j)$ if $x_j=0$. Use the designated partners for all remaining pairs. Duplicate each member of each pair to make groups of four. Their intersections have union $x$ regardless of the data. Add one more group by drawing a uniform tag and its partner in the all-zero pairing and duplicating both. This last intersection remains empty even if any one of its four tags is replaced. Uniformly shuffle the groups and, independently, the positions within each group. Conditional on $x$ each leaf is marginally uniform.
+
+For desired leaf laws $p_j$ within $\eta$ of uniform entrywise we can keep this guarantee. Choose one of the $\ell$ leaves uniformly. Only when it is in the extra group, resample its tag using the distribution
+\[
+                     u+\frac{\ell^2}{4}(p_j-u)
+\]
+where $u$ is uniform. This is nonnegative by the choice of $\eta$. The original entry conditioned on this event is uniform. Each given leaf is selected for resampling with probability $4/\ell^2$, so its marginal is exactly $p_j$. All other leaves retain their entries when that leaf is resampled.
+
+Generate the coupled tag strings one time at a time. Given the entire joint past, prescribe for each leaf its next conditional tag law given just its own past. Draw a fresh uniform target $x$ independently of that past. Use the preceding coupling if every prescribed law is close enough, and any coupling of the correct marginals otherwise. For each leaf the expected number of exceptional conditional laws is at most $\eta^{-2}d_2$ by Pinsker and the chain rule. After generating all tags sample each leaf's remaining data conditionally on its own tag string. Each leaf now has the required marginal law. The target string $X$ is uniform, and at a good time the mask expression gives the target for every choice of those data. This proves the expected discrepancy bound.
+
+Use the same expression on the paired $Z$ masks to give $Y$. Apply~\eqref{e:lattice} to each of the $\ell-1$ binary gates and use~\eqref{e:k0} and the discrepancy bound. This gives
+\[
+                \E d(X,Y)\le (2\ell K_0+m\ell\eta^{-2})D .
+\]
+By Lemma~\ref{t:uniform}, averaged at the original mask pair, a single permutation $P$ of the $N$ slots satisfies $\E|Z+PC|\le K_1D$.
+
+\paragraph{Recovering the components.}
+Call a target edge defective if its $P$-preimage is a nonedge in the $n$-copy forest. Whenever both preimage positions belong to $C$, at least one target endpoint contributes to $|Z+PC|$, since $Z$ is independent in the forest. The sum of these event probabilities over defective target edges is at most $3K_1D$ by the degree bound.
+
+For each such pair consider its one or two source times. With uniform tags on these times the probability of forcing both vertices is at least $1/L^2$, by the nonedge tag in a common time or the two singleton tags in distinct times. The forcing event only involves those tags. Under the actual law a probability less than $1/(2L^2)$ costs a deficit at least $1/(4L^4)$ on the group. Each source time occurs in at most $3m$ groups, including multiplicities. Their total deficit is at most $3md_2$. Hence at most $6L^2K_1D+12mL^4d_2\le K_2D$ target edges are defective. The same count applies to source edges whose images are nonedges, since $P$ bijects the two universes of pairs and both edge sets have the same size.
+
+Discard the source components containing defective source edges, and those whose images contain an endpoint of a defective target edge. At most $3K_2D$ components are discarded. Each remaining component is mapped isomorphically onto a whole component. All its edges are preserved, and every target neighbour of its image has a preimage adjacent to a vertex of the component. Connectedness gives the assertion. Its type is unchanged, since the types in $\HH$ are distinct. Complete these assignments arbitrarily to an automorphism $P_*$, matching the remaining components by type. At most $3mK_2D$ input positions change images. Thus
+\[
+                 \E|Z+P_*C|\le (K_1+6mK_2)D,
+\]
+as required.
+\end{proof}

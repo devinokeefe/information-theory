@@ -1,0 +1,64 @@
+\section{Matching subwords by entropy}\label{s:metric}
+For a binary word $V$ of length $N$ and $C\subseteq[N]$ let $V_C$ be the subword read in increasing order, with $[N]=\{0,\ldots,N-1\}$. Identify a subset with its indicator vector, writing $+$ for symmetric difference and $|C|$ for weight. A permutation acts on a subset by taking its image.
+
+Let $V,U$ be jointly distributed binary strings of length $N$ with an arbitrary joint law, and put $d_V=N-H(V)$ and $d_U=N-H(U)$. For deterministic masks $C,Z$ set
+\[
+    d(C,Z)=H(V_C\mid U_Z)+H(U_Z\mid V_C).
+\]
+For random masks an expression such as $\E d(C,Z)$ averages this function of two sets, keeping the law of $V,U$ fixed. In the channel the masks are independent of the pair $(V,U)$.
+
+\begin{lemma}[Uniform mask]\label{t:uniform}
+Suppose $X$ is uniform on all subsets of $[N]$ and $Y$ is any random subset coupled with $X$. Put $K=d_V+d_U+\E d(X,Y)$. There is a single coordinate permutation $P$ such that for \emph{all} $C,Z\subseteq[N]$,
+\[
+              |Z+PC|\le d(C,Z)+2^{26}K .
+\]
+\end{lemma}
+\begin{proof}
+Write $\Delta(S,T)=H(S\mid T)+H(T\mid S)$ for the information distance between random variables on a common space. It obeys the triangle inequality by the chain rule. Two subwords of the same raw word satisfy
+\begin{equation}\label{e:side}
+ |Z+Z'|-2d_U\le\Delta(U_Z,U_{Z'})\le |Z+Z'|
+\end{equation}
+by expanding $2H(U_{Z\cup Z'})-H(U_Z)-H(U_{Z'})$ and using the whole-string deficit on the union. In particular a change of one mask costs at most its Hamming distance in $d$.
+
+For any two pairs of masks,
+\begin{align}
+ &d(C\cap C',Z\cap Z')+d(C\cup C',Z\cup Z')\notag\\
+ &\hspace{23mm}\le d(C,Z)+d(C',Z')+d_V+d_U. \label{e:lattice}
+\end{align}
+Apply submodularity to the joint entropy of the selected coordinates on the two copies of $[N]$ in the expression $2H(V_C,U_Z)-H(V_C)-H(U_Z)$. Each marginal submodularity gap is at most the whole-word deficit. Indeed the gap for $V$ is $H(L\mid I)+H(R\mid I)+H(I)-H(L,R,I)$ for the disjoint left, right and common subwords, and the three positive terms are bounded by their lengths.
+
+For each $C$ choose a minimizer $f(C)$ of $d(C,Z)$ over $Z$. Then $\E d(X,f(X))\le K$. Apply~\eqref{e:lattice} to $X$ and its complement $\bar X$ with these minimizing partners. The intersection term on the left is at least $|f(X)\cap f(\bar X)|-d_U$. The union term is at least $N-|f(X)\cup f(\bar X)|-d_V$. As both inputs are uniform this gives
+\[
+                     \E|\overline{f(X)}+f(\bar X)|\le4K .
+\]
+If $X,X'$ have any coupling with uniform marginals, write $C=X+X'=(X\cap\bar X')\cup(X'\cap\bar X)$. Apply~\eqref{e:lattice} at the three gates of this formula, dropping the unused nonnegative term. Replace the two outputs for complemented inputs by complements of their outputs. Each change only affects coordinates where these disagree. Thus
+\begin{equation}\label{e:xor}
+               \E d(C,f(X)+f(X'))\le4K+3K+8K=15K .
+\end{equation}
+If $X,X'$ are independent, $C$ is uniform. The triangle inequality and~\eqref{e:side} show that
+\[
+                \E|f(X)+f(X')+f(X+X')|\le18K .
+\]
+
+There is a binary linear map $J$ with $\E|JX+f(X)|\le18K$. For one output bit, put $g(x)=(-1)^{f_i(x)}$ and denote its additivity failure probability by $p_i$. Fourier expansion on the uniform cube gives
+\[
+       1-2p_i=\E g(X)g(X')g(X+X')
+          =\sum_\chi\widehat g(\chi)^3
+          \le\max_\chi\widehat g(\chi),
+\]
+where $\sum_\chi\widehat g(\chi)^2=1$. The corresponding character disagrees on at most a $p_i$ fraction of inputs. Sum these bounds over the bits.
+
+Now \emph{fix} $C$ and take $X'=X+C$. Both marginals are uniform. Replacing the two terms in~\eqref{e:xor} by the linear approximations gives the pointwise bound
+\[
+                            d(C,JC)\le51K .
+\]
+Equations~\eqref{e:side} and~\eqref{e:lattice} and the triangle inequality now imply
+\[
+              |J(C\cap C')+(JC)\cap(JC')|\le156K .
+\]
+For independent uniform $C,C'$, each row $a$ of $J$ with at least two ones contributes at least $1/4$ in expectation. Its defect is bilinear over $\mathbb F_2$ with nonzero matrix $\operatorname{diag}(a)+a^{\mathsf T}a$. The first argument is outside the left kernel with probability at least $1/2$, and then the result is fair. There are at most $624K$ such rows. Zero them to obtain $J_0$ with $d(C,J_0C)\le675K$ for every $C$.
+
+Let $M$ be the set of zero columns of $J_0$. Since $J_0 M=0$, we have $|M|-d_V\le H(V_M)\le675K$. Keep one unit row for each used column and complete to a permutation matrix $P$, changing at most $676K$ rows. Thus $d(C,PC)\le1351K$. Apply the triangle inequality once more and~\eqref{e:side} to get $|Z+PC|\le d(C,Z)+1353K$, which implies the stated bound.
+\end{proof}
+
+The passage through $X'=X+C$ is important. An average bound for a uniform subset alone need not say anything about the sparse, constant-weight subsets used in the channel.

@@ -1,0 +1,62 @@
+\section{Block length and effective approximation}\label{s:grouping}
+
+Noncomputability by itself would exclude equality with a computable finite-letter optimum. A stronger obstruction follows here from the positive sum in~\eqref{e:value} and the effective separation in~\eqref{e:externalgap}.
+
+\begin{lemma}\label{t:slow}
+For any uniformly computable reals $b_N\le\val$ and any effectively null nonnegative $\epsilon_N$ one has $\val-b_N>\epsilon_N$ for all sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+Let $w_i=8^{-\tau_i}/28$. Use a decidable syntax for descriptions of machines with empty input, translated effectively to the game theorem's encoding. We can encode a fixed program with a binary integer $j$ as an embedded constant in $o(j)$ bits. For sufficiently large $j$ the finite set of descriptions of length at most $j$ is nonempty and computable from $j$. Put
+\[
+      \Delta_j=\min_{|M|\le j} w_{i(M)}g_M>0 .
+\]
+Choose strictly increasing computable cutoffs $N_j$ such that $\epsilon_N<\Delta_j/8$ for every $N\ge N_j$. This is possible by effective nullity.
+
+For every $N_j\le N<N_{j+1}$, enumerate the nonnegative rational lower sums $s=\sum_iw_i l_i$ from Section~\ref{s:score} until
+\[
+                         s>b_N-\Delta_j/8 .
+\]
+One can dovetail the strict comparisons with increasing precision in $b_N$. This search terminates whether or not $b_N$ is accurate. If $\val-b_N\le\epsilon_N$, then $\val-s<\Delta_j/4$. In that case \emph{every} halting machine $M$ of length at most $j$ passes the test
+\[
+                          l_{i(M)}>a_M-g_M/2,
+\]
+since its individual weighted deficit is at most $\val-s$. For every $N$, accurate or otherwise, only halting machines can pass, by~\eqref{e:externalgap}.
+
+Simulate all machines passing any of these tests over the finite interval of $N$ until all have halted. The maximum running time found, or zero for an empty list, is a total computable function $f(j)$, extended by zero on the finite initial range with no machines. If even one accurate $N$ exists in the interval, $f(j)$ bounds the running time of every halting machine of length at most $j$. This is impossible for each sufficiently large $j$. A machine containing $j$ and the fixed code for $f$ therefore has length at most $j$ for all sufficiently large $j$ and can compute $f(j)$, then run for more than $f(j)$ steps and halt. Thus every sufficiently late interval contains no accurate $N$.
+\end{proof}
+
+For the weighted supports, including the sum, the map from $\val$ is computable affine with slope $\lambda\delta>0$. For the common rate, replace $\val$ by $x\in[0,1]$ in~\eqref{e:common}. Implicit differentiation gives the derivative $\delta\lambda_*/(1+\lambda_*)$, with $2<\lambda_*<4$ throughout. Since $\delta=\log(1+1/q)\ge1/(q+1)$, the inverse of each map on its image has Lipschitz constant at most $2(q+1)$. Clip the lower estimates to that image interval by minima and maxima, then apply the computable inverse. These are uniformly computable lower estimates of $\val$ with errors at most $2(q+1)$ times the original errors. A fixed positive integer multiple of an effectively null sequence is effectively null. Lemma~\ref{t:slow} proves the first assertion of Theorem~\ref{t:gap}.
+
+\subsection{The finite-letter regions}
+We spell out the computability step for the Han--Kobayashi inner bound. In this section $W$ denotes our channel. Treat $n$ uses as a single letter of $W^{\otimes n}$. Write $X_i,Y_i$ for these larger input and output letters in this subsection. With the usual distribution
+\[
+          p(q)p(u_1,x_1\mid q)p(u_2,x_2\mid q)
+                   W^{\otimes n}(y_1,y_2\mid x_1,x_2),
+\]
+put, for $j\ne i$,
+\begin{align*}
+ a_i&=I(X_i;Y_i\mid U_1,U_2,Q),&
+ d_i&=I(X_i;Y_i\mid U_j,Q),\\
+ e_i&=I(X_i,U_j;Y_i\mid U_i,Q),&
+ g_i&=I(X_i,U_j;Y_i\mid Q).
+\end{align*}
+The compact form of the region~\cite{HK,CMGE,NXY} uses nonnegative rates with
+\begin{align*}
+ R_i&\le d_i\quad(i=1,2),\\
+ R_1+R_2&\le\min\{g_1+a_2,\ g_2+a_1,\ e_1+e_2\},\\
+ 2R_1+R_2&\le g_1+a_1+e_2,\qquad
+ R_1+2R_2\le g_2+a_2+e_1 .
+\end{align*}
+Take the closure of the union over the distributions. Time sharing is included in the seven right sides via $Q$. The equivalence with the original split-message bound uses the union over laws \cite[Theorem~2 and Lemmas~1--2]{CMGE}. If the inner bound is stated with strict inequalities, time-share with a law using only the two independent uniform noiseless private symbols and constant auxiliaries. This law has all seven right sides strictly positive. Time-sharing a boundary pair with the zero rate pair under that law makes the seven displayed inequalities strict and approximates the original pair arbitrarily well. Denote by $b_n$ the optimum for our objective divided by $n$.
+
+For clarity, loose finite cardinality bounds suffice. At fixed $q$ and fixed second-user law, expand the seven right-hand sides as sums of conditional output entropies with signs. Terms conditioned on $U_1$ average linearly over its distribution for the given conditional input laws. All other terms depend on the first user through its input marginal. Preserve that marginal and the seven linear sums, using Carath\'eodory's theorem. This gives at most $|\mathcal X_1|^n+7$ values of $U_1$, where $\mathcal X_1$ is the original input alphabet. Repeat for $U_2$, relabelling separately at each $q$. Preserving the seven averaged bounds gives at most eight values of $Q$.
+
+The resulting optimization on products of finite simplices is uniformly computable. Conditional entropies are differences of joint entropies, and $-x\log x$ has an effective modulus on $[0,1]$ with value zero at zero. A change by at most $\epsilon$ in each of the seven right sides can be accommodated by decreasing each rate by $\epsilon$, clipped at zero. Indeed each row either becomes zero or decreases by at least $\epsilon$, and the new right sides are nonnegative. This argument applies in both directions. Use a rational simplex grid fine enough under the entropy modulus, approximate the right sides by nonnegative rationals, and solve the resulting bounded rational polygons by vertex enumeration. A perturbation of at most $\epsilon$ in the bounds changes a weighted optimum by at most $(1+\lambda)\epsilon$ and an equal-rate optimum by at most $\epsilon$. For the latter intersect each polygon with the diagonal. At any computable real slope the finite maximum of the objective values at rational vertices is computable to arbitrary accuracy, with no need to decide ties. The inner bound is achievable for average error, so $b_n\le c$ by Theorem~\ref{t:channel}. The noncomputability of $c$ gives strict inequality at every finite $n$.
+
+Given $\epsilon>0$, choose a \emph{finite} zero-error code of some length $d$ from Section~\ref{s:zero} with normalized objective greater than $c-\epsilon$. For the equal-rate objective, obtain such a code by approaching the point $p=p_*$ with both rates greater than $c-\epsilon$ and restricting both message sets to the smaller cardinality, which preserves zero error and gives the smaller rate to both users.
+
+For every $n\ge d$ concatenate $\lfloor n/d\rfloor$ independent copies of this fixed code and pad the remaining positions by fixed symbols. Each rate is multiplied by $d\lfloor n/d\rfloor/n$. Under independent uniform messages each grouped mutual information $I(X_i;Y_i)$ equals the logarithm of the corresponding message count, since the encoder is injective and decoding is exact. With constant auxiliaries all four quantities $a_i,d_i,e_i,g_i$ equal this mutual information. Thus the normalized grouped region contains the padded rates. This proves $\liminf_n b_n\ge c-\epsilon$, and the same lower bound holds for the best normalized zero-error objective at length $n$. Both sequences converge to $c$ along all lengths.
+
+For any total computable function $f$ with natural values, put $F(j)=\max\{1,f(j)\}$. Apply the first assertion of Theorem~\ref{t:gap} to $\max_{1\le n\le F(j)} b_n$ and $\epsilon_j=2^{-j}$. The best normalized zero-error code objective over the same finite range is likewise computable by exhaustive finite search. Each user's encoder in a zero-error code must be injective, giving finite message bounds. Taking a maximum of computable rates over these finitely many codes computes the optimum even when a maximizing code is unknown. These facts finish the proof of Theorem~\ref{t:gap}.
+
+For instance, the unnormalized sum-rate gap on $W^{\otimes n}$ is greater than $n/\log(n+2)$ for every sufficiently large $n$. Indeed grouping and padding give sum capacity $n\sumcap$ there, and $1/\log(n+2)$ is effectively null. The theorem supplies no numerical starting index for this inequality.

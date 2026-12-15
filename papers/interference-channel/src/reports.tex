@@ -1,0 +1,51 @@
+\section{Reading and checking a permutation action}\label{s:reports}
+
+We apply the finite mask alphabet to the score in Theorem~\ref{t:score}. There are $r=38$ local colour bits and $b=63$ named permutations. The score at a point uses the local colour, a list $\mathcal R$ of pairs $(u,j)$ asking for bit $j$ at the endpoint of a nonempty walk $u$, and a list $\mathcal W$ of $k$ nonempty walks to be tested for fixed points. Freely cancel adjacent inverse pairs and remove duplicate queries. Empty walks require no reports. Appendix~\ref{s:spec} specifies the lists and one fixed order. We use $a=r+k$ declaration bits.
+
+\subsection{Fields in one letter}
+A letter supplied by sender 2 contains a tag, $k$ binary probes $T_w$, the submitted colour $c\in\bits^r$, and $k$ bits $b'_w$ declaring that a walk moves the current vertex. It also specifies chains of reported symbols.
+\begin{itemize}[leftmargin=*]
+\item For $(u,j)\in\mathcal R$ use one bit chain starting at $c_j$.
+\item For $w\in\mathcal W$ use a bit chain starting at $T_w$ and a three-colour chain starting at a freely chosen symbol $l_w\in\{0,1,2\}$. Encode the latter symbols by two binary digits throughout.
+\end{itemize}
+A chain includes its start and one entry per step. It processes the walk in \emph{reverse} of walking order. Indeed for a step $g$, we intend the next field at time $i$ to equal the preceding field at time $g(i)$. For a walk that first moves by $g$ and then by $h$, the desired terminal value is $f(h(g(i)))$, obtained by first replacing $f$ by $f\circ h$ and then composing with $g$.
+
+For each step of a chain with letter $g$ put its preceding bit in the input data for $g$ and its next bit in the corresponding output data. For an inverse step exchange their roles. Apply this rule to both bits in a three-colour chain. These assignments specify the $d_g$ slots per generator and
+\[
+                 J=1+\sum_g d_g
+             =1+\sum_{(u,j)\in\mathcal R}|u|+3\sum_{w\in\mathcal W}|w| .
+\]
+The path components of the output mask carry the $r+k$ bits $(c,b')$ in order. The channel can now compute $C$ and check that $Z$ is an admissible mask as required in Section~\ref{s:forest}. Treat all these one-letter restrictions as part of the input alphabet.
+
+Evaluate $z,\bad$ using $c$, the terminal colour-bit reports and the declared fixed points $1-b'_w$. Denote the reported values by $\widehat z,\widehat{\bad}$. Set $F=1$ if any declaration of a fixed point has a probe terminal different from its start, or any declaration of a moved point has its three-colour terminal equal to its start. Otherwise $F=0$. The integer reward computed by the channel is
+\begin{equation}\label{e:reward}
+               \raw=\widehat z-1024\,\widehat{\bad}-8192F .
+\end{equation}
+Neither the evaluation nor membership in the one-letter alphabet uses a permutation of times. Such permutations will arise only in the block analysis.
+
+\begin{proposition}\label{t:reports}
+For every block law as in Section~\ref{s:forest} with these chain restrictions,
+\begin{equation}\label{e:action}
+     \sum_{i=1}^n \E\raw_i\le n\val+K_4 D,\qquad
+                     K_4=2^{20}(J+2)K_3 .
+\end{equation}
+Conversely every coloured finite action on $n$ points admits a fixed forest automorphism $P_*$ and reports for all tag and probe strings such that $Z=P_*C$, the reported local score is correct, and $F=0$ everywhere.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{t:forest}. For the tree component of type $g$ let $g(i)$ be the source time mapped to target time $i$ by $P_*$. This is a permutation of times. The tree has trivial automorphism group, so a matched component has its output data at $i$ equal to the input data at $g(i)$. For every path type the automorphism gives a reversal bit at each target time. Since input declarations are all zero, these bits prescribe a colour $\tilde c_i$ and moved declarations $\tilde b_i$ that must hold whenever the corresponding path components match. These prescriptions are deterministic, even when the submitted reports depend arbitrarily on the probes. The expected number of times at which some submitted declaration bit, including a colour bit, differs from its prescription is at most $K_3D$.
+
+Form ideal terminal reports using the extracted permutations, starting with the prescribed colour for colour reads and the actual probe and three-colour starts for the other chains. Each binary step equation fails in expectation at most $K_3D$ times, by~\eqref{e:recovery}. This remains true for a reversed step, after reindexing. Substitution along a chain adds Hamming errors without amplification, since the steps are permutations. Each colour chain has in addition at most $K_3D$ expected starting errors. There are at most $J-1$ colour chains. Thus the expected number of sites at which any terminal or declaration must be replaced to realize these ideal reports and prescriptions is at most $(2J+1)K_3D$. The reward changes by at most $9217$ per changed site.
+
+Let $b_i$ be the actual moved indicators on this action. Where $\tilde b_i=b_i$ the ideal reward is at most the true score on the prescribed colours. At any other time choose the first wrong index, using only the fixed prescription and action. If it falsely asserts movement then the ideal three-colour test fails with certainty. If it falsely asserts a fixed point, its ideal probe test compares two distinct bits $T_w(i)$ and $T_w(w(i))$. Their probability of disagreement is at least $1/4$ unless their joint deficit is at least $1/16$. Each probe coordinate occurs in at most two chosen pairs, since the word acts by a permutation and the choice of indices is fixed. The sum of their deficits is at most $2d_2$ by the chain rule observation in the proof of Lemma~\ref{t:forest}. There are therefore at most $32d_2$ exceptional times.
+
+At a nonexceptional wrong site the possible gain in the reported score is at most $1025$, while the expected penalty is at least $8192/4$. At an exceptional site the gain is at most $1025$. The true mean score is at most $\val$, so
+\[
+    \sum_i\E\raw_i
+      \le n\val+32\cdot1025\,d_2+9217(2J+1)K_3D
+      \le n\val+K_4D .
+\]
+In particular we did not condition the probe distribution on the submitted declarations.
+
+For the converse take the given finite action and its colours. For every queried word three-colour each of its nontrivial cycles properly and colour the fixed points arbitrarily. Use the actual movement bits and fill every chain by the prescribed compositions. Choose $P_*$ to bring tree type $g$ from $g(i)$ to $i$. Keep the paths at their own times, reversing exactly those with prescribed bit one. It maps every $C$ to an admissible $Z=P_*C$. The three-colour checks pass for all moved points, including on odd cycles. The probe checks pass for fixed points regardless of the probes. The claimed score is the actual one.
+\end{proof}

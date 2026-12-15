@@ -1,0 +1,97 @@
+instance/channel.py
+counters 6
+generators 63
+colour_bits 38
+colour_reads 352
+fixed_tests 84
+binary_steps 1515
+cells 1700
+tracks 354762
+selected 10200
+tags 125856431776
+tag_bits 37
+bonus_q 1005187122225072627768723555337215408032957115663109676762900469336767008150692898197827869296334992532967411848775564259198461924081664
+private1_max_bits 10324
+private2_max_bits 355214
+
+instance/verify.py
+Forest and prefix counts checked at all 354762 slots
+Nonedge ranks checked at component boundaries and random rows
+Payload-independent tag intersections checked on 18 groups
+All local checks pass at each of 5376 truncation vertices
+Three corruptions detected and an isolated accepting history checked
+Both raw data decoders and ports checked for identity at block size 1
+Both raw data decoders and ports checked for odd cycles at block size 3
+Both raw data decoders and ports checked for random actions at block size 6
+Counter outputs match direct programs 1 through 982
+All finite checks passed.
+
+checks/check_reduction.py
+Parity rows with repeated questions and a single constant 74896
+All actions on 1 to 4 points 14049 full translation actions 88 partly passing 108
+Mixed 15-point action with noncommuting remainder passed
+
+checks/check_compiler.py
+Marked-cycle configurations 140554 valid cycles 6780
+Three-name configurations 70245 retained signed steps 29850
+Steps leaving the eligible set 56352 retained steps with exterior intermediate points 9312
+
+checks/check_truncation.py
+Duration-age rows 21528 comparison families 18
+Records and beads 15430109652379636576095107377820231747481107980313510306972883795189180716550040339619159085840508324405300350572626668228745774556454303188639427323216172971380287869988146175606930800640
+Unused padding 15027467407705055931160638738724529218107079762625408296976040865774761020110670668015375444056799832991489359486692685995288470981902540748060086339175012138486772524796642576548486971392
+Population 30457577060084692507255746116544760965588187742938918603948924660963941736660711007634534529897308157396789710059319354224034245538356843936699513662391185109867060394784788752155417772032
+One signalled root at duration 206. Mean reward 1/(28*8^206).
+
+checks/check_selector.py
+3876 laws of 4 equiprobable atoms over 2-bit pairs passed all lattice and uniform-mask inequalities.
+The 40,320 bijections of the 3-cube yield exactly 48 zero-loss signed permutations. All 64 mask comparisons per zero-loss map had the predicted distance.
+Exhausted 33825 binary generator matrices of length 5 and dimension parameter 0 to 3 under all 32 selectors. Exact rank counts and union bounds passed.
+
+checks/check_hk.py
+HK laws 7096 vertices 21114 split cases {'base split': 17813, 'drop 1': 1474, 'drop 2': 1492, 'extra lower bound active': 335}
+
+checks/check_coupling.py
+Target masks 8 one-entry spare-group replacements 8192
+Balanced conditional perturbations 12870 minimum resampling mass 31/512
+
+checks/check_masks.py
+metric bijections 40320 zero-loss maps 48 largest observed excess/K 4.0 largest uniform d(C,LC)/K 6.0
+dependent-mask pair inequalities checked 786432
+exact Boolean functions 65536 worst nearest-character/test ratio 0.8888888888888888
+triple coupling, all 8 targets and 240 extreme perturbations
+forward/inverse chain checks 880
+tag fill 200 vertices, g 1 half 100 singletons 200 pairs 19701
+tag fill 200 vertices, g 63 half 100 singletons 200 pairs 19701
+tag fill 200 vertices, g 0 half 100 singletons 200 pairs 19701
+tag fill 442 vertices, g 0 half 221 singletons 442 pairs 97020
+tag fill 400 vertices, g 63 half 100 singletons 400 pairs 79401
+
+checks/check_forest.py
+354762 adjacency lists, 354823 nonadjacent intervals, 62927506364 ranked nonedges accounted for
+13 singleton and 11 paired tag groups passed with three assignments each
+
+checks/check_decoders.py
+Trial 72 verified 352 colour and 84 fixed-point paths, all 1515 steps, 7 full decodes, odd cycles, constant probes, injected movement and fixed-point declarations.
+Trial 149 verified 352 colour and 84 fixed-point paths, all 1515 steps, 7 full decodes, odd cycles, constant probes, injected movement and fixed-point declarations.
+
+checks/check_roundtrip.py
+blocks 1 letters 1
+blocks 2 letters 8
+blocks 3 letters 10
+blocks 4 letters 13
+blocks 5 letters 18
+blocks 6 letters 29
+blocks 7 letters 33
+blocks 8 letters 41
+blocks 9 letters 46
+blocks 10 letters 59
+blocks 11 letters 62
+blocks 12 letters 68
+blocks 13 letters 75
+blocks 14 letters 80
+blocks 15 letters 87
+blocks 16 letters 95
+{'blocks': 16, 'letters': 95, 'bits_of_V': 33702390, 'payload_bits': 969000}
+
+Passed 12 programs.

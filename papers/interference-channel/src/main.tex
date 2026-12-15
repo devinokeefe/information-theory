@@ -1,0 +1,73 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\usepackage{graphicx}
+\title[An interference channel with noncomputable capacity]{A two-user interference channel\\with noncomputable capacity}
+\date{15 December 2026}
+\keywords{Interference channel, zero-error capacity, computability, subgroup test, Han--Kobayashi region}
+\subjclass[2020]{Primary 94A24, Secondary 03D25, 94A17}
+\hypersetup{
+  pdftitle={A two-user interference channel with noncomputable capacity},
+  pdfauthor={},pdfsubject={A finite deterministic memoryless interference channel of full halting degree},
+  pdfkeywords={network information theory, computability, sofic value, zero-error capacity}
+}
+\newcommand{\val}{\mathcal V}
+\newcommand{\bad}{\mathsf{bad}}
+\newcommand{\done}{\mathsf{done}}
+\newcommand{\tagset}{\mathcal T}
+\newcommand{\raw}{\rho}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HK}{\mathsf{HK}}
+\newcommand{\Dzero}{\mathbf 0'}
+\newcommand{\eqcap}{C_{\mathrm{eq}}}
+\newcommand{\sumcap}{C_{\mathrm{sum}}}
+\newcommand{\err}{\mathop{\rm err}}
+\newcommand{\CZ}{(C,Z)}
+\newcommand{\comp}{^{\rm c}}
+\newcommand{\cs}{C_*}
+\newcommand{\logtwo}{\log_2}
+\newcommand{\blank}{\varnothing}
+\newcommand{\sat}{\mathsf{sat}}
+\newcommand{\ttstate}[1]{\mathsf{#1}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We give a fixed pair of maps between finite alphabets for which the sum capacity and the largest equal rate of a two-user interference channel each have the Turing degree of the halting problem. Both values agree for zero error, vanishing maximal error and vanishing average error. We determine a common boundary arc whose interior points are exposed. No finite grouping of channel uses makes the Han--Kobayashi region exact, even for the sum rate. The first grouping that achieves a gap at most $2^{-j}$ eventually exceeds every total computable function of $j$.
+
+Two ingredients allow this construction. We combine a sequence of sofic values of subgroup tests into one bounded local score on finite permutation actions. We then show that one permutation of bit positions matches the masks used to select subwords, with expected disagreement bounded linearly in the entropy loss. Its action on a finite forest implements the permutations required by the score. The channel itself acts separately at each use.
+\end{abstract}
+\maketitle
+\tableofcontents
+\smallskip
+\noindent{\small\textit{Research disclosure.} The arguments and text were developed in an AI research session. The accompanying repository describes the checks and their scope.}
+
+\let\amssection\section
+\renewcommand{\leftmark}{\rightmark}
+\renewcommand{\section}[1]{%
+  \amssection{#1}%
+  \edef\currentsection{\thesection}%
+  \expandafter\sectionheading\expandafter{\currentsection}{#1}}
+\newcommand{\sectionheading}[2]{\markboth{}{\textsc{#1.\enspace #2}}}
+
+\input{introduction}
+\input{score}
+\input{metric}
+\input{forest}
+\input{reports}
+\input{channel}
+\input{grouping}
+\Needspace{8\baselineskip}
+\let\section\amssection
+\appendix
+\markboth{}{\textsc{Appendix A.\enspace A fixed specification}}
+\input{spec}
+\clearpage
+\markboth{}{\textsc{References}}
+\input{references}
+\end{document}

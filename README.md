@@ -20,7 +20,7 @@ The first two papers can be read independently.
 - **Quantum entropy.** Theorem 6.1 realizes the classical entropy cone as an exposed face and an integer linear retract of a larger quantum entropy cone. For the eight-system inequalities and the three-dimensional sections, the end of Section 1 gives a shorter route to Section 7. The [coefficient table](papers/quantum-entropy-inequalities/eight-system-forms.tsv) specifies the three forms used there.
 - **Geometry and optimization.** Section 2 states the inputs from the first two papers. The classical results use the simulation theorem. Their quantum counterparts also use the retraction. Section 4 treats optimization with total quantum entropy, or the entropy of one designated classical variable, as the unit, and the problem of deciding whether an optimum is attained at a finite example.
 
-## Quantum information and zero-error capacity
+## Channel capacities and quantum information
 
 Dated 15 December 2026.
 
@@ -31,6 +31,7 @@ Dated 15 December 2026.
 | [Unbounded Block Lengths for the Entanglement-Assisted Classical Capacity Region of a Multiple-Access Channel](papers/entanglement-assisted-multiple-access/entanglement-assisted-multiple-access.pdf) | 12 | [Source, prior work and checks](papers/entanglement-assisted-multiple-access/) |
 | [Almost Maximal Quantum Zero-Error Capacity after an Arbitrary Delay](papers/delayed-zero-error-capacity/delayed-zero-error-capacity.pdf) | 23 | [Source, prior work and checks](papers/delayed-zero-error-capacity/) |
 | [The Arithmetic of Shannon Capacity and the Powers That Attain It](papers/arithmetic-of-shannon-capacity/arithmetic-of-shannon-capacity.pdf) | 14 | [Source, prior work and checks](papers/arithmetic-of-shannon-capacity/) |
+| [A Two-User Interference Channel with Noncomputable Capacity](papers/interference-channel/interference-channel.pdf) | 22 | [Source, prior work and checks](papers/interference-channel/) |
 
 Theorem 1.1 of the Schmidt-rank paper gives the sharp minimum of the squared Frobenius norm after projecting a matrix of rank at most $d$ onto traceless matrices at every tensor factor, for each list of singular values. At rank two this is Conjecture S1 of Das, Bäuml and Horodecki. The paper's [README](papers/sharp-schmidt-rank-margins/README.md) lists which cases were already known, what checked each theorem, and how to run the checks.
 
@@ -41,6 +42,8 @@ The entanglement-assisted paper gives a two-sender channel, with input dimension
 The zero-error paper shows that a channel whose first $h$ uses cannot send one classical bit perfectly can still have quantum zero-error capacity $\log_2 d-o(1)$, uniformly in $h$, answering a question of Shirokov. The delayed-helper statement is an existence result for general $h$, with explicit channels for $h=1$.
 
 The Shannon capacity paper characterizes the sets of powers at which a graph attains its Shannon capacity as exactly the subsets of the positive integers closed under addition, and realizes every sufficiently late term $na+b$, for real algebraic $a>0$ and $b$, as the capacity of a finite connected graph.
+
+The interference-channel paper gives one fixed pair of maps between finite alphabets for which the sum capacity and the largest equal rate of the two-user interference channel have the Turing degree of the halting problem, with the same values for zero error, vanishing maximal error and vanishing average error. No finite grouping of channel uses makes the Han–Kobayashi region exact for this channel. Noncomputability of quantum channel capacities when the channel is part of the input is due to Xiao and to Wang; the paper's [prior-work comparison](papers/interference-channel/PRIOR_ART.md) gives the details.
 
 ## Reproducing the entropy manuscripts
 
