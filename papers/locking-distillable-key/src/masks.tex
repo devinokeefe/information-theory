@@ -1,0 +1,113 @@
+\section{Bases with two posterior bounds}\label{sec:masks}
+
+Let $m$ grow through powers of two. Put
+\[
+ M=2^m,\qquad L=m^{12},\qquad \Lambda=m^2,\qquad
+ \eps=m^{-4},\qquad \nu=\frac{16\sqrt{\ln m}}m .
+\]
+For a list of $L$ unitaries on $\C^M$ and a nonempty set of
+indices $J\subseteq[L]$, define the ensemble
+\[
+             \rho_k^J=\frac1{|J|}\sum_{j\in J}
+                 U_j\projket{k}U_j^*,\qquad k\in[M].
+\]
+Its average is $I/M$. For an effect $E\ne0$ its posterior is
+$p_E^J(k)=\Tr(E\rho_k^J)/\Tr E$.
+
+\begin{lemma}\label{lem:masks}
+For all sufficiently large $m$ there is a list such that
+\begin{enumerate}
+\item for every $E\ne0$ the posterior $p_E^{[L]}$ is within
+$\eps$ in total variation of uniform,
+\item for every $E\ne0$, nonempty $J$ and set $S\subseteq[M]$
+of at most $M/\Lambda$ elements,
+\[
+                  p_E^J(S)\le 1/|J|+\nu .
+\]
+\end{enumerate}
+Both properties hold for the complex-conjugate list as well.
+\end{lemma}
+
+\begin{proof}
+Choose the $U_j$ independently with Haar measure. Write $P_S$
+for the coordinate projection onto $S$. For each unit vector $u$
+and fixed $S$ of size $s$, the variables
+$Z_j=\norm{P_SU_j^*u}^2$ are independent. The squared absolute
+coordinates of a uniform complex unit vector are independent
+mean-one exponential variables divided by their sum. This follows
+by normalizing a vector of independent complex Gaussians.
+Changing variables to the sum and the fractions gives the uniform
+law on the simplex for the fractions. Integrating the sum of $s$
+fractions, for $0<s<M$, gives the beta law with parameters
+$s,M-s$. In particular
+\[
+            \E Z_j^k=\prod_{i=0}^{k-1}\frac{s+i}{M+i}
+\]
+also at the deterministic endpoints. For $0\le v\le M/2$, the
+exponential series and $-\ln(1-x)\le x+2x^2$ give
+\[
+   \E\exp(v Z_j)\le(1-v/M)^{-s}
+                        \le\exp(vs/M+2v^2/M).
+\]
+Taking $v=M\eps/8$ bounds the probability that the sample mean
+exceeds $s/M+\eps/2$ by $\exp(-LM\eps^2/32)$.
+
+A Euclidean $\delta$-net on the complex unit sphere in dimension
+$D$ of size at most $(1+2/\delta)^{2D}$ follows by taking a maximal
+separated set and comparing disjoint balls of radius $\delta/2$ with
+the enclosing ball. Use a $1/4$-net for $u$ and all $2^M$ sets $S$.
+The failure probability is at most
+$9^{2M}2^M\exp(-LM\eps^2/32)$, tending to zero.
+The complement sets give the lower deviation as well.
+For $H=L^{-1}\sum_j U_jP_SU_j^*-(s/M)I$ we now have
+$\abs{\langle u,Hu\rangle}\le\eps/2$ throughout the net.
+Approximating a unit eigenvector at the largest absolute
+eigenvalue gives $\norm H\le\eps/2+\norm H/2$.
+Varying $S$ proves the total variation assertion on rank-one
+effects. A general normalized effect is a convex combination of
+rank-one projections.
+
+For the second assertion set $s_0=\lfloor M/\Lambda\rfloor$.
+It suffices to control every pair $j\ne j'$ and every set of size
+$s_0$, since smaller compressions have smaller norm. On a fixed
+coordinate sphere in $\C^{s_0}$ take two $1/4$-nets. If
+$\norm{P_SU_j^*U_{j'}P_S}>\nu$, a pair of net vectors has absolute
+matrix coefficient greater than $\nu/2$, by approximating a
+maximizing pair with total error at most half the norm. For a fixed
+pair of vectors the probability of this is
+$(1-\nu^2/4)^{M-1}$ by the preceding beta law for $s=1$.
+The union bound is at most
+\[
+ L^2 \binom{M}{s_0} 9^{4s_0}
+                   \exp\big(-(M-1)\nu^2/4\big).
+\]
+Its natural logarithm is bounded above by
+\[
+  24\ln m+\frac{M}{m^2}(1+2\ln m+4\ln9)
+                     -64(M-1)\frac{\ln m}{m^2}.
+\]
+Here $s\ln(eM/s)$ is increasing up to $M$.
+Thus with positive probability both required events hold.
+
+For such a list form the block row with columns the isometries
+$U_j|_{\C^S}$, $j\in J$. The Gram matrix has identity diagonal
+blocks and off-diagonal norms at most $\nu$. Its quadratic form on
+$(x_j)$ is at most
+\[
+ \sum_j\norm{x_j}^2+\nu\sum_{j\ne j'}\norm{x_j}\norm{x_{j'}}
+ \le(1+(|J|-1)\nu)\sum_j\norm{x_j}^2 .
+\]
+The same operator norm bound holds for $\sum_{j\in J}U_jP_SU_j^*$.
+Divide by $|J|$ and test against $E/\Tr E$. Conjugating all the
+matrices preserves these bounds.
+\end{proof}
+
+If part of a basis index is retained as a classical register,
+the posterior for an arbitrary effect on that register and the key
+is a mixture of the posteriors on its diagonal blocks. For a fixed
+value of the retained bits the remaining indices form the
+corresponding sublist. In particular, when $r$ independent fair
+bits of the index are missing, the second bound gives
+\eqref{eq:cap} with $h=2^{-r}+\nu$. An independent fixed local
+ancilla has no effect on either posterior bound, since it can be
+absorbed into the measurement.

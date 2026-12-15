@@ -1,0 +1,104 @@
+\section{A private state with a small PPT correction}\label{sec:shield}
+
+The starting point is the weighted swap of Horodecki et al.\
+\cite[Proposition~1]{HPHH} and the PPT approximation with the second
+coherence removed in B\"auml et al.\ \cite[Supplementary Note~4,
+Proposition~14]{BH}, Christandl and Ferrara
+\cite[Appendix~J, Examples~37--38]{CF} and Christandl, Ferrara and Horodecki
+\cite[Examples and Theorem~2]{CFH}. The organization of a
+higher-dimensional correction into two-by-two blocks for unequal
+key values appears in Rutkowski et al.\ \cite[Observation~1]{RSCH}.
+For the sum of the partial-transpose norms of the off-diagonal
+blocks and its relation to the wrong-key probabilities see also
+\cite[Observation~3 and the proof of Lemma~2]{SWRH}.
+We verify positivity and the cost directly. A binary choice of
+tensor factors with overlap controlled by Hamming distance also
+appears for bases in \cite[Lemma~2.11]{FHS}. We use the distance
+to control a sum of partial-transpose trace norms.
+
+Let $A_0,B_0$ be key registers of dimension $M=2^m$. The shield
+$A_1B_1$ consists of $N=5m$ pairs of qubits, with tracial state
+$\tau=I/4^N$. We use $A=A_0A_1$ and $B=B_0B_1$.
+Write $\Gamma$ for partial transpose on Bob's indicated systems
+in the computational bases. On one pair put
+\[
+       S\ket{ij}=(-1)^{ij}\ket{ji},\qquad i,j\in\{0,1\}.
+\]
+This is a self-adjoint unitary. Its partial transpose is zero off
+$\operatorname{span}\{\ket{00},\ket{11}\}$, and on that span is the
+matrix $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Thus $\abs{S^\Gamma}=\sqrt2(\projket{00}+\projket{11})$,
+where $\abs X=(X^*X)^{1/2}$.
+
+Choose binary words $c_k$ of length $N$, $k\in[M]$, and set
+\[
+   V_k=\bigotimes_{j=1}^N S^{c_{k,j}},\qquad
+   X_{kl}=V_k\tau V_l^*,\qquad Z_{kl}=\abs{X_{kl}^{\Gamma}} .
+\]
+The operators $X_{kl}$ and $X_{kl}^\Gamma$ are Hermitian and
+symmetric in the indices. The factors of $Z_{kl}$ are $I/4$ at
+coordinates of agreement, and
+$(\projket{00}+\projket{11})/(2\sqrt2)$ at the others.
+In particular
+\[
+ Z_{kl}^\Gamma=Z_{kl},\qquad
+ \Tr Z_{kl}=2^{-d_H(c_k,c_l)/2}.
+\]
+Define the two positive operators
+\[
+ \gamma=\frac1M\sum_{k,l}\ket{kk}\bra{ll}\otimes X_{kl},
+ \qquad
+ \zeta=\frac1M\sum_{k\ne l}\projket{kl}\otimes Z_{kl}.
+\]
+Indeed $\gamma$ is obtained from a maximally entangled key and
+$\tau$ by controlling the $V_k$ on the first key register. It has
+trace one. For any purification $\ket{\phi}$ of $\tau$, it has
+a purification
+\[
+       M^{-1/2}\sum_k \ket{kk}\otimes(V_k\otimes I_E)\ket{\phi}.
+\]
+Tracing Bob's key register removes all terms with $k\ne l$,
+and tracing the shield then gives the same Eve marginal at every
+$k$. Thus in the ideal state the reduced state on $A_0E$ is
+$(I/M)\otimes\phi_E$. In particular measuring Alice's key in
+\emph{any} basis gives a uniform symbol independent of Eve.
+
+The partial transpose of $\gamma+\zeta$ has diagonal blocks
+$\tau/M$ on matching key pairs. For each unordered pair $k\ne l$
+its block on $\ket{kl},\ket{lk}$ is
+\[
+              \frac1M\begin{pmatrix}
+               Z_{kl}&X_{kl}^\Gamma\\
+               X_{kl}^\Gamma&Z_{kl}
+              \end{pmatrix}.
+\]
+The sum and difference of the two entries are positive semidefinite
+since $Z_{kl}=\abs{X_{kl}^\Gamma}$. These subspaces exhaust the
+key registers, proving positivity.
+
+For independent uniform words the expected correction is
+\[
+ \E\Tr\zeta=(M-1)\left(\frac{1+2^{-1/2}}2\right)^N
+       \le \xi^m,\qquad
+       \xi=2\left(\frac{1+2^{-1/2}}2\right)^5<1.
+\]
+This uses one independent agreement trial per coordinate of each
+distinct pair of indices. Fix any list with trace at most this bound.
+Set
+\[
+ \omega=\frac{\gamma+\zeta}{1+\Tr\zeta},\qquad
+ b=\frac{\Tr\zeta}{1+\Tr\zeta}\le\xi^m .
+\]
+The state $\omega$ is PPT. We will use two different convex
+decompositions, in the original and the transposed picture,
+\begin{align}
+ \omega&=(1-b)\gamma+b\,\frac{\zeta}{\Tr\zeta},\label{eq:good}\\
+ \omega^\Gamma
+  &=(1-b)\left(\frac1M\sum_k\projket{kk}\otimes\tau\right)
+           +b\,\chi .\label{eq:transpose}
+\end{align}
+Here $\chi$ is the sum of the positive unequal-key blocks,
+normalized to trace one. The first term of \eqref{eq:transpose}
+is a product across laboratories conditional on the classical
+label $k$. Neither decomposition gives the users access to its
+mixing variable.

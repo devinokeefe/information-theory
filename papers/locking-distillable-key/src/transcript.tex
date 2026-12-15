@@ -1,0 +1,210 @@
+\section{An information bound for interactive transcripts}
+\label{sec:transcript}
+
+Let $X$ be uniform on $[M]=\{1,\ldots,M\}$, with $M=2^m$.
+Alice and Bob receive a product $\rho_X\otimes\sigma_X$ of local
+states. Put $\bar\rho=M^{-1}\sum_k\rho_k$ and define $\bar\sigma$
+in the same way. We add two private random switches. With probability
+$\alpha\in(0,1)$ replace Alice's input by $\bar\rho$, and independently
+replace Bob's by $\bar\sigma$ with the same probability. Write
+$\beta=1-\alpha$. Neither switch is revealed to the parties.
+
+A local effect $E$ with $\Tr E\bar\rho>0$ yields the posterior
+distribution
+\[
+            p_E(k)=\frac{\Tr E\rho_k}{M\Tr E\bar\rho}.
+\]
+For a cap $\Lambda\ge1$ suppose Alice has the bound
+\begin{equation}\label{eq:cap}
+        \sum_k (p_E(k)-\Lambda/M)_+\le h
+        \quad\text{for every such effect $E$.}
+\end{equation}
+Here $x_+=\max\{0,x\}$. It suffices that every set of at most
+$M/\Lambda$ points have posterior mass at most $h$, by taking the set
+where $p_E(k)>\Lambda/M$. For Bob suppose every posterior has
+total variation distance at most $\eps$ from uniform, namely
+\begin{equation}\label{eq:bobtv}
+    \sum_k \left(\frac1M-\frac{\Tr E\sigma_k}{M\Tr E\bar\sigma}\right)_+
+         \le\eps \qquad(\Tr E\bar\sigma>0).
+\end{equation}
+At $\Lambda=1$ the left hand side in \eqref{eq:cap} is also total
+variation distance.
+
+\begin{theorem}\label{thm:transcript}
+Take $g$ independent copies of this experiment, and allow an
+additional bipartite state independent of these copies with quantum
+mutual information at most $R$ bits. For any LOPC protocol, let
+$Z=(T,D_A,D_B)$ include the public messages and both final classical
+outputs. Then
+\begin{align}
+ I(X^g:Z)
+ &\le g\log\Lambda+(m+\log e)\left[g\big(\beta h+
+   (\beta^2\Lambda+\alpha\beta)\eps\big)
+     +\frac{2\beta\sqrt{\Lambda}}{\alpha}
+       \sqrt{(\ln 2)gR}\right],
+       \label{eq:interactive}\\
+ I(D_A:D_B\mid T)&\le I(X^g:Z)+R . \label{eq:keys}
+\end{align}
+Here $e$ is the base of the natural logarithm. There is no restriction
+on the local operations across the $g$ slots.
+\end{theorem}
+
+\begin{proof}
+We first bound the dependence of the two switch lists after observing
+the transcript. Then we convert that estimate to retained uncertainty
+about each label.
+
+\subsection*{The information available for correlating the switches}
+Let $U_i,V_i$ indicate replacement on the two sides in slot $i$,
+with $1$ denoting replacement. Keep a private, unused classical
+record of $U^g$ at Alice and of $V^g$ at Bob. Conditional on $X^g$
+the two extended laboratories start in a product state apart from
+the extra bipartite input. Their conditional mutual information is
+at most $R$.
+
+Consider a public message $J$ produced at Alice, with $W$ equal
+to the label list and the public history so far. Write $A,B$ for
+the laboratories just before this step and $A'$ for Alice's
+remaining systems. Data processing and the chain rule give
+\[
+ I(A:B\mid W)\ge I(A'J:B\mid W)
+   =I(J:B\mid W)+I(A':B\mid WJ).
+\]
+Bob's operation controlled by the announced $J$ can only decrease
+the last term. A message from Bob uses the same identity with the
+two laboratories exchanged. Local steps without announcements
+satisfy data processing directly. Before announcing any final
+outputs this proves
+$I(D_A:D_B\mid T,X^g)\le R$. Consequently
+\[
+ I(D_A:D_B\mid T)
+ \le I(D_A:X^g\mid T)+I(D_A:D_B\mid T,X^g)
+ \le I(X^g:Z)+R.
+\]
+For the analysis of the switches, append both classical outputs
+as messages, retaining the unused switch records. It follows that
+\[
+                     I(U^g:V^g\mid X^g,Z)\le R.
+\]
+Define $H_i=(U_{<i},V_{>i})$ and
+$\delta_i=I(U_i:V_i\mid X^g,H_i,Z)$. Expand first in the order
+$V_g,\ldots,V_1$, then at each summand in the order $U_1,\ldots,U_g$.
+Keeping just the term with matching indices gives
+\begin{equation}\label{eq:switches}
+                         \sum_i\delta_i\le R .
+\end{equation}
+
+\subsection*{Four laws for one slot}
+Fix $i$. First condition on
+$W_i=(X_{-i},H_i)=w$. The symbol $X_{-i}$ includes every label
+except $X_i$. The conditional law of $X_i$ is uniform, and the
+switches $U_i,V_i$ for this slot still have their independent
+original priors. For $X_i=k$ and transcript $z$, put
+\[
+\begin{array}{c|cccc}
+ (U_i,V_i) &(0,0)&(0,1)&(1,0)&(1,1)\\ \hline
+ \Pr\{Z=z\mid w,k,U_i,V_i\}&a&b&c&d .
+\end{array}
+\]
+The last value $d=d_z$ is independent of $k$. In all four cases
+the other slots and the auxiliary state are fixed or averaged
+in the very same way. The actual probability of $z$ given $w,k$ is
+\[
+            p=\beta^2a+\alpha\beta(b+c)+\alpha^2d .
+\]
+With Bob's slot replaced and all other inputs fixed as just
+described, the protocol induces a POVM on Alice's slot alone.
+Indeed each outcome is a positive linear functional of its density
+matrix and these functionals sum to trace. Thus $b/(Md)$ is an
+Alice posterior when $d>0$. With Alice's slot replaced the same
+reasoning identifies $c/(Md)$ as a Bob posterior. The two
+averages $M^{-1}\sum_k b$ and $M^{-1}\sum_k c$ both equal $d$.
+If $d=0$ then $a,b,c$ also vanish, since $d$ is the average of the
+outcome probability on independently chosen local letters. Therefore,
+writing $\E_k$ for the uniform average, we have for every $w$
+\begin{equation}\label{eq:one-sided}
+ \E_k\sum_z (b-\Lambda d)_+\le h,\qquad
+ \E_k\sum_z(d-c)_+\le\eps.
+\end{equation}
+
+If $p>0$, the posterior table of $(U_i,V_i)$ given $w,k,z$ is
+\[
+                 P=\frac1p\begin{pmatrix}
+                      \beta^2a&\alpha\beta b\\
+                      \alpha\beta c&\alpha^2d
+                  \end{pmatrix}.
+\]
+Let $Q$ be the product of its marginals. Put $P^{[1/2]}$ for
+the matrix of entrywise square roots. Its Frobenius norm is one.
+The smaller singular value is at most
+$\norm{P^{[1/2]}-Q^{[1/2]}}_F$, by evaluating on a unit vector in
+the kernel of the rank-one matrix $Q^{[1/2]}$. The larger is at most
+one. Consequently
+\[
+ \frac{\alpha\beta}{p}\abs{\sqrt{ad}-\sqrt{bc}}
+    \le \norm{P^{[1/2]}-Q^{[1/2]}}_F
+    \le \sqrt{(\ln 2)D(P\Vert Q)}.
+\]
+The last inequality follows by applying $-\ln x\ge 1-x$
+to $\sqrt{Q_{uv}/P_{uv}}$ on the support of $P$ and summing.
+Multiply by $p$, sum over $z$ and average over $w,k$.
+The average of the conditional relative entropies is $\delta_i$.
+Cauchy--Schwarz gives
+\begin{equation}\label{eq:det}
+   \E_{w,k}\sum_z\abs{\sqrt{ad}-\sqrt{bc}}
+        \le\frac{\sqrt{(\ln 2)\delta_i}}{\alpha\beta}.
+\end{equation}
+
+\subsection*{Retaining a bounded part of the likelihood}
+For $d>0$ set $b'=\min(b,\Lambda d)$ and $c'=\min(c,d)$.
+Thus $u=b'c'/d\le\Lambda d$ and $u\le bc/d$. If $u>a$, then
+\[
+ u-a=(\sqrt u-\sqrt a)(\sqrt u+\sqrt a)
+       \le 2\sqrt\Lambda\abs{\sqrt{bc}-\sqrt{ad}}.
+\]
+Also $b'-u\le\Lambda(d-c)_+$. The same inequalities for
+positive parts hold at zero by setting $u=0$. Hence
+\[
+ \min(a,\Lambda d)\ge b'-
+     \Lambda(d-c)_+-2\sqrt\Lambda\abs{\sqrt{bc}-\sqrt{ad}}.
+\]
+The function $x\mapsto\min(x,\Lambda d)$ is concave.
+Use the last display on $a$, the bounds $b',c'$ on $b,c$ and
+the exact value on $d$ in the mixture for $p$. Put
+$s_w=\E_k\sum_z\min(p,\Lambda d)$. Equations
+\eqref{eq:one-sided} and \eqref{eq:det} give
+\begin{equation}\label{eq:mass}
+ 1-\E_w s_w\le \beta h+(\beta^2\Lambda+\alpha\beta)\eps+
+       \frac{2\beta\sqrt\Lambda}{\alpha}
+          \sqrt{(\ln 2)\delta_i}.
+\end{equation}
+
+For clarity, $s_w$ is the mass of a subdistribution of the actual
+joint law of $X_i,Z$ conditional on $w$. Each entry of this
+subdistribution is at most $\Lambda d_z/M$. Write $s_z$ for
+its mass at $z$, with $\sum_z s_z=s_w$. On its normalized part at
+$z$, the largest posterior probability of a label is at most
+$\Lambda d_z/(M s_z)$ when $s_z>0$. Concavity of Shannon entropy
+and nonnegativity on the discarded part yield
+\[
+ H(X_i\mid Z,W_i=w)
+ \ge\sum_{z:s_z>0}s_z\log\frac{M s_z}{\Lambda d_z}
+ \ge s_w\log\frac{M s_w}{\Lambda}.
+\]
+The second step uses log-sum and $\sum_z d_z=1$. Zero mass
+contributes zero. Using $-s\log s\le(1-s)\log e$ for $0\le s\le1$
+now gives
+\[
+ I(X_i:Z\mid W_i)\le\log\Lambda+(m+\log e)(1-\E_w s_w).
+\]
+Finally the original independence gives
+\[
+ I(X^g:Z)=\sum_i I(X_i:Z\mid X_{<i})
+      \le\sum_i I(X_i:Z\mid X_{-i},H_i).
+\]
+Indeed the added variables are independent of $X_i$ before $Z$
+is observed and can only reduce the entropy conditioned on $Z$.
+Sum \eqref{eq:mass} and use
+$\sum_i\sqrt{\delta_i}\le\sqrt{gR}$ from \eqref{eq:switches}.
+This proves \eqref{eq:interactive}, also when $g=0$.
+\end{proof}

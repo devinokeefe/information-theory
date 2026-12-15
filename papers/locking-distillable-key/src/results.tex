@@ -1,0 +1,164 @@
+\begin{abstract}
+A single classical bit at Alice can lower the distillable secret
+key by a fixed fraction of the logarithm of the local dimension when
+it is discarded. We construct states with positive partial transpose
+on $6m$ qubits per party and one extra bit at Alice. With that bit
+the key is $m+O(\log m)$ bits per copy. Without it the key is
+$m/2+O(\log m)$. Both estimates hold for forward one-way and
+unrestricted two-way public communication, with Eve holding a
+purification. The estimate after losing $r$ basis bits is
+$2^{-r}m+O(\log m)$, uniformly in $r$. Losing $12\log_2 m$ bits in
+the longer construction leaves a rate tending to zero. The upper
+bound uses only secrecy from the public messages. Its main step is
+a bound on how much a collective interactive protocol can learn
+from two independently randomized copies of a classical label.
+\end{abstract}
+\maketitle
+\noindent{\small This work was produced in an AI research session.
+The arguments and the accompanying checks have not undergone journal
+peer review or formal proof verification.}
+
+\section{The loss of a basis bit}
+
+Suppose Alice and Bob share many independent copies of a bipartite
+state. Can the loss of a qubit at one end cost arbitrarily many
+secret bits per copy, even if the parties can discuss the state
+in both directions? We give an affirmative answer for distillable
+key. The lost qubit can be a uniform classical bit. Even the state
+before the loss can have positive partial transpose (PPT).
+
+Write $\Kf(A:B)$ for the key rate with public communication from
+Alice to Bob and $\Kd(A:B)$ for the rate with two-way public
+communication. In both cases Eve holds a purification of the state
+being evaluated. We also write $\Kp(A:B)$ for the two-way rate when
+Eve starts with no system and sees all the public communication.
+Thus $\Kf\le\Kd\le\Kp$. Logs and entropies are in bits, except that
+$\ln$ denotes the natural logarithm.
+
+\begin{theorem}\label{thm:lock}
+For every sufficiently large power of two $m$, and every integer
+$0\le t\le 12\log m$, there is a PPT state on $FA:B$, where $F$
+consists of $t$ uniform classical bits and $A,B$ each have dimension
+$2^{6m}$. Trace out any $r$ bits of $F$ and denote the remaining
+register by $F'$. For $K$ equal to any of $\Kf,\Kd,\Kp$,
+\[
+                K(F'A:B)=2^{-r}m+O(\log m).
+\]
+The error bound is uniform in $t,r$ and in the set of positions
+erased. If $r=t=12\log m$, then $\Kp(A:B)=O(m^{-3})$.
+\end{theorem}
+
+In particular, for $t=1$,
+\[
+       \Kf(FA:B)-\Kp(A:B)=m/2+O(\log m).
+\]
+This also lower bounds the loss of two-way key with purifying Eve.
+Limits defining the rates are taken for each fixed state, before
+$m$ grows. The states are given by finite formulae with choices
+proved to exist by averaging. The construction does not require
+a uniformly efficient circuit for the bases.
+
+\subsection{Which locking question}
+The distinction between removing an honest register and changing
+Eve's side information is important. Christandl et al.\
+\cite[Sec.~5]{CEH} distinguish these questions for tripartite
+states. Horodecki et al.\ \cite{HSKSY} give non-locking results for
+restricted families, including irreducible private states. Open Problem~25
+in \cite{IQ} asks about two-way distillable entanglement and
+secret key. The general key question with purifying Eve appears in
+\cite{Zoo,E20}. Our theorem addresses the key part. The states
+here cannot exhibit a loss of distillable entanglement. They are
+PPT on both sides of the comparison.
+
+The register $F$ tells Alice which basis to use. Bob's basis has
+already been randomized, with no label left at either laboratory.
+This asymmetry matters. Alice can generate the raw key before one-way
+reconciliation, and Bob can use a collective quantum decoder. We do
+not start with a high-rate raw key obtained by a fixed measurement
+at Bob independent of Alice's basis data. Bounds for such a witness
+in \cite[Lemma~1 and Proposition~2]{HSKSY} would severely restrict
+the possible loss. Here the bit is lost before any raw key is produced.
+This differs from leakage of a processed raw symbol
+\cite[Sec.~IV.B]{HSKSY}. The high-rate input is a randomized
+PPT approximation. The argument makes no assumption that it is an
+irreducible private state. The shield-noise example in
+\cite[Sec.~VI, Fig.~4]{HSKSY} gives an upper bound of half a bit
+for a one-bit private state. Here the absolute rate loss grows
+without bound.
+
+A classical flag can already exhibit locking for other entanglement
+measures \cite[Proposition~3]{HHHO}. We estimate the operational
+rates directly, without assuming convexity or discontinuity of
+distillable key.
+
+\subsection{The obstruction and the construction}
+A masked classical label is an attractive starting point for a
+locking example. It gives no secret against a party holding its
+classical copy. A private state protects the label, but its coherent
+off-diagonal terms could also help the parties undo the masking.
+We separate the tasks of proving privacy and bounding what the
+parties can recover.
+
+\begin{enumerate}
+\item To prove privacy, we keep the coherences of a high-dimensional
+private state. A binary code selects a product of signed swaps on a
+shield for each key value. The trace cost of adding the diagonal
+blocks needed for PPT decays exponentially in $m$.
+\item For the converse, transpose Bob's entire laboratory, including
+his instruments. The law of all public messages and final key symbols
+is unchanged. On the transposed input, most letters now consist of
+two local states of a shared classical label, with independent
+randomizations. The exceptional letters may supply entanglement.
+Even a very small exceptional probability cannot be discarded by
+approximating a long product state in trace distance.
+\item We deliberately replace each local key register by a tracial
+one with a small independent probability. The two replacement
+indicators give four transcript laws per letter. Their departure
+from a product identity is controlled, in sum across all letters,
+by the initial mutual information supplied by the exceptional
+letters. This gives a converse for arbitrary collective local
+processing and public discussion.
+\end{enumerate}
+
+The two-sided basis idea has a precedent in the closing discussion
+of DiVincenzo et al.\ \cite{DHLST}. B\"auml et al.\ also randomize
+both sides with correlated basis choices for an accessible-information
+bound \cite[Supplementary Note~5, Proposition~28]{BH}. Metric uncertainty and locking
+against individual measurement outcomes are treated by Fawzi,
+Hayden and Sen \cite[Sec.~3]{FHS}. The reduction to locally
+accessible information for a separable honest marginal and no
+initial Eve system appears in \cite[Theorem~3.12]{CEH}. The
+independent-label chain rule and the use of separable side inputs
+in this argument go back to \cite[Sec.~VII.A, Eq.~(79)]{DLT}.
+Here we need an estimate that remains useful with correlated
+auxiliary systems, and a bound on every small posterior list to
+obtain the factor $2^{-r}$. We give the details next. The bases
+are constructed in Section~\ref{sec:masks}, the PPT state in
+Section~\ref{sec:shield} and the rate comparison in
+Section~\ref{sec:rates}.
+
+\subsection{Operational conventions}
+For blocklength $n$, use local quantum operations and public
+classical communication (LOPC), without an initial shared secret
+or entanglement resource beyond the input. The parties return
+classical $D_A,D_B$ in a common alphabet of size $J_n$.
+Let $T$ be the public transcript. We require the disagreement
+probability and the trace distance from the state of $D_A ET$
+to a uniform independent $D_A$ tensored with the actual $ET$ state
+to tend to zero. Trace distance is half the trace norm.
+Any independent shared public randomness is included in $T$.
+Local workspaces start in product given this randomness. The distance
+to a joint ideal key with the actual $ET$ marginal is at most
+the sum of the two errors, by replacing $D_B$ by $D_A$ first.
+The rate is the limit inferior of $(\log J_n)/n$, maximized as a
+supremum over protocols. We allow arbitrary finite public
+communication and numbers of rounds at each blocklength.
+The upper bound also controls the limit superior, and the
+achievability uses convergent rates. Thus the asymptotics apply
+under the convention of \cite[Definitions~2.1--2.2]{CEH} as well.
+All local outcomes which are kept private can be stored in local
+memories. The upper bounds also apply to limits of such protocols
+in trace distance with the full public transcript. At each blocklength
+one can approximate the key law and transcript and apply the error
+bounds below before taking the limit. For almost surely terminating discrete protocols one can
+truncate at each blocklength and count the tail as failure.

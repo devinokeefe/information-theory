@@ -1,0 +1,184 @@
+\section{The two rate estimates}\label{sec:rates}
+
+Take $\omega$ from \eqref{eq:good} and a list as in
+Lemma~\ref{lem:masks}. On $A_0$ and $B_0$ independently use
+the channel
+\[
+     X\longmapsto \beta X+\alpha(\Tr X)I/M,\qquad
+     \alpha=m^{-2},\quad \beta=1-\alpha .
+\]
+On Alice's key apply $U_i$ with a uniform index from the first
+$2^t$ entries of the list. Label them by the $t$-bit strings and
+keep this string in $F$ as a classical register. On Bob's key
+independently apply $U_j$ with a uniform index from the full list
+of size $L$, and forget $j$. All these choices are local.
+The resulting state is the state of Theorem~\ref{thm:lock}.
+It is PPT since a local channel on Bob's side becomes the channel
+with conjugated Kraus matrices under partial transpose.
+From now on fix any $r$ of the $t$ positions to discard, leaving
+$F'$.
+
+\subsection{A forward protocol against a purifying adversary}
+For each value of $F'$ Alice completes the missing positions by
+zeros and applies the inverse of the resulting basis change. She
+then forgets $F'$ and reads $A_0$ in the computational basis, with
+outcome $D$. It is sufficient to lower bound $H(D\mid E)-H(D\mid B)$
+when Eve purifies the state of $AB$ just after the basis correction
+and discarding $F'$, before the measurement. In fact the actual
+extension can be obtained from such a purification by a channel on
+the purifying register. The forward coding theorem of Devetak and
+Winter \cite[Theorem~1]{DW} gives this lower bound on the rate.
+It applies to the classical--quantum--quantum state of $D,B,E$,
+where Bob keeps all his quantum registers. Its secrecy and
+uniformity conditions imply the trace-distance requirement by
+averaging over keys and using the triangle inequality.
+
+Put $p=1-(1-b)\beta^2$. The corrected state has a mixture
+description with a branch label $J$. With total probability $1-p$ it
+is a rotated ideal state $\gamma$, with $J$ specifying both basis
+indices $i,j$. This is the first branch in \eqref{eq:good} with
+neither key replaced. Combine everything else into one branch with
+probability $p$. Then
+\[
+                H(J)\le h_2(p)+t+\log L ,
+\]
+where $h_2$ denotes binary entropy. A purification may be made from a
+coherent sum of branch purifications, with an orthogonal register
+for $J$ at Eve. It is important that this register can be coherent.
+
+Let $E'$ denote Eve after dephasing the register. Dephasing increases
+the joint entropy of $DE$ by at most $H(J)$. Indeed it can be
+implemented by copying the register in its designated basis to a
+fresh register and discarding the copy. The copying isometry
+preserves the entropy and the copy has entropy $H(J)$. The entropy
+of $E$ alone cannot decrease under dephasing, which is an average
+of phase conjugations. Therefore
+\[
+  H(D\mid E)\ge H(D\mid E')-H(J)
+              \ge (1-p)m-H(J).
+\]
+The last step uses the tracial product with Eve proved in
+Section~\ref{sec:shield} for every ideal branch, even when Alice
+has guessed the wrong completion. On the other branch a classical
+outcome has nonnegative conditional entropy.
+
+To bound the other term, use a classical extension of $DB$ by the
+same mixture index. The increase in $H(D\mid B)$ from forgetting it
+is $I(D:J\mid B)\le H(J)$ since $J$ is classical. On an ideal branch
+with correct completion, Bob could use $j$ to undo his basis change
+and read exactly the same key. These branches have total probability
+$(1-p)2^{-r}$. All remaining conditional entropies are at most $m$.
+Thus
+\begin{align}
+ H(D\mid B)&\le \big(1-(1-p)2^{-r}\big)m+H(J),\notag\\
+ \Kf(F'A:B)&\ge 2^{-r}m-2pm-2h_2(p)-2(t+\log L).
+ \label{eq:lower}
+\end{align}
+There is no communication of the missing indices in this protocol.
+The bound uses the forward coding theorem on the actual averaged
+state. Since $p\le b+2\alpha$, the error is $O(\log m)$ uniformly.
+
+\subsection{Transposing the classical record}
+For the upper bound we give Eve only the public messages.
+Consider an arbitrary protocol on $n$ copies of the retained
+state. Conjugate every local Kraus matrix at Bob in the chosen
+input and output bases, conditional on the same classical histories.
+For a map $\mathcal B$ with Kraus matrices $B_j$, let
+$\overline{\mathcal B}$ have matrices $\overline B_j$. The identity
+\[
+  \left(\sum_j B_j X B_j^*\right)^{\mathsf T}
+          =\sum_j \overline B_j X^{\mathsf T} B_j^{\mathsf T}
+\]
+applies to each local instrument outcome. It preserves the
+normalization of the instruments after conjugation. On every
+branch the states of the transformed protocol on the transposed
+input are consequently the partial transposes of the original
+subnormalized states. Induction gives exactly the same probabilities
+after any sequence of announcements, including the final classical
+outputs. This use of transposition is related to the repeater and
+device-independent comparisons in \cite[Supplementary Note~4,
+Lemma~12]{BH} and \cite{CFH}. We make no claim about the state
+of a purifying system after transposition.
+
+In the transposed picture the local randomizations are unchanged
+on Alice's side and conjugated on Bob's. Expand
+\eqref{eq:transpose} independently in each slot. Let $W$ be the
+binary string marking the slots drawn from $\chi$. It has entropy
+$n h_2(b)$. Conditional on a pattern with $g$ unmarked positions,
+each of those positions has a uniform label and two product
+signals. The shield there is tracial and product. In Alice's
+signal the surviving classical register selects a sublist of
+size $2^r$. In Bob's signal the full conjugated list is used.
+Replacing a key by $I/M$ gives exactly the average signal on
+that side, including its local shield and any retained classical
+register. Thus the conditional experiment has precisely the
+independent switches of Section~\ref{sec:transcript}.
+
+The remaining $n-g$ slots form an independent auxiliary state.
+Its mutual information is at most
+\[
+                      R_W=12m(n-g)
+\]
+by the dimension $2^{6m}$ of Bob's system per slot and
+$I(A:B)\le 2H(B)$. Marking the slots is solely a decomposition
+in the analysis. The protocol need not be able to identify them.
+We have $\E R_W=12mnb$, $\E g\le n$ and
+$\E\sqrt{gR_W}\le n\sqrt{12mb}$.
+
+\subsection{A bound independent of blocklength}
+Let $h,\Lambda,\eps$ be any simultaneous bounds in
+\eqref{eq:cap}--\eqref{eq:bobtv} for the signals just described.
+The classical joint law is preserved by transposition. Using
+$I(D_A:D_B\mid T)\le H(W)+I(D_A:D_B\mid T,W)$ and applying
+Theorem~\ref{thm:transcript} separately at every pattern gives
+\begin{align}
+ \frac1n I(D_A:D_B\mid T)
+ &\le h_2(b)+12mb+\log\Lambda \notag\\
+ &\quad +(m+\log e)\left[
+      \beta h+(\beta^2\Lambda+\alpha\beta)\eps+
+      \frac{2\beta\sqrt{\Lambda}}{\alpha}
+          \sqrt{12(\ln 2)mb}
+                       \right]. \label{eq:upper}
+\end{align}
+No factor on the right grows with the number of messages or
+with $n$.
+
+For completeness, let $u$ be the error probability and $v$ the
+total variation distance from $D_A,T$ to a uniform key independent
+of $T$. Couple the two key laws conditionally on $T$ with average
+mismatch $v$. By recording the mismatch bit and, on a mismatch,
+the missing key, one obtains
+$H(D_A\mid T)\ge(1-v)\log J_n-h_2(v)$. The same argument with
+the actual pair gives
+$H(D_A\mid D_B,T)\le h_2(u)+u\log J_n$. Hence
+\[
+ I(D_A:D_B\mid T)\ge
+ (1-u-v)\log J_n-h_2(u)-h_2(v).
+\]
+Taking $n\to\infty$ for the fixed state and vanishing errors
+shows that \eqref{eq:upper} bounds $\Kp(F'A:B)$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:lock}]
+Take $\Lambda=m^2$, $h=2^{-r}+\nu$ and $\eps=m^{-4}$ from
+Lemma~\ref{lem:masks}. Then $m\nu=16\sqrt{\ln m}$,
+$m\Lambda\eps=m^{-1}$ and every fixed polynomial in $m$ times
+$\sqrt b$ tends to zero exponentially. Equation~\eqref{eq:upper}
+gives $\Kp(F'A:B)\le 2^{-r}m+O(\log m)$. If the entire list of
+$L$ bases was used and the entire label lost, take instead
+$\Lambda=1$ and $h=\eps=m^{-4}$ in the same equation. Its
+right side is then $O(m^{-3})$. Combining these upper bounds with
+\eqref{eq:lower} and $\Kf\le\Kd\le\Kp$ proves the theorem.
+\end{proof}
+
+\begin{remark}
+The product-label argument can also be used without the private
+state if Eve starts with no system. Use the same masking and
+replacement operations on a shared uniform classical key in the
+computational basis. The input to the labs is separable. The
+upper proof uses $b=0$ and no transpose. The lower proof for
+$\Kp$ uses the same bound on Bob's conditional entropy and
+$H(D)=m$. This observation concerns a specified tripartite source.
+If Eve is given a purification of that separable input she may
+obtain its product decomposition label, so this simpler example
+does not supply the lower bound for $\Kd$.
+\end{remark}
