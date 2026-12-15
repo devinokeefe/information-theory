@@ -1,0 +1,552 @@
+\section{Localizing the physical cells}\label{cells:section}
+
+At grade $k$ we want a box of sites, each carrying matrices of the
+same size. The sizes should halve from grade $k$ to grade $k+1$.
+There will be only finitely many equations, with no index $k$ in
+them. Dyadic marker values will recover the sites from an approximate
+solution. The main estimate keeps the loss exponential in $k$ even
+when the amount of data stored at each site grows.
+
+\subsection{Marker and shift relations}
+Fix an integer $m\ge1$ and use $s_0=6m$ spatial axes in a fixed order. Write
+$\mathcal I=\{1,\ldots,s_0\}$ and $\mathcal I_g=\{g\}\cup\mathcal I$,
+where $g$ denotes the grade. For $\ell\in\mathcal I_g$ introduce
+pairwise commuting self-adjoint markers $D_\ell$. Here, as throughout
+the construction, the variables are contractions. The equations,
+including the declarations of projections and commutations, are
+tested as relations, with adjoints and with matrix equations taken
+entry by entry.
+
+A \emph{local field} $F$ has the equations $[D_\ell,F]=0$ for all
+$\ell\in\mathcal I_g$. This imposes no commutation between different
+fields. Introduce pairwise commuting local projections $P,L_\ell,H_r$
+for $\ell\in\mathcal I_g$ and $r\in\mathcal I$. They indicate the live
+space, starts and spatial ends. Use auxiliary contractions $W_\ell,W'_r$
+and impose
+\begin{align}
+ PD_g&=D_g,\qquad
+ (D_\ell-I)L_\ell=L_\ell(D_\ell-I)=0,\qquad
+ I-L_\ell=2W_\ell(D_\ell-I), \label{cells:starts}\\
+ H_r(D_r-D_g)&=0,\qquad (I-H_r)D_r=2W'_r(D_r-D_g).
+ \label{cells:ends}
+\end{align}
+With the product in the fixed spatial order put
+\[
+ O=\prod_{r\in\mathcal I}L_r,\qquad
+ Z=OL_g,\qquad O_+=O(I-L_g).
+\]
+Impose $(D_\ell-I)Z=0$ for every $\ell\in\mathcal I_g$. Thus $O$
+uses only the spatial starts. The additional grade start in $Z$
+selects the first origin.
+
+The spatial shifts $S_r$ commute pairwise. For each $r\in\mathcal I$
+impose
+\begin{equation}\label{cells:shifts}
+\begin{aligned}
+ S_r^*S_r&=P-H_r,\qquad S_rS_r^*=P-L_r,\qquad
+ S_rH_r=S_r^*L_r=0,\\
+ 2D_rS_r&=S_rD_r,\qquad [D_\ell,S_r]=0
+                   \quad(\ell\in\mathcal I_g\setminus\{r\}).
+\end{aligned}
+\end{equation}
+The row $V=(V_0,V_1)$ of two contractions connects origins.
+For $i=0,1$ and $r\in\mathcal I$ use
+\begin{equation}\label{cells:row}
+\begin{aligned}
+ V^*V&=\diag_2(O_+),\qquad VV^*=O,\qquad O V_i O_+=V_i,\\
+ D_g V_i&=2V_iD_g,\qquad [D_r,V_i]=0 .
+\end{aligned}
+\end{equation}
+Only the blocks need be contractions, so $\norm{V}\le\sqrt2$.
+With $q$ further fields, these relations and their locality tests
+have $O_m(1+q)$ terms after expanding products, integer coefficients
+of bounded size and degree at most $2s_0+2$.
+
+\subsection{Recovering the boxes}
+For each integer $k\ge0$ let $\mathbf c=(c_r)_{r\in\mathcal I}\in\{0,\ldots,k\}^{s_0}$.
+Call $e=(k,\mathbf c)$ a cell, with $e_g=k$ and $e_r=c_r$. Write
+$\mathbf e_r$ for a spatial unit step. All matrices obtained by
+compression to a projection are extended by zero on its complement.
+
+\begin{lemma}\label{lem:cells}
+Use the weighted error $\epsilon$ for any finite system containing
+the preceding relations. There is a $D_{\rm cell}\ge2$ depending
+only on $m$ and the fixed choice of filter below. For each cell there
+are an orthogonal projection $\Pi_e=\Pi_{k,\mathbf c}$ and a contraction
+$W_{k,\mathbf c}$ with the following properties at scale
+$\eta=D_{\rm cell}^{k+1}\epsilon$. All agreements include the two
+individual weight commutators. The constants are uniform per field.
+
+\smallskip\noindent
+\emph{Localization.}
+Writing $\Pi=\Pi_e$, we have $\norm{[T,\Pi]}_2=O(\eta)$ and
+\begin{equation}\label{cells:scalar}
+\begin{aligned}
+ P\Pi&\simeq_\eta\Pi,&
+ D_\ell\Pi&\simeq_\eta 2^{-e_\ell}\Pi,\\
+ L_\ell\Pi&\simeq_\eta\Id_{\{e_\ell=0\}}\Pi,&
+ H_r\Pi&\simeq_\eta\Id_{\{c_r=k\}}\Pi.
+\end{aligned}
+\end{equation}
+These hold on both sides, and $F\Pi\simeq_\eta\Pi F$ for every
+local field. The origins $E_k=\Pi_{k,\mathbf 0}$ satisfy
+\[
+ E_0\simeq_\eta Z\quad(k=0),\qquad
+ OE_k\simeq_\eta E_k\simeq_\eta E_k O,\qquad
+ O_+E_k\simeq_\eta\Id_{\{k>0\}}E_k.
+\]
+No mutual orthogonality of the recovered cells is required.
+
+\smallskip\noindent
+\emph{Paths and reads.}
+Write $W_{\mathbf c}=W_{k,\mathbf c}$ within grade $k$.
+Then $W_{\mathbf 0}=E_k$, $W_{\mathbf c}=\Pi_e W_{\mathbf c}E_k$,
+$\norm{[T,W_{\mathbf c}]}_2=O(\eta)$, and
+\[
+ W_{\mathbf c}^*W_{\mathbf c}\simeq_\eta E_k,\qquad
+ W_{\mathbf c}W_{\mathbf c}^*\simeq_\eta \Pi_e .
+\]
+For a valid step $\mathbf d=\mathbf c+\mathbf e_r$,
+\[
+ S_r\Pi_{k,\mathbf c}\simeq_\eta\Pi_{k,\mathbf d}S_r,\qquad
+ S_rW_{\mathbf c}\simeq_\eta W_{\mathbf d},\qquad
+ S_r^*W_{\mathbf d}\simeq_\eta W_{\mathbf c}.
+\]
+At $c_r=k$ we have $S_r\Pi_e\simeq_\eta0$, and at $c_r=0$
+we have $S_r^*\Pi_e\simeq_\eta0$.
+
+The pull of a field is
+\begin{equation}\label{cells:pull}
+ F[\mathbf c]=W_{\mathbf c}^*\Pi_e F\Pi_e W_{\mathbf c}.
+\end{equation}
+It is a contraction on $E_k$ with weight commutator $O(\eta)$.
+The pulls of $S_r^* F S_r$ and $S_r F S_r^*$ agree at this scale
+with the pulls of $F$ at $\mathbf c+\mathbf e_r$ and
+$\mathbf c-\mathbf e_r$, respectively, taking a missing value to be
+zero. If $F$ commutes by relation with shifts outside a set of axes,
+its pulls agree whenever the coordinates in that set coincide.
+Pulling a polynomial in local fields, markers, the indicated reads
+and their adjoints agrees with evaluating it on their pulls, with
+identity $E_k$. For degree at most $d$ and sum of absolute
+coefficients $A$ the scale for this assertion is
+$(1+A)(d+1)^2\eta$.
+
+\smallskip\noindent
+\emph{Between grades.}
+For any contraction $R$ with $\norm{[T,R]}_2\le\epsilon$ and
+weighted defects at most $\epsilon$ for $D_gR=2RD_g$ and
+$[D_r,R]=0$ for all spatial $r$,
+\begin{equation}\label{cells:inter}
+ \Pi_{k,\mathbf c}R\simeq_\eta R\Pi_{k+1,\mathbf c}.
+\end{equation}
+If in addition $[R,S_r]=0$ is imposed for each $r$ with $c_r>0$,
+then for $R_k=E_k R E_{k+1}$,
+\begin{equation}\label{cells:along}
+ R W_{k+1,\mathbf c}\simeq_\eta W_{k,\mathbf c}R_k,\qquad
+ W_{k,\mathbf c}^* R\Pi_{k+1,\mathbf c}
+      \simeq_\eta R_k W_{k+1,\mathbf c}^* .
+\end{equation}
+In particular, using \eqref{cells:inter} for the blocks of $V$,
+put $\widehat E_{k+1}=\diag_2(E_{k+1})$ and
+$M_k=E_kV\widehat E_{k+1}$ with blocks $M_{k,i}=E_kV_iE_{k+1}$.
+Then
+\begin{equation}\label{cells:grams}
+ E_kV\simeq_\eta M_k\simeq_\eta V\widehat E_{k+1},\qquad
+ M_k^* M_k\simeq_\eta\widehat E_{k+1},\qquad
+ M_k M_k^*\simeq_\eta E_k.
+\end{equation}
+The two-copy space carries $\diag_2(T)$ with no rescaling.
+\end{lemma}
+
+\begin{proof}
+We keep track of the length of the paths separately from the number
+of fields. A substitution of $A'$ for $A$ inside $U A B$ costs at most
+\begin{equation}\label{cells:word}
+ \norm U\big(\norm B\,u_T(A-A')
+           +\norm{A-A'}\,\norm{[T,B]}_2\big)
+\end{equation}
+in right-weighted norm. For a product of contractions the commutator
+norm is at most the sum of those of its factors. These two rules
+also control the individual commutators throughout. Replace each
+marker by its self-adjoint part and keep its name during the proof.
+The replacements are contractions agreeing with the originals at
+scale $\epsilon$, so all the fixed relations used below hold at
+scale $\epsilon$ with constants depending at most on $m$. At the end,
+\eqref{cells:word} transfers statements involving markers back to
+the supplied matrices.
+
+\smallskip\noindent
+\emph{Moving a filter.}
+Fix a smooth real function $0\le f\le1$ supported in $[7/8,9/8]$
+with $f(1)=1$, and put $f_j(x)=f(2^jx)$ for $j\ge0$.
+Suppose $A,B$ are self-adjoint of norm at most two, $X$ is a
+contraction and $R'=AX-XB$. Then
+\begin{align}
+ u_T(f_j(A)X-Xf_j(B))
+ &\le C2^j u_T(R')+C4^j\norm{[T,B]}_2, \label{cells:fourier}\\
+ \norm{[T,f_j(A)]}_2
+ &\le C2^j\norm{[T,A]}_2. \label{cells:lip}
+\end{align}
+Indeed, differentiating the matrix exponentials gives
+\[
+ e^{\ii tA}X-Xe^{\ii tB}
+   =\int_0^t \ii e^{\ii(t-s)A} R' e^{\ii s B}\,ds .
+\]
+Using $A=B$ and $X=T$ in this identity gives
+$\norm{[T,e^{\ii sB}]}_2\le |s|\norm{[T,B]}_2$.
+Thus \eqref{cells:word} bounds the weighted difference by
+$|t|u_T(R')+2t^2\norm{[T,B]}_2$, since $\norm{R'}\le4$.
+Fourier inversion of $f$, with $t$ replaced by $2^jt$, gives
+\eqref{cells:fourier}. Both absolute moments of orders one and two
+of the Fourier transform are finite by integration by parts.
+For \eqref{cells:lip}, in an eigenbasis of $A$ the entries of the
+commutator multiply the corresponding entries of $T$ by differences
+of function values, bounded by $2^j\norm{f'}_\infty$ times the
+eigenvalue gaps. This argument works for any Lipschitz function
+with its Lipschitz constant.
+
+For a local field $X$, \eqref{cells:fourier} with $A=B=D_\ell$
+commutes $X$ through $f_j(D_\ell)$ at cost $O(4^j\epsilon)$.
+In particular it moves any other marker through this filter.
+Using that estimate for the new commutation defect in
+\eqref{cells:fourier}, with $X=f_j(D_\ell)$ and $A=B=D_p$,
+shows that exchanging $f_i(D_p)$ and $f_j(D_\ell)$ costs
+$O(4^{i+j}\epsilon)$. The individual commutators in these
+comparisons follow from \eqref{cells:lip} and the product rule.
+
+\smallskip\noindent
+\emph{Start filters.}
+Use $D=D_\ell$, $L=L_\ell$ and $W=W_\ell$ temporarily.
+Applying \eqref{cells:fourier} to $DL-LI$ gives
+$f_j(D)L\simeq_{4^j\epsilon} f_j(1)L$.
+The reverse product has the same estimate by adjunction and
+$L^*\simeq_\epsilon L$. At $j=0$ we need the stronger assertion
+$f(D)\simeq_\epsilon L$. For $F=f(D)$ and $X=(I-L)F$,
+idempotence, \eqref{cells:starts} and $[L,D]=0$ give
+\[
+ X\simeq_\epsilon (I-L)^2 F
+  \simeq_\epsilon 2W(D-I)(I-L)F
+  \simeq_\epsilon 2WX\psi(D),
+\]
+where $\psi$ is $x-1$ clipped to $[-1/4,1/4]$. In the last step
+$(D-I)F=F\psi(D)$ holds exactly. The commutator of $\psi(D)$
+with $T$ is $O(\epsilon)$ by the Lipschitz bound. Consequently
+$u_T(X)\le u_T(X)/2+O(\epsilon)$ by \eqref{cells:word}.
+Since $LF\simeq_\epsilon L$, this proves the stronger assertion,
+including for the grade marker.
+
+\smallskip\noindent
+\emph{Product filters.}
+For a cell $e$ form the contraction
+\[
+ B_e=f_k(D_g)\prod_{r\in\mathcal I} f_{c_r}(D_r)
+\]
+in the fixed order. For now set $\sigma_k=16^k\epsilon$.
+Exchanging factors takes at most $(s_0+1)^2$ swaps in any
+reordering. Each costs $O_m(\sigma_k)$ even with the suffix,
+by \eqref{cells:word} and \eqref{cells:lip}. Thus
+$B_e\simeq_{\sigma_k} B_e^*$, its commutator with $T$ is
+$O_m(\sigma_k)$, and $B_e F\simeq_{\sigma_k}F B_e$ for each
+local field, including any marker. We claim
+\begin{equation}\label{cells:early}
+ P B_e\simeq_{\sigma_k} B_e,\qquad
+ L_\ell B_e\simeq_{\sigma_k}\Id_{\{e_\ell=0\}} B_e,\qquad
+ H_r B_e\simeq_{\sigma_k}0\quad(c_r\ne k).
+\end{equation}
+For $P$, use \eqref{cells:fourier} with $A=0$, $X=(I-P)/2$,
+$B=D_g$, since $(I-P)D_g\simeq_\epsilon0$ and $f_k(0)=0$.
+For $L_\ell$ bring its filter to the front, using
+$f_j(1)=\Id_{\{j=0\}}$. For $H_r$ use
+$D_g H_r\simeq_\epsilon H_r D_r$ by \eqref{cells:ends} and
+locality. With $j=c_r$, this gives
+$H_r f_j(D_r)\simeq_{\sigma_k}f_j(D_g)H_r
+\simeq_{\sigma_k} H_r f_j(D_g)$.
+Bring the filters for $r,g$ to the front in this order and use
+$f_j(D_g) f_k(D_g)=0$ for $j\ne k$, by disjoint supports.
+The right actions in \eqref{cells:early} follow from locality.
+
+\smallskip\noindent
+\emph{Descent to grade zero.}
+Consider the idempotence defect $B_e^2-B_e$ and all the marker
+defects $(D_\ell-2^{-e_\ell}I)B_e$. At $(0,\mathbf 0)$ the start
+filter estimate gives $B_e\simeq_\epsilon Z$, using pairwise
+commutation of the start projections. Their idempotences and these
+commutations give $Z^2\simeq_\epsilon Z$. The constraints
+$(D_\ell-I)Z=0$ control every marker defect there.
+
+Elsewhere choose a predecessor $e'$ by decreasing a positive
+spatial coordinate $c_r$ by one if possible, taking $U=S_r^*$.
+When all spatial coordinates vanish and $k>0$, decrease the grade
+by one and take $U=V_0$. Write $\alpha_\ell=2$ for the decreased
+coordinate and $\alpha_\ell=1$ for the others. In either case
+$D_\ell U\simeq_\epsilon\alpha_\ell U D_\ell$ by
+\eqref{cells:shifts} or \eqref{cells:row}, with adjunction in the
+spatial case. Equation~\eqref{cells:fourier} for
+$D_\ell,\alpha_\ell D_\ell$ at index $e'_\ell$ moves $U$
+through the corresponding filter because
+$f_{e'_\ell}(\alpha_\ell D_\ell)=f_{e_\ell}(D_\ell)$.
+Moving through the $s_0+1$ factors gives
+\begin{equation}\label{cells:desc}
+ U B_e\simeq_{\sigma_k}B_{e'}U,\qquad
+ U^*U B_e\simeq_{\sigma_k}B_e .
+\end{equation}
+For the second assertion the spatial case uses
+$U^*U\simeq_\epsilon P-L_r$ and $c_r>0$ in \eqref{cells:early}.
+At a positive grade origin it uses $U^*U\simeq_\epsilon O_+$,
+all the spatial starts and $L_g B_e\simeq_{\sigma_k}0$.
+Both expressions for $U^*U$ commute with the markers to
+precision $O_m(\epsilon)$ in weighted norm.
+
+Let $A_e$ be any one of the defects under consideration.
+Then $U^*U A_e\simeq_{\sigma_k} A_e$ by \eqref{cells:desc}
+and the marker commutations. Also
+$UA_e\simeq_{\sigma_k} a A_{e'}U$, with $a=1$ for idempotence
+by moving $U$ through both copies of $B_e$. For a marker defect
+use $UD_\ell\simeq_\epsilon\alpha_\ell^{-1}D_\ell U$ and
+$2^{-e'_\ell}=\alpha_\ell 2^{-e_\ell}$, giving
+$a=\alpha_\ell^{-1}$. These substitutions use bounded words and
+the commutators of their factors, with no estimate yet on
+$u_T(A_{e'})$. Since $U$ is contractive, $\norm{A_{e'}}\le2$
+and $\norm{[T,U]}_2\le\epsilon$, we obtain
+\[
+ u_T(A_e)\le u_T(UA_e)+O_m(\sigma_k)
+    \le u_T(A_{e'})+O_m(\sigma_k).
+\]
+At most $k+\sum_r c_r\le(s_0+1)k$ steps reach the root, all at
+grades at most $k$. Hence $u_T(A_e)=O_m((k+1)16^k\epsilon)$.
+
+For $c_r=k$, \eqref{cells:ends} now gives
+\[
+ 2^{-k}u_T((I-H_r)B_e)
+ \le 2 u_T((D_r-2^{-k}I)B_e)
+   +2u_T((D_r-D_g)B_e)+O_m(\sigma_k).
+\]
+The factor $2^k$ from division occurs once, after the descent.
+Put $\tau_k=(k+1)32^k\epsilon$. Symmetrizing $B_e$ and
+rounding at $1/2$ gives an actual projection
+$\Pi_e\simeq_{\tau_k}B_e$ by the weighted projection rounding
+estimate. In particular the rounded commutator is bounded even
+if $T$ has a kernel. Substitution in the marker estimates and
+\eqref{cells:early}, including the just proved terminal case,
+gives \eqref{cells:scalar} at scale $\tau_k$. It also gives
+the local commutations and the assertions about $E_k$, by applying
+the spatial starts first and using the separate value of $L_g$.
+
+\smallskip\noindent
+\emph{Single steps and the origin row.}
+For a valid positive step $\mathbf d=\mathbf c+\mathbf e_r$,
+use \eqref{cells:fourier} with $A=2D_r$, $B=D_r$, $X=S_r$
+at index $c_r$. The left filter is $f_{c_r+1}(D_r)$. Every
+unchanged marker uses the same filter on both sides. Passing to
+the rounded projections gives, with grade $k$ suppressed,
+\begin{equation}\label{cells:step}
+ \Pi_{\mathbf d}S_r\simeq_{\tau_k} S_r\Pi_{\mathbf c}
+   \simeq_{\tau_k} s_{\mathbf d,\mathbf c},
+ \qquad s_{\mathbf d,\mathbf c}=\Pi_{\mathbf d}S_r\Pi_{\mathbf c}.
+\end{equation}
+The last agreement follows by multiplying the first one by
+$\Pi_{\mathbf c}$ on the right. For $s=s_{\mathbf d,\mathbf c}$,
+\[
+ s^*s\simeq_{\tau_k}\Pi_{\mathbf c}(P-H_r)\Pi_{\mathbf c}
+  \simeq_{\tau_k}\Pi_{\mathbf c},\qquad
+ ss^*\simeq_{\tau_k}\Pi_{\mathbf d}(P-L_r)\Pi_{\mathbf d}
+  \simeq_{\tau_k}\Pi_{\mathbf d},
+\]
+since $c_r<k$ and $d_r>0$. When $c_r=k$, replace
+$S_r\Pi_{\mathbf c}$ by $S_r H_r\Pi_{\mathbf c}$ and use
+$S_rH_r=0$. When $c_r=0$, replace $S_r^*\Pi_{\mathbf c}$ by
+$S_r^* L_r\Pi_{\mathbf c}$ and use $S_r^*L_r=0$. These zero
+products give the full error scale also when $k=0$.
+
+For a contraction $R$ as in \eqref{cells:inter}, the grade
+filters use $A=D_g$, $B=2D_g$, $X=R$ at index $k$ in
+\eqref{cells:fourier}. Here it is the right filter that has index
+$k+1$. Passing $R$ through all spatial filters and replacing the
+product filters by the projections proves \eqref{cells:inter} at
+scale $\tau_k$, since $\tau_{k+1}\le64\tau_k$.
+
+Apply this to each $V_i$ at $\mathbf c=\mathbf 0$. Right
+multiplication by $\widehat E_{k+1}$ then gives
+$E_k V\simeq_{\tau_k}V\widehat E_{k+1}\simeq_{\tau_k}M_k$.
+For a row $X=(X_0,X_1)$ we use
+\[
+ \norm{X\diag_2(T)}_2^2=\sum_i\norm{X_i T}_2^2,\qquad
+ \norm{TX-X\diag_2(T)}_2^2=\sum_i\norm{TX_i-X_iT}_2^2 .
+\]
+The corresponding block formulas for columns and square block
+matrices follow by summing squared entries. Thus the adjoints
+and products in the next calculation have the required
+commutator bounds, and
+\[
+\begin{aligned}
+ M_k^* M_k
+ &\simeq_{\tau_k} \widehat E_{k+1}\diag_2(O_+)\widehat E_{k+1}
+ \simeq_{\tau_k} \widehat E_{k+1},\\
+ M_k M_k^*
+ &\simeq_{\tau_k} E_k O E_k \simeq_{\tau_k} E_k.
+\end{aligned}
+\]
+The first line uses the positive grade $k+1$ even at $k=0$.
+
+\smallskip\noindent
+\emph{Ascending paths.}
+Define $W_{k,\mathbf c}$ by starting with $E_k$ and multiplying
+on the left by the compressed shifts \eqref{cells:step} along a
+path to $\mathbf c$ increasing the axes in the fixed order.
+The two indices distinguish this path from the inverse coefficients
+$W_\ell$ of \eqref{cells:starts}. For any ascending path of length
+$n\le s_0 k$ to $\mathbf c$, its product $W$ is a contraction
+satisfying $W=\Pi_{k,\mathbf c}W E_k$ by the endpoint factors.
+Its commutator with $T$ is $O_m((n+1)\tau_k)$.
+
+For the source Gram product cancel the last step $s^*s$, replacing
+it by the projection at its source. This projection acts exactly as
+the identity on the preceding compressed step, or on $E_k$ if
+there is no such step. In the target Gram product cancel from the
+first step, replacing $ss^*$ by the projection at its target.
+In either order \eqref{cells:word} costs $O_m((n+1)\tau_k)$ per
+replacement, including the suffix. This proves both Gram estimates
+at scale $(n+1)^2\tau_k$.
+
+Two consecutive steps along distinct axes may be interchanged.
+Indeed each path around that square agrees at scale $\tau_k$
+with the product of the two global shifts between the initial and
+final projections. Remove the intermediate projection using
+\eqref{cells:step} for the first step. The global products agree
+by the shift commutation, and both intermediate sites are valid.
+Sorting any ascending path takes at most $n^2$ interchanges, each
+of cost $O_m((n+1)\tau_k)$ inside the full word. In particular
+$s_{\mathbf d,\mathbf c}W_{\mathbf c}$ agrees with $W_{\mathbf d}$
+at scale $(k+1)^3\tau_k$. Equation~\eqref{cells:step} gives the
+assertion with $S_r$ in place of $s_{\mathbf d,\mathbf c}$.
+For the reverse direction use $S_r^* W_{\mathbf d}
+\simeq_{(k+1)\tau_k} s_{\mathbf d,\mathbf c}^* W_{\mathbf d}$ by adjunction in
+\eqref{cells:step}, then replace $W_{\mathbf d}$ by
+$s_{\mathbf d,\mathbf c}W_{\mathbf c}$ and use the source Gram
+estimate of the step. All three substitutions fit the same scale.
+
+For \eqref{cells:along}, denote the corresponding steps on grades
+$k$ and $k+1$ by $s$ and $s'$ respectively. Moving $R$ past
+both cell projections by \eqref{cells:inter} and past the
+intervening forward shift by hypothesis gives $R s'\simeq_{\tau_k}sR$.
+Move it through the whole child path, then use
+$R E_{k+1}\simeq_{\tau_k} E_k R E_{k+1}$. The cost is
+$O_m((k+1)^2\tau_k)$ by \eqref{cells:word}.
+For the second comparison in \eqref{cells:along} insert
+$W_{k+1,\mathbf c}W_{k+1,\mathbf c}^*$ for $\Pi_{k+1,\mathbf c}$
+on the right. Use the first comparison and cancel the source Gram
+product of $W_{k,\mathbf c}$. This uses only forward commutations
+of $R$ with the shifts.
+
+\smallskip\noindent
+\emph{Reading local equations.}
+For a read $A=U^*FU$ with $U=S_r$ or $S_r^*$,
+let $\mathbf d$ be the indicated neighboring site if present.
+We have $U\Pi_{\mathbf c}\simeq_{\tau_k}\Pi_{\mathbf d}U$
+and its adjoint. Hence moving $\Pi_{\mathbf c}$ across $U^*$,
+then $\Pi_{\mathbf d}$ across $F$ and back through $U$ gives
+$\Pi_{\mathbf c} A\simeq_{\tau_k} A\Pi_{\mathbf c}$.
+For a missing neighbor both products agree with zero by the
+missing-step estimate and its adjoint. In \eqref{cells:pull}
+the read becomes $(U W_{\mathbf c})^*F(U W_{\mathbf c})$.
+The path comparisons replace $UW_{\mathbf c}$ by
+$W_{\mathbf d}$ for a valid neighbor, or by zero otherwise,
+at scale $(k+1)^3\tau_k$. These replacements include adjoints
+since the individual commutators are controlled.
+
+If $[F,S_r]=0$ is imposed, the forward read agrees with
+$S_r^*S_r F\simeq_\epsilon(P-H_r)F$ at scale $\epsilon$.
+At a site with a next step along $r$, the pull of this last
+product agrees with $F[\mathbf c]$ by
+$\Pi_{\mathbf c}(P-H_r)\simeq_{\tau_k}\Pi_{\mathbf c}$.
+The suffix $F W_{\mathbf c}$ costs $O_m((k+1)\tau_k)$ in
+commutator norm. Thus the pulls agree across such an edge at
+scale $(k+1)^3\tau_k$. Connect any two sites with the prescribed
+coordinates fixed by at most $s_0 k$ such edges, in either
+direction, adding their errors.
+
+For a word of length at most $d$ in the stated letters, pull the
+whole word first. Insert $\Pi_{\mathbf c}$ at each gap by commuting
+it past the next letter and using idempotence. Each letter,
+including an adjoint read, commutes with the projection at scale
+$\tau_k$. Now replace each inserted projection by
+$W_{\mathbf c}W_{\mathbf c}^*$ to obtain the product of pulls.
+Each suffix has norm at most one and commutator norm
+$O_m((d+1)(k+1)\tau_k)$, and each range Gram substitution
+costs $O_m((k+1)^2\tau_k)$ before multiplication. The empty
+word uses the source Gram estimate. Replacing each read by its
+neighbor value takes at most $d$ more substitutions at scale
+$(k+1)^3\tau_k$. All pulled letters are contractions and have
+weight commutators $O_m((k+1)\tau_k)$. Summing by absolute
+coefficients gives the asserted polynomial cost with
+$(k+1)^4\tau_k$ in place of $\eta$. In particular, if $Q=0$
+is one of the imposed polynomial equations of this form, then
+\[
+ u_T(W_{\mathbf c}^* Q W_{\mathbf c})
+ \le \epsilon + A\norm{[T,W_{\mathbf c}]}_2
+\]
+by \eqref{cells:word} for the original variables. Thus its
+evaluation on the pulls has weighted defect of the claimed order.
+
+Finally $(k+1)^4\tau_k=(k+1)^5 32^k\epsilon$ is bounded by
+$D_{\rm cell}^{k+1}\epsilon$ for one fixed $D_{\rm cell}$.
+The constants of the elementary estimates depend only on $m$
+and $f$. In particular the base does not depend on the number
+of fields, a digit width or a fixed input prefix.
+\end{proof}
+
+\subsection{A finite realization up to the last target}\label{cells:finite}
+Choose once and for all an integer $J_0>s_0!\,2^{s_0+1}$.
+Given a cutoff $K\ge0$, take $N$ a positive multiple of $2^K$
+and put $N_k=N2^{-k}$ for $0\le k\le K$. Further divisibility
+requirements on this finite list can be met by increasing $N$.
+Use a copy of $\C^{N_k}$ at every cell of grade $k$ and add a
+padding summand to reach dimension $J_0N$. This is possible since
+\[
+ \sum_{k=0}^K(k+1)^{s_0}N_k
+ \le N s_0!\sum_{k\ge0}\binom{k+s_0}{s_0}2^{-k}
+ =N s_0!\,2^{s_0+1}.
+\]
+The inequality uses $(k+1)^{s_0}\le\prod_{j=1}^{s_0}(k+j)$.
+The sum follows from the power series of $(1-x)^{-s_0-1}$.
+
+At cell $e$ set $P=I$, $D_\ell=2^{-e_\ell}I$ and use the
+indicators in \eqref{cells:scalar} for $L_\ell,H_r$. On padding
+set all these variables to zero. On each summand take scalar
+coefficients
+\[
+ W_\ell=\frac{I-L_\ell}{2(D_\ell-I)},\qquad
+ W'_r=\frac{(I-H_r)D_r}{2(D_r-D_g)}
+\]
+with zero at a vanishing denominator. These solve
+\eqref{cells:starts} and \eqref{cells:ends}, including on padding
+where $W_\ell=-I/2$ and $W'_r=0$. Away from a start the marker
+is at most $1/2$. Away from a spatial end on a live cell,
+$D_r\ge2D_g$, so $2(D_r-D_g)\ge D_r$. Thus all coefficients
+are contractions. The operators $O,Z,O_+$ select respectively all
+origins, the grade-zero origin and the positive grade origins.
+Every marker is one on $Z$. The product filters and rounded
+cell projections are the exact cell indicators because distinct
+dyadic values lie outside one another's filter supports.
+
+On each valid spatial step let $S_r$ map the source to the
+target by the identity on the multiplicity index, vanishing at
+the upper boundary and on padding. Within the live space its source
+omits precisely the ends, its range omits the starts, and the value of
+$D_r$ halves at a step. All other markers are unchanged.
+Different steps in either order reach the same site with
+unchanged index when both are possible, and both orders vanish
+if one step is blocked. This verifies \eqref{cells:shifts}.
+Additional fields given by arbitrary contractions separately on
+each cell and zero on padding satisfy their locality equations.
+
+For $0\le k<K$, $i=0,1$ and $0\le j<N_{k+1}$ let $V_i$ send
+basis index $j$ of the grade-$(k+1)$ origin to index
+$j+iN_{k+1}$ of the grade-$k$ origin. Set $V_i$ to zero on all
+other inputs, including the grade-zero origin. The two ranges
+are disjoint halves at each target, the grade marker doubles and
+all spatial markers stay at one. Hence all of \eqref{cells:row}
+holds except that $VV^*=O-E_K$. This missing target has rank
+$N_K$, including when $K=0$. For $T=I/\sqrt{J_0N}$ every
+weight commutator vanishes, and the squared weighted norm of
+this residual is $2^{-K}/J_0$ per occurrence, also for its adjoint.

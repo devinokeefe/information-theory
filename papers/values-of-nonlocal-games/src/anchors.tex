@@ -1,0 +1,349 @@
+\section{Anchoring and the compression threshold}\label{anchors:sec}
+
+We justify~\eqref{source:recurrence} for the construction
+\eqref{source:stages}.  We take the question and answer reductions
+in Section~\ref{source:sec} as inputs.  The issue in the last step is
+distributional.  The theorem we use about repetition concerns a game
+obtained by \emph{independently} erasing the two questions.  The
+sampling rule of \cite[Definition 4.40]{BCV} retains correlations
+even on questions that always win.
+
+The $\mathrm{MIP}^*=\mathrm{RE}$ formalization project already
+identifies the loss of product structure under detyping and the
+exponential cost of conditioning on real questions in every position.
+It reports a resolution in the companion work
+\cite[Remark 3.80, p.~96]{Blueprint}.  The blueprint itself uses
+direct repetition with a bound on values, including in its treatment
+of tailored games \cite[Remarks 5.11 and 9.22, pp.~124 and 259]{Blueprint}.
+Here we retain the dimension bound in~\eqref{source:recurrence}.
+For the step in \cite[Remark 6.6]{BCV}, we exhibit an independently
+erased game as a component of fixed positive weight and average over
+the positions drawn from that component.
+
+\subsection{Copies and agreement}
+
+Let $G$ be a typed game on $s$ types with the sampling rule of
+Lemma~\ref{lem:typed} and all loops in its edge set $\mathcal E$.
+In the repetition step
+$s=9$.  Let $J$ be its ordinary two-player version, with a separate
+answer for each role.  On a loop require the two answers to agree
+\emph{and} apply the original predicate.  This has no effect on a
+tracial PVM score for $G$.  Write $L\ge1$ for an upper bound on
+the total number of bits in either answer.  We can use $L$-bit
+alphabets throughout by truncating before every check, including
+agreement.  Extension by zeros and summation over ignored suffixes
+preserve local dimension.
+
+Recall how detyping a game with $N$ types works.  In addition to
+the old uniform seed, sample two independent uniform $2N$-bit words
+$U,V$.  Each consists of a type indicator block and a neighbor
+block.  A valid code has the indicator of a single type and the
+indicator of its neighbors.  With ordered edges use the outgoing
+row for the first code and the incoming column for the second,
+which coincide for the symmetric graphs.  The first question
+contains $U$ in full.  If it is a valid code for $t$, retain from
+$V$ just its neighbor bit at $t$, zeroing the other positions.  If
+this bit is one, append $s_t(z)$ as content.  This is the first
+copy of $(t,s_t(z))$.  In every other case the content is zero and
+the question is a dummy with empty answer.  The second question
+contains $V$ in full and uses the neighbor bit of $U$ indexed by
+its own type, by the same rule with the roles exchanged.  The two
+copies have disjoint tags.  Both are present exactly on code pairs
+for edges, since each inspected bit then reads the same adjacency
+entry.  If either question is a dummy the verifier accepts.
+For the corresponding conditional law and the restriction to valid
+codes in a single play on a symmetric graph, see also
+\cite[Lemmas 6.13--6.14 and 6.26]{Blueprint}.
+
+On a pair of copies we use the predicate just described for $J$,
+as required on p.~110 of~\cite{BCV}.  The copy tags are identified
+by testing the first $4N$ bits.  On a loop the constraint machine
+forwards the original checks and appends one binary equation
+$a_j+b_j=0$ for every bit, readable or linear, of the two answers.
+A malformed constraint list still causes rejection.  This implements
+Definition 4.40 in the machine construction of
+\cite[Claim 4.46]{BCV}.  We use this convention both in question
+reduction and after adding anchors.  These extra rows have polynomial
+cost in the answer lengths, absorbed in the respective exponential
+and polynomial time bounds, with the constants chosen accordingly.
+The two copies are distinct questions, so even a tracial strategy
+for the detyped game needs this check.
+
+\subsection{An independently erased component}
+
+For $\mathcal D(G)$ there are $N=s+1$ types before detyping.
+The added type is adjacent to every type in both directions,
+including itself.  It has constant zero content, empty answer and
+automatic acceptance \cite[Definition 6.2]{BCV}.  The resulting
+law on questions cannot itself be read as independent erasure.
+Indeed, for any valid second code for type $j$, the second question
+then reveals the $j$th neighbor bit of $U$.  Each bit value occurs
+together with this second code with probability $2^{-2N-1}$.
+Conditioning on any supported first question fixes $U$ and precludes
+one of these events.  An independent erasure on the first side
+would leave the second marginal unchanged.
+
+Let $J_\perp$ be obtained from $J$ by erasing each question independently
+with probability $1/2$, accepting whenever either is erased
+\cite[Definition 1.1]{BVY}.  Embed an unerased question as the
+corresponding copy and an erasure as the corresponding \emph{copy
+of the added type}.  For real types $t,t'$ let $C_{tt'}$ be the
+question law for their fixed codes and uniform content seed, writing
+$\perp$ in either slot to denote the added type.  The embedded law
+$\pi$ of $J_\perp$ is
+\[
+ \pi=\frac{1}{4|\mathcal E|}\sum_{(t,t')\in\mathcal E}
+       (C_{tt'}+C_{t\perp}+C_{\perp t'}+C_{\perp\perp}).
+\]
+Here the marginal content of an unerased type is independent of
+which neighbor has been erased.  After grouping identical index
+pairs, the coefficients are nonnegative and sum to one.  Each
+required pair of codes occurs with probability $\theta=2^{-4N}$
+in $\mathcal D(G)$ and leaves the old seed uniform.  The predicates
+on the embedded pairs agree, including on loops.  Thus the question
+law has a decomposition
+\begin{equation}\label{anchors:mixture}
+ \mu_{\mathcal D(G)}=\theta\pi+(1-\theta)\rho
+\end{equation}
+for a probability law $\rho$.  In our application $\theta=2^{-40}$
+independently of the seed length.
+
+Fix a dimension $d$ and $0<\delta\le1$.  Suppose there is no general
+tensor strategy in local dimension at most $d$ attaining $1-\delta$
+on $J_\perp$.  By \cite[Definitions 3.5--3.7 and Theorem 6.1,
+(82)]{BVY}, a strategy in that dimension for $m$ copies of $J_\perp$
+wins with probability at most
+\[
+ B e^{-\gamma m},\qquad B=4/\delta,\qquad
+ \gamma=c\,2^{-48}\delta^{17}/(2L).
+\]
+Here $c>0$ is universal, decreased if necessary so that $\gamma\le1$.
+The logarithm of the product of the two alphabet sizes, with a
+lower bound of one, is at most $2L$.  When the displayed bound
+exceeds one, or $m=0$, the inequality holds trivially.
+
+Take a tracial PVM strategy in dimension $d$ for
+$\mathcal D(G)^{\otimes k}$.  It is a tensor strategy in that
+dimension by using a maximally entangled state and transposing
+the second measurement, giving $\Tr(PQ)/d$.  Use independent
+mixture choices in~\eqref{anchors:mixture}.  Fix the set of positions
+drawn from $\pi$ and the question pairs in every remaining position.
+The retained positions are still independent samples from $\pi$.
+Insert the fixed questions locally in the original measurement
+functions and sum the effects over the discarded answers.  This
+gives a strategy for the retained copies in the same dimension,
+without conditioning on any outcomes.  Success on all $k$ positions
+implies success on those retained.  Their count $M$ has law
+$\operatorname{Bin}(k,\theta)$, so for $k\ge1$ the original score
+is at most
+\begin{equation}\label{anchors:moment}
+ B\E e^{-\gamma M}=B(1-\theta+\theta e^{-\gamma})^k
+          < B\exp(-\theta\gamma k/2),
+\end{equation}
+using $1-e^{-\gamma}>\gamma/2$ for $0<\gamma\le1$.  Consequently a score at least
+the right side gives a tensor strategy on $J_\perp$ of dimension
+at most $d$ and loss at most $\delta$.  Restriction to the two
+unerased questions gives loss at most $4\delta$ on $J$.
+
+\subsection{Returning to one measurement per question}
+
+For background on the role of the diagonal mass in almost-synchronous
+rounding see \cite[Theorem 3.3 and Remark 3.4]{Blueprint}.  We prove
+the needed estimate for the single game after undoing repetition,
+tracking both marginals and the dimension bound that is iterated
+in the fixed point.  All
+Hilbert--Schmidt norms in this appendix are unnormalized.
+
+\begin{lemma}\label{anchors:sync}
+If a tensor strategy for $J$ has local dimension at most $d$ and
+loss $\ell$, then $G$ has a tracial PVM strategy in dimension at
+most $d$ with loss at most $\ell+16(s\ell)^{1/4}$.
+\end{lemma}
+
+\begin{proof}
+First sum over any ignored answer bits and use a pure shared state,
+selecting a component with no larger loss if necessary.
+For each question $x$ let $\eta_x$ denote the probability of
+disagreement on $(x,x)$.  For $x=(t,y)$ its loop mass is
+$\Pr[s_t(z)=y]/|\mathcal E|$.  Its two marginal masses multiply
+this by the outdegree and indegree of $t$, each at most $s$.
+The agreement check therefore gives
+\begin{equation}\label{anchors:loops}
+              \E_X\eta_X,\ \E_Y\eta_Y\le s\ell
+\end{equation}
+for the two question marginals.
+
+Choose Schmidt bases.  Dilate the POVMs to PVMs with a common
+embedding on each side.  For example, for effects $A_a$ the
+isometry $v\mapsto\sum_a\sqrt{A_a}v\otimes\ket a$ on the embedded
+space extends to a unitary in the larger space.  Conjugating the
+coordinate projections gives the dilation.  Pad the diagonal matrix
+$T$ of Schmidt coefficients by zeros, so that $\Tr T^2=1$ and
+$\rank T\le d$.  With $P_x^a,Q_y^b$ the resulting projections, the
+second transposed in these bases, the probabilities are
+\[
+                 p(a,b\mid x,y)=\norm{P_x^a T Q_y^b}_2^2 .
+\]
+At a single question suppress $x$.  We have
+$\sum_a\norm{P_aT-TQ_a}_2^2=2\eta_x$ and
+$u_P=\sum_a\Tr(P_aTP_aT)=1-\tfrac12\sum_a\norm{[P_a,T]}_2^2$.
+The corresponding $u_Q$ is also at most one.  Cauchy--Schwarz on
+the arrays $T^{1/2}P_aT^{1/2}$ and $T^{1/2}Q_aT^{1/2}$ gives
+$(1-\eta_x)^2\le u_Pu_Q$, whence
+$\sum_a\norm{[P_a,T]}_2^2\le4\eta_x$.
+
+For $0<v\le1$ set $R_v=\Id_{[v,\infty)}(T^2)$ and $m_v=\rank R_v$.
+All integrals below are over this interval.  Then
+$\int R_v\,dv=T^2$, $\int m_v\,dv=1$ and $m_v\le d$.
+Writing $t_i$ for the entries of $T$ gives
+\begin{align*}
+ \int\sum_a\norm{[P_a,R_v]}_2^2\,dv
+  &=\sum_{a,i,j}|(P_a)_{ij}|^2|t_i^2-t_j^2|\\
+  &\le\left(\sum_a\norm{[P_a,T]}_2^2\right)^{1/2}
+      \left(\sum_{a,i,j}|(P_a)_{ij}|^2(t_i+t_j)^2\right)^{1/2}
+    \le 4\sqrt{\eta_x}.
+\end{align*}
+The last factor is at most two since $\sum_a P_a^2=I$.
+On $\ran R_v$ let $M_{x,v}^a=R_vP_x^aR_v$.  The total defect
+$e_{x,v}=\sum_a\Tr(M_{x,v}^a-(M_{x,v}^a)^2)$ of this POVM is half
+the sum of squared commutators with $R_v$.  Thus
+$\int e_{x,v}\,dv\le2\sqrt{\eta_x}$.
+
+Two arrays of vectors of total squared norm one have lists of
+squared norms at $\ell^1$ distance at most twice the Hilbert space
+distance of the arrays, by Cauchy--Schwarz.  First replace
+$P_x^aTQ_y^b$ by $P_x^aP_y^bT$.  Summing over $a$ first gives
+squared distance $2\eta_y$.  Next use
+\[
+ \norm{P_x^aP_y^bT}_2^2=\int\norm{P_x^aP_y^bR_v}_2^2\,dv .
+\]
+Moving $R_v$ to the middle costs at most $4\sqrt{\eta_y}$ in
+integrated squared distance, by the commutator estimate.  Each
+array has total squared norm one, using integration for the last
+two.  Since
+$\norm{P_x^aR_vP_y^b}_2^2=\Tr(M_{x,v}^a M_{y,v}^b)$, we get
+\begin{equation}\label{anchors:compare}
+ \sum_{a,b}\left|p(a,b\mid x,y)-
+         \int\Tr(M_{x,v}^a M_{y,v}^b)\,dv\right|
+       \le 2\sqrt{2\eta_y}+4\eta_y^{1/4}.
+\end{equation}
+
+To round a POVM $(M_a)$ in dimension $m$ with total defect $e$,
+list all its eigenvalues $\lambda_j$ in decreasing order, retaining
+the unit eigenvectors $w_j$ and outcome labels.  The tail
+$b=\sum_{j>m}\lambda_j$ is at most $e$, since $\sum_j\lambda_j=m$
+and $\sum_j\lambda_j^2\le\sum_{j\le m}\lambda_j$.  Indeed, the
+maximum of $\sum_j\lambda_j u_j$ for $0\le u_j\le1$ and
+$\sum_j u_j=m$ is attained by keeping the first $m$ terms.  Form
+the square matrix $W$ with columns $\sqrt{\lambda_j}w_j$ for
+$j\le m$.  Then $WW^*\le I$, and a unitary extension $U$ of its
+polar factor satisfies
+\[
+       \norm{W-U}_2^2=\sum_j(1-\sigma_j(W))^2
+              \le m-\Tr(WW^*)=b ,
+\]
+where $\sigma_j$ are the singular values.  Group the projections
+onto columns of $U$ by outcome to get a PVM $(F_a)$.  In trace
+norm the retained terms cost at most $2\sqrt{mb}$ in total, by
+$\norm{uu^*-ww^*}_1\le(\norm u+\norm w)\norm{u-w}$ and
+Cauchy--Schwarz.  The omitted terms cost $b\le\sqrt{mb}$.  Hence
+$\sum_a\norm{M_a-F_a}_1\le3\sqrt{me}$.
+
+Round each nonzero slice in this way, making a single choice on
+each interval where $R_v$ is constant.  For Hermitian $A$ and a
+POVM $(N_b)$, $\sum_b|\Tr(AN_b)|\le\Tr|A|$.  Replacing the first
+POVM in~\eqref{anchors:compare} thus adds at most
+\[
+ 3\int\sqrt{m_v e_{x,v}}\,dv
+ \le 3\left(\int m_v\,dv\int e_{x,v}\,dv\right)^{1/2}
+ \le 3\sqrt2\,\eta_x^{1/4}
+\]
+to the error.  Replacing the second adds at most
+$3\sqrt2\,\eta_y^{1/4}$ by the same trace inequality with the
+first PVM fixed.  Averaging and using~\eqref{anchors:loops} and
+concavity gives total error at most
+$(4+8\sqrt2)(s\ell)^{1/4}\le16(s\ell)^{1/4}$.  The rounded law is
+a mixture of tracial PVM correlations with weights $m_v\,dv$ and
+normalized trace on each slice.  Some slice has loss at most the
+claimed bound, and its dimension is at most $d$.
+\end{proof}
+
+\subsection{Choice of parameters}
+
+Return to~\eqref{source:stages} with $V$ $\lambda$-bounded.  We
+first fix a sufficiently small constant $\eta>0$ such that
+\begin{equation}\label{anchors:qr}
+ E(U_i,1-\eta)\ \ge\ 2^{\,2^{\lambda i}-1} E(V_{2^i},1/2)
+                  \qquad (i\ge2).
+\end{equation}
+This is the fixed-threshold use of \cite[Theorem 4.36(3)]{BCV}.
+For clarity, it also follows with a possibly smaller constant
+directly from the ingredients listed on p.~129 there.  The game
+$U_i$ is the detyping of the question reduction of the padded
+$V_{2^i}$ with parameter $k=2^{\lambda i}$.  Its input question
+and answer block lengths are bounded by $(2^i)^\lambda=k$.
+Here the old verifier is evaluated at $2^i$ on the original
+question bits.  Enlarge the first register by any added seed
+coordinates, mapping them to zero and using the identity there
+for the perpendicular map whose rows span the kernel.  Use the
+full $k$ coordinates in the checks of \cite[(79)--(90)]{BCV}.
+These operations have polynomial cost in $k$ and fit the exponential
+processor budget.  The typed graph before detyping
+has a fixed number of types and all loops
+\cite[Example 4.39]{BCV}.  Corollary 4.43 there thus costs
+$O(\sqrt{\eta})$ in loss with no dimension increase.  The code
+distance in Theorem 4.24 is at least a fixed positive fraction of
+the block length, which is at least $k$.  Part (3) of that theorem
+therefore gives a dimension factor $2^k(1-O(\sqrt\eta))$ at input
+loss $O(\eta^{1/16})$.  Fact 4.48 removes the padding.  Choose
+$\eta$ so the factor is at least $2^{k-1}$ and the loss at most
+$1/2$.
+
+The double cover of $U_i$ has the same threshold dimensions as
+$U_i$.  Indeed, all nonautomatic edges of $U_i$ run from first
+copies to disjoint second copies.  In the double cover these edges
+split into two sheets, each with the original relative weights
+\cite[Definition 3.52]{BCV}.  One may duplicate a strategy onto
+both sheets.  Conversely, take the better sheet on these edges
+and complete the strategy by the empty answers on dummies.  This
+retains the original total mass of automatic edges.  The argument
+also works with only the first-to-second orientation by using its
+single sheet.
+
+Take $i_0$ at least the fixed lower cutoff of the reductions and
+at least $\max\{2,\lceil(2c_2/\eta)^{c_2}\rceil\}$.  Write
+$X=i\lambda$ and set
+\[
+ e_i=\left(\frac{\eta}{2c_2 X^{c_2}}\right)^{c_2}.
+\]
+For $i\ge i_0$ we have
+$c_2(X^{c_2}e_i^{1/c_2}+X^{-1/c_2})\le\eta$.
+By \cite[Theorem 5.1(3)]{BCV} and the double cover observation,
+\begin{equation}\label{anchors:ar}
+                 E(H_i,1-e_i)\ge E(U_i,1-\eta).
+\end{equation}
+
+Apply~\eqref{anchors:moment} with $G=H_i$, $s=9$ and
+$\delta=e_i^4/(4s\,17^4)$.  For $\ell\le4\delta$ we have
+$\ell+16(s\ell)^{1/4}\le e_i$.  By Lemma~\ref{anchors:sync},
+\[
+ E(\mathcal D(H_i)^{\otimes K(i)},1/2)\ge E(H_i,1-e_i)
+ \quad\text{provided}\quad
+ K(i)\ge \frac{2}{\theta\gamma}\log\frac{8}{\delta},
+\]
+where the logarithm is natural.  Indeed this condition makes the
+right side of~\eqref{anchors:moment} at most $1/2$.  The unary
+answer length bound gives $L=O(X^{c_2})$ independently of the
+repetition count.  The required lower bound for $K(i)$ is therefore
+$O(X^{68c_2^2+c_2}(1+\log X))$.  Choose $c_0$ once so that
+$c_0 X^{c_0}$ dominates it for all $X\ge2$.  This total repetition
+function has a binary description computable from $\lambda$ in
+time polynomial in $1+\log\lambda$ and is evaluable in time
+polynomial in $1+\log X$.  Detyping adds two levels, returning
+the sampler to five levels, and repetition applies it independently
+on disjoint coordinate blocks.  The machine times remain polynomial
+in $i,\lambda$.  Thus the constants are fixed before choosing
+$\lambda$ for the fixed point.  Combining the last dimension
+inequality with~\eqref{anchors:ar} and~\eqref{anchors:qr} proves
+\eqref{source:recurrence}, since every finite threshold dimension
+is at least one.

@@ -1,0 +1,618 @@
+\section{A polynomial list of tracial equations}\label{succinct:sec}
+
+The verifier in Lemma~\ref{lem:typed} can have exponentially many seeds
+and answer strings.  We store a uniform seed in a matrix representation
+of the Pauli relations and use one projection per answer bit and type.
+A condition on the seed dependence of these projections is essential.
+For a fixed type, all seeds giving the same question must give the same
+measurement.  We will enforce this by a polynomial number of permutations
+of the seed space.
+
+Write $\tr(A)=\Tr(A)/d$ and $\normt{A}^2=\tr(A^*A)$ on a space of
+positive dimension $d$.  Thus $\norm{A}_2$ without the subscript $\tr$
+is the unnormalized Hilbert--Schmidt norm.  A \emph{format} is a rational
+noncommutative $*$-polynomial in an ordered tuple of formal operands.
+An instance gives the indices of the variables to substitute for the
+operands and requires the resulting polynomial to vanish.  The constant
+one denotes the identity of the space on which the instance is evaluated.
+
+\begin{theorem}\label{thm:list}
+Fix a computably enumerable language $W$ of binary strings.  There is a
+polynomial-time algorithm which on $1^n$ writes a list of matrix variables
+and a list of instances of a fixed finite family of formats.  Each list
+has polynomial length in $n+1$.  The formats have at most four operands,
+degree at most three and coefficients in $\tfrac12\Z$.  All variables are
+contractions on a common finite-dimensional complex space.  For a string
+$x$ of length $n$ prescribe the first $n$ variables externally as
+$x_1 I,\ldots,x_n I$.
+
+If $x\in W$, the prescribed list has an exact model in some positive
+dimension, hence in every positive multiple of that dimension.  There
+is a polynomial $q$ depending only on the fixed construction for $W$
+such that, if $x\notin W$, in every positive dimension and for every
+assignment obeying the prescription,
+\[
+             \max_R \normt{R}\ \ge\ 1/q(n+1),
+\]
+where $R$ runs over the evaluated residuals of the list.
+\end{theorem}
+
+\subsection{Two uses of finite-group averaging}
+
+We give the dimension estimates for both uses.  Repairing a family of
+commuting bits will preserve the dimension.  For the Pauli relations the
+repaired dimension must be a multiple of the size of the seed space, and
+we allow a small change in dimension.
+
+\begin{lemma}\label{succinct:average}
+Let $U_g$ be unitaries on $H=\C^d$ indexed by a finite group $\Gamma$,
+with $\normt{U_gU_h-U_{gh}}\le\xi$ for all $g,h$.  On
+$K=\ell^2(\Gamma)\otimes H$ let $\lambda$ act by left translation on
+the first factor.  There is an isometry $V:H\to K$ and a projection
+$Q$ commuting with $\lambda$ such that, for $P=VV^*$,
+\begin{equation}\label{succinct:average-bounds}
+\begin{split}
+ \norm{\lambda_g V-VU_g}_2&\le \xi\sqrt d,\\
+ \norm{Q-P}_2&\le 4\xi\sqrt d,
+ \qquad \abs{\rank Q-d}\le 16\xi^2d .
+\end{split}
+\end{equation}
+If $c$ is a central involution with $U_{cg}=-U_g$ for all $g$, both
+$P$ and $Q$ are supported on the negative eigenspace of $\lambda_c$.
+If $\Gamma$ is abelian, there is a representation on $H$ whose
+unitaries are within $33\xi$ of the corresponding $U_g$ in
+$\normt{\cdot}$.
+\end{lemma}
+
+\begin{proof}
+Set
+\[
+ Vv=|\Gamma|^{-1/2}\sum_{g\in\Gamma}\ket{g}\otimes U_g^*v .
+\]
+This is an isometry.  The block at $gh$ of $\lambda_g V-VU_g$ is
+$|\Gamma|^{-1/2}(U_h^*-U_{gh}^*U_g)$.  Its unscaled difference is
+$((U_gU_h)^*-U_{gh}^*)U_g$.  Squaring and summing the block norms
+gives the first inequality in \eqref{succinct:average-bounds}.
+Taking the two range projections of $\lambda_g V$ and $VU_g$ gives
+$\norm{\lambda_gP\lambda_g^*-P}_2\le 2\xi\sqrt d$.  The average
+$A=|\Gamma|^{-1}\sum_g\lambda_gP\lambda_g^*$ therefore satisfies
+$\norm{A-P}_2\le 2\xi\sqrt d$.
+
+The spectral projection $Q=\Id_{[1/2,1]}(A)$ commutes with the
+representation and minimizes Hilbert--Schmidt distance from $A$ among
+projections.  Indeed, in an eigenbasis with eigenvalues $a_i$, the
+squared distance to a projection $F$ is
+$\Tr(A^2)+\sum_i(1-2a_i)F_{ii}$.  Each $F_{ii}$ lies in $[0,1]$ and
+the chosen $Q$ minimizes every summand.  Thus
+$\norm{Q-P}_2\le 2\norm{A-P}_2$.  The rank bound follows from
+$\Tr(PQ)\le\min(\rank P,\rank Q)$.  Under the sign hypothesis
+$\lambda_c V=-V$.  Centrality puts every translate of $\ran P$ in
+the same eigenspace, so $A$ vanishes on the positive eigenspace and
+the cutoff has the asserted support.
+
+In the abelian case choose a basis of simultaneous eigenvectors of the
+translations in each of $\ran Q$ and its orthogonal complement.  Add
+or delete $\abs{\rank Q-d}$ of these lines to obtain an invariant
+projection $Q'$ of rank $d$.  Then
+$\norm{Q'-Q}_2\le4\xi\sqrt d$ and $\norm{Q'-P}_2\le8\xi\sqrt d$.
+Regard $Q'V$ as a map into $\ran Q'$.  Replacing its singular values
+by one, with any unitary identification on the null spaces, gives
+a unitary $J:H\to\ran Q'$ with
+\[
+ \norm{J-Q'V}_2\le \norm{I-V^*Q'V}_2
+ \le \norm{P-Q'}_2 .
+\]
+The first inequality uses $\abs{1-s}\le\abs{1-s^2}$ for $s\ge0$.
+Viewing $J$ as an isometry into $K$ now gives
+$\norm{J-V}_2\le16\xi\sqrt d$.  Invariance of the range makes
+$J^*\lambda_g J$ a representation.  Its error is bounded by
+$\norm{\lambda_g J-JU_g}_2/\sqrt d\le 33\xi$.
+\end{proof}
+
+\begin{lemma}[Commuting projections in the original dimension]\label{lem:abelian}
+Let $D_1,\ldots,D_l$ be contractions on the same space.  Suppose the
+residuals
+\[
+ D_i-D_i^*,\qquad D_i^2-D_i,\qquad [D_i,D_j]\quad(i<j)
+\]
+each have normalized Hilbert--Schmidt norm at most $\eta$.
+There are commuting self-adjoint projections $D_i'$ on that space with
+\[
+             \normt{D_i-D_i'}\le C(l+1)^2\eta
+\]
+for an absolute $C$.  There is no smallness condition on $\eta$.
+For a finite family of such tuples on blocks with probability weights,
+if the hypothesis holds for the root mean square of each separate
+residual norm, the root mean square change in each $D_i$ is at most
+$C(l+1)^3\eta$, with the replacements made within the blocks.
+\end{lemma}
+
+\begin{proof}
+The empty tuple requires no changes.  Take $l\ge1$.
+The self-adjoint contraction $S_i=(D_i+D_i^*)/2$ is within $\eta/2$
+of $D_i$.  The product estimate
+$\normt{AXB}\le\norm{A}\normt{X}\norm{B}$ gives
+$\normt{S_i^2-S_i}\le 5\eta/2$.  The scalar inequality
+$\abs{s-\Id_{[1/2,\infty)}(s)}\le 2\abs{s^2-s}$ gives a projection
+$F_i$ within $6\eta$ of $D_i$.  Thus
+$\normt{[F_i,F_j]}\le25\eta$.  The reflections $I-2F_i$ have
+commutator norms at most $100\eta$.
+
+For each element of $\F_2^l$ take the ordered product of reflections
+indicated by its nonzero coordinates.  To multiply two such words,
+merge the two ordered strings by at most $l^2$ adjacent interchanges
+and cancel equal pairs.  Each interchange costs at most $100\eta$
+since its surrounding factors are unitary.  Apply
+Lemma~\ref{succinct:average} with $\xi=100l^2\eta$.
+The resulting generators of the exact representation on the original
+space are commuting self-adjoint unitaries.  Their negative
+eigenspace projections give the asserted bound.
+
+For the block assertion let $\eta_v$ be the maximum residual norm on
+block $v$, and $\mu_v$ its weight.  The pointwise squared maximum is
+at most the sum of the squared residual norms.  Therefore
+\[
+ \sum_v\mu_v\eta_v^2
+ \le \big(2l+l(l-1)/2\big)\eta^2\le(l+1)^2\eta^2 .
+\]
+Apply the first part on each block and take the root mean square.
+\end{proof}
+
+The \emph{Pauli equations} for $r$ pairs of variables $X_i,Z_i$ require
+each variable to be self-adjoint with square $I$, and require
+\begin{equation}\label{succinct:pauli-equations}
+ [X_i,X_j]=[Z_i,Z_j]=0,\qquad
+ X_i Z_j=(-1)^{\Id_{i=j}} Z_j X_i .
+\end{equation}
+
+\begin{lemma}[A uniform seed register]\label{succinct:pauli}
+Consider a list of instances from a fixed finite family of formats
+which includes the Pauli equations.  Suppose all variables are
+contractions, some other variables are prescribed scalar bits, and
+every residual has normalized Hilbert--Schmidt norm at most $\delta$.
+If $64(r+1)^2\delta<1/8$, there is an assignment on
+$\C^{2^r}\otimes H_0$ for some nonzero $H_0$ with the same
+prescribed bits, all variables contractive, and all residuals of
+normalized norm at most $C(r+1)^2\delta$.  The constant $C$ depends
+only on the formats.  The Pauli variables in the new assignment act by
+\begin{equation}\label{succinct:register}
+ X_i(\ket z\otimes v)=\ket{z+e_i}\otimes v,\qquad
+ Z_i(\ket z\otimes v)=(-1)^{z_i}\ket z\otimes v .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Symmetrize each generator, which costs at most $\delta/2$ and
+leaves square defect at most $2\delta$.  Round to a reflection by
+the sign function, using $\abs{\abs{s}-1}\le\abs{s^2-1}$ and a fixed
+sign at zero.  Each generator changes by at most $3\delta$ and each
+signed interchange now costs at most $13\delta$.  With these rounded
+reflections, use the ordered words $U_{(a,b,e)}=(-1)^eX^a Z^b$
+for the group
+$\F_2^r\times\F_2^r\times\F_2$ with multiplication
+\[
+ (a,b,e)(a',b',e')=(a+a',b+b',e+e'+b\cdot a').
+\]
+Here each family is ordered by increasing index.  Bilinearity gives
+associativity, and the inverse of $(a,b,e)$ is $(a,b,e+b\cdot a)$.
+Merging two words takes at most $4r^2$ interchanges across the two
+ordered strings.  The product of the interchange signs is
+$(-1)^{b\cdot a'}$.  Cancellations are exact, so
+Lemma~\ref{succinct:average} applies with $\xi=64(r+1)^2\delta$.
+
+Multiplication by $(0,0,1)$ negates every word exactly.  Thus on
+$\ran Q$ the central element acts as $-I$, and the generators of the
+restricted representation satisfy the Pauli equations exactly.
+By \eqref{succinct:average-bounds}, the new dimension $d'=\rank Q$
+lies between $3d/4$ and $5d/4$.
+
+We check the transfer of all other tests before changing the
+normalizing dimension.  Use the exact embedding $B\mapsto VBV^*$
+of the original matrix algebra into the $P$ corner of $K$.  For an
+ordinary variable take $QVBV^*Q$ in the new corner.  This changes
+the embedded contraction by at most $2\norm{Q-P}_2$.  For a prescribed
+scalar bit take that scalar times $Q$, and replace the embedded identity
+$P$ by $Q$.  For a Pauli generator $g$ the new matrix $\lambda_g Q$
+satisfies
+\[
+ \norm{\lambda_gQ-VU_gV^*}_2
+ \le \norm{Q-P}_2+\norm{\lambda_g V-VU_g}_2 .
+\]
+Here $U_g$ is the rounded generator, so comparison with the original
+embedded generator adds at most $3\delta\sqrt d$.  These estimates
+also apply to adjoints.  Every replacement has operator norm at most
+one, and the Hilbert--Schmidt difference is at most
+$(8\xi+3\delta)\sqrt d$.  In a monomial of length $j$, change one
+factor at a time at cost at most $j$ times this amount.  The
+constant term changes by its coefficient times the difference of the
+corner identities.  The original embedded residual has
+Hilbert--Schmidt norm at most $\delta\sqrt d$.  Summing with the
+absolute coefficients and dividing by $\sqrt{d'}$ proves the
+claimed uniform error, since $d/d'\le4/3$.
+
+Finally, decompose $\ran Q$ by the joint signs of the exact $Z_i$,
+indexing a sign pattern by $z\in\F_2^r$.  Each exact $X_i$ sends
+the $z$ space unitarily to the $z+e_i$ space.  The spaces therefore
+have a common positive dimension.  Taking $H_0$ to be the space
+for $z=0$ and identifying it with each other space by $X^z$ gives
+\eqref{succinct:register}, since the exact $X_i$ commute and square
+to the identity.
+\end{proof}
+
+\subsection{Permutations preserving a question}
+
+Use the verifier in Lemma~\ref{lem:typed}, with common padded seed
+length $r$ and answer length $a$.  Fix $x$ and a type $t$.  At
+level $j$ of the computation of $s_t(z)$ let $I_j$ be the set of
+coordinates used and $L_j$ the linear map on those coordinates.
+Both depend only on the earlier outputs.  For an attained question
+string $u$ the restriction of $u$ to the first set determines the
+first output.  It determines the next set and map, and one can
+continue using the corresponding restrictions of $u$.  Thus $u$
+fixes this whole sequence of sets and maps.  The fibre is precisely
+\[
+        \{z:s_t(z)=u\}
+       =\{z:L_j z_{I_j}=u_{I_j}\text{ for every }j\}.
+\]
+Indeed the displayed restrictions force the indicated branch one
+level at a time.  Since the sets partition the coordinates, the
+fibre is a product of affine linear solution spaces.
+
+Using deterministic Gaussian elimination in coordinate order, choose
+a basis of each $\ker L_j$, extend the vectors by zero outside $I_j$
+and pad each list with zeros to length $r$.  For
+$\gamma=(t,j,l)$ let $w_\gamma(z)$ be the $l$th vector of this list
+on the branch of $z$.  For instance, row reduce with the first
+available pivot at each step, then set one free coordinate to one and
+all others to zero in turn.  Pivot selection, binary row operations
+and the ordering of the free coordinates take polynomial time in $r+1$.
+Together with the matrix access in Lemma~\ref{lem:typed} this gives
+polynomial-time uniform Boolean circuits for these vectors in $x,z$.
+For this type the maps
+\begin{equation}\label{succinct:fibre}
+              F_\gamma(z)=z+w_\gamma(z)
+\end{equation}
+act on each fibre by translations by constant vectors.  They preserve
+the fibre, are commuting involutions there and span its translation
+space.  Applying each map independently with probability $1/2$
+sends any given seed to the uniform law on its fibre.  The linear map
+from the random coefficients onto the translation space is surjective,
+so all its fibres have the same size.
+
+For a single $\gamma$ set $c_{\gamma,i}(z)=(w_\gamma(z))_i$.
+We will implement \eqref{succinct:fibre} by composing the maps
+\[
+          z\longmapsto z+c_{\gamma,i}(z)e_i,\qquad 1\le i\le r .
+\]
+If the control is one then $i\in I_j$.  Flipping this coordinate
+leaves all earlier outputs unchanged, by disjointness and the
+dependence on earlier outputs alone.  Hence $I_j$, $L_j$ and the
+entire chosen vector $w_\gamma$ remain unchanged.  If the control
+is zero the seed is unchanged.  Each elementary map is therefore an
+involution, and their composition uses the same vector throughout,
+even when an intermediate flip changes the current question.  This
+last property explains the level-by-level choice of basis.
+
+\subsection{The list and its exact models}
+
+We now construct the list in Theorem~\ref{thm:list}.  Number the
+variables, starting with the $n$ distinguished bits.  Use the Pauli
+variables and their equations, and introduce seed wires $B_i$ with
+$B_i=(I-Z_i)/2$.  Introduce answer bits $P_{t,l}$ for every type and
+$1\le l\le a$.  Require pairwise commutation of the answer bits of
+each type.
+
+All bits and circuit wires are projection variables, with equations
+$D^*=D$ and $D^2=D$.  Require every wire and answer bit to commute
+with every $Z_i$.  Use gates with a named output $D$ and inputs from
+the existing list.  The gate equations are
+\begin{equation}\label{succinct:gates}
+       D=0,\qquad D=I,\qquad D=E,\qquad
+       D=I-E,\qquad D=EF .
+\end{equation}
+These implement constants, copying, negation and conjunction.  Within
+each of the following circuits require all pairs of wires, including
+the input variables themselves, to commute.  Give different circuits
+separate internal variables.
+
+\begin{enumerate}
+\item For each supported ordered type edge $tt'$ take a circuit
+for the verifier on $x$, the seed and the two padded answers.
+It includes the question computation when needed.  Use as inputs
+the prescribed bits, the $B_i$ and the entire answer families
+$P_{t,l}$ and $P_{t',l}$, including unused positions.  Require the
+output to be $I$.  The same answer variables are used on every edge
+incident to a type.  A repeated type uses the same variables in both
+input positions.  Thus on a loop the predicate only needs to be
+evaluated on equal answers.
+\item For each $\gamma$ take the circuit on the prescribed bits and
+the $B_i$ computing all $r$ controls $c_{\gamma,i}$.  Denote its
+output wires by $C_{\gamma,i}$.
+\end{enumerate}
+
+No commutation is required between the answers of unrelated types.
+For each $\gamma=(t,j,l)$ introduce contractions $L_{\gamma,i}$ for
+$0\le i\le r$ with equations
+\begin{equation}\label{succinct:products}
+\begin{split}
+ L_{\gamma,0}&=I,\\
+ L_{\gamma,i}&=(I-C_{\gamma,i}+X_i C_{\gamma,i}) L_{\gamma,i-1}
+                    \quad(1\le i\le r),\\
+ [L_{\gamma,r},P_{t,l'}]&=0\quad(1\le l'\le a).
+\end{split}
+\end{equation}
+These contractions have no additional requirement to commute with
+the seed observables.
+
+For each equality print a format index for its difference and the
+ordered tuple of variable indices used in it.  This includes the two
+choices of sign in \eqref{succinct:pauli-equations}.  The middle
+line of \eqref{succinct:products} uses exactly the four slots
+$(L_{\gamma,i},C_{\gamma,i},X_i,L_{\gamma,i-1})$ and has degree
+three.  The other formats use at most three slots and degree at most
+two.  Include the adjoint of every residual by using the adjoint
+format on the same tuple.  Every coefficient is an integer
+or a half-integer.  The verifier and control circuits have uniform
+polynomial construction time, including with $x$ left as input.
+There are at most $r$ translations per level and type, each with $r$
+elementary steps.  Even listing all pairs in each circuit costs
+only polynomial time.  The list for a given $n$ is therefore
+independent of the prescribed string of that length.
+
+Suppose $x\in W$.  Use a perfect strategy from Lemma~\ref{lem:typed}
+on $H_0$, with each question measurement padded by appending zero
+bits to its answers.  Take the register \eqref{succinct:register}.
+On the block for $z$ let $P_{t,l}$ be the sum of the outcome
+projections of the measurement at $(t,s_t(z))$ for which the $l$th
+bit is one.  The two measurements on a sampled edge commute.  Their
+joint outcome projections are products of their respective outcome
+projections, with normalized traces equal to the tracial pair
+probabilities.  Every rejecting product has trace zero at every seed
+on that edge, since the strategy is perfect and each such edge and
+seed has positive probability.  Being a projection, the product must
+vanish.  Evaluate \eqref{succinct:gates} on the joint eigenspaces to
+obtain all wire projections with acceptance output $I$.
+
+The control outputs on each seed block are the true scalar controls.
+The factor $I-C_{\gamma,i}+X_iC_{\gamma,i}$ then acts by the elementary
+permutation just proved, with identity on $H_0$.  Its partial products
+are unitary and the full product acts by $F_\gamma$.  The answer
+fields of type $t$ are constant on the fibres of $s_t$, so the final
+commutators in \eqref{succinct:products} vanish.  This gives the exact
+finite model.  Repeating it by direct sum preserves the scalar bits
+and all the equations.
+
+\subsection{Decoding a strategy from a tracial assignment}
+
+Fix a polynomial $M=M(n+1)\ge2$ bounding the total numbers of
+variables and equations, the circuit sizes and the numbers of
+translations, with $r+1,a+1\le M$.  Let $\delta$ be the largest
+individual normalized residual.  We show that a single tracial
+projective strategy can be chosen with
+\begin{equation}\label{succinct:loss}
+ \sqrt{\Pr[\text{rejection}\mid tt']}\ \le\ C M^{13}\delta
+ \qquad\text{for every supported type edge }tt'.
+\end{equation}
+Here and below constants are independent of the dimension, $x$, the
+number of seeds and the number of answer strings.  We can assume
+$\delta<1/(512M^2)$, since otherwise any deterministic strategy
+satisfies \eqref{succinct:loss} after increasing $C$.
+
+\smallskip\noindent
+\emph{Diagonal fields.}
+Lemma~\ref{succinct:pauli} gives the exact register and residuals
+$O(M^2\delta)$.  Normalize all subsequent norms by the new dimension
+unless working on a single block.  Replace each wire and answer
+variable $D$ by its block diagonal part with respect to the seed.
+This is the product of the commuting maps
+\[
+                  \mathcal D_i(D)=(D+Z_i D Z_i)/2 .
+\]
+Each map is contractive in operator norm and normalized
+Hilbert--Schmidt norm.  Telescoping the product against the identity
+bounds the change by
+$\frac12\sum_i\normt{[Z_i,D]}=O(M^3\delta)$.
+Keep the $L_{\gamma,i}$ unchanged.  All fields remain contractions,
+so bounded-degree telescoping as in Lemma~\ref{succinct:pauli} gives
+residuals at most $O(M^3\delta)$ throughout.  We use the same
+symbols for the resulting fields.  For any block diagonal $D$,
+\begin{equation}\label{succinct:seed-average}
+               \normt{D}^2=\E_z\normt{D(z)}^2 ,
+\end{equation}
+where the block norm on the right uses $\dim H_0$ and the expectation
+is uniform.
+
+\smallskip\noindent
+\emph{Circuit checks.}
+For each circuit independently, apply the block assertion of
+Lemma~\ref{lem:abelian} to its diagonal wire contractions, leaving the
+prescribed scalar bits fixed.  The family to be repaired includes the
+seed wires and every answer input on an edge.  Each field in this
+auxiliary family changes by at most $O(M^6\delta)$ in the norm of
+\eqref{succinct:seed-average}.  The auxiliary choices in different
+circuits may differ.  They will be compared to the same diagonal
+fields.
+
+After repair the gate, seed input and required output equations of
+each circuit have errors $O(M^6\delta)$ by bounded arity.  Take a
+common eigenbasis of the repaired family in each block.  The exact
+seed bit $(I-Z_i)/2$ is scalar there.  Every residual just listed
+is $0$ or $\pm1$ on each basis vector, so its squared norm is the
+probability of failure under a uniform seed and a uniform vector of
+the corresponding basis.  Summing over at most $M$ tests gives
+\begin{equation}\label{succinct:circuit-error}
+ \Pr[\text{at least one circuit equation fails}]\le C M^{13}\delta^2 .
+\end{equation}
+Outside this event the Boolean gate equations force the true outputs
+on the given inputs.
+
+For a control circuit write $C^0_{\gamma,i}$ for the correct scalar
+function of $x,z$ on the seed blocks.  Its difference from the
+repaired output has squared norm bounded by
+\eqref{succinct:circuit-error}.  Including the change to the
+auxiliary family gives
+\begin{equation}\label{succinct:control-error}
+            \normt{C_{\gamma,i}-C^0_{\gamma,i}}=O(M^7\delta).
+\end{equation}
+For an edge circuit the repaired answer bits on a block give two
+commuting PVMs by joint spectral decomposition.  Their joint outcome
+law is the uniform-basis law used above.  Their seed-averaged rejection
+probability is at most \eqref{succinct:circuit-error}, since all
+correct evaluations with the required output accept.  These two PVMs
+can depend on the full seed and the edge.  The estimates so far use
+only a sum over gates, including for circuits of large depth.
+
+\smallskip\noindent
+\emph{Averaging over a question fibre.}
+Let $U_i=I-C^0_{\gamma,i}+X_iC^0_{\gamma,i}$ for a fixed $\gamma$.
+These are the true elementary permutation unitaries.  Put $W_0=I$,
+$W_i=U_i W_{i-1}$ and let $R_i$ be the residual of step $i$ of
+\eqref{succinct:products}.  Then
+\[
+\begin{split}
+ L_{\gamma,i}-W_i
+   &= R_i+(X_i-I)(C_{\gamma,i}-C^0_{\gamma,i})L_{\gamma,i-1}
+       +U_i(L_{\gamma,i-1}-W_{i-1}),\\
+ \normt{L_{\gamma,i}-W_i}
+   &\le \normt{R_i}+2\normt{C_{\gamma,i}-C^0_{\gamma,i}}
+         +\normt{L_{\gamma,i-1}-W_{i-1}} .
+\end{split}
+\]
+The previous difference is multiplied by the exact unitary.  For
+the control error we use $\norm{L_{\gamma,i-1}}\le1$, so no bound
+of one on $I-C_{\gamma,i}+X_iC_{\gamma,i}$ is needed.
+Adding $\normt{L_{\gamma,0}-I}=O(M^3\delta)$ and summing the step
+errors using \eqref{succinct:control-error} yields
+$\normt{L_{\gamma,r}-W_r}=O(M^8\delta)$.
+Write $U_\gamma=W_r$, the unitary for $F_\gamma$.  The final
+commutation tests give
+\[
+             \normt{[P_{t,l},U_\gamma]}=O(M^8\delta)
+\]
+for every translation of type $t$ and every answer bit of that type.
+
+For a fixed type apply the maps
+\[
+                D\longmapsto (D+U_\gamma D U_\gamma^*)/2
+\]
+for all its translations to each $P_{t,l}$.  By
+\eqref{succinct:fibre} the result is the uniform average of the
+diagonal field on each fibre.  In particular it is a contraction
+$\overline P_{t,l}(s_t(z))$ depending only on the question.
+Telescoping the maps, which are contractions in normalized
+Hilbert--Schmidt norm, bounds the change by half the sum of the
+last commutator bounds, hence by $O(M^9\delta)$.  The averaged
+fields are block diagonal, and their self-adjointness,
+idempotence and within-type commutation residuals have norms
+$O(M^9\delta)$ by the product estimate.
+
+Apply Lemma~\ref{lem:abelian} to these averaged fields once per
+attained question of type $t$, using weights
+$\Pr_z[s_t(z)=u]$ for the blocks indexed by $u$.  The input root
+mean squares are exactly the corresponding norms over seeds, since
+the fields are constant on each fibre.  We obtain commuting
+projections for the bits of each question on $H_0$.  Their joint
+spectral projections form a PVM $\{A_{t,u,\alpha}\}_{\alpha\in\F_2^a}$.
+On unattained questions use any deterministic PVM.  Denote the
+bit-one marginals by $A_{t,u}^{(l)}$.  Including the change in the
+averaging step gives
+\begin{equation}\label{succinct:decoded-bits}
+        \left(\E_z\normt{A_{t,s_t(z)}^{(l)}-P_{t,l}(z)}^2\right)^{1/2}
+            =O(M^{12}\delta).
+\end{equation}
+The choice of these PVMs is common to every edge.  There is no
+division by the weight of an individual question.
+
+\smallskip\noindent
+\emph{Comparing the answer laws.}
+Let $\{A_\alpha\},\{A'_\alpha\}$ be PVMs on strings of length $a$
+in a common space, with bit-one projections $A^{(l)}$ and
+$(A')^{(l)}$.  For the normalized trace on that space,
+$\pi(\alpha,\nu)=\tr(A_\alpha A'_\nu)$ is an ordinary
+probability distribution.  Its nonnegativity follows from
+$\tr(A_\alpha A'_\nu)=\normt{A_\alpha A'_\nu}^2$, and the
+two resolutions of the identity give total mass one.  Consequently
+\begin{equation}\label{succinct:bit-law}
+\begin{split}
+ \sum_\alpha\normt{A_\alpha-A'_\alpha}^2
+   &=2\Pr_\pi[\alpha\ne\nu]\\
+   &\le 2\sum_{l=1}^a\Pr_\pi[\alpha_l\ne\nu_l]
+    =2\sum_{l=1}^a\normt{A^{(l)}-(A')^{(l)}}^2 .
+\end{split}
+\end{equation}
+The first and last equalities follow by expanding the squares and
+using the PVM marginals.  No commutation between the two families
+was used.
+
+Fix an edge and a seed.  Write $A,B$ for the decoded PVMs on the
+two questions, and $A',B'$ for the auxiliary PVMs from that edge
+circuit.  Let $\mathcal L_z$ be the set of rejecting padded pairs.
+For any pair of PVMs put
+\[
+             f_z(A,B)=
+        \left(\sum_{(\alpha,\nu)\in\mathcal L_z}
+                  \normt{A_\alpha B_\nu}^2\right)^{1/2}.
+\]
+Its square is the tracial rejection probability.  On a loop one
+can extend the predicate arbitrarily to unequal answers, which have
+zero weight in both pairs.  Using the triangle inequality on arrays
+of matrices indexed by the rejecting pairs gives
+\begin{equation}\label{succinct:comparison}
+\begin{split}
+ f_z(A,B)\ \le\ f_z(A',B')&
+    +\left(\sum_\alpha\normt{A_\alpha-A'_\alpha}^2\right)^{1/2}\\
+    &+\left(\sum_\nu\normt{B_\nu-B'_\nu}^2\right)^{1/2}.
+\end{split}
+\end{equation}
+Indeed, split the difference of the products as
+$(A_\alpha-A'_\alpha)B_\nu + A'_\alpha(B_\nu-B'_\nu)$
+and extend each squared sum to all pairs.  For the first term
+$\sum_\nu\normt{D B_\nu}^2=\normt{D}^2$ by cyclicity and
+the resolution $\sum_\nu B_\nu=I$.  For the second term
+$\sum_\alpha\normt{A'_\alpha D}^2=\normt{D}^2$ by
+$\sum_\alpha A'_\alpha=I$.
+
+Take the root mean square over seeds in \eqref{succinct:comparison}.
+The first term costs $O(M^7\delta)$ by
+\eqref{succinct:circuit-error}.  Each bit of $A'$ or $B'$ was
+within $O(M^6\delta)$ of the corresponding diagonal answer field
+in root mean square.  By \eqref{succinct:decoded-bits} each bit
+distance in the comparison is therefore $O(M^{12}\delta)$ in root
+mean square.  Equation~\eqref{succinct:bit-law} bounds the two
+remaining terms together by $O(\sqrt{a}\,M^{12}\delta)$.  This
+proves \eqref{succinct:loss}, without any commutation requirement
+between the two decoded question measurements on an edge.
+The comparisons used full padded answer strings throughout.  If
+one returns to the original answer lengths, coarsening each PVM
+by dropping the unused bits preserves the rejection probabilities.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:list}]
+If $x\notin W$, Lemma~\ref{lem:typed} gives a supported type edge
+on which the decoded strategy loses with probability at least
+$1/p(n+1)$ for a fixed positive polynomial $p$.  By
+\eqref{succinct:loss} this forces
+$\delta\ge 1/(C M^{13}\sqrt{p(n+1)})$.  Increasing the constant if
+necessary, we can take
+\[
+                 q(n+1)=C\, M(n+1)^{13}\big(1+p(n+1)\big).
+\]
+This completes the gap estimate for the list constructed above.
+\end{proof}
+
+\begin{remark}[Input rows for a prescribed prefix]\label{succinct:prefix}
+For a fixed $W$, a prescribed prefix $u$ of length $h$ and $k+1$
+digits of $B$ bits each, use the same list algorithm at
+$n=h+B(k+1)$.  Its first $h$ slots are pinned to $u$ and the next
+$B(k+1)$ slots to the digits in order.  One may relabel these slots
+by any permutation provided the operand tuples are relabelled with
+them.  A scalar pin can be printed as a separate one-operand row of
+format $D=0$ or $D=I$.  If the pins hold only to normalized error
+$\eta$, replace the corresponding variables by their exact prescribed
+scalars.  Every original residual changes by at most $C\eta$ since
+the sum of the absolute coefficients times the word lengths is
+bounded uniformly over the formats.  The gap then applies to the
+exactly pinned list.  All printing times, list lengths and reciprocal
+gap bounds here are polynomial in $h+B(k+1)+1$, with degrees fixed
+by $W$ before choosing $B$.  The estimates put no bound on the
+dimensions of the exact models.
+\end{remark}

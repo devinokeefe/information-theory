@@ -1,0 +1,644 @@
+\section{The dimensions needed by an individual game}
+\label{consequences:dimensions}
+
+Write $v_G=\omega^*(G)$ and let $v_G(d)$ be the maximum score
+when both local dimensions are at most $d$. We measure the cost
+of approaching the actual optimum by
+\[
+ D_G(n)=\min\{d\ge1:v_G-v_G(d)<2^{-n}\},\qquad n\ge1 .
+\]
+We consider games with rational data. Write
+$\mathcal F$ for the class of games on a common question set
+with independent uniform questions, binary answers and a
+symmetric Boolean rule testing equality of answers on identical
+questions. Theorem~\ref{thm:values} gives every positive
+left-c.e.\ value in $[0,1]$ in this class.
+
+\begin{proposition}\label{consequences:degree}
+For each fixed game $G$, the function $D_G$ and the real $v_G$
+have the same Turing degree. Their possible degrees, even for
+$G\in\mathcal F$, are precisely the computably enumerable degrees.
+\end{proposition}
+\begin{proof}
+Pad each local space to dimension $d$. Optimization of the
+density matrix and the POVMs is over a compact semialgebraic set
+defined over the rationals. One may use real and imaginary parts
+of entries, with positive semidefiniteness imposed by nonnegative
+principal minors. The score is polynomial. Real quantifier
+elimination gives an algebraic maximum $v_G(d)$, computable
+uniformly in $G,d$, and decides strict comparisons with rational
+thresholds.
+
+Given $D_G(n+1)$, approximating the corresponding maximum within
+$2^{-n-1}$ gives $v_G$ within $2^{-n}$. Conversely, if $v_G$ is
+nonalgebraic, an approximation oracle for it decides every
+comparison with $v_G(d)+2^{-n}$ by eventual separation. Searching
+successive $d$ computes $D_G(n)$. For an algebraic $v_G$ a finite
+description of this particular real suffices for exact comparison.
+This last argument is pointwise in the game.
+
+The strict rational lower cut of $v_G$ is computably enumerable.
+It computes $v_G$ by bisection and has the same degree, by
+eventual separation for an irrational value and computability
+of both objects for a rational one. Conversely, for any
+computably enumerable $S\subseteq\{0,1,\ldots\}$ put
+\[
+ \alpha_S=\tfrac14+\sum_{k\in S}4^{-k-2}.
+\]
+This positive left-c.e.\ real is computable from $S$ by the
+geometric tail bound. After subtracting the constant and the
+terms of index less than $k$, the remainder is at most
+$4^{-k-2}/3$ if $k\notin S$ and at least $4^{-k-2}$ if
+$k\in S$. This recovers $S$ from $\alpha_S$.
+Apply Theorem~\ref{thm:values}.
+\end{proof}
+
+\subsection{Busy Beaver bounds for a random value}
+For games of value one, Douglas and Mghirbi
+\cite[Lemma~2.4 and Theorem~P6.11]{Price} give a computable
+dimension function for each game and construct games depending
+on a proposed computable bound that exceed it infinitely often.
+We will obtain eventual domination of all computable functions by
+one $D_G$. The relevant convergence results for computable series
+with random sums are due to Bienvenu and Shen
+\cite[Theorems~18--19]{BS} and Andreev
+\cite[Theorems~1 and~3]{Andreev}. We give the argument for the
+computable real increments of the finite-dimensional maxima.
+
+Fix optimal plain and prefix-free decompressors with binary
+programs and positive integer outputs. Write $B(t)$ and $BP(t)$
+for the respective largest outputs of halting programs of length
+at most $t$, taking zero for the empty maximum. Optimality means
+that one can simulate the description lengths of any fixed
+decompressor of the corresponding kind up to an additive constant.
+Fix a universal lower semicomputable semimeasure $m$ on the
+positive integers. Thus $\sum_k m(k)\le1$ and every nonnegative
+uniformly lower semicomputable sequence of sum at most one is
+bounded termwise by a constant multiple of $m$. For existence,
+enumerate machines proposing nonnegative rational increases to
+the individual terms, truncating each machine's total at one.
+Mix the resulting sequences with weights $2^{-i-1}$ for
+indices $i\ge0$. Every admissible sequence occurs without
+truncation. Following \cite{Andreev}, put
+\[
+ BP'(t)=\min\Big\{N\ge1:\sum_{k>N}m(k)<2^{-t}\Big\}.
+\]
+
+Recall that a Martin-L\"of random real avoids the intersection
+of every uniformly effectively open sequence of sets of measures
+at most $2^{-j}$, $j\ge1$. Here the open sets are enumerated
+as unions of rational intervals. We use the classical existence
+of random left-c.e.\ reals. For example the sum $\sum_k m(k)$
+is such a real by \cite[Theorems~5--7]{BS}.
+
+\begin{theorem}\label{consequences:individual}
+For each fixed $G$ there is an integer $a\ge0$ such that
+\[
+ D_G(n)\le BP'(n+a)\le B(n+a+O(1)).
+\]
+If $v_G$ is Martin-L\"of random, enlarging $a$ if necessary gives
+$BP'(n-a)\le D_G(n)$ for $n>a$. Moreover for every fixed integer
+$c\ge0$ one then has $D_G(n)>BP(n+c)$ for all sufficiently
+large $n$. In particular, there is a single $G\in\mathcal F$
+for which $D_G$ eventually exceeds each total computable
+function of $n$.
+\end{theorem}
+\begin{proof}
+Set $v_G(0)=0$. The increments $v_G(k)-v_G(k-1)$ are nonnegative
+computable reals of sum at most one. Thus
+\[
+ v_G-v_G(d)\le C_G\sum_{k>d}m(k)
+\]
+for a fixed $C_G$, proving the first bound with $2^a\ge C_G$.
+For the plain description bound, enumerate increasing rational
+approximations to $m$ with finite support at each stage.
+Start at $N=1$. Whenever the current tail past $N$ exceeds
+$2^{-t-1}$, move $N$ past the current support. The moves discard
+disjoint masses, so there are fewer than $2^{t+1}$ moves.
+The last $N$ has true tail at most $2^{-t-1}$. Specify its
+move number, allowing zero, by $t+2$ bits. A plain decompressor
+recovers $t$ from the length and simulates up to that move.
+This gives $BP'(t)\le B(t+O(1))$.
+
+Let $\alpha=v_G$ be random. Choose uniformly computable
+nondecreasing rational $a_d\le v_G(d)$ with
+$v_G(d)-a_d\le2^{-d}$ by taking running maxima of lower
+approximations starting at $a_0=0$. Let $b_d$ be the sum
+through index $d$ of the stage-$d$ lower approximations to $m$.
+Then $b_0=0$, $b_d\uparrow b=\sum_k m(k)$, and
+$b-b_d\ge\sum_{k>d}m(k)$.
+
+For each $j\ge1$ start with $r_{-1}=0$ and define
+\[
+ \ell_i=\max\{a_i,r_{i-1}\},\qquad
+ r_i=\ell_i+2^{-j}(b_{i+1}-b_i),\qquad i\ge0 .
+\]
+The intervals $(\ell_i,r_i)$ have total length at most $2^{-j}$.
+Their unions form a Martin-L\"of test, so for some $j$ the union
+misses $\alpha$. A random real is noncomputable, since around
+any computable real one can enumerate arbitrarily short rational
+intervals forming a test. In particular the rational endpoints
+differ from $\alpha$. Induction gives $r_i<\alpha$ for this
+$j$, since each $a_i<\alpha$. For $i\ge d$ one has
+$r_i\ge a_d+2^{-j}(b_{i+1}-b_d)$. Consequently
+\[
+ \sum_{k>d}m(k)\le b-b_d\le2^j(\alpha-a_d).
+\]
+The intervals of radius $2^{1-d}$ about $a_d$, for $d\ge N$,
+have total length at most $2^{3-N}$. Taking $N=j+3$ gives
+another test. Eventually $\alpha-a_d\ge2^{1-d}$ and hence
+$\alpha-a_d\le2(\alpha-v_G(d))$. Each of the finitely many
+remaining gaps $\alpha-v_G(d)$ is positive by computability of
+the finite maxima. Thus the tail is bounded by a constant
+times the actual gap at every $d$. Taking $d=D_G(n)$ proves
+the lower bound on enlarging $a$.
+
+For the strict comparison use the interval test of
+\cite[Theorems~10 and~18]{BS}. Fix $c$. For each halting
+prefix-free program $p$ printing $d$, set $r=2^{c-|p|}$ and
+enumerate an open interval of radius $2r$ centered at a rational
+within $r/2$ of $v_G(d)$. By prefix-freeness the sum of lengths
+is at most $2^{c+2}$. The set of points in at least
+$2^{j+c+2}$ of the intervals, counted with multiplicity, is
+effectively open by finite intersections. Integrating the
+multiplicity bounds its measure by $2^{-j}$. Thus only finitely
+many of the enumerated intervals contain $\alpha$. If
+$D_G(n)\le BP(n+c)$, a program of length at most $n+c$ prints
+some $d\ge D_G(n)$, so its interval contains $\alpha$.
+Infinitely many such $n$ would require infinitely many distinct
+programs since $D_G(n)\to\infty$. This proves the strict bound.
+
+For any fixed total computable function with positive integer
+values, a self-delimiting code for $n$ followed by application
+of that function gives its output in prefix-free description
+length $O(\log(n+1))$. For example use the binary digits of $n$
+preceded by their length in unary with a delimiter. Apply the
+strict bound to the game of Theorem~\ref{thm:values} realizing
+a random left-c.e.\ real.
+\end{proof}
+
+\section{Fixed accuracy and the dimensions of free games}
+\label{consequences:free}
+
+A game is \emph{free} if the questions have a product law.
+We take explicit input tables, allowing rational acceptance
+probabilities in $[0,1]$. Fix the two answer alphabet bounds
+and write $q$ for their product. One can pad shorter alphabets
+by duplicating a legal answer. Remove zero-mass questions.
+The fixed answer bound matters here. The free protocols of
+Natarajan and Zhang \cite[Theorem~58]{NZ} allow growing answer
+lengths. Jee et al.\ \cite[Theorem~9]{Jee} give approximation
+algorithms with a prescribed dimension bound.
+
+\begin{theorem}\label{consequences:fixed}
+For each fixed rational $\epsilon>0$ and fixed answer bounds
+there is a finite local dimension sufficient for additive error
+strictly less than $\epsilon$ in every free game. For these
+fixed parameters there is a deterministic polynomial-time
+algorithm approximating the unrestricted entangled value within
+$\epsilon$ on explicit inputs. The algorithm may depend
+noncomputably on the accuracy.
+\end{theorem}
+
+\begin{proof}
+It suffices to take $0<\epsilon<1$. Put $\delta=\epsilon/(8q)$.
+Write the question law as $\mu\times\nu$ and the payoffs as
+$V_{ab}(x,y)$. We use the partition and energy method of
+Frieze and Kannan \cite{FK}, with the fourth moment test of
+Fox, Lov\'asz and Zhao \cite[Sec.~2]{FLZ}. We give the weighted
+argument to keep the estimates simultaneous in all dimensions.
+
+\emph{A common partition.}
+Start with one class on each side. For each answer pair let
+$W_{ab}$ be the conditional expectation of $V_{ab}$ on the
+rectangles of the current partitions. For $r=V_{ab}-W_{ab}$
+consider $R:L^2(\nu)\to L^2(\mu)$ given by
+\[
+ (Rf)(x)=\E_y r(x,y)f(y),\qquad
+ U(x,x')=\E_y r(x,y)r(x',y).
+\]
+The kernel of $RR^*$ with respect to $\mu$ is $U$. Hence
+$\norm R^4\le\E_{x,x'} U(x,x')^2$ by the Hilbert--Schmidt
+bound on $RR^*$. If this expectation exceeds $\delta^4$, choose
+$x_0$ with $\E_x U(x,x_0)^2>\delta^4$. The functions
+$f(x)=U(x,x_0)$ and $g(y)=r(x_0,y)$ lie in $[-1,1]$ and satisfy
+\[
+ \E_{x,y}r(x,y)f(x)g(y)=\E_x f(x)^2>\delta^4 .
+\]
+Write each scalar $z\in[-1,1]$ as the integral over $t\in[0,1]$
+of $\Id_{\{z>t\}}-\Id_{\{z<-t\}}$. Expanding the two integrals
+gives a pair of threshold sets $S,T$ with
+\[
+ \abs{\E_{x,y} r(x,y)\Id_S(x)\Id_T(y)}>\delta^4/4 .
+\]
+Refine the partitions by $S,T$, and write $W'_{ab}$ for the new
+conditional expectation. The rectangle indicator is in the new
+step space and has norm at most one. Its inner product with $r$
+is its inner product with $W'_{ab}-W_{ab}$, so the latter
+difference has $L^2$ norm greater than $\delta^4/4$.
+Orthogonality for the nested step spaces gives
+\[
+ \sum_{a,b}\big(\norm{W'_{ab}}_{L^2}^2-\norm{W_{ab}}_{L^2}^2\big)
+   =\sum_{a,b}\norm{W'_{ab}-W_{ab}}_{L^2}^2>\delta^8/16 .
+\]
+The total energy is at most $q$. Thus after at most
+$K=\lceil16q\delta^{-8}\rceil$ refinements all residual
+operators have norm at most $\delta$, and there are at most
+$M=2^K$ classes on each side.
+
+This calculation is deterministic and polynomial in the explicit
+input length for fixed $q,\epsilon$. Compute the conditional
+expectations afresh from the original table at each refinement.
+All moment tests and the choice of $x_0$ use polynomially many
+rational operations, with polynomial bit length since only a
+fixed number of nested weighted sums, products and divisions
+are used per refinement. Sorting the signed values of $f$ and
+$g$ lists the distinct threshold sets on each side, so all
+candidate pairs can be tested in polynomial time.
+
+\emph{Dimension-independent error.}
+In a purification $\psi$ of the shared state the vectors
+$u_{x,a}=(A_{x,a}\otimes I)\psi$ and
+$v_{y,b}=(I\otimes B_{y,b})\psi$ have norm at most one and
+inner product $p(a,b\mid x,y)$. The reference space is implicit.
+Applying the scalar operator bound in an orthonormal basis and
+using Cauchy--Schwarz over its coordinates gives
+\[
+ \abs{\E_{x,y} r(x,y)\langle u_{x,a},v_{y,b}\rangle}
+ \le \norm R \big(\E_x\norm{u_{x,a}}^2\big)^{1/2}
+             \big(\E_y\norm{v_{y,b}}^2\big)^{1/2}
+ \le\delta .
+\]
+Thus passing to the step payoffs costs at most $q\delta=\epsilon/8$.
+For these payoffs one can replace each party's POVMs within a
+class by their conditional average. Independence makes the
+conditional law on a rectangle the product of the two class
+laws, so bilinearity preserves the score exactly. This produces
+a strategy on the class sets in the original dimensions. A
+class strategy lifts by repeating its measurements within
+each class.
+
+For classes $S_i,T_j$ form the coefficients
+$\mu(S_i)\nu(T_j)W_{ab}(S_i,T_j)$, where $W_{ab}(S_i,T_j)$
+denotes the block value. Pad with zeros to $L=M^2 q$ entries.
+Round each entry down to a multiple of $1/H$ with
+$H=\lceil8L/\epsilon\rceil$. This costs at most
+$L/H\le\epsilon/8$ on each strategy. Denote the rounded score
+array by $F$. Its scores lie in $[0,1]$ by nonnegativity and
+downward rounding. With the same value notation as for games,
+we have obtained a single $F$ such that
+\begin{equation}\label{consequences:round}
+ \abs{v_G-v_F}\le\epsilon/4,\qquad
+ \abs{v_G(d)-v_F(d)}\le\epsilon/4\quad(d\ge1).
+\end{equation}
+
+\emph{Finite choices at fixed accuracy.}
+Only finitely many arrays can result. For each take $d_F$ with
+$v_F-v_F(d_F)<\epsilon/4$. Their maximum suffices for every
+input game by \eqref{consequences:round} and monotonicity.
+Also choose for each array a rational within $\epsilon/4$ of
+its supremum. Incorporate this finite table into the algorithm
+for the given answer bounds and accuracy. The preceding
+polynomial-time calculation followed by lookup gives the
+asserted approximation. If one could compute such algorithms
+from the accuracy for binary games, one could compute the value
+of the random-valued game in Theorem~\ref{consequences:individual}.
+\end{proof}
+
+\subsection{What can be computed from an index}
+
+An index for a left-c.e.\ real specifies a machine producing a
+nondecreasing rational sequence converging to the real.
+Douglas and Mghirbi \cite[Lemma~14.1]{PFA} use a finite
+approximation table to obstruct effective selection of rational
+initial distributions for a fixed probabilistic automaton.
+Here Theorem~\ref{consequences:fixed} supplies a finite table
+even with unbounded question counts.
+
+\begin{corollary}\label{consequences:effective}
+Fix a nondegenerate interval in $(0,1)$ and fixed answer bounds.
+No algorithm takes every index promised to represent a real
+$\alpha$ in this interval to an explicit free game of those
+answer bounds with value $\alpha$. The same holds for output
+consisting of a game and rationals $r,\sigma$ with value
+$r+\sigma\alpha$ if $\sigma$ has a common strictly positive
+lower bound.
+\end{corollary}
+\begin{proof}
+Choose rationals $a<b$ in the interior. From a machine construct
+an index for a sequence equal to $a$ until the machine halts
+and $b$ thereafter. In the affine case fix a positive rational
+$\gamma$ below the common slope bound. For exact output put
+$r=0$ and $\gamma=\sigma=1$. An algorithm as in the statement
+followed by a single estimator of error less than
+$\gamma(b-a)/3$ would decide
+halting by comparison with $r+\sigma(a+b)/2$. Existence of that
+one estimator suffices for the contradiction.
+\end{proof}
+
+We record the effective part of Lemma~\ref{lem:normalization}
+for later use. For each fixed computably enumerable language
+$W$ there is a total computable map
+$u\mapsto(G_u,r_u,\sigma_u)$ with $G_u\in\mathcal F$ and
+rational coefficients such that whenever \eqref{readout:cut}
+holds,
+\begin{equation}\label{consequences:compiler}
+ v_{G_u}=r_u+\sigma_u\beta_u,\qquad
+ \sigma_u>0,\qquad 1/\sigma_u\le P(|u|+1)
+\end{equation}
+for one nondecreasing polynomial $P$.
+Indeed the machine for $W$, the printing routine and the finite
+construction constants can all be fixed once. The uniform
+bounds allow each required integer majorant to be chosen as
+$A(h+1)^a$ with fixed positive integers $A,a$ and $h=|u|$.
+They cover the page count, the reward penalty, the disagreement
+coefficient and the copy count. After these choices the finite
+lists and predicate can be produced for every $u$ without
+testing the shape of its section. In particular one may fix
+the language which, on $1^{|i|}0i x$, accepts when $\bin(x)=0$
+or when the enumerator with index $i$ produces a rational
+exceeding $\bin(x)$. For valid indices with limits in $[0,1]$
+this gives a computable affine realization with inverse slope
+polynomial in the binary index length.
+
+Mousavi, Nezhadi and Yuen \cite[Theorems~6.6 and~6.9]{MNY}
+study uniform question laws and the test for value one.
+The affine bound also gives a promise problem with a
+size-dependent tolerance and binary answers.
+
+\begin{corollary}\label{consequences:gap}
+For some polynomial $Q$, the following promise problem is
+undecidable. Given an explicit $G\in\mathcal F$ and a rational
+$t$, distinguish $v_G\ge t+1/Q(L)$ from $v_G\le t-1/Q(L)$,
+where $L$ is the input bit length.
+\end{corollary}
+\begin{proof}
+Use the fixed language which on $1^{|i|}0i x$ accepts exactly
+when $\bin(x)=0$ or machine $i$ halts on blank input.
+At $u=1^{|i|}0i$ the section real is zero or one according
+to halting. Choose $t=r_u+\sigma_u/2$. Replicate every
+question $|u|+1$ times, ignoring the new indices in the rule.
+The game stays in $\mathcal F$. Independent averaging of the
+POVMs over the indices and the lift ignoring them preserve
+the value in both directions. Now $L\ge|u|+1$, so the distance
+from $t$ is at least $1/(2P(L))$ by
+\eqref{consequences:compiler}. Take $Q=2P$.
+\end{proof}
+
+\subsection{The worst case over the class}
+
+Put $D_{\mathcal F}(n)=\sup_{G\in\mathcal F}D_G(n)$.
+Theorem~\ref{consequences:fixed} makes this a finite integer.
+The game witnessing a large dimension may depend on $n$.
+
+\begin{theorem}\label{consequences:family}
+There exist $c,C>0$ such that for all sufficiently large $n$,
+\[
+ B\big(\lfloor2^{cn}\rfloor\big)
+  <D_{\mathcal F}(n)
+  \le B\big(\lceil2^{2^{Cn}}\rceil\big).
+\]
+The upper bound holds for all free games with fixed answer
+bounds. Every computable sequence of explicit rational games
+$G_n$ satisfies $D_{G_n}(n)\le B(n+O(1))$.
+\end{theorem}
+\begin{proof}
+\emph{An upper bound by descriptions.}
+Take $\epsilon=2^{-n}$ in Theorem~\ref{consequences:fixed}.
+Then $K=2^{28}q^9 2^{8n}$, $L=q2^{2K}$ and
+$H=2^{n+3}L$. Describe the integer array $HF$ using
+$L\lceil\log_2(H+1)\rceil$ bits. Supply also a self-delimiting
+description of $n$ and the integer
+$j=\lceil8v_F/\epsilon\rceil-1$, allowing $j=-1$ at zero.
+These take $O(n+1)$ extra bits. The choice of $j$ gives
+\[
+        0<v_F-j\epsilon/8\le\epsilon/8 .
+\]
+A fixed decompressor reconstructs $F$ and searches for $d\ge1$
+with $v_F(d)>j\epsilon/8$. The fixed-dimension tests are
+decidable and the search terminates. At this $d$ the gap for
+$G$ is less than $5\epsilon/8$ by \eqref{consequences:round}.
+The complete description length, allowing the optimal machine
+overhead, is at most
+\[
+ L\big(2K+n+4+\lceil\log_2 q\rceil\big)+O_q(n+1).
+\]
+Its binary logarithm is at most $3K$ eventually. Thus $C=9$
+suffices after increasing the starting index for fixed $q$.
+The integer $j$ is part of the description. No algorithm
+computing it from the input game is required.
+
+\emph{A lower bound by self-application.}
+Fix an effective coding of machines on two binary inputs. Put
+\[
+ \langle f,p\rangle=1^{|f|}0f\,1^{|p|}0p .
+\]
+The fields can be read without inspecting a subsequent suffix.
+Fix one language accepting $\langle f,p\rangle x$ exactly when
+$\bin(x)=0$ or machine $f$ halts on $(f,p)$. Reject malformed
+prefixes and treat invalid machine codes as nonhalting.
+This is a computably enumerable language with section reals
+in $\{0,1\}$ at all such prefixes. Fix the program in
+\eqref{consequences:compiler} for this language.
+
+Choose a machine $e$ which on $(f,p)$ first waits for the
+optimal plain decompressor on program $p$ to return a positive
+integer $d$. It then computes $(G_u,r_u,\sigma_u)$ for
+$u=\langle f,p\rangle$ by the fixed program. It halts precisely
+when
+\begin{equation}\label{consequences:diagonal}
+                 v_{G_u}(d)<r_u+\sigma_u/2,
+\end{equation}
+running forever on failure. The comparison is decidable.
+
+Supply $f=e$ and any $p$ returning such a $d$. If $e(e,p)$
+failed to halt, its section real would be zero and hence
+$v_{G_u}(d)\le v_{G_u}=r_u$. Then
+\eqref{consequences:diagonal} would hold and the machine
+would halt. It follows that the machine halts, the section
+real is one, and
+\[
+ v_{G_u}-v_{G_u}(d)>\sigma_u/2
+  \ge \frac{1}{2P(2|e|+2|p|+3)} .
+\]
+Choose $P(t)\le A t^a$ for $t\ge1$, with $A\ge1$ and
+$a$ a nonnegative integer. Take $c=1/(a+1)$. For
+$|p|\le\lfloor2^{cn}\rfloor$ the last bound is at least
+$2^{-acn}/(2A(2|e|+5)^a)$, which exceeds $2^{-n}$
+eventually. Take a program of that length bound attaining
+$B(\lfloor2^{cn}\rfloor)$. Monotonicity of the finite maxima
+then gives $D_{G_u}(n)>B(\lfloor2^{cn}\rfloor)$.
+
+\emph{Uniformly chosen games.}
+For a computable sequence $G_n$ use exactly $n+2$ bits,
+allowing leading zeroes, to specify
+$z=\lceil2^{n+1}v_{G_n}\rceil$. A plain decompressor recovers
+$n$ from the length, computes $G_n$ and searches for $d$ with
+$v_{G_n}(d)>(z-1)2^{-n-1}$. This search succeeds and the
+returned dimension suffices. Thus $D_{G_n}(n)\le B(n+O(1))$.
+In particular the family lower bound gives a computable finite
+list of candidates at each $n$, by enumerating all the programs
+of the prescribed length bound and printing their games. No
+computable selection of one game per $n$ can witness that
+bound infinitely often.
+\end{proof}
+
+\section{Spatial strategies and group-ring norms}
+\label{consequences:operators}
+
+A normal spatial strategy uses POVMs on Hilbert spaces
+$\mathcal H_A,\mathcal H_B$ of arbitrary dimension and a
+trace-class density matrix on
+$\mathcal H_A\otimes\mathcal H_B$. Every such correlation
+is a limit of finite-dimensional ones. Indeed purify the
+state with the reference on Alice's side, then approximate
+the unit vector by normalized finite sums of simple tensors.
+Compress each family of effects to the span of the corresponding
+local vectors in the finite sum. These compressions are POVMs,
+and preserve all the probabilities on that vector. The
+probabilities converge since the effects are contractions.
+Thus the supremum in this spatial model is again $v_G$.
+
+\begin{proposition}\label{consequences:spatial}
+Every nonalgebraic left-c.e.\ $\alpha\in[0,1]$ is the
+value of a game in $\mathcal F$ for which no normal spatial
+strategy attains the supremum.
+\end{proposition}
+\begin{proof}
+In the notation of Lemma~\ref{lem:normalization}, the choice
+$s=1+2C_0+2A$ leaves a deficit of at least $s\bar d$ in
+the unnormalized score. If $d(p)$ is the sum of disagreements
+on identical questions of the game with copies, then
+$\bar d\ge d(p)/s^2$, since it averages over all ordered pairs
+of copies in each group. Thus the deficit from the game value
+is at least $d(p)/(s^3N^2)$. The final adjustment of
+Section~\ref{sec:exact} plays this game on every diagonal pair
+of additional indices. Each such pair has probability $1/M^2$.
+All other index pairs contribute at most their own bounds, so
+the final game has a deficit at least
+\[
+                 \frac{d(p)}{M^2s^3N^2},
+\]
+where now $p$ denotes the final correlation. The inequality
+extends by the preceding approximation to normal spatial
+strategies. An attaining strategy must therefore be synchronous.
+
+We recall the Schmidt decomposition argument for synchronous
+spatial correlations \cite[Theorem~3.10]{KPS}. After purification,
+compress the POVMs to the closed spans of the nonzero Schmidt
+vectors, which preserves the probabilities. In Schmidt bases
+write the state by its positive diagonal Hilbert--Schmidt operator
+$T$ with $\Tr(T^2)=1$, and let $B_{x,a}$ denote the transpose
+of Bob's effect. Then the pair probabilities are
+$\Tr(A_{x,a}T B_{y,b}T)$. Since every effect $E$ satisfies
+$E^2\le E$, expanding squares gives
+\[
+       \sum_{x,a}\norm{A_{x,a}T-TB_{x,a}}_2^2\le2d(p)=0 .
+\]
+The identities $A_{x,a}T=TB_{x,a}$ and their adjoints
+imply that both families commute with $T^2$.
+Every positive eigenvalue $\lambda$ of $T^2$ has a finite
+multiplicity $m_\lambda$ by compactness. On its eigenspace
+the two families agree and the correlation is given by the
+normalized trace. The overall correlation is their countable
+convex combination with weights $\lambda m_\lambda$ summing
+to one. Each score in this combination is bounded by
+$v_G(m_\lambda)<\alpha$ since the finite maximum is algebraic.
+The average is strictly below $\alpha$, a contradiction.
+\end{proof}
+
+\subsection{The minimal tensor norm}
+Let $F_j$ denote the free group on $j$ generators and let
+$C^*(F_j)$ be its full group $C^*$-algebra. On the rational
+group ring of $F_j\times F_k$ consider the norm inherited from
+$C^*(F_j)\otimes_{\min} C^*(F_k)$. Equivalently one takes
+the supremum of the operator norms over pairs of unitary
+representations acting on separate tensor factors.
+
+The distinction between computing a norm function and computing
+one of its values is discussed by Fritz, Netzer and Thom
+\cite[Definition~1.1 and the following remark]{FNT}.
+Their Question~4.1 and Goldbring and Sinclair's
+\cite[Corollary~5.5]{GS} concern the maximal tensor norm.
+For individual spectral radii in reduced group algebras see
+Bodart and Osin \cite[Theorem~2.1 and Sec.~2.2]{BO}.
+We use the positive operator associated to a game, as in
+\cite[Definitions~2.1--2.2 and Lemma~2.3]{Liu}, with a
+unitary parametrization of binary effects.
+
+\begin{theorem}\label{consequences:norm}
+The minimal tensor norms of the elements of
+$\mathbb Q[F_2\times F_2]$ which are positive contractions
+in $C^*(F_2)\otimes_{\min} C^*(F_2)$ are precisely the
+left-c.e.\ reals in $[0,1]$. For each nonalgebraic value the
+element can be chosen so that its expectation in every vector
+state of every product representation is strictly below that value.
+\end{theorem}
+\begin{proof}
+For any finite group-ring expression in the two free groups,
+restricting to finite-dimensional unitary tuples leaves the
+supremum unchanged. We apply the finite word span argument
+of Choi on each side, as in \cite[proof of Lemma~2.7]{FNT}.
+Fix spatial representations and approximate a unit vector by a normalized
+finite sum of simple tensors. On each side let $K_l$ be the
+span of the corresponding local vectors and all their images
+by words of length at most $l$, counting inverse letters.
+Choose $r\ge1$ at least the maximum word length. For each
+generator $U$ its restriction maps
+\[
+ K_{r-1}+U^* K_{r-1}
+       \quad\text{unitarily onto}\quad
+ U K_{r-1}+K_{r-1}.
+\]
+Both are subspaces of $K_r$. Extend the restriction to a
+unitary of $K_r$. The new unitary and its adjoint agree
+with the original ones on $K_{r-1}$. Freeness permits these
+extensions independently, so all words in the expression act
+as before on the original local vectors. The norm of its action
+on the finite sum is thus preserved. Approximation of unit
+vectors proves the assertion. Fixed-size maxima over unitary
+tuples and unit vectors are computable by real quantifier
+elimination. Taking their supremum gives a left-c.e.\ norm.
+
+Conversely, take a game $G$ of Theorem~\ref{thm:values} with
+the prescribed value, question law $\pi$ and winning rule $V$.
+For a unitary $U$ use
+\[
+ E_a(U)=\frac{2I+(-1)^a(U+U^*)}{4},\qquad a=0,1.
+\]
+These effects form a POVM. Every binary POVM arises this way,
+since for its first effect $E$ the self-adjoint contraction
+$D=2E-I$ gives a unitary $U=D+\ii\sqrt{I-D^2}$ with
+$E_0(U)=E$. Start with one free unitary $U_x$ per question on
+the first side and $W_y$ on the second. The rational element
+\[
+ Z=\sum_{x,y,a,b}\pi(x,y)V(a,b\mid x,y)\,
+                   E_a(U_x)\otimes E_b(W_y)
+\]
+is a positive contraction in every spatial evaluation by the
+two POVM resolutions. Optimizing its expectation over unit
+vectors gives the operator norm. The effect parametrization
+and the finite-dimensional reduction above therefore give
+$\norm Z_{\min}=v_G$.
+
+Finally use the conjugate words of the free group embedding
+in \cite[proof of Lemma~6.7]{MSZ}. On a side with questions indexed
+$0,\ldots,m-1$, replace the $j$th unitary by $S^jUS^{-j}$
+in two free generators. This can only decrease the supremum.
+For the reverse inequality, given any tuple $(U_j)$, take a
+register of size $m$, let $S$ shift it forward cyclically and
+put $U_j$ on block $-j\bmod m$ of the block diagonal $U$.
+Each conjugate preserves block zero and acts there by $U_j$.
+Perform this construction independently on both sides and
+restrict to the product of the zero blocks. This recovers the
+original evaluation, preserving finite dimensionality for
+finite starting tuples. The resulting element belongs to
+$\mathbb Q[F_2\times F_2]$, retains positivity and the
+contraction bound, and has the prescribed norm.
+For a nonalgebraic value choose $G$ as in
+Proposition~\ref{consequences:spatial}. Any unit vector giving
+this expectation in a product representation would, through
+the displayed binary effects, define an attaining normal spatial
+strategy for $G$.
+\end{proof}
+

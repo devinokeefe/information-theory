@@ -1,0 +1,713 @@
+\section{One finite system for all digit prefixes}\label{payload:section}
+
+The list in Theorem~\ref{thm:list} depends on the length of its input.
+We now check one such list at every grade of Lemma~\ref{lem:cells}.
+The input at grade $k$ consists of a prescribed binary string $u$ and
+$k+1$ digits chosen by the matrices.  The first $k$ digits are inherited
+from the preceding grade.  Two features of the construction will matter
+for the readout.  The growth rate of the error in $k$ must allow a
+subsequent choice of the digit base, and the cost of prescribing $u$
+must be polynomial in its length.
+
+Fix a \ce\ language $W$, a string $u$ of length $h$, and write
+$W_u=\{x:ux\in W\}$.  For $B\ge 1$ put $b=2^B$.  Write $x(w)$ for
+the binary expansion of a digit word $w$ over $\{0,\ldots,b-1\}$,
+using exactly $B$ bits per digit, most significant bit first.
+We use $\widehat X=\diag_2(X)$.
+
+\begin{theorem}\label{thm:payload}
+There are constants $D\ge 2$ and $J_0\in\N$ depending only on the
+fixed construction for $W$.  For every $B,u$ there is a finite rational
+system of $*$-polynomial equations on contractions, with the markers,
+origin $O$, root $Z$ and two-block origin row $V$ of
+Lemma~\ref{lem:cells}.  It has local projection variables $A_d$ for
+$0\le d<b$.  For fixed $B$ the counts of variables and equations and
+the sum of absolute monomial coefficients are polynomially bounded in
+$h+1$.  The maximum degree is bounded independently of $h$ and
+all coefficients belong to $\tfrac12\Z$.
+
+For each $B$ one polynomial $p_B$ works for every length $h$ and
+every $u$ of that length.  In every weighted assignment the following
+conclusions hold at scale
+\[
+ \eta_{h,k}=p_B(h+1)D^{k+1}\epsilon,\qquad k\ge 0.
+\]
+One may include further local contraction fields by imposing their
+marker commutators and including their weight commutators in the error.
+All implied constants here are uniform in $u,k$ and the dimension.
+
+\begin{enumerate}
+\item There are actual projections $E_k$ with
+$\norm{[T,E_k]}_2=O(\eta_{h,k})$,
+$E_0\simeq_{\eta_{h,0}} Z$ and
+$OE_k\simeq_{\eta_{h,k}}E_k\simeq_{\eta_{h,k}}E_kO$.
+For each local field $F$ we have $u_T([E_k,F])=O(\eta_{h,k})$.
+With $M_k=E_kV\widehat E_{k+1}$, at scale $\eta_{h,k}$,
+\[
+ E_kV\simeq M_k\simeq V\widehat E_{k+1},\qquad
+ M_k^*M_k\simeq\widehat E_{k+1},\qquad M_kM_k^*\simeq E_k .
+\]
+\item On $E_k$ there is an actual PVM
+$(P^{(k)}_{j,d})_{0\le d<b}$ for each $0\le j\le k$.
+Each projection has commutator with $T$ of Hilbert--Schmidt norm
+$O(\eta_{h,k})$.  For any two of these digit projections $Q,R$ in
+the same grade, $u_T([Q,R])=O(\eta_{h,k})$.  At the same scale,
+\begin{equation}\label{payload:transport}
+ P^{(k)}_{k,d}\simeq E_k A_d E_k,\qquad
+ P^{(k)}_{j,d} M_k\simeq M_k\widehat P^{(k+1)}_{j,d}
+ \quad(0\le j\le k).
+\end{equation}
+\item For $w=d_0\cdots d_k$ there is an actual projection
+$G_w\le E_k$ with
+\begin{equation}\label{payload:forbidden}
+ \prod_{j=0}^k P^{(k)}_{j,d_j}\simeq_{\eta_{h,k}}G_w,\qquad
+ x(w)\notin W_u\quad\Longrightarrow\quad u_T(G_w)\le\eta_{h,k}.
+\end{equation}
+The product is in increasing order.  The bound is for each word separately.
+\end{enumerate}
+
+If $x(d_0\cdots d_k)\in W_u$ for $0\le k\le K$, there are tracial
+assignments in dimension $J_0N$ for all sufficiently divisible $N$.
+The origins are orthogonal of ranks $N_k=N2^{-k}$, with sum $O$
+and first origin $Z$.  On the $k$-th origin $A_d$ is the indicator of
+$d=d_k$.  The row $V$ identifies two copies of the next origin with
+the consecutive halves of the parent, with no child at $K$.
+Arbitrary fields supported on the origins and block diagonal in grade
+commute with the markers.  The squared error of the system is
+$O((K+2)2^{-K}/J_0)$, uniformly in the word and allowed multiplicity.
+\end{theorem}
+
+We prove the theorem in the remainder of this section.  We use
+$\mathcal P_B(h,k)$ for polynomial upper bounds in $h+1,k+1$ with nonnegative
+coefficients.  The polynomial may increase from one estimate to the
+next, and its coefficients may depend on $B$ and the construction for
+$W$.  The number of stages at which we compose such bounds is fixed.
+Unsubscripted agreements in the proof have scale
+$\mathcal P_B(h,k)D_0^{k+1}\epsilon$ for a single $D_0$ independent of $B,h$.
+We account for the polynomial losses before consolidating them into
+$\eta_{h,k}$.
+
+\subsection{The table to be checked}
+
+At grade $k$ use the list of Theorem~\ref{thm:list} at length
+\[
+ n=h+B(k+1).
+\]
+All formats have at most four operands, including the two additional
+unary formats $X=0$ and $X=I$.  We specify a finite program that writes
+a table on a quadrant with row coordinate $i$ and column coordinate $j$.
+Indices start at zero.  Each mark is a flag on a separate output track,
+so multiple marks can occupy the same cell.
+
+\begin{itemize}
+\item A value row and the column of the same index store copies of the
+same variables.  Reserve rows $0,\ldots,k$ for the $k+1$ digit positions
+with components $1,\ldots,B$ in each.  These represent the last
+$B(k+1)$ input slots in order.  Use the next $h$ rows for the first
+$h$ input slots, and one further row for each remaining variable.
+These single-variable rows use component $1$.  At the diagonal site
+of each value row place a diagonal mark for each used component.
+\item Give each relation a distinct additional row.  At column zero
+place its format mark.  For argument $r$ of the relation place an
+operand mark $(r,\ell)$ in the column of the referenced value row,
+with $\ell$ its referenced component.  Repeated arguments are allowed.
+Adjoints are operations of the format.  For each prescribed input bit
+of $u$ use an additional relation row of the corresponding unary format.
+\end{itemize}
+
+The program has one head, a work track and the output tracks.  Initially
+the head is at $(0,0)$, the first $k+1$ sites on $j=0$ carry a unary
+mark, and the other tracks are blank.  A chain of $O(h+1)$ states
+writes the successive bits of $u$ and a delimiter on a work track,
+then returns to the corner.  This includes the empty string, for which
+the first written symbol is the delimiter.  The program reads the unary
+length and generates the list for $1^n$.  Only the unary length, $B$
+and the prescribed string enter the program.  The proposed digits are
+tested through matrix equations below.
+
+The head can use the line $j=0$ as work space.  To mark $(i,j)$ it
+places a temporary flag at $(i,0)$ and keeps a unary counter for $j$
+on a separate track on the work line.  A second flag starts at $(i,0)$.
+For each decrement the head visits the first flag, scans along the
+row to the second, advances the second flag by one, and returns to the
+work line.  The head writes the requested output at the final second
+flag and clears its temporary flags.  The list length, number of marks
+and maximal coordinates are polynomial in $n+1$.  Scanning the list
+and making a polynomial number of such excursions therefore costs
+polynomial time.  The routine can read $B$ from a fixed initial string
+written by its control.  The degree of this time bound is independent
+of $B$ and $h$.  After writing exactly the indicated marks, the program
+enters a stationary configuration.
+
+The tape alphabet records the tracks and the head state, if present.
+One update uses the center and the four axial neighbors.  The departure
+site determines its written symbol and direction from its present
+symbol and state.  A neighboring site can read the same data to
+determine an incoming head and its state.  A pending move may be
+recorded for an extra step to handle a boundary test.  Extend the
+update arbitrarily to illegal patterns, keeping blank neighborhoods
+quiescent.  Use an exterior symbol at each negative boundary and a
+blank beyond each upper boundary of the finite square.
+
+Fix $m\ge 1$ large enough for the polynomial time and space bounds
+just obtained, before choosing $B$.  There is an integer $c_B$ such
+that with
+\begin{equation}\label{payload:length}
+ L=c_B(h+1)^m,\qquad M=L(k+1)^m
+\end{equation}
+the square of side $M$ contains the input, work and output, and the
+program has frozen strictly before time $M-1$.  In fact
+$n+1\le(B+1)(h+1)(k+1)$, and we can take $M$ larger than the initial
+occupied length plus the running time plus two.  This choice ensures
+that upper-boundary blanks give the actual computation through its
+stationary part.
+
+\subsection{Representing long rows, columns and times}
+
+Apply Lemma~\ref{lem:cells} with $s_0=6m$ physical axes.  Its
+localization estimates and \eqref{cells:grams} give the first
+conclusion of the theorem, including the separate weight commutator
+bound for each of the maps.  This remains true after adjoining any
+local fields, since the estimate for each such field involves only
+its own marker and weight commutators and the fixed grid errors.
+Write a physical cell as $\mathbf c=(\xi,\xi')$, with
+\[
+ \xi=(\mathbf i,\mathbf j,\mathbf t),\qquad
+ \xi'=(\mathbf i',\mathbf j',\mathbf t').
+\]
+Each bold coordinate has $m$ entries in $\{0,\ldots,k\}$.  The
+unprimed and primed tuples will be called primary and secondary.
+We use $a$ for the first axis of $\mathbf i$.  A primary field is a
+local field commuting with the shifts of every secondary axis.
+A secondary field is local and commutes with every primary shift.
+Here and below locality imposes the marker commutators.  By the path
+estimates of Lemma~\ref{lem:cells}, a primary field pulled to $E_k$
+has, to the stated accuracy, a value depending only on $\xi$.
+Indeed any two choices of $\xi'$ are connected by at most $3mk$
+neighbor moves, and the field commutes with each traversed shift.
+We take the zero tuple as representative for unused coordinates.
+This argument also applies to a field constant in any specified set
+of axes and to secondary fields with the tuples interchanged.
+
+For each physical axis $c$ add a local parity projection $B_c$ with
+$PB_c=B_c$, commuting with the shifts of the other axes, and impose
+\[
+ L_c B_c=0,\qquad S_c^*B_c S_c=(P-H_c)(P-B_c).
+\]
+At coordinate zero its pull is zero to the cell accuracy.  At each
+valid forward step the pull at the next cell equals the complement in
+$E_k$ of the previous pull up to a single cell error.  The coefficient
+of the previous error has absolute value one.  At most $k$ such errors
+add, giving the parity of the coordinate times $E_k$.
+
+Each of the logical row, column and time addresses consists of the
+corresponding $m$ coordinates together with a page in
+$\{0,\ldots,L-1\}$.  Pages are field labels.  In particular the number
+of physical axes stays fixed as $h$ grows.  Order these $M$ addresses
+by a reflected traversal, with the page last and the first physical
+coordinate fastest.  At successive values of the slowest coordinate
+traverse the lower box in its reflected order for an even value and
+the reverse order for an odd value.  A one-dimensional box uses its
+increasing order.  Adjacent traversals meet at the same lower address,
+so each step changes just one coordinate or the page by one.
+
+More explicitly, orient a coordinate upwards for even sum of the
+slower coordinates and downwards for odd sum, counting the page in
+that sum.  The successor uses the first coordinate, fastest first,
+with an available move in its orientation.  Reverse all orientations
+for the predecessor.  This rule follows by induction on the number
+of coordinates, since reversing the lower traversal reverses every
+lower direction.  Failure to find a move identifies the corresponding
+boundary.  The first $k+1$ addresses have page and higher coordinates
+zero and first coordinate equal to the address.  For $k=0$ the page
+alone advances.
+
+For a given page, all move and boundary indicators are functions of
+the physical start, end and parity flags and the page index.  Use their
+Boolean truth tables as polynomials, with $P$ for one, $P-X$ for
+complement, ordered products for conjunctions and sums of disjoint
+patterns.  A logical neighbor read of a field $F$ on a page triple
+is a sum over possible moves.  Multiply each term on the left by its
+move indicator.
+\begin{itemize}
+\item $S_c^* F S_c$ for a forward physical step, or $S_c F S_c^*$
+for a backward one,
+\item the adjacent page field at the same physical cell for a page
+step, changing only the indicated page,
+\item the prescribed boundary value, zero or $P$, for a missing step.
+\end{itemize}
+Only available page labels are used.  On pulling to $E_k$, the
+indicators become the corresponding scalars times $E_k$ and the
+shift reads become the designated neighboring pulls by
+Lemma~\ref{lem:cells}.  Replacing a left indicator in a product costs
+its weighted error times the norm of the remaining product, plus the
+operator norm of the indicator difference times the commutator cost
+of that product.  This accounts also for products of several reads.
+
+\subsection{Testing two sites at once}
+
+We will require pairwise commutation of symbols even at unrelated
+space-time locations.  For each primary field $F$ to be copied,
+introduce a secondary field $F'$ of the same kind, interchanging the
+two tuples in the shift restrictions and keeping its page and symbol
+labels.  Use a local equality projection $J_c^{=}$ and a local
+contraction $R_c$ for each pair of corresponding axes $c,c'$ and impose
+\[
+ J_c^{=}(D_c-D_{c'})=0,\qquad
+ (I-J_c^{=})D_c D_{c'}=R_c(D_c-D_{c'}).
+\]
+In a cell the two dyadic marker values $x,y$ either differ by at least
+$2^{-k}$ or have product at least $4^{-k}$ when equal.  Applying the
+first equation for unequal values and the second for equal values
+shows that the pull of $J_c^{=}$ is the equality indicator times $E_k$
+up to $4^k$ times a constant multiple of the cell error.  This
+division occurs independently for each pair.  In a tracial model take
+$R_c=xy/(x-y)$ at unequal values and zero at equality.  If $x>y$,
+then $x-y\ge y$ and $xy/(x-y)\le x\le1$, and interchanging $x,y$
+gives the absolute bound in the other case.
+
+Let $\Delta$ be the ordered product of these equality projections over
+the primary axes.  For each copied field impose
+\[
+ \Delta(F-F')=0.
+\]
+The pull at $(\xi',\xi')$ identifies the two values there.  By
+constancy in unused axes, the pull of $F'$ at $(\xi,\xi')$ therefore
+agrees with the primary value at $\xi'$.  For a primary field $R$,
+the physical equation $[F',R]=0$ now bounds the commutator of the
+primary values of $F$ at $\xi'$ and $R$ at $\xi$.  Indeed, pull both
+orders of the product at $(\xi,\xi')$ and substitute the two
+representatives.  Each replacement uses the commutator bound of its
+right factor.  The length of $\Delta$ is $3m$, and replacing its
+factors one at a time adds their errors.  Thus this entire comparison
+costs at most $\mathcal P_B(h,k)4^k D_{\rm cell}^{k+1}\epsilon$, where
+$D_{\rm cell}$ is the base in Lemma~\ref{lem:cells}.
+
+\subsection{Digits and the two transport rows}
+
+Use primary projections $P_d$ forming an orthogonal resolution of the
+live projection $P$.  Each $P_d$ commutes with all shifts except
+possibly $S_a$.  Use a second resolution $(A_d)_d$ of $P$ by primary
+projections commuting with all shifts.  Impose
+\[
+ H_a(A_d-P_d)=0.
+\]
+Thus $P_d$ tests the digit at the first coordinate of $\mathbf i$ and
+$A_d$ tests the last digit of the grade.  Copy all $P_d$ to the
+secondary tuple, allowing $P_d'$ to vary along $a'$.  Impose
+$[P_d',P_e]=[P_d',A_e]=0$ for every $d,e$.  We also impose
+commutation of $P_d'$ with each primary tape symbol and table variable
+introduced below.
+
+The row $V$ in Lemma~\ref{lem:cells} moves between origins.  For the
+other digit positions we use an additional row
+$V^\circ=(V_0^\circ,V_1^\circ)$.  Write
+\[
+ B^0=\prod_{c\ne a} L_c,\qquad
+ B^+=B^0(I-L_g)(P-H_a),
+\]
+where the product runs over the physical axes other than $a$,
+excluding the grade marker.  Thus $B^0$ selects a strip through the
+origin.  The second expression selects the strip at positive grades
+with its last site removed.  Require
+\begin{align*}
+ (V^\circ)^*V^\circ&=\widehat{B^+},&
+ V^\circ(V^\circ)^*&=B^0,&
+ B^0 V_l^\circ B^+&=V_l^\circ,\\
+ D_g V_l^\circ&=2V_l^\circ D_g,&
+ [D_c,V_l^\circ]&=0,& V_l&=O V_l^\circ O
+\end{align*}
+for $l=0,1$ and all physical axes $c$, together with
+\[
+ [V_l^\circ,S_a]=0,\qquad [V_l^\circ,P_d]=0.
+\]
+In the intended model each block maps positions $0,\ldots,k$ of
+grade $k+1$ to the same positions of grade $k$ and kills the extra
+position $k+1$.  At $k$ a forward shift on the parent vanishes,
+whereas a forward shift on the child reaches the killed position.
+This explains the use of the forward shift in the commutation equation.
+Its adjoint equation involves $(V_l^\circ)^*$ and $S_a^*$.
+
+Let $\mathbf c_j$ have coordinate $a$ equal to $j$ and all other
+coordinates zero.  Abbreviate the path and projection there by
+$W_{k,j}=W_{k,\mathbf c_j}$ and $\Pi_{k,j}=\Pi_{k,\mathbf c_j}$.
+Write $P_d[k,j]=W_{k,j}^*P_dW_{k,j}$ for the pull.  These contractions
+on $E_k$ satisfy the PVM equations to the cell accuracy.  To repair
+them, symmetrize and compress each successive candidate to the
+complement in $E_k$ of the earlier selected projections.  The change
+is bounded by its products on each side with the earlier projections,
+which are small by the original orthogonality equations and the
+previous replacements.  Round the approximate idempotent there by
+spectral calculus.  Use the remaining complement for the last
+projection, justified by the sum equation.  Each step controls the
+weighted change and the commutator with $T$.  We perform this
+$b$-outcome repair once, separately for each $j$, obtaining
+$P^{(k)}_{j,d}$.  Its cost per PVM is at most a constant depending
+only on $b$ times the original error.  The two-site tests give all the asserted digit
+commutators and the commutators with pulled tape and table fields.
+Constancy of $A_d$ and the equation at $H_a$ give the first
+agreement in \eqref{payload:transport}.
+
+To prove the second agreement put $M_{k,l}=E_kV_lE_{k+1}$.
+The marker ratios of $V_l^\circ$ and its commutation with $S_a$
+permit the path transport \eqref{cells:along}.  Its compression
+$E_kV_l^\circ E_{k+1}$ agrees with $M_{k,l}$ by $V_l=O V_l^\circ O$
+and the origin support estimates.  We obtain, for $j\le k$,
+\[
+ V_l^\circ W_{k+1,j}\simeq W_{k,j} M_{k,l},\qquad
+ W_{k,j}^* V_l^\circ\Pi_{k+1,j}
+       \simeq M_{k,l}W_{k+1,j}^* .
+\]
+Both comparisons use only the $j$ forward steps along $a$.  Since
+$P_d$ approximately commutes with $\Pi_{k+1,j}$, these give
+\begin{align*}
+ P_d[k,j]M_{k,l}
+ &\simeq W_{k,j}^* P_d V_l^\circ W_{k+1,j}\\
+ &\simeq W_{k,j}^* V_l^\circ\Pi_{k+1,j} P_d W_{k+1,j}
+ \simeq M_{k,l}P_d[k+1,j].
+\end{align*}
+Substituting the repaired projections proves the claim on both
+blocks.  Every factor in these comparisons has its individual weight
+commutator bound by the path estimates or the PVM repair.  Only the
+origin row $V$ will be used for the readout.
+
+\subsection{The finite tape and table equations}
+
+For each page triple $\mathbf p=(p_i,p_j,p_t)$ and symbol $z$ add a
+primary projection $F_z^{\mathbf p}$.  For each triple require an
+orthogonal resolution of $P$ by its symbol projections.  An exterior
+symbol is prescribed zero inside the tape.  Make the secondary copies
+and require
+\[
+ [(F_z^{\mathbf p})',F_y^{\mathbf q}]=0
+ \qquad\text{for all }z,y,\mathbf p,\mathbf q .
+\]
+Together with the matched-copy equations this imposes the two-site
+commutations for every pair of symbols, even at different times and
+on different pages.
+
+Use the logical time-start mask as a left multiplier to equate each
+symbol to its initial indicator.  The head is at the two spatial
+starts.  The unary input requires $p_i=0$, the starts of
+$i_2,\ldots,i_m$ and the logical column start.  Together these tests
+specify the initial alphabet symbol, including the blank work and
+output tracks.  The empty conjunction has value $P$.
+Let $\tau$ be the truth table for one update.  Abbreviate the ordered
+five current reads at a fixed page triple by $F_{z}^{[r]}$,
+$r=0,\ldots,4$, for the center and the positive and negative neighbors
+along $i$, then along $j$.  The center is the field itself, and the
+four neighbors use the move rule above.
+Write $F_z^{[+t]}$ for the next time read and $I_{\rm step}$ for the
+indicator of a nonterminal time.  Impose, for each $z$ and each triple,
+\begin{equation}\label{payload:update}
+ I_{\rm step}
+ \left(F_z^{[+t]}-
+ \sum_{\tau(z_0,\ldots,z_4)=z}
+ F_{z_0}^{[0]} F_{z_1}^{[1]} F_{z_2}^{[2]}
+ F_{z_3}^{[3]} F_{z_4}^{[4]}\right)=0 .
+\end{equation}
+At a missing upper spatial neighbor only the blank read is $P$, and
+at a missing lower neighbor only the exterior read is $P$.
+
+Use primary row variables $X_\ell^{p_i}$, $Y_r^{p_i}$, for
+$1\le\ell\le B$, $1\le r\le 4$, constant outside the axes of
+$\mathbf i$.  Use primary column variables $C_\ell^{p_j}$ constant
+outside the axes of $\mathbf j$.  These are contractions.  Constancy
+is imposed by commutators with all shifts in the unused axes.
+All of these variables and the primary symbols commute with each
+$P_d'$ as stipulated above.  To pin the digit slots, impose
+\[
+ \left(\prod_{\nu=2}^m L_{i_\nu}\right)
+ \left(X_\ell^{0}
+ -\sum_{\operatorname{bit}_\ell(d)=1}P_d\right)=0 ,
+ \qquad 1\le\ell\le B .
+\]
+Here $i_\nu$ denotes the corresponding physical axis and
+$\operatorname{bit}_\ell$ counts from the most significant bit in
+the $B$-bit representation.  With the first page this selects exactly
+the first $k+1$ rows of the logical tape.
+
+For any mark $\mu$ let $F_\mu$ be the sum of the current page
+triple's symbol projections carrying that mark.  For each triple
+impose $I_{\rm last} F_\mu R_\mu=0$, where $I_{\rm last}$ indicates
+the last logical time.  The residuals, with page indices suppressed,
+are
+\[
+ \begin{array}{c|l}
+  \text{mark }\mu & R_\mu\\ \hline
+  \text{diagonal component }\ell & X_\ell-C_\ell\\
+  \text{operand }(r,\ell) & Y_r-C_\ell\\
+  \text{format }R & R(Y_1,\ldots,Y_4).
+ \end{array}
+\]
+Unused arguments are omitted and the constant identity in a format
+is $P$.  In particular the prefix bits of $u$ are imposed by the
+marked unary formats with residuals $Y_1$ or $Y_1-P$.  Each
+intermediate wire in the list has its own value row.  The head
+specifies which variables are related and the matrix equations check
+the requested operations directly.
+
+\subsection{Size and the equations on one origin}
+
+This completes the finite system.  Each description involving logical
+addresses means one equation per indicated set of page labels in the
+physical fields.  The lengths of the physical paths and the grade
+index occur only in the proof of its properties.  For fixed $B$ the
+number $L$ of pages is polynomial in $h+1$ and the alphabet has
+size $O_B(h+1)$, since only the initial chain for $u$ has growing
+state count.  Triples and pairs of triples of pages, pairs of symbols
+and all five-symbol input patterns have polynomial count.  Move masks
+use a fixed number of physical flags, since $m$ is fixed and the page
+label decides its own parity and page boundaries.  Hence the degrees
+of all expanded monomials are bounded independently of $h$.
+Each transition contains a sum over at most the fifth power of the
+alphabet size, with five bounded-degree reads per summand.  Each mark
+is a sum over at most the alphabet size.  All remaining products have
+fixed length, and all table formats come from a fixed finite set.
+These facts give the asserted polynomial count and coefficient sum,
+including adjoints and block entries.  Only the formats from
+Theorem~\ref{thm:list} introduce nonintegral coefficients.  Their
+coefficients in $\tfrac12\Z$ are multiplied solely by polynomials
+with integer coefficients.
+
+Now pull the equations to $E_k$ at every physical cell.  Replace the
+marker and parity indicators by their scalar values, taking the
+identity to be $E_k$.  Replace every shift read by the corresponding
+neighbor, use the new page label at page changes, and take one
+representative per index in the unused coordinates.  We obtain a
+list on the common origin containing the following equations.
+\begin{itemize}
+\item The symbol variables on all $M^3$ logical sites, including
+time, obey self-adjointness, idempotence, orthogonality and resolution,
+and all pairwise commutations.  They obey initialization and
+\eqref{payload:update} with the specified boundary symbols.
+\item At the last time the marked equations use the sum of the
+symbols carrying the indicated mark as left multiplier.  The table
+variables now have one representative per row and component, row
+and argument, or column and component, as applicable.  The digit
+pins use $P^{(k)}_{j,d}$ at each reserved row $j$.
+\item Each digit projection approximately commutes with every
+symbol and table variable and their adjoints.
+\end{itemize}
+The number of variables and equations in this list, its coefficient
+sum and the number of individual commutators used here are bounded
+by $\mathcal P_B(h,k)$.  With $D_0=4D_{\rm cell}$ we may bound
+each weighted residual, including adjoints, and each individual
+weight commutator by
+\begin{equation}\label{payload:delta}
+ \delta_k=\mathcal P_B(h,k)D_0^{k+1}\epsilon.
+\end{equation}
+Indeed, apply the cell estimates to expanded monomials.  Each
+substitution costs the error for the replaced factor plus a constant
+multiple of the sum of the commutator bounds of the remaining
+contractive factors.  Sum these bounds with the absolute coefficients.
+The paths, two-site comparisons and one repair per digit have already
+been bounded.  The physical estimate is uniform for each extra local
+field.  At this stage we have a simultaneous list of approximate
+updates.  We have yet to bound the errors of the individual symbols
+relative to the prescribed computation.
+
+\subsection{Restricting to one proposed word}
+
+Fix $w=d_0\cdots d_k$ and abbreviate $E=E_k$.  Form the contraction
+\[
+ R_w=P^{(k)}_{0,d_0}\cdots P^{(k)}_{k,d_k}.
+\]
+It is supported on $E$ and by \eqref{payload:delta} its commutator
+with $T$ has norm at most $(k+1)\delta_k$.  Reversing its order or sorting the factors of its
+square into adjacent equal pairs uses at most $(2k+2)^2$ adjacent
+interchanges.  Each interchange costs $O((k+1)\delta_k)$ by the
+commutator bound for the pair and the cost of moving $T$ through
+the suffix.  All factors are contractions.  Thus $R_w$ is
+approximately self-adjoint and idempotent with polynomial loss.
+Symmetrize and round it on $E$ to a projection $G=G_w$.
+The weighted rounding estimate controls both $u_T(G-R_w)$ and
+$\norm{[T,G]}_2$ by a polynomial in $k+1$ times $\delta_k$.
+The same argument works for an initial subproduct.
+
+Moving a single digit projection to its matching factor and using
+the exact PVM there gives
+\[
+ P^{(k)}_{j,d}G\simeq \Id_{\{d=d_j\}}G
+\]
+at this enlarged scale.  Moving a symbol or table variable through
+the product one place at a time gives $u_T([G,X])$ of the same order
+for each such $X$ and its adjoint.  This uses the two-site tests
+before replacing $R_w$ by $G$.  In particular, on compression to
+$G$ the reserved components in the digit rows agree with the scalar
+bits of $x(w)$.
+
+On the range of $G$ use the weight $S=GTG$ and write $\rho=\norm S_2$.
+Compress every symbol and table variable to this space.  Keep the
+control and marked equations and replace the digit pins by the
+indicated scalar checks.  There is an enlarged bound
+\begin{equation}\label{payload:compressed}
+ \delta=\mathcal P_B(h,k)D_0^{k+1}\epsilon
+\end{equation}
+for each residual in $u_S$ and for the commutator of each compressed
+variable with $S$.  To verify this for a monomial, insert $G$ between
+successive letters using their weighted commutators with $G$ and the
+suffix estimate.  Compressing an original residual on the right
+costs at most its weighted norm plus its operator norm times
+$\norm{[T,G]}_2$.  For an expression $F$ supported on $G$ we have
+$\norm{FS}_2=\norm{FTG}_2\le\norm{FT}_2$.  For a contraction $X$,
+expanding $G[X,T]G$ gives
+\[
+ \norm{[GXG,S]}_2
+ \le \norm{[X,T]}_2+2\norm{[G,T]}_2 .
+\]
+The two cross terms use $G T(I-G)$ and $(I-G)T G$.
+These estimates apply to the individual letters in every expanded
+mark sum and update.
+
+\subsection{A tracial cut and the deterministic controls}
+
+For $s>0$ let $J_s=\Id_{[s,\infty)}(S^2)$ on the range of $G$,
+and let $d_s=\rank J_s$.
+For any residual $F$ and any compressed generator $X$ or its adjoint,
+\begin{align}
+ \int_0^\infty d_s\,ds&=\rho^2,&
+ \int_0^\infty\norm{FJ_s}_2^2\,ds&=\norm{FS}_2^2,\label{payload:mass}\\
+ \int_0^\infty\norm{(I-J_s)XJ_s}_2^2\,ds
+ &\le 2\rho\delta .\label{payload:leak}
+\end{align}
+Indeed, in an eigenbasis of $S$ with eigenvalues $\lambda_i\ge0$,
+the first two identities integrate the indicators of the intervals
+$(0,\lambda_i^2]$.  The last integral is
+\[
+ \sum_{i,j}|X_{ij}|^2(\lambda_j^2-\lambda_i^2)_+
+ \le \norm{SX-XS}_2\norm{SX+XS}_2\le 2\rho\delta
+\]
+by Cauchy--Schwarz, contractivity and \eqref{payload:compressed}.
+The factor $\rho$ will be
+needed when we solve for the mass of the word.
+
+Compress the list on $G$ to $J_s$, taking scalar constants to multiples
+of the slice identity.  Let $t_s^2$ be the sum of squared unnormalized
+Hilbert--Schmidt residuals on the slice.  This includes all projection
+and resolution tests for the symbols, their pairwise commutations,
+initialization and updates, the marked equations and the scalar digit
+pins.  Then
+\begin{equation}\label{payload:integrated}
+ \int_0^\infty t_s^2\,ds
+ \le \mathcal P_B(h,k)(\delta^2+\rho\delta).
+\end{equation}
+In a monomial of positive degree $e$, insert $J_s$ between letters starting
+at the right.  Each of the at most $e-1$ differences contains
+$(I-J_s)XJ_s$ surrounded by contractions.  For a relation of degree
+at most $e$ and absolute coefficient sum $A$, the triangle inequality
+in the integrated Hilbert--Schmidt norm bounds the norm by
+$\delta+eA\sqrt{2\rho\delta}$, using
+\eqref{payload:mass}--\eqref{payload:leak}.  Its square is at most
+$2\delta^2+4e^2 A^2\rho\delta$.  Summing over the list proves
+\eqref{payload:integrated}.
+
+Take a slice of positive dimension and put $e_s=t_s/\sqrt{d_s}$.
+All its individual normalized residuals are bounded by $e_s$.
+Apply Lemma~\ref{lem:abelian} on this slice to the family of
+\emph{all} symbol contractions, jointly over space, time and symbols.
+Its size is at most $\mathcal P_B(h,k)$.  The resulting commuting projections
+on the same space differ individually from the original slice
+contractions by at most $\mathcal P_B(h,k)e_s$ in normalized Hilbert--Schmidt
+norm.  Substituting them in the control equations preserves this
+form of bound by the degree and coefficient estimates.  This use
+of a single commuting family is the reason for the secondary tuple.
+
+In a simultaneous eigenbasis, the residuals of the resolution,
+initialization and update equations for these projections are integers
+on each basis vector.  For each such equation the proportion of
+vectors on which it fails is bounded by its squared normalized
+residual.  Summing over all control equations shows that a fraction
+at most $\mathcal P_B(h,k)e_s^2$ violates any of them.  On every remaining
+vector there is a unique symbol at every address.  The correct initial
+tape is forced and \eqref{payload:update} determines the next tape
+exactly at every step.  Hence every repaired symbol agrees with its
+prescribed scalar indicator on all those vectors.  Taking the square
+root of the exceptional fraction and adding the repair cost shows
+that each original slice symbol is within $\mathcal P_B(h,k)e_s$ of its
+prescribed indicator in normalized norm.  The time induction here
+is on exact Boolean data.  It incurs no multiplicative loss per
+time step.
+
+Replace the last-time marks by their true scalar values.  The
+normalized tracial norm permits right multiplication by each
+bounded format expression at the cost of its operator norm.  Thus
+each active marked equation holds up to $\mathcal P_B(h,k)e_s$.
+Choose the row values $X_\ell$ as the variables of the list.
+For an argument of a relation the operand mark first identifies
+its $Y_r$ with the column value $C_\ell$, then the diagonal mark
+identifies that value with the selected $X_\ell$.  These are two
+substitutions per argument.  In particular the unary relations for
+$u$ give the prescribed prefix scalars to this accuracy.  The digit
+pins give the remaining scalars.  Replace all input variables by the
+exact scalar bits of $u x(w)$.  By Remark~\ref{succinct:prefix} the
+cost per format is at most a constant times the largest error of a
+scalar pin, including when adjoints occur.  This gives an assignment
+of contractions on the slice with every residual of
+Theorem~\ref{thm:list} bounded in normalized norm by $\mathcal P_B(h,k)e_s$.
+
+Suppose $x(w)\notin W_u$.  The tracial gap for length $n$ gives
+$1/q(n+1)\le \mathcal P_B(h,k)e_s$, and therefore
+$d_s\le \mathcal P_B(h,k)t_s^2$.  The latter holds also on a zero slice.
+Integrating and using \eqref{payload:integrated} yields
+\[
+ \rho^2\le \mathcal P_B(h,k)(\delta^2+\rho\delta).
+\]
+If $\rho>\delta$, bound $\delta^2$ by $\rho\delta$ and divide by
+$\rho$.  For $\rho\le\delta$ the same conclusion
+$\rho\le \mathcal P_B(h,k)\delta$ is immediate.  Finally,
+\[
+ u_T(G)^2=\rho^2+\norm{GT(I-G)}_2^2
+ \le \rho^2+\norm{[T,G]}_2^2 .
+\]
+This proves the required estimate for the specified word, without
+a sum over the $b^{k+1}$ possible words.
+
+\subsection{Uniform bounds and finite assignments}
+
+All weighted errors just obtained are bounded by
+$\mathcal P_B(h,k)D_0^{k+1}\epsilon$.  The base $D_0$ only has to cover
+physical marker and path estimates and the independent coordinate
+comparisons.  The polynomial stages include the total number of
+symbols in the cut and the gap polynomial for $h+B(k+1)$.  Their
+degrees are independent of $h$ and the bits of $u$.  For each
+power $(k+1)^r$ in the final bound use
+$\sup_{k\ge0}(k+1)^r2^{-k}<\infty$.  Increasing the polynomial in
+$h+1$ accordingly gives $\eta_{h,k}$ with $D=2D_0$ independent
+of $B,h$.  This proves all weighted conclusions of the theorem.
+
+For the tracial assignments fix $K$ and a word with the required
+accepted prefixes.  At each $k\le K$ choose a finite exact model of
+Theorem~\ref{thm:list} for $u x(d_0\cdots d_k)$.  Take $N$ divisible
+enough that each $N_k=N2^{-k}$ is even and a multiple of that
+model's dimension.  A common divisibility condition can be used
+over the finitely many eligible words at the cutoff.  Take the
+physical model of Section~\ref{cells:finite} with one space of dimension
+$N_k$ at each of the $(k+1)^{6m}$ cells in grade $k$ and padding
+to $J_0N$, for any fixed integer $J_0>(6m)!\,2^{6m+1}$.
+
+Use the scalar parity and equality flags and the true tape trajectory
+at every addressed time.  At digit position $j$ use the scalar
+indicators of $d_j$, and put the indicators of $d_k$ in $A_d$
+throughout grade $k$.  Use the corresponding scalar fields on the
+secondary tuple for all copies.  Repeat the exact model on the
+multiplicity space and put its values in the row and column fields
+and the indicated operand fields.  Unused entries may be zero.
+Use the same bases at every cell of a grade so that all unused-axis
+commutations hold.  The new fields are zero on padding.  All active
+masks there vanish, and the equality equations hold with both
+marker values zero.
+
+Use the same two consecutive half identifications for $V^\circ$
+on every shared strip site as for $V$ at the origin.  Set the
+strip blocks zero on all other sources.  The digits agree at
+shared positions, giving the exact digit commutators.  The forward
+shift commutation holds also at the extra child position and at
+the root, where the strip map is zero.  The only missing range
+projections are the terminal origin for $V$ and the terminal
+strip for $V^\circ$.  Their ranks are $N_K$ and $(K+1)N_K$.
+With $T=I/\sqrt{J_0N}$ the weight commutators vanish, and these
+ranks give the asserted squared error including adjoints.  The
+markers are scalar on each origin, as required for the extension
+by fields supported there.  This completes the proof of
+Theorem~\ref{thm:payload}.\qed

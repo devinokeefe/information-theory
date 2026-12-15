@@ -1,0 +1,223 @@
+\section{A symmetric Boolean rule and the exact value}\label{sec:exact}
+
+Retain the language $W$, section word $u$ and bound $\beta_u$ in
+\eqref{readout:cut}. The output of Theorem~\ref{thm:bell} is a
+signed rational expression. We first build a symmetric winning
+rule with uniform independent questions. The slope multiplying
+$\beta_u$ must not become too small when $u$ is long.
+
+\begin{lemma}\label{lem:normalization}
+For each such section there is a finite game $G_u$ with binary
+answers, a common question set with the independent uniform law,
+and a symmetric Boolean winning rule testing equality on
+identical questions. Its entangled value satisfies
+\[
+ \omega^*(G_u)=r_u+\sigma_u\beta_u,\qquad
+ 0\le r_u\le1,\quad \sigma_u>0,
+\]
+with rational $r_u,\sigma_u$. The number of questions and
+$1/\sigma_u$ are bounded by a polynomial in $|u|+1$ for fixed $W$.
+The game and both rationals can be computed from $u$ with fixed
+construction constants, without the section real.
+Tracial projective strategies approach the value and can be taken
+to agree exactly on identical questions.
+\end{lemma}
+\begin{proof}
+Use $L(p)\le\beta_u+C d(p)$ from Theorem~\ref{thm:bell}.
+Take a positive integer $D_*$ clearing its denominators and let
+$A$ be the absolute sum of the cleared coefficients.
+For an event at identical questions, replace the probability
+by the corresponding Alice marginal if the answers are equal
+and by zero if they differ. The cost of each change before applying
+its coefficient is at most the disagreement on that question.
+Call the resulting cleared score $F$. Then with
+$C_0=\lceil D_*C+A\rceil$,
+\[
+        F(p)\le D_*\beta_u+C_0 d(p).
+\]
+This also holds for $p^\top(a,b\mid x,y)=p(b,a\mid y,x)$.
+All replacements are exact on the tracial witnesses.
+
+Add two dummy questions to the common list, giving $N$ groups.
+A marginal ignores the other answer on a dummy group. A constant
+tests the entire answer set on the two dummy groups. By splitting
+each integer coefficient into units, $F$ becomes a signed list
+of at most $A$ events on ordered pairs of distinct groups.
+Write $A_-$ for the number of negative occurrences. Include
+the dummy questions in $d$ and give fixed identical answers
+there in the tracial strategies.
+
+Replace every group by $s$ copies indexed by $\Z/s\Z$, where
+$s=1+2C_0+2A$. Each party is sent an independent
+uniform question among these $sN$ possibilities.
+On every pair from the same group, including different copy
+indices, test equality of answers. For each unordered pair of
+different groups fix its order $x<y$. Assign all event occurrences
+on these groups distinct residues $\ell$ for this pair. Transpose
+events originally in the other order. Use the assigned event
+on $((x,i),(y,i+\ell))$ for every $i$ and its transpose on
+the reversed pair. For a negative sign use its complement
+in both places. All unassigned pairs reject. The assignments
+are disjoint, so this defines a symmetric Boolean rule.
+
+Consider any finite-dimensional strategy. Replace each list
+of POVMs in a group by its average on that side to obtain a
+correlation $\bar p$. Put $\bar d_x=d_x(\bar p)$,
+$\bar d=\sum_x\bar d_x$. Summing over the same-group pairs
+contributes exactly $Ns^2-s^2\bar d$ before normalization.
+For a single outcome $a$ in group $x$ and a purification $\psi$
+write
+\[
+ u_{i,a}=(A_{x,i,a}\otimes I)\psi,\qquad
+ v_{j,a}=(I\otimes B_{x,j,a})\psi ,
+\]
+leaving the reference implicit. Bars denote uniform copy averages.
+Since the mean minimizes squared distance to a constant,
+\[
+ \sum_a\E_i\norm{u_{i,a}-\bar u_a}^2
+ \le \sum_a\E_{i,j}\norm{u_{i,a}-v_{j,a}}^2
+ \le 2\bar d_x .
+\]
+For the last bound use $A_{x,i,a}^2\le A_{x,i,a}$ and
+$B_{x,j,a}^2\le B_{x,j,a}$, sum the resolutions and subtract
+twice the probability of agreement. Bob's variance has the
+same bound by exchanging the two lists.
+
+Now use the notation $u_i$ for the event vector on the first
+side at $x$, and $v_j$ for the second at $y$. The discrepancy
+between a shifted joint event and its independent average is
+\[
+            \E_i\langle u_i-\bar u,v_{i+\ell}-\bar v\rangle .
+\]
+Its absolute value is at most $\bar d_x+\bar d_y$ by bounding
+the inner product by half the sum of squared norms.
+A marginal or constant has discrepancy zero, and complements
+just reverse the sign. The independent-average contribution of
+the occurrences in both orientations is
+$s(F(\bar p)+F(\bar p^\top))+2sA_-$. The discrepancy on
+summing is at most $2sA\bar d$. It follows that the success
+probability $w$ satisfies
+\begin{align*}
+ (sN)^2w
+   &\le Ns^2-s^2\bar d+s(F(\bar p)+F(\bar p^\top))
+          +2sA_-+2sA\bar d\\
+   &\le Ns^2+2sA_-+2sD_*\beta_u-s\bar d .
+\end{align*}
+The last term bounds every same-question disagreement in a
+maximizing strategy, since $\bar d$ averages nonnegative losses
+on all copy pairs within each group.
+For the tracial witnesses use identical measurements on all copies
+within each group. Then $\bar d=0$, the discrepancies vanish
+and $\bar p=\bar p^\top$ by cyclicity. This attains the displayed
+bound in the limit.
+
+We have obtained
+\[
+ r_u=\frac{Ns^2+2sA_-}{(sN)^2},\qquad
+ \sigma_u=\frac{2D_*}{N^2s}.
+\]
+Counting the same-group pairs and the disjoint negative occurrences
+gives $0\le r_u\le1$. If the original question count and
+$A,D_*,C$ are bounded by an integer $P\ge1$, then
+$N\le P+2$, $s\le 2P^2+4P+2$ and
+$1/\sigma_u\le(P+2)^2(P+1)^2$.
+For fixed $W$ choose these bounds in the following order. Fix an
+integer polynomial in $h+1$ large enough for the coefficient $K$
+in \eqref{bell:projection-bound}, using it also in
+\eqref{bell:score}. Increasing $K$ at the projection step is
+legitimate because $t^2\ge0$ in that estimate. Compute $C_1$ from
+the affine tests and support events as in Section~\ref{bell:section}.
+Take $C=\lceil K C_1\rceil$ as disagreement coefficient.
+The inequality with this $C$ follows from
+$t^2\le 2Z+C_1d(p)$ even if $Z$ is negative.
+Now clear the resulting score, compute $A,C_0$ and the copy count
+$s$, and finally take an integer polynomial majorizing the question
+count and $A,D_*,C$ for the bound using $P$. These successive
+choices are polynomially bounded by Theorem~\ref{thm:bell} and
+its proof. They are computable using the fixed constants without
+deciding \eqref{readout:cut} or computing $\beta_u$. No uniform
+procedure for finding these constants from arbitrary language
+indices is required.
+\end{proof}
+
+\subsection{Removing the affine change}
+The use of a dyadic interval and an affine adjustment by
+automatic acceptance and rejection has an antecedent in
+Douglas and Mghirbi's exact calibration for probabilistic
+finite automata \cite[Sec.~12.1 and Theorem~12.2]{PFA}.
+Here we need a slope guarantee as the interval is refined and
+a way to implement the adjustment by a deterministic rule
+under an independent uniform law.
+
+\begin{proof}[Proof of Theorem~\ref{thm:values}]
+For the upper inclusion, fix any finite game with rational data.
+At each pair of dimensions one can enumerate rational lower
+bounds by testing strategies from a dense computable set.
+For example take a normalized vector from a nonzero complex
+rational vector, dilate the POVMs by local isometries and use
+dense unitary matrices obtained by orthonormalizing rational
+bases. For fixed measurements a pure state suffices to approach
+the optimum. Dovetail over the finite dimensions and strict
+rational lower bounds, starting at zero, and take successive
+maxima. This gives a nondecreasing computable rational sequence
+converging to the entangled value.
+
+Conversely fix a left-c.e.\ real $0<\alpha<1$ and the single
+language
+\[
+ W=\left\{1^\ell 0 y x:\ \ell\ge1,\ \abs y=\ell,\quad
+     \bin(x)=0\ \text{or}\ 
+       \bin(y)+2^{-\ell}\bin(x)<\alpha\right\}.
+\]
+The initial unary field gives the length of $y$. Reject malformed
+strings and in the displayed condition impose the length and
+format requirements on both alternatives. The comparison
+with $\alpha$ is semidecidable by approximation from below.
+For $u=1^\ell 0y$ put $c_y=\bin(y)$. Its section satisfies
+\eqref{readout:cut} with
+\[
+             \beta_u=\min\{1,\max\{0,2^\ell(\alpha-c_y)\}\}.
+\]
+This includes both endpoints since the zero word is admitted
+and a finite binary fraction is strictly below one.
+Lemma~\ref{lem:normalization} applies with a polynomial in
+$2\ell+2$ independent of $y$.
+
+For each $\ell$ take the $\ell$ bits of $\lfloor 2^\ell\alpha\rfloor$
+with leading zeros as necessary. Thus
+$0\le\alpha-c_y<2^{-\ell}$ and
+$\alpha=c_y+2^{-\ell}\beta_u$. This is an existence choice
+of a finite prefix. Set
+\[
+       \lambda=2^{-\ell}/\sigma_u,\qquad v=c_y-\lambda r_u .
+\]
+The polynomial bound shows $\lambda\to0$, while $c_y\to\alpha$.
+Choose $\ell$ with $0<\lambda<\min(c_y,1-c_y)$. Then
+$0\le v\le1-\lambda$ and both parameters are rational, with
+\[
+                   v+\lambda\omega^*(G_u)=\alpha .
+\]
+
+Enlarge each question of $G_u$ by an index uniform on
+$\{1,\ldots,M\}$, independently on the two sides. Take $M$
+twice a common multiple of the denominators of $\lambda,v$.
+Then $\lambda M^2\ge M$, and $\lambda M^2$ and $vM^2$ are
+even integers. Designate a symmetric set of $\lambda M^2$
+ordered index pairs including the whole diagonal by adding pairs
+of opposite orientations. On these play $G_u$. Designate a
+disjoint symmetric set of $vM^2$ off-diagonal pairs to accept
+automatically, and reject on all others. The counts fit.
+For each fixed pair of indices in the first set, the strategy
+restricted to those indices is a legitimate strategy for $G_u$
+on the original question distribution. Thus the contribution
+is bounded by the weight of the pair times $\omega^*(G_u)$.
+Ignoring the added indices in the approaching tracial strategies
+gives equality in the limit. The new game has the required symmetry
+and the diagonal test.
+
+For $\alpha=1$ take a single question with the equality test.
+For $\alpha=0$ use the always rejecting game. The exception at
+zero is necessary since agreement on a positive mass of diagonal
+pairs would give a positive score to constant equal answers.
+\end{proof}
+

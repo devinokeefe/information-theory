@@ -1,0 +1,178 @@
+\section{Estimates with a matrix weight}\label{sec:weighted}
+
+In the tracial list the dimension of a good representation is
+unrestricted. We will put tests for infinitely many lists into one
+finite system. To turn the result into a game we need soundness for an
+arbitrary Schmidt spectrum. We establish the relevant estimates here.
+It will be important to bound a change of a scalar by a \emph{squared}
+matrix error even when the scalar itself is a linear functional.
+
+\subsection{Conventions}
+All matrices act on finite-dimensional Hilbert spaces. All projections
+are orthogonal. In the weighted estimates the trace $\Tr$ and
+Hilbert--Schmidt norm $\norm{\cdot}_2$ are unnormalized. Give each
+space a positive semidefinite weight $T$. Put
+\[
+    q_T(X)=\Tr(T^2X),\qquad
+    u_T(X)=\norm{XT}_2 .
+\]
+For $X$ from a source to a target with weights $T_s,T_t$, use
+$T=T_s$ in $u_T$ and set
+\[
+ [T,X]=T_t X-XT_s,\qquad c_T(X)=\norm{[T,X]}_2 .
+\]
+We use the direct sum of the weights on a direct sum of spaces.
+Thus a twofold repetition multiplies the squared norms of a
+diagonal repetition by two. We never divide the individual
+weights by the number of repetitions.
+
+In a finite system the generators $X_j$ are contractions in the
+operator norm $\norm{\cdot}$. All other constraints, written as
+equations with zero right side, are rational noncommutative
+polynomials $f_i$ in the generators and their adjoints.
+For the underlying weight $T\ge0$ with $\norm{T}_2\le1$ put
+\begin{equation}\label{weighted:error}
+ \epsilon^2=\sum_i u_T(f_i)^2+\sum_j c_T(X_j)^2 .
+\end{equation}
+Block equations stand for all their entries, with the repeated
+weight convention above. In particular one can impose identities
+on fixed rectangular rows of generators. Declaring a variable to
+be a projection imposes $X^*=X$ and $X^2=X$. In estimates that
+require a specified readout to consist of actual projections, we
+will say so. In the game reduction that requirement is achieved by
+rounding. The case $T=I/\sqrt{\dim H}$ on the underlying space $H$
+recovers normalized tracial errors.
+
+\subsection{Rules for weighted errors}
+We say that uniformly bounded $X,Y$ agree at scale $\eta$,
+written $X\simeq_\eta Y$, when
+\begin{equation}\label{weighted:agree}
+   u_T(X-Y)+c_T(X)+c_T(Y)=O(\eta).
+\end{equation}
+The subscript is omitted where the scale is specified locally.
+Constants are independent of matrix dimension and of the spectrum
+of $T$, including its kernel. We track dependence on the size of
+the system and the length of any growing word separately.
+For compatible matrices,
+\begin{align}
+ u_T(XY)&\le \norm X u_T(Y),\notag\\
+ u_T(XY)&\le u_T(X)\norm Y+\norm X c_T(Y),\notag\\
+ c_T(XY)&\le c_T(X)\norm Y+\norm X c_T(Y).
+ \label{weighted:prod}
+\end{align}
+Move the input weight past $Y$ for the second inequality.
+Moreover $u_T(X^*)\le u_T(X)+c_T(X)$ with the weights interchanged,
+and $c_T(X^*)=c_T(X)$. Thus agreement passes to adjoints, sums and
+fixed products. In particular a relation of bounded size tested
+in \eqref{weighted:error} agrees with zero at scale $\epsilon$.
+For products of $l$ contractions, each of commutator cost at most
+$\eta$, the total commutator cost is at most $l\eta$. If each
+factor is replaced by a contraction within $u_T$-error $\eta$
+and of commutator cost at most $\eta$, telescope one place at a
+time. The term with $j$ factors to its right costs at most
+$(1+2j)\eta$ by \eqref{weighted:prod}. The whole error is at most
+$l^2\eta$. If the factors have bounded norms greater than one,
+the product of the corresponding norm bounds must also be counted.
+
+\subsection{Rounding}
+Suppose $X$ is uniformly bounded with $c_T(X)=O(\eta)$,
+$u_T(X-X^*)=O(\eta)$ and $u_T(X^2-X)=O(\eta)$.
+Symmetrizing first changes $X$ by $O(\eta)$ in $u_T$ and preserves
+the order of all three bounds by \eqref{weighted:prod}.
+For the resulting self-adjoint matrix $A$ the spectral projection
+$P=\Id_{[1/2,\infty)}(A)$ satisfies
+\[
+    u_T(P-A)\le2u_T(A^2-A)
+\]
+by applying the squared scalar inequality to $A$ and tracing against
+$T^2$. This requires no diagonalization of $T$ with $A$.
+For a self-adjoint difference $D$, $c_T(D)\le2u_T(D)$.
+Hence $X\simeq_\eta P$. On an exact support projection $E$ the
+same argument rounds $EXE$ within that support. For a self-adjoint
+almost involution on $E$ use the sign on $E$, choosing one sign
+at zero, and extend by zero on $I-E$. The scalar bound on $E$ is
+$\abs{|s|-1}\le\abs{s^2-1}$. In particular for $E=I$ this produces
+a self-adjoint unitary.
+
+\begin{lemma}\label{lem:projection}
+For actual projections $P,R$ on the same space,
+\[
+  \abs{q_T(P-R)}\le\norm{PT-TR}_2^2
+             \le\big(u_T(P-R)+c_T(R)\big)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Subtract $\norm{TR}_2^2$ from $\norm{PT}_2^2$ and split each
+term into two orthogonal blocks. The common term $\norm{PTR}_2^2$
+cancels. The result is
+\[
+       \norm{PT(I-R)}_2^2-\norm{(I-P)TR}_2^2.
+\]
+The sum of the same two squares is $\norm{PT-TR}_2^2$. Finally
+$PT-TR=(P-R)T+[R,T]$.
+\end{proof}
+
+\subsection{A common transport for a centered sum}
+Two support projections may be close to the two Gram matrices
+of a rectangular map in weighted norm even if their ranks differ.
+When moving a linear combination of projections across this map,
+we need the error to depend on the norm of the entire centered
+combination, including its cancellations.
+
+\begin{lemma}\label{lem:center}
+Let $E_s,E_t$ be projections. Suppose $M=E_t M E_s$ has bounded
+operator norm, $c_T(M)=O(\eta)$ and
+\[
+             M^*M\simeq_\eta E_s,\qquad MM^*\simeq_\eta E_t .
+\]
+Let $P_i\le E_s$, $Q_i\le E_t$ be projections satisfying
+$c_T(P_i)=O(\eta)$ and $MP_iM^*\simeq_\eta Q_i$ individually.
+For real $a_i$, $\abs h\le1$, write
+\[
+ X_s=\sum_i a_iP_i-hE_s,\qquad X_t=\sum_i a_iQ_i-hE_t.
+\]
+Then
+\begin{align}
+ \abs{q_{T_t}(X_t)-q_{T_s}(X_s)}
+    &\le C\eta\,u_{T_s}(X_s)+C\eta^2,\label{weighted:center}\\
+ u_{T_t}(X_t)&\le u_{T_s}(X_s)+C\eta.\label{weighted:normcenter}
+\end{align}
+The constant can be taken polynomial in the common norm and error
+bounds and $1+\sum_i\abs{a_i}$. Given the $P_i$ alone with their
+commutator estimates one can always choose such $Q_i$ individually.
+The latter assertion imposes no joint relations on the $Q_i$.
+\end{lemma}
+\begin{proof}
+On target plus source use $\mathcal T=T_t\oplus T_s$ and
+\[
+ L=\begin{pmatrix}I-E_t&M\\M^*&I-E_s\end{pmatrix}.
+\]
+In $L^2-I$ the off-diagonal entries vanish by support, and
+the diagonal entries are exactly the two Gram defects.
+The sign of $L$ is a self-adjoint unitary $U$ with
+$L\simeq_\eta U$ by the rounding rule.
+Embed each source projection in the source summand, with zero
+on the target, and conversely for the target projections.
+Then $LP_iL$ is $MP_iM^*$ in the target summand, while $LE_sL$
+is $MM^*$. By \eqref{weighted:prod} each $UP_iU^*$ agrees with
+$Q_i$, and $UE_sU^*$ agrees with $E_t$. All are now actual
+projections. Lemma~\ref{lem:projection} gives weighted trace cost
+$O(\eta^2)$ for each comparison. Their weighted norm costs are
+$O(\eta)$.
+
+For the one remaining conjugation put $K=U^*\mathcal T U-\mathcal T$.
+Then $\norm K_2=O(\eta)$. For any self-adjoint $X$, expanding
+$(\mathcal T+K)^2-\mathcal T^2$ gives
+\begin{align*}
+ \abs{q_{\mathcal T}(UXU^*)-q_{\mathcal T}(X)}
+ &\le 2u_{\mathcal T}(X)\norm K_2+\norm X\norm K_2^2,\\
+ u_{\mathcal T}(UXU^*)&\le u_{\mathcal T}(X)+\norm X\norm K_2.
+\end{align*}
+Use these estimates on $X_s$ as a whole. Adding the preceding
+projection comparisons gives \eqref{weighted:center} and
+\eqref{weighted:normcenter} with the claimed dependence. To see
+the last assertion, the idempotence defect of $MP_iM^*$ is
+$MP_i(M^*M-E_s)P_iM^*$. It has weighted norm $O(\eta)$ by
+\eqref{weighted:prod} and the Gram assumption. Spectral rounding
+on $E_t$ gives the required $Q_i$.
+\end{proof}

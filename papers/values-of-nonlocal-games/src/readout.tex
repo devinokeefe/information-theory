@@ -1,0 +1,455 @@
+\section{Reading a real number from its permitted prefixes}\label{sec:readout}
+
+For a binary word $x$ let $\bin(x)=\sum_{i=1}^{|x|}x_i2^{-i}$.
+The word of length zero represents zero. Consider a fixed
+computably enumerable language $W$ and its sections
+$W_u=\{x:ux\in W\}$ at words $u$ of length $h$. We will use
+the graded test to impose a real upper bound on a linear
+functional. Only the test for membership in $W$ enters the
+equations. In general the individual digits of the upper bound
+are unavailable to the construction.
+
+\begin{theorem}\label{thm:weighted}
+Suppose
+\begin{equation}\label{readout:cut}
+ W_u=\{x:\bin(x)=0\ \text{or}\ \bin(x)<\beta_u\}
+ \qquad(0\le\beta_u\le1).
+\end{equation}
+There is a finite system as in \eqref{weighted:error} and a rational
+linear combination $Y$ of thirteen specified projections $Y_\nu$.
+For any contraction assignment with these thirteen projections
+exact, and any $T\ge0$ with $\norm T_2\le1$,
+\begin{equation}\label{readout:weighted}
+        q_T(Y)\le\beta_u\Tr(T^2)+p(h+1)\epsilon^2 .
+\end{equation}
+There are tracial assignments in finite dimensions with these
+same projections exact, $\epsilon\to0$ and $q_T(Y)\to\beta_u$.
+The system can be written in polynomial time in $h+1$ for the
+fixed language and fixed construction constants. It does not use
+$\beta_u$ as input. Degrees and a common coefficient denominator
+are bounded independently of $u$. The numbers of variables and
+terms, the absolute coefficient sum and the coefficient in
+\eqref{readout:weighted} are bounded by one polynomial $p(h+1)$
+depending on the language.
+\end{theorem}
+
+\subsection{The base and the choice of true digits}
+Apply Theorem~\ref{thm:payload} to $W$ with the prefix $u$.
+Use base $b=2^B$. The following order in the choice of constants
+is important. The exponent of the time and space polynomial, and
+hence the number of physical axes, are fixed before $B$.
+The propagation estimates have exponential base independent of
+$B,h$. Below we also multiply at most $k+1$ contractions, compare
+products by telescoping and use at most quadratically many adjacent
+interchanges per product. These steps cost further polynomials
+in $k+1$. We can include all such costs in a scale
+\begin{equation}\label{readout:scale}
+       \eta_k=p_B(h+1)D^{k+1}\epsilon
+\end{equation}
+with $D\ge2$ independent of $h,B$. Indeed any fixed power of
+$k+1$ is bounded by a constant times $2^k$. Collect the powers
+before making this replacement. For a neighboring grade one may
+use $\eta_{k+1}=D\eta_k$ throughout a local argument.
+Fix $B$ large enough that $b\ge8$ and $2D^2/b<1$.
+Constants in one-grade estimates can now depend on $b$. Increases
+of the fixed polynomial $p_B$ absorb polynomial factors in $h+1$.
+No such factor is applied to the propagated scalar in the recursion.
+
+Write $\beta=\beta_u$ and $\beta_0=\beta$. In the analysis, when
+$\beta_k>0$ take
+\[
+       a_k=\lceil b\beta_k\rceil-1,\qquad
+       \beta_{k+1}=b\beta_k-a_k .
+\]
+At $\beta_k=0$ take $a_k=\beta_{k+1}=0$.
+Then $0\le a_k<b$, $0\le\beta_{k+1}\le1$.
+If $\beta>0$ all its tails are positive. Thus the word of the
+first $k+1$ digits written with $B$ bits per digit, most significant
+first, is admitted by \eqref{readout:cut}. At a positive terminating
+endpoint this uses the expansion from below. At zero use the
+explicit zero clause. Increasing the last digit with the earlier
+ones unchanged produces a positive truncation at least $\beta$,
+since the omitted tail was $b^{-k-1}\beta_{k+1}\le b^{-k-1}$.
+Every such word is forbidden, even in the equality case.
+
+\subsection{One finite set of additional relations}
+Write $\widehat X=\diag_2(X)$ and
+$\mathcal L(X)=V\widehat X V^*=\sum_{i=0}^1 V_i X V_i^*$ using
+the \emph{origin} row of \eqref{cells:row}. For this subsection
+all the new variables up to the readout row are local fields
+supported on $O$ on both sides. These requirements are equations.
+Introduce a projection $N$. For each $r=0,1$ introduce a self-adjoint
+$U_r$ with $U_r^2=O$, projections $P_{r,+},P_{r,-},D_r^\circ$
+and projections $R_{r,l}$ for $1\le l<b$. Define the polynomials
+\begin{align*}
+ B_r&=P_{r,+}+P_{r,-}-D_r^\circ,&
+ Q_r&=\sum_{l=1}^{b-1}(R_{r,l}-U_r R_{r,l}U_r),\\
+ H&=N+\tfrac12\sum_{r=0}^1(B_r-U_r B_r U_r).
+\end{align*}
+The index $r$ will specify one of two matchings on a cycle.
+Impose
+\begin{equation}\label{readout:angle}
+ b B_r-\mathcal L(B_r)=Q_r,\qquad
+ \mathcal L(U_r X U_r)=U_r\mathcal L(X)U_r
+ \quad(X=P_{r,+},P_{r,-},D_r^\circ).
+\end{equation}
+
+We use an exact scalar identity at a finite list of bit patterns.
+Assign one bit to each expression
+\begin{equation}\label{readout:bits}
+ N,\qquad O A_d O\ (0\le d<b),\qquad
+ \mathcal L(N),\qquad R_{r,l},\qquad U_r R_{r,l}U_r .
+\end{equation}
+Here $A_d$ is the terminal digit field.
+Keep precisely the bit strings satisfying the two scalar equations
+\begin{equation}\label{readout:carry}
+ \sum_d O A_d O=1,\qquad
+ bN-\sum_d d\,O A_d O-\mathcal L(N)+\sum_r Q_r=0,
+\end{equation}
+where $Q_r$ denotes the indicated sum of differences of bits.
+There is at least one such string, taking the digit zero and
+all nondigit bits zero. Introduce pairwise orthogonal projection
+variables indexed by these strings summing to $O$. Call them atoms.
+For each expression in \eqref{readout:bits}, equate it to the sum
+of atoms with the indicated bit equal to one. In particular
+\eqref{readout:carry} is enforced on the support $O$. The number
+of atoms may be large but depends only on $b$. No simultaneous
+diagonalization of the three terms of $B_r$ is imposed.
+
+Write $H=\sum_{\nu=1}^{13}c_\nu X_\nu$ by expanding both matchings
+and leaving conjugations of individual projections intact.
+For the fixed multiplicity $J_0$ in the finite cell models add a
+row $J$ of $J_0$ contractions and projection variables $Y_\nu$ on
+the full space, with
+\begin{equation}\label{readout:full}
+ J^*J=\diag_{J_0}(Z),\quad JJ^*=I,\quad
+ Y_\nu=J\diag_{J_0}(ZX_\nu Z)J^*,\qquad
+ Y=\sum_\nu c_\nu Y_\nu .
+\end{equation}
+The last expression defines the score. There are no locality
+requirements on $J$ or the $Y_\nu$. The equations and score added
+in this subsection have bounded size for the fixed base and
+number of axes. Together with the cost estimates in
+Theorem~\ref{thm:payload} this gives the description bounds.
+
+\subsection{A one-grade identity with quadratic trace error}
+Consider an arbitrary approximate assignment as in
+Theorem~\ref{thm:weighted}. Use the origin $E=E_k$ and its child
+$E'=E_{k+1}$ from Lemma~\ref{lem:cells}. The following agreements
+are at scale $\eta_k$. Moving an inserted $E$ past a local
+field costs $O(\eta_k)$ by the localization estimates. Repeating
+this for a bounded product shows that the product of the
+compressions agrees with its compression, with identity $E$.
+Thus we may round the compressed local projections to actual
+projections on $E$, and the symmetrized compressions of $U_r$ to
+involutions on $E$ since $EOE\simeq E$. Make these choices once
+per grade. Use subscript $k$ for the results and for expressions
+in them. In particular $X_{\nu,k}$ are actual projections and
+$H_k=\sum_\nu c_\nu X_{\nu,k}$. Each $c_T(X_{\nu,k})=O(\eta_k)$.
+For the last digit write
+\[
+       P_{k,d}=P^{(k)}_{k,d},\qquad
+       D^{\rm dig}_k=\sum_{d=0}^{b-1}dP_{k,d}.
+\]
+These are the actual last-digit resolution from the graded test
+and its associated observable.
+
+We claim that there are actual projections $\widetilde X_\nu\le E$
+agreeing individually with $M_k\widehat X_{\nu,k+1}M_k^*$, where
+$M_k=E_k V\widehat E_{k+1}$, for which
+\begin{equation}\label{readout:balance}
+ \begin{gathered}
+ b H_k=D^{\rm dig}_k+\widetilde H+F_k,\qquad
+       \widetilde H=\sum_\nu c_\nu\widetilde X_\nu,\\
+ u_T(F_k)\le C_b\eta_k,\qquad
+       \abs{q_T(F_k)}\le C_b\eta_k^2 .
+ \end{gathered}
+\end{equation}
+First, for a local expression $X$ occurring under $\mathcal L$,
+\[
+ E\mathcal L(X)E\simeq M_k\widehat X_{k+1}M_k^* .
+\]
+Indeed replace $EV,V^*E$ by $M_k,M_k^*$ using \eqref{cells:grams},
+insert the child supports and use the product estimate on $E'$.
+Also $E\mathcal L(X)\simeq\mathcal L(X)E$, by moving
+$\widehat E'$ past $\widehat X$ between $V$ and $V^*$.
+Apply Lemma~\ref{lem:center} to choose target projections
+$\widetilde N,\widetilde P_{r,\pm},\widetilde D_r^\circ$
+for the corresponding children. Use the parent involution
+$U_{r,k}$ to conjugate these last three projections.
+The second relation in \eqref{readout:angle} makes each such
+conjugate agree with the transport of its child conjugate.
+All individual weight commutators are $O(\eta_k)$ by the product
+rule and rounding. Define $\widetilde B_r$ by the three target
+projections, so that
+\[
+ \widetilde H=\widetilde N+
+   \tfrac12\sum_r(\widetilde B_r-U_{r,k}\widetilde B_r U_{r,k}).
+\]
+
+Compress the atoms to $E$. They can be rounded to a true resolution
+there. In any fixed order symmetrize and compress the next atom
+to the complement of all previously chosen projections in $E$.
+The change is $O_b(\eta_k)$ in weighted norm because both products
+with each earlier projection agree with zero by orthogonality
+of the original equations and the previous rounding estimates.
+The compression is still almost idempotent, so spectral rounding
+on its support works. Use the remaining complement for the last
+atom, invoking the sum relation. This induction has a constant
+depending on the number of atoms alone apart from the initial
+local errors.
+
+For each expression in \eqref{readout:bits} the corresponding
+actual projection is now $N_k$, $P_{k,d}$, $\widetilde N$,
+$R_{r,l,k}$ or $U_{r,k}R_{r,l,k}U_{r,k}$. Each agrees with the
+sum of the rounded atoms carrying that bit. Lemma~\ref{lem:projection}
+therefore gives
+\[
+ F^{(0)}=bN_k-D^{\rm dig}_k-\widetilde N+\sum_r Q_{r,k},
+ \qquad u_T(F^{(0)})=O_b(\eta_k),\quad
+ q_T(F^{(0)})=O_b(\eta_k^2)
+\]
+because the corresponding atom sum is exactly zero.
+Put $F^{(r+1)}=bB_{r,k}-\widetilde B_r-Q_{r,k}$.
+The first equation in \eqref{readout:angle} bounds its weighted norm by
+$O_b(\eta_k)$. Extend $U_{r,k}$ by the identity on $I-E$ to a
+unitary $U$ with $c_T(U)=O_b(\eta_k)$. By the conjugation estimate
+in the proof of Lemma~\ref{lem:center},
+\[
+ \abs{q_T(F^{(r+1)}-UF^{(r+1)}U^*)}
+       =O_b(\eta_k^2).
+\]
+The corresponding weighted norm is $O_b(\eta_k)$ as well.
+Since $U_{r,k}Q_{r,k}U_{r,k}=-Q_{r,k}$, adding half of each
+of these differences to $F^{(0)}$ gives exactly the residual
+$F_k$ in \eqref{readout:balance}. The trace estimate would in
+general fail for a bare linear combination of approximate
+idempotents without the rounding and common conjugation.
+
+\subsection{Conditioning on the true earlier digits}
+Put
+\[
+ R_k^-=\prod_{j<k}P^{(k)}_{j,a_j}
+\]
+in increasing order, with $R_0^-=E_0$. In this subsection
+a product need not be a projection. Round
+$P_{k,d}R_k^-P_{k,d}$ to an actual projection $C_{k,d}$ on
+$P_{k,d}$. Indeed, commuting the first digit factor through the
+product shows agreement with the word product for
+$a_0\cdots a_{k-1}d$. Each adjacent interchange costs its
+pairwise commutation error plus the weight commutator of the
+remaining product times two, by \eqref{weighted:prod}.
+Thus the cost is bounded by a polynomial in $k+1$ times the scale
+of Theorem~\ref{thm:payload}, as allowed in \eqref{readout:scale}.
+Since that word product agrees with an actual projection, the
+compression is almost self-adjoint and almost idempotent.
+This justifies rounding and shows that $C_{k,d}$ also agrees with
+the word projection $G_w$ of that theorem.
+
+The $C_{k,d}$ are on mutually orthogonal supports. Define
+$G_k=\sum_d C_{k,d}$. Then $G_k\simeq_{\eta_k}R_k^-$ by summing
+the agreements with $R_k^- P_{k,d}$. At $k=0$ take
+$C_{0,d}=P_{0,d}$ and $G_0=E_0$ exactly. By the forbidden-word
+estimate \eqref{payload:forbidden} and our convention at
+terminating endpoints,
+\begin{equation}\label{readout:larger}
+           d>a_k\ \Longrightarrow\ u_T(C_{k,d})\le C_b\eta_k .
+\end{equation}
+Thus the proof needs only $b-1$ or fewer forbidden-word bounds
+per grade, even though there are $b^{k+1}$ possible words.
+
+We also need the continuing projection
+\begin{equation}\label{readout:continuing}
+ C_{k,a_k}\simeq_{\eta_k} M_k\widehat G_{k+1}M_k^* .
+\end{equation}
+Start with the product for the true word through $k$ on the
+parent, multiply by $M_k$ and move the row to the left through
+the $k+1$ factors by \eqref{payload:transport}. The right-hand
+suffix of every replacement is a product of contractions with
+weight commutator bounded by the sum of their commutator bounds.
+No step adds a second row. Consequently the sum of all costs
+is at most a polynomial in $k+1$ times the original one-factor
+bound. The product now on the child is the diagonal repetition
+of $R_{k+1}^-$. Replace it by $\widehat G_{k+1}$, multiply by
+$M_k^*$ and use $M_k M_k^*\simeq E_k$ on the parent.
+This proves \eqref{readout:continuing} including the two individual
+commutator estimates. In particular there is no induction in which
+the approximation error made when rounding $G_k$ becomes an
+input error for constructing $G_{k+1}$.
+
+\subsection{The centered recursion}
+The following choice of centering leaves room for all digits
+on a history which has already fallen below the desired prefix.
+On the true earlier history it imposes the correct remaining tail.
+Set
+\[
+ K_k=E_k-(1-\beta_k)G_k,\qquad
+ \widetilde K=E_k-(1-\beta_{k+1})C_{k,a_k},\qquad
+ Z_k=D^{\rm dig}_k+\widetilde K-bK_k.
+\]
+Here $Z_k$ is a deviation at grade $k$ and $Z$ in
+\eqref{readout:full} is the root field.
+The following table gives $Z_k$ on mutually orthogonal projections
+that sum to $E_k$.
+\[
+\begin{array}{c|c}
+ \text{projection}&\text{value of } Z_k\\ \hline
+ P_{k,d}-C_{k,d}&d+1-b\\
+ C_{k,d}\quad(d\ne a_k)&d+1-a_k-\beta_{k+1}\\
+ C_{k,a_k}&0
+\end{array}
+\]
+The last line uses $b\beta_k=a_k+\beta_{k+1}$.
+On the complement of $E_k$ the value is zero.
+All entries lie in $[-b,b]$. Only the projections controlled by
+\eqref{readout:larger} can have a positive value. For nonpositive
+values $z$ one has $z+z^2/b\le0$. On positive entries use
+$z+z^2/b\le 2b$ and $q_T(C_{k,d})=u_T(C_{k,d})^2$.
+With $s_k=u_T(Z_k)$ this gives
+\begin{equation}\label{readout:slack}
+        q_T(Z_k)\le-s_k^2/b+C_b\eta_k^2 .
+\end{equation}
+The table is an operator decomposition, so $T$ need not commute
+exactly with any of its projections.
+
+Set
+\[
+ X_k=H_k-K_k,\qquad v_k=u_T(X_k),\qquad
+ \widetilde X=\widetilde H-\widetilde K.
+\]
+Apply Lemma~\ref{lem:center} with $M=M_k$ to the thirteen
+projections of $H_{k+1}$ repeated twice, together with the
+additional repeated projection $G_{k+1}$ of coefficient
+$1-\beta_{k+1}$. Use support subtraction with coefficient one.
+The targets satisfy the assumptions by \eqref{readout:balance}
+and its construction, \eqref{readout:continuing} and
+\eqref{cells:grams}. The repeated source has twice the weighted
+trace and $\sqrt2$ times the weighted norm, whence
+\begin{align*}
+ q_T(\widetilde X)&\le 2q_T(X_{k+1})+
+             C_b\eta_k v_{k+1}+C_b\eta_k^2,\\
+ u_T(\widetilde X)&\le\sqrt2\,v_{k+1}+C_b\eta_k .
+\end{align*}
+By \eqref{readout:balance}, $bX_k=Z_k+\widetilde X+F_k$.
+Take the trace and use \eqref{readout:slack}. For the norm,
+first combine the two terms of order $\eta_k$ before squaring.
+Then
+\begin{align*}
+ b q_T(X_k)&\le 2q_T(X_{k+1})-s_k^2/b+
+           C_b\eta_k v_{k+1}+C_b\eta_k^2,\\
+ b^2v_k^2&\le3s_k^2+6v_{k+1}^2+C_b\eta_k^2 .
+\end{align*}
+Take $\lambda=1/4$ and add $\lambda/b$ times the second line to
+the first. The coefficient of $s_k^2$ is nonpositive.
+Since $6\lambda/b\le\lambda$, using
+$C_b\eta_k v_{k+1}\le\lambda v_{k+1}^2+C'_b\eta_k^2$
+leaves
+\begin{equation}\label{readout:recursion}
+ \Phi_k=q_T(X_k)+\lambda v_k^2
+       \ \le\ (2/b)\Phi_{k+1}+C_b''\eta_k^2 .
+\end{equation}
+All $\Phi_k$ are uniformly bounded because $H_k$ is a fixed linear
+combination of projections, $0\le K_k\le E_k$ and $\norm T_2\le1$.
+For the fixed assignment, iterate through grade $l$ and let $l$
+tend to infinity. The terminal term vanishes. The error is bounded by
+\[
+     C_b''p_B(h+1)^2D^2\epsilon^2
+          \sum_{k\ge0}(2D^2/b)^k .
+\]
+The choice of base makes this finite with polynomial dependence on
+$h+1$. The argument uses no limit in the dimension of this assignment.
+
+\subsection{The score on the full space}
+Since $G_0=E_0$, $X_0=H_0-\beta E_0$. In Lemma~\ref{lem:center}
+use the map $J\diag_{J_0}(E_0)$ with the repeated source support
+$\diag_{J_0}(E_0)$ and target support $I$. Its two Gram estimates
+follow from $E_0\simeq Z$ and \eqref{readout:full}. Its weight
+commutator is bounded at scale $\eta_0$ by \eqref{weighted:prod}.
+The repeated source projections are the individual terms of $H_0$,
+the targets are the actual $Y_\nu$, and their transport estimates
+follow by replacing $Z$ by $E_0$ twice in \eqref{readout:full}
+and using the agreements of the rounded compressions. The latter
+projections on the target have weight commutators bounded already
+by \eqref{weighted:error}. Consequently
+\begin{align*}
+ q_T(Y)-\beta\Tr(T^2)
+    &\le J_0 q_T(X_0)+C\eta_0 v_0+C\eta_0^2\\
+    &\le J_0\Phi_0+C'\eta_0^2
+     \le p(h+1)\epsilon^2 .
+\end{align*}
+Here we absorbed the product in $J_0\lambda v_0^2$ and used
+\eqref{readout:recursion}. This proves the upper bound for
+arbitrary weights, including singular ones.
+
+\subsection{Tracial models and the two matchings}
+We give the construction that explains the thirteen projection
+terms and the carries. Fix a cutoff $K$ and use the first $K+1$
+true digits. All these truncations belong to $W_u$. In the finite
+models of Theorem~\ref{thm:payload} use origin dimensions
+$n_k=n_0 2^{-k}$ for $0\le k\le K$. Put $h_{K+1}=0$ and define
+$b h_k=a_k+h_{k+1}$ downwards. These are rationals in $[0,1)$
+even for $\beta=1$. Increase $n_0$ until all $n_k$ are even,
+$n_k h_k$ are integers and the required finite list dimensions
+divide the respective $n_k$. The two children in the row $V$
+correspond to the consecutive halves of each parent basis.
+At the cutoff the next grade is absent.
+
+Use the cyclic basis $j=0,\ldots,n_k-1$ at the origin of grade $k$.
+With braces for fractional part, set
+\[
+  t_j=\{(j+1)h_k\},\qquad
+  N(j)=\lfloor(j+1)h_k\rfloor-\lfloor jh_k\rfloor .
+\]
+Then $N(j)\in\{0,1\}$ and $N(j)+t_j-t_{j-1}=h_k$ at every
+vertex, including the wrap since $t_{n_k-1}=0$.
+Use $N(j)$ as the diagonal of $N$. The edges $j\to j+1$ of
+each fixed source parity $r$ form a perfect matching. Its
+involution $U_r$ interchanges the endpoints. For $t=t_j>0$ take
+$P_{r,+}$ and $P_{r,-}$ on this pair to be projections onto
+\[
+             \sqrt{(1+t)/2}\,\ket j\ \pm\
+             \sqrt{(1-t)/2}\,\ket{j+1}
+\]
+respectively, and $D_r^\circ=I$ there. At $t=0$ take all three
+projections zero on the pair. In both cases the block of $B_r$ is
+$\diag(t,-t)$ in this order. Thus $H$ is the scalar $h_k I$ at
+this origin.
+
+Define $t'_j,N'(j)$ by the same rules with $h_{k+1}$ but the parent
+indices. They are repetitions of the child data because
+$n_{k+1}h_{k+1}$ is integral when the child exists. At the cutoff
+they vanish. Repeating the child preserves source parity since the
+child dimension is even. The two child wrap edges have zero flow.
+For the odd matching, the parent permutation differs from the
+repeated child permutation precisely by reconnecting those two
+pairs of endpoints. The three projections vanish on these four
+endpoints in the lifted child data. The even matching has no
+reconnection. This proves the conjugation equation in
+\eqref{readout:angle} and gives lifted child diagonal blocks
+$(t'_j,-t'_j)$ on each parent edge.
+
+Now $b h_k=a_k+h_{k+1}$ with $a_k$ integral, so
+\[
+ q_j=b t_j-t'_j=\lfloor b t_j\rfloor\in\{0,\ldots,b-1\},
+ \qquad
+ bN(j)-a_k-N'(j)+q_j-q_{j-1}=0 .
+\]
+The second identity subtracts the child vertex identity from
+$b$ times the parent identity. Use $R_{r,l}$ for the diagonal
+projection of sources of parity $r$ with $q_j\ge l$. Then $Q_r$
+has entries $(q_j,-q_j)$ on each edge of its matching.
+This is exactly $b B_r-\mathcal L(B_r)$. The terminal fields on
+the origin have $A_d=\Id_{\{d=a_k\}}I$, so the diagonal bits
+give allowed atoms by the second identity above. Use their level
+sets as the atom projections. All additional local fields are zero
+off the origins.
+
+Finally map $J_0$ copies of the root unitarily onto the entire space
+of dimension $J_0 n_0$ and extend the row by zero on the complement
+of its initial projection. The $Y_\nu$ defined by
+\eqref{readout:full} are projections, and $Y=h_0 I$.
+All added equations hold exactly. The squared normalized tracial
+errors at the missing next grade tend to zero with $K$ by the
+finite model estimates of Theorem~\ref{thm:payload}. Since
+$0\le\beta-h_0=b^{-K-1}\beta_{K+1}\le b^{-K-1}$, these assignments
+prove the remaining assertion of Theorem~\ref{thm:weighted}.

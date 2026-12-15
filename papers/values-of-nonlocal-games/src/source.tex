@@ -1,0 +1,233 @@
+\section{A verifier with nine question types}\label{source:sec}
+
+We use the question and answer reductions of Bowen, Chapman and
+Vidick~\cite{BCV}.  Their construction lets us stop at a game whose
+questions still have a particularly simple dependence on a common
+random seed.  The full compression, including repetition, will be
+needed \emph{inside} the fixed point.
+
+\begin{lemma}\label{lem:typed}
+Fix a computably enumerable language $W\subseteq\{0,1\}^*$.  There are
+a fixed set $\mathcal T$ of nine types, a fixed set
+$\mathcal E\subseteq\mathcal T^2$ of ordered edges including every
+loop, and polynomial bounds $r=r(n),a=a(n)$ and $p(n+1)>0$ with the
+following properties.  For each $x\in\{0,1\}^n$ there is a game $G_x$.
+Given a uniform edge $(t,t')\in\mathcal E$ and an independent uniform
+$z\in\F_2^r$, its questions are
+\[
+            (t,s_t(z)),\qquad (t',s_{t'}(z)).
+\]
+Each answer has $a$ bits.  Each map $s_t\colon\F_2^r\to\F_2^r$ depends
+on $x$ and $t$ alone.  It has three levels, allowing empty levels.
+At level $j$ the earlier outputs determine a coordinate set $I_j$
+and a binary linear map $L_j$ on $\F_2^{I_j}$.  The sets on each
+branch partition $\{1,\ldots,r\}$, and the output in $I_j$ is
+$L_j z_{I_j}$.  The first set and map are fixed for $x,t$.
+
+On input $1^n$ a polynomial-time algorithm writes Boolean circuits
+which, given $x,t,z$, compute the question, the realized sets and
+their matrices, and which, given $x,(t,t'),z$ and the two answers,
+compute the decision.  The decision depends on the seed only through
+the questions.  For a tracial PVM strategy use a single measurement
+for each question in all its occurrences.
+\begin{enumerate}
+\item If $x\in W$, there is a perfect finite-dimensional tracial PVM
+strategy.  For every sampled pair of questions each projection of
+one measurement commutes with every projection of the other.
+\item If $x\notin W$, for every finite-dimensional tracial PVM
+strategy there is an edge $(t,t')\in\mathcal E$ on which the conditional
+probability of rejection is at least $1/p(n+1)$.  This probability
+averages over the seed and the answers.  No commutation between
+different questions is assumed.
+\end{enumerate}
+For the sections $W_u=\{x:ux\in W\}$, with $|u|=h$, all bounds apply
+with $n$ replaced by $h+n$, uniformly in the bits of $u$.
+\end{lemma}
+
+\subsection{The compression inputs}
+
+Here and in Appendix~\ref{anchors:sec} we give the details of the
+deduction from the reduction theorems in~\cite{BCV}.  We use their
+normal form verifiers, each specifying a sequence of games indexed
+by a positive integer $i$.  The machines specify a sampler, answer
+lengths and a processor giving binary linear constraints as a function
+of the questions and the readable parts of the answers.  The fixed
+decider checks the constraints on the full answers
+\cite[Definitions 2.41--2.48]{BCV}.  Write $E(G,p)$ for the least
+positive dimension of a tracial PVM strategy attaining score at least
+$p$, with empty minimum $+\infty$ \cite[Definition 2.52]{BCV}.
+The perfect strategies propagated by the reductions have the stronger
+property called ZPC in~\cite{BCV}, meaning that they are Z-aligned
+permutation strategies commuting along edges.  We use that these give
+tracial PVM strategies with exact commutation on sampled edges
+\cite[Definitions 2.16--2.21 and 2.27]{BCV}.  In the observable
+description the projections are products of the spectral projections
+of the answer bits, so commutation of the bits across an edge suffices.
+
+Use the five-level version of the construction
+\cite[Remark 4.35 and pp.~199--202]{BCV}.  For a verifier $V$ with
+five-level sampler and a positive integer $\lambda$, the three stages
+are
+\begin{equation}\label{source:stages}
+\begin{aligned}
+ U&=\operatorname{QuestionReduction}_{5}(V,\lambda),\\
+ H&=\operatorname{AnswerReduction}_{3,5}(U,\lambda),\\
+ V'&=\operatorname{ParRep}_{3}(H,K),\qquad K(i)=c_0(i\lambda)^{c_0}.
+\end{aligned}
+\end{equation}
+Fix $c_0$ a sufficiently large integer.  Write
+$\mathcal D(G)=\operatorname{DeType}(\operatorname{Anchor}(G))$.
+The last line implements $V'_i=\mathcal D(H_i)^{\otimes K(i)}$, with
+all coordinates required to pass
+\cite[Definitions 4.40 and 6.2, Theorem 6.8(1)--(2)]{BCV}.  In every use
+of detyping we implement the agreement check on the two copies of
+a loop in Definition 4.40.
+
+The external reduction inputs are \cite[Theorems 4.36 and 5.1]{BCV},
+including the perfect-strategy construction on p.~129.  Here are
+their relevant size conditions.  Fix $c_1=c_{\rm QR}(5)$ large enough
+for the implementation of the first reduction, then take
+$c_2=c_{\rm AR}(3,5)$ for that choice.  For
+$|V|\le\lambda$ and $\lambda$ sufficiently large, the description
+length of $U$ is at most $5c_1\lambda^{c_1}$, by adding the bounds
+for the individual machines and the fixed decider.  With
+$A_i=c_1(i^{c_1}+\lambda^{c_1})$, the sampler of $U$ takes time at
+most $A_i$ and its length and constraint machines take time at most
+$2^{A_i}$.  These are the input bounds of the answer reduction.
+It produces $H$ with a three-level typed sampler on the fixed graph
+of \cite[Definition 5.79 and Figure 17]{BCV}.  The types pair one of
+the two players or the oracle with a point or one of two kinds of
+line.  Every loop is present.  The sampler and constraint machine take
+time at most $c_2(i^{c_2}+\lambda^{c_2}+A_i^{c_2})$, and the length
+machine takes time at most $c_2(i^{c_2}+\lambda^{c_2})$.  The
+descriptions in~\eqref{source:stages} are generated in time polynomial
+in $|V|+1+\log\lambda$.  In particular, constructing $H$ uses the
+\emph{code} of the possibly exponential-time processor of $U$.
+The machine time bounds are unconditional in the two theorems.
+The input budgets are needed for the value guarantees.
+
+For a $\lambda$-bounded $V$ the value properties needed here hold
+for all $i\ge i_0$, with $i_0\ge2$ an absolute constant.  Perfect ZPC
+strategies pass from $V_{2^i}$ to $U_i$, to $H_i$, and to $V'_i$.
+For the edge commutation in the first step we use explicitly
+\cite[p.~129, Fact 4.48, Theorem 4.24(1) and Corollary 4.42]{BCV}.
+The next step is Theorem 5.1(1).  For the last, duplicate the strategy
+on the two copies, use empty answers at the new anchors and take
+tensor powers \cite[Lemma 3.50]{BCV}.  We shall use the dimension
+estimate
+\begin{equation}\label{source:recurrence}
+ E(V'_i,1/2)\ \ge\
+ \max\big\{ E(V_{2^i},1/2),\,2^{\,2^{\lambda i}-1}\big\}.
+\end{equation}
+Appendix~\ref{anchors:sec} derives this form of the compression
+estimate of \cite[Theorem 7.1]{BCV} from the two reductions and
+the repetition theorem of Bavarian, Vidick and Yuen~\cite{BVY}.
+It specifies $i_0,c_0$ and explains how to use independent erasures
+with the actual sampling law of $\mathcal D$.
+
+\subsection{The fixed point and the intermediate game}
+
+\begin{proof}[Proof of Lemma~\ref{lem:typed}]
+Compile a machine $M_x$ which on blank input writes $x$ and runs a
+fixed semidecision procedure, halting exactly for $x\in W$.  The
+compilation time and the length $m=|M_x|$ are bounded by a fixed
+polynomial $m_*(n+1)$.
+
+We recall the fixed point of \cite[Definitions 2.56--2.57 and
+Lemmas 2.59 and 2.61]{BCV} to specify the uniform choice of $\lambda$.
+The sampler and length machine of $V'$ depend only on $\lambda$,
+since $K$ is fixed by $\lambda$ and the sampler of $U$ is independent
+of $V$.  Use these same two machines in $V$.  Its constraint processor
+is a fixed program specialized to its own program text, $M_x$ and
+$\lambda$.  At index $i$ it tests for halting of $M_x$ within $i$
+steps.  On success it returns the empty constraint list.  Otherwise
+it reconstructs this same specialization, forms the description
+of~\eqref{source:stages} and simulates the processor of $V'$ on the
+given inputs.  The compiled processor has its polynomial time bound
+before any boundedness hypothesis on the running time of $V$.  The
+length machine gives valid lengths on sampled questions.  Thus $V_i$
+is always accepting in the halting case and $V_i=V'_i$ as games in
+the other case.
+
+In detail, for constants $C,b$ independent of $x,i,\lambda$ we can use
+\[
+ |V|\le C(1+m+\log\lambda)^b,\qquad
+ T_V(i)\le C(1+i+m+\lambda)^b,
+\]
+where $T_V$ bounds the times of the three variable machines on
+arbitrary auxiliary inputs.  These bounds follow by polynomial-time
+specialization and compilation, simulation of $i$ steps, and bounded
+universal simulation of the compiled processor.  Auxiliary tapes need
+only be read at visited cells.  The time is measured in the numerical
+index $i$.  Take $\lambda=L(1+m_*(n+1))^{b+1}$ with a sufficiently
+large fixed integer $L$, increasing $b$ to an integer if necessary.
+Then $|V|\le\lambda$, and $T_V(i)\le i^{\lambda-1}<i^\lambda$ for $i\ge2$,
+since $2^{\lambda-1-b}$ dominates a fixed constant times
+$(1+\lambda)^b$.  This is the boundedness convention of
+\cite[Definition 2.50, footnote 28 and Remark 2.54]{BCV}.  The
+question reduction uses the input budget at $2^i\ge2$.
+Definition~4.33 of \cite{BCV} writes the time bound at every index.
+We do not require an $i^\lambda$ bound at $i=1$. In particular,
+the local question-reduction argument for \eqref{anchors:qr}
+uses the input length and time bounds at $2^i$ only. The
+polynomial-time bounds on the compiled machines themselves are
+available before invoking the input budget, as specified above.
+
+Take the game before the repetition step,
+\[
+                               G_x=H_{i_0}.
+\]
+If $M_x$ halts, start at $2^{i_0}$ and iterate $j\mapsto 2^j$ until
+above the halting time.  At the last index the always accepting game
+has a trivial perfect ZPC strategy.  Going backwards, either $V_j$ is
+already always accepting, or the strategy at $V_{2^j}$ gives one at
+$V'_j=V_j$.  This proves perfection with the required structure at
+$V_{2^{i_0}}$.  Apply just the first two reductions there to obtain
+the positive conclusion at $G_x$, even for early halting.
+
+If $M_x$ never halts, $V_i=V'_i$ for every $i$.  Iterating
+\eqref{source:recurrence} from $i_0$ forces $E(V'_{i_0},1/2)=+\infty$,
+since the explicit lower bound tends to infinity along the tower.
+This excludes attainment of the threshold and allows the supremum
+to equal it \cite[Remark 9.22(1)]{Blueprint}.
+Let $\delta$ be the largest conditional edge loss of a tracial PVM
+strategy for $G_x$ in dimension $d$.  Use the same PVM on both copies
+of each old question in $\mathcal D(G_x)$, with empty answers on
+anchors.  The bits selecting copies are independent of the content
+seed.  Conditional on each pair of old type codes that activates
+both copies, the loss averaged over that seed is thus at most
+$\delta$.  On loops the additional test passes since different
+outcomes of the same PVM have zero joint trace.  All pairs involving
+anchors pass.  The product strategy
+in dimension $d^{K(i_0)}$ has loss at most $K(i_0)\delta$ by the
+union bound.  It follows that $\delta>1/(2K(i_0))$, as required with
+$p(n+1)=2K(i_0)$.  This step uses no lower bound on a single seed's
+probability.
+
+Finally, the sampling rule and the access to the maps are those of
+\cite[Definitions 4.13--4.14, 4.38 and 4.44--4.45]{BCV}.  The
+\textsf{Marginal} routine at level three returns the entire output
+$y=s_t(z)$, whose bit length is therefore polynomially bounded.
+For \textsf{Register} and \textsf{Evaluate} use $y$ as the parameter
+selecting the branch.  Its restrictions to the earlier output sets
+give exactly the choices made on $z$.  Evaluating at each coordinate
+vector of the selected register returns the columns of $L_j$.  This
+uses polynomially many calls.  The decoded answer lengths are unary
+\cite[Remark 2.42]{BCV}, so the time bounds also control the answer
+bits and the input length of the canonical decider.
+
+Choose common positive polynomial lengths $r,a$ over the input length.
+Adjoin extra seed coordinates to the first level with zero output,
+and ignore any extra answer bits.  One extends strategies by zero
+padding and recovers the short answers by summing the corresponding
+projections.  The extra seed bits do not affect the original uniform
+law.  On a loop the two slots can be fed the same answer when computing
+a tracial PVM score.  All stated algorithms, including construction of
+the descriptions from $x$, can be unrolled for their polynomial time
+bounds into Boolean circuits by writing successive configurations,
+freezing halted computations.  The wire lists can thus be printed
+from $1^n$ alone.  For $W_u$ use the same construction on $ux$,
+fixing its first $h$ input bits.  The length bounds and the loss
+polynomial are consequently independent of their values.
+\end{proof}
+

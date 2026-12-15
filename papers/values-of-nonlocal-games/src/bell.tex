@@ -1,0 +1,494 @@
+\section{From weighted relations to binary Bell scores}\label{bell:section}
+
+A rational Bell score is a rational linear combination of joint
+probabilities, marginal probabilities and a constant. For a correlation
+\(p\) on a common list of binary questions, write
+\[
+ d_x(p)=\Pr_p[a\ne b\mid x,x],\qquad d(p)=\sum_x d_x(p).
+\]
+The sum is unnormalized. We will control the possible gain in score by
+this sum, including on strategies with unequal local dimensions.
+
+\begin{theorem}\label{thm:bell}
+Fix a \ce{} language \(W\subseteq\{0,1\}^*\). There is a polynomial \(p_W\) with the
+following property. Let \(u\) have length \(h\) and suppose that for
+some \(\beta_u\in[0,1]\),
+\[
+ \{x:ux\in W\}=\{x:\bin(x)=0\ \text{or}\ \bin(x)<\beta_u\}.
+\]
+There is a rational Bell score \(L_u\) with binary answers on at most
+\(p_W(h+1)\) common questions. A positive integer at most \(p_W(h+1)\)
+clears its denominators, with the sum of the absolute values of the
+resulting integer coefficients at most \(p_W(h+1)\). Every finite tensor
+strategy satisfies
+\[
+ L_u(p)\le \beta_u+p_W(h+1)d(p).
+\]
+There are tracial projective strategies with \(d(p)=0\) and scores
+tending to \(\beta_u\).
+\end{theorem}
+
+We first reduce the weighted matrix problem to affine equations and
+vanishing products of two outcome projections. This step keeps the
+error quadratic even for a signed reward. We then implement the two
+types of residual by cross terms between the players.
+
+\subsection{The weighted projection problem}
+
+Consider a list of square contraction variables \(\mathcal G\), rational
+star-polynomial relations \(G=0\) for \(G\in\mathcal P\), and a reward
+\(Y=\sum_\nu c_\nu Y_\nu\) on distinct designated variables required to be
+actual projections, with rational coefficients \(c_\nu\).
+Include the adjoint relations and explicit
+self-adjointness and idempotence equations for each \(Y_\nu\). The latter
+equations add zero error on the stipulated assignments. For a positive
+weight \(T\) with \(\norm{T}_2\le1\), put
+\[
+ \epsilon^2=\sum_{G\in\mathcal P}u_T(G)^2+
+             \sum_{U\in\mathcal G}\norm{[T,U]}_2^2 .
+\]
+Assume that for some \(\beta\in[0,1]\) and \(C\ge0\) every such
+assignment satisfies
+\begin{equation}\label{bell:input}
+ q_T(Y)\le\beta\Tr(T^2)+C\epsilon^2,
+\end{equation}
+and that there are tracial assignments with \(\epsilon\to0\) and
+\(q_T(Y)\to\beta\).
+
+Write \(\abs{G}_1\) for the sum of the absolute values of the coefficients
+in the monomial expansion, counting the constant term. Use the same
+notation for affine forms. Take a degree bound \(e\ge2\), and let
+\(\Delta\) be a common positive integer denominator for the relations
+and reward. Choose \(H\ge2\) bounding
+\[
+ C+\Delta+\abs{\mathcal G}+\abs{\mathcal P}
+   +\sum_{G\in\mathcal P}\abs{G}_1+\sum_\nu(1+\abs{c_\nu}).
+\]
+Polynomial bounds in \(H\) below may depend on \(e\).
+
+\begin{lemma}\label{lem:support}
+Under these assumptions there are a finite set \(\mathcal X\) of binary
+questions, a rational reward \(R=\sum_x r_x P_x\), a list \(\mathcal F\)
+of rational affine forms in the yes projections \(P_x\), and a list
+\(\mathcal S\) of ordered pairs of outcomes. Put
+\(P_{x,1}=P_x,\ P_{x,0}=I-P_x\), and write \(P_i=P_{x,a}\) when the
+event \(i\) is \((x,a)\). For any family of actual projections and any
+positive \(T\) with \(\norm{T}_2\le1\), define
+\begin{equation}\label{bell:t}
+ t^2=\sum_{x\in\mathcal X}\norm{[T,P_x]}_2^2
+     +\sum_{F\in\mathcal F}u_T(F)^2
+     +\sum_{(i,j)\in\mathcal S}u_T(P_iP_j)^2 .
+\end{equation}
+For some positive integer \(K\) one has
+\begin{equation}\label{bell:projection-bound}
+ q_T(R)\le \beta\Tr(T^2)+K t^2 .
+\end{equation}
+There are tracial assignments with \(t\to0\) and \(q_T(R)\to\beta\).
+The numbers of questions and tests, \(K\), \(\sum_x\abs{r_x}\), and
+\(\sum_F\abs{F}_1\) are polynomially bounded in \(H\). All coefficients
+of the forms and reward have common denominator \(2^e\Delta\).
+\end{lemma}
+
+\begin{proof}
+\emph{Words and their labels.}
+Replace each contraction by the average of two unitary letters, and
+its adjoint by the average of their formal inverses. Every square
+contraction \(U\) admits this representation. Write \(U=W_0|U|\)
+with \(W_0\) unitary, extending the polar isometry on the kernel.
+The two unitaries
+\[
+ W_0\bigl(|U|\pm\ii\sqrt{I-|U|^2}\bigr)
+\]
+have average \(U\). Expand each relation into a sum \(\sum_w g_{G,w}w\).
+Use labels for the empty word \(\varnothing\), all letters and their
+formal inverses, and all prefixes of the resulting words. Write a
+product list containing
+\begin{itemize}
+\item \(\varnothing w=w\) and \(w\varnothing=w\) for every label,
+      including the empty label,
+\item \(z z^{-1}=\varnothing\) for each original unitary letter \(z\),
+\item \(v z=w\) for each prefix of length at least two, where \(z\)
+      is its last signed letter and \(v\) its preceding prefix.
+\end{itemize}
+Each monomial produces at most \(2^e\) words, and
+\(\sum_w\abs{g_{G,w}}\le\abs{G}_1\). The number of nonzero monomials
+is at most \(\Delta\sum_G\abs{G}_1\), so both lists have polynomial
+length. All \(g_{G,w}\) have denominator dividing \(2^e\Delta\).
+
+\emph{Questions and tests.}
+We describe triples of projections which will serve as ternary
+measurements. Each triple consists of the yes outcomes of three
+separate binary questions. For a triple \(C_1,C_2,C_3\), include
+\(\sum_i C_i-I\) in \(\mathcal F\) and all ordered products \(C_iC_j\)
+for \(i\ne j\) in the tests indexed by \(\mathcal S\). Below, a linear
+equality means that its difference belongs to \(\mathcal F\).
+
+Use one coordinate triple \(A_1,A_2,A_3\). Make three copies of the
+following construction, cyclically permuting the coordinates so that
+each is first once. Only the coordinate questions are shared.
+We describe one copy in its own order.
+
+For every label \(w\) and \(1\le i<j\le3\), use two triples with
+outcome names \(+, -, 0\). Denote their differences by
+\(X=X_{ij}(w)=P_+-P_-\) and \(X'=P'_+-P'_-\).
+Impose
+\begin{equation}\label{bell:swaps}
+ P_++P_-=A_i+A_j,\qquad
+ P'_++P'_-=A_i+A_j,\qquad
+ 5X'=3X+4(A_i-A_j).
+\end{equation}
+For every listed product \(v w=z\) use a fresh binary yes projection
+\(P\) and impose
+\begin{equation}\label{bell:product}
+ 3P=I+X_{12}(v)+X_{23}(w)+X_{13}(z).
+\end{equation}
+For each polynomial impose
+\begin{equation}\label{bell:linear}
+ \sum_w g_{G,w}X_{12}(w)=0 .
+\end{equation}
+
+For the variable \(Y_\nu\), let \(\overline X_\nu\) be the average of
+the two matrices \(X_{12}(w)\) for its unsigned letters. Introduce three new
+binary yes projections \(Q_{\nu,1},Q_{\nu,2},P'_\nu\). Require
+\begin{equation}\label{bell:readout}
+ Q_{\nu,i}(I-A_i)=0\quad(i=1,2),\qquad
+ 2P'_\nu=Q_{\nu,1}+Q_{\nu,2}+\overline X_\nu .
+\end{equation}
+Each product here is an ordered support test in \(\mathcal S\). The
+second event is the no outcome of the binary question for \(A_i\).
+In particular it is available before the triple has been repaired.
+Use the reward
+\[
+ R=\sum_{\text{cyclic orders}}\sum_\nu c_\nu Q_{\nu,1}.
+\]
+Every test except \eqref{bell:linear} has bounded size and coefficients.
+The latter forms have coefficient sums bounded by \(2\abs{G}_1\).
+The counts and coefficient bounds in the lemma, apart from \(K\),
+follow from the word counts.
+
+\emph{Repair and choice of weights.}
+We give the estimates for an arbitrary assignment in \eqref{bell:t}.
+In estimates at scale \(t\), the implicit constants will be independent
+of \(H\), with dependence on \(e\) allowed. We show separately where
+the coefficient sums of the longer forms enter. Each binary projection
+commutes with the weight up to Hilbert--Schmidt error at most \(t\).
+For each triple keep \(C_1\), compress \(C_2\) to \(I-C_1\), and round
+the compression to an actual projection there. Indeed
+\[
+ C_2-(I-C_1)C_2(I-C_1)
+   =C_1 C_2+C_2 C_1-C_1 C_2 C_1
+\]
+has weighted norm \(O(t)\) by the two overlap tests and the weighted
+product estimate. Thus the compression is self-adjoint and idempotent
+up to weighted error \(O(t)\). The spectral cutoff at \(1/2\) changes
+it by \(O(t)\) in weighted norm, and changes its commutator by at most
+twice this amount by self-adjointness. Take the remaining complement
+as the third projection. The sum test bounds its change by \(O(t)\).
+The repaired triple is a PVM, with each member agreeing at scale \(t\)
+with its original projection.
+
+Use the repaired triples in the rest of the decoding argument.
+An affine residual \(F\) now has weighted norm at most
+\(O((1+\abs{F}_1)t)\), by the triangle inequality. A support residual
+in \eqref{bell:readout} has weighted norm \(O(t)\). All three copies
+use the same repaired coordinate PVM. Set
+\[
+ T_i=A_i T A_i\big|_{\ran A_i},\qquad
+ T^\circ=\diag(T_1,T_2,T_3).
+\]
+The off-diagonal blocks give
+\begin{equation}\label{bell:pinching}
+ \norm{T-T^\circ}_2^2=\tfrac12\sum_i\norm{[T,A_i]}_2^2=O(t^2),
+ \qquad \sum_i\Tr(T_i^2)\le\Tr(T^2).
+\end{equation}
+For a matrix \(M\), replacing \(T\) by \(T^\circ\) changes the
+weighted norm by at most \(\norm{M}\norm{T-T^\circ}_2\) and the
+commutator norm by at most twice that quantity. Consequently the
+preceding estimates still hold for \(T^\circ\). Because each \(A_i\)
+commutes with this weight, a block inherits its weighted estimate,
+using the input weight on the right and both block weights for its
+commutator. Until the comparison of rewards we use these block
+weights in \(\simeq_t\).
+
+\emph{Recovering products on the first coordinate.}
+For \eqref{bell:swaps} put \(A=A_i+A_j\) and \(D=A_i-A_j\).
+The two differences satisfy \(X^2\simeq_t A\) and
+\((X')^2\simeq_t A\). Since \(X^3=X\) exactly,
+\(X(I-A)=X(X^2-A)\simeq_t0\), and taking the adjoint gives
+\((I-A)X\simeq_t0\). Squaring the last relation of
+\eqref{bell:swaps} gives
+\[
+ 25A\simeq_t 9A+16A+12(XD+DX).
+\]
+The \((i,i)\) and \((j,j)\) blocks of \(XD+DX\) are \(2X_{ii}\) and
+\(-2X_{jj}\). Thus \(X\) agrees at scale \(t\) with the matrix having
+just its \((i,j)\) block \(M_{ij}(w)\) and the adjoint block at \((j,i)\).
+This block is a contraction. Squaring the approximation yields
+\begin{equation}\label{bell:gram}
+ M_{ij}(w)M_{ij}(w)^*\simeq_t I_i,\qquad
+ M_{ij}(w)^*M_{ij}(w)\simeq_t I_j ,
+\end{equation}
+where \(I_i\) is the identity on the \(i\)-th coordinate space.
+These weighted statements allow different dimensions for those spaces.
+
+Write \(D_0\) for the right hand side of \eqref{bell:product}.
+From \(D_0\simeq_t3P\) we have \(D_0^2-3D_0\simeq_t0\).
+In block \((1,3)\) the two identity cross terms in the square contribute
+two copies of \(M_{13}(z)\), and the subtraction removes three.
+The only other surviving product goes through coordinate 2. We obtain
+\begin{equation}\label{bell:corner}
+ M_{12}(v)M_{23}(w)\simeq_t M_{13}(z).
+\end{equation}
+Let \(C_0=M_{12}(\varnothing)\) and \(D_1=M_{23}(\varnothing)\).
+The two products by the empty word give, for every \(w\),
+\[
+ M_{12}(w)D_1\simeq_t M_{13}(w)\simeq_t C_0 M_{23}(w).
+\]
+Multiply by \(C_0^*\) on the left and \(D_1^*\) on the right and use
+\eqref{bell:gram} to get
+\(C_0^*M_{12}(w)\simeq_t M_{23}(w)D_1^*\).
+Define the contraction \(Z(w)=M_{12}(w)C_0^*\) on the first
+coordinate space. Equation \eqref{bell:gram} gives
+\(Z(\varnothing)\simeq_t I_1\) and both Gram matrices of \(Z(w)\)
+agree with \(I_1\) at scale \(t\). For each listed product we have
+\begin{align*}
+ Z(v)Z(w)
+  &=M_{12}(v)C_0^*M_{12}(w)C_0^*\\
+  &\simeq_t M_{12}(v)M_{23}(w)D_1^*C_0^*\\
+  &\simeq_t M_{13}(z)D_1^*C_0^*
+   \simeq_t Z(z).
+\end{align*}
+For \(v\) an unsigned letter the inverse product therefore gives
+\(Z(v^{-1})\simeq_t Z(v)^*\), by left multiplication by \(Z(v)^*\).
+All factors here have the required individual commutator estimates
+by block compression and the product rule.
+
+Decode each original generator by the average of the two contractions
+\(Z(w)\) for its unsigned letters.
+It is an actual contraction with commutator \(O(t)\) against \(T_1\).
+At most \(e\) successive uses of the prefix products identify any
+word label with the corresponding product of the decoded letters and
+their adjoints, with error \(O_e(t)\). For a relation \(G\), take
+the \((1,2)\) block of \eqref{bell:linear} and multiply it by \(C_0^*\)
+on the right. The resulting weighted error is
+\(O((1+\abs{G}_1)t)\). Indeed the block has norm at most
+\(\sum_w\abs{g_{G,w}}\), so moving the weight past \(C_0^*\) costs at
+most \(O(\abs{G}_1t)\). Replacing each label by its product now gives
+\begin{equation}\label{bell:decode}
+ u_{T_1}\bigl(G(\text{decoded generators})\bigr)
+    \le C_e(1+\abs{G}_1)t
+\end{equation}
+for a constant \(C_e\) depending only on \(e\). In particular the
+designated self-adjointness and idempotence equations have error
+\(O_e(t)\) individually.
+
+\emph{Recovering the actual projections.}
+Fix \(\nu\) and abbreviate \(Q_i=Q_{\nu,i}\). The support estimates
+give \(Q_i(I-A_i)\simeq_t0\). The adjoint estimate follows since
+the commutator of the product with \(T^\circ\) has norm \(O(t)\).
+Thus \(Q_i\simeq_t A_i Q_i A_i\). This self-adjoint compression is
+almost idempotent, so the spectral cutoff gives a projection
+\(Q_i^\circ\le A_i\) with \(Q_i^\circ\simeq_t Q_i\).
+These agreements also hold for the original weight \(T\) by
+\eqref{bell:pinching}.
+
+Let \(M_\nu\) be the \((1,2)\) block of \(\overline X_\nu\).
+Replace \(Q_i\) by \(Q_i^\circ\) and keep just the two off-diagonal
+blocks of \(\overline X_\nu\) on the right of \eqref{bell:readout}.
+The resulting matrix \(D_2\) satisfies \(D_2\simeq_t2P'_\nu\).
+Its first diagonal block in \(D_2^2-2D_2\) gives
+\[
+ M_\nu M_\nu^*-Q_1^\circ\simeq_t0.
+\]
+The decoded variable is \(\overline Y_\nu=M_\nu C_0^*\).
+By \eqref{bell:gram}, followed by the explicit projection equations
+in \eqref{bell:decode},
+\[
+ M_\nu M_\nu^*\simeq_t \overline Y_\nu\overline Y_\nu^*
+                   \simeq_t \overline Y_\nu .
+\]
+Replace each \(\overline Y_\nu\) by its actual \(Q_{\nu,1}^\circ\).
+In a monomial this replaces at most \(e\) factors, all contractions
+with commutator \(O_e(t)\). Telescoping the replacements and moving
+the weight across each remaining suffix preserves
+\eqref{bell:decode} with an enlarged \(C_e\).
+
+Put
+\[
+ S=\abs{\mathcal G}+\sum_{G\in\mathcal P}(1+\abs{G}_1)^2 .
+\]
+The sum of all decoded squared errors, including the commutators, is
+at most \(C'_e S t^2\). Applying \eqref{bell:input} on the first
+coordinate space gives
+\begin{equation}\label{bell:one-coordinate}
+ \sum_\nu c_\nu q_{T_1}(Q_{\nu,1}^\circ)
+ \le\beta\Tr(T_1^2)+C C'_e S t^2.
+\end{equation}
+If that space is zero dimensional, the inequality holds directly
+with zero left hand side.
+
+\emph{Returning to the original weight.}
+Lemma~\ref{lem:projection} applied with \(T\) gives
+\(\abs{q_T(Q_1)-q_T(Q_1^\circ)}=O(t^2)\) because both are actual
+projections with the individual commutator bounds. The exact support
+of \(Q_1^\circ\) gives a second quadratic estimate,
+\[
+ q_T(Q_1^\circ)
+ =q_{T_1}(Q_1^\circ)+\norm{Q_1^\circ T(I-A_1)}_2^2
+ =q_{T_1}(Q_1^\circ)+O(t^2).
+\]
+Here the off-diagonal term is bounded by \(\norm{T-T^\circ}_2^2\).
+Taking absolute values of these two errors permits the signed
+coefficients \(c_\nu\). Add \eqref{bell:one-coordinate} over the
+three orders. Each coordinate occurs first once, and
+\(\beta\sum_i\Tr(T_i^2)\le\beta\Tr(T^2)\) by \eqref{bell:pinching}
+and \(\beta\ge0\). Thus \eqref{bell:projection-bound} holds with a
+positive integer \(K\) bounded by
+\[
+ 1+C''_e\left(C S+\sum_\nu\abs{c_\nu}\right).
+\]
+In particular \(K\) has polynomial growth in \(H\). Given an integer
+bound on \(C\), one can choose \(K\) effectively. The local comparison
+constants are obtained by addition and multiplication of norm bounds
+along the displayed substitutions, using the factor two for spectral
+rounding and at most \(e\) steps for each word.
+
+\emph{Tracial assignments.}
+For an input assignment in dimension \(n\) take the direct sum of
+three copies of its space and normalized trace in dimension \(3n\).
+Use the three coordinate projections, and in each cyclic order use
+the unitary decompositions above and their actual word products.
+Set \(X_{ij}(w)\) equal to the matrix with the unitary for \(w\) in
+block \((i,j)\), its adjoint in block \((j,i)\), and zeros elsewhere.
+Its positive and negative spectral projections and its kernel give
+the first triple. It anticommutes with \(A_i-A_j\), so
+\((3X_{ij}(w)+4(A_i-A_j))/5\) squares to \(A_i+A_j\) and gives the
+second triple by the same spectral decomposition.
+
+When \(v,w\) have unitaries \(U,V\), the right hand side of
+\eqref{bell:product} is \(B^*B\) for the block row \(B=(I,U,UV)\).
+Since \(BB^*=3I\), division by three gives a projection. In
+\eqref{bell:readout} use the actual \(Y_\nu\) on each indicated
+coordinate for \(Q_{\nu,i}\). The right hand side of the linear
+equation divided by two is supported on coordinates 1 and 2, with
+each of its four blocks there equal to \(Y_\nu/2\). It is a projection.
+Use the members of each honest triple as the three binary yes
+projections. All overlap and support tests vanish.
+
+The only possibly nonzero residuals are \eqref{bell:linear}. For each
+order their \((1,2)\) and \((2,1)\) blocks are the original \(G\) and its adjoint,
+so each squared normalized norm is \(\tfrac23\normt{G}^2\) with the
+right hand norm in dimension \(n\). The contributions to the reward
+from the three orders sum to the original normalized trace of \(Y\).
+Taking the assumed sequence of assignments proves the claim.
+\end{proof}
+
+\subsection{Cross terms for arbitrary tensor strategies}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bell}]
+We first give the Bell score for any instance of Lemma~\ref{lem:support}.
+A finite tensor strategy can be purified by enlarging one local space.
+Each party can dilate all binary POVMs to PVMs with a common inclusion.
+Indeed for a yes effect \(E\) the map
+\(\xi\mapsto(\sqrt E\,\xi,\sqrt{I-E}\,\xi)\) is an isometry.
+Extend it from the first summand of the doubled space to a unitary
+and conjugate the two coordinate projections back by that unitary.
+The inclusion of the first summand is the same for all questions.
+Apply this construction separately on both sides, then pad to equal
+dimensions by adjoining zero state coefficients and extending the
+PVMs arbitrarily on the unused spaces. These operations preserve
+all pair probabilities.
+
+In Schmidt bases let \(T\) be the diagonal nonnegative matrix of
+Schmidt coefficients, with \(\Tr(T^2)=1\). Write \(A_{x,a}\) for
+Alice's projections and \(B_{x,a}\) for the transposes of Bob's
+projections in these bases. With \(i=(x,a)\) and \(j=(y,b)\) we have
+\begin{equation}\label{bell:probabilities}
+ p(a,b\mid x,y)=\Tr(A_i T B_j T)=\norm{A_i T B_j}_2^2,\qquad
+ d_x(p)=\norm{A_i T-TB_i}_2^2 .
+\end{equation}
+For the second identity, expand the square as the two marginals
+minus twice the probability of the matched pair \(a,a\). With binary
+answers this counts precisely the two disagreements, for either
+choice of \(a\).
+
+For clarity, in an entry with Schmidt coefficients \(s,t_0\) and
+projection entries \(v,w\), the squared moduli of the defect and its
+adjoint sum to
+\[
+ \abs{t_0v-sw}^2+\abs{sv-t_0w}^2
+ =(s-t_0)^2(\abs{v}^2+\abs{w}^2)+2st_0\abs{v-w}^2.
+\]
+Summing over entries proves
+\begin{equation}\label{bell:commutators}
+ \norm{[T,A_i]}_2^2+\norm{[T,B_i]}_2^2\le2d_x(p).
+\end{equation}
+
+Let \(F_A,F_B\) be the evaluations of an affine test on the respective
+yes projections. Use the real Bell term
+\[
+ Z_F=\Tr(F_A T F_B T).
+\]
+Expanding the affine expressions gives joint probabilities, marginals
+and a constant by \eqref{bell:probabilities}. The constant coefficient
+of \(F\) cancels in \(F_A T-TF_B\). Thus
+\(\norm{F_A T-TF_B}_2\le\abs{F}_1\sqrt{d(p)}\), and polarization gives
+\begin{align}
+ u_T(F_A)^2
+ &\le \norm{F_A T}_2^2+\norm{T F_B}_2^2 \notag\\
+ &=2Z_F+\norm{F_A T-TF_B}_2^2
+ \le2Z_F+\abs{F}_1^2d(p).
+ \label{bell:affine-penalty}
+\end{align}
+For \((i,j)\in\mathcal S\), use the single event probability
+\(Z_{ij}=p(a,b\mid x,y)\). Its relation to Alice's ordered product is
+\[
+ A_i A_j T=A_i T B_j+A_i(A_j T-T B_j),\qquad
+ u_T(A_i A_j)^2\le2Z_{ij}+2d_y(p).
+\]
+This includes the support event in \eqref{bell:readout}, where Bob
+reports no to the indicated coordinate question. In particular the
+tested joint event is specified without reference to a repaired
+projection on Alice's space.
+
+Apply \eqref{bell:t} to Alice's original binary family. Set
+\[
+ Z=\sum_{F\in\mathcal F} Z_F+\sum_{(i,j)\in\mathcal S} Z_{ij},
+ \qquad
+ C_1=2+\sum_{F\in\mathcal F}\abs{F}_1^2+2\abs{\mathcal S}.
+\]
+Equations \eqref{bell:commutators} and \eqref{bell:affine-penalty}
+and the event bounds give \(t^2\le2Z+C_1d(p)\), even when some
+individual \(Z_F\) are negative. Take the score
+\begin{equation}\label{bell:score}
+ L(p)=\sum_x r_x\Pr_p[a=1\mid x]-2K Z .
+\end{equation}
+The marginal term is \(q_T(R_A)\). By
+\eqref{bell:projection-bound},
+\[
+ L(p)\le\beta+K C_1 d(p).
+\]
+For the tracial sequence from Lemma~\ref{lem:support} use Alice's
+binary projections, their transposes on Bob's side and a maximally
+entangled state. Then \(d(p)=0\), all commutators with the weight
+vanish, and \(Z_F=u_T(F_A)^2,\ Z_{ij}=u_T(A_i A_j)^2\).
+Thus \(Z=t^2\to0\) and \(L(p)\to\beta\).
+
+Finally the coefficient sum of \(Z_F\) is at most \(\abs{F}_1^2\)
+by expansion, and each event term has coefficient one. The score
+has denominator dividing \((2^e\Delta)^2\) and absolute coefficient
+sum at most
+\[
+ \sum_x\abs{r_x}
+  +2K\left(\sum_{F\in\mathcal F}\abs{F}_1^2+\abs{\mathcal S}\right).
+\]
+After clearing denominators this is still polynomially bounded in
+\(H\), as are \(K C_1\) and the number of questions. Apply
+Theorem~\ref{thm:weighted} to the section at \(u\) with
+\(\beta=\beta_u\). Its degree and common denominator are bounded
+independently of \(h\), and \(H\) can be bounded by a polynomial in
+\(h+1\) depending only on \(W\). Composing the polynomial bounds and
+taking one majorant gives \(p_W\). No estimate uses a rate of convergence
+for the tracial assignments or for rational approximations to
+\(\beta_u\).
+\end{proof}

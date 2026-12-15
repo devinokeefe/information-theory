@@ -1,0 +1,170 @@
+\begin{abstract}
+The finite-dimensional entangled values of finite nonlocal games
+with rational data are exactly the lower semicomputable reals in
+the unit interval. Every such value occurs with two players, binary
+answers, independent uniform questions and a symmetric Boolean
+winning rule. At every positive target one may require that equal
+questions test equality of answers. Maximally entangled projective
+strategies approach the value. The construction combines a
+halting verifier with a weighted matrix inequality that bounds
+the possible gain from violating the relations by a constant
+times their squared error. The realization is existential.
+For each fixed additive error, explicitly listed free games with
+bounded answer alphabets admit a polynomial-time approximation
+algorithm, which rules out a uniform exact compiler from indices for
+lower approximations. We also obtain dimension bounds and an exact
+spectrum for minimal tensor norms of rational positive contractions
+over two full free-group algebras.
+\end{abstract}
+\maketitle
+\noindent{\small This work was produced in an AI research session.
+The proofs and accompanying programs have not undergone journal
+peer review or formal proof verification.}
+
+\section{Which numbers occur as game values?}
+
+A referee sends questions $x,y$ to two separated players and uses
+their answers $a,b$ to decide whether they win. For a finite game
+$G$ let $\mu(x,y)$ be the question law and $V(a,b\mid x,y)$ the
+conditional probability of acceptance. Its entangled value is
+\[
+ \omega^*(G)=\sup_p
+      \sum_{x,y,a,b}\mu(x,y)V(a,b\mid x,y)p(a,b\mid x,y),
+ \quad
+ p(a,b\mid x,y)=\Tr\big(\rho(A_{x,a}\otimes B_{y,b})\big).
+\]
+The supremum ranges over arbitrary finite local dimensions, shared
+density operators and local positive operator valued measures
+(POVMs). At each question these are positive operators summing to
+the identity. A projection valued measure (PVM) consists of
+orthogonal projections summing to the identity. We take complex
+Hilbert spaces. Unless explicitly indicated, the game data
+$\mu,V$ are rational. A game is free if the questions are independent.
+
+Call a real \emph{left-c.e.}, or lower semicomputable, if it is
+the limit of a computable nondecreasing sequence of rationals.
+The lower inclusion test $q<\omega^*(G)$ for rational $q$ can
+always be run by searching finite strategies. The issue is the
+converse. Given a sequence converging from below, can its limit
+be the value of a single finite game?
+
+\begin{theorem}\label{thm:values}
+The set of entangled values of finite games with rational data is
+exactly the set of left-c.e.\ reals in $[0,1]$. Every such value
+is realized by a game with a common finite question set, independent
+uniform questions, answers in $\{0,1\}$ and a Boolean rule satisfying
+\[
+             V(a,b\mid x,y)=V(b,a\mid y,x).
+\]
+For every positive value one can also impose
+$V(a,b\mid x,x)=\Id_{\{a=b\}}$. In each case finite-dimensional
+tracial projective strategies suffice to approach the value.
+\end{theorem}
+
+Here a tracial strategy with a common question and answer set uses
+projections $P_{x,a}$ on one space of dimension $d$, a PVM for each
+$x$, and gives
+$p(a,b\mid x,y)=\tr(P_{x,a}P_{y,b})$, with $\tr=\Tr/d$.
+It is implemented on a maximally entangled vector by using the
+projections on one side and their transposes on the other.
+The requirement on the winning rule for identical questions is
+distinct from a restriction to strategies agreeing on those
+questions. The upper bound in the theorem allows all strategies.
+
+In particular there is a single such game of value of Turing
+degree $0'$. The same applies to any computably enumerable degree
+(Proposition~\ref{consequences:degree}). For the noncomputable
+values in this construction even a normal state on an
+infinite-dimensional spatial tensor product cannot attain the
+supremum (Proposition~\ref{consequences:spatial}).
+
+\subsection{Why a gap for each instance does not suffice}
+The halting reductions in $\mathrm{MIP}^*=\mathrm{RE}$
+\cite[Theorem~12.6]{MIP} and in Bowen, Chapman and Vidick
+\cite[Theorem~2.31]{BCV} separate two ranges of scores as the input
+game varies. Mousavi, Nezhadi and Yuen \cite[Theorems~6.2 and~6.9]{MNY}
+encode a sequence in the question of whether the value equals one.
+Theorem~\ref{thm:values} asks for an entire real number in the
+score itself. In particular both the game and the coefficients of
+its objective must stay fixed as we inspect longer prefixes.
+
+An important precedent is the projection mass in Douglas and
+Mghirbi \cite[Sec.~15 and Appendix~D]{Price}. There a constrained
+tracial quantity can carry a noncomputable real while the associated
+game has value one. The distinction matters even if an error in the
+constraints tending to zero implies an excess reward tending to zero.
+A fixed finite penalty cannot in general pay for an excess of order
+$\sqrt\delta$ from a test whose loss is $\delta$. Here we obtain an
+upper bound \emph{linear} in that loss. The geometric summation of
+transport errors in Mehta, Slofstra and Zhao
+\cite[Propositions~5.3--5.4 and~6.3--6.4]{MSZ} is a precedent for
+this kind of estimate. Further close precedents include the graph
+projections and graded registers of Douglas and Mghirbi
+\cite[Secs.~4 and~10]{Trace}.
+
+The alphabet restrictions also interact. Cleve, Culf and Taller
+\cite[Theorems~4.2--4.3]{CCT} obtain hardness for binary-answer
+games. Natarajan and Zhang \cite{NZ} obtain free-game protocols with
+growing answers. The simultaneous restrictions in
+Theorem~\ref{thm:values} force a different dependence on the
+accuracy. For each fixed positive rational error there exists a
+polynomial-time approximation algorithm on explicitly given free
+games with a fixed answer bound
+(Theorem~\ref{consequences:fixed}). Those algorithms cannot be
+chosen effectively across errors. In particular on any nontrivial
+interval inside $(0,1)$ there is no effective map from arbitrary
+indices for lower approximations to exact realizations in this
+class (Corollary~\ref{consequences:effective}).
+
+\subsection{Proof and external inputs}
+We describe the stages so the interfaces can be checked separately.
+\begin{enumerate}
+\item Section~\ref{source:sec} uses the compression theorems of
+Bowen, Chapman and Vidick \cite{BCV} to obtain an intermediate
+verifier with nine question types. We use their internal construction,
+including the polynomial bounds on its algorithms, in addition
+to its halting dichotomy. Appendix~\ref{anchors:sec} supplies a
+repetition argument using Bavarian, Vidick and Yuen \cite{BVY}.
+It deals with a dependence of the type labels already flagged
+in \cite[Remark~3.80]{Blueprint}. These compression and repetition
+theorems are external inputs.
+\item Section~\ref{succinct:sec} tests a length-$n$ verifier by a
+polynomial list of tracial equations. The equations can inspect
+a large question set without explicitly printing a separate
+measurement for every question. Sections~\ref{sec:weighted}--%
+\ref{payload:section} implement tests for all putative prefixes by
+a single finite system of matrix relations. A prefix forbidden by
+the language incurs a mass bound at its own grade.
+\item Section~\ref{sec:readout} reads a real from these tests.
+The upper estimate works with arbitrary positive matrix weights,
+as needed for nonmaximally entangled strategies. On the true
+prefix it moves a centered quantity to the next grade. An
+incorrect digit that is too small leaves slack. A digit that
+is too large would certify a forbidden prefix. The choice of base
+makes the accumulated cost finite.
+\item Sections~\ref{bell:section} and~\ref{sec:exact} convert the
+relations into a Bell score and then a Boolean rule. For binary
+projection encodings see Russell \cite[Propositions~3.3--3.4]{Russell}
+and Chen and Zhao \cite[Theorem~4.2]{CZ}. Ara\'ujo, Hirsch and
+Quintino \cite[Appendix~B, Theorem~3]{AHQ} convert binary Bell
+functionals into deterministic games with coefficient-dependent
+question weights. Here shifted copies of questions implement the
+integer coefficients under the uniform product law. The loss from
+disagreement on copies pays for any gain from the shifts.
+\item The intermediate values have the form $r+\sigma\beta$
+with a rational slope whose reciprocal grows at most polynomially
+in a section length. This permits an existential choice of one
+finite dyadic prefix, followed by exact calibration. The analogous
+prefix and calibration method, and a related obstruction to effective
+selection, occur for probabilistic finite automata in Douglas and
+Mghirbi \cite[Sec.~12 and Lemma~14.1]{PFA}.
+\end{enumerate}
+The proof of Theorem~\ref{thm:values} finishes in Section~\ref{sec:exact}.
+Sections~\ref{consequences:dimensions}--\ref{consequences:operators}
+treat consequences. A single game can require dimensions eventually
+larger than every computable function of the requested precision
+in bits. The worst case over the class eventually exceeds the
+requirement of every individual game, with quantitative bounds in
+Theorem~\ref{consequences:family}. The minimal tensor norm result
+in Theorem~\ref{consequences:norm} concerns the full free-group
+algebras on the two sides and their spatial tensor product.
