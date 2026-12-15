@@ -1,0 +1,160 @@
+\begin{abstract}
+A single excitation is shared between two systems, with a fixed
+splitting ratio, an arbitrary mixed state of its internal label
+and a probability of losing it to the vacuum. We compute the squashed
+entanglement exactly. The value is independent of the spectrum of
+the label. In the interior of the parameter range the least
+conditioning dimension attaining the infimum is
+$\lceil 2\sqrt d\rceil$, where $d$ is the rank of that spectrum.
+We characterize all attaining extensions and give a strict correction
+for coherence with the vacuum. As a consequence, the balanced
+environment split gives the exact squashed entanglement of the
+qubit amplitude-damping channel. The proof reduces four entropies
+to an integrated eigenvalue count for a self-adjoint matrix pencil.
+\end{abstract}
+\maketitle
+
+\section{A mixed excitation and a noisy qubit}
+
+Consider a system that can be empty or carry a particle of one of
+$d$ types. The particle is coherently split between two sites.
+If it survives, measuring its location gives the first site with
+probability $\lambda$ and the second with probability $1-\lambda$,
+independently of the type. With probability $1-p$ both sites are
+empty. How much entanglement survives if the location stays coherent
+but the type can be arbitrarily mixed?
+
+On each site use the orthonormal basis $\ket0,\ket1,\ldots,\ket d$,
+where $\ket0$ is the vacuum. Put
+\begin{equation}\label{in:source}
+ \begin{aligned}
+ \ket{\zeta_i}&=\sqrt{\lambda}\ket{i0}
+                   +\sqrt{1-\lambda}\ket{0i},\\
+ \rho_{AB}&=(1-p)\proj{00}+p\sum_{i=1}^d w_i\proj{\zeta_i},
+ \end{aligned}
+\end{equation}
+where $p,\lambda\in[0,1]$, all $w_i>0$ and $\sum_i w_i=1$.
+A common change of basis on the nonvacuum levels allows an arbitrary
+density matrix of the label. We choose its eigenbasis and discard
+zero weights, so that $d$ counts its positive eigenvalues.
+
+Use natural logarithms, $0\log0=0$ and $S(\rho)=-\Tr\rho\log\rho$.
+The squashed entanglement of Christandl and Winter
+\cite[Def.~1]{CW} is
+\[
+ E_{\rm sq}(A:B)_\rho=\tfrac12\inf_{\rho_{ABL}}
+   I(A:B|L),\qquad
+ I(A:B|L)=S(AL)+S(BL)-S(L)-S(ABL).
+\]
+Here $\Tr_L\rho_{ABL}=\rho_{AB}$. The conditioning system $L$ may
+have any finite dimension. A lower bound must hold simultaneously
+for all these dimensions and all extensions, including ones that
+retain quantum information about the label. Write
+\begin{align*}
+ g(v)&=(1+v)\log(1+v)+(1-v)\log(1-v)
+                                      &&(-1\le v\le1),\\
+ h_{\rm bin}(v)&=-v\log v-(1-v)\log(1-v)
+                                      &&(0\le v\le1).
+\end{align*}
+
+\begin{theorem}\label{in:state}
+For every state~\eqref{in:source},
+\begin{equation}\label{in:value}
+     2E_{\rm sq}(A:B)_\rho=g(p)-g((1-2\lambda)p).
+\end{equation}
+The infimum is attained.
+\end{theorem}
+
+For example, at $\lambda=1/2$ the answer in nats is
+$\log 2-h_{\rm bin}((1-p)/2)$. At fixed $\lambda$ and small $p$
+one has $E_{\rm sq}=2\lambda(1-\lambda)p^2+O(p^4)$.
+With no vacuum component the answer is $h_{\rm bin}(\lambda)$
+even when the excitation is uniformly mixed over many types.
+
+\begin{theorem}\label{in:memory}
+Suppose $0<p<1$ and $0<\lambda<1$. The least dimension of $L$
+attaining~\eqref{in:value} is $\lceil 2\sqrt d\rceil$.
+Section~\ref{eq:section} characterizes the coefficient matrices of
+every optimal purification and gives the possible ranks of both
+memories.
+\end{theorem}
+
+If $p=0$ or $\lambda\in\{0,1\}$ the state is product.
+If $p=1$, its marginal entropies are
+$h_{\rm bin}(\lambda)+\lambda H(w)$ and
+$h_{\rm bin}(\lambda)+(1-\lambda)H(w)$, where
+$H(w)=-\sum_i w_i\log w_i$. The joint entropy is $H(w)$, so a
+one-dimensional $L$ suffices in every boundary case.
+
+Adding a nonzero off-diagonal block between the vacuum and the
+excitation while keeping the two diagonal blocks fixed strictly
+increases the value for interior parameters. Proposition~\ref{eq:penalty}
+quantifies this increase uniformly over the conditioning dimension.
+
+\subsection{Channel consequence}
+
+The qubit amplitude-damping channel $\mathcal N_\gamma$ has Kraus
+operators $\proj0+\sqrt{1-\gamma}\proj1$ and
+$\sqrt\gamma\ket0\bra1$. Following Takeoka, Guha and Wilde
+\cite[Def.~1]{TGW}, its squashed entanglement is the supremum of
+$E_{\rm sq}(R:B)$ at the output of $\id_R\ten\mathcal N_\gamma$
+on pure reference-input states. One may restrict the input excitation
+probability to be at most $q_{\max}\in[0,1]$.
+
+\begin{theorem}\label{in:channel}
+For $0\le\gamma\le1$, the squashed entanglement under this restriction is
+\begin{equation}\label{in:channel-value}
+ \max_{0\le q\le q_{\max}}
+     \big[h_{\rm bin}((1-\gamma/2)q)-h_{\rm bin}(\gamma q/2)\big].
+\end{equation}
+In particular $q_{\max}=1$ gives the unrestricted value.
+\end{theorem}
+
+The expression being optimized, its interpretation via half the
+damping probability and its optimization in the unrestricted case
+are known. Pirandola, Laurenza, Ottaviani and Banchi
+\cite[Supplementary Note~5, (S221)--(S232), v9]{PLOB} obtain the
+upper bound by splitting the environment excitation equally.
+Pirandola~\cite[Sec.~IV]{Series} identifies the maximum with the
+quantum capacity at damping $\gamma/2$ and gives an analytic series.
+See also~\cite[Eq.~(10)]{AD} for the distinction between that
+upper bound and the optimization over all squashing channels.
+Khatri, Sharma and Wilde~\cite[Prop.~9 and App.~E]{KSW} use related
+constructions for generalized amplitude damping.
+Our contribution here is the reverse inequality against
+\emph{every} extension. The channel calculation in
+Section~\ref{da:section} does not evaluate a two-way capacity.
+
+\subsection{Proof and related results}
+
+For one type, the balanced construction already gives an extension
+with the value on the right of~\eqref{in:value}. Recording the type
+in a classical register gives the same upper bound for general $d$.
+A lower bound cannot assume that the conditioning system contains
+such a register. We instead put all four terms of $I(A:B|L)$ on one
+matrix curve. The log-determinant integral and block elimination in
+Section~\ref{pe:section} have a direct precedent in the analysis of
+triangular coefficient matrices by Tang, Zhu, Bai and Wang
+\cite[App.~A]{TZBW}. A related reduction appears in
+\cite[Sec.~2]{OpenAI}. We pair the two interior values and the two
+endpoint values of the curve. This produces even spectral moments
+of a Hermitian matrix. Section~\ref{co:section} bounds the integrated
+counting function of its absolute eigenvalues by testing two
+orthogonal projections onto graphs of linear maps. Retaining the
+losses in those tests determines the optimal extensions.
+
+For comparison, Gu~\cite[pp.~1 and~5]{Gu} studies the separation
+between squashed entanglement and the conditional entanglement of
+mutual information, including the rank-two support at $d=1$.
+Ahmed and Smith~\cite[Thm.~2]{AS} find a different rank-two family
+for which no finite conditioning system attains the infimum. Their
+partially dephased Bell support contains two distinct product lines.
+The interior support at $d=1$ here contains only the vacuum line,
+as is seen by taking the determinant of a superposition of the
+vacuum and $\ket{\zeta_1}$. Wilde~\cite[Thm.~6.1 and Prop.~6.2]{Wilde}
+gives exact evaluations for the normalized antisymmetric state in
+even local dimension and certain mixtures of differences of diagonal
+basis vectors. At $p=1,\lambda=1/2$ we can change a local sign to
+make the excitation vectors antisymmetric, but each pair of levels
+contains the same vacuum index. For $d>1$ this is a proper subspace
+of the antisymmetric space on the local supports.

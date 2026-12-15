@@ -1,0 +1,215 @@
+\section{Counting eigenvalues and evaluating the infimum}\label{co:section}
+
+We will prove that \(N(t)\ge (2/t-1)_+\).  In our estimates for the
+two spectral tails, each squared entry of \(D\) has a combined
+coefficient of at most one in the error term.  The precise coefficients
+will also be useful for analyzing equality.
+
+\subsection{From inertia to traces of negative parts}
+For a Hermitian matrix \(H\), let \(n_-(H)\) count its strictly
+negative eigenvalues, and let \((H)_-\) have eigenvalues
+\(\max\{-v,0\}\) in the eigenspaces of \(H\) with eigenvalue \(v\).
+Frenkel uses matrix pencils and integrals of traces of negative
+parts to represent relative entropy and higher entropy derivatives
+\cite[Section~3, Lemma~5 and Theorems~6--7]{Frenkel}.
+Here \(T(y)T(y)^*\) generally depends nonlinearly on \(y\), while
+the affine pencil \eqref{pe:pencil} is indefinite.  We derive the
+required negative parts directly by inertia.
+
+For \(0<t<1/z\) put
+\[
+ s=1/t,\qquad a=s-z,\qquad b=s+z .
+\]
+In particular \(0<a\le b\).  Define
+\begin{equation}\label{co:H}
+ \begin{aligned}
+ H_+&=
+ \begin{bmatrix}D\\ \sqrt b\,B_0^{1/2}\end{bmatrix}
+ \begin{bmatrix}D\\ \sqrt b\,B_0^{1/2}\end{bmatrix}^{\!*}
+       -a\,\diag(A_0,0),\\
+ H_-&=
+ \begin{bmatrix}D^*\\ \sqrt b\,A_0^{1/2}\end{bmatrix}
+ \begin{bmatrix}D^*\\ \sqrt b\,A_0^{1/2}\end{bmatrix}^{\!*}
+       -a\,\diag(B_0,0).
+ \end{aligned}
+\end{equation}
+We claim that
+\begin{equation}\label{co:counts}
+ N(t)=\Tr (H_+)_-+\Tr (H_-)_- .
+\end{equation}
+In particular \(N\) is continuous on \((0,1/z)\).
+
+Indeed, compute the negative index of the block matrix
+\[
+ \begin{pmatrix} M_0(u)& E^{1/2}\\ E^{1/2}& tI \end{pmatrix}
+\]
+in two ways.  Eliminating \(M_0(u)\) gives
+\(n+n_-(tI-K(u))\), whereas eliminating \(tI\) gives
+\(n_-(M_0(u)-sE)\).  These Schur complement formulas follow by
+block triangular congruence and remain true when the complementary
+block after elimination has a kernel.  Thus
+\[
+ \#\{k\in\operatorname{spec}K(u): k>t\}
+   = n_-(M_0(u)-sE)-n .
+\]
+In \(M_0(u)-sE\) the lower block \(-uI-bB_0\) accounts for \(n\)
+negative eigenvalues.  Its Schur complement is
+\[
+ uI-aA_0+uD(uI+bB_0)^{-1}D^* .
+\]
+This is also the Schur complement in \(uI+H_+\) at the positive
+block \(uI+bB_0\), since
+\[
+ I-bB_0^{1/2}(uI+bB_0)^{-1}B_0^{1/2}=u(uI+bB_0)^{-1}.
+\]
+Consequently the positive tail count equals \(n_-(uI+H_+)\).
+To count \(k<-t\), replace \(M_0(u)\) by \(-M_0(u)\) and exchange
+the two spaces.  This interchanges \(A_0,B_0\) and replaces \(D\)
+by \(-D^*\).  Conjugating by a sign on the second space removes
+the minus sign, giving \(n_-(uI+H_-)\).
+Integrating both counts in \(u\) proves \eqref{co:counts} since
+\(\int_0^\infty n_-(uI+H)\,du=\Tr(H)_-\).
+Continuity follows from \eqref{co:H} and continuity of the eigenvalues.
+
+\subsection{A projection onto a graph}
+Let \(P,Q\) be the range projections of \(A_0,B_0\), respectively.
+In separate orthonormal eigenbases of these two matrices write their
+eigenvalues as \(\alpha_i,\beta_j\) and the entries of \(D\) as
+\(D_{ij}\).  We will show
+\begin{equation}\label{co:graph}
+ \begin{aligned}
+ N(t)\ \ge\ {}& 2/t-1+\norm{(I-P)D(I-Q)}_2^2\\
+ &+\sum_{\alpha_i\beta_j>0}|D_{ij}|^2
+   \frac{(b^2-a^2)\alpha_i\beta_j}
+   {(a\alpha_i+b\beta_j)(a\beta_j+b\alpha_i)}
+ \qquad (0<t<1/z).
+ \end{aligned}
+\end{equation}
+Here \(\norm{\cdot}_2\) is the Hilbert--Schmidt norm.
+
+For a matrix \(X=PXQ\) from the right space to the left, use the
+subspace of vectors \((v,-X^*v)\) with \(v\) in the range of \(P\).
+The orthogonal projection onto this graph is
+\[
+ P_X=\begin{bmatrix} I\\ -X^*\end{bmatrix}
+     R\begin{bmatrix}I&-X\end{bmatrix},
+ \qquad R=P(I+XX^*)^{-1}P .
+\]
+Indeed the map \(v\mapsto(v,-X^*v)\) has Gram matrix
+\(I+XX^*\) on the range of \(P\).
+The variational formula
+\(\Tr(H)_-=\max_{0\le J\le I}(-\Tr JH)\) follows by diagonalizing
+\(H\).  Testing \(H_+\) against \(P_X\) gives
+\begin{equation}\label{co:trial}
+ \begin{aligned}
+ \Tr (H_+)_-
+ &\ge a\Tr A_0 R
+   -\norm{R^{1/2}(PD-\sqrt b\,XB_0^{1/2})}_2^2\\
+ &\ge a-a\norm{A_0^{1/2}X}_2^2
+   -\norm{PD-\sqrt b\,XB_0^{1/2}}_2^2 .
+ \end{aligned}
+\end{equation}
+For the last step, \(0\le R\le P\), \(P-R\le XX^*\) and
+\(\Tr A_0P=1\).  Restricting the graph to the range of \(P\)
+removes every row of \(D\) with \(\alpha_i=0\) from the loss in
+\eqref{co:trial}.
+
+For \(\alpha_i\beta_j>0\), the contribution to the two subtracted
+terms is
+\[
+ a\alpha_i|X_{ij}|^2+
+       |D_{ij}-\sqrt{b\beta_j}\,X_{ij}|^2 .
+\]
+Choosing \(X_{ij}=\sqrt{b\beta_j}\,D_{ij}/(a\alpha_i+b\beta_j)\)
+minimizes it at \(|D_{ij}|^2 a\alpha_i/(a\alpha_i+b\beta_j)\).
+Set \(X_{ij}=0\) at all other entries.  The loss for
+\(\alpha_i>0,\ \beta_j=0\) is then \(|D_{ij}|^2\), and the loss
+for \(\alpha_i=0\) is zero.
+
+Use the same construction for \(H_-\), exchanging the two matrices
+and replacing \(D\) by \(D^*\).  If both eigenvalues are positive,
+the combined coefficient of \(|D_{ij}|^2\) in the losses falls
+short of one by
+\begin{equation}\label{co:slack}
+ \begin{aligned}
+ 1-\frac{a\alpha_i}{a\alpha_i+b\beta_j}
+   -\frac{a\beta_j}{a\beta_j+b\alpha_i}
+ &=\frac{(b^2-a^2)\alpha_i\beta_j}
+         {(a\alpha_i+b\beta_j)(a\beta_j+b\alpha_i)}\\
+ &\ge (1-a^2/b^2)\frac{\alpha_i\beta_j}{(\alpha_i+\beta_j)^2}.
+ \end{aligned}
+\end{equation}
+The inequality uses \(a\le b\).  If exactly one eigenvalue is zero,
+the two losses together are \(|D_{ij}|^2\).  If both are zero, the
+two losses vanish.  The sum of the squared entries for this last
+case is precisely \(\norm{(I-P)D(I-Q)}_2^2\).
+Combining the estimates in \eqref{co:counts} and using
+\(2a-\norm D_2^2=2/t-p-(1-p)=2/t-1\) proves \eqref{co:graph}.
+
+\subsection{The state formula}
+Since \(1/z\ge2\), \eqref{co:graph} gives
+\(N(t)\ge(2/t-1)_+\) for all \(t>0\), using nonnegativity for
+\(t\ge2\).  By \eqref{pe:layer}, for every integer \(m\ge1\),
+\begin{equation}\label{co:moment}
+ \int_0^\infty\Tr K(u)^{2m}\,du
+ \ \ge\ 2m\int_0^2 t^{2m-1}(2/t-1)\,dt
+ \ =\ \frac{2^{2m}}{2m-1}.
+\end{equation}
+It follows from \eqref{pe:series} that every extension of
+\eqref{pe:state} satisfies
+\begin{equation}\label{co:lower}
+ I(A:B\mid L)\ge
+ \sum_{m\ge1}\frac{(2z)^{2m}-(2x)^{2m}}{m(2m-1)}
+ =g(p)-g\big((1-2\lambda)p\big).
+\end{equation}
+Indeed the series for \(g\) follows by integrating the expansion of
+\(g'(v)=\log((1+v)/(1-v))\) from zero.  Absolute convergence at
+\(\pm1\) gives the endpoint cases.  We used no constraint on the
+vacuum coherences beyond positivity.
+
+\begin{proof}[Proof of Theorem~\ref{in:state}]
+The lower bound is \eqref{co:lower} for \(p>0\), with the product
+case \(p=0\) immediate.  For the reverse bound take all \(c_i=0\).
+For each fixed \(i\) we use the balanced environment split of
+Pirandola, Laurenza, Ottaviani and Banchi
+\cite[Supplementary Note~5, pp.~46--47, after (S221) and (S228)--(S231)]{PLOB}.
+In amplitude-damping notation its input excitation probability
+and damping probability are
+\[
+ q=1-\lambda p,\qquad \gamma=(1-p)/q\quad(q>0).
+\]
+Indeed \(1-q=p\lambda\), \(q(1-\gamma)=p(1-\lambda)\) and
+\(q\gamma=1-p\).  Thus sending the second half of
+\(\sqrt{1-q}\ket{10}+\sqrt q\ket{01}\) through the channel and
+splitting the lost excitation equally between two qubits \(L_0,L'\)
+gives, after identifying the occupied level on each side with \(i\),
+\[
+ \ket{\psi_i}_{ABL_0L'}
+   =\sqrt p\ket{\zeta_i}\ket{00}
+    +\sqrt{(1-p)/2}\ket{00}(\ket{10}+\ket{01}).
+\]
+This expression also covers \(q=0\), when the state is a product.
+For any bipartition of \(\ket{\psi_i}\) the two Schmidt weights are
+the probabilities that the excitation is on the respective sides,
+with a zero weight omitted.  In particular,
+\[
+ S(AL_0)=S(BL_0)=h_{\rm bin}(1/2+x),\qquad
+ S(L_0)=S(L')=h_{\rm bin}((1-p)/2)
+\]
+by symmetry of the binary entropy.  The resulting conditional
+mutual information is \(g(p)-g((1-2\lambda)p)\), since
+\(g(v)=2\log 2-2h_{\rm bin}((1+v)/2)\).
+
+Finally use the classical flag construction for convexity of squashed
+entanglement \cite[Proposition~3]{CW}.  On \(L=L_0\ten J\) include
+a register \(J\) recording \(i\), and take the extension
+\[
+ \sum_{i=1}^d w_i
+   \big(\Tr_{L'}\proj{\psi_i}\big)\ten\proj{i}_J .
+\]
+Its \(AB\) marginal is the required state.  In the four entropies
+the entropy of \(J\) cancels, leaving the average of the conditional
+mutual informations of the branches.  This attains the lower bound
+with \(\dim L=2d\).
+\end{proof}
+

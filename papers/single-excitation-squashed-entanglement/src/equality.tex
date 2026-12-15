@@ -1,0 +1,147 @@
+\section{Equality, memory dimension and vacuum coherence}\label{eq:section}
+
+Throughout this section $0<p<1$ and $0<\lambda<1$.
+We use $A_0,B_0,P,Q,D$ from Sections~\ref{pe:section}
+and~\ref{co:section}, with the same padding by zero rows and
+columns. Write $r_0=(1-p)/2$.
+
+\subsection{All attaining extensions}
+
+\begin{proposition}\label{eq:forms}
+In a purification of an extension of~\eqref{in:source} put
+$D_1=PD(I-Q)$ and $D_2=(I-P)DQ$. The extension attains
+the infimum if and only if
+\begin{equation}\label{eq:optimal}
+ D=D_1+D_2,\qquad D_1D_1^*=r_0 A_0,\qquad D_2^*D_2=r_0 B_0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In~\eqref{pe:series}, already the coefficient of the first moment
+is strictly positive since $|x|<z$. All excesses over~\eqref{co:moment}
+are nonnegative. Consequently equality forces
+$N(t)=(2/t-1)_+$ almost everywhere. By~\eqref{co:counts}
+the identity holds throughout $(0,1/z)$, an interval containing $2$.
+The last two terms of~\eqref{co:graph} must vanish for $0<t<2$.
+The coefficient of every entry with $\alpha_i\beta_j>0$ is strictly
+positive. Thus $PDQ=0$ and $(I-P)D(I-Q)=0$, giving the first identity
+in~\eqref{eq:optimal}.
+
+With this restriction, $H_+$ in~\eqref{co:H} splits off a block
+$D_1D_1^*-aA_0$ on $\operatorname{ran}P$ in its first summand.
+Indeed $D_1D_2^*=0$ and $D_1\sqrt{B_0}=0$. The rest is a positive
+Gram matrix. In $H_-$ the same decomposition follows from
+$D_2^*D_1=0$ and $D_2^*\sqrt{A_0}=0$, with the distinguished
+block $D_2^*D_2-a B_0$ on $\operatorname{ran}Q$.
+At $t=2$ we have $a=r_0$ and $N(2)=0$, so both distinguished blocks
+are positive semidefinite. Their traces sum to $1-p-2r_0=0$.
+Both blocks vanish, as required.
+
+Conversely, the two blocks in this decomposition are
+$(r_0-a)A_0$ and $(r_0-a)B_0$ under~\eqref{eq:optimal}.
+They give $N(t)=2(a-r_0)_+=(2/t-1)_+$ on $(0,1/z)$.
+For $t\ge1/z$ the count vanishes by the spectral bound of
+Section~\ref{pe:section}. Thus all moment bounds are equalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{in:memory}]
+Let $r=\rank A_0$ and $s=\rank B_0$. The memory states have spectra
+given by $DD^*+pA_0$ and $D^*D+pB_0$. In the first matrix the two
+orthogonal summands are $(r_0+p)A_0$ and $D_2D_2^*$, of ranks
+$r,s$. In the second they are $(r_0+p)B_0$ and $D_1^*D_1$, of
+ranks $s,r$. Thus both memory ranks are $r+s$.
+Each $V_i$ satisfies $PV_i Q=V_i$ since
+$\sum_i V_iV_i^*=A_0$ and $\sum_i V_i^*V_i=B_0$.
+The $d$ matrices are nonzero and orthogonal by~\eqref{pe:gram}.
+It follows that
+\[
+       d\le rs,\qquad r\le ds,\qquad s\le dr,
+       \qquad \dim L\ge r+s\ge\lceil2\sqrt d\rceil .
+\]
+The middle two inequalities follow by taking ranks in the two sums.
+
+Conversely, every pair of positive integers satisfying the first three
+inequalities occurs. Choose $d$ independent $r$ by $s$ matrices with
+horizontal concatenation of row rank $r$ and vertical concatenation
+of column rank $s$. To see existence, each rank requirement admits
+some choice with a nonzero maximal minor by the corresponding
+dimension inequality. For independence use the matrix with one
+vectorized column per member of the list. The product of these three
+minor polynomials is nonzero and therefore takes a nonzero value
+over $\C$. Orthonormalize the list in Hilbert--Schmidt inner product
+and multiply the $i$th member by $\sqrt{w_i}$. These invertible
+changes of list preserve the joint row and column supports.
+
+Embed the matrices between memories of dimension $r+s$, on a
+column space $Q$ of dimension $s$ and a row space $P$ of dimension
+$r$. Compute $A_0,B_0$ from them. With unitary identifications
+$J_1\colon\operatorname{ran}(I-Q)\to\operatorname{ran}P$ and
+$J_2\colon\operatorname{ran}Q\to\operatorname{ran}(I-P)$ extended
+by zero, set
+\[
+ D=\sqrt{r_0}\left(\sqrt{A_0}\,J_1+J_2\sqrt{B_0}\right).
+\]
+The Gram conditions~\eqref{pe:gram} hold with $c_i=0$ by orthogonality
+of the blocks, and~\eqref{eq:optimal} holds by construction.
+
+For $l=\lceil2\sqrt d\rceil$ take $r=\lfloor l/2\rfloor$,
+$s=\lceil l/2\rceil$. Then $rs=\lfloor l^2/4\rfloor\ge d$
+and $s=\lceil\sqrt d\rceil\le d$. For these ranks an explicit
+list suffices. Fill one distinct matrix unit per column, cycling
+through rows, and add any unused units until there are $d$.
+Scale by the prescribed square roots as above.
+\end{proof}
+
+\subsection{A uniform cost of vacuum coherence}
+
+For $|v|<1$ let $a_*(v)=\operatorname{arctanh}(v)/v$, with $a_*(0)=1$.
+
+\begin{proposition}\label{eq:penalty}
+Every positive state in~\eqref{pe:state} satisfies
+\begin{align*}
+ 2E_{\rm sq}(A:B)_\rho\ge {}&g(p)-g((1-2\lambda)p)\\
+ &+4\big[a_*(p)-a_*((1-2\lambda)p)\big]
+                   \sum_{i=1}^d \frac{|c_i|^2}{1+w_i}.
+\end{align*}
+The correction is strictly positive if any $c_i$ is nonzero.
+\end{proposition}
+
+\begin{proof}
+At each $0<t<2$, the denominator of the last fraction
+in~\eqref{co:graph} is
+$s^2(\alpha_i+\beta_j)^2-z^2(\alpha_i-\beta_j)^2$,
+where $s=1/t$ and $z=p/2$. The numerator contains
+$b^2-a^2=4sz$. Therefore the excess over $2/t-1$ is at least
+$4zt W$, where
+\[
+ W=\sum_{\alpha_i\beta_j>0}
+            |D_{ij}|^2\frac{\alpha_i\beta_j}{(\alpha_i+\beta_j)^2}.
+\]
+For arbitrary coefficients $u_i$ let $C=\sum_i u_i V_i$. By
+Cauchy--Schwarz, $CC^*\le\norm u_2^2 A_0$ and
+$C^*C\le\norm u_2^2 B_0$. Consequently
+$C B_0^+ C^*\le\norm u_2^2 I$ and $C^* A_0^+ C\le\norm u_2^2 I$,
+where the superscript $+$ denotes inverse on the support and zero
+on the kernel. In the eigenbases of~\eqref{co:graph} this gives
+\begin{align*}
+ \sum_{\alpha_i\beta_j>0}|C_{ij}|^2
+          \frac{(\alpha_i+\beta_j)^2}{\alpha_i\beta_j}
+ &=\Tr(A_0 C B_0^+ C^*)+\Tr(B_0 C^* A_0^+ C)+2\norm C_2^2\\
+ &\le 2\sum_i(1+w_i)|u_i|^2 .
+\end{align*}
+Now $PCQ=C$. Weighted Cauchy--Schwarz on $\Tr C^*D$
+and~\eqref{pe:gram} imply
+\[
+  \left|\sum_i\overline{u_i}c_i\right|^2
+      \le 2pW\sum_i(1+w_i)|u_i|^2 .
+\]
+Taking $u_i=c_i/(1+w_i)$ proves $2pW\ge\sum_i |c_i|^2/(1+w_i)$.
+Thus the excess count is at least $t$ times that sum.
+
+In~\eqref{pe:layer} the extra factor $t$ contributes
+$2m\,2^{2m+1}/(2m+1)$ at order $2m$. Inserting this
+in~\eqref{pe:series} and using
+$a_*(v)=\sum_{m\ge0}v^{2m}/(2m+1)$ proves the bound for every
+extension with the same correction. Since $|(1-2\lambda)p|<p$,
+the difference of the two scalar series is strictly positive.
+\end{proof}

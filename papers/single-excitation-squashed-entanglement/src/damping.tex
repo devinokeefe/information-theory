@@ -1,0 +1,63 @@
+\section{The amplitude-damping channel}\label{da:section}
+
+\begin{proof}[Proof of Theorem~\ref{in:channel}]
+For clarity we give the upper bound with the population constraint.
+The argument is the balanced split and phase averaging of
+\cite[Supplementary Note~5, (S221)--(S232)]{PLOB}.
+Use the following isometry into $BLF$:
+\[
+ \begin{aligned}
+   \ket0&\longmapsto\ket{000},\\
+   \ket1&\longmapsto\sqrt{1-\gamma}\ket{100}
+                +\sqrt{\gamma/2}(\ket{010}+\ket{001}).
+ \end{aligned}
+\]
+Tracing $LF$ gives $\mathcal N_\gamma$. With a pure reference-input
+state, the output on $RBLF$ is pure. Taking $L$ as the extension
+and using symmetry of $L,F$ gives
+\[
+ E_{\rm sq}(R:B)\le\tfrac12 I(R:B|L)
+       =\tfrac12\big[S(B|L)+S(B|F)\big]=S(B|L).
+\]
+Here $S(B|L)=S(BL)-S(L)$ depends only on the input marginal.
+It is concave in that marginal. Indeed, for a mixture record the
+component in a classical flag and use strong subadditivity to
+discard the flag from the conditioning system. The isometry
+intertwines the phase flip $\diag(1,-1)$ with a phase flip on all
+three outputs. Thus averaging an input with its phase conjugate
+does not decrease the upper bound, preserves the excitation
+probability $q$, and makes the input diagonal.
+
+For this diagonal input the $BL$ output is supported on the vacuum
+and one excitation vector. The respective weights are
+$1-(1-\gamma/2)q$ and $(1-\gamma/2)q$. The $L$ output alone is
+diagonal with excited weight $\gamma q/2$. This gives the objective
+in~\eqref{in:channel-value} as an upper bound for each $q$.
+
+For the reverse inequality use $\sqrt{1-q}\ket{10}+\sqrt q\ket{01}$
+on reference and input. The output on $RB$ is
+\[
+ \gamma q\proj{00}+\ket v\bra v,\qquad
+ \ket v=\sqrt{1-q}\ket{10}+\sqrt{(1-\gamma)q}\ket{01}.
+\]
+For $p=1-\gamma q>0$ this is~\eqref{in:source} with $d=1$,
+$\lambda=(1-q)/p$ and $(1-2\lambda)p=(2-\gamma)q-1$.
+Theorem~\ref{in:state} and $g(v)=2\log2-2h_{\rm bin}((1+v)/2)$
+therefore give equality at every $q$. When $p=0$ one has
+$q=\gamma=1$ and both sides vanish. Continuity on $[0,q_{\max}]$
+finishes the proof.
+\end{proof}
+
+For $0<\gamma<1$ the value in Theorem~\ref{in:channel}
+at $q_{\max}=1$ is strictly larger than the two-way assisted
+upper bound
+\[
+        \log\big(1+(1-\gamma)\gamma^{\gamma/(1-\gamma)}\big)
+\]
+of Pirandola~\cite[Eqs.~(2), (6)--(11) and App.~F, Prop.~10]{AD}.
+For example at $\gamma=1/2$ the two values are $\log(4/3)$
+and $\log(5/4)$ respectively. Combining that external comparison
+with Theorem~\ref{in:channel} shows that optimizing over all
+squashing channels still leaves a strict gap to the two-way
+quantum and private capacities in the interior. This last comparison
+is the only use of the external two-way bound.

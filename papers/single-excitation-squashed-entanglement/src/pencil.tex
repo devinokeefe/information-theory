@@ -1,0 +1,174 @@
+\section{A self-adjoint pencil for conditional mutual information}\label{pe:section}
+
+The four entropies in the conditional mutual information can all be read
+from one matrix curve.  We will express their alternating sum in terms of
+even spectral moments.  Each moment enters with a nonnegative coefficient,
+so a lower bound on a single eigenvalue counting function will suffice.
+
+\subsection{Four cuts of a purification}
+For the lower bound we allow arbitrary coherences between the vacuum
+and the excitation space.  More precisely, consider any state of the form
+\begin{equation}\label{pe:state}
+ \rho=(1-p)\proj{00}+p\sum_{i=1}^d w_i\proj{\zeta_i}
+ +\sum_{i=1}^d
+    \big(c_i\ket{00}\bra{\zeta_i}
+        +\overline{c_i}\ket{\zeta_i}\bra{00}\big),
+ \qquad c_i=\bra{00}\rho\ket{\zeta_i}.
+\end{equation}
+Positivity forces every \(c_i=0\) if \(p=0\), in which case the state
+is a product.  Suppose henceforth that \(p>0\).
+
+Purify any extension on \(ABL\) to a vector on \(ABLL'\).  Embed \(L\)
+and \(L'\) isometrically into two spaces of the same dimension \(n\),
+padding by zeros.  Write
+\(\operatorname{vec}(D)=\sum_{a,b}D_{ab}\ket a_L\ket b_{L'}\).
+Projecting onto the mutually orthogonal vectors \(\ket{00},\ket{\zeta_i}\)
+gives the purification in the form
+\[
+ \ket{00}\ten\operatorname{vec}(D)
+ +\sqrt p\sum_{i=1}^d\ket{\zeta_i}\ten\operatorname{vec}(V_i).
+\]
+Indeed the squared norm of its component orthogonal to their span on
+\(AB\) is zero.  The matrix inner products are fixed by \eqref{pe:state},
+\begin{equation}\label{pe:gram}
+ \Tr D^*D=1-p,\qquad
+ \Tr V_i^*V_j=\delta_{ij}w_i,\qquad
+ \sqrt p\,\Tr V_i^*D=c_i .
+\end{equation}
+In particular we need no orthogonality of the vacuum amplitude \(D\)
+to the excitation amplitudes \(V_i\).
+
+Put
+\[
+ U=[V_1\ \cdots\ V_d],\qquad
+ V=[V_1^\top\ \cdots\ V_d^\top]^\top,\qquad
+ A_0=UU^*,\qquad B_0=V^*V .
+\]
+Both \(A_0\) and \(B_0\) are positive semidefinite of trace one.
+Let \(z=p/2\), \(x=(1-2\lambda)z\), and for \(-z\le y\le z\) set
+\begin{equation}\label{pe:curve}
+ T(y)=
+ \begin{pmatrix}
+ D&\sqrt{z+y}\,U\\
+ \sqrt{z-y}\,V&0
+ \end{pmatrix},
+ \qquad h(y)=S\big(T(y)T(y)^*\big).
+\end{equation}
+The squared Hilbert--Schmidt norm of \(T(y)\) is
+\(1-p+(z+y)+(z-y)=1\).
+With the vacuum rows and columns first, \(T(x)\) is the coefficient
+matrix for \(AL\mid BL'\), since \(z-x=p\lambda\).  Exchanging \(A,B\)
+gives \(T(-x)\) for \(BL\mid AL'\).  At the endpoints the row Gram
+matrix at \(z\) and the column Gram matrix at \(-z\) give
+\[
+ h(z)=S(DD^*+pA_0)=S(L),\qquad
+ h(-z)=S(D^*D+pB_0)=S(L').
+\]
+The column Gram matrix represents the transpose of the corresponding
+reduced state on its nonzero block, which leaves entropy unchanged.
+As \(S(ABL)=S(L')\), we have
+\begin{equation}\label{pe:cmi}
+ I(A:B\mid L)=h(x)+h(-x)-h(z)-h(-z).
+\end{equation}
+
+\subsection{A determinant identity}
+We use the equal-trace entropy integral and triangular Schur reduction
+of Tang, Zhu, Bai and Wang
+\cite[Theorem~4.2 and Appendix~A, (A.5)--(A.8), (A.14)--(A.15)]{TZBW}.
+Their argument estimates the entropy of a triangular block matrix.
+Here the two endpoint entropies in \eqref{pe:cmi} are also variable.
+We retain the dependence on \(y\) in a self-adjoint pencil so as to
+compare the four determinants together.
+
+For \(u>0\) define
+\begin{equation}\label{pe:pencil}
+ M_y(u)=\begin{pmatrix}
+ uI+(z+y)A_0 & \sqrt u\,D\\
+ \sqrt u\,D^* &-uI-(z-y)B_0
+ \end{pmatrix}
+ =M_0(u)+yE,\qquad E=\diag(A_0,B_0).
+\end{equation}
+To compare with \cite[(A.7)--(A.8)]{TZBW}, choose independent left and
+right bases in which \(D\) is diagonal and nonnegative.  Take their
+\(P,R,\sqrt Q,s\) to be \((z+y)A_0,(z-y)B_0,D,u\), respectively.
+Negating the lower block row of their \(G_s+J_s\) gives
+\eqref{pe:pencil}, up to a change of sign on the second space.
+We give the calculation for the original rectangular blocks.
+
+For \(|y|\le z\), the lower diagonal block in \(M_y(u)\) is negative
+definite and its Schur complement is positive definite.  Thus the
+pencil has \(n\) positive and \(n\) negative eigenvalues.  We claim
+\begin{equation}\label{pe:det}
+ \det\big(I+T(y)T(y)^*/u\big)=u^{-2n}|\det M_y(u)|.
+\end{equation}
+In \(uI+T(y)T(y)^*\) eliminate the block \(uI+(z-y)VV^*\).
+The identity
+\[
+ I-(z-y)V^*\big(uI+(z-y)VV^*\big)^{-1}V
+   =u\big(uI+(z-y)B_0\big)^{-1}
+\]
+follows by multiplication on the right by \(uI+(z-y)B_0\).
+Hence the Schur complement is
+\[
+ uI+(z+y)A_0+uD\big(uI+(z-y)B_0\big)^{-1}D^*,
+\]
+the same as in \(M_y(u)\).  Finally
+\(\det(I+(z-y)VV^*/u)=\det(I+(z-y)B_0/u)\)
+by equality of the nonzero Gram spectra.  This gives \eqref{pe:det}
+with block sizes \(n,n\) on the right.
+
+\subsection{Even moments}
+Let
+\[
+ K(u)=E^{1/2}M_0(u)^{-1}E^{1/2}.
+\]
+This matrix is Hermitian even if \(E\) is singular.
+By \(\det(I+RS)=\det(I+SR)\),
+\[
+ \frac{\det M_y(u)}{\det M_0(u)}
+   =\det\big(I+yM_0(u)^{-1}E\big)=\det(I+yK(u)).
+\]
+Since the left side is
+nonzero throughout \([-z,z]\), every eigenvalue \(k\) of \(K(u)\)
+satisfies \(|k|<1/z\).
+
+To take the alternating sum in \eqref{pe:cmi}, use the scalar formula
+\[
+ \int_0^R\log(1+a/u)\,du
+   =(R+a)\log(R+a)-R\log R-a\log a
+   =a(1+\log R)-a\log a+o(1)
+\]
+for fixed \(a\ge0\) as \(R\to\infty\).
+Summing over eigenvalues, the common trace cancels the term
+\(1+\log R\).  Apply \eqref{pe:det} and pair \(y\) with \(-y\).
+The factors at \(y=0\) cancel, leaving
+\begin{equation}\label{pe:series}
+ \begin{aligned}
+ I(A:B\mid L)
+ &=\int_0^\infty
+ \big[\log\det(I-x^2K(u)^2)-\log\det(I-z^2K(u)^2)\big]\,du\\
+ &=\sum_{m=1}^\infty \frac{z^{2m}-x^{2m}}m
+          \int_0^\infty\Tr K(u)^{2m}\,du .
+ \end{aligned}
+\end{equation}
+The logarithms are well defined by the strict spectral bound.
+The difference of their power series has nonnegative terms because
+\(|x|\le z\), so monotone convergence applies.  Each moment is finite
+by the same calculation for \(2h(0)-h(z)-h(-z)\), where every
+coefficient \(z^{2m}/m\) is positive.
+
+Count eigenvalues with multiplicity and set
+\begin{equation}\label{pe:countdef}
+ N(t)=\int_0^\infty
+   \#\{k\in\operatorname{spec}K(u): |k|>t\}\,du,\qquad t>0 .
+\end{equation}
+In particular \(N(t)=0\) for \(t\ge1/z\).
+Integrating \(2m t^{2m-1}\) from \(0\) to each \(|k|\) and applying
+Tonelli's theorem gives
+\begin{equation}\label{pe:layer}
+ \int_0^\infty\Tr K(u)^{2m}\,du
+   =\int_0^\infty 2m t^{2m-1}N(t)\,dt .
+\end{equation}
+The next section gives a pointwise lower bound for \(N(t)\) that
+holds for every extension.
+
