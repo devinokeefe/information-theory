@@ -10,7 +10,7 @@ For a partition into laboratories, let $\sep$ be the convex hull of unit product
 Copies in a laboratory are grouped. A colon separates laboratories, so $\EE(AB:C)$ uses two of them. We write $\EE$ with one laboratory for zero. Subadditivity of $\ER$ under tensor products follows by multiplying comparators. It implies existence of the limit, equal to the infimum of the displayed ratios, and $\EE(\rho^{\otimes j})=j\EE(\rho)$. Our proof needs no additivity assumption for distinct states. Both quantities decrease under local discards. The unregularized one is convex by joint convexity, and differs from its ensemble average by at most the entropy of the mixing law. For the latter assertion, use a comparator for the mixture on every member, then apply \eqref{eq:mix}.
 
 \subsection{A pure-state identity}
-We begin with a bound of Plenio and Vedral \cite{PV}. The upper estimate below proves that their lower bound becomes an identity upon regularization.
+The lower bound in \eqref{eq:pvfinite} is due to Plenio and Vedral \cite[Thm.~1, Eq.~(4) and end of Sec.~III]{PV}. The upper estimate below proves that this lower bound becomes an identity upon regularization.
 
 \begin{theorem}\label{thm:PV}
 Let $\psi$ be a pure state on $A B_1\cdots B_l$, with $\rho$ its marginal on $B=B_1\cdots B_l$. Put $L=S(B)+\ER(B_1:\cdots:B_l)$. Then
@@ -51,6 +51,20 @@ The frame $F$ comes from $\sigma$ itself. The spectral projectors can be entangl
 A nonnegative integer of mean $m$ has entropy at most $\log(\e(m+1))$, by comparison with a geometric law of that mean. Optimizing over $\sigma$ gives \eqref{eq:pvfinite}. Apply the estimate to powers. The lower bound $L$ for the power is at most linear in its length, and $S(B)=S(A)$, proving \eqref{eq:PV}.
 \end{proof}
 
+Regularization matters even for a pure input. Ishizaka and Plenio
+\cite[pp.~2--3 of the preprint]{IP} exhibit strict subadditivity for
+the antisymmetric three-qutrit vector. Their two-copy comparator is
+fully separable. Mori and Yoshida \cite[Thm.~1]{MY1} estimate the
+one-copy cost of bipartite marginals of Haar random states. In their
+work on random tensor networks, the domination in
+\cite[App.~B, Eq.~(177)]{MY2} uses Cauchy--Schwarz on a sum of product
+vectors, as in \eqref{eq:l1} here. In the regimes of their
+Eqs.~(81), (103) and (126), that domination and the Plenio--Vedral
+lower bound imply agreement of the tripartite cost with the entropy
+of one laboratory plus the bipartite marginal cost up to $O(1)$ as
+the bond dimensions grow. Here the state is fixed, and the
+logarithmic loss in the upper bound vanishes per copy.
+
 The identity gives a useful accounting of conditional mutual information. Suppose $XZPY_1\cdots Y_l$ is pure and write $Y=Y_1\cdots Y_l$. In the next display the $Y$ laboratories always remain separate. Then
 \begin{align}
  I(Z:Y\mid X)
@@ -79,33 +93,61 @@ With the same laboratories on the two sides,
 \end{lemma}
 
 \begin{proof}
-First we record a local continuity estimate related to the Wasserstein continuity bound of Mazzola, Sutter and Renner \cite[Prop.~3.1]{MSR}, restated in \cite[Prop.~6]{GLLH}. Suppose states $\alpha,\beta$ agree after deleting a group of local registers of joint dimension $d$, possibly spread across several laboratories. For $u=\frac12\norm{\alpha-\beta}_1$,
+We keep the state and every one-copy dimension fixed throughout. The number of copies in this proof will tend to infinity. We first give a continuity estimate whose dimension refers only to the registers being changed. This is related to the Wasserstein continuity bound in \cite[Prop.~3.1]{MSR}, restated in \cite[Prop.~6]{GLLH}.
+
+\paragraph{Changing one part of a state}
+Let $D$ be the joint system of the registers to be deleted, of dimension $d$, and $K$ all the remaining registers. Either group can extend over several laboratories. For any state $\alpha$,
+\[
+ 0\le\ER(\alpha_{DK})-\ER(\alpha_K)\le\log d-S(D\mid K)_\alpha\le2\log d .
+\]
+The lower bound is local monotonicity. For the upper bound extend an arbitrarily good fully separable comparator on $K$ by $I_D/d$. This maximally mixed state is a product on the deleted local registers. Expanding the divergence gives the middle expression, and weak monotonicity gives the last inequality.
+
+Suppose now that $\alpha_K=\beta_K$ and set $u=\tfrac12\norm{\alpha-\beta}_1$. We claim
 \begin{equation}\label{eq:localcontinuity}
  |\ER(\alpha)-\ER(\beta)|
- \le 2u\log d+(1+u)h_2\big(u/(1+u)\big),
+ \le 2u\log d+(1+u)h_2\big(u/(1+u)\big)=:f_d(u)
 \end{equation}
-where $h_2$ denotes binary entropy. Indeed both values lie within $2\log d$ above the value after deletion. Extend a comparator by an independent maximally mixed register at each site, at cost $\log d$ minus a conditional entropy. For $u>0$ write $\alpha-\beta=u(\alpha'-\beta')$ by normalized positive and negative parts. The new states agree off the same registers. Compare the two mixtures
-$(\alpha+u\beta')/(1+u)=(\beta+u\alpha')/(1+u)$
-using the mixing estimates above. This proves \eqref{eq:localcontinuity}, including the usual global continuity bound by taking the whole system as the deleted group.
+with $h_2$ the binary entropy. For $u=0$ this is immediate. Otherwise the positive and negative parts of $\alpha-\beta$ each have trace $u$. After division by $u$ they are states $\alpha',\beta'$ with the same $K$ marginal, since $\Tr_D(\alpha'-\beta')=0$. Thus $|\ER(\alpha')-\ER(\beta')|\le 2\log d$ by the preceding bound. The two mixtures
+\[
+ \frac{\alpha+u\beta'}{1+u}=\frac{\beta+u\alpha'}{1+u}
+\]
+have equal entanglement. For each decomposition the average entanglement of its constituents lies between the entanglement of this mixture and that same number plus $h_2(u/(1+u))$, by convexity and \eqref{eq:mix}. Subtract the averages and multiply by $1+u$ to get \eqref{eq:localcontinuity}. On $[0,1]$, $f_d$ is continuous, increasing and concave, with $f_d(0)=0$, as follows from
+$(1+u)h_2(u/(1+u))=(1+u)\log(1+u)-u\log u$.
 
-In $n$ copies of the state, average the $Y$ positions over all permutations, with the same permutation in every laboratory. Write $\omega$ for the result. This is a mixture of local unitary images, so $\ER(\omega)\le\ER(\rho_{XY}^{\otimes n})$. Its marginals on $X^n,Y^n$ are unchanged. For $\zeta=\rho_X\otimes\rho_Y$ we have
+\paragraph{Permuting the second list}
+Let $U_\pi$ permute the $n$ copies of the full $Y$ register, and act identically on $X^n$. This is implemented by the same permutation of the local $Y_i$ slots at every laboratory. Set
+\[
+ \omega=\frac1{n!}\sum_{\pi} U_\pi\rho_{XY}^{\otimes n}U_\pi^*,
+ \qquad \zeta=\rho_X\otimes\rho_Y .
+\]
+Convexity and local unitary invariance give $\ER(\omega)\le\ER(\rho_{XY}^{\otimes n})$. Also $\omega_{X^n}=\rho_X^{\otimes n}$ and $\omega_{Y^n}=\rho_Y^{\otimes n}$. Its support lies in the tensor product of these marginal supports, so the divergence below is finite even for singular marginals. Write $d_Y=\dim Y$. We have
 \begin{equation}\label{eq:shuffle}
  D(\omega\Vert\zeta^{\otimes n})=I(X^n:Y^n)_\omega
- \le 2\log\binom{n+d_Y^2-1}{d_Y^2-1}=O(\log(n+1)),
+ \le 2\log\binom{n+d_Y^2-1}{d_Y^2-1}=O(\log(n+1)).
 \end{equation}
-where $d_Y=\dim Y$ is fixed. To see the bound, vectorize $\sqrt\omega$ as a purification, using the conjugate space for the second copy. It is invariant under simultaneous permutation of the $Y$ slots and their purifying partners, because $\sqrt\omega$ commutes with the original permutations. The doubled $Y$ group therefore lies in a symmetric power of a space of dimension $d_Y^2$. Counting multiplicities of basis letters gives the binomial coefficient. Apply data processing to the pure-state mutual information across the doubled groups.
+For the inequality, vectorize $\sqrt\omega$ in the original space tensored with its conjugate. The resulting unit vector purifies $\omega$. Each $U_\pi$ commutes with $\omega$, hence with $\sqrt\omega$. Vectorization therefore fixes the purification under $U_\pi\otimes\overline U_\pi$. After pairing each $Y$ slot with its conjugate partner, this action permutes the $n$ pairs while fixing the doubled $X$ system. Thus the reduced state on the doubled $Y$ system is supported on $\operatorname{Sym}^n(Y\otimes\overline Y)$. Counting multiplicities of the $d_Y^2$ basis letters gives the dimension in \eqref{eq:shuffle}. The mutual information across the doubled cut of the pure vector is twice its marginal entropy, at most twice the logarithm of this dimension. Discard both conjugate systems and apply data processing.
 
-To use the sublinear divergence, change one paired slot at a time. The intermediate states are
-$\omega_{\le j}\otimes\zeta^{\otimes(n-j)}$
-for $0\le j\le n$, ordered by the original pairs of positions. Consecutive terms agree off one slot. Their trace distances $u_j$ obey
+\paragraph{Replacing slots successively}
+A sublinear divergence need not make the two full states close in trace distance. Number the paired $XY$ slots from $1$ to $n$ and define
 \[
- 2\sum_j u_j^2\le(\ln2)\sum_j
- D(\omega_{\le j}\Vert\omega_{<j}\otimes\zeta)
- =(\ln2)D(\omega\Vert\zeta^{\otimes n}),
+ \omega^{(j)}=\omega_{\le j}\otimes\zeta^{\otimes(n-j)}
+ \qquad(0\le j\le n).
 \]
-by telescoping the entropies. Hence the average of $u_j$ tends to zero. Summing \eqref{eq:localcontinuity} at the fixed slot dimension gives
-$\ER(\zeta^{\otimes n})\le\ER(\omega)+o(n)$.
-Division by $n$ proves the lemma.
+The endpoints are $\zeta^{\otimes n}$ and $\omega$. Tracing out slot $j$ from $\omega^{(j)}$ and $\omega^{(j-1)}$ gives the same state. Each change therefore has dimension $d=(\dim X)d_Y$, independent of $j,n$. Put $u_j=\tfrac12\norm{\omega^{(j)}-\omega^{(j-1)}}_1$. The common suffix has trace one. By the trace distance bound in Section~\ref{sec:basics},
+\begin{align*}
+ 2\sum_{j=1}^n u_j^2
+ &\le(\ln2)\sum_{j=1}^n D(\omega_{\le j}\Vert\omega_{<j}\otimes\zeta)\\
+ &=(\ln2)D(\omega\Vert\zeta^{\otimes n}).
+\end{align*}
+Indeed each summand of the divergence sum equals
+$S(\omega_{<j})-S(\omega_{\le j})-\Tr\omega_j\log\zeta$, where $\omega_j$ is the single-slot marginal. The entropy terms telescope and the log terms add on the product support. All supports used here are valid by the marginal support inclusion above, applied also to prefixes.
+
+It follows that $\bar u=n^{-1}\sum_j u_j\le(n^{-1}\sum_j u_j^2)^{1/2}=o(1)$. By \eqref{eq:localcontinuity} and concavity,
+\[
+ \ER(\zeta^{\otimes n})\le\ER(\omega)+\sum_j f_d(u_j)
+ \le\ER(\rho_{XY}^{\otimes n})+n f_d(\bar u).
+\]
+Divide by $n$ and pass to the limit, with $d$ fixed. This proves the lemma.
 \end{proof}
 
 \begin{theorem}\label{thm:cost}
@@ -115,20 +157,39 @@ For every extension by the $Y_i$,
 \end{equation}
 \end{theorem}
 \begin{proof}
-Append $X_1,\ldots,X_l$ successively to their laboratories, starting with $Y$. By \eqref{eq:split}, purifying whenever needed, the total increase is at most
+We need two steps. We first pay for appending $X$ to the laboratories. We then remove the contribution of the old registers by iterating an inequality with independent auxiliary states.
+
+\paragraph{The increment with arbitrary auxiliary correlations}
+Let $\tau_{Z_1\cdots Z_l}$ be any fixed state on additional finite registers. It can be entangled across the laboratories. The full input is $\rho_{XY}\otimes\tau_Z$, so $Z$ is independent of $XY$. Start with registers $Y_i Z_i$ in laboratory $i$, and append $X_1,\ldots,X_l$ in order. At each step use the corresponding marginal of this fixed input. Put $X_{<i}=X_1\cdots X_{i-1}$ and let the subscript $-i$ denote all laboratories other than $i$. By \eqref{eq:split} the increase at step $i$ is at most
+\begin{align*}
+ I(X_i:Y_{-i}X_{<i}Z_{-i}\mid Y_iZ_i)
+ &=S(X_i\mid Y_iZ_i)-S(X_i\mid YX_{<i}Z)\\
+ &=S(X_i\mid Y_i)-S(X_i\mid YX_{<i}).
+\end{align*}
+For this use of \eqref{eq:split}, purify the current marginal including $X_i$, put the purifying system in the complementary term and drop that nonnegative term. All other laboratories remain separate in the entanglement measure. The second equality cancels the entropies of $Z_i$ and $Z$ separately by the product assumption. It uses no independence among the $Z_i$. The chain rule now gives
 \[
- \sum_i I(X_i:Y_{-i}X_{<i}\mid Y_i)=\gamma(X\mid Y).
+ \EE(\rho_{XY}\otimes\tau_Z)
+ \le\EE(\rho_Y\otimes\tau_Z)+\sum_i S(X_i\mid Y_i)-S(X\mid Y)
+ =\EE(\rho_Y\otimes\tau_Z)+\gamma(X\mid Y).
 \]
-For two laboratories this bound on the increase is \cite[Eq.~(40) of the preprint]{LiWi}. We need a bound on $\EE(\rho_X)$ itself. The key is that the bound on the increase is unchanged by keeping any independent extra state distributed among the laboratories. For $j\ge1$, keep $j-1$ independent copies of $\rho_X$ as this extra state. Apply Lemma~\ref{lem:shuffle} to separate the fresh $X$ from everything else, then use the preceding estimate to obtain
+For two laboratories the bound on the increase without auxiliary registers appears in Li and Winter \cite[Eq.~(40) of the preprint]{LiWi} and Berta and Tomamichel \cite[Prop.~11, Eq.~(132)]{BT}.
+
+\paragraph{From an increment to the marginal}
+For an integer $j\ge1$ take $\tau_Z=\rho_X^{\otimes(j-1)}$, using trivial registers when $j=1$. Apply Lemma~\ref{lem:shuffle} to the full state with one list the fresh $X$ registers and the other list all $YZ$ registers. Their respective marginals are $\rho_X$ and $\rho_Y\otimes\rho_X^{\otimes(j-1)}$. Thus
 \begin{align*}
  \EE(\rho_X^{\otimes j}\otimes\rho_Y)
  &\le\EE(\rho_X^{\otimes(j-1)}\otimes\rho_{XY})\\
  &\le\EE(\rho_X^{\otimes(j-1)}\otimes\rho_Y)+\gamma(X\mid Y).
 \end{align*}
-Iterate, discard $Y$ and divide by $j$. The initial term $\EE(\rho_Y)/j$ tends to zero.
+The first inequality is between regularized quantities for this fixed $j$. The preceding proof takes its copy limit separately for each $j$ and requires no uniform estimate as the auxiliary dimension grows. Iterating the displayed inequality, discarding $Y$ locally and using weak additivity on identical copies gives
+\[
+ j\EE(\rho_X)\le\EE(\rho_X^{\otimes j}\otimes\rho_Y)
+ \le\EE(\rho_Y)+j\gamma(X\mid Y).
+\]
+The initial cost is finite and independent of $j$. Divide by $j$ and let $j$ tend to infinity. No additivity for different states is used.
 \end{proof}
 
-In particular, with the convention that conditional entanglement of mutual information is half the infimum of \eqref{eq:gamma} over extensions \cite{YHH}, we have $\EE\le2E_{\rm CEMI}$. We will need \eqref{eq:cost} for explicitly chosen extensions.
+Following Yang, Horodecki and Wang \cite[Def.~1 and Eq.~(2)]{YHH}, let $E_{\rm CEMI}$ be half the infimum of \eqref{eq:gamma} over extensions. Thus $\EE\le2E_{\rm CEMI}$. Li and Winter \cite[Prop.~6, part~2 and Eq.~(41)]{LiWi} bounded the regularized relative entropy of entanglement measured by two-way LOCC. Berta and Tomamichel \cite[Eqs.~(107), (139) and (151)]{BT} obtained bounds with separable measurements for two and three parties and indicated a multipartite extension in \S3.5. In \eqref{eq:cost} the divergence of the marginal from fully separable states is the ordinary quantum relative entropy, regularized over copies. We use the bound for specific extensions.
 
 \begin{corollary}\label{cor:cemi}
 Bipartite conditional entanglement of mutual information can exceed squashed entanglement by an arbitrarily large factor.
@@ -144,4 +205,4 @@ For comparison, squashed entanglement is half the infimum of $I(A:B\mid R)$ over
 which tends to zero. This proves the claim.
 \end{proof}
 
-The comparison of these two extension measures was discussed after Eq.~(101) of \cite{BT}. Wilde \cite[Thm.~6.1]{Wilde} reports that the displayed upper bound on squashed entanglement is exact for even $d$. We use only the upper bound for the separation and only \eqref{eq:cost} in the sequel.
+Li and Winter \cite[Fig.~1]{LiWi} and Berta and Tomamichel \cite[after Eq.~(101)]{BT} discuss the separation question for these two extension measures. Wilde \cite[Thm.~6.1]{Wilde} reports that the displayed upper bound on squashed entanglement is exact for even $d$. We use only the upper bound for the separation and only \eqref{eq:cost} in the sequel.

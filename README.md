@@ -9,8 +9,8 @@ The three manuscripts below were first posted as review copies on 14 December 20
 | Paper | Pages | Materials |
 | --- | ---: | --- |
 | [Arity and Witness Bounds for Information Inequalities and Bag Containment](papers/linear-information-inequalities/undecidability-of-linear-information-inequalities-and-bag-containment.pdf) (revised 15 December) | 16 | [Source, prior work and checks](papers/linear-information-inequalities/) |
-| [Unconditional Quantum Entropy Inequalities and the Classical Entropy Cone](papers/quantum-entropy-inequalities/unconditional-quantum-entropy-inequalities.pdf) | 29 | [Source and checks](papers/quantum-entropy-inequalities/) |
-| [Universal Sections and Noncomputable Optima for Entropy Inequalities](papers/entropy-optimization/universal-sections-and-noncomputable-optima.pdf) | 15 | [Source and checks](papers/entropy-optimization/) |
+| [Eight-System Entropy Inequalities and an Integer Retraction onto the Classical Cone](papers/quantum-entropy-inequalities/unconditional-quantum-entropy-inequalities.pdf) (revised 15 December) | 35 | [Source, prior work and checks](papers/quantum-entropy-inequalities/) |
+| [Support Profiles and Finite Attainment in Entropy Optimization](papers/entropy-optimization/universal-sections-and-noncomputable-optima.pdf) (revised 15 December) | 17 | [Source, prior work and checks](papers/entropy-optimization/) |
 
 ### Reading guide
 
@@ -18,7 +18,7 @@ The first two papers can be read independently.
 
 - **Classical validity and databases.** Theorem 2.1 encodes a computation with a uniform bound on the error in the entropy constraints. Theorem 3.1 applies it to weak validity of a single linear information inequality at each fixed arity from 6048, and Proposition 3.2 bounds the size of violations for this implementation. Section 4 translates validity into containment of conjunctive queries under bag semantics.
 - **Quantum entropy.** Theorem 6.1 realizes the classical entropy cone as an exposed face and an integer linear retract of a larger quantum entropy cone. For the eight-system inequalities and the three-dimensional sections, the end of Section 1 gives a shorter route to Section 7. The [coefficient table](papers/quantum-entropy-inequalities/eight-system-forms.tsv) specifies the three forms used there.
-- **Geometry and optimization.** Section 2 states the inputs from the first two papers. The classical results use the simulation theorem. Their quantum counterparts also use the retraction. Section 4 explains how fixing total quantum entropy or the entropy of one designated classical variable can give noncomputable finite suprema.
+- **Geometry and optimization.** Section 2 states the inputs from the first two papers. The classical results use the simulation theorem. Their quantum counterparts also use the retraction. Section 4 treats optimization with total quantum entropy, or the entropy of one designated classical variable, as the unit, and the problem of deciding whether an optimum is attained at a finite example.
 
 ## Quantum information and zero-error capacity
 

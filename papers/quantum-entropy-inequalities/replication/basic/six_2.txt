@@ -1,0 +1,10 @@
+1/2 I a Bcd A
+1/2 I a Bd Ac
+1/2 I a d A
+1 I a c b
+1 I a b c
+1/2 W a A cd
+1 I b aAcd B
+1 W ab AB cd
+1/2 I c d A
+1/2 I c d -

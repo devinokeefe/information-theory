@@ -1,7 +1,7 @@
 \section{Exact images and the geometry of valid laws}\label{sec:laws}
 
 \subsection{One machine for every enumerable list}
-The number of variables in Theorem~\ref{thm:machine} depends on its finite control. We now fix the control once for each output dimension and select the entire list by coefficients.
+The number of variables in Theorem~\ref{thm:machine} depends on its finite control. Chen \cite[\S4]{ChenImages} selects a program with the tangent to a parabola. Here we use integer tags and retain conditional entropy readouts to permit the normalization in Section~\ref{sec:optimization}. We fix the control once for each output dimension and select the entire list by coefficients.
 
 \begin{lemma}\label{lem:tag}
 Let $(W_t)_{t\ge1}$ be a uniformly c.e.\ family of subsets of $\N^d$. There are fixed forms $M_1,\ldots,M_d$ of the kind in Theorem~\ref{thm:machine}(iii) and a nonnegative form $T_k$ with coefficients quadratic in $k$ such that on the closed classical cone,
@@ -33,12 +33,26 @@ For every $d\ge1$ there is an $n$ such that for every c.e.\ $W\subseteq\Z^d$, an
 The map is effective from an index of $W$. The set $\cone W$ itself is an image of an exposed face. Neither image in these statements requires a subsequent closure.
 \end{theorem}
 \begin{proof}
+\emph{Deduction from Chen.}
+In dimension $d+1$ apply \cite[Thm.~4]{ChenImages} to
+\[
+ D=(W\times\{0\})\ \cup\ \{(\pm e_i,1):1\le i\le d\}.
+\]
+The added rays generate the epigraph of the $\ell^1$ norm. Indeed at height one their convex hull is the unit ball. Thus the finite conic hull of $D$ is \eqref{eq:thick}, even for empty $W$. These rays also give full span and a known interior ball. The closed $\ell^\infty$ ball of radius $1/(d+1)$ about $(0,1)$ lies in their cone. This supplies the data for Chen's effective construction, simultaneously for the classical cone and the rank cone over every field. The last row is nonnegative on the source. On the exposed face where that row vanishes the first $d$ rows give exactly $\cone W$. For the quantum case precompose with the surjection $R$ of Theorem~\ref{thm:faces}.
+
+\emph{Counter construction used below.}
 Enumerate all programs listing integer vectors of length $d$, ignoring malformed outputs. Split each vector into its positive and negative parts to obtain the family of Lemma~\ref{lem:tag} in dimension $2d$. At the selected index $k$ put $x_i=M_{i+}-M_{i-}$ and $t=T_k$. The estimate gives inclusion in \eqref{eq:thick}. Exact witnesses and conic combinations realize the first summand. Introduce two more variables per axis, and add the difference of their individual entropies to $x_i$ and their sum to $t$. The change belongs to the second summand. Conversely the rays $(\pm e_i,1)$ are obtained by giving entropy only to the corresponding variable. They generate the second summand, so this proves equality. The face $t=0$ gives the last assertion. For quantum inputs precompose with $R$ as in \eqref{eq:equiv}.
 \end{proof}
 
 Every point of \eqref{eq:thick} is already realized by finite conic combinations of linear examples. In particular, the image can fail to be closed even on a closed cone. One may take $W=\{(j,1):j\ge1\}$ and inspect the slice $t=0$.
 
 \subsection{Which sets can be cut out by valid inequalities?}
+
+The conical classification below is also the polar form of Chen's closed-image theorem \cite[Thm.~1]{ChenImages}. For a linear map $B$ into coefficient space,
+\[
+             B^{-1}\pcone_n=(\overline{B^\st\mathcal E_n})^\circ .
+\]
+The formula follows by pairing with every source vector. Thus for a pointed target cone it suffices to enumerate a dense set of rational directions of its polar and use Chen's theorem. The proof below includes the effective enumeration, the treatment of lines and a reduction of affine sets to cones. Chen's compact universality theorem \cite[Thm.~7]{ChenImages} concerns images of faces of a compact slice of the source. Here we ask about preimages of valid laws and include unbounded targets.
 
 A related universality theorem in symbolic dynamics is due to Chazottes, Gambaudo, Hochman and Ugalde \cite[Thm.~8 of the preprint]{CGHU}. For shifts in lattice dimension at least two they realize compact effective convex sets as rational images of rational faces of marginal bodies of shift-invariant measures. Here we take preimages of a cone of valid laws, with the number of variables depending only on the dimension of the parameter space.
 
@@ -91,7 +105,7 @@ The pointed-cone construction is uniform from an enumerator of the open compleme
 There is a dual formulation. A closed convex cone $P\subseteq\R^d$ is the closure of a rational linear image of $\mathcal E_n$, at the same sufficiently large $n$, if and only if its span is rational and one can enumerate all rational open boxes meeting $P$. Necessity follows from the common-bit basis and dense rational-state tests with rational nonnegative scaling. For sufficiency $P^\circ$ is effectively closed. Indeed, to exclude a point it suffices to find an open box meeting $P$ on whose closure the pairing is strictly positive throughout a neighborhood of that point. This is enumerable by testing vertices of two rational boxes. The lineality of $P^\circ$ is the orthogonal complement of the span of $P$. Apply Theorem~\ref{thm:sections} and take polars, using $(B^\st \mathcal E_n)^\circ=B^{-1}\pcone_n$ for a linear map $B$.
 
 \subsection{Geometry and logical complexity}
-Two small plane sections give useful distinctions between algebraic, topological and algorithmic complexity.
+Chen \cite[\S5]{ChenImages} already obtains parameter-free integer definability and interpretation of second-order arithmetic for the classical and rank cones. Polarity transfers definability to their duals. We give an argument with two plane sections that also counts extreme rays.
 
 \begin{corollary}\label{cor:rich}
 For every sufficiently large fixed $n$, the cone $\pcone_n$ has continuum many extreme rays. Neither $\mathcal E_n$ nor $\pcone_n$ is semialgebraic. Each, used as a predicate in the ordered real field, defines the nonnegative integers without real parameters.
@@ -104,16 +118,18 @@ For the other assertions take
       K=\conv\big(\{(0,0)\}\cup
                     \{(j^{-1},j^{-2}):j=1,2,\ldots\}\big).
 \]
-This is compact, and truncation at $m$ gives rational polygons with Hausdorff error at most $2/m$, so $K$ is effectively closed. Its extreme points are exactly the displayed points, by strict convexity of the parabola and the description by finite convex combinations. Extremality is definable by the absence of a nontrivial midpoint representation. Taking reciprocals of the positive first coordinates of the extreme points and adjoining zero defines $\N$. The rational affine realization uses no real parameters, and either cone defines the other by the polar formula. Semialgebraicity would now contradict real quantifier elimination, since a semialgebraic subset of the line has only finitely many connected components.
+This is compact, and truncation at $m$ gives rational polygons with Hausdorff error at most $2/m$, so $K$ is effectively closed. Its extreme points are exactly the displayed points, by strict convexity of the parabola and the description by finite convex combinations. Extremality is definable by the absence of a nontrivial midpoint representation. Taking reciprocals of the positive first coordinates of the extreme points and adjoining zero defines $\N$. The rational affine realization uses no real parameters, and either cone defines the other by the polar formula. Semialgebraicity would now contradict real quantifier elimination \cite{Tarski}, since a semialgebraic subset of the line has only finitely many connected components.
 \end{proof}
 
-In fact each predicate is interdefinable with $\N$ over the ordered real field. For comparison, Li \cite{LiLogic} interprets arithmetic in a first-order language quantifying over random variables. Here the only additional predicate is one fixed finite-dimensional cone. For the converse use the effectively open complement of $\pcone_n$. Its enumerated rational boxes can be described by natural numbers and a finite computation. For completeness, finite lists $a_0,\ldots,a_m$ can be described in arithmetic by two integers $u,v$ so that $a_i$ is the remainder of $u$ modulo $1+(i+1)v$. Choose $v$ larger than all entries and divisible by $(m+1)!$. The moduli are then pairwise coprime, so a suitable $u$ exists by the Chinese remainder theorem. This permits arithmetic quantification over a finite counter computation by coding each counter and the state sequence and checking every successive step. Membership in an enumerated box is an ordinary real comparison. Finally use polarity to recover $\mathcal E_n$.
+In fact each predicate is interdefinable with $\N$ over the ordered real field. For comparison, Li \cite[Thm.~1 of the preprint]{LiLogic} interprets arithmetic in a first-order language quantifying over random variables. Here the only additional predicate is one fixed finite-dimensional cone. For the converse use the effectively open complement of $\pcone_n$. Its enumerated rational boxes can be described by natural numbers and a finite computation. We recall the finite sequence coding also used in \cite[Def.~8 of the preprint]{LiLogic}. Finite lists $a_0,\ldots,a_m$ can be described in arithmetic by two integers $u,v$ so that $a_i$ is the remainder of $u$ modulo $1+(i+1)v$. Choose $v$ larger than all entries and divisible by $(m+1)!$. The moduli are then pairwise coprime, so a suitable $u$ exists by the Chinese remainder theorem. This permits arithmetic quantification over a finite counter computation by coding each counter and the state sequence and checking every successive step. Membership in an enumerated box is an ordinary real comparison. Finally use polarity to recover $\mathcal E_n$.
 
 This also identifies the strength of the first-order theory of either expansion. A subset $A\subseteq\N$ is coded by the real $\sum_{j\in A}2\cdot3^{-j-1}$, with digits recovered using finite prefixes and integer powers of three. The possible tails have size at most one after shifting past a digit. To avoid the ambiguity at a tail of all twos, recover digit $j$ by subtracting the earlier partial sum and comparing the remainder to $\frac32\,3^{-j-1}$. The earlier digits can be quantified as a finite list, requiring a tail in $[0,3^{-j}]$ after the first $j$ places. Restrict the codes to reals admitting such prefixes of all lengths, with digits zero or two. Disjoint prefix intervals ensure uniqueness. Thus full second-order arithmetic, quantifying over integers and their subsets, is interpreted. Conversely reals and their operations can be coded by rational cuts in second-order arithmetic, including the enumerated-box tests. The reductions on sentences in both directions are effective.
 
 \subsection{Linear ranks and restricted state families}
 
 Why can the witnesses in Theorem~\ref{thm:weak} all be linear, when linear observations obey additional inequalities? The simulation is sound on the full entropy cone, while its completeness uses just a particular list of linear examples. The same distinction applies to all the generators used in Theorem~\ref{thm:image}.
+
+Franks \cite[\S7.2 and supplement]{Franks}, Chen \cite[\S9]{ChenBag} and EW \cite{EW} already treat rank hardness. Chen's construction \cite{ChenImages} works simultaneously across fields. K\"uhne and Yashfe \cite[Thm.~1.4 of the preprint]{KY} consider a different input, approximate multilinear representability of a specified matroid.
 
 A rank vector records the dimensions of the sums of subfamilies of a finite list of subspaces of a common finite-dimensional vector space. A mixed stabilizer state means the normalized projector onto a nonzero simultaneous eigenspace of commuting Pauli operators. At a prime radix $q$ these operators are tensor products of shifts $x\mapsto x+a$ and diagonal phases $x\mapsto\exp(2\pi \mathrm i b x/q)$ on the basis indexed by $\mathbb F_q$, up to scalar phases. We take the closed conic hull of the respective vectors in each case.
 
@@ -127,7 +143,7 @@ For any field one can use its prime field at the level of cones. To see this, ge
 
 The witnesses in the simulation work in every prime characteristic. They also work over the rationals, since the same integer matrices reduce to those witnesses at arbitrarily large primes. Thus the proof of Theorem~\ref{thm:weak} gives hardness and the proof of Theorem~\ref{thm:image} gives the exact images. Prime-field matrices can be enumerated and all ranks computed. This proves the upper bound and permits the same effective closedness argument for the dual. The common-bit basis consists of rank vectors, so the full argument of Theorem~\ref{thm:sections} and Corollary~\ref{cor:rich} applies.
 
-For the relation between stabilizer cones and ranks see also \cite{SongCao}. Here we can use the same matrices over the specified prime field followed by the diagonal repetition $J$. A uniform diagonal mixture on a linear subspace is the normalized joint fixed-space projector of the phase operators from its annihilator. This supplies the witnesses. Soundness follows from inclusion in $\QQ_n$. Such stabilizer projectors, and all other normalized joint eigenspace projectors of commuting Pauli operators, have algebraic entries and can be enumerated at each size. The common-bit basis is again present up to a constant factor.
+Song and Cao \cite[Props.~2 and~5, Supplementary Lemma~8.1]{SongCao} relate stabilizer cones to a self-dual slice of the rank cone and use the standard doubled-code purification. Tracing out the extra codeword gives a uniform diagonal mixture on the code. Here take the code obtained from the simulation matrices over the specified prime field followed by the diagonal repetition $J$. The full-tuple register in $J$ is retained and is distinct from any discarded copy. A uniform diagonal mixture on a linear subspace is the normalized joint fixed-space projector of the phase operators from its annihilator. This supplies the witnesses. Soundness follows from inclusion in $\QQ_n$. Such stabilizer projectors, and all other normalized joint eigenspace projectors of commuting Pauli operators, have algebraic entries and can be enumerated at each size. The common-bit basis is again present up to a constant factor.
 \end{proof}
 
 In particular the same three-form reduction works for every nonempty collection of fields. The exact image assertion also holds with no effectiveness requirement on the collection. The enumeration argument for the upper bound, in contrast, uses knowledge of the allowed characteristics.

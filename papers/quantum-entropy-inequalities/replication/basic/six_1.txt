@@ -1,0 +1,6 @@
+1/2 I a d A
+1 I a c b
+1/4 I aA bB cd
+1/4 I ab cd AB
+3/4 W ab AB cd
+1/2 I c Bd b

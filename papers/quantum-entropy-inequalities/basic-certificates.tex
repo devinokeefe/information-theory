@@ -1,0 +1,62 @@
+\paragraph{Which inequalities are basic?}
+We record exact certificates on the basic cone. They avoid any approximation and will also improve the bound at index two. In this paragraph $C,D$ abbreviate the blocks $C_*,D_*$. Write
+\[
+ W(Y;T,U)=S(Y\mid T)+S(Y\mid U)
+\]
+for weak monotonicity on disjoint blocks. The identity
+\begin{align*}
+ \gamma(Y:Y'\mid T:T')={}&I(Y:T'\mid T)+I(Y':T\mid T')\\
+ &+I(Y:Y'\mid TT')
+\end{align*}
+shows that $\epsilon-I(X_1:X_2\mid CD)\ge0$. Define
+\begin{align*}
+ R_0={}&\epsilon-I(X_1:X_2\mid CD)
+   +I(A_1:C_2\mid C_1)+I(B_1:C_1\mid C_2)\\
+   &+I(A_2:D_2\mid D_1)+I(B_2:D_1\mid D_2),\\
+ H_0={}&I(A_1:B_1\mid C)+I(A_2:B_2\mid D)+I(X_1:X_2\mid CD)+I(C:D)\\
+   &-S(A_1)-S(A_2)-S(B_1)-S(B_2).
+\end{align*}
+Thus $R_0\ge0$. Collecting the four cross pairs in \eqref{eq:forms8} gives
+\begin{align}
+ Z-26\Lambda-18\epsilon &=2R_0+4r+a+b+2H_0,\notag\\
+ 2G+w_A-24\Lambda-19\epsilon &=2R_0+2r+3a+2b+2H_0 .\label{eq:basic8}
+\end{align}
+For instance $s_{AC}+s_{BC}-S(U)$ is $I(A_1 C_1:B_1 C_2)$. Subtract $I(C_1:C_2)$ and use the displayed expansion of $\gamma$. Do the same with $s_{AD}+s_{BD}-S(V)$, and use
+$\Lambda=2(a+b+S(C)+S(D))-\sum_{J,i}S(J_i)+8\epsilon$.
+
+Here are positive decompositions of the two remainders. Let $\sigma$ exchange the two rows, swapping subscripts $1,2$ on $A,B$ and interchanging the blocks $C,D$. Let $\rho$ interchange $A$ with $B$ while keeping $C,D$ fixed. Apply the permutations to all arguments, including conditioning sets. A fixed summand is counted with its multiplicity. Expanding $I$ and $W$ gives the following identities on arbitrary normalized set functions.
+\begin{align*}
+ 4r+a+b+2H_0
+  &=(1+\sigma)(1+\rho)\Big[
+      \tfrac12 I(A_1:D\mid A_2)+I(A_1:C\mid B_1)\\
+  &\quad+\tfrac14 I(A_*:B_*\mid CD)+\tfrac14 I(X_1:CD\mid X_2)\\
+  &\quad+\tfrac34 W(X_1;X_2,CD)+\tfrac12 I(C:B_2D\mid B_1)\Big],\\[2pt]
+ 2r+3a+2b+2H_0
+  &=(1+\sigma)\Big[
+   \tfrac12 I(A_1:B_2CD\mid A_2)+\tfrac12 I(A_1:B_2D\mid A_2 C)\\
+  &\quad+\tfrac12 I(A_1:D\mid A_2)+I(A_1:C\mid B_1)+I(A_1:B_1\mid C)\\
+  &\quad+\tfrac12 W(A_1;A_2,CD)+I(B_1:A_*CD\mid B_2)\\
+  &\quad+W(X_1;X_2,CD)+\tfrac12 I(C:D\mid A_2)+\tfrac12 I(C:D)\Big].
+\end{align*}
+All terms have nonnegative coefficients and disjoint arguments within each information or weak monotonicity term.
+
+For completeness, $\Lambda\ge7\epsilon$ also follows from the basic inequalities. For disjoint $J_1,J_2,T$ compare $S(J_1\mid T)$ with $-S(J_1\mid J_2)$ by weak monotonicity and $S(J_1\mid J_2 T)$ with $S(J_1\mid J_2)$ by strong subadditivity. Subtract, repeat with the two sites exchanged and average. This gives
+\[
+ I(J_1:J_2\mid T)\ge -S(J_1\mid J_2)-S(J_2\mid J_1).
+\]
+Use the final term of the $\gamma$ expansion for $\epsilon_C,\epsilon_D$ with conditioning systems $XD,XC$ respectively. For the remaining two pairs use
+\[
+ I(X_1:X_2\mid CD)\ge I(A_1:A_2\mid CD)+I(B_1:B_2\mid CD A_*),
+\]
+by the chain rule. Adding pays for the negatives of all eight conditional entropies whose sum is $\Lambda-8\epsilon$. This proves the assertion. Thus \eqref{eq:basic8} gives $Z\ge26\Lambda+18\epsilon$ and $2G+w_A\ge24\Lambda+19\epsilon$. In particular $Z\ge0$ and $G+w_A\ge0$ are basic, since $w_A\ge0$.
+
+\paragraph{A smaller penalty at index two}
+Write $L_s=a_sG+b_sZ+w_A$. The strengthened law at $s=3$ gives $L_3\ge(7\cdot6+5\cdot14)\Lambda=112\Lambda$. Therefore
+\begin{equation}\label{eq:penalty8}
+ 5L_2=L_3+4(2G+w_A)\ge208\Lambda+76\epsilon .
+\end{equation}
+This explains why the first separating member is already implied by the next one and the basic laws. To state the coefficient convention explicitly, write $G_0=G-13\Lambda$ and $Z_0=Z-28\Lambda$. The original $L_2$ contains $67\Lambda$ when expanded in $G_0,Z_0,w_A$. We have proved
+\[
+    3G_0+Z_0+w_A+\tfrac{127}{5}\Lambda-\tfrac{76}{5}\epsilon\ge0 .
+\]
+Only the coefficient of the separately displayed $\Lambda$ is being compared. An outside numerical search reported no violation with $5.5\Lambda$ in place of $67\Lambda$ in the original expanded law. Such tests concern particular states. Whether that smaller coefficient works universally is open here.

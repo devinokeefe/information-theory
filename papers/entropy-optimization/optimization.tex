@@ -26,7 +26,7 @@ Use an enumeration of all programs listing rational vectors, ignoring malformed 
 \end{equation}
 
 \paragraph{The denominator bits}
-Write $M_0=H(X_1\mid V_1)+H(X_2\mid V_2)$ as in Theorem~\ref{thm:machine}. Add a fresh variable $Z$ and let
+Chen \cite[\S7, one numerator and one paid input]{ChenImages} uses hidden coordinates to charge the entropy of a named variable to a scalar readout. We use this idea for the common denominator of all the costs. Write $M_0=H(X_1\mid V_1)+H(X_2\mid V_2)$ as in Theorem~\ref{thm:machine}. Add a fresh variable $Z$ and let
 \[
       e=I(Z:V_1 V_2)+H(Z\mid X_1 X_2).
 \]
@@ -126,7 +126,7 @@ Use Lemma~\ref{lem:dilution} to conclude. The construction is uniform given the 
 
 \subsection{Two fixed costs and the attainment problem}
 
-Taking $d=1$ already realizes all finite left-c.e.\ reals. A single pair of costs encodes the entire list of bounded ones.
+Chen \cite[\S7]{ChenImages} already realizes all positive left-c.e.\ sharp factors for approximate implication. His proof distinguishes finite attainment from approximation on a constrained face. Here the only restriction in the ratio is positivity of one specified entropy. Taking $d=1$ in Theorem~\ref{thm:profiles} realizes all finite left-c.e.\ reals. We encode an entire bounded sequence with one pair of costs.
 
 \begin{corollary}\label{cor:universal}
 For each of the two normalizations there exist two fixed integer forms $A,B$, nonnegative on the cone, for which the numbers
@@ -180,7 +180,7 @@ $g(w)=\dist(w,K)$ in Euclidean distance is convex and continuous. It is uniforml
 \end{equation}
 The forms have $F_i\le0$ on $H_*=0$. Consequently $K$ is precisely the set of weights making $\sum_i w_i F_i\le0$ valid without any condition on the state. On the affine hyperplane $\sum w_i=1$ a negative weight is excluded by testing just its cost direction at $H_*=0$ in Theorem~\ref{thm:upper}. Those directions also prove injectivity of the coefficient map. For a nonempty effectively closed convex $K\subseteq[0,1]^d$, take $d+1$ weights, substitute $w_i=x_i/(d+1)$ for $i\le d$ and complete to sum one. Apply the theorem on the whole simplex to $w\mapsto\dist((d+1)(w_1,\ldots,w_d),K)$. This gives the distance on the original cube, with exactly $K$ as the affine preimage of validity.
 
-Here is the connection with the weight question in \cite{AKKNS,Decision,Dagstuhl}. The assertion
+Chen \cite[\S5, domains of parameters]{ChenImages} already classifies the possible certifying sets, even allowing the empty set. Equation~\eqref{eq:metric} also prescribes the distance at every weight. We recall the connection with the weight question in \cite[extended version, Thm.~7.1]{AKKNS}, \cite[Thm.~16]{Decision} and \cite[Problem~(4.3)]{Dagstuhl}. The assertion
 \begin{equation}\label{eq:maxlaw}
       \max_i L_i(h)\ge0\qquad(h\in\mathcal E_n)
 \end{equation}
@@ -200,7 +200,7 @@ To balance the classical forms, introduce one new variable $T$ and replace every
 \[
             h(J)-\sum_{i\in J}H(i\mid[n]\setminus\{i\},T).
 \]
-This is the restriction of the tightening of the enlarged vector, obtained by subtracting each variable's entropy conditioned on all the others from every coordinate containing that variable. The tightening theorem of Mat\'u\v{s} and Csirmaz \cite[Thm.~1]{MatTight} shows that the result lies in $\CC_n$. The map kills every modular vector of the enlarged space. Conversely, giving $T$ the full original tuple leaves the original coordinates unchanged under this operation. The entire set of certifying weights is preserved.
+This is the restriction of the tightening of the enlarged vector, obtained by subtracting each variable's entropy conditioned on all the others from every coordinate containing that variable. The tightening theorem of Mat\'u\v{s} and Csirmaz \cite[Cor.~2, p.~6010, Thm.~1 of the preprint]{MatTight} shows that the result lies in $\CC_n$. The map kills every modular vector of the enlarged space. Conversely, giving $T$ the full original tuple leaves the original coordinates unchanged under this operation. The entire set of certifying weights is preserved.
 \end{proof}
 
-Individual balance in the last assertion differs from the group balance assumption of \cite[Def.~12 and Thm.~13]{Decision}. The example with two balanced rows has zero balance matrix. The validity of \eqref{eq:maxlaw} itself is co-c.e.-complete at sufficiently large fixed arity, by enumeration of strict violations and the single-row case of Theorem~\ref{thm:weak}. Thus it is many-one equivalent to ordinary weak validity despite the failure of rational certificates.
+Individual balance in the last assertion differs from group balance in \cite[Def.~12]{Decision}. Our two individually balanced rows have zero balance matrix, whereas group balance would require rank one. Our argument uses no rationality assertion for group-balanced systems. The validity of \eqref{eq:maxlaw} itself is co-c.e.-complete at sufficiently large fixed arity, by enumeration of strict violations and the single-row case of Theorem~\ref{thm:weak}. Thus it is many-one equivalent to ordinary weak validity despite the failure of rational certificates.
