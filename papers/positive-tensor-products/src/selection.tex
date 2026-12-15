@@ -1,0 +1,162 @@
+\Needspace{10\baselineskip}
+\section{Selecting a marginal at an adaptive scale}\label{sec:selection}
+
+We need a marginal that is an exact short mixture of states with small average total correlation. We use $S(\rho)=-\Tr\rho\log\rho$ and
+\[
+ D(\rho\|\sigma)=\Tr\rho(\log\rho-\log\sigma)
+\]
+when $\supp\rho\subseteq\supp\sigma$, with value $+\infty$ otherwise. Throughout the proof a logarithm on the support is extended by zero on the kernel. For $H\ge0$ we take
+\[
+ H^z=\sum_{\lambda>0}e^{z\log\lambda}\Pi_\lambda
+\]
+using its spectral projections. In particular $H^0=\Pi_H$ projects onto $\supp H$.
+
+For a state on named systems let $S(A)$ denote its marginal entropy, $S(A|B)=S(AB)-S(B)$ and $I(A:B)=S(A)-S(A|B)$. We use data processing for $D$ under partial trace \cite[Theorem~1]{MHR}. In particular mutual information cannot increase when discarding systems. For a state $\gamma$ on a set $K$ of sites,
+\begin{equation}\label{eq:total}
+ D\!\left(\gamma\middle\|\bigotimes_{j\in K}\gamma_j\right)
+      =\sum_{j\in K}S(\gamma_j)-S(\gamma).
+\end{equation}
+Indeed every marginal kernel projection has expectation zero in $\gamma$, so it annihilates $\gamma$ after extension by identities. The logarithm of the product on its support is the sum of the local logarithms. The two-site case gives subadditivity and $I(A:B)=D(\rho_{AB}\|\rho_A\otimes\rho_B)$. Also $I(A:B)\le2\log\dim A$, by applying subadditivity to $A$ and a purifying system for $AB$.
+
+\begin{lemma}[Selection]\label{lem:select}
+Let $\omega^{(n)}$ be arbitrary states on $n$ sites with dimensions bounded by a fixed $d\ge2$. For any sequence $a_n\ge1$ with $a_n=o(n)$ there are sets $K=K_n\subseteq[n]$, $k=|K|$, such that $a_n=o(k)$, $k=o(n)$, and
+\begin{equation}\label{eq:select}
+ \omega^{(n)}_K=\sum_{h=1}^N w_h\gamma_h,\qquad
+ \log N=o(k),\qquad
+ \sum_h w_h D\!\left(\gamma_h\middle\|\bigotimes_{j\in K}(\gamma_h)_j\right)=o(k).
+\end{equation}
+Here $\gamma_h$ are states on $K$ and the positive weights sum to one. Both $k$ and $K$ may depend on the state. A single $K$ works for all records $h$.
+\end{lemma}
+
+Wang \cite[\S4, Lemma~4]{XWang} selected one site nearly separable from a reference in the qutrit determinant problem. Conditioning on measurements to reduce correlations has precedents in Brand\~ao and Harrow \cite[Theorem~2]{BHlocal} and \cite[Theorem~17]{BHproduct}. The trace-norm estimate in the latter theorem for arbitrary states grows exponentially in the number of retained sites. Here we need to exceed any prescribed sublinear scale and keep both costs in \eqref{eq:select} small on that scale.
+
+\subsection{One measurement for many sites}
+For a measurement of $R$ with positive effects summing to the identity, let $Y$ denote the classical outcome. On the unmeasured system $A$, an effect $F_y$ induces the subnormalized state $\Tr_R[(\Id\otimes F_y)\rho_{AR}]=q_y\rho_{A|y}$. Zero-probability outcomes contribute zero. Then
+\begin{equation}\label{eq:outcome}
+ I(A:Y)=S(\rho_A)-\sum_y q_y S(\rho_{A|y})
+       =\sum_y q_yD(\rho_{A|y}\|\rho_A).
+\end{equation}
+The first identity follows from the entropy of a block diagonal state and the second from $\sum_y q_y\rho_{A|y}=\rho_A$.
+
+\Needspace{11\baselineskip}
+\begin{lemma}\label{lem:measurement}
+Given $\epsilon>0$ and $d\ge2$, write $h(x)=-x\log x-(1-x)\log(1-x)$, with $0\log0=0$. Choose $0<t_0<1$ so that
+\[
+ 2t\log d+(1+t)h(t/(1+t))<\epsilon\qquad(0\le t\le t_0).
+\]
+Let $b=t_0/[d^2(2d-1)]$ and $c(d,\epsilon)=b^4/2$. For any state on $RA_1\cdots A_\ell$ with $\dim R=D_0$ and $\dim A_i\le d$, there is a measurement of $R$ alone with at most $D_0^2+1$ outcomes such that
+\begin{equation}\label{eq:measure}
+ \sum_{i=1}^{\ell} I(A_i:Y)
+ \ge c(d,\epsilon)\,\#\{i:I(A_i:R)>\epsilon\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\omega$ for the joint state and $\Omega=\omega_R$. For a site $A=A_i$ put $\Delta=\omega_{AR}-\omega_A\otimes\Omega$. If $I(A:R)>\epsilon$, then $\norm{\Delta}_1>2t_0$. Indeed the difference of the two conditional entropies of $A$ given $R$ is $I(A:R)$ in absolute value. Winter's bound \cite[Lemma~2]{Winter} at half trace distance $t=\norm{\Delta}_1/2$ is the expression in the choice of $t_0$. It is independent of $D_0$.
+
+For each site of dimension $r$ take the rank-one projections onto a basis $e_a$ and onto
+\[
+ (e_a\pm e_b)/\sqrt2,\qquad (e_a\pm\ii e_b)/\sqrt2\quad(a<b).
+\]
+Divide by $2r-1$ to obtain effects $E_{i,x}$ summing to $\Id$. At site $i$ write
+\[
+ \tau_x=\Tr_A[(E_{i,x}\otimes\Id)\omega_{AR}],\qquad
+ p_x=\Tr\tau_x,\qquad \delta_x=\tau_x-p_x\Omega.
+\]
+The $\delta_x$ are the corresponding blocks obtained from $\Delta$. Multiplying the basis outcomes by $2r-1$ recovers the diagonal blocks of $\Delta$. Differences of the two real and two imaginary superposition outcomes, scaled by $2r-1$, give $\Delta_{ab}+\Delta_{ba}$ and $\ii(\Delta_{ab}-\Delta_{ba})$. Thus each block has trace norm at most $2(2r-1)\max_x\norm{\delta_x}_1$. Summing over $r^2$ blocks shows that some $x$ has $\norm{\delta_x}_1>b$ whenever $I(A:R)>\epsilon$.
+
+Now use the product of all the site measurements to define a joint ensemble of subnormalized states $\tau_{\boldsymbol x}$ on $R$. Its sum is $\Omega$ and its marginal for each site is the corresponding family $\tau_x$. Use the pretty good measurement on $R$ with effects
+\[
+ F_{\boldsymbol y}=\Omega^{-1/2}\tau_{\boldsymbol y}\Omega^{-1/2}.
+\]
+Complete the sum to $\Id$ by adding the kernel projection of $\Omega$ to one effect. This leaves probabilities unchanged. This simultaneous refinement of many measurements is used by K\"onig and Terhal \cite[\S III, Lemma~2 and proof of Theorem~III.1]{KT}. Here the site measurements are hypothetical. Only $R$ is measured to produce the record.
+
+For the full record $Y=\boldsymbol y$ and a hypothetical outcome $X_i$ at site $i$, the events $X_i=x$ and $Y_i=x$ both have probability $p_x$. Coarsening $F_{\boldsymbol y}$ to the $i$th coordinate gives $\Omega^{-1/2}\tau_x\Omega^{-1/2}$ on the support. The covariance of these events is
+\begin{align}
+ v&=\Tr(\tau_x\Omega^{-1/2}\tau_x\Omega^{-1/2})-p_x^2 \notag\\
+  &=\norm{\Omega^{-1/4}\delta_x\Omega^{-1/4}}_2^2
+    \ \ge\ \norm{\delta_x}_1^2. \label{eq:covariance}
+\end{align}
+The identity uses $\Tr\delta_x=0$. The inequality is H\"older with indices $4,2,4$, since $\norm{\Omega^{1/4}}_4=1$ and $\delta_x$ is supported on $\supp\Omega$.
+
+Conditioning on the full record gives
+\[
+ v=\sum_{\boldsymbol y:y_i=x} q_{\boldsymbol y}
+   \Tr E_{i,x}(\omega_{A|\boldsymbol y}-\omega_A).
+\]
+Since $\norm{E_{i,x}}_2\le1$, Cauchy--Schwarz and \eqref{eq:outcome} give
+\[
+ v^2\le\sum_{\boldsymbol y}q_{\boldsymbol y}
+      \norm{\omega_{A|\boldsymbol y}-\omega_A}_2^2\le2 I(A:Y).
+\]
+For the last step, $D(u\|v)\ge\norm{u-v}_2^2/2$ for states. To see this, restrict to $\supp v$ when the divergence is finite. The first-order remainder of $x\log x$ about any $y\in(0,1]$ is at least $(x-y)^2/2$ for $0\le x\le1$. Sum over the eigenvalues of $u,v$ with weights given by the squared overlaps of their eigenvectors. The linear trace difference vanishes and the sum of the weighted squares is $\norm{u-v}_2^2$. Thus the uncompressed record yields $I(A_i:Y)\ge b^4/2$ at every site above the threshold.
+
+Finally attach to each effect $F_y$ the single real coordinate
+$q_y\sum_i D(\omega_{A_i|y}\|\omega_{A_i})$. It is homogeneous under nonnegative rescaling of the effect. The augmented effects lie in a real vector space of dimension $D_0^2+1$. Whenever there are more nonzero effects, choose a nontrivial real dependence with coefficients $c_y$, some $c_y<0$. Rescale each effect by $1+\lambda c_y$ at the smallest positive $\lambda$ for which a coefficient vanishes. The coefficients stay nonnegative and the sum of the augmented effects is unchanged. Repetition preserves both the identity and the aggregate information in \eqref{eq:outcome}, proving \eqref{eq:measure}. Individual sites need not retain their separate lower bounds after this reduction.
+\end{proof}
+
+\subsection{Choosing the scale}
+\begin{proof}[Proof of Lemma~\ref{lem:select}]
+We first obtain finite bounds at a fixed precision. Fix the dimension bound $d$ and the entire sequence $(a_n)$. Choose an integer $t\ge2$ and set $\epsilon=1/t<\log d$. With $t$ fixed, choose $t_0$ and $c(d,\epsilon/2)$ as in Lemma~\ref{lem:measurement} at threshold $\epsilon/2$, then set
+\[
+ c_2=\frac{\epsilon\,c(d,\epsilon/2)}{8\log d},
+ \qquad J=1+\left\lfloor\frac{\log d}{c_2}\right\rfloor.
+\]
+These constants depend only on $d,t$. For each $n$ define the integers
+\begin{equation}\label{eq:scales}
+ b_n=\lceil a_n\rceil,\qquad
+ q=q(n,t)=\left\lfloor(n/b_n)^{1/(J+1)}\right\rfloor,\qquad
+ k_j=b_n q^j\quad(1\le j\le J).
+\end{equation}
+Since $b_n=o(n)$, for each fixed $t$ we have $q(n,t)\to\infty$ as $n\to\infty$. For now take any $n$ with $q\ge3$. The geometric sums and $b_n q^{J+1}\le n$ give
+\[
+ \frac{a_n}{k_j}\le\frac1q,\qquad
+ \frac{k_j}{n}\le\frac1q,\qquad
+ \sum_{u<j}k_u\le\frac{k_j}{q-1},\qquad
+ \sum_{u=1}^J k_u\le\frac{n}{q-1}\le\frac n2 .
+\]
+These inequalities hold for every candidate step $j$, independently of the state.
+
+We remove sets of sites, recording measurement outcomes on the removed sets. At every step the set to remove is fixed across all records, while the measurement on it may depend on the record. Let $U$ be the current set of sites and $\omega^h$ the conditional states there with weights $w_h$. Initially $U=[n]$ and the record is empty. Use the nonnegative quantity
+\[
+   \sum_h w_h\sum_{i\in U} S(\omega_i^h),
+\]
+initially at most $n\log d$.
+
+At step $j$, draw $B$ uniformly among $k_j$-subsets of $U$, then $i$ uniformly in $U\setminus B$. Stop if
+\begin{equation}\label{eq:stop}
+ \E_{B,i}\sum_h w_h I(A_i:A_B)_{\omega^h}\le\epsilon ,
+\end{equation}
+where $A_B$ denotes the joint system on $B$. Otherwise fix one $B$ for which the average over $i,h$ exceeds $\epsilon$. As each information is at most $2\log d$, the weighted fraction of pairs $(h,i)$ above $\epsilon/2$ exceeds $\epsilon/(4\log d)$. For every $h$ use Lemma~\ref{lem:measurement} on $A_B$ with threshold $\epsilon/2$, taking all sites in $U\setminus B$ as the small systems. Append the outcome to the record and remove $B$. By \eqref{eq:outcome} and \eqref{eq:measure}, the expected sum of entropies on $U\setminus B$ drops by at least
+\[
+  |U\setminus B|\,c(d,\epsilon/2)\,\frac{\epsilon}{4\log d}\ge c_2 n
+\]
+because even after removal at least $n/2$ sites remain. Removing the old contributions of $B$ can only increase the drop. Failure to stop in $J$ steps would decrease the nonnegative quantity by at least $Jc_2n>n\log d$, which is impossible.
+
+At the stopping scale $k=k_j$, the number of records satisfies
+\[
+  \frac{\log N}{k}\le\frac1{k_j}\sum_{u<j}\log(d^{2k_u}+1)
+  \le\frac{2\log d+\log 2}{q-1}.
+\]
+Expose a uniform $k$-subset $K$ of $U$ in uniform order $i_1,\ldots,i_k$, independently of the record. In each conditional state \eqref{eq:total} telescopes to
+\[
+ D\!\left(\omega_K^h\middle\|\bigotimes_{i\in K}\omega_i^h\right)
+   =\sum_{u=1}^k I(A_{i_u}:A_{i_1}\cdots A_{i_{u-1}})_{\omega^h}.
+\]
+For any $u$, conditional on $i_u=i$, the preceding sites are a uniform $(u-1)$-subset of $U\setminus\{i\}$. Extend them uniformly to $k$ sites avoiding $i$, which is possible since $|U|-k\ge n/2$. This gives exactly the distribution of $(B,i)$ in \eqref{eq:stop}. Data processing therefore bounds each term, averaged over order, set and record, by $\epsilon$. Fix a single $K$ with weighted sum at most $\epsilon k$. Every measurement was on sites disjoint from this fixed $K$, so averaging all its conditional states restores $\omega^{(n)}_K$ exactly. This follows at each measurement by summing its effects to the identity.
+
+It remains to choose a single sequence of precisions. For each $t=2,3,\ldots$ in order, with $J=J(d,t)$ fixed as above, choose an integer $n_t>n_{t-1}$, starting from $n_1=0$, such that for \emph{every} $n\ge n_t$,
+\[
+ q(n,t)\ge\max\{3,t,1+t(2\log d+\log 2)\}.
+\]
+The fixed-$t$ limit of $q(n,t)$ guarantees each cutoff. The cutoffs depend only on $d$ and $(a_n)$, with no uniform rate in $t$ assumed. For $n_t\le n<n_{t+1}$ run the finite argument at this $t$ on $\omega^{(n)}$. For $n<n_2$ take any singleton and its trivial ensemble. On each interval the four quantities
+\[
+ \frac{a_n}{k},\qquad \frac{k}{n},\qquad \frac{\log N}{k},\qquad
+ \frac1k\sum_h w_h D\!\left(\gamma_h\middle\|\bigotimes_{i\in K}(\gamma_h)_i\right)
+\]
+are at most $1/t$ at the selected step, whatever that step is. Given any $\eta>0$, choose an integer $T\ge2$ with $1/T<\eta$. Every $n\ge n_T$ lies in an interval with $t\ge T$, so all four quantities are below $\eta$. This proves \eqref{eq:select}.
+\end{proof}
+
+\begin{remark}\label{rem:common}
+We may group a fixed number of laboratories at each position when the grouped dimension is uniformly bounded. Apply Lemma~\ref{lem:select} to the product of their states. Taking each laboratory marginal of the resulting ensemble gives the same $K$ and weights for all laboratories. The product of one-site marginals remains a product over positions after this partial trace, and data processing bounds each laboratory's mean divergence by that in \eqref{eq:select}. The separate conditional states are needed in the logarithmic estimate below.
+\end{remark}

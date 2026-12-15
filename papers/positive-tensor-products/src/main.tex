@@ -1,0 +1,83 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\title[Schatten product tests and Petz information]{Multiplicativity of Schatten product tests\\
+for positive semidefinite operators\\
+and multipartite Petz information}
+\date{15 December 2026}
+\keywords{Schatten norms, tensor products, Petz R\'enyi divergence, multipartite information, quantum correlations}
+\hypersetup{pdftitle={Multiplicativity of Schatten product tests for positive semidefinite operators and multipartite Petz information},
+pdfauthor={},pdfsubject={Grouped tensor products and fully minimized multipartite Petz Renyi information}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Consider the largest trace pairing of a positive semidefinite operator with a tensor product of local tests of Schatten norm at most one. We prove exact multiplicativity under tensor products with corresponding systems grouped together. Each local exponent can be chosen independently in $[2,\infty]$ and is held fixed across factors. The main case has at least three laboratories and $\sum_i 1/p_i>1$, outside the range of the joint concavity argument. An application gives additivity of fully minimized multipartite Petz R\'enyi information for $1/2\le\alpha<1$. For $s\ge3$ the part beyond that concavity argument is $1/2\le\alpha<1-1/s$. The common exponent threshold is sharp. One three-qutrit state violates additivity at every $0<\alpha<1/2$. The proof of multiplicativity selects a growing set of positions on which the marginal admits a short ensemble with small mean total correlation. Complex interpolation then compares two copies of an optimizing test that share the selected positions.
+\end{abstract}
+\maketitle
+\noindent{\small The arguments, manuscript and code were developed in an AI research session. The work has not undergone journal peer review or formal proof verification.}
+
+\section{The product test and its application}\label{sec:results}
+
+Each of $s$ laboratories chooses a local matrix. Can joint tests on several independent inputs improve on the product of their separate optima?
+
+For two laboratories the equality follows from Devetak, Junge, King and Ruskai \cite[Theorem~13]{DJKR}. For any number it follows from Hansen's concavity theorem \cite[Corollary~2.2]{Hansen} when $\sum_i 1/p_i\le1$. Section~\ref{sec:context} gives both arguments and a diagonal example where merging any two of three laboratories increases the optimum by an arbitrarily large factor. Our proof keeps the laboratories separate.
+
+All Hilbert spaces are nonzero, finite-dimensional and complex. We use ordinary trace, natural logarithms, $\norm{A}_p=(\Tr |A|^p)^{1/p}$ for $1\le p<\infty$, and the operator norm for $p=\infty$. Fix $s\ge1$ and $\bp=(p_1,\ldots,p_s)$ with $2\le p_i\le\infty$. For $X\ge0$ on $\bigotimes_{i=1}^s H_i$ write
+\begin{equation}\label{eq:value}
+ \mpv(X)=\max_{\substack{A_i\ge0\\ \norm{A_i}_{p_i}\le1}}
+       \Tr\!\left[X\bigotimes_{i=1}^s A_i\right].
+\end{equation}
+The hypothesis $X\ge0$ is on the full Hilbert space. Given $X_j$ on $\bigotimes_i H_{ij}$, write $\Group_{j=1}^r X_j$ for their tensor product reordered to act on $\bigotimes_i(\bigotimes_j H_{ij})$.
+
+\begin{theorem}\label{thm:product}
+For any finite list $X_1,\ldots,X_r$ of positive semidefinite operators as above, with $r\ge1$,
+\begin{equation}\label{eq:main}
+ \mpv\!\left(\Group_{j=1}^r X_j\right)=\prod_{j=1}^r \mpv(X_j).
+\end{equation}
+On the left each $A_i$ may act jointly on $\bigotimes_j H_{ij}$. Throughout, the exponent $p_i$ is fixed by laboratory. The value in \eqref{eq:value} is unchanged if one allows all complex matrices with the same norm constraints and takes the absolute value of the trace.
+\end{theorem}
+
+\subsection{Fully minimized Petz information}
+For states $\tau,\xi$ and $0<\alpha<1$, define
+\[
+ \DP(\tau\|\xi)=\frac{1}{\alpha-1}\log\Tr(\tau^\alpha\xi^{1-\alpha}),
+ \qquad
+ I_\alpha(\tau)=\inf_{\sigma_1,\ldots,\sigma_s}
+     \DP\!\left(\tau\middle\|\bigotimes_i\sigma_i\right).
+\]
+States are positive semidefinite with trace one. A zero overlap gives divergence $+\infty$. Each $\sigma_i$ ranges independently over states on $H_i$. Burri \cite[\S3.5.2, (3.392)]{BurriThesis} defines this multipartite quantity and asks which properties of the bipartite optimization extend to it.
+
+\begin{corollary}\label{cor:petz}
+For $1/2\le\alpha<1$ put $p=(1-\alpha)^{-1}$. Then
+\begin{equation}\label{eq:petz}
+ I_\alpha(\tau)=\frac{\log m_{(p,\ldots,p)}(\tau^\alpha)}{\alpha-1},
+ \qquad
+ I_\alpha\!\left(\Group_{j=1}^r \tau_j\right)=\sum_{j=1}^r I_\alpha(\tau_j).
+\end{equation}
+On the grouped input each comparator state may have arbitrary correlations across its own laboratory's factors.
+\end{corollary}
+
+\begin{proof}
+The negative denominator turns minimization into maximization of the trace overlap. Full-rank comparators give positive overlap, so at a maximum of \eqref{eq:value} with $X=\tau^\alpha$ every constraint is tight by scaling. The positive tests of unit $p$-norm are exactly $\sigma_i^{1/p}=\sigma_i^{1-\alpha}$ for states $\sigma_i$. This proves the first formula. Powers of positive semidefinite operators respect tensor products, so Theorem~\ref{thm:product} gives the second.
+\end{proof}
+
+For two parties, Berta, Brand\~ao and Hirche \cite[\S3.3, (109)--(110)]{BBH} invoked additivity in a testing argument. Burri \cite[Theorem~2(d)]{Burri} proved bipartite Petz additivity for $1/2\le\alpha\le2$. At $\alpha=1/2$ the bipartite answer is also the min-reflected entropy \cite[Theorem~3]{Min}. Schmitt, Girardi and Burri \cite[Eq.~(34), Theorem~2(c)]{SGB} give the corresponding bipartite statement with the arguments reversed and the order complemented. Corollary~\ref{cor:petz} addresses one part of Burri's multipartite question, namely additivity of the fully minimized Petz quantity for $1/2\le\alpha<1$. He \cite[Theorem~1]{HeP} gives bipartite counterexamples at small positive orders, including a full-rank example at $\alpha=1/20$. For three laboratories, Proposition~\ref{prop:sharp} gives one pure state violating additivity at \emph{every} $0<\alpha<1/2$.
+
+Rubboli et al.\ \cite[\S IV.D.2, Eq.~(229)]{RRBLT} discuss the bipartite Petz and sandwiched results together. Cheng and Gao \cite[Proposition~23(3)]{CG} treat the \emph{sandwiched} divergence for $1<\alpha<\infty$. The multipartite sandwiched quantity of Cheng, Gao and Berta \cite[Eqs.~(2.3), (2.10) and (2.18)]{CGB} prescribes all but one of the reference states. In \eqref{eq:petz} each laboratory optimizes its state.
+
+\subsection{Structure of the argument}
+Section~\ref{sec:context} gives the elementary reductions and explains the earlier cases. The main issue arises for at least three finite exponents with $\sum_i1/p_i>1$. In \eqref{eq:petz} this is the range $1/2\le\alpha<1-1/s$.
+
+Normalize each operator in the list to have value one, allow repetitions, and write $M_n$ for the largest value of a word of length $n$. The proof compares two copies of an optimizer for $M_n$ that share $k$ positions. Section~\ref{sec:selection} selects these positions at a scale adapted to the optimizer and to the growth of $M_n$. Section~\ref{sec:interpolation} bounds the local test on the overlapping copies. Section~\ref{sec:words} combines the estimates to show
+\[
+  2\log M_n\le\log M_{2n-k}+o(k).
+\]
+The saving of $k$ positions forces the exponential growth rate of $M_n$ to be one. Supermultiplicativity then gives the exact finite result.
+
+\input{context}
+\input{selection}
+\input{interpolation}
+\input{words}
+\input{sharpness}
+\input{references}
+\end{document}

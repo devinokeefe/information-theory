@@ -1,0 +1,54 @@
+\Needspace{10\baselineskip}
+\section{Optimizers and known cases}\label{sec:context}
+
+\begin{lemma}\label{lem:positive}
+For $X\ge0$ the complex and positive maxima agree. Laboratories with $p_i=\infty$ may be removed by partial trace. If $X\ne0$, then $M=\mpv(X)>0$. For any positive maximizing tuple and finite $p_i$ we have $\norm{A_i}_{p_i}=1$. For any complex matrix $B$ at this laboratory put $A_i^\prime=B$, $A_j^\prime=A_j$ when $j\ne i$. Then
+\begin{equation}\label{eq:gradient}
+ \Tr\!\left[X\bigotimes_j A_j^\prime\right]
+ =M\Tr(A_i^{p_i-1}B).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The feasible sets are compact. For complex tests write $B_i=U_i P_i$ with $P_i=|B_i|$ and $U_i$ unitary, extending the polar isometry if necessary. Set $U=\bigotimes_i U_i$ and $P=\bigotimes_i P_i$. Cauchy--Schwarz gives
+\[
+  |\Tr XUP|^2\le \Tr(XUPU^*)\Tr(XP)\le \mpv(X)^2.
+\]
+Both products on the right are feasible positive tests. When $p_i=\infty$ we can replace $0\le A_i\le\Id$ by $\Id$ without decreasing the value. This amounts to tracing out laboratory $i$, which commutes with grouping the other laboratories. If all exponents are infinite the answer is $\Tr X$.
+
+Scaled identities give $M>0$ for $X\ne0$. Each finite norm constraint is therefore tight by scaling. Fix such a laboratory and put $p=p_i$, $q=p/(p-1)$. With the other tests held fixed, the functional of $B$ has the form $\Tr HB$ with $H\ge0$, since it is nonnegative on positive matrices. Its positive maximum is $\norm{H}_q=M$ by H\"older duality, attained at $(H/M)^{q-1}$.
+
+\Needspace{5\baselineskip}
+Let $b_j,a_k$ be the eigenvalues of $H/M,A_i$ with eigenbases $u_j,v_k$. Sum the inequalities $b_j a_k\le b_j^q/q+a_k^p/p$ with weights $|\langle u_j,v_k\rangle|^2$. The sum is an equality since both sides are one. Thus $b_j=a_k^{p-1}$ whenever the overlap is nonzero. This gives $H=M A_i^{p-1}$ even for singular tests, proving \eqref{eq:gradient}.
+\end{proof}
+
+\subsection{Two laboratories and the concave range}
+For $s=2$ the Choi correspondence gives a completely positive map
+\[
+ \Phi_X(B)=\Tr_1[X(B^{\mathsf T}\otimes\Id)].
+\]
+Transposition preserves the norm. By Lemma~\ref{lem:positive} and duality in the second variable,
+$\mpv(X)=\norm{\Phi_X}_{p_1\to p_2'}$, where $1/p_2+1/p_2'=1$. Since $p_1\ge p_2'$, the multiplicativity theorem of Devetak, Junge, King and Ruskai \cite[Theorem~13]{DJKR} applies. He \cite[Theorem~1]{HeQ} studies positive inputs with one Schatten norm constraint and an output Schatten index at most one. The output index $p_2'$ above meets this latter range only at $p_2=\infty$, when the second laboratory can be removed.
+
+For any number of laboratories we now deduce multiplicativity when $\sum_i1/p_i\le1$. Remove infinite exponents, assume first that the inputs are positive definite and set $\sigma_i=A_i^{p_i}$. The map
+\[
+     (\sigma_i)_i\longmapsto\bigotimes_i\sigma_i^{1/p_i}
+\]
+is jointly operator concave by Hansen \cite[\S1.1, Corollary~2.2]{Hansen}. Hence the objective is jointly concave on the product of the state spaces. Each nonzero partial functional at a positive maximizing tuple has positive definite density, since $X\ge c\Id$ for some $c>0$ and the other tests have positive trace. By \eqref{eq:gradient} each maximizing state is then positive definite. Take the product of the separate optimizers. In each grouped variable the partial functional factors, so the product test attains its dual norm and is optimal in that variable. The objective is differentiable at this interior point. Its derivative vanishes in every trace-zero direction in each variable, hence on the full tangent space. Joint concavity makes the point globally optimal. Continuity of the compact maxima gives the result for singular inputs by approximation. Hansen supplies the operator concavity. The application to multiplicativity is the argument just given.
+
+A related tensor product question occurs in the quantum Brascamp--Lieb dualities of Berta, Sutter and Walter \cite[Eqs.~(4)--(5) and (13)]{BSW}. For partial traces and positive definite arguments the analytic expression involves $\Tr\exp(\log X+\log(\bigotimes_i A_i))$. Golden--Thompson bounds this expression \emph{above} by the pairing in \eqref{eq:value}. An upper bound for the exponential trace therefore need not bound our objective.
+
+\subsection{Other related product formulas}
+For classical inputs diagonal in a product basis, pinching each test on its diagonal preserves the value and contracts its norm. The resulting nonnegative array problem factors by slicing. For a pair of inputs, fix all first-input indices and apply the second-input bound to the resulting local slices. Now apply the first-input bound to the vectors of slice norms. Each vector has the same local norm as the original test. Tomamichel and Hayashi \cite[Proposition~15, Appendix~A-C]{TH} studied classical product alternatives with a stationary-point argument for orders above $1-1/s$. Lapidoth and Pfister \cite[Lemma~12]{LP} proved additivity for independent classical pairs at all orders.
+
+When $p_i=2$ throughout, the complex formula in Lemma~\ref{lem:positive} identifies the value with the largest absolute product-vector overlap of the vectorized operator in the local Hilbert--Schmidt spaces. Zhu, Chen and Hayashi \cite[Theorem~5]{ZCH} give strong additivity of the geometric measure for a state with nonnegative entries in a product basis. This covers such vectorizations after normalization. Our hypothesis on $X$ permits complex entries and imposes no entrywise nonnegativity.
+
+Multi-index Schatten norms use nested operator-valued spaces \cite[Theorems~4.7 and 4.11]{FKRV}. Equal consecutive indices combine into a single block \cite[Proposition~2.6]{FKRV}. The same collapse holds in \cite[Proposition~4.3(iii)]{BG}. The recursive factorizations in \cite[Definition~3, Corollary~2.5 and Lemma~3.3]{MultAnti} also allow weights on accumulated systems. In \eqref{eq:value} every laboratory retains its own constraint.
+
+\paragraph{A loss at every bipartition.}
+For three exponents equal to two, let $X_d$ be the diagonal projection on the basis vectors
+\[
+             |a,b\rangle\otimes |b,c\rangle\otimes |c,a\rangle,
+             \qquad 1\le a,b,c\le d .
+\]
+Reshape the three test diagonals into $d$-by-$d$ matrices $F,G,H$ of Hilbert--Schmidt norm at most one. The objective is $\Tr FGH$, at most one by Cauchy--Schwarz and $\norm{H}_\infty\le\norm{H}_2$. Compatible point masses attain one. Merge the last two laboratories into one unrestricted Hilbert--Schmidt test. On diagonals the coefficient matrix now has $d^2$ disjoint rows of $d$ ones each, so its operator norm is $\sqrt d$. Nonnegative singular vectors attain it, and off-diagonal entries cannot help. Cyclic symmetry gives the same loss at each cut. Grouping $n$ copies replaces $d$ by $d^n$, so even the $n$th root of this relaxed value is $\sqrt d$. This example concerns merging laboratories, distinct from grouping factors within one laboratory as in Theorem~\ref{thm:product}.

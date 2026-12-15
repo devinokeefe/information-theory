@@ -1,0 +1,94 @@
+\section{From overlapping copies to exact multiplicativity}\label{sec:words}
+
+By Lemma~\ref{lem:positive} we can remove all infinite exponents. If no laboratories remain, \eqref{eq:main} follows from multiplication of traces. A zero factor is immediate. Otherwise normalize the operators in the given list by their positive values. They form a finite, nonempty alphabet $\mathcal X$ of letters with $\mpv(X)=1$. A word is a grouped product of letters, with repetitions allowed. Write
+\[
+ M_n=\max_{X_1,\ldots,X_n\in\mathcal X}
+       \mpv\!\left(\Group_{j=1}^n X_j\right).
+\]
+Tensoring feasible tests gives $M_{n+m}\ge M_n M_m$ and $M_n\ge1$. Each positive feasible test is at most the identity, so $M_n\le(\max_{X\in\mathcal X}\Tr X)^n$. Consequently
+\begin{equation}\label{eq:deficit}
+ \log L=\sup_{n\ge1}\frac{\log M_n}{n}
+       =\lim_{n\to\infty}\frac{\log M_n}{n}<\infty,\qquad
+ d_n=n\log L-\log M_n\ge0,\qquad d_n=o(n).
+\end{equation}
+For the limit, write $n=qr+t$ with $0\le t<r$ and use $\log M_n\ge q\log M_r$, then take the supremum over $r$.
+
+\begin{proposition}\label{prop:word}
+Let $W$ be a word attaining $M_n$ and $(A_i)$ a positive maximizing tuple for $W$. Take any $K\subset[n]$ of size $1\le k<n$ and put $R=[n]\setminus K$. Write $K_i,R_i$ for the corresponding systems at laboratory $i$. If each
+$\rho_i=\Tr_{R_i} A_i^{p_i}$ admits an ensemble as in Lemma~\ref{lem:log} with $N_i$ terms and error $E_i$, then
+\begin{equation}\label{eq:word}
+  2\log M_n\le \log M_{2n-k}
+       +\sum_i\bigl(\log(1+N_i)+E_i/p_i\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $C_i$ from Lemma~\ref{lem:log} and put $C=\bigotimes_i C_i$. We identify a set of positions with its joint system when no confusion can arise. Reorder $W=X\otimes Y$ with $X$ on $K$ and $Y$ on $R$. All regroupings are canonical permutations of tensor factors. For each laboratory, the support projection $\Pi_{\rho_i}\otimes\Id_{R_i}$ fixes $A_i$ on both sides. Indeed the complementary projection has zero expectation in $A_i^{p_i}$, hence annihilates its support.
+
+Define
+\begin{equation}\label{eq:family}
+ A_i(z)=\bigl(C_i^{z/2}\rho_i^{-z/(2p_i)}\otimes\Id_{R_i}\bigr)A_i,\qquad
+ F(z)=\Tr\!\left[W\bigotimes_i A_i(z)\right].
+\end{equation}
+These functions are entire and bounded on the closed strip for each fixed word. No spectral bound uniform in $n$ is needed. The support identity gives $A_i(0)=A_i$, so $F(0)=M_n>0$. On the left edge of the strip imaginary powers are contractions. Lemma~\ref{lem:positive} therefore gives $|F(\ii t)|\le M_n$.
+
+The derivative of $A_i(z)$ at zero is
+\[
+ A_i'(0)=\tfrac12\bigl((\log C_i-p_i^{-1}\log\rho_i)\otimes\Id_{R_i}\bigr)A_i .
+\]
+In the first term the projection $\rho_i^0$ acts immediately on $A_i$. Apply \eqref{eq:gradient} to the derivative in each variable, use cyclicity and trace out $R_i$. This gives the real number
+\begin{equation}\label{eq:derivative}
+ \frac{F'(0)}{M_n}
+ =\frac12\sum_i\Tr\rho_i(\log C_i-p_i^{-1}\log\rho_i)
+ \ge-\frac12\sum_i E_i/p_i,
+\end{equation}
+by \eqref{eq:log}.
+
+To control the right edge, put $A=\bigotimes_i A_i$ and
+\[
+ B=\Tr_R[(\Id_K\otimes Y)A],\qquad
+ Q_t=\bigotimes_i\rho_i^{-(1+\ii t)/(2p_i)},\qquad
+ H=Q_t^*Q_t=\bigotimes_i\rho_i^{-1/p_i}.
+\]
+Moving $Y^{1/2}$ to each side of $A$ inside this partial trace shows $B\ge0$. At $z=1+\ii t$,
+\[
+ F(z)=\Tr X Z,\qquad Z=C^{z/2}Q_t B,\qquad
+ Z^*C^{-1}Z=BHB.
+\]
+Here the powers of $C$ cancel by adjacency. No commutation of $C_i$ and $\rho_i$ is used. Hilbert--Schmidt Cauchy--Schwarz on $C^{1/2}X^{1/2}$ and $C^{-1/2}ZX^{1/2}$ gives
+\begin{equation}\label{eq:cs}
+ |F(1+\ii t)|^2\le(\Tr XC)(\Tr X B H B).
+\end{equation}
+
+Use two disjoint copies $R^{(1)},R^{(2)}$ of $R$, with $K$ shared. Superscripts on $A,Y$ indicate the copy of $R$ on which they act, with identities on unused systems. Then
+\begin{equation}\label{eq:dup}
+ \Tr X B H B
+ =\Tr\!\left[(X\otimes Y\otimes Y) A^{(1)}
+                 (H\otimes\Id_{R^{(1)}R^{(2)}}) A^{(2)}\right].
+\end{equation}
+Indeed $Y^{(2)}$ passes through $A^{(1)}$ and $H$. The trace over $R^{(1)}$ then gives the first $B$ and that over $R^{(2)}$ the second, in the indicated order. Both copies use $Y$ itself.
+
+The operator after $X\otimes Y\otimes Y$ in \eqref{eq:dup} is a tensor product over laboratories. Its $i$th factor is $A_i^{(1)}\rho_i^{-1/p_i}A_i^{(2)}$, with the unused identities understood. This factor has $p_i$-norm at most one by Lemma~\ref{lem:glue}, since $\Tr A_i^{p_i}=1$. It may be non-Hermitian. The complex formula in Lemma~\ref{lem:positive} applies to the word of length $2n-k$, so $0\le\Tr X B H B\le M_{2n-k}$. Combining \eqref{eq:cs} and \eqref{eq:expansion} gives the edge bound
+\[
+  |F(1+\ii t)|\le b,\qquad b=\left(M_{2n-k}\prod_i(1+N_i)\right)^{1/2}.
+\]
+
+By \eqref{eq:strip}, $\log|F(x)|\le(1-x)\log M_n+x\log b$ for real $x\ge0$ near zero. There is equality at zero and $F(0)>0$. Taking the derivative from the right and using \eqref{eq:derivative} gives
+\[
+ -\tfrac12\sum_i E_i/p_i
+   \le \Rea\frac{F'(0)}{M_n}
+   \le \log b-\log M_n .
+\]
+This is \eqref{eq:word}.
+\end{proof}
+
+\Needspace{11\baselineskip}
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+For each $n$ choose a maximizing word and maximizing positive tuple as in Proposition~\ref{prop:word}. The states $\bigotimes_i A_i^{p_i}$ have a uniform dimension bound per position, since $\mathcal X$ is finite. No consistency between different $n$ is required. Apply Lemma~\ref{lem:select} with $a_n=1+d_n$ and use Remark~\ref{rem:common}. Thus $1+d_n=o(k)$ and $k=o(n)$, so $k\to\infty$. Each laboratory has $\log N_i=o(k)$ and $E_i=o(k)$, taking the product of the one-position marginals of each conditional state for the corresponding $\sigma_h$.
+
+Since $s$ is fixed, \eqref{eq:word} gives $2\log M_n\le\log M_{2n-k}+o(k)$. Substitution of \eqref{eq:deficit} yields
+\[
+   k\log L\le 2d_n-d_{2n-k}+o(k)\le2d_n+o(k).
+\]
+Division by $k$ gives $\log L\le0$. Since $1\le M_n\le L^n$, every normalized word has value one. Undo the normalization and apply Lemma~\ref{lem:positive} for complex tests.
+\end{proof}

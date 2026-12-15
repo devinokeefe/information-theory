@@ -1,0 +1,41 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{inklink}{RGB}{20,66,107}
+\usepackage[colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  bookmarksnumbered,bookmarksdepth=3,pdflang={en-US}]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{12pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AddToHook{env/theorem/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{4\baselineskip}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\mpv}{m_{\bp}}
+\newcommand{\Group}{\mathop{\boxtimes}\limits}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\DP}{D_{\alpha}^{\mathrm P}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Rea}{Re}

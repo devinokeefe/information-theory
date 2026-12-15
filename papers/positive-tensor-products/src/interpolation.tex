@@ -1,0 +1,71 @@
+\section{Two estimates for the selected positions}\label{sec:interpolation}
+
+The first estimate replaces a marginal by a sum of feasible product tests. The second bounds a test on two copies that overlap on the marginal system.
+
+\begin{lemma}\label{lem:log}
+Let $\rho=\sum_{h=1}^N w_h\rho_h$ be a finite ensemble of states on $k$ positions with $w_h>0$, $\sum_h w_h=1$. Let $\sigma_h$ be product states over the positions with $E=\sum_h w_h D(\rho_h\|\sigma_h)<\infty$. For $2\le p<\infty$ put
+\[
+ C=\pi^{1/p}+\sum_{h=1}^N \sigma_h^{1/p},
+\]
+where $\pi$ is the maximally mixed state. Then $C>0$ and
+\begin{equation}\label{eq:log}
+ p\Tr\rho(\log C-p^{-1}\log\rho)
+ \ge S(\rho)-\sum_h w_h S(\rho_h)-E\ge-E.
+\end{equation}
+If the $k$ positions form a grouped product $X$ of operators of individual value one and each laboratory uses such a $C_i$ with $N_i$ terms besides the tracial term, then
+\begin{equation}\label{eq:expansion}
+   0<\Tr\!\left[X\bigotimes_i C_i\right]\le\prod_i(1+N_i).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The tracial term makes $C$ invertible. Since the sum is unweighted, for every $h$ and $\delta>0$,
+\[
+ \log(C+\delta\Id)\ge\log(\sigma_h^{1/p}+\delta\Id)
+\]
+by operator monotonicity. This monotonicity follows, for instance, by integrating the order reversal of $(H+t\Id)^{-1}$ in the resolvent formula for $\log H$. Take the trace against $\rho_h$ and let $\delta\downarrow0$. The right side has a finite limit in this trace because $\supp\rho_h\subseteq\supp\sigma_h$. Thus
+$p\Tr\rho_h\log C\ge\Tr\rho_h\log\sigma_h=-S(\rho_h)-D(\rho_h\|\sigma_h)$.
+Average and use $S(\rho)-\sum_h w_h S(\rho_h)=\sum_h w_hD(\rho_h\|\rho)\ge0$.
+
+Every summand of $C_i$, including the tracial one, is a tensor product over positions of positive tests of unit $p_i$-norm. Expand $\bigotimes_i C_i$ and regroup each term by position. Its trace pairing with $X$ factors, and each individual pairing is at most one by the single-position hypothesis. This proves the upper bound without assuming multiplicativity. The lower bound follows since $X\ne0$ and every $C_i$ is positive definite.
+\end{proof}
+
+We use the scalar three-lines inequality. For a bounded function $f$ on $0\le\Rea z\le1$, continuous there and holomorphic in the interior, let $a,b>0$ bound its modulus on the left and right edges, respectively. Then
+\begin{equation}\label{eq:strip}
+  |f(x)|\le a^{1-x}b^x\qquad(0\le x\le1).
+\end{equation}
+Apply the maximum modulus principle to
+$f(z)a^{z-1}b^{-z}\exp(\delta(z^2-1))$ for $\delta>0$. On expanding rectangles the exponential controls the horizontal edges. Let $\delta\downarrow0$.
+
+\begin{lemma}[Overlapping copies]\label{lem:glue}
+Let $2\le p<\infty$ and $A\ge0$ on $K\otimes R$ with $\Tr A^p=1$. Set $\rho=\Tr_R A^p$. On $K\otimes R_1\otimes R_2$ let $A_j$ act as $A$ on $K\otimes R_j$ and as the identity on the unused copy. Powers of $\rho$ act on $K$. Then
+\begin{equation}\label{eq:glue}
+   \norm{A_1\rho^{-1/p} A_2}_p\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the entire matrix function
+\[
+ G(z)=A_1^{pz/2}\rho^{-z/2}A_2^{pz/2}.
+\]
+It is bounded on the closed strip for each instance, even with null spaces, by the support convention. On the imaginary axis every factor has operator norm at most one. On the other edge, cyclicity combines the two powers of each $A_j$ in the squared Hilbert--Schmidt norm. The two partial traces can then be taken separately, giving
+\begin{align}
+ \norm{G(1+\ii t)}_2^2
+   &=\Tr_{K R_1 R_2} A_1^p\rho^{-(1+\ii t)/2} A_2^p\rho^{-(1-\ii t)/2}\notag\\
+   &=\Tr_K \rho\,\rho^{-(1+\ii t)/2}\rho\,\rho^{-(1-\ii t)/2}
+     =\Tr\rho=1. \label{eq:g-right}
+\end{align}
+In particular $p=2$ follows at $t=0$.
+
+For $p>2$ set $x=2/p$. If $G(x)\ne0$, take a singular value expansion
+$G(x)=\sum_j b_j |u_j\rangle\langle v_j|$ over positive singular values and put $\lambda_j=b_j/\norm{G(x)}_p$. Define
+\[
+ T(z)=\sum_j\lambda_j^{p(1-z/2)}|v_j\rangle\langle u_j|.
+\]
+Since $\sum_j\lambda_j^p=1$, we have $\norm{T(\ii t)}_1=1$ and $\norm{T(1+\ii t)}_2=1$. By H\"older, $\Tr T(z)G(z)$ has modulus at most one on both edges. Applying \eqref{eq:strip} at $x$ yields $\norm{G(x)}_p=\sum_j\lambda_j^{p-1}b_j\le1$. If $G(x)=0$ the bound is immediate. No positivity of $G(x)$ is required.
+\end{proof}
+
+\begin{remark}
+To see why \eqref{eq:glue} needs $p\ge2$, let $A$ project onto $d^{-1/2}\sum_{j=1}^d |j\rangle|j\rangle$. Then $\rho=\Id/d$. The isometries from the unused $d$-dimensional factor onto the two ranges of $A_1,A_2$ have overlap $\Id/d$ in the displayed basis. Thus $A_1A_2$ has $d$ nonzero singular values $1/d$ and the left side of \eqref{eq:glue} is $d^{2/p-1}$. For $d>1$ it exceeds one below $p=2$. Section~\ref{sec:sharp} treats the multiplicativity question itself.
+\end{remark}

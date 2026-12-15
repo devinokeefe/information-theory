@@ -1,0 +1,47 @@
+\Needspace{9\baselineskip}
+\section{Sharpness for three laboratories}\label{sec:sharp}
+
+Here we use \eqref{eq:value} also for exponents below two. Let $X=|D\rangle\langle D|$ be the projection onto the normalized determinant of three qutrits,
+\[
+ |D\rangle=\frac1{\sqrt6}\sum_{\pi\in S_3}\operatorname{sgn}(\pi)
+                    |\pi(1),\pi(2),\pi(3)\rangle .
+\]
+Zhu, Chen and Hayashi \cite[Proposition~21, (63) and (66)--(68)]{ZCH} give the one- and two-copy squared product-vector overlaps $1/6$ and $1/27$ and the maximally entangled local tests for two copies. These are the values at common exponent one. By vectorization their two-copy result also gives the one-copy value at exponent two, since $D$ is real. Wang \cite[Theorem~1]{XWang} determines all tensor powers of the determinant. We give a direct proof of the endpoint estimates and use them to treat the entire interval.
+
+\begin{proposition}\label{prop:sharp}
+Let $1\le p\le2$, $p\le q\le2$, $p\le r\le2$, $\bp=(p,q,r)$ and $\theta=2/p-1$. Then
+\begin{equation}\label{eq:sharp}
+ \mpv(X)\le (1/6)^\theta (1/\sqrt{27})^{1-\theta},
+ \qquad
+ \mpv(X\boxtimes X)=1/27.
+\end{equation}
+The first bound is exact at $p=1$ and $p=2$. We do not claim equality in that bound for $1<p<2$. Thus the ratio of the grouped value to the square of the single value is at least $(4/3)^\theta$, strictly above one for $p<2$. In particular $I_\alpha(X\boxtimes X)<2I_\alpha(X)$ for every $0<\alpha<1/2$.
+\end{proposition}
+
+\begin{proof}
+For the single-copy upper bound keep the tests positive and relax the last two norm constraints to $\norm{B}_2,\norm{C}_2\le1$, since Schatten norms decrease with the exponent. Write $f(A,B,C)=\Tr[X(A\otimes B\otimes C)]$. A common unitary basis change preserves $X$ since it multiplies $D$ by a phase. We may thus take $A=\operatorname{diag}(x_1,x_2,x_3)$. Expanding the determinant gives
+\[
+ 6 f(A,B,C)=\sum_{i<j} x_k
+    (B_{ii}C_{jj}+B_{jj}C_{ii}-B_{ij}C_{ji}-B_{ji}C_{ij}),
+ \qquad \{i,j,k\}=\{1,2,3\}.
+\]
+In the real Hilbert space of Hermitian matrices with pairing $\Tr(BC)$, this bilinear form in $B,C$ acts on the diagonal by the symmetric matrix $L$ with $L_{ii}=0$, $L_{ij}=x_k$ for $i\ne j$. On the off-diagonal entries it multiplies $B_{ij}$ by $-x_k$.
+
+If $A$ is a rank-one projection, $L$ interchanges two coordinates and kills the third, so the full map has norm one. By spectral decomposition the same upper bound holds when $\Tr A\le1$. Three orthogonal rank-one projections attain $f=1/6$. If $\norm{A}_2\le1$, then for every real unit vector $y$,
+\[
+ |y^{\mathsf T}Ly|
+ \le 2\left(\sum_{i<j}y_i^2y_j^2\right)^{1/2}
+ \le 2/\sqrt3 ,
+\]
+since $\sum_i y_i^4\ge1/3$. The off-diagonal part has norm at most one, so $f\le1/\sqrt{27}$, attained by $A=B=C=\Id/\sqrt3$.
+
+For $1<p<2$ and $\Tr A^p\le1$, the functional $f(\,\cdot\,,B,C)$ has nonnegative weights on the spectral projections of $A$. Scalar H\"older with those weights and $1=p\theta+(p/2)(1-\theta)$ gives
+\[
+ f(A,B,C)\le f(A^p,B,C)^\theta f(A^{p/2},B,C)^{1-\theta}.
+\]
+The two endpoint bounds apply to these factors, proving the first part of \eqref{eq:sharp}.
+
+For the grouped lower bound each laboratory projects onto $|\Phi\rangle=3^{-1/2}\sum_{i=1}^3|i,i\rangle$, a test of unit norm at every exponent. In the grouped order the amplitude of $\Phi^{\otimes3}$ against two copies of $D$ is $3^{-3/2}\sum_{i,j,k}D_{ijk}^2=3^{-3/2}$. For the upper bound enlarge all three test sets to exponent two and apply Theorem~\ref{thm:product} there. The result is $(1/\sqrt{27})^2$, as required.
+
+Finally $X^\alpha=X$. For $0<\alpha<1/2$ the substitution in \eqref{eq:petz} gives $p=q=r=(1-\alpha)^{-1}<2$ and the denominator $\alpha-1$ reverses the strict inequality. Adding one-dimensional laboratories preserves the example for every $s\ge3$.
+\end{proof}
