@@ -1,0 +1,196 @@
+\section{From a channel estimate to a fixed source}\label{sec:reduction}
+
+We first describe what a forward protocol can change. We then show how
+Theorem~\ref{th:mean} and a weighted channel estimate imply
+Theorem~\ref{th:main}. The proofs of those two ingredients follow in
+Sections~\ref{sec:ensemble} and \ref{sec:variation}--\ref{sec:decoder}.
+
+\subsection{The complete instrument}\label{sec:instrument}
+In a finite protocol, collect Alice's messages into a transcript.
+Her local operations form one instrument because none depends on Bob's
+outcomes. For a fixed transcript Bob's local operations, with his own
+private outcomes summed out, form a channel. Operations on opposite
+registers commute, so Bob can perform that channel at the end.
+Refine each of Alice's completely positive maps into single Kraus
+operators $K_j$, retaining the old decoder at every refinement of a
+given transcript. This leaves the unconditional output unchanged.
+
+On $\omega_\sigma^{\otimes n}$, Alice can equivalently act before
+$V^{\otimes n}$. The vectors $(K_j\otimes I)\psi_\sigma^{\otimes n}$
+are then purifications of subnormalized states $p_j\rho_j$ on $A^n$.
+Omit zero-probability outcomes. Completeness gives
+\begin{equation}\label{eq:exact}
+                   \sum_j p_j\rho_j=\sigma^{\otimes n}.
+\end{equation}
+Conversely, each finite ensemble in \eqref{eq:exact} is obtained this
+way. In the canonical Schmidt basis put $\sigma_n=\sigma^{\otimes n}$
+and use effects
+\[
+     K_j^\dagger K_j=
+     \bigl(\sigma_n^{-1/2}p_j\rho_j\sigma_n^{-1/2}\bigr)^{\mathsf T}.
+\]
+The inverses are on the support. All positive summands in
+\eqref{eq:exact} are supported there. The effects sum to its transpose
+projection and can be completed on the orthogonal complement. Taking
+square roots of the effects, the marginal on $A^n$ in branch $j$ is
+$\sigma_n^{1/2}(K_j^\dagger K_j)^{\mathsf T}\sigma_n^{1/2}=p_j\rho_j$.
+This is the finite Hughston--Jozsa--Wootters steering argument
+\cite[(1), (15)]{Hal}. Alice retains the purifying register.
+
+The Devetak--Winter theorem \cite[Theorem 13]{DW} gives $\D$ as the
+regularized supremum of the average coherent information after Alice's
+instrument, with its classical index available to Bob. Refining an
+instrument can only increase this objective, by convexity of
+$S(B)-S(RB)=-S(R|B)$ in the joint state (strong subadditivity).
+On each refined branch purity after the
+isometry gives exactly $I_n(\rho_j)$. Conversely, for the constructed
+ensemble let $R'$ be Alice's retained register and let Bob keep the
+branch label $J$. The direct-sum entropy formula gives
+\[
+ S(B^nJ)-S(R' B^nJ)=\sum_jp_j I_n(\rho_j),
+\]
+since the two classical entropies cancel. Hashing
+\cite[Theorem 10]{DW} on repetitions of this flagged state achieves
+the average when positive. Leftover copies can be ignored. Thus
+\begin{equation}\label{eq:ensemble}
+ \D(\omega_\sigma)=
+ \sup_{n\ge1}\ \sup_{\sum_j p_j\rho_j=\sigma^{\otimes n}}
+                 \frac1n\sum_j p_j I_n(\rho_j).
+\end{equation}
+For clarity, the converse in this formula also controls our liminf
+convention with no prior bound on $M$. Compress the target registers
+to dimension $M$ as in Section~\ref{sec:intro} and let $\xi$ denote
+the compressed output on $R'B'$. Its trace distance $u$ (half the trace norm difference) from
+$[\Phi_M]$ is at most $\sqrt{1-f}$ by the pure-state trace distance
+formula, convexity and concavity of the square root. Data processing
+on Bob's side with the flag retained until decoding, and conditional
+entropy continuity \cite[Lemma 2]{Winter}, give
+\[
+ \sum_j p_j I_n(\rho_j)\ge -S(R'|B')_\xi
+  \ge (1-2u)\ln M-(1+u)h_2(u/(1+u)),
+\]
+where $h_2$ is binary entropy in nats. Here the instrument includes
+Alice's final compression. Divide by $n$ and let $f\to1$ to bound
+even the limsup by the right side of \eqref{eq:ensemble}.
+Taking the protocol closure has no effect on the operational rate,
+since for every finite target the overlap can be approximated to
+arbitrary precision. For a measurable instrument one may also group outcomes
+according to a finite net of Bob's channels in diamond norm,
+summing Alice's maps in each cell. Replacing each decoder by a net
+element changes the total overlap by at most the net radius times
+the total branch mass, which is one.
+
+\subsection{Concavity and a supporting operator}\label{sec:support}
+The bound $F\le\ln d_B$ follows from the dimension of $B$.
+For the lower bound, write $\sigma=\sum_i a_i[i]$ in an eigenbasis.
+The two-site pure vector $\sum_i\sqrt{a_i}\ket{i}\ket{i}$ has both
+marginals $\sigma$ and zero coherent information through two uses.
+This proves $F\ge0$.
+
+For a finite list of blocks $\rho^{(j)}$ of lengths $b_j$ and means
+$\sigma_j$, fix probabilities $w_j$. Among $k$ slots, use
+$k_j=\lfloor kw_j/b_j\rfloor$ copies of each block. In the remaining
+$u=k-\sum_j k_j b_j$ slots, if $u>0$, use independent copies of
+\[
+                 u^{-1}\sum_j(kw_j-k_j b_j)\sigma_j .
+\]
+The product of these blocks has mean exactly $\sum_jw_j\sigma_j$.
+Coherent information adds on products and the filler contributes at
+least $-u\ln d_E$. Since $u<\sum_j b_j$, division by $k$ and passage
+to the limit give
+\[
+ F\Big(\sum_j w_j\sigma_j\Big)\ge
+                  \sum_j w_j I_{b_j}(\rho^{(j)})/b_j .
+\]
+Taking the separate suprema proves concavity, including boundary inputs.
+In \eqref{eq:ensemble} we have $\sum_jp_j\bar\rho_j=\sigma$, whence
+$\D(\omega_\sigma)\le F(\sigma)$. The reverse inequality requires
+the construction of Section~\ref{sec:ensemble}.
+
+We choose the supporting operator on the occupied input support. At a singular state a finite supporting operator on the
+entire ambient space need not exist. For example, the identity
+channel has $F=S$ by subadditivity, concavity and the product input.
+The binary entropy has infinite right derivative at zero.
+
+For Hermitian $G$ on $A$ let $G_i$ act on site $i$ and set
+\begin{equation}\label{eq:cost}
+ \ch=\sum_{i=1}^nG_i,\qquad
+ C_n(G)=\max_{\rho\text{ on }A^n}
+          \bigl\{I_n(\rho)-\tr\rho\ch\bigr\}.
+\end{equation}
+
+\begin{lemma}\label{lem:support}
+If $\sigma>0$ there is a Hermitian $G$ with $\tr\sigma G=0$ such that
+\begin{equation}\label{eq:support}
+             F(\eta)\le F(\sigma)+\tr\eta G
+             \quad\text{for every state }\eta\text{ on }A.
+\end{equation}
+For each such $G$ one has $C_n(G)\le nF(\sigma)$ for all $n$ and
+$\norm G\le\ln(d_B)/\lambda_{\min}(\sigma)$.
+\end{lemma}
+\begin{proof}
+A finite concave function has a supporting affine majorant at each
+relative interior point of its domain. Here one can separate the
+strict hypograph over positive definite states from
+$(\sigma,F(\sigma))$ in the trace-one affine space times $\mathbb R$.
+The coefficient on the last coordinate is nonzero since $\sigma$ is
+interior. The majorant extends to boundary states by concavity along
+segments from $\sigma$. Represent its linear part by the trace pairing
+and center it by a scalar multiple of the identity.
+
+Apply \eqref{eq:support} to $\bar\rho$ and use
+$n\tr\bar\rho G=\tr\rho\ch$ to get the bound on $C_n(G)$.
+For the norm, $J=G+F(\sigma)I$ is positive semidefinite by
+\eqref{eq:support} and $F\ge0$. With $\lambda=\lambda_{\min}(\sigma)$,
+\[
+ \lambda\tr J\le\tr\sigma J=F(\sigma).
+\]
+Thus the spectrum of $G$ lies in
+$[-F(\sigma),F(\sigma)(1/\lambda-1)]$, giving the claim.
+\end{proof}
+
+\subsection{The channel estimate}
+The following bound applies without the supporting condition. The
+reference $R$ can be of any finite dimension. We give a stronger
+form before decoding in Section~\ref{sec:decoder}.
+
+\begin{theorem}[Weighted channel bound]\label{th:weight}
+Fix an isometry $V$ and any Hermitian $G$ on its input. Write
+\begin{equation}\label{eq:KL}
+ g=\norm G,\qquad L=1+\ln(d_Bd_E),\qquad K=200(L^2+Lg).
+\end{equation}
+Let $\zeta$ be any state on $RA^n$. Apply $V^{\otimes n}$, discard
+$E^n$, and apply any channel to $B^n$. For a maximally
+entangled target of Schmidt rank $M$ between $R$ and the decoder
+output, the overlap obeys
+\begin{equation}\label{eq:weighted}
+ f\le M^{-s}\exp\{sC_n(G)+Kns^2\}\tr\zeta_{A^n}e^{s\ch},
+                   \qquad 0<s\le1/(2L).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{th:main} from
+Theorems~\ref{th:mean} and~\ref{th:weight}]
+Use the full-support representation of $\omega$ from
+Section~\ref{sec:intro}. Choose $G$ by Lemma~\ref{lem:support}.
+Then $C_n(G)\le nD$ and $g=\norm G\le\ln(d_B)/\lambda_{\min}(\sigma)=g_*$.
+Each branch in
+Section~\ref{sec:instrument} admits its own decoder in
+\eqref{eq:weighted}. Summing the bounds with the branch probabilities
+and using \eqref{eq:exact} gives
+\begin{align}
+ f&\le e^{-s(\ln M-nD)+Kns^2}\tr\sigma^{\otimes n} e^{s\ch}
+       \notag\\
+  &=e^{-s(\ln M-nD)+Kns^2}\bigl(\tr\sigma e^{sG}\bigr)^n .
+       \label{eq:moment}
+\end{align}
+This is where the original input in the last factor of
+\eqref{eq:weighted} matters. For $a(s)=\ln\tr\sigma e^{sG}$, the
+spectral distribution of $G$ in $\sigma$ gives $a(0)=a'(0)=0$.
+The second derivative is the variance under exponential reweighting
+of numbers in $[-g,g]$, hence at most $g^2$. Thus $a(s)\le g^2s^2/2$.
+No commutation between $G$ and $\sigma$ is required.
+This proves \eqref{eq:main} even with $H=K+g^2/2\le H_*$ in place
+of $H_*$. Continuity of the score extends the bound to the closure.
+Using $s=\min\{\Delta/(2H_*),1/(2L)\}$ gives \eqref{eq:pieces}.
+\end{proof}

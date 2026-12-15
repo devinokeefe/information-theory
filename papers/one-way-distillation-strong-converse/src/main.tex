@@ -1,0 +1,251 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\title[Strong converse for one-way distillation]{An exponential strong converse for\\one-way entanglement distillation}
+\date{15 December 2026}
+\keywords{One-way entanglement distillation, strong converse, coherent information,
+quantum capacity, sandwiched R\'enyi entropy}
+\hypersetup{pdftitle={An exponential strong converse for one-way entanglement distillation},
+pdfauthor={},pdfsubject={A finite-block converse at the regularized one-way distillation rate}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For every finite-dimensional bipartite state, the unconditional overlap
+with a maximally entangled target decays exponentially at any one-way
+distillation rate above the one-way distillable entanglement. We give a finite-block bound with an explicit state-dependent
+constant. At fixed positive target overlap the excess above the asymptotic
+yield is at most of order the square root of the block length.
+We represent the state by a channel acting on half of a purification.
+The distillation rate equals the supremum of coherent information per use
+over block inputs with prescribed mean one-site marginal. The proof constructs
+an ensemble with an exact product average from an individual correlated
+block. We then insert a Hermitian input weight into the R\'enyi variation
+of Cheng and Tomamichel. The resulting bound retains a moment of the
+original input, which can be averaged over every outcome of the instrument.
+\end{abstract}
+\maketitle
+\noindent{\small\textit{Research disclosure.} AI systems developed the arguments,
+manuscript and accompanying checks. The repository describes the independent
+AI derivations and finite tests. The work has not undergone peer review.}
+
+\section{One-way distillation}\label{sec:intro}
+A channel encoder can choose its input. In distillation the parties receive
+a specified state. Even when a measurement on one party can prepare a
+favorable input conditionally, the probability of that outcome affects the
+yield. The distinction persists for blocks of arbitrarily many copies.
+We give two ways to keep track of it, one in the asymptotic rate formula
+and the other in a bound on every finite protocol.
+
+\subsection{Task and notation}
+All Hilbert spaces are finite dimensional. All logarithms are natural,
+so rates are in nats. Write $d_A=\dim A$, $A^n=A^{\otimes n}$,
+$[u]=\ket{u}\bra{u}$, and $S(\rho)=-\tr \rho\ln\rho$.
+A state has trace one unless specified otherwise. Subscripts denote
+marginals. Identities on untouched factors will often be implicit.
+We use $\norm{\cdot}$ for the operator or vector norm and $\norm{\cdot}_p$
+for the Schatten $p$-norm.
+
+Alice and Bob receive $\omega_{RB}^{\otimes n}$. They use local operations
+and unlimited classical communication from Alice to Bob, with no backward
+link or shared auxiliary resource. We allow the closure of finite protocols
+at each fixed pair of input and output dimensions. For a positive integer
+$M$, let
+\[
+ \Phi_M=M^{-1/2}\sum_{j=1}^M\ket{j}\ket{j}
+\]
+in specified orthonormal sets on the outputs. For the unconditional
+output state $\xi$ the score is
+\[
+ f=\bra{\Phi_M}\xi\ket{\Phi_M}=\fr(\xi,[\Phi_M])^2,\qquad
+ \fr(\rho,\eta)=\norm{\sqrt{\rho}\sqrt{\eta}}_1.
+\]
+Thus $f$ is the squared fidelity, and $\fr$ denotes root fidelity.
+Let $\D(\omega)$ be the supremum of the achievable $\liminf_{n\to\infty}
+n^{-1}\ln M_n$ with $f_n\to1$ \cite[\S III]{DW}.
+In particular, outcomes on which the protocol fails are included in $f$.
+
+The target subspaces can be smaller than the output registers.
+Local projection onto each target span followed by replacement of
+its complement by a fixed state in that span preserves the original
+contribution to $f$ and may add nonnegative terms. Thus this
+convention gives the same rate as requiring output dimensions $M$.
+The converse below also applies directly to the original outputs.
+
+\Needspace{13\baselineskip}
+\begin{theorem}[Exponential strong converse]\label{th:main}
+Let $\omega$ be any bipartite state and put $D=\D(\omega)$.
+Use $d_B$ for Bob's dimension, $d_E=\operatorname{rank}\omega$,
+and $\lambda$ for the smallest strictly positive eigenvalue of
+$\omega_R$. Set
+\begin{equation}\label{eq:constants}
+ L=1+\ln(d_Bd_E),\qquad g_*=\frac{\ln d_B}{\lambda},
+ \qquad H_*=200(L^2+Lg_*)+g_*^2/2 .
+\end{equation}
+For every protocol on $n$ copies and every $0<s\le1/(2L)$,
+\begin{equation}\label{eq:main}
+ f\le\exp\bigl\{-s(\ln M-nD)+H_*ns^2\bigr\}.
+\end{equation}
+In particular, for $\Delta=(\ln M)/n-D>0$,
+\begin{equation}\label{eq:pieces}
+ f\le
+ \begin{cases}
+ \exp(-n\Delta^2/(4H_*)),&\Delta\le H_*/L,\\
+ \exp\bigl(-n(\Delta/(2L)-H_*/(4L^2))\bigr),&\Delta>H_*/L.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+For fixed $0<\epsilon<1$ and all sufficiently large $n$, $f\ge\epsilon$
+implies
+\begin{equation}\label{eq:fixed}
+ \ln M\le nD+2\sqrt{H_*n\ln(1/\epsilon)} .
+\end{equation}
+Indeed, use $s=\sqrt{\ln(1/\epsilon)/(H_*n)}$ in \eqref{eq:main}.
+For $f=1$ let $s$ decrease to zero after taking logs and dividing by $s$.
+The bound applies also when $D=0$. It gives a lower bound on the decay
+exponent and leaves the exact exponent and the optimal second-order
+coefficient open.
+
+\subsection{A formula with one constraint on the mean}
+Let $V:A\to B\otimes E$ be an isometry, and let $\N$ and $\N^c$ denote
+its output channels to $B$ and $E$. For a state $\rho$ on $A^b$, set
+\[
+ I_b(\rho)=S(\N^{\otimes b}(\rho))-S((\N^c)^{\otimes b}(\rho)),
+ \qquad \bar\rho=\frac1b\sum_{i=1}^b \rho_i .
+\]
+For a single input $\sigma$ with purification $\psi_\sigma$ on $RA$, put
+$\omega_\sigma=(\id_R\otimes\N)([\psi_\sigma])$. Local isometries of the
+purifying register do not affect distillation. Every $\omega$ in
+Theorem~\ref{th:main} has this form. Purify it on $RBE$ with
+$d_E=\operatorname{rank}\omega$ and write its Schmidt decomposition
+across $R:BE$. Take $A$ of dimension $\operatorname{rank}\omega_R$,
+let $\sigma$ have the positive Schmidt probabilities in a diagonal basis,
+and map that basis by $V$ to the Schmidt vectors on $BE$.
+In particular $\sigma>0$ and $\lambda_{\min}(\sigma)=\lambda$.
+See also \cite[(2.46)--(2.47)]{CW}.
+
+\begin{theorem}[Prescribed mean marginal]\label{th:mean}
+For every channel and every input $\sigma$, including singular inputs,
+\begin{equation}\label{eq:mean}
+ \D(\omega_\sigma)=F(\sigma),\qquad
+ F(\sigma)=\sup_{b\ge1}\ \max_{\rho:\ \bar\rho=\sigma}\frac{I_b(\rho)}{b}.
+\end{equation}
+The function $\sigma\mapsto\D(\omega_\sigma)$ is concave and
+$0\le F(\sigma)\le\ln d_B$.
+\end{theorem}
+
+The usual ensemble formula \eqref{eq:ensemble} prescribes the entire
+average input $\sigma^{\otimes n}$. In \eqref{eq:mean} one may use a
+single correlated block. Its one-site marginals need only average to
+$\sigma$. Section~\ref{sec:ensemble} converts such a block back into
+an ensemble with the exact product average and asymptotically the same
+coherent information per use.
+
+As a consequence, optimizing the mean in \eqref{eq:mean} and applying
+the quantum coding theorem gives
+\begin{equation}\label{eq:q}
+ Q(\N)=\sup_{\sigma}\D(\omega_\sigma).
+\end{equation}
+Here the same purified single-use input is repeated independently.
+One-way distillation can act collectively on the outputs. The
+supremum ranges over all inputs. We make no claim of attainment
+at the maximally mixed input or at finite block length.
+
+\subsection{Relation to earlier results}
+For degradable states, Leditzky, Datta and Smith stated a
+\emph{pretty strong} converse in early versions of their preprint
+\cite[v1, Appendix A, Theorem 16]{LDS1},
+\cite[v2--v3, Appendix A, Theorem A.4]{LDS3}.
+For any fixed $\epsilon>1/2$, their bound gives
+$\ln M\le n\D(\omega)+O(\sqrt n)$ when $f\ge\epsilon$.
+They include the endpoint $f=1/2$ in the statement.\footnote{They use
+purified distance $P=\sqrt{1-f}$. For $P\le\varepsilon$ their proof
+chooses $\delta=\eta=(1/\sqrt2-\varepsilon)/4$ and requires
+$\eta>0$ and $2\arcsin(\varepsilon+3\delta)<\pi/2$
+\cite[v3, pp.~32--33]{LDS3}. Thus this argument requires
+$\varepsilon<1/\sqrt2$.}
+The theorem is absent from v4. Theorem~\ref{th:main} covers every
+fixed positive overlap for arbitrary states and gives exponential
+decay above the one-way rate.
+
+The state Rains bound gives a strong converse rate for distillation
+\cite[\S I-B]{TWW}. For PPT channels, Lami
+\cite[Theorems 2, 5 and 11]{Lami} proves exponential decay above
+squashed entanglement and gives tighter sufficient thresholds.
+Lin, Li and Fang \cite[Proposition 23]{LLF} obtain exponential bounds
+above regularized relative-entropy thresholds for operations preserving
+separable states or preserving PPT states. Barber and Pirandola
+\cite[Theorems 1 and 5]{BP} prove exponential decay above the
+PPT distillation rate itself for isotropic and Werner states.
+These bounds apply to one-way protocols at the indicated thresholds,
+which can exceed $\D(\omega)$.
+
+Devetak and Winter \cite[Theorems 10, 13--14]{DW} established the instrument
+formula for $\D$ and connected hashing with channel coding. Earlier,
+Bennett et al.\ \cite[(50)--(54), note 43]{BDSW} compared codes with
+one-way purification of the normalized Choi state. A selected branch can
+serve as a channel input. Completing a filter to an instrument can
+preserve positivity of a rate yet reduce the yield by its success
+probability \cite[Proposition II.4 and Lemmas II.5--6]{ASW}.
+For a quantitative comparison on the normalized Choi state see
+\cite[Lemma 5.1 and Theorem 5.2]{Z23349192}.
+Related distinctions arise with limited forward communication
+\cite[p.~4]{Polloreno} and in one-shot achievability
+\cite[\S3.4]{CW}.
+
+Wilde \cite[Proposition 9.3, (9.34)--(9.39)]{Wilde} uses the same
+steering correspondence for an entanglement-of-formation potential
+that bounds one-way common randomness distillation. There the normalized
+Choi state fixes the ensemble average at the maximally mixed input.
+Equations (5.6) and (9.11) of \cite{Wilde} together give the corresponding
+potential for any prescribed average. In \eqref{eq:ensemble} the
+objective is average coherent information. In \eqref{eq:mean} only
+the mean marginal of one block is prescribed.
+
+For degradable channels, Morgan and Winter
+\cite[Theorem 2 and Corollary 3]{MW} obtained $\limsup_n f_n\le1/2$
+above quantum capacity. Tomamichel, Wilde and Winter
+\cite[Theorem 8 and Proposition 9]{TWW} proved exponential decay
+above the regularized channel Rains information with classical
+communication before and after parallel channel uses.
+Kondra et al.\ \cite[Theorems 1 and 4]{Kondra} proved exponential
+strong converses for antidegradable and degradable channels. Their
+bounds apply to each conditional input and decoder of a forward
+instrument. In general a channel threshold can be too high. For the
+identity channel and a full-rank nonuniform $\sigma$,
+$\D(\omega_\sigma)=S(\sigma)<\ln d_A=Q(\N)$ by \eqref{eq:ensemble}
+and concavity of entropy.
+
+Cheng and Tomamichel \cite[Theorems 4--5]{CT} proved exponential strong
+converses with exact exponent formulas for unassisted channel
+entanglement generation and classical communication.
+Beigi and Tomamichel \cite[Theorem 1]{BT} gave an independent channel
+converse by increasing success at a cost in code dimension.
+Cheng, Hirche and Tomamichel
+\cite[Theorem 2.6, Corollary 6.10 and \S\S3.7--4.3]{CHT}
+obtained the exact exponent for private communication, also using
+tilted ensembles and local repair. These channel arguments allow
+changing the input. We use the
+R\'enyi variation and local repair of \cite{CT} with a Hermitian
+operator acting on the input. An estimate for its conjugation under
+the variation lets us keep the original input moment. The angular
+entropy continuity estimate needed for the square-root scale is
+already available with a better constant from Tan and Tan
+\cite[Theorem 1]{TT}.
+
+At finite block length Fang et al.\ \cite[Theorem 7, Propositions 8--10]{FWTD}
+give an upper correction around the Rains bound and matching expansions
+for special states. Can and Wilde \cite[Theorem 6.2]{CW} obtain an
+achievable correction around coherent information. Our upper bound
+\eqref{eq:fixed} is centered at the regularized one-way rate for
+arbitrary mixed states. Allowing correlated catalysts and two-way
+communication changes the problem \cite[Theorem 2]{MPS}.
+
+\input{reduction}
+\input{ensemble}
+\input{variation}
+\input{repair}
+\input{decoder}
+\Needspace{7\baselineskip}
+\input{references}
+\end{document}

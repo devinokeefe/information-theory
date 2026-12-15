@@ -1,0 +1,306 @@
+\section{An ensemble with the exact product average}\label{sec:ensemble}
+
+Fix a block state $\rho$ on $A^b$ with $\bar\rho=\sigma$. Put
+$\cH=\supp\sigma$, $d=\dim\cH$. Every site of $\rho$ has zero
+weight on $\cH^\perp$ since these nonnegative weights average to
+zero. Thus $\rho$ is supported on $\cH^{\otimes b}$. We work on
+$\cH$, where $\sigma$ is faithful. Hold $b,\rho,\sigma$ fixed and set
+\[
+                n=rb,\qquad m=\lceil n^{3/4}\rceil,\qquad q=n+m,
+                 \qquad r\longrightarrow\infty .
+\]
+Let $dh$ be normalized Haar measure on $U(\cH)$. Write $h_j=h^{\otimes j}$
+and $\delta(h)=\min_{|z|=1}\norm{h-zI}$. The map $\Sym$ averages
+conjugation by the permutations of $q$ sites.
+
+\begin{proposition}\label{prop:construction}
+There are positive operators $\tau_q$ on $\cH^{\otimes q}$ and
+probability densities $p(h)$, depending on $q$, with
+\begin{align}
+  t_q=\tr\tau_q &=1-o(1),\qquad \Sym(\tau_q)\le\sigma^{\otimes q},
+                                                       \label{eq:dom}\\
+  \int p(h)\delta(h)^2\dd h &=O(1/q),                  \label{eq:concentrate}\\
+ \left\|\tr_{m}(\tau_q/t_q)-
+     \int p(h)(h_b\rho h_b^\dagger)^{\otimes r}\dd h\right\|_1
+       &=o(1).                                         \label{eq:approx}
+\end{align}
+Here $\tr_m$ discards the $m$ extra sites and \eqref{eq:approx}
+concerns sufficiently large $q$.
+\end{proposition}
+
+The domination in \eqref{eq:dom} permits an exact positive remainder
+of vanishing trace. An upper bound by a polynomial multiple of a
+universal mixture of product states, as in \cite[Lemma 1]{HT}
+or \cite[Lemmas 14--16]{BLS}, would not suffice for this purpose.
+Only the average over permutations is constrained. Each member can
+retain correlations and need not be permutation invariant.
+
+\subsection{A concentrated distribution of rotations}\label{sec:seed}
+Fix a purification $w$ of $\sigma$ on one physical site and a
+reference. Put $v=w^{\otimes q}$. All group actions on physical sites
+are extended by identities on their purifiers.
+
+\begin{lemma}\label{lem:seed}
+There is a positive operator $E_0$ on the space of $v$ such that
+\begin{equation}\label{eq:seed}
+ \int h_q E_0 h_q^\dagger\dd h=I,\qquad
+ p(h)=\norm{\sqrt{E_0}\,h_q^\dagger v}^2
+\end{equation}
+defines a probability density satisfying \eqref{eq:concentrate}.
+\end{lemma}
+\begin{proof}
+Take a finite informationally complete measurement on one copy of the
+physical site and its reference. For example, the projectors onto
+basis vectors and onto normalized pairwise sums with relative phases
+$1$ and $\ii$ span the Hermitian matrices over the reals. Conjugate
+them by the inverse square root of their sum to obtain effects summing
+to the identity. Their probability vector has a fixed linear left
+inverse on matrices.
+
+Measure independently on the $q$ copies of $g w$ for unknown $g$,
+where $g$ acts on the physical system. The frequency vector has
+expected squared Euclidean error at most $1/q$ by summing coordinate
+variances. Linear inversion gives expected squared Hilbert--Schmidt
+error $O(1/q)$ uniformly in $g$. For each outcome string $j$ choose
+a closest orbit state $[\widehat g_j w]$ to the reconstructed matrix
+and a representative $\widehat g_j$. Compactness ensures existence.
+The distance to the true orbit state increases by at most a factor
+of two. For any unit vectors $u,u'$,
+\[
+ \min_{|z|=1}\norm{u-zu'}^2=2(1-|\langle u,u'\rangle|)
+                       \le\norm{[u]-[u']}_2^2 .
+\]
+For $u=\widehat g_j w$ and $u'=g w$ the left side is at least
+$\lambda_{\min}(\sigma)\delta(g^{-1}\widehat g_j)^2$, since
+$\norm{D w}^2=\tr\sigma D^\dagger D$ for $D$ on the physical site.
+
+Let $M_j$ be the product measurement effects and take
+\[
+ E_0=\sum_j(\widehat g_j)_q^\dagger M_j(\widehat g_j)_q .
+\]
+Right invariance of Haar measure and $\sum_j M_j=I$ give the first
+identity in \eqref{eq:seed}. For Haar $g$ and measurement outcome
+$j$, the variable $h=g^{-1}\widehat g_j$ has density $p(h)$.
+Indeed, in the integral for each $j$ substitute
+$g=\widehat g_j h^{-1}$ in $\bra v g_q^\dagger M_j g_q\ket v$.
+The error bound just proved gives \eqref{eq:concentrate}.
+\end{proof}
+
+\subsection{A finite representation of the rotation variable}
+Let $x$ be the $r$-fold product of a purification of $\rho$. In a
+vector-valued $L^2(U(\cH),dh)$ define
+\begin{equation}\label{eq:Mmap}
+  (\mathcal M u)(h)=\sqrt{E_0}\,h_q^\dagger u\otimes h_n x,\qquad
+  \Xi=\mathcal M v .
+\end{equation}
+By \eqref{eq:seed}, $\mathcal M$ is an isometry. For left translation
+$(L_g f)(h)=f(g^{-1}h)$, substitution gives the intertwining identity
+\begin{equation}\label{eq:intertwine}
+     (L_g\otimes g_n)\mathcal M=\mathcal M g_q .
+\end{equation}
+Here $L_g$ acts on the function coordinate alone and $g_n$ on the $n$
+physical factors of $x$. In particular the first vector factor in
+\eqref{eq:Mmap} has trivial action on the left of \eqref{eq:intertwine}.
+
+Every scalar coordinate of \eqref{eq:Mmap} is in the finite-dimensional
+span $\cP$ of products of $q$ conjugated and $n$ ordinary matrix
+entries of $h$. This space is invariant under translations, which
+act unitarily. On it $L_{zI}$ acts as $z^{q-n}=z^m$.
+We will encode most of this function coordinate in the extra $m$
+physical sites, retaining multiplicities in an auxiliary space.
+
+For a rank-one orthogonal projection $X$ on $\cH$ let
+\[
+ L_{\exp(\ii uX)}=\exp(\ii uD_X)\ \text{ on }\cP,\qquad
+ W_j(X)=\sum_{\ell=1}^j X_\ell,\qquad p_X=\tr\sigma X .
+\]
+The self-adjoint generator $D_X$ obeys
+\begin{equation}\label{eq:fluctuation}
+           \av{(D_X-mp_X)^2}{\Xi}=O(n)
+\end{equation}
+uniformly over $X$. To see this, \eqref{eq:intertwine} gives
+$D_X+W_n(X)$ in $\Xi$ the distribution of $W_q(X)$ in $v$.
+It has mean $qp_X$ and variance $qp_X(1-p_X)$. The distribution of
+$W_n(X)$ alone is a mixture over $h$ with density $p(h)$, by the
+$L^2$ inner product. At fixed $h$ it is the sum of $r$ independent
+block variables in $[0,b]$, with variance at most $rb^2$ in total.
+Its mean $n\tr X h\sigma h^\dagger$ differs from $np_X$ by at most
+$2n\delta(h)$, by inserting the closest scalar unitary. Consequently
+\[
+ \norm{(W_n(X)-np_X)\Xi}^2
+       \le rb^2+4n^2\int p(h)\delta(h)^2\dd h=O(n).
+\]
+Subtract the two centered observables on $\Xi$ and use the triangle
+inequality to obtain \eqref{eq:fluctuation}.
+
+\subsection{Encoding in the extra sites}\label{sec:highest}
+We recall the representation facts we use
+\cite[\S\S27.3--27.4, Theorem 27.3(i)]{Etingof}.
+The translation representation on $\cP$ is a quotient of a sum of
+mixed tensor representations, by expansion of the entries of
+$g^{-1}h$. By unitarity one may take an invariant orthogonal
+complement of the kernel. These mixed tensors extend from $U(d)$
+to $\mathrm{GL}_d(\mathbb C)$ by replacing conjugation of a unitary
+matrix by inverse transpose. Invariant subspaces agree, since
+skew-Hermitian matrices span all complex matrices over $\mathbb C$
+and the general linear group is connected.
+
+Every irreducible has a highest weight
+$\lambda_1\ge\cdots\ge\lambda_d$ with integer entries. Their sum is
+$m$ by the action of the center. Twisting by $\det^{-\lambda_d}$
+gives a polynomial representation, so all coordinates of every
+weight before twisting are at least $\lambda_d$. When
+$\lambda_d\ge0$ the irreducible is polynomial of degree $m$ and
+occurs in $\cH^{\otimes m}$ by Schur--Weyl duality. Let $P$ be the
+sum of the projections onto all such irreducibles of $\cP$.
+There is an equivariant isometry
+\[
+   J:P\cP\longrightarrow\cH^{\otimes m}\otimes\mathcal K
+\]
+by providing enough copies in a trivial multiplicity space
+$\mathcal K$. The isometry may be chosen unitary onto its range by
+polar decomposition. We extend all such maps by identities on
+spectator factors.
+
+\begin{lemma}\label{lem:cap}
+For the vector in \eqref{eq:Mmap},
+$\norm{(I-P)\Xi}^2=O(n/m^2)=o(1)$.
+\end{lemma}
+\begin{proof}
+Fix $0<a<\min\{1,\lambda_{\min}(\sigma)\}$. By
+\eqref{eq:fluctuation}, the spectral event $D_X\le am$ in $\Xi$
+has probability at most $O(n)/[m^2(\lambda_{\min}(\sigma)-a)^2]$
+for all $X$. Average its spectral projection over uniformly distributed
+rank-one $X$. This operator is block diagonal in any fixed irreducible
+decomposition, since each generator preserves every summand.
+It commutes with the group by covariance of $D_X$, so it acts as
+a scalar on each summand.
+
+We give a uniform positive lower bound on that scalar whenever
+$\lambda_d<0$. In this summand $D_X\ge\lambda_d I$, because $X$
+is conjugate to a coordinate projection and the corresponding
+generator has the weight coordinates as eigenvalues. In a highest
+weight unit vector $u$ and for $X=[y]$ with $\norm y=1$,
+\[
+ \av{D_X}{u}=\sum_{j=1}^d\lambda_j|y_j|^2 .
+\]
+Indeed, averaging $X$ under diagonal unitaries kills its off-diagonal
+entries without changing the expectation in a weight vector.
+Consequently
+\[
+ \av{D_X-\lambda_d}{u}
+ \le (1-|y_d|^2)(\lambda_1-\lambda_d)
+ \le (1-|y_d|^2)(m-d\lambda_d).
+\]
+On the cap $1-|y_d|^2\le\min(a,1/d)/2$ the last quantity is at most
+$(am-\lambda_d)/2$. Markov's inequality gives probability at least
+$1/2$ for $D_X\le am$ in $u$ on this cap. Its Haar measure is a
+positive constant depending only on $a,d$. Thus the averaged
+projection dominates a fixed positive multiple of $I-P$. Taking
+its expectation in $\Xi$ proves the estimate.
+\end{proof}
+
+\subsection{Domination by the specified product}
+\begin{proof}[Proof of Proposition~\ref{prop:construction}]
+Let $\tau_q$ be the marginal of $[JP\Xi]$ on the $m$ new physical
+sites and the $n$ original physical sites of $x$. Its trace is
+$t_q=\norm{P\Xi}^2=1-o(1)$ by Lemma~\ref{lem:cap}.
+Discarding the new sites and all spectators after normalization gives
+the same state as taking the old $n$-site marginal of $P\Xi/\sqrt{t_q}$.
+This vector has overlap $\sqrt{t_q}$ with $\Xi$. The trace norm distance
+of the two pure states is $2\sqrt{1-t_q}$. Partial trace contracts
+that distance. By \eqref{eq:Mmap} the $n$-site marginal of $\Xi$ is
+precisely the integral in \eqref{eq:approx}. Lemma~\ref{lem:seed}
+supplied \eqref{eq:concentrate}.
+
+It remains to show the operator inequality in \eqref{eq:dom}.
+Let $D\ge0$ be any permutation-invariant test on $\cH^{\otimes q}$.
+Its positive square root is also permutation invariant. The
+commutant of the permutations is the linear span of the powers
+$g_q$, $g\in U(\cH)$, by Schur--Weyl duality. To see the unitary
+version directly from \cite[Theorem 27.3(i)]{Etingof}, this span is
+a finite-dimensional algebra, hence closed and containing the
+differentiated skew-Hermitian generators. Their complex span gives
+all differentiated generators that generate the commutant.
+Write
+\[
+ \sqrt D=\sum_j c_j(g_j)_q,\qquad
+ \widehat D=\sum_j c_j\bigl(L_{g_j}\otimes(g_j)_n\bigr).
+\]
+We use $\widehat D$ only as a transported square root. It commutes
+with $P$. Equivariance of $J$, followed by \eqref{eq:intertwine},
+now gives
+\begin{align*}
+ \tr D\tau_q
+   &=\norm{\sqrt D\,JP\Xi}^2
+     =\norm{JP\widehat D\Xi}^2
+     \le\norm{\widehat D\Xi}^2 \\
+   &=\norm{\mathcal M\sqrt D\,v}^2
+     =\tr D\sigma^{\otimes q}.
+\end{align*}
+Projection decreases this squared norm without any loss depending on
+the coefficients $c_j$. For an arbitrary positive test $D_0$, apply
+the preceding inequality with $D=\Sym(D_0)$. Since $\Sym$ is
+self-adjoint for the trace pairing and fixes $\sigma^{\otimes q}$,
+this gives $\tr D_0\Sym(\tau_q)\le\tr D_0\sigma^{\otimes q}$.
+The claim follows by positivity testing.
+\end{proof}
+
+\subsection{The entropy of a conditional block}
+For either $T=\N$ or $T=\N^c$ we claim
+\begin{equation}\label{eq:both}
+ S\bigl(T^{\otimes q}(\tau_q/t_q)\bigr)
+          =r S(T^{\otimes b}(\rho))+o(n).
+\end{equation}
+Let $d_T$ be the output dimension. Omitting the $m$ extra outputs
+changes entropy by at most $m\ln d_T$ by subadditivity and the
+Araki--Lieb inequality. The remaining output is within trace norm
+$o(1)$ of
+\[
+  \chi=\int p(h)\,\chi_h^{\otimes r}\dd h,\qquad
+  \chi_h=T^{\otimes b}(h_b\rho h_b^\dagger)
+\]
+by \eqref{eq:approx} and contractivity. The entropy difference is
+$o(n)$ by continuity in dimension $d_T^n$. For example, at trace
+distance $\epsilon$ (half the trace norm), the bound of
+\cite[Lemma 2]{Winter} with trivial conditioning is
+$2\epsilon n\ln d_T+(1+\epsilon)h_2(\epsilon/(1+\epsilon))$
+with binary entropy $h_2$ in nats.
+
+Put $\chi_I=T^{\otimes b}(\rho)$. Telescoping the $b$ factors against
+a scalar unitary gives $\norm{\chi_h-\chi_I}_1\le2b\delta(h)$.
+Hence the expected distance goes to zero by \eqref{eq:concentrate}.
+In fixed dimension $d_T^b$, boundedness and uniform continuity of
+entropy imply both $\int p(h) S(\chi_h)\dd h\to S(\chi_I)$ and
+$S(\int p(h)\chi_h\dd h)\to S(\chi_I)$. Concavity and subadditivity
+give the two sides of
+\[
+ \int p(h)S(\chi_h)\dd h
+       \le\frac{S(\chi)}r\le S\left(\int p(h)\chi_h\dd h\right).
+\]
+This proves \eqref{eq:both}. The full $n$-site mixture need not be
+close to the unrotated product.
+
+\begin{proof}[Completion of Theorem~\ref{th:mean}]
+Give total weight $t_q$ to the uniform ensemble of permutations of
+$\tau_q/t_q$. Supplement it by a pure-state decomposition of the
+positive remainder $\sigma^{\otimes q}-\Sym(\tau_q)$, of trace
+$1-t_q$. This is a finite ensemble with exactly the average required
+in \eqref{eq:ensemble}. The auxiliary construction was used only
+to produce its members. Steering realizes the ensemble without
+having to implement the auxiliary group action locally.
+All permutations have the same coherent information, and every
+pure input contributes zero. Applying \eqref{eq:both} to the two
+outputs gives
+\[
+ \D(\omega_\sigma)\ge \frac{t_q}{q} I_q(\tau_q/t_q)
+                  \longrightarrow \frac{I_b(\rho)}b .
+\]
+Taking the supremum proves the missing inequality in \eqref{eq:mean}.
+Finally, optimizing over $\sigma$ removes the mean constraint
+because every block has a mean. The quantum coding theorem
+\cite[Theorem 5 and Proposition 7]{Devetak}, with origins in
+\cite{Lloyd,Shor} and the forward-assisted formulation in
+\cite[Theorem 14]{DW}, gives
+$Q(\N)=\sup_b b^{-1}\max_\rho I_b(\rho)$. This proves \eqref{eq:q}.
+\end{proof}

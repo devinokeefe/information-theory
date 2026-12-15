@@ -1,0 +1,100 @@
+\section{The original input and the decoder}\label{sec:decoder}
+
+\begin{proposition}\label{prop:Z}
+Let $\psi$ be any unit vector on $RA^n$, and put $Y=V^{\otimes n}\psi$.
+For a decoder and target as in Theorem~\ref{th:weight},
+\begin{equation}\label{eq:Zbound}
+ f\le M^{-s}\cZ_s(Y)
+   \le M^{-s} e^{sC_n(G)+Kns^2}
+                      \bra\psi e^{s\ch}\ket\psi,\qquad 0<s\le1/(2L).
+\end{equation}
+\end{proposition}
+\begin{proof}
+We prove the second inequality first. Suppose $\psi$ has full
+input support. Fix the desired $s$ and take $x=e^{s\ch/2}\psi$
+in \eqref{eq:Xs}. This $x$ is held constant throughout the
+integration in Proposition~\ref{prop:integrate}. At the chosen
+endpoint $X_s=Y$, whereas $\norm x^2=\bra\psi e^{s\ch}\ket\psi$.
+This proves the estimate on the compressed output spaces.
+
+Returning to the original spaces does not increase the infimum
+in \eqref{eq:dual}. For a faithful trial density $\beta$ on the
+compressed $B^n$, extend it as a direct sum of $(1-u)\beta$ with
+$u$ times a faithful density on the orthogonal complement when that
+complement is nonzero. In \eqref{eq:dual} this multiplies the norm
+by $(1-u)^{-s}$, since the original state is supported on the
+compressed space. Let $u\downarrow0$. Enlarging $E^n$ has no effect
+on the last norm in \eqref{eq:dual}.
+
+If $\psi$ lacks full input support, enlarge $R$ by an orthogonal
+summand and let $w$ purify the tracial input using only this new
+summand. Put $\psi_u=\sqrt{1-u}\,\psi+\sqrt u\,w$ for $0<u<1$.
+The $B^nE^n$ marginal after the isometry is now a mixture and
+dominates $(1-u)\tr_R[Y]$. Every test in \eqref{eq:minmax} is
+positive and independent of $R$. Thus
+\[
+ (1-u)\cZ_s(Y)\le\cZ_s(V^{\otimes n}\psi_u).
+\]
+The moment on the right of the proved bound converges to that
+for $\psi$ as $u\downarrow0$. This gives the result for all inputs.
+
+For the first inequality, pull $[\Phi_M]$ through the adjoint of
+the decoder $\mathcal D$, as in \cite[Appendix A]{CT} and
+\cite[Theorem 4, (24)--(27)]{BT}. With $\Pi$ the target projection
+on the decoder output,
+\[
+ A=(\id_R\otimes\mathcal D^*)([\Phi_M]),\quad
+       0\le A\le I,\quad
+ \tr_R A=\mathcal D^*(\Pi)/M\le I/M .
+\]
+Equality holds precisely when $\mathcal D^*(\Pi)=I$, in particular
+for output dimension $M$. Let $\xi=\tr_{E^n}[Y]$ and take a faithful density $\beta$ on $B^n$.
+With $W=I_R\otimes\beta^s$, trace H\"older gives
+\begin{equation}\label{eq:test}
+ f=\tr A\xi\le
+   \norm{W^{-1/2}\xi W^{-1/2}}_{1/(1-s)}
+   \norm{W^{1/2}AW^{1/2}}_{1/s}.
+\end{equation}
+For $r=1/s$ the second norm to power $r$ is at most
+$\tr A W^r\le1/M$. This follows from Araki--Lieb--Thirring
+\cite[Theorem 1]{ALT} and $A^r\le A$, or directly as follows.
+The nonzero spectra of $W^{1/2}AW^{1/2}$ and $A^{1/2}WA^{1/2}$
+agree. In an eigenbasis $u_k$ of the latter, scalar Jensen gives
+\[
+  \langle A^{1/2}u_k,W A^{1/2}u_k\rangle^r
+       \le\langle A^{1/2}u_k,W^r A^{1/2}u_k\rangle .
+\]
+The spectral measure of $W$ at $A^{1/2}u_k$ is made a probability
+measure by adding mass $1-\norm{A^{1/2}u_k}^2$ at zero.
+Summation proves the claim using $W^r=I_R\otimes\beta$.
+The bound on the second norm itself also holds for singular
+$\beta$ by continuity. The first norm in \eqref{eq:test} is \eqref{eq:dual}. Taking the
+infimum over $\beta$ proves \eqref{eq:Zbound}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{th:weight}]
+For a mixed input decompose it into pure states and keep the
+decoder fixed. The overlap and the input moment are both linear in
+the input, so the outer bound in \eqref{eq:Zbound} averages to
+\eqref{eq:weighted}.
+\end{proof}
+
+\begin{corollary}[Different channels at different sites]\label{cor:product}
+Let the isometry $V_i:A_i\to B_i E_i$ and Hermitian $G_i$
+on $A_i$ vary by site. In
+\eqref{eq:cost} take a joint maximum over all inputs using the
+entropy difference of the two outputs of
+$\bigotimes_i V_i$ and $\ch=\sum_i G_i$. With $L_i,K_i$ defined
+by \eqref{eq:KL} at each site, \eqref{eq:weighted} and
+\eqref{eq:Zbound} hold with $Kns^2$ replaced by $s^2\sum_i K_i$
+for $0<s\le\min_i 1/(2L_i)$.
+\end{corollary}
+\begin{proof}
+The marginal and derivative identities apply to the total
+isometry with the sum of the weights. Lemma~\ref{lem:local} and
+each repair step in Proposition~\ref{prop:integrate} use only the
+dimensions and norm at the affected site. Sum their bounds before
+integrating. The decoder argument applies to the full product
+without any change. The case of zero weights for different channels
+is already treated in \cite[(128)]{CT}.
+\end{proof}

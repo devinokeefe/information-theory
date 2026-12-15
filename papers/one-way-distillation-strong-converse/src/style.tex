@@ -1,0 +1,48 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{needspace}
+\usepackage[margin=27mm,top=27mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{xcolor,microtype}
+\definecolor{inklink}{RGB}{20,66,107}
+\usepackage[colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  bookmarksnumbered,bookmarksdepth=2,pdflang={en-US}]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{12pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AddToHook{env/theorem/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{3\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{3\baselineskip}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\av}[2]{\langle #1\rangle_{#2}}
+\newcommand{\D}{D_{\to}}
+\newcommand{\fr}{F_{\mathrm r}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ch}{G^{[n]}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Sym}{Sym}
+

@@ -1,0 +1,217 @@
+\section{Variation with a Hermitian input weight}\label{sec:variation}
+
+We now prove the channel estimate. Cheng and Tomamichel
+\cite[Lemmas 6--7]{CT} vary a conditional R\'enyi quantity at a fixed
+input. Their optimizing marginals and first derivative are the
+starting point. In our application both the R\'enyi order and the
+input vector vary. We include the optimization argument to specify
+precisely the additional term in the derivative.
+
+\subsection{The variational quantity}
+For a vector $X$ on $RB^nE^n$, possibly unnormalized, and $0<s<1$,
+put
+\begin{equation}\label{eq:minmax}
+ \cZ_s(X)=\inf_{\beta>0}\ \max_{\gamma\ge0}
+          \bra X\beta^{-s}\otimes\gamma^s\ket X ,
+\end{equation}
+where $\beta,\gamma$ are density operators on $B^n,E^n$,
+respectively. For fixed $\beta$, write
+$W=\tr_R[X]$ and $D_\beta=\tr_{B^n}((\beta^{-s}\otimes I)W)$.
+For $\alpha=1/(1-s)$, Schatten duality gives
+\begin{align}
+ \max_\gamma\tr D_\beta\gamma^s
+    &=\norm{D_\beta}_\alpha  \notag\\
+    &=\left\|(I_R\otimes\beta^{-s/2})\tr_{E^n}[X]
+                    (I_R\otimes\beta^{-s/2})\right\|_\alpha .
+    \label{eq:dual}
+\end{align}
+Indeed, $\gamma^s$ ranges over positive operators of unit Schatten
+$1/s$-norm. The second equality uses the two reductions of the
+same vector $(I_R\otimes\beta^{-s/2}\otimes I)X$.
+For normalized $X$, the optimized sandwiched conditional entropy
+$\widetilde H_\alpha(R|B^n)_X$ is $-1/s$ times the log of the
+infimum of the last norm. Thus
+$\cZ_s(X)=\exp(-s\widetilde H_\alpha(R|B^n)_X)$.
+This formula is the variational identity in
+\cite[Definition 4, proof of Theorem 10, (19)]{MDSFT}
+and \cite[Theorem 9, (20)--(22)]{Beigi}.
+
+For now restrict $B,E$ to the marginal supports for input $I_A/d_A$.
+The isometry takes values in these spaces. All dimension bounds below
+remain valid with the original dimensions. Let $x$ be a fixed vector
+on $RA^n$ with positive definite $A^n$ marginal. Define
+\begin{equation}\label{eq:Xs}
+ X_s=V^{\otimes n} e^{-s\ch/2}x,\qquad Z(s)=\cZ_s(X_s).
+\end{equation}
+Both output marginals of $[X_s]$ are positive definite. Indeed, the
+filtered input marginal dominates some positive multiple of the
+tracial state, and its two outputs inherit the corresponding bounds.
+
+\begin{lemma}[Weighted derivative]\label{lem:derivative}
+For each $0<s<1$ the infimum in \eqref{eq:minmax} for $X_s$ is attained
+and the optimizing pair $(\beta,\gamma)$ is a unique faithful saddle.
+Put
+\[
+ T=\beta^{-s/2}\otimes\gamma^{s/2},\qquad
+ \phi=TX_s/\sqrt{Z(s)},\qquad G'=VGV^\dagger .
+\]
+The marginals of $[\phi]$ on $B^n,E^n$ are $\beta,\gamma$. We have
+$Z(0+)=\norm x^2$ and
+\begin{equation}\label{eq:derivative}
+  (\ln Z)'(s)= S(\beta)-S(\gamma)
+       -\sum_{i=1}^n\Re\av{T G'_i T^{-1}}{\phi}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $W=\tr_R[X_s]$. At fixed $\beta>0$, $D_\beta>0$ and equality in
+Schatten duality uniquely specifies
+\[
+             \gamma=\frac{D_\beta^{1/(1-s)}}
+                                 {\tr D_\beta^{1/(1-s)}}.
+\]
+The optimized value diverges as $\beta$ approaches the boundary.
+In fact the tracial $\gamma$ gives the lower bound
+$d_{E^n}^{-s}\tr\beta^{-s} W_{B^n}$, where here $d_{E^n}$ is the
+compressed dimension. Since $W_{B^n}$ is faithful, the minimum is
+attained in the interior. This argument is uniform for $s$ in a
+small compact neighborhood of any $s_0\in(0,1)$ by continuity and
+the upper bound obtained at tracial $\beta$.
+
+At a minimizing $\beta$, the derivative in any trace-zero Hermitian
+direction equals the derivative with the maximizing $\gamma$ held
+fixed. Indeed, the increment of the maximum is bounded on either
+side by the increments evaluated at the old and new maximizers,
+and $\gamma$ depends continuously on $\beta$. Hence $\beta$ is
+stationary for
+\[
+  \tr C_\gamma\beta^{-s},\qquad
+  C_\gamma=\tr_{E^n}((I\otimes\gamma^s)W)>0 .
+\]
+Every stationary point satisfies $[C_\gamma,\beta^{-s}]=0$ by
+varying $\beta$ along unitary conjugations. In a simultaneous
+eigenbasis, variations of the eigenvalues with sum fixed give
+\[
+              \beta=\frac{C_\gamma^{1/(1+s)}}
+                                {\tr C_\gamma^{1/(1+s)}} .
+\]
+This is the unique minimizer for fixed $\gamma$ since a minimum
+exists in the interior by divergence at the boundary and every
+stationary point must have this form. The pair is therefore a saddle.
+Any other minimizing $\beta$ for the outer problem must also
+minimize at this $\gamma$, by the two saddle inequalities. This
+proves uniqueness.
+
+Sandwiching $C_\gamma$ by $\beta^{-s/2}$ gives a multiple of
+$\beta$, and sandwiching $D_\beta$ by $\gamma^{s/2}$ gives a
+multiple of $\gamma$. Both traces are $Z(s)$, proving the marginal
+identities. Local compactness of the minimizing set established
+above and uniqueness give continuity of the optimizers in $s$.
+For fixed $\beta$, the same increment argument as before gives the
+partial derivative of the maximum in $s$ by holding $\gamma$ fixed.
+It is continuous locally because the maximizing $\gamma$ is
+faithful and continuous in both variables. Applying the increment
+argument to the outer minimum now gives the derivative of $Z$ with
+both optimizers held fixed. This is consistent with the fixed-input
+optimizer and envelope formulas of \cite[Lemma 5 and Proposition 11]{HT}.
+
+Differentiation of $\beta^{-s}\otimes\gamma^s$ contributes
+$\av{-\ln\beta+\ln\gamma}{\phi}=S(\beta)-S(\gamma)$ to the log
+derivative. The two vector derivatives give the remaining term
+since $X'_s=-\frac12\sum_i G'_i X_s$. Finally
+\[
+ d_{E^n}^{-s}\norm{X_s}^2\le Z(s)\le d_{B^n}^s\norm{X_s}^2
+\]
+by using the tracial choices separately and $\beta^{-s}\ge I$,
+$\gamma^s\le I$. This yields the limit at zero.
+\end{proof}
+
+The last term of \eqref{eq:derivative} need not be the expectation
+of $G'_i$ in $\phi$. Hayashi and Tomamichel
+\cite[Appendix B, (B.5)--(B.9)]{HT} treat powers of a comparison
+operator on the reference. Here the exponential acts on the
+channel input before the isometry. We need to control the resulting
+conjugation uniformly in $n$.
+
+\subsection{Two signs of the local variation}
+For each site write $\neg i$ for all other sites of the same kind.
+Define
+\begin{equation}\label{eq:local}
+ \begin{split}
+ S_i&=I_{B_i}\otimes\beta_{\neg i},\qquad
+ T_i=I_{E_i}\otimes\gamma_{\neg i},\\
+ U_i(z)&=(S_i^{-z/2}\beta^{z/2})
+                   \otimes(T_i^{z/2}\gamma^{-z/2}).
+ \end{split}
+\end{equation}
+The conditional powers for real parameters and the associated local
+image estimate occur in \cite[Lemmas 11--12, (87)--(91)]{CT}.
+We control both signs on the same vector.
+
+\begin{lemma}\label{lem:local}
+With $P_i$ denoting $VV^\dagger$ at site $i$, for $0<s\le1/(2L)$
+one has
+\begin{align}
+ \norm{(U_i(\pm s)-I)\phi}&\le4Ls,\qquad
+                 \norm{(I-P_i)\phi}\le4Ls,              \label{eq:leak}\\
+ \abs{\av{TG'_iT^{-1}-G'_i}{\phi}}&\le12gLs .            \label{eq:conj}
+\end{align}
+\end{lemma}
+\begin{proof}
+Hold the saddle pair and $\phi$ at the specified $s$ fixed.
+For $|\Re z|\le1$ we claim
+\begin{equation}\label{eq:strip}
+                  \norm{U_i(z)\phi}
+                  \le (d_Bd_E)^{|\Re z|/2}.
+\end{equation}
+For any bipartite state $\theta_{AD}$,
+$\theta\le d_A(I_A\otimes\theta_D)$.
+Indeed, pinching the $A$ basis averages $d_A$ diagonal phase
+conjugations including the identity. Each resulting diagonal block
+is bounded by $\theta_D$.
+
+Write $a=\Re z\in[0,1]$. The outer imaginary powers in the first
+factor of $U_i(z)$ are unitary. Thus
+\[
+ \norm{S_i^{-z/2}\beta^{z/2}}^2
+      =\norm{S_i^{-a/2}\beta^a S_i^{-a/2}}\le d_B^a,
+\]
+by $\beta\le d_B S_i$ and operator monotonicity of the power $a$.
+For $0<a<1$, this monotonicity follows by writing $t^a$ as a
+positive constant times $\int_0^\infty t(t+u)^{-1}u^{a-1}\dd u$
+by scaling, and using order reversal of inversion in
+$I-u(t+uI)^{-1}$.
+For the second factor alone the squared norm on $\phi$ is
+\[
+ \tr\gamma\,\gamma^{-\bar z/2} T_i^a\gamma^{-z/2}
+       =\tr\gamma^{1-a}T_i^a\le(\tr T_i)^a=d_{E_i}^a
+\]
+by trace H\"older, with the endpoints by continuity.
+The two factors commute as they act on separate registers.
+When $\Re z\le0$, interchange $\beta,\gamma$ and $S_i,T_i$ and
+use $-z$. This proves \eqref{eq:strip}.
+
+All matrices being powered are faithful. The vector function
+$U_i(z)\phi$ is entire and its norm on $|z|=1/L$ is at most
+$\exp((L-1)/(2L))<2$. The Taylor coefficients at zero have norm
+at most $2L^k$ at order $k$ by Cauchy's estimate. As $U_i(0)=I$,
+summing from $k=1$ gives $2Ls/(1-Ls)\le4Ls$ for either sign.
+
+Put $D_i=S_i^{-s/2}\otimes T_i^{s/2}$. Then
+$U_i(s)=D_iT^{-1}$, and $D_i$ acts off site $i$.
+Thus $U_i(s)\phi=D_iX_s/\sqrt{Z(s)}$ belongs to the range of
+$P_i$, proving the second estimate in \eqref{eq:leak}. Moreover
+$U_i(-s)^\dagger=TD_i^{-1}$, so
+\[
+ U_i(-s)^\dagger G'_i U_i(s)=T D_i^{-1}G'_i D_i T^{-1}
+                              =T G'_i T^{-1}.
+\]
+Subtract $\av{G'_i}{\phi}$ by changing first the bra and then the
+ket. The absolute difference is bounded by
+\[
+ g\norm{(U_i(-s)-I)\phi}\norm{U_i(s)\phi}
+             +g\norm{(U_i(s)-I)\phi}.
+\]
+By \eqref{eq:strip}, $\norm{U_i(s)\phi}\le
+\exp((L-1)/(4L))<e^{1/4}<2$. Using \eqref{eq:leak}, the two
+terms are at most $8gLs$ and $4gLs$, giving \eqref{eq:conj}.
+\end{proof}

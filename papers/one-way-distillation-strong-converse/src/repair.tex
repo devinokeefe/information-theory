@@ -1,0 +1,144 @@
+\section{Returning to the channel image}\label{sec:repair}
+
+After the variation the vector $\phi$ need no longer lie in the
+Stinespring image. We return it to that image one site at a time,
+as in \cite[Lemma 13 and Proposition 14]{CT}. To retain a quadratic
+remainder after integration, we use entropy continuity in the angle
+between purifications.
+
+\subsection{An angular bound}
+For clarity we give the elementary version we need. Tan and Tan
+\cite[Theorem 1, Corollary 2, Appendix A]{TT} prove the stronger bound
+with coefficient $2\operatorname{arcosh}(d_A)$. The spectral moment
+and purification arguments below follow the same approach. See also
+\cite[(74)--(78)]{CT}.
+
+\begin{lemma}\label{lem:angle}
+For states $\rho,\eta$ on $AD$, with
+$S(A|D)=S(AD)-S(D)$, one has
+\begin{equation}\label{eq:angle}
+ |S(A|D)_\rho-S(A|D)_\eta|
+       \le 2(\ln(2d_A)+2)\arccos\fr(\rho,\eta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First put $W=I_A\otimes\rho_D$. Use eigenvectors $u_j$ of $\rho$
+with eigenvalues $p_j$ and $v_k$ of $W$ with eigenvalues $q_k$.
+Give the pair $(j,k)$ probability $p_j|\langle u_j,v_k\rangle|^2$.
+Since $\rho\le d_A W$, only $p_j,q_k>0$ occur with positive
+probability. For $Y=\ln(p_j/q_k)$ we have
+\[
+ \mathbb E e^Y=\tr\rho^2 W^{-1}\le d_A,\qquad
+ \mathbb E e^{-Y}\le\tr W=d_A .
+\]
+Indeed $\norm{W^{-1/2}\rho^{1/2}}^2\le d_A$, with the inverse on
+the support, hence $\rho^{1/2}W^{-1}\rho^{1/2}\le d_A I$.
+Expanding in both eigenbases and integrating the tail gives, with
+$c=\ln(2d_A)$,
+\begin{align*}
+ \tr\rho(\ln\rho-\ln W)^2
+   &=\mathbb E Y^2
+     \le\int_0^\infty 2u\min\{1,2d_Ae^{-u}\}\dd u\\
+   &=c^2+2c+2\le(c+2)^2.
+\end{align*}
+Logarithms on kernels may be set to zero in this expression.
+
+Choose purifications of the two states with inner product
+$\fr(\rho,\eta)$, real and nonnegative. For instance, vectorize the
+two square roots and choose a right unitary by polar decomposition
+to attain the trace norm of $\sqrt\rho\sqrt\eta$.
+Every other overlap is bounded in modulus by this norm, since the
+two purification matrices factor as the square roots times partial
+isometries and their product on the right contributes a contraction
+in the trace pairing.
+Let $\theta=\arccos\fr(\rho,\eta)$. If $\theta>0$, the two vectors
+are joined by a unit-speed great circle
+$u(t)=u(0)\cos t+u_\perp\sin t$ for $0\le t\le\theta$ with
+$u_\perp$ a unit vector orthogonal to $u(0)$. Let $\rho(t)$ denote
+its reduction to $AD$ and $W(t)=I_A\otimes\rho_D(t)$.
+On an interval where both ranks are constant,
+\[
+ \frac{d}{dt}S(A|D)_{\rho(t)}
+   =-2\Re\langle u'(t),(\ln\rho(t)-\ln W(t))u(t)\rangle .
+\]
+Indeed the derivative of each entropy is $-\tr\dot\rho\ln\rho$
+on its positive spectrum, with the trace derivative zero. This
+formula also follows by replacing $-x\ln x$ locally near zero by a
+smooth function vanishing at zero and agreeing on the positive
+spectrum. Cauchy--Schwarz and the second moment just proved bound
+the absolute derivative by $2(c+2)$. The entries of the reductions
+are trigonometric polynomials. A maximal-rank minor of each that
+is nonzero somewhere has only finitely many zeros on this arc.
+Thus there are only finitely many possible rank changes. Entropy
+continuity across them gives \eqref{eq:angle} by integration.
+When $\theta=0$ the two states are identical.
+\end{proof}
+
+\subsection{Sequential repair}
+\begin{proposition}\label{prop:integrate}
+In the setting of Lemma~\ref{lem:derivative}, for
+$0<s\le1/(2L)$,
+\begin{align}
+     (\ln Z)'(s)&\le C_n(G)+Kns,                          \label{eq:derivbound}\\
+     Z(s)&\le \norm x^2\exp\{sC_n(G)+Kns^2\}.            \label{eq:integrated}
+\end{align}
+\end{proposition}
+\begin{proof}
+Start with $[\phi]$ and apply a local channel to each pair $B_i E_i$
+in order. On this pair take the map
+\[
+          Y\longmapsto P_i Y P_i+
+                       \tr((I-P_i)Y)[w_i]
+\]
+where $w_i$ is any unit vector in the image of $V$.
+Each step preserves the joint marginal on all the other sites.
+Therefore the failure probability on pair $i$ just before its step is
+\begin{equation}\label{eq:p}
+   p_i=\av{I-P_i}{\phi}\le\min\{1,(4Ls)^2\}
+\end{equation}
+by \eqref{eq:leak}. Previously repaired sites stay in their images.
+
+The states before and after step $i$ have root fidelity at least
+$1-p_i$. In a purification of the old state use a Stinespring
+extension of the local map with the $P_i$ Kraus operator flagged
+by a designated basis vector. Comparing with the old purification
+tensored with that flag gives inner product $1-p_i$. The same
+purifications give this lower bound for either reduced output.
+Consequently each angle is bounded above by
+\begin{equation}\label{eq:chord}
+ \arccos(1-p_i)=2\arcsin\sqrt{p_i/2}
+     \le(\pi/\sqrt2)\sqrt{p_i}\le3\sqrt{p_i}
+\end{equation}
+by the chord inequality for $\arcsin$ on $[0,1]$.
+
+The change of $S(B^n)$ equals the change of $S(B_i|B_{\neg i})$,
+and likewise for $E$. This single-site cancellation is also used in
+\cite[Theorem 11 and Lemma 12]{LS}. By \eqref{eq:angle},
+$\ln(2d)+2\le3L$ for $d=d_B,d_E$, and \eqref{eq:p}--\eqref{eq:chord},
+the sum of the two absolute changes is at most
+\[
+             2\cdot 2\cdot 3L\cdot 3\sqrt{p_i}
+                    \le144L^2s .
+\]
+Only $G'_i$ can change its expectation at this step. By the same
+purifications and trace norm contraction the price change is at most
+\[
+        2g\sqrt{1-(1-p_i)^2}\le2g\sqrt{2p_i}
+                                 \le8\sqrt2\,gLs .
+\]
+The final marginal on $B^nE^n$ is in the image of $V^{\otimes n}$,
+hence is $V^{\otimes n}\rho(V^{\otimes n})^\dagger$ for a density
+operator $\rho$. The reference need no longer purify this state.
+The repaired entropy difference minus the repaired total price is
+$I_n(\rho)-\tr\rho\ch\le C_n(G)$.
+
+Combining \eqref{eq:derivative} and \eqref{eq:conj} with these changes,
+\[
+ (\ln Z)'(s)\le C_n(G)
+              +ns\bigl(144L^2+(12+8\sqrt2)gL\bigr)
+             \le C_n(G)+Kns .
+\]
+Integrate first from a positive lower endpoint and then use
+$Z(0+)=\norm x^2$. Replacing $Kns^2/2$ by $Kns^2$ gives
+\eqref{eq:integrated}.
+\end{proof}
