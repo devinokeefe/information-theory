@@ -1,0 +1,120 @@
+\section{Encoding a number without changing the dimension}\label{gd:section}
+
+The main difficulty in prescribing values is the part near zero.
+Suppose a construction makes an optimization equal a computable
+constant plus a small multiple of a desired real number.
+One cannot in general subtract the constant from an operational rate.
+Even a tiny positive threshold leaves out infinitely many
+noncomputable numbers. We need two different scales for choosing a
+value and a construction that can move the threshold.
+
+\subsection{One language for the whole paper}
+For a binary string $x=x_1\cdots x_l$ put
+$\binval(x)=\sum_{i=1}^l x_i2^{-i}$, including zero for the empty
+string. For a language $W$ let $W_u=\{x:ux\in W\}$.
+The following elementary observation lets us choose the language
+before choosing any channel dimensions or small constants.
+
+\begin{lemma}\label{gd:header}
+There is a single computably enumerable language $W$ with the
+following property. Fix a program $P$ that is allowed to emit a
+finite or infinite list of rationals on input $(u,j,a)$. For all
+sufficiently large $j$ and any nonnegative integer $a$ of at most
+$8j+c$ binary digits, where $c$ is fixed, there is a computably
+formed $u\in\bits^{64j}$ encoding $(P,j,a)$ for which
+\[
+ W_u=\{x:\ \binval(x)=0\text{ or }\binval(x)<\beta_u\}.
+\]
+Here $\beta_u$ is the supremum of zero and all outputs of
+$P(u,j,a)$ clipped to $[0,1]$. The program receives the literal
+prefix $u$, including its padding.
+\end{lemma}
+
+\begin{proof}
+Read $1^j0$ with $j\ge1$ and designate the first $64j$ bits, starting
+with that header, as $u$. After the header use two fields, each
+consisting of $1^\ell0$ followed by $\ell$ bits. Read the program
+in the first field and $a$ in the second, and require the rest of
+$u$ to consist of zeros. Reject malformed inputs. On a well-formed
+input immediately accept any suffix of binary value zero. Otherwise
+simulate $P$ as specified and accept the suffix as soon as its value
+is strictly less than a clipped output. This defines one language
+even for programs that emit nothing. With $P$ fixed the fields cost
+at most $16j+O_{P,c}(1)$ bits. Even with the header the total is
+less than $64j$ for all large $j$.
+\end{proof}
+
+Theorem~\ref{sc:G} assigns each such prefix a rational parameter
+$\nu(u)$ in a fixed box and an optimization with value
+\begin{equation}\label{gd:sectionvalue}
+       V(\nu(u))=t_j\beta_u,\qquad t_j=2^{-6j-5}/B_*
+\end{equation}
+for a fixed positive integer $B_*$. The optimization is the supremum
+of a mean local score over permutations of finite sets of unrestricted
+size. The number of permutations and the list of words tested are
+fixed. The exponent $6$ is smaller than the precision exponent $8$
+in the header. This slack absorbs all fixed positive multiplicative
+constants, however small.
+
+\begin{lemma}[Numerical transfer]\label{gd:transfer}
+Suppose the desired rate $\xi>0$ is left-\ce\ for $\sigma=1$ or
+right-\ce\ for $\sigma=-1$. Suppose for every valid prefix $u$
+and additional finite data $z$ the corresponding object has value
+\begin{equation}\label{gd:affine}
+                   A(u,z)+\sigma b(u,z)V(\nu(u)),
+\end{equation}
+where $A,b$ are computable from $u,z$, with $b>0$. Write $e_j=2^{-8j}$
+and let $r_j=a e_j$ be $\xi$ rounded down to this grid for $\sigma=1$
+and up for $\sigma=-1$. Suppose a fixed algorithm from $(u,j,a)$,
+for all sufficiently large $j$ at these grid points, finds valid
+data $z$ satisfying
+\[
+     0<\sigma(r_j-A(u,z))<e_j,\qquad b(u,z)\ge b_0>0 ,
+\]
+where $b_0$ may depend on $\xi$ but is independent of $j$.
+Then one of the objects has value $\xi$.
+\end{lemma}
+
+\begin{proof}
+Fix a program which runs the algorithm, then emits lower rational
+approximations to
+\[
+           \frac{\sigma(\xi-A(u,z))}{b(u,z)t_j}.
+\]
+It can include any fixed finite data of the construction and a
+program for the appropriate cut of $\xi$. The numerator is left-\ce\
+in either case and the divisor is positive computable. Interval
+arithmetic on successive approximations followed by running maxima
+therefore suffices on the chosen inputs. As $j$ grows, the numerator
+is strictly positive and less than $2e_j$, and $2e_j/(b_0t_j)$
+tends to zero. The numerator of the grid point has $8j+O_\xi(1)$
+bits. Apply Lemma~\ref{gd:header} to this fixed program and a
+sufficiently large $j$. Its clipped supremum is the displayed ratio.
+Using exactly the same algorithm to select $z$ outside the program,
+substitution into \eqref{gd:sectionvalue} and \eqref{gd:affine}
+gives $\xi$.
+\end{proof}
+
+The grid point is selected existentially. We do not compute even
+one correctly rounded initial segment from an arbitrary one-sided
+name. The algorithm for choosing $z$ is fixed in advance, including
+the order of its search. A search using strict comparisons of
+computable reals always means a dovetail over candidates and
+precisions. In particular a candidate lying on an endpoint cannot
+block a later successful choice.
+
+\subsection{From the encoded number to a rate}
+For unassisted quantum capacity a common construction gives
+$p(A+bV)$ with a freely chosen rational $p$ down to zero. The
+coherent control is copied to the environment on a random set of
+uses. For the joint classical and private assertion the offset of
+the basic entropy construction is first made smaller than the
+smallest positive target under consideration. Another rational
+parameter sets the probability of revealing a linear function of
+the control. Its alphabet size and a finite ancillary dimension
+are chosen once for a compact positive interval. For unflagged
+Weyl channels the entropy of a split probability law plays the
+role of the adjustable term. For states a local flag allows
+arbitrary rational dilution. These mechanisms have different
+dimension requirements even though \eqref{gd:sectionvalue} is
+common to all of them.

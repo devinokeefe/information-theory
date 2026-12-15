@@ -1,0 +1,481 @@
+\section{Classical capacity of Weyl channels}\label{wy:section}
+
+A random displacement can store a mask choice in a shift of extra
+seven-level systems \cite[Section~4.3]{One}. We will give one mask
+several possible shifts. Varying their relative probabilities lets us
+adjust the entropy of the shifts to arbitrary precision with a fixed
+number of systems.
+
+Put $\zeta=\exp(2\pi\ii/7)$ and $K=\Q(\zeta)$. On $N$ seven-level
+systems use $x,z,y\in\Fseven^N$ and the standard displacements
+\[
+ W_{x,z}=X_x Z_z,\qquad
+ X_x\ket y=\ket{y+x},\qquad Z_z\ket y=\zeta^{z\cdot y}\ket y.
+\]
+Write $\operatorname{Ad}_U(\rho)=U\rho U^\dagger$. Scalar phases
+in the definition of $W_{x,z}$ have no effect on this action.
+By a \emph{standard Weyl channel} we mean
+\begin{equation}\label{wy:law}
+       M=\sum_{x,z} p_{x,z}\operatorname{Ad}_{W_{x,z}}
+\end{equation}
+for a probability law $p$, with no separate output flag.
+
+\begin{theorem}\label{wy:rate}
+The classical capacities of standard Weyl channels with rational
+probabilities are precisely the nonnegative left-\ce\ reals.
+For every $0<R_-\le R_+<\infty$ one even integer $N\ge2$ suffices
+for every such value in $\{0\}\cup[R_-,R_+]$.
+\end{theorem}
+
+\begin{theorem}\label{wy:descent}
+Consider channels of the form
+\[
+          \operatorname{Ad}_{U^\dagger}\circ M\circ\operatorname{Ad}_U,
+\]
+where $M$ is a standard Weyl channel with rational probabilities
+and $U$ is unitary over $K$. Among these, the channels with real
+rational Choi matrices have the same classical capacity range
+as in Theorem~\ref{wy:rate}. For every interval as above, one even
+$N$ and one $7^N$-dimensional unitary $U$ suffice throughout
+$\{0\}\cup[R_-,R_+]$.
+\end{theorem}
+
+\subsection{Probabilities and Choi entries}
+The automorphisms $\sigma_\kappa$ of $K$ send $\zeta$ to
+$\zeta^\kappa$ for $\kappa\in\Fseven^\times$. Indeed the seventh
+cyclotomic polynomial has degree six and is irreducible by Eisenstein
+at seven after translation by one. The group is cyclic, generated
+by $\sigma=\sigma_3$, since $3$ has order six modulo seven.
+An element fixed by the group is rational, as is seen by averaging
+each power of $\zeta$ over all six automorphisms.
+
+We apply automorphisms entrywise to Choi matrices, equivalently to
+the coefficients of the map in matrix units. They commute with
+complex conjugation since the group is abelian. For~\eqref{wy:law}
+with rational probabilities the entries belong to $K$, and
+$\sigma_\kappa M$ is the same mixture with $W_{x,z}$ replaced by
+$W_{x,\kappa z}$. Thus the standard-basis Choi matrix is rational
+if and only if $p_{x,z}=p_{x,\kappa z}$ for every $x,z\in\Fseven^N$
+and every $\kappa\in\Fseven^\times$. Indeed the Choi matrices of
+the displacement conjugations are rank one with mutually orthogonal
+ranges. Their defining vectors have inner products
+$\Tr(W_{x,z}^\dagger W_{x',z'})$, zero at distinct labels by the
+shift and character formulas. Theorem~\ref{wy:descent} imposes Choi
+rationality in the basis obtained by the common change on input and
+output.
+
+Both classes have algebraic Choi entries. To see the necessary cut
+condition use the regularized coding formula \cite{Holevo,SW}
+\[
+ C(M)=\sup_{n\ge1}\frac1n\sup_{(q_i,\rho_i)}
+ \left[
+ S\Big(\sum_i q_i M^{\ten n}(\rho_i)\Big)
+       -\sum_i q_i S\big(M^{\ten n}(\rho_i)\big)
+ \right],
+\]
+where the inner supremum is over finite ensembles on the whole block.
+At each length take rational probabilities and states
+$XX^\dagger/\Tr(XX^\dagger)$ with nonzero matrices $X$ having
+rational real and imaginary parts. These are dense by approximating
+square roots of states.
+The algebraic eigenvalues of the outputs and their mixtures allow
+entropy computation to any accuracy, with zero eigenvalues contributing
+zero. By continuity and enumeration this gives the strict rational
+lower cut. A one-letter ensemble gives the lower bound zero.
+
+\subsection{Recording a mask by any of several shifts}
+Fix the language of Lemma~\ref{gd:header} and use
+Theorem~\ref{ms:thin} with the score of Theorem~\ref{sc:G}.
+The data dimension is $d=7^{m_0}$ with $m_0=2mD$. The list of
+masks $L_s$ has size $s_*$, including indices of probability zero.
+These sizes are independent of the score parameter $\nu=(t,c)$.
+Write $p_s$ for the mask probabilities, computable rational numbers
+at rational $\nu$. For $V$ the score supremum at $\nu$, set
+\[
+                  h=\log d-(a_0+\lambda V)\log 7 .
+\]
+We use~\eqref{ms:charge} with trivial auxiliary system and drop
+the nonnegative input entropy term. Write
+$\mn_s^{(\kappa)}=\mn_{L_s}^{(\kappa)}$ for the mask channel
+in mode $\kappa$. For every predetermined string of nonzero modes
+$\kappa_1,\ldots,\kappa_n$ and every joint data state $\rho$,
+\begin{equation}\label{wy:input}
+ \E_{s^n} S\left(
+       \left(\bigotimes_{r=1}^n\mn_{s_r}^{(\kappa_r)}\right)(\rho)
+                  \right)\ge nh ,
+\end{equation}
+where the masks are drawn independently from the given law.
+For each constant nonzero mode the left side per use approaches
+$h$ along suitable blocks of pure inputs.
+
+For each $s$ with $p_s>0$ choose a positive integer $\ell_s$
+and positive rational masses $p'_{s,i}$, $1\le i\le\ell_s$,
+summing to $p_s$. Take $b$ additional seven-level systems and
+distinct shifts $w_{s,i}\in\Fseven^b$ for all these indices, assuming
+$\sum_{s:p_s>0}\ell_s\le7^b$. Dephase the additional systems in the
+standard basis, draw $(s,i)$ according to $p'$, shift their labels
+by $w_{s,i}$ and apply $\mn_s^{(1)}$ to the data.
+
+This channel $M$ has the form~\eqref{wy:law} with rational
+probabilities. In fact dephasing is the uniform average over the
+$7^b$ phase operators. The data mask averages over the displacements
+in the symplectic orthogonal space $L_s^\perp$
+\cite[Section~2.1]{One}. Thus, with the shift systems first, each
+choice of $(s,i)$, phase label $z\in\Fseven^b$ and data displacement
+label $\gamma\in L_s^\perp$ contributes the mass
+\[
+     \frac{p'_{s,i}}{7^b|L_s^\perp|}
+         \quad\text{on}\quad W_{w_{s,i},z}\otimes W_\gamma .
+\]
+Contributions at a common label are added. On applying
+$\sigma_\kappa$ the dephasing and the shifts are unchanged, while
+the data mask becomes $\mn_s^{(\kappa)}$.
+
+Consider $\bigotimes_{r=1}^n \sigma_{\kappa_r}M$ on an arbitrary
+input, allowing entanglement among all systems. Condition after
+dephasing on the entire string $y^n$ of input labels of positive
+probability. The conditional data state $\rho_{y^n}$ can depend on
+$y^n$, and the subsequent draws of the indices $(s_r,i_r)$ are
+independent of this state. For fixed $y^n$ the output labels
+$y_r+w_{s_r,i_r}$ distinguish the full string of draws. The entropy
+of this conditional output is therefore
+\[
+ n H(p')+
+ \E_{s^n} S\left(
+       \left(\bigotimes_{r=1}^n\mn_{s_r}^{(\kappa_r)}\right)
+           (\rho_{y^n})\right)
+      \ \ge\ n\big(H(p')+h\big).
+\]
+Here the indices $i_r$ drop out of the data average by the prescribed
+sums of their masses. Concavity of entropy gives the same lower bound
+without conditioning. For constant mode, fixing the input labels
+and using the witnesses of~\eqref{wy:input} approaches the bound per
+use.
+
+Every displacement conjugation commutes with every other one, since
+displacements commute up to phase. The product channel is consequently
+covariant under all block displacements. The uniform displacement
+orbit of any input gives outputs of equal entropy whose mean is tracial.
+Indeed averaging first over phases and then over shifts dephases and
+then makes the diagonal uniform. This is the orbit argument of
+\cite[Eqs.~(2)--(4)]{HolCov}. The entropy lower bound on each ensemble
+member and the dimension bound $n\log(7^b d)$ on the entropy of the
+average give an upper bound for every mode string. The orbits just
+described attain it asymptotically for each constant mode. Writing
+$H_7=H/\log 7$, we obtain
+\begin{equation}\label{wy:identity}
+ \frac{C(\sigma_\kappa M)}{\log 7}
+   =\frac{\log(7^b d)-H(p')-h}{\log 7}
+   = a_0+\lambda V+b-H_7(p').
+\end{equation}
+
+In particular,
+\begin{equation}\label{wy:six}
+       C\left(\bigotimes_{r=0}^5\sigma^r M\right)=6C(M).
+\end{equation}
+For the upper bound, $n$ uses give a predetermined string of $6n$
+modes, so the same ensemble bound applies even to joint inputs.
+For the lower bound, choose near-optimal ensembles for the six
+constant modes and repeat each block to a common multiple of the
+six lengths. Take their product, reordering tensor factors. The
+Holevo informations add on these independent ensembles by additivity
+of entropy on product states. Taking the approximation errors to zero
+gives~\eqref{wy:six}.
+
+\subsection{A fixed number of shift systems}
+\begin{proof}[Proof of Theorem~\ref{wy:rate}]
+For the prescribed interval in nats take a positive rational $\eta$
+and an integer $J$ such that
+\[
+      0<\eta<R_-/\log 7\le R_+/\log 7<J .
+\]
+Fix the score architecture and choose the masks in
+Theorem~\ref{ms:thin} with $0<a_0<\eta/4$. This fixes
+$m_0,s_*,\lambda$ with $\lambda>0$. Choose one even integer $b\ge2$
+such that
+\begin{equation}\label{wy:dimensions}
+ L=7^b-s_*>0,\qquad b-\log_7 L<\eta/4,\qquad
+                   b-\log_7 s_*>J+1 .
+\end{equation}
+This is possible since $L/7^b$ tends to one. In particular the even
+number of systems $N=m_0+b$ has been chosen before the target in
+the interval and before any prefix.
+
+Given a literal prefix $u$ of length $64j$, evaluate the mask law at
+$\nu=(v(u),\norm{v(u)}^2)$ from Theorem~\ref{sc:G}. For $p_s>0$ put
+$\ell_s=\lceil Lp_s\rceil$. The sum of these integers is at most
+$L+s_*=7^b$. For $0\le\theta\le1$ set
+\[
+ p'_{s,i}(\theta)
+   =p_s\left((1-\theta)\ind_{\{i=1\}}+\frac{\theta}{\ell_s}\right),
+ \qquad
+ A_u(\theta)=b-H_7(p'(\theta)).
+\]
+At rational $\theta\in(0,1)$ the masses are positive rationals on
+this list and sum to $p_s$ for each $s$. The function $A_u$ is
+continuous on the closed interval, with zero masses allowed at
+$\theta=0$. At that endpoint the entropy is at most $\log_7 s_*$.
+At $\theta=1$ every mass is at most $1/L$, so its negative base-seven
+logarithm is at least $\log_7 L$ and the entropy is at least this
+large. Uniformly in $u$ we have
+\begin{equation}\label{wy:bracket}
+        A_u(0)>J+1,\qquad A_u(1)<\eta/4 .
+\end{equation}
+
+Let $R$ be a left-\ce\ target in $[R_-,R_+]$. Put $T=R/\log 7$.
+We apply Lemma~\ref{gd:transfer} to the positive left-\ce\ number
+$\xi=T-a_0$. Indeed $\log 7$ is positive computable and $a_0$
+is rational. By~\eqref{wy:identity} the quantity to prescribe is
+\[
+         C(M)/\log 7-a_0=A_u(\theta)+\lambda V(\nu).
+\]
+The additional datum is the rational number $\theta$ and the slope
+is the fixed $\lambda>0$. Put
+\[
+ e_j=2^{-8j},\qquad r_j=e_j\lfloor \xi/e_j\rfloor,\qquad d_j=r_j-e_j .
+\]
+We have $e_j\le\xi-d_j<2e_j$, including when $\xi$ is an exact
+multiple of $e_j$. For large $j$ this gives
+$\eta/2<d_j<J$. Given the numerator of $r_j$ with denominator
+$2^{8j}$ and the literal prefix, search for a rational $\theta$
+strictly between zero and one satisfying
+\begin{equation}\label{wy:search}
+          d_j<A_u(\theta)<d_j+e_j/2 .
+\end{equation}
+By~\eqref{wy:bracket} the intermediate value theorem and continuity
+give a nonempty open set of choices. The positive entries of the
+rational mask law are decidable exactly and the entropy of the
+resulting rational list at any candidate is computable. Dovetail
+rational candidates and accuracy levels in a fixed order until both
+strict inequalities are certified. This terminates for every prefix
+with the stated bounds on $d_j$. Denote the resulting rational by
+$\theta_u$. The accuracy of the search affects the probabilities
+without changing the number of shifts available.
+
+In particular $e_j/2<r_j-A_u(\theta_u)<e_j$ as required in
+Lemma~\ref{gd:transfer}. The suffix threshold is
+\[
+          \beta=\big(T-a_0-A_u(\theta_u)\big)
+                   \frac{B_*2^{6j+5}}{\lambda}.
+\]
+The parenthesis is strictly between $e_j/2$ and $2e_j$.
+Thus $0<\beta<(64B_*/\lambda)2^{-2j}<1$ for large $j$.
+The threshold is left-\ce\ from the literal prefix and a program
+approximating $T$ from below. In particular the computation of
+$A_u(\theta_u)$ uses only the prefix, including its padding, and
+the fixed mask table. It never tests acceptance of a suffix.
+
+The numerator of $r_j$ takes $8j+O_J(1)$ bits and its selection is
+existential. Thus Lemmas~\ref{gd:header} and~\ref{gd:transfer}
+give the required section. At exactly this prefix,
+Theorem~\ref{sc:G} gives $V=2^{-6j-5}\beta/B_*$. Consequently
+\[
+ a_0+\lambda V+A_u(\theta_u)=T ,
+\]
+and~\eqref{wy:identity} realizes $R$. For zero, use the uniform
+displacement law on the same systems, giving a constant tracial
+output.
+\end{proof}
+
+\subsection{A common change of basis}
+\begin{proof}[Proof of Theorem~\ref{wy:descent}]
+Apply Theorem~\ref{wy:rate} on $[R_-/6,R_+/6]$, including the
+zero target. Write $D=7^{N_0}$ for the fixed dimension in this
+subsection. As $N_0$ is even, $D\equiv1\bmod 8$. For each target $R$
+take $M$ of capacity $R/6$ from the preceding construction and form
+\[
+                A=M\otimes\sigma M\otimes\cdots\otimes\sigma^5 M .
+\]
+This is a standard Weyl channel with rational probabilities on
+$N=6N_0$ systems, of capacity $R$ by~\eqref{wy:six}. The same
+identity at zero follows directly for tracial replacement.
+Let $P$ rotate the six factors one place to the left. Since
+$\sigma^6$ is the identity,
+\begin{equation}\label{wy:rotation}
+             \sigma A=\operatorname{Ad}_P\circ A
+                       \circ\operatorname{Ad}_{P^{-1}}.
+\end{equation}
+
+We construct a unitary $U$ over $K$ with $\sigma U=PU$, depending
+only on $D$. The basis indices are strings of length six over an
+alphabet of size $D$. The
+numbers of rotation orbits of lengths $1,2,3,6$ respectively are
+\[
+ D,\qquad \frac{D^2-D}{2},\qquad \frac{D^3-D}{3},\qquad
+                  \frac{D^6-D^3-D^2+D}{6}.
+\]
+Indeed $P^h$ fixes $D^h$ strings for $h\mid 6$. Subtract the counts
+of strings of smaller period dividing $h$ and divide by $h$.
+For the three nonsingleton lengths the numerators are divisible
+by eight since $D\equiv1\bmod 8$. The counts are integers and the
+denominators contain at most one factor of two, so these counts
+are multiples of four.
+
+We seek orthonormal columns $v$ with $\sigma v=Pv$.
+On a singleton take the standard basis vector. On an orbit
+$i_0,Pi_0,\ldots,P^{h-1}i_0$ of length $h>1$, choose
+$x\in K$ fixed by $\sigma^h$ and put
+\[
+                 v_{P^r i_0}=\sigma^{-r}x\qquad(0\le r<h)
+\]
+with zero entries elsewhere. These columns satisfy the required
+equation, which is preserved by rational linear combinations.
+
+To find their inner products, set $e=6/h$. Use the $h$ cosets $C$
+of the order-$e$ subgroup generated by $3^h$ in $\Fseven^\times$.
+Each $x_C=\sum_{a\in C}\zeta^a$ is fixed by $\sigma^h$. For the
+columns associated to two such cosets the inner product is
+\begin{align*}
+ \sum_{r=0}^{h-1}\sigma^{-r}(\overline{x_C}x_{C'})
+ &=\frac1e\sum_{t\in\Fseven^\times}
+            \sum_{a\in C,\ a'\in C'} \zeta^{t(a'-a)}
+   =7\,\ind_{\{C=C'\}}-e .
+\end{align*}
+The first equality repeats each term $e$ times in the full group
+sum. For the second, the sum over $t$ is six for $a=a'$ and
+minus one otherwise. The Gram matrix is seven times the identity
+minus $e$ times the all-ones matrix. Its leading minor of order $j$
+is $7^{j-1}(7-ej)$ by considering the constant vector and its
+orthogonal complement. All these minors are positive.
+
+Apply Gram--Schmidt without normalization, using the same coset
+order on each orbit of length $h$. The coefficients are rational
+by the Gram matrix calculation. The squared lengths are
+\[
+          s_j=\frac{7(7-ej)}{7-e(j-1)}\qquad(1\le j\le h),
+\]
+since each leading Gram determinant is the product of the first
+$j$ squared lengths, with the empty product one.
+
+Group the orbits of this length in fours. For each $j$ we have
+four orthogonal columns of squared length $s_j$. If
+$w^2+x^2+y^2+z^2=1/s_j$ with rational coordinates, multiply these
+four columns on the right by
+\[
+ \begin{pmatrix}
+ w&-x&-y&-z\\
+ x&w&-z&y\\
+ y&z&w&-x\\
+ z&-y&x&w
+ \end{pmatrix}.
+\]
+Its transpose times itself is $(w^2+x^2+y^2+z^2)\one_4$,
+so this produces four orthonormal columns. The required rational
+coordinates always exist. Indeed the matrix identity proves closure
+of sums of four rational squares under multiplication by applying
+the matrix to a second four-vector. For reciprocals divide the
+vector by its squared length. Every integer from one to seven is
+a sum of four squares, using ones up to four and $2^2$ with one,
+two or three ones for the rest, padding with zeros. Each $1/s_j$
+is a product and quotient of these integers.
+
+This gives $D^6$ orthonormal columns, hence a unitary $U$ over $K$
+with the desired equation. Since $\sigma$ commutes with conjugation,
+$\sigma(U^\dagger)=U^\dagger P^{-1}$. By~\eqref{wy:rotation},
+\[
+ \sigma\big(\operatorname{Ad}_{U^\dagger}\circ A\circ
+                         \operatorname{Ad}_U\big)
+   =\operatorname{Ad}_{U^\dagger P^{-1}}\circ\operatorname{Ad}_P
+       \circ A\circ\operatorname{Ad}_{P^{-1}}\circ\operatorname{Ad}_{PU}
+   =\operatorname{Ad}_{U^\dagger}\circ A\circ\operatorname{Ad}_U .
+\]
+The Choi entries lie in $K$ and are fixed by a generator, hence are
+real rational. The basis change preserves capacity, since at each
+length it bijects the input ensembles and conjugates all outputs by
+a unitary. All choices for $U$ were independent of the target within
+the interval.
+\end{proof}
+
+\subsection{A restriction near zero in fixed dimension}
+The lower endpoint matters for the fixed-dimension statements. The
+separable ball of Gurvits and Barnum \cite[Theorem~1]{GB} and the
+Choi criterion of Horodecki, Shor and Ruskai \cite[Theorem~4]{HSR}
+give a neighborhood of tracial replacement consisting of
+entanglement-breaking channels. We give a direct sufficient bound
+in terms of capacity and include the argument for Shor's minimum
+output entropy additivity theorem \cite[Theorem~1]{ShorEB} in the
+form needed here.
+
+\begin{proposition}\label{wy:small}
+Let $M$ belong to either class above and let its Hilbert space
+dimension be $d\ge2$. If
+\begin{equation}\label{wy:smallbound}
+               C(M)\le\frac{1}{2d^4(d^2-1)^2}
+               \qquad\text{in nats},
+\end{equation}
+then $M$ is entanglement breaking and
+$C(M)=\log d-\min_\rho S(M(\rho))$ is computable.
+Consequently no fixed dimension suffices for all left-\ce\ values in
+$[0,R]$ for any $R>0$ in either class.
+\end{proposition}
+
+\begin{proof}
+The displacement orbit argument applies at every block length to
+both classes, using conjugated displacements in the changed basis.
+In particular for every state $\rho$,
+\begin{equation}\label{wy:radius}
+ C(M)\ge\log d-S(M(\rho))
+        \ge\tfrac12\Tr\left[(M(\rho)-\one/d)^2\right] .
+\end{equation}
+For the last inequality use the tangent bound at $1/d$ for the
+convex function $x\log x-x^2/2$ on $[0,1]$ and sum over eigenvalues.
+
+Set $r=d^2-1$. Choose an orthonormal basis $H_1,\ldots,H_r$ of
+the real space of traceless Hermitian matrices for the inner
+product $\Tr(HK)$.
+Thus $\norm{H_i}_{\op}\le1$. The channel is unital, so taking
+$\rho=(\one+H_i)/d$ in~\eqref{wy:radius} gives
+\[
+ \norm{M(H_i)}_{\op}\le\sqrt{\Tr(M(H_i)^2)}
+           \le d\sqrt{2C(M)}\le\frac1{dr}.
+\]
+For $1\le i\le r$ and $\epsilon\in\{-1,1\}$ put
+\[
+       F_{i,\epsilon}=\frac{\one+\epsilon H_i}{2r},
+       \qquad \tau_{i,\epsilon}=\frac{\one}{d}+\epsilon r M(H_i).
+\]
+The $F_{i,\epsilon}$ form a POVM and the $\tau_{i,\epsilon}$ are
+positive of trace one. Expanding a Hermitian matrix $X$ in the
+identity and this basis gives
+\[
+ \sum_{i,\epsilon}\Tr(F_{i,\epsilon}X)\tau_{i,\epsilon}
+    =\Tr(X)\frac{\one}{d}+\sum_i\Tr(H_iX)M(H_i)=M(X).
+\]
+This measurement followed by preparation gives a separable output
+with any reference, proving the entanglement-breaking assertion.
+
+Write $s(B)=\min_\rho S(B(\rho))$ for any finite channel $B$.
+For a joint input the output of $M\otimes B$ on registers $Y,Z$
+has the form $\sum_a p_a\tau_a\otimes B(\rho_a)$, where $a$
+records the measurement outcome and $\rho_a$ is the conditional
+state on the other input. Keep a classical copy of $a$ in $A$.
+Strong subadditivity gives
+\[
+ S(YZ)\ge S(Y)+S(Z\mid YA)
+         = S(Y)+\sum_a p_a S(B(\rho_a))\ge s(M)+s(B).
+\]
+Product inputs attain the opposite bound. Hence
+$s(M^{\ten n})=ns(M)$, and the orbit formula gives the stated
+single-use expression for $C(M)$.
+
+For completeness, on $0\le x\le1$ one has
+\[
+ 0\le -x\log x-\sum_{k=1}^m\frac{x(1-x)^k}{k}
+                                  \le\frac1{m+1}.
+\]
+For $x>0$ bound the tail of the logarithm series by a geometric
+series, and at zero use continuity. Applying the polynomial to the
+output and taking its trace approximates entropy uniformly within
+$d/(m+1)$. The minimum of this polynomial over density matrices
+with the algebraic channel fixed can be approximated by real
+quantifier elimination. This proves computability.
+
+Finally, there are arbitrarily small positive noncomputable
+left-\ce\ reals. For the halting set $K_0$ use
+$\sum_{e\in K_0}4^{-e-1}$ and multiply by arbitrarily small positive
+rationals. The terms can be enumerated from below, and after
+subtracting the previously decoded terms, the tail beyond index $e$
+is at most $4^{-e-1}/3$. Thus a computable approximation would decide
+each membership bit. Choosing such a value below both $R$ and the
+bound in~\eqref{wy:smallbound} proves the last assertion.
+\end{proof}

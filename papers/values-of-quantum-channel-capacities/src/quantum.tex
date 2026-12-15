@@ -1,0 +1,373 @@
+\section{Quantum capacity}\label{qu:section}
+
+We construct a family with $Q(N_p)=pQ(N_1)$, even for arbitrarily
+small $p>0$. In each nonzero mode the channel performs a displacement
+controlled by its input. With probability $1-p$ it also gives the
+environment a copy of the control label. The converse compares
+different sets of copied labels by strong
+subadditivity. For equality we need the splitting in
+Lemma~\ref{du:split}, since the data attaining the rate may pair different
+uses of the channel.
+
+We use the unassisted coding formula
+\cite[Theorem~5 and Proposition~7]{Devetak}
+\begin{equation}\label{qu:coding}
+ Q(N)=\sup_{n\ge1}\frac1n\max_\rho \ic(\rho,N^{\ten n}),
+ \qquad \ic=S(B)-S(E),
+\end{equation}
+where $B,E$ denote the two outputs of an isometry for the channel.
+When both outputs carry a classical flag, its entropy cancels and the
+coherent information is the average of the conditional differences.
+
+\begin{proposition}[Exact scaling]\label{qu:scaling}
+Use the family of Theorem~\ref{du:dual}, with score value $V$ and
+constants as in~\eqref{du:offset}. There is a fixed control dimension $M$,
+which can be taken arbitrarily large, and a family of finite channels
+$N_p$, $0\le p\le1$, with
+\begin{equation}\label{qu:formula}
+ Q(N_p)=p(\log M+r_0-h)
+       =p\big(\log M+r_0-r+(a_0+\lambda V)\log 7\big).
+\end{equation}
+For each choice of $M$ the dimensions are independent of the score
+parameter and $p$. At rational parameters and rational $p$ the Choi
+matrix has real rational entries.
+\end{proposition}
+
+\subsection{A channel with a coherent control}
+Let $G$ be a nonzero finite vector space over $\Fseven$ of dimension
+at least the largest possible $\dim_{\Fseven} L_s^1$. Fix linear
+surjections $\ell_s:G\to L_s^1$. Their fibers have the same size for
+each fixed $s$, so uniform symbols give uniform displacements. For the
+coefficient $\alpha$ in~\eqref{du:charge} choose an integer
+\[
+ J\ge\max(2,1/\alpha),\qquad \calA=G^J,\qquad M=|\calA|.
+\]
+In this section $D$ denotes the data register of dimension $d$ from
+Theorem~\ref{du:dual}. The other input in a fixed mode is a quantum
+control $K$ with basis indexed by $k\in\calA$.
+
+First work in a nonzero mode $\kappa\in\Fseven^\times$, writing $W_z$
+for its Weyl operators. Draw a mask flag $s$, an independent uniform
+coordinate $a\in[J]$ and an independent bit $\delta$ with
+$\Pr(\delta=1)=p$. Give all three flags to both outputs by including
+orthogonal copies on the two sides in the isometric sum of branches,
+weighted by the square roots of their probabilities. At fixed flags use
+\begin{equation}\label{qu:isometry}
+ \ket{k}_K v_D\ \longmapsto\
+ \frac{1}{\sqrt{|L_s^0|}}\sum_{z\in L_s^0}
+ \big(\ket k\ket z\big)_B\otimes
+ \big(\ket{c_\delta(k)} W_{\ell_s(k_a)} W_z v\big)_E,
+\end{equation}
+where $c_1(k)$ is a common blank and $c_0(k)=k$. Call a site with
+$\delta=1$ active. Orthogonality of the labels $k,z$ at Bob and
+unitarity on the data give an isometry. In particular Bob's register
+$B_0$ containing $z$ stays coherent. We use a fixed ambient basis for
+it and keep all possible flag values, including those of probability
+zero. We call the twirl over $L_s^0$ permanent since it is present for
+both values of the bit.
+
+\anote{Rational entries and the mode reduction}
+Use the selector of \cite[Section~4.1 and Lemma~4.1]{One}. Write
+$N_p^{(\kappa)}$ for the channel to Bob just defined and
+$\zeta=\exp(2\pi\ii/7)$. For rational parameters the Choi entries
+belong to $\Q(\zeta)$. Indeed the two amplitudes in each term after
+tracing out Eve give the factor $1/|L_s^0|$, the flags contribute
+their probabilities and the Weyl entries are zero or powers of
+$\zeta$. Applying $\zeta\mapsto\zeta^b$ for $b\in\Fseven^\times$
+replaces $\kappa$ by $b\kappa$.
+
+Measure a further seven-dimensional input in the basis
+$\ket{\widehat\kappa}=7^{-1/2}\sum_{x=0}^6\zeta^{x\kappa}\ket x$.
+Use the indicated channel, taking $N_p^{(0)}$ to be constant with
+the same flag law and tracial quantum output. Forget the mode at Bob.
+Up to the order of factors the resulting channel $N_p$ has Choi matrix
+\[
+ \operatorname{Choi}(N_p)=\sum_{\kappa=0}^6\proj{\widehat\kappa}^{\top}
+                       \otimes \operatorname{Choi}(N_p^{(\kappa)}).
+\]
+We use unnormalized Choi matrices with the reference index first.
+At rational parameters the zero term is rational and the Galois group
+permutes the other terms. The sum therefore has real rational entries.
+Using all $d^2$ Weyl labels for the basis of $B_0$ and writing
+$\calS$ for the mask flag set, the input and output dimensions are
+$7Md$ and $2J|\calS|Md^2$, respectively.
+
+For an upper bound, enlarge the channel by keeping the measured mode
+at both outputs and using mode one in place of zero. A postprocessing
+at Bob replaces the zero branch and forgets the mode, so coherent
+information for the physical channel is at most that for the enlarged
+one by data processing. Conditioning on the measured string now leaves
+a product of nonzero modes with an arbitrary input on the remaining
+registers. This reduction allows inputs entangling the selector with
+all those registers. Conversely, feeding in the chosen basis vectors
+realizes any prescribed nonzero mode string on an input subspace.
+
+\subsection{Comparison on a common input}
+Fix such a string of length $n$ in the enlarged channel. In this
+conditional channel we can dephase the entire control in its
+computational basis. Distinct strings already have orthogonal Bob
+labels in~\eqref{qu:isometry}, so Eve's marginal is unchanged. Bob's
+marginal undergoes the same dephasing, which can only increase its
+entropy. We may thus bound coherent information using
+\[
+ \rho_{KD}=\sum_k u_k\proj k\otimes\rho_k,\qquad
+ \rho=\sum_k u_k\rho_k.
+\]
+Here $K,D$ denote the two arrays and $k$ ranges over $G^{nJ}$.
+The states $\rho_k$ can be correlated across all uses.
+
+Fix the mask and coordinate strings $s,a$. Write
+$L^i=\bigoplus_x L_{s_x}^i$ for $i=0,1$ and $L=L^0\oplus L^1$.
+Let $P_s$ denote the channel to $B_0$ complementary to $T_{L^0}$,
+using $v\mapsto |L^0|^{-1/2}\sum_{z\in L^0}\ket z\otimes W_zv$.
+Set
+\[
+ Z_a(k)=(k_{x,a_x})_{x=1}^n,\qquad
+ U_{s,a}(k)=\bigotimes_{x=1}^n W_{\ell_{s_x}(k_{x,a_x})}.
+\]
+At each fixed $k$ the last displacement acts on Eve alone and cancels
+in the whole matrix on $B_0$. Thus for every active set
+$T=\{x:\delta_x=1\}$ Bob has the same state
+$\sum_k u_k\proj k\otimes P_s(\rho_k)$. Eve has the reduction to
+$K_{\bar T}D'$ of the single state
+\begin{equation}\label{qu:common}
+ \omega_{KD'}=\sum_k u_k\proj k\otimes
+ U_{s,a}(k)T_{L^0}(\rho_k)U_{s,a}(k)^\dagger .
+\end{equation}
+The displacement in this expression uses the chosen coordinate at
+every site, including those where the whole control is copied.
+
+This is the Bernoulli version of conditional quantum Shearer
+\cite[Proposition~3.2]{BSW}, obtained also by first conditioning on
+the number of copied labels. We include the direct argument.
+Expand the conditional entropy of the copied labels in position
+order. Conditioning each included label also on all earlier excluded
+labels can only decrease its conditional entropy. Each label is copied
+with probability $1-p$, independently of~\eqref{qu:common}, giving
+\begin{align*}
+ \E_T S(K_{\bar T}D')
+ &\ge S(D')+(1-p)\sum_{x=1}^n H(K_x\mid D' K_{<x})\\
+ &= pS(D')+(1-p)S(KD').
+\end{align*}
+Here $H$ with quantum conditioning denotes conditional von Neumann
+entropy. Average over $s,a$ and write $\ic^{(p)}$ for the coherent
+information on this block at parameter $p$. We have shown
+\begin{equation}\label{qu:interpolation}
+ \ic^{(p)}\le p\ic^{(1)}+(1-p)\ic^{(0)}
+\end{equation}
+on the same dephased input in all three terms, before optimization
+or regularization.
+
+\subsection{The two endpoints}
+We first show that the permanent channel alone cannot transmit
+quantum information. At the other endpoint the entropy charge
+in~\eqref{du:charge} controls correlations between $K$ and $D$.
+
+\anote{Every control copied}
+At $p=0$ the common label $K$ cancels and Eve can undo $U_{s,a}(k)$.
+Thus
+\[
+ \ic^{(0)}=\sum_k u_k\,\E_s
+       \big[S(P_s(\rho_k))-S(T_{L^0}(\rho_k))\big].
+\]
+We claim that the channel to Bob given by the permanent isometry
+with its random mask flag is antidegradable. The mask average inside
+each summand is essential here.
+
+For one use put $b_0=\Pr(L_s^0\ne0)<1/2$ by
+Theorem~\ref{du:dual}. On a trivial mask, meaning $L_s^0=0$, Eve
+has the intact data and Bob has a fixed state. On such a branch,
+with probability $b_0/(1-b_0)$, Eve draws a fresh mask $s'$ from
+the law conditional on $L_{s'}^0\ne0$ and applies $P_{s'}$ to her
+data, giving Bob that output and $s'$. In every remaining case she
+draws a fresh trivial mask and supplies its flag and fixed state.
+For $b_0=0$ use only the latter rule. The nontrivial output law has
+mass $(1-b_0)b_0/(1-b_0)=b_0$ and every conditional output is correct.
+This simulates the flagged Bob channel as a map on inputs, hence
+also on inputs entangled with a reference. Any independent coordinate
+flags can be redrawn.
+
+Tensor the simulations over the prescribed modes. For a purification
+with reference $R'$ of any $\rho_k$, data processing gives
+$I(R':B)\le I(R':E)$ for the permanent channel including its flags.
+The joint state with $R'$ is pure, so half the difference of the two
+mutual informations is the corresponding coherent information.
+Consequently $\ic^{(0)}\le0$.
+
+\anote{No control copied}
+At $p=1$ Bob's entropy averaged conditionally on the flags is at most
+$H(K)+nr_0$, since the $B_0$ register at fixed masks is supported
+on $|L^0|$ labels. We adapt the random-coordinate argument of
+\cite[Lemma~5.1]{One} to allow the permanent twirl. At fixed $s,a$
+write $\sigma_{s,a}=\omega_{D'}$ and $\tau_s=T_L(\rho)$. All
+displacements in~\eqref{qu:common} belong to $L$, so
+$T_L(\sigma_{s,a})=\tau_s$. The twirl includes the identity, hence
+$\supp\sigma_{s,a}\subseteq\supp\tau_s$. Its unitaries preserve
+$\log\tau_s$ on support, giving
+\[
+ S(\tau_s)-S(\sigma_{s,a})
+     =D(\sigma_{s,a}\Vert\tau_s).
+\]
+Apply the channel that takes $Z_aD$, twirls the data by $L^0$,
+performs the indicated displacement and discards $Z_a$. Its output
+on the actual marginal of $\rho_{KD}$ is $\sigma_{s,a}$. Replacing
+$Z_a$ by an independent uniform string with state $\pi_{G^n}$ yields
+$\tau_s$ by the equal fibers of the $\ell_{s_x}$. Data processing gives
+\begin{align*}
+ D(\sigma_{s,a}\Vert\tau_s)
+ &\le D(\rho_{Z_a D}\Vert \pi_{G^n}\otimes\rho)\\
+ &=n\log|G|-H(Z_a\mid D).
+\end{align*}
+Order the $nJ$ symbols lexicographically. In the chain rule for the
+selected symbols condition each on all its predecessors and $D$,
+which only decreases the terms. Every symbol is selected with
+probability $1/J$, so
+\[
+ \E_a H(Z_a\mid D)\ge J^{-1}H(K\mid D)
+ \ge J^{-1}\big(H(K)-S(\rho)\big),
+\]
+where the last inequality uses $\sum_k u_k S(\rho_k)\ge0$.
+Put $\Delta=n\log M-H(K)\ge0$. Since $\log M=J\log|G|$,
+the mean entropy loss is at most $(\Delta+S(\rho))/J$.
+Using~\eqref{du:charge} we obtain
+\begin{align*}
+ \E_{s,a}S(\sigma_{s,a})
+   &\ge nh+(\alpha-J^{-1})S(\rho)-J^{-1}\Delta,\\
+ \ic^{(1)}
+   &\le n(\log M+r_0-h)
+           -(1-J^{-1})\Delta-(\alpha-J^{-1})S(\rho).
+\end{align*}
+Both subtracted terms are nonnegative by the choice of $J$.
+Combining the endpoints in~\eqref{qu:interpolation} and applying
+the mode reduction proves the upper bound in~\eqref{qu:formula}.
+
+\subsection{Equality on reference inputs}
+Choose mode one and take $K$ tracial, independent of a pure Bell
+reference $\Phi$ on the data as in Theorem~\ref{du:dual}. Write
+$\calL$ for its stabilizer label space. Two displaced vectors are
+proportional if their label difference is in $\calL$ and orthogonal
+otherwise. Indeed a difference outside this maximal isotropic space
+fails to commute with some stabilizing displacement and so has zero
+expectation. For every subspace $U$, partitioning its labels into
+equal-sized cosets gives
+\[
+ S(T_U(\Phi))=\log|U|-\log|\calL\cap U|.
+\]
+In particular $\calL\cap L^0=0$ by Lemma~\ref{du:split}. Thus at each
+fixed $k$ the permanent displacements of $\Phi$ are orthogonal, and
+the normalized Gram matrix on $B_0$ is tracial on the $|L^0|$ labels.
+Bob's entropy at fixed flags is $n\log M+\log|L^0|$.
+
+Condition Eve's state on $K_{\bar T}$ and undo the corresponding
+known displacements. The remaining controls are independent and
+tracial, hence the conditional data state is the uniform twirl by
+\[
+ L(T)=L^0\oplus\bigoplus_{x\in T}L_{s_x}^1.
+\]
+By~\eqref{du:intersection}, Eve's entropy at fixed flags is
+\begin{align*}
+ S(K_{\bar T}D')
+  &=(n-|T|)\log M+\log|L(T)|-\log|\calL\cap L(T)|\\
+  &=(n-|T|)\log M+\log|L^0|
+      +\sum_{x\in T}\big(\log|L_{s_x}^1|-\log|H_x|\big).
+\end{align*}
+The splitting by source position is important. A vector supported at
+one source after projection onto $L^1$ may require a bridge at an
+inactive destination in its lift. The entire $L^0$ is still present
+there. Thus each term in the sum requires just one active site.
+
+Subtracting from Bob's entropy and averaging the indicators of
+membership in $T$ gives precisely $p$ times the difference for
+$T=[n]$. After averaging the remaining flags the coherent information is
+\[
+ p\big[n(\log M+r_0)-\E_s S(T_L(\Phi))\big].
+\]
+Theorem~\ref{du:dual} supplies references with mean data entropy per
+use approaching $h$. With $p$ fixed, \eqref{qu:coding} gives the lower
+bound and completes the proof of Proposition~\ref{qu:scaling}.
+
+\subsection{All values in fixed dimensions}
+\begin{theorem}\label{qu:rate}
+The unassisted quantum capacities of finite channels with real rational
+Choi matrices are exactly the finite nonnegative left-\ce\ reals.
+For each $R>0$ one pair of input and output dimensions suffices for
+all these values in $[0,R]$.
+\end{theorem}
+\begin{proof}
+Fix the language of Lemma~\ref{gd:header}, the score of
+Theorem~\ref{sc:G} and the masks of Theorem~\ref{du:dual}. Increase
+$J$ once so that
+\[
+ A=\log M+r_0-r+a_0\log 7>R+1,\qquad b=\lambda\log 7>0.
+\]
+The constants $A,b$ are computable from the fixed finite choices and
+independent of the prefix. The capacity in~\eqref{qu:formula} is
+$p(A+bV)$.
+
+Fix a left-\ce\ target $0<\xi\le R$. For the length $64j$ prefix $u$
+use the integer field
+\[
+ e_j=2^{-8j},\qquad a=\lfloor 2^{8j}\xi\rfloor,\qquad r_j=a e_j .
+\]
+The section program includes a lower approximation algorithm for
+$\xi$ and the fixed constants, including $B_*$ of Theorem~\ref{sc:G}.
+It first seeks a rational $p\in(0,1)$ with
+\begin{equation}\label{qu:bracket}
+                  0<r_j-pA<e_j.
+\end{equation}
+Use a fixed deterministic dovetail over rationals and precisions for
+the two strict comparisons, both here and in choosing the channel.
+For $r_j>0$ the interval is nonempty since $r_j\le R<A$. For $a=0$
+the program may just output zero. Since $r_j\le\xi<r_j+e_j$,
+eventually $r_j>0$ and
+\[
+       0<\xi-pA<2e_j,\qquad p\ge\frac{\xi}{2A}
+       \quad\text{once }2e_j\le\xi/2.
+\]
+The strict lower inequality in~\eqref{qu:bracket} also covers dyadic
+targets.
+
+After finding $p$ the program clips to $[0,1]$ successive rational
+lower approximants to
+\[
+        \beta=\frac{(\xi-pA)B_*\,2^{6j+5}}{p b}.
+\]
+Subtraction of a computable real and multiplication by a positive
+computable real preserve lower semicomputability. Taking running
+maxima of rational lower bounds gives the required enumeration.
+For every sufficiently large $j$,
+\[
+          0<\beta<\frac{128 B_* A}{\xi b}\,2^{-2j}<1.
+\]
+Thus the clipping preserves the supremum. The code of this program is
+fixed as $j$ varies. The integer field needs only $8j+O_R(1)$ binary
+digits, so Lemma~\ref{gd:header} gives a suitable prefix for all
+sufficiently large $j$. Its section consists of exactly the suffixes
+$x$ with $\binval(x)=0$ or $\binval(x)<\beta$. The floor here is an
+existential choice of a finite integer. No algorithm extracting it
+from a one-sided name of $\xi$ is required.
+
+At the rational parameters $t=v(u)$ and $c=\norm{t}^2$,
+Theorem~\ref{sc:G} gives $V=2^{-6j-5}\beta/B_*$. Hence for the same
+rational $p$ as in the program,
+\[
+                 Q(N_p)=pA+p b\,2^{-6j-5}\beta/B_*=\xi.
+\]
+The lower bound on $p$ depends on the positive target. The prefix
+length and probability denominators may grow without changing the
+spaces, list of masks or flag alphabets. Taking $p=0$ yields zero
+in the same dimensions.
+
+Conversely, for a real rational Choi matrix and each $n$, enumerate
+inputs of the form $XX^\dagger/\Tr(XX^\dagger)$ for nonzero square
+matrices $X$ with rational real and imaginary parts. They are dense.
+Coherent information is computable on them by evaluating the output
+entropy and the joint entropy of the output with a purifying reference.
+Finite spectra and the continuous function $-x\log x$, with value
+zero at zero, suffice. Dovetail rational lower approximations over
+these inputs and $n$ in~\eqref{qu:coding}, taking running maxima with
+zero. This gives the claimed left-\ce\ property. A pure input gives
+zero coherent information and the output dimension bounds the rate
+by its logarithm.
+\end{proof}
+

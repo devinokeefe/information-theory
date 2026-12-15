@@ -1,0 +1,407 @@
+\section{A fixed interpreter for signed permutations}\label{interp:section}
+
+The printer of Theorem~\ref{sv:gap} can use more permutation names on
+longer inputs. We will run the printer and check its equations inside
+one finite action with a fixed set of names. Two permutations suffice
+for the data. Other permutations store words, advance a clock and keep
+track of products. The important bound counts errors over \emph{all}
+inputs of given lengths. A separate allowance for each possible input
+would be too expensive in the next section.
+
+We use the local checks on lists and the moving permutation register of
+\cite[Sections~36.2--36.5 and 37.3]{One}. We give the rules here,
+including the changes for a polynomial running time, a varying number
+of signed generators and simultaneous comparisons of several endpoints.
+
+\subsection{Actions and records}
+
+A finite action consists of a nonempty finite set $X$ with one
+permutation for each of a fixed finite list of names. We temporarily
+allow a colour from a fixed finite alphabet at every vertex. A local
+test at $x$ can inspect colours at the endpoints $a x$ of finitely many
+fixed words $a$ in the names and their inverses, and compare endpoints
+for equality. Products act rightmost first. In particular $a x=b x$ is
+the fixed-point test for $b^{-1}a$. The same tests are used at every
+vertex. For a list of requirements put
+\[
+ E=\#\{x\in X:\text{at least one requirement at }x\text{ fails}\}.
+\]
+The test of whether a requirement applies is itself local. All fields
+of a colour take finitely many values. They can be encoded by a fixed
+number of bits, with a fixed decoding on every bit string.
+
+The vertex types are records, beads and padding. A record has a
+subtype, finitely many control fields and a fixed number of word
+lists. A list holds a word on a prescribed finite alphabet. Its
+length can be arbitrarily large. A unary list, with just one symbol,
+stores a nonnegative integer. Unused lists may be empty. We first
+describe the rules for these lists, which will also be used on the
+additional record subtypes of the next section.
+
+Give list position $i$ its own permutation $L_i$ and bead type $i$.
+Require $L_i x$ at a record $x$ to be a first bead of this type.
+Every nonfinal bead of type $i$ carries one symbol and must have a
+nonfirst bead of type $i$ as its $L_i$-successor. A final bead is an
+end marker. In particular the empty word occupies one bead marked
+both first and final. These rules specify the list by following $L_i$
+from the record through the first final bead. The list is valid if
+the rules hold until and including that marker. In computing local
+tests we can inspect any fixed number of initial positions, stopping
+at a marker. We give all reads on an invalid initial pattern fixed
+default values.
+
+\paragraph{Comparisons.}
+Across a prescribed record edge $x\mapsto P x$ we may require two
+lists to be equal, or one to be obtained from the other by inserting
+or deleting one specified first symbol. Here $P$ is a fixed word, and
+can be the identity for a comparison at one record. The list positions
+$i,i'$ on the two sides need not agree. For a change of length, check
+the extra symbol at the record by a local read and skip that bead on
+the longer side. Use a fresh permutation $J$ to match the remaining
+lists. Require the first remaining source bead to be active and to
+map under $J$ to the first remaining target bead. At any active
+source bead $z$ require the correct target type and the same final
+status at $Jz$. If $z$ is nonfinal, require equal symbols, activity
+at $L_i z$ and
+\[
+                 J L_i z=L_{i'}Jz .
+\]
+Thus the match continues through the end markers. To compare lengths
+only, omit symbol equality. We can also use a fixed relation between
+the two symbols. Use separate names and activity fields for the
+finitely many comparisons, including separate cases of a conditional
+comparison.
+
+\begin{lemma}\label{interp:marks}
+These rules have the following properties, also with any fixed finite
+extension of the record subtypes and checks of this form.
+\begin{enumerate}[(i)]
+\item On correctly prescribed lists, all true comparisons can be
+realized simultaneously, using only the record vertices and the
+beads of their lists.
+\item One can mark at most $M=C_0 E$ records so that each unmarked
+record passes its own checks, has valid lists, and every required
+comparison from it has valid endpoint lists and holds as a comparison
+of words. In addition, on any fixed finite list of required record
+maps, the target of an unmarked source passes its own record checks
+and has valid lists. The constant $C_0$ is independent of the list
+lengths.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), place a private bead path after each record for each list.
+These paths specify a partial injection for each $L_i$. For a given
+comparison the required source paths are disjoint, and so are their
+target paths since $P$ is injective. Their matches give a partial
+injection for $J$. Set its activity bits just on the required source
+beads. Each partial injection extends to a permutation by matching
+the complements of its domain and range.
+
+For (ii), a path leaving a record cannot enter a cycle of nonfinal
+beads without a failed check. Indeed the first vertex of the cycle
+would have two predecessors under the list permutation. For a fixed
+list position, paths from distinct records are disjoint up to and
+including the source of the first failing step, or the final bead
+on a valid path. Following unique predecessors back from a shared
+bead would otherwise identify the records or put one inside the
+other's bead path. Different list positions have disjoint bead types.
+Thus each invalid list charges a failed check at the record or at a
+bead private to it. A false comparison between valid lists also
+charges such a check on the source side, by the initial match and the
+successor equations.
+
+Let $M^{(0)}$ consist of the records failing a check there, having
+an invalid list, or making a false required comparison between valid
+lists. Choosing one failed vertex per record gives
+$|M^{(0)}|\le E$. Require the appropriate record type at each
+prescribed record target. For the fixed collection $\calP$ of record
+maps, including the comparison maps, mark $M^{(0)}$ and the records
+in $\bigcup_{P\in\calP}P^{-1}M^{(0)}$. This single step suffices,
+with $C_0=1+|\calP|$. A target may itself be marked in the second
+step. Its lists and its own checks are still good when the source is
+unmarked.
+\end{proof}
+
+\subsection{The guarantee at fixed lengths}
+
+Fix a computably enumerable language $W\subseteq\bits^*$. An input
+consists of $j\ge1$ chunks of $64$ bits forming a word $u$, and a
+word $w=d_1\cdots d_k$ of $k\ge0$ digits from $\{0,1,2,3\}$. Write
+$[w]_2$ for their concatenated two-bit encodings, most significant
+bit first and with all leading zeros retained. Allow a fixed
+polynomial-time algorithm to specify a fixed number of binary output
+words on $(u,w)$. Later these will be amounts to be paid.
+
+A history record carries the two input words, unary lists for $j,k$,
+the output words, a unary clock and an eligibility bit. Store the
+chunk list and the digit list in reverse order, so that deleting the
+first symbol removes the last logical chunk or digit. Require their
+lengths to match the two unary lists, and the chunk list to be
+nonempty. A start is a history record at clock zero. Call an eligible
+start a \emph{root}. These tests use the initial bead flags and
+control fields. In counts by lengths use only readable records,
+meaning records with valid lists and the required input lengths
+agreeing with their unary counters. Records excluded by this
+convention are marked by Lemma~\ref{interp:marks}.
+
+\begin{theorem}\label{interp:theorem}
+For the fixed $W$ and output algorithm there are finitely many
+permutation names, colour fields and local requirements with the
+following properties.
+\begin{enumerate}[(i)]
+\item At lengths $j,k$ let $A_{j,k}$ count readable roots with an
+incorrect output word. Let $B_{j,k}$ count readable roots with
+$k>0$ and $u[w]_2\notin W$. Each count sums over all words of
+the two lengths. For a fixed polynomial $P$ one has
+\begin{equation}\label{interp:count}
+                    A_{j,k}+B_{j,k}\le P(j+k+1) E .
+\end{equation}
+This conclusion remains true with the marking of
+Lemma~\ref{interp:marks} for a fixed finite extension of the rules,
+allowing $P$ to depend on the extension.
+\item For any $(u,w)$ with $k=0$ or $u[w]_2\in W$, one can realize
+every positive multiple of some integer $s(u,w)$ as the number of
+roots, all with that input, without any failed check. The number of
+vertices used is at most $P_0(j+k+1)$ per root for a fixed polynomial
+$P_0$ independent of $s(u,w)$. Finitely many such constructions can
+be combined disjointly and padding vertices added.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The program and clock}
+
+We describe the rules and then prove the estimates. The program is
+deterministic. Its sequence of instructions and its stopping time
+depend only on the input words. In particular, the program never
+branches according to eligibility, the data permutations, their
+signs, the outcome of a check or the supplied output words.
+
+On every input it computes the required output words. For $k>0$
+it also runs the printer of Theorem~\ref{sv:gap} on
+$y=u[w]_2$ of length $n=64j+2k$. Denote the printed names by
+$0,\ldots,m-1$, with $m\ge1$. Each equation is a sum of boundedly
+many rational multiples of words, set equal to zero. The coefficients
+belong to a fixed finite set and the word lengths are bounded by a
+fixed constant. The program writes and executes the instructions
+for testing these equations described below. At $k=0$ it omits the
+printer and the tests of its equations.
+
+Implement the computation on a fixed number of tapes. For each tape
+keep the current symbol in the finite control and the two portions
+on either side in two lists, nearest symbols first. Empty portions
+read as blanks. A head move pushes the written symbol on one list
+and takes the other list's first symbol, if any, as the new current
+symbol. Finite intermediate states suffice to perform these changes
+one at a time. Hence a Turing step costs a bounded number of ticks,
+with the transitions tested by just the word comparisons above.
+A stack operation takes one list change regardless of the length
+of the word.
+
+Use a time permutation $D$. At a start prescribe the initial control,
+the initial work lists including copies of the reversed inputs, and
+empty scratch space. The program can reverse a list by moving it
+onto an empty stack. At each nonhalting history record $x$, require
+$Dx$ to be the next configuration, increasing the clock by one.
+Preserve the two input words, length counters, eligibility and the
+supplied output words. At each nonstart require $D^{-1}x$ to be a
+nonhalting history record with clock one lower and the same preserved
+fields. These backward comparisons are imposed at $x$. The halting
+record compares the computed results with the supplied output
+words. Even an arbitrarily long false output cannot prolong the
+computation. The comparison just requires a local match of the two
+lists with propagation on their beads.
+
+\subsection{Testing the printed words}
+
+Use data permutations $R,F$ and a sign at the source of each
+$F$-edge. The signs of $R$ are positive. For a data letter $G$
+write $\sigma_G(x)$ for its sign at $x$, with
+$\sigma_{F^{-1}}(x)=\sigma_F(F^{-1}x)$. Require each of
+$R,F,R^{-1},F^{-1}$ to take a history record to a history record
+with the same input, length counters and clock. Eligibility may
+change on these edges. On nonhalting history records require
+\begin{equation}\label{interp:squares}
+ D G x=G D x\quad(G=R,F),\qquad
+ \sigma_F(Dx)=\sigma_F(x).
+\end{equation}
+At time zero the intended simulation of name $i$ is the signed
+permutation
+\begin{equation}\label{interp:name}
+                       R^{-i}F R^i .
+\end{equation}
+In particular each occurrence of a printed name or its inverse
+expands to at most $2m-1$ data letters. The program uses this
+expansion in its instructions. The local rule set never queries
+the whole variable-length product at once.
+
+Let $b\ge1$ bound the number of terms of an equation. Use $b$
+permutation registers, each consisting of a new permutation $U$
+and a sign field $\sigma_U$ on its sources. At starts require
+$U x=x$ and $\sigma_U(x)=1$. A register instruction for the step
+from $x$ to $Dx$ makes one of the following requirements.
+\[
+\begin{array}{lll}
+ \toprule
+ \text{Instruction}&\text{Endpoint }U D x&\text{Sign }\sigma_U(Dx)\\
+ \midrule
+ \text{Reset}&D x&1\\
+ \text{Hold}&D U x&\sigma_U(x)\\
+ \text{Left multiply by }G&G D U x&
+                  \sigma_G(D U x)\sigma_U(x)\\
+ \bottomrule
+\end{array}
+\]
+Here $G$ can be any of the four data letters. In particular
+left multiplication by $F^{-1}$ reads the forward sign at
+$F^{-1}D U x$. Instructions on the other registers can be holds.
+
+To test a product, reset a register and multiply in order from the
+rightmost letter to the leftmost. An empty product needs just the
+reset. First do this for \eqref{interp:name} for each $i$, requiring
+at the check tick of each eligible record that the endpoint be
+eligible. There is no such constraint on intermediate visits.
+Then, for each equation, prepare one register per term and issue
+a column check. At an eligible record, group its register endpoints
+by equality. In each part require the sum of the indicated
+coefficients times the register signs to vanish. Indeed on a basis
+vector each term gives a signed multiple of the basis vector at
+its endpoint. This check uses a finite truth table, since $b$ and
+the coefficient set are fixed. All register updates, as distinct
+from these endpoint tests, apply also on ineligible records.
+
+The time bound for the printer is polynomial in $n+1$. Expansion,
+writing out all commands and running them on the tapes still take
+polynomial time, since $m$ and the number of printed symbols are
+polynomially bounded. Fix an integer-valued polynomial bound
+$T=T(j+k+1)\ge1$ dominating the number of ticks through the halt,
+the number of occurrences of printed names and inverses before
+expansion, and $m$ when the printer is used. Enlarge $T$ to bound
+all list lengths in the prescribed computation, including the inputs,
+outputs and clock.
+
+\subsection{Counting damaged starts}
+
+\begin{proof}[Proof of Theorem~\ref{interp:theorem}(i)]
+Use the marked records of Lemma~\ref{interp:marks}, including the
+time and data maps in its collection. Call a start complete if the
+records from time zero through its prescribed halt are all unmarked
+history records. Starting from an unmarked start, induction on the
+ticks gives the prescribed computation until the first mark or the
+halt. In particular any incomplete readable start of the fixed
+lengths is in a set $D^{-s}$ applied to the marked records for some
+$0\le s\le T$. There are at most $(T+1)M$ such starts. This bound
+already counts all input words together, and includes ineligible
+starts. A complete start has the correct output words by the
+comparison at its halt. This proves the required estimate at $k=0$.
+
+\paragraph{Completion on each input.}
+For $k>0$ group complete starts by $g=(u,w)$ and denote the resulting
+sets by $\Omega_g$. Ignore empty sets. Restrict each of $R,F$ to
+edges staying in $\Omega_g$, then complete the two partial injections
+to permutations on $\Omega_g$. Retain the old signs on the retained
+edges and choose the remaining $F$ signs arbitrarily. Let $l_g$
+count the missing forward domains for $R$ and $F$ together, with
+multiplicity. A missing edge from a complete start goes to a start
+with readable lists and the same input and clock. That target is
+incomplete. Injectivity for each of the two names, including across
+different groups, gives
+\begin{equation}\label{interp:loss}
+                         \sum_g l_g\le 2(T+1)M .
+\end{equation}
+For each generator the number of missing inverse sources is the
+same as for the forward direction, since a partial bijection on
+a finite set omits the same number of domain and range points.
+
+For an edge $z\mapsto Gz$ retained at time zero, both histories
+are complete and have the same halting time. By
+\eqref{interp:squares}, $G D^s z=D^s Gz$ with the same sign at
+every tick through the halt. For an inverse edge apply the forward
+equation to its preimage. Thus retained data edges, including
+their signs, can be used at every step of the computation.
+
+Run the register instructions on the completed permutations of
+$\Omega_g$ at time zero, storing the current products as signed
+permutations of this one set. Each instruction is common to all of
+$\Omega_g$ by the data independence of the control. Consequently
+the ideal register just before a multiplication has a bijective
+endpoint map $H$ on $\Omega_g$. At most $l_g$ starts have $H x$
+in the missing domain of the next letter. Take the union of these
+exceptions for all multiplications, registers and ticks, giving
+a set $Y_g$ with
+\[
+                             |Y_g|\le bT l_g .
+\]
+For $x\in\Omega_g\setminus Y_g$ the actual register at $D^s x$ has endpoint
+$D^s H x$ and the ideal sign, where $H$ is now the product at
+tick $s$. This follows by induction from the three update rules
+and transport of the retained edges. In particular equality of
+endpoints is preserved by injectivity of $D^s$, and eligibility
+is preserved along each complete history. Every check on an
+eligible $x\notin Y_g$ holds for the ideal registers.
+
+\paragraph{Completion on eligible points.}
+Let $A_g\subseteq\Omega_g$ be the eligible subset. Each simulated
+name in \eqref{interp:name} on the completed group sends
+$A_g\setminus Y_g$ into $A_g$ by the individual endpoint checks.
+Restrict this signed permutation to edges within $A_g$ and complete
+it on $A_g$, retaining signs on the restriction. For each name,
+at most $|Y_g|$ sources in $A_g$ can now be changed in the forward
+direction and at most $|Y_g|$ in the inverse direction.
+
+Follow each printed word in these last permutations. Before each
+letter the product already followed is a permutation of $A_g$.
+At most $|Y_g|$ starting points can therefore hit a changed edge
+at this occurrence. Excluding these points for all occurrences
+and $Y_g\cap A_g$ itself discards at most $(T+1)|Y_g|$ points.
+Elsewhere all word endpoints and signs coincide with the ideal
+ones just checked. Thus the signed permutations on $A_g$ fail some
+printed equation in at most $(T+1)|Y_g|$ columns.
+
+For $u[w]_2\notin W$ and $A_g\ne\varnothing$, Theorem~\ref{sv:gap}
+now gives
+\[
+                    |A_g|\le p(n+1)(T+1)|Y_g|.
+\]
+Summing this groupwise estimate, using \eqref{interp:loss} and
+counting incomplete starts at most twice, bounds the sum of the two
+counts in (i) by
+\[
+                2(T+1)M+2p(n+1)bT(T+1)^2M .
+\]
+Here $n=64j+2k$ and $M=C_0E$. Taking a polynomial majorant in
+$j+k+1$ proves \eqref{interp:count},
+without a factor for the number of groups.
+\end{proof}
+
+\subsection{Exact histories}
+
+\begin{proof}[Proof of Theorem~\ref{interp:theorem}(ii)]
+At $k>0$ let the signed equations have an exact solution on a
+nonempty finite basis set $S$. Use starts
+$S\times\{0,\ldots,m-1\}$. Make $R$ the forward rotation of the
+second coordinate, and on layer $i$ let $F$ act by the solution for
+name $i$, including its signs. Make precisely layer zero eligible.
+Each product \eqref{interp:name} acts there by the prescribed signed
+permutation. At $k=0$ use a singleton $S$, one layer and identity
+data. In both cases the multiplicity for the theorem is $s(u,w)=|S|$.
+
+Make a copy of the starts for each subsequent tick through the halt.
+Use the forward time maps on the nonhalting layers, and copy the
+same data permutations to each layer of time. The true running
+products are permutations on the whole layer, so they supply each
+register together with its signs. Fill in the actual computation
+and the prescribed output words. The starting and halting checks
+hold, and the signed tests hold on all eligible points. The time
+maps specify a partial injection, which can be completed arbitrarily
+on the remaining domains. Only nonstarts have a predecessor
+requirement. The lists and their matches can be filled by
+Lemma~\ref{interp:marks}(i).
+
+There are at most $m(T+1)$ history records per root when $k>0$,
+and at most $T+1$ when $k=0$. With $h$ list positions per record
+each uses at most $h(T+1)$ beads including its terminal markers.
+We can thus take $P_0=(T+1)^2(1+h(T+1))$. The dimension
+$|S|$ affects divisibility alone. Disjoint copies and additional
+padding impose no new matches, proving (ii).
+\end{proof}

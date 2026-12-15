@@ -1,0 +1,1005 @@
+\section{Thin calibration}\label{tn:section}
+
+We reduce the row dimension in the reference experiment of
+\cite[Section~9]{One} by twelve. This will give a strong entropy
+contraction when the columns are absent. The change in the benchmark
+is larger than the error allowed by the original inverse theorem.
+We recover the required precision by comparing the experiments
+twice on the same input. We then bound the marginal entropy loss
+by a polynomial in the parameter $k$ times the excess, small enough
+for the contraction in the next section to absorb. The threshold
+on $k$ remains existential.
+
+\subsection{Masks and reference vectors}
+
+Write $S_7=S/\log 7$, with $S$ in nats. On a space of dimension
+$d=7^u$ use Weyl labels in a $2u$-dimensional space over $\Fseven$
+with nondegenerate alternating form $[\cdot,\cdot]$. We use the
+convention of \cite[Section~2]{One}. For $\zeta=\exp(2\pi\ii/7)$ the
+displacements satisfy
+\[
+ W_z W_{z'}=\zeta^{[z,z']/2}W_{z+z'},\qquad W_z^\dagger=W_{-z}.
+\]
+In symplectic coordinates one can take
+$W_{(x,y)}\ket v=\zeta^{y\cdot(v+x/2)}\ket{v+x}$.
+The Weyls form an orthonormal basis for normalized trace. A mask
+retaining a prime-field subspace $L$ acts by
+\begin{equation}\label{tn:mask}
+ \mn_L(X)=\frac{1}{|L^\perp|}\sum_{z\in L^\perp}W_z X W_z^\dagger,
+ \qquad f_\rho(L)=\log_7 d-S_7(\mn_L(\rho)).
+\end{equation}
+Here $\perp$ uses the alternating form. The map fixes the Weyls in $L$
+and kills the others. With $c_L=\dim(L\cap L^\perp)$ we will use
+\begin{align*}
+ f_\rho(L)+f_\rho(M)&\le f_\rho(L+M)+f_\rho(L\cap M),\\
+ 0\le f_\rho(M)-f_\rho(L)&\le \dim M-\dim L\qquad (L\subseteq M),\\
+ d\Tr\mn_L(\rho)^2&\le 7^{(\dim L+c_L)/2}.
+\end{align*}
+These are \cite[Lemma~2.1]{One} in base-seven units. For a Lagrangian
+$\Lambda$ and a stabilizer vector $\Phi$ selected by a character of
+$\Lambda$, the output is flat of rank $d/|\Lambda\cap L|$ and
+$f_\Phi(L)=\dim(\Lambda\cap L)$ by \cite[(2.2)]{One}. We use a vector
+as an input state by taking its rank-one projector. Random masks are
+independent of the input. Entropies of their data outputs are averaged
+after conditioning on the flags.
+
+Fix the number $D$ of arms and take $a$ sufficiently large and even.
+Set
+\[
+ k=a^4,\quad q=7^k,\quad m=2ak,\quad t=a/2-12,\qquad
+ \calX=\F_q^a\otimes_{\F_q}\F_q^4 .
+\]
+A slot has Hilbert dimension $7^m$ and label space $\calX$, of
+dimension $2m$ over $\Fseven$. Unless specified, dimensions and
+ranks of label spaces are over $\Fseven$. Use the one-site forms
+$J_i$, $1\le i\le D$, of \cite[Proposition~19.2 and Part~V]{One}.
+Species $(i,\epsilon)$, $\epsilon=\pm1$, uses $\epsilon J_i$ on
+its $A$ slots and $-\epsilon J_i$ on its $B$ slots. For a column
+space $\F_q^a\otimes W$, $W\le\F_q^4$, consider its radical
+dimension. For two column spaces consider the shortfall of their
+pairing rank from the smaller dimension and, for unequal dimensions,
+the radical dimension of the kernel on the larger side under the
+form restricted to that kernel. Let $n$ denote the total number
+of pairs. For $g(a)$ equal to one plus the
+maximum of all these defects over all choices and species, the
+construction gives
+\begin{equation}\label{tn:forms}
+ g(a)\le 1+21\lceil k^{2/3}\rceil=o(k),\qquad G_a=n g(a)=o(kn).
+\end{equation}
+We take the full collection of properties in that proposition, as
+needed for the inverse theorem. The forms are chosen before the slot
+counts and inputs.
+
+Take equal counts on $A$ and $B$ within each species, and write
+$N=mn$, $K=kn$. Empty species are allowed.
+A matching bijects the two sides respecting species. Each edge
+receives a sign defining the Lagrangian graph $z\mapsto\pm z$, and
+a character on this graph selects a Bell vector. Either edge sign
+is allowed for either species sign.
+A product of these vectors is a reference $\Phi$. At fixed matching
+and edge signs the characters index an orthonormal basis of Bell
+words. The projection $P_\Phi(J,r)$ is onto the span of words
+differing from $\Phi$ on at most $r$ edges outside a free set $J$,
+with edges indexed by their $A$ slots. This space is called a
+cylinder. Write $P_\Phi(r)$ for $J=\varnothing$ and round radius
+bounds down. For a partial matching $H$ specifying also signs and
+characters, $P_H$ fixes the prescribed Bell vectors and leaves all
+remaining slots free. Removing any prescribed edges leaves a balanced
+allocation, so such assignments can always be completed.
+
+Fix a plane $Z\le\F_q^a$ of dimension two over $\F_q$. In
+\emph{thin calibration} retain the direct sum $L_s$ of the following
+spaces, sampling all slots independently.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Slot & Retained space & Law over $\F_q$\\
+\midrule
+$A$ & $U\otimes\F_q^4$ & Uniform $t$-space $U$ disjoint from $Z$\\
+$B$ & $\F_q^a\otimes V$ & Uniform plane $V$ of dimension two\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here disjoint means having zero intersection. Write $s$ for the
+choices and take the isometry and output
+\[
+ V_s x=|L_s^\perp|^{-1/2}\sum_{z\in L_s^\perp}W_z x\otimes\ket z_E,
+ \qquad \rho_s(x)=\Tr_E\proj{V_s x}.
+\]
+We denote the data system by $Y$. Define the benchmark rank per
+pair and the excess of a unit input $\psi$ by
+\begin{equation}\label{tn:excess}
+ R=7^{2m-2kt},\qquad
+ b=2ktn-\E_s f_\psi(L_s)
+   =\E_s S_7(\rho_s(\psi))-n\log_7 R .
+\end{equation}
+
+\begin{theorem}[Inverse for thin calibration]\label{tn:inverse}
+Every reference gives flat output of rank $R^n$ at every flag.
+The output and environment tests of a changed Bell character each
+miss with probability at most $e^{-k}$ per changed pair. They are
+diagonal on the images of the Bell words, with independent mask
+choices on disjoint pairs.
+
+Along any sequence of even $a\to\infty$, let $n\ge1$, the allocation
+and the unit input vary arbitrarily. If $b\le o(K)$, some partial
+assignment $H$ fixes all but $o(n)$ pairs and satisfies
+$\norm{P_H\psi}\ge 7^{-o(K)}$.
+\end{theorem}
+
+\begin{theorem}[Calibration, lists and marginal cost]\label{tn:cost}
+For fixed $D$ and all sufficiently large even $a$, the same choices
+work simultaneously for all balanced allocations, including fixed
+species signs and every suballocation obtained by deleting matched
+pairs. For every unit input,
+\begin{equation}\label{tn:marginal}
+ b\ge0,\qquad N-S_7(\rho_A)\le k^{215} b ,
+ \qquad \rho_A=\Tr_B\proj\psi .
+\end{equation}
+Put $L=k^{210}$. For every $B_0\ge1$ in natural logarithmic units
+and projections $R_s$ on $Y$ of rank at most $R^n e^{B_0}$, set
+\[
+ T=\E_s V_s^\dagger(R_s\otimes I)V_s .
+\]
+For every unit $y$, $Ty$ is within $2e^{-B_0}$ in norm of a sum of
+at most $e^{LB_0}$ vectors of norm at most one, each in the range of
+some $P_\Phi(LB_0)$.
+
+In particular, at fixed $a$, $n\ge1$, $\psi$ and $\delta>0$, for
+$\ell$ independent repetitions we have
+\begin{equation}\label{tn:repetition}
+ \begin{gathered}
+ B_0=\ell(b\log 7+\delta n),\qquad
+ \left\|\psi^{\otimes\ell}-\sum_{i=1}^M u_i\right\|=o(1)
+       \quad(\ell\to\infty),\\
+ M\le e^{LB_0},\qquad
+ u_i=P_{\Phi_i}(LB_0)u_i,\qquad \norm{u_i}\le1 .
+ \end{gathered}
+\end{equation}
+The matchings may join different repetitions.
+\end{theorem}
+
+The empty allocation is immediate, so below we take $n\ge1$.
+
+\subsection{Restoring the inverse tolerance}
+
+\begin{proof}[Proof of Theorem~\ref{tn:inverse}]
+On a matched pair the retained part of either graph is parametrized
+by $U\otimes V$, of dimension $2kt$. This gives the asserted flat
+rank. For a graph $\Lambda$ the two measurements from
+\cite[Section~2 and Lemma~9.1]{One} read the character restricted to
+$\Lambda\cap L_s$ on $Y$ and $\Lambda\cap L_s^\perp$ on $E$,
+using the pair's local mask. Indeed $V_s W_z$ acts through
+the output Weyl alone for $z\in L_s$, and through a phased translation
+of the environment alone for $z\in L_s^\perp$. The readings are
+deterministic on each Bell word, proving diagonality.
+
+A character difference comes from a nonzero prime-field functional.
+By trace duality it is the field trace of a unique $\F_q$-linear
+functional, and their vanishing on an extension-linear subspace is
+equivalent. For a uniform $j$-space in an $h$-space, the probability
+of containment in a fixed hyperplane is
+$(q^{h-j}-1)/(q^h-1)\le q^{-j}$, by counting lines in the annihilator.
+Before conditioning, a nonzero functional on $\calX$ vanishes
+on $\F_q^a\otimes V$ with probability at most $q^{-2}$.
+Otherwise it induces at least one nonzero functional that must vanish
+on $U$ for the output to miss. For the environment, identify the
+common graph parameter with a functional using the invertible
+prime-field form on the first site. The signs have no effect on
+vanishing. In ordinary dual coordinates the two annihilators
+intersect in $U^\circ\otimes V^\circ$, by adapted bases and trace
+duality. The transported character difference is still nonzero.
+Before conditioning, $U^\circ$ and $V^\circ$ are independent
+uniform subspaces of respective dimensions $a-t$ and $2$.
+Finally a fixed nonzero vector belongs to a
+uniform $t$-space with probability $(q^t-1)/(q^a-1)\le q^{t-a}$.
+A union bound over $Z$ thus gives respective conditional miss bounds
+\[
+ \frac{q^{-2}+q^{-t}}{1-q^{2+t-a}},
+ \qquad
+ \frac{q^{-2}+q^{-(a-t)}}{1-q^{2+t-a}} .
+\]
+Both are at most $e^{-k}$ for large $a$. Disjoint pairs use
+independent flags.
+
+\anote{A comparison at fixed input}
+Write $b_0=akn-\E_{\rm half} f_\psi(L_s)$ for the excess with
+the original conditioned rows of dimension $a/2$. Set
+$d_B=N-S_7(\rho_B)$ for the input marginal and $\Delta=24/a$.
+We claim
+\begin{equation}\label{tn:chord}
+ b\ge (1-\Delta)b_0-\Delta d_B .
+\end{equation}
+Choose the half-dimensional rows, a uniform ordered basis in each,
+then a uniform subset of $t$ basis elements in each, independently
+across sites. The resulting spans have the thin law. Indeed the
+experiment is invariant under the stabilizer of $Z$, transitive on
+the candidate spans by extending their bases together with a fixed
+basis of $Z$.
+
+Freeze the bases and the column masks. Regard the deficit $F$ as a
+function of the subset of all basis indices retained. The resulting
+spaces take union and intersection to sum and intersection. Thus
+$F$ is supermodular. Order the indices from $1$ to $h$ and telescope
+the increments in a set $J$. Increasing differences give
+\[
+ F(J)\le F(\varnothing)+\sum_{i\in J}\big(F([i])-F([i-1])\big).
+\]
+Each inclusion probability equals $1-\Delta$, so the conditional
+mean is at most $(1-\Delta)F([h])+\Delta F(\varnothing)$. At the
+empty endpoint the output is tracial on $A$ tensored with the masked
+$B$ marginal. The latter has entropy at least $S_7(\rho_B)$ by
+concavity under unitary averaging. Thus $F(\varnothing)\le d_B$.
+Averaging and using $2ktn=(1-\Delta)akn$ proves \eqref{tn:chord}.
+
+\anote{The first pass at scale $N$}
+Suppose $b\le o(K)$. Initially $d_B\le N$ gives
+$(b_0)_+=O(K)$ since $\Delta N=48K$. We show that this weaker
+premise already gives
+\begin{equation}\label{tn:pass}
+ d_B=O(Na^{-1/64}).
+\end{equation}
+We check the tolerances in \cite[Sections~19--24]{One} because
+Theorem~19.1 there assumes $(b_0)_+=o(K)$. All estimates below are
+uniform in $n\ge1$ and the allocation.
+
+Use unconditioned half-dimensional rows for this pass. Coupling
+them to the conditioned law by redrawing offending slots costs at
+most $2Nq^{2-a/2}$ on the mean, since changing one slot costs at most
+$2m$ by comparison with retaining zero there. Thus use the initial
+loss $u_0=(b_0)_++2Nq^{2-a/2}=O(K)$. For any fixed array $\mathbf V$
+of column choices on $B$, of arbitrary dimensions, sample the rows and
+an output eigenvalue $\gamma$ according to its spectral mass. Put
+\[
+ d_{\mathbf V}=ak\sum_i\dim_q V_i,\qquad
+ X_{\mathbf V}=\log_7(7^{2N}\gamma)-d_{\mathbf V}/2,\qquad w_0=4K+n .
+\]
+For uniform independent planes $\E_{\mathbf V}\E X_{\mathbf V}
+\ge-u_0$ since $d_{\mathbf V}=N$. Equation~(20.1) of \cite{One}
+requires no input hypothesis. Group the $A$ labels by the word
+$\mathbf W$ of their row spans in $\F_q^4$. Each individual label
+in this group survives with probability at most $7^{-d_{\mathbf W}/2}$.
+Indeed for a rank $j$ matrix at one site its column image must lie
+in the random row mask. This has probability
+$\prod_{i=0}^{j-1}(q^{a/2}-q^i)/(q^a-q^i)\le q^{-aj/2}$.
+There are at most $6q^4$ choices of a span per slot by the Gaussian
+binomial count. For each word and all $B$ labels retained by
+$\mathbf V$, the squared Weyl expectations sum to at most
+$7^{(d_{\mathbf W}+d_{\mathbf V})/2+G_a}$ by the column purity
+bound following \eqref{tn:mask}. Parseval and summation give
+$\E 7^{X_{\mathbf V}}\le 7^{w_0+G_a}$. Integrating the resulting
+upper tail gives
+\[
+ p_+=\sup_{\mathbf V}\E(X_{\mathbf V})_+
+       \le w_0+G_a+1/\log 7=O(K).
+\]
+
+For clarity we give the loss calculation of \cite[Lemma~20.1]{One}
+with the new premise. A law has loss $l$ if the average of
+$\E X_{\mathbf V}$ is at least $-l$. This function of the array is
+supermodular since the dimension term is modular. Thus coordinatewise
+sum and intersection under any coupling each cost at most the sum
+of the two losses plus $p_+$. Intersect two uniform planes meeting
+in a line at each site to get uniform lines. At any selected sites
+redraw a specified line if hit, excluding it in the redraw. The
+loss is at most
+\[
+ l_1=2u_0+p_++2N/(q^3+q^2+q+1).
+\]
+To prescribe a line, choose two distinct uniform planes through it,
+then two distinct uniform lines other than it in each plane.
+Each line has the modified marginal by symmetry. To prescribe zero,
+use complementary uniform planes and distinct uniform lines in
+each. Taking the two sums and their intersection realizes any array
+of lines and zeros with loss $l_2=4l_1+3p_+$. Summing four such
+arrays using bases padded by zeros costs $l_3=4l_2+3p_+$. Hence
+\[
+ \sup_{\mathbf V}\E|X_{\mathbf V}|\le r_{20}=2p_++l_3=O(K)=O(N/a).
+\]
+This replaces the use of the inverse premise in the column argument.
+
+We record explicitly how this error propagates. Use
+$\mathcal D_N(x)=\lceil\sqrt{N(1+x)}\rceil$ and set
+\begin{align*}
+ z_N&=\mathcal D_N(r_{20})=O(Na^{-1/2}),&
+ \alpha_N&=\sqrt{r_{20}/z_N}=O(a^{-1/4}),\\
+ a_{20}&=(z_N+G_a)/2,&
+ t_{20}&=\mathcal D_N(w_0+2a_{20})=O(Na^{-1/4}).
+\end{align*}
+The spectral projection on $X_{\mathbf V}\ge-z_N$ has mean missed
+mass at most $\alpha_N^2$. Its row average moves $\psi$ by at most
+$\alpha_N$ in norm by \cite[(20.3)]{One}. Each piece grouped by
+an exact row-span word acts on a tensor factor with ordinary
+Hilbert--Schmidt norm there at most $7^{a_{20}}$, by
+\cite[(20.4)--(20.5)]{One}. Truncating each singular expansion at
+$7^{-t_{20}}$ costs at most $\eps_{20}=7^{w_0-t_{20}}$ in total
+operator norm. The count and absolute coefficient sum per word
+are bounded respectively by $7^{2a_{20}+2t_{20}}$ and
+$7^{2a_{20}+t_{20}}$. For products of two such operators the
+logarithm in base seven of count plus absolute coefficient sum
+and the norm error are therefore bounded by
+\begin{align*}
+ b_{20}&=1+2(w_0+2a_{20}+2t_{20})=O(Na^{-1/4}),\\
+ e_{20}&=2\alpha_N+2(1+\eps_{20})\eps_{20}=O(a^{-1/4}).
+\end{align*}
+Here $t_{20}\ge\sqrt N$, $w_0/t_{20}\to0$ and $N\ge2a^5$.
+
+These are the two-node expansions required by
+\cite[Lemma~23.1]{One}. We may prescribe both endpoint arrays
+of each special edge required by \cite[Proposition~24.1]{One}.
+In the notation there the arrays are
+$\infty,0,1,\sigma_E\to c$ and $c\to\infty$, with $\sigma_E$
+equal to $0$ on $E$ and $\infty$ elsewhere. At every site the edge
+joins $c$ to a distinct special label, so the lemma applies with
+its absolute constant $A_*$. With $J_a=3000G_a$ it gives
+\begin{align*}
+ b'&=b_{20}+2J_a,\qquad T_{23}=\mathcal D_N(b')=O(Na^{-1/8}),\\
+ b_{23}&=b'+2(A_*+1)T_{23}=O(Na^{-1/8}),\\
+ \lambda_0&=A_*T_{23}=O(Na^{-1/8}),\qquad
+ e_{23}=e_{20}+2\cdot7^{b'-T_{23}}=O(a^{-1/4}).
+\end{align*}
+Here $b_{23},\lambda_0,e_{23}$ bound, respectively, the base-seven
+logarithm of count plus absolute coefficient sum,
+rank leakage in \cite[(23.3)]{One} and norm error of the expansions
+in \cite[(23.2)]{One}. The hypothesis of Proposition~24.1 there
+uses these bounds uniformly over the edges, with no sum of errors
+over $E$.
+
+For the spectral estimate in that proposition write
+$B'=b_{23}+\lceil\log_7m\rceil$, $w=n\lceil\sqrt k\rceil$ and use
+the constant $C$ of \cite[Proposition~19.2(c)]{One}. Its thresholds
+and error on the first half of $B$ are
+\begin{align*}
+ t_{\rm cut}&=\mathcal D_N(w+2B'+\lambda_0)=O(Na^{-1/16}),\\
+ r_*&=10^5(C+1)(t_{\rm cut}+n\lceil\sqrt m\rceil)=O(Na^{-1/16}),\\
+ p_*&=m^{-1}+\sqrt{e_{23}}+m^{-1/2}=O(a^{-1/8}).
+\end{align*}
+In particular $w,n\lceil\sqrt m\rceil,\lceil\log_7m\rceil$ are all
+$O(Na^{-1/8})$. With $z=7^{-t_{\rm cut}}$ set
+$\mathcal E(v)=(e_{23}+\sqrt{v+z})(2+e_{23}+\sqrt{v+z})$.
+The two applications of \cite[(24.8)]{One} use
+\begin{align*}
+ A_c&=r_*+3b_{23}+t_{\rm cut},&
+ v_c&=\mathcal E(p_*)=O(a^{-1/16}),\\
+ A_\infty&=A_c+3b_{23}+t_{\rm cut},&
+ v_\infty&=\mathcal E(v_c)=O(a^{-1/32}).
+\end{align*}
+The final compression there bounds the mass in the true marginal
+above $7^{-N+\delta_{B,N}}$ by $\eta_{B,N}^2$, where
+\begin{align*}
+ \delta_{B,N}&=A_c+A_\infty+2t_{\rm cut}=O(Na^{-1/16}),\\
+ \eta_{B,N}^2&=v_c+2\sqrt{(1+v_c)(v_\infty+z+v_c)}+z=O(a^{-1/64}).
+\end{align*}
+The log eigenvalue relative to tracial is at most $N$ on this
+tail and at most $\delta_{B,N}$ elsewhere. Thus
+$d_B\le\delta_{B,N}+N\eta_{B,N}^2$, proving \eqref{tn:pass}.
+
+\anote{Return to scale $K$}
+By \eqref{tn:pass}, $\Delta d_B=O(Ka^{-1/64})=o(K)$. Applying
+\eqref{tn:chord} again gives $(b_0)_+=o(K)$. This is exactly the
+premise of \cite[Theorem~19.1]{One} on the original conditioned
+experiment, on the same input. Its conclusion is the required
+partial assignment.
+\end{proof}
+
+\subsection{A dual estimate at every length}
+
+We prove Theorem~\ref{tn:cost} in stages. Norm estimates and their
+rank allowances use natural logarithms. We use the method of
+\cite[Part~III]{One}, checking which estimates are independent of
+the row dimension and giving the dependence on $k$ where needed.
+
+Let $B_{\rm f}$ be the number of choices of flags for a pair.
+They are equiprobable and the count is the same in every species.
+The underlying product law is unchanged by any allowed pairing.
+The logs of all one-pair dimensions including copied flags, and
+$\log(B_{\rm f}R)$, are at most $d_0=k^3$ for large $k$. Listing
+bases for the spaces costs $O(k(a^2+1))$ nats and the data and
+displacement registers cost $O(m)$ nats. Set
+\[
+ \theta=k^{-40},\quad p=2+2\theta,\quad p'=\frac p{p-1},
+ \quad \omega=k/1000,\quad\beta=1/4,\quad c=1/16 .
+\]
+For the coefficient matrix $Y_s(x)$ of $V_sx$ across $Y,E$, put
+\[
+ \norm{M}_{p,w}^p=\E_s R^{n\theta}\Tr|M_s|^p,\qquad
+ F_n(x)=\norm{Y_s(x)}_{p,w}.
+\]
+We write $F$ when the allocation is understood, and $F^*$ for the
+dual norm under the Hilbert space pairing. On zero pairs take
+$F_0$ to be absolute value. A reference factor may
+be removed from a product input without changing $F$, by its flat
+rank. The isometry $\mathcal V$ with the flag copied to both sides
+has coefficient matrix $B_{\rm f}^{-n/2}\bigoplus_s Y_s(x)$ on $x$,
+so for $S_0=B_{\rm f}R$,
+\begin{equation}\label{tn:copied}
+ F_n(x)=S_0^{n\theta/p}\norm{\mathcal V x}_{S_p}.
+\end{equation}
+Here the last norm is the unweighted Schatten norm of that matrix.
+
+\begin{lemma}\label{tn:dual}
+For all sufficiently large $k$ and every $j\ge1$, a unit vector $v$
+on $j$ pairs with $F_j^*(v)\le e^{j\theta/k^2}$ satisfies
+\[
+ \E_s S(\rho_s(v))\le j\log R+O(j/k)
+\]
+with an absolute implied constant. For $\eta=10^{-5}$ there is
+a partial assignment $H$ of at least $(1-\eta)j$ pairs with
+$\norm{P_Hv}\ge e^{-\eta k j}$ for all sufficiently large $k$,
+uniformly in $j$.
+\end{lemma}
+\begin{proof}
+The range projection argument in \cite[Lemmas~15.1--15.2]{One}
+uses only \eqref{tn:copied}, the product of the local isometries
+and the bound $d_0$. We give the bounds and remove the length
+threshold. By Hahn--Banach on the range in \eqref{tn:copied} there
+is a coefficient matrix $Z'$ with
+\[
+ \mathcal V^\dagger Z'=v,\qquad
+ \norm{Z'}_{S_{p'}}\le S_0^{j\theta/p}e^{j\theta/k^2}.
+\]
+Indeed this is the extension of
+$\mathcal V x\mapsto\langle v,x\rangle$. For any integer $h\ge1$
+the repeated allocation is admissible, and $(Z')^{\otimes h}$
+is a witness with the corresponding bound at $u=jh$. This follows
+by multiplication of Schatten norms and pairing against arbitrary
+images under $\mathcal V^{\otimes h}$. In particular it gives an
+upper bound on the repeated dual norm without assuming a tensor
+identity for that norm.
+
+For fixed $k,j$ send $h$ to infinity. Delete singular values of
+the repeated witness below $S_0^{-u/2}e^{-u/k}$. Since
+$1/p'-1/2=\theta/p$, the squared Hilbert--Schmidt error and rank
+are at most, respectively,
+\[
+ e^{-(2-p')u/k+p'u\theta/k^2},\qquad
+ S_0^u e^{p'u/k+p'u\theta/k^2}.
+\]
+The first tends to zero. Use \cite[Lemma~15.1]{One} on the $u$
+commuting local range projections with degree
+$\lfloor\tau u\rfloor$, $\tau=k^{-8}$. Its operator norm error is
+at most $e^{-\tau^2 u/2+o_u(u)}$ and its Schmidt rank multiplier
+is at most $e^{u(\bin(\tau)+2d_0\tau)}$, with
+$\bin(x)=-x\log x-(1-x)\log(1-x)$. The error times the witness
+Hilbert norm tends to zero since that norm is bounded by the
+$S_{p'}$ norm and $\theta d_0+\theta/k^2=o(\tau^2)$ as $k$ grows.
+Exact projection of the uncut witness gives
+$\mathcal V^{\otimes h}v^{\otimes h}$, which therefore admits
+approximations with vanishing norm error and log Schmidt rank at
+most
+\[
+ u\big(\log S_0+p'/k+p'\theta/k^2+\bin(\tau)+2d_0\tau\big).
+\]
+Pinch the first marginal by the support of the approximation and
+its complement. The entropy is at most this log rank plus
+$\log 2+o_h(1)u d_0$, since the missed mass tends to zero.
+This entropy before pinching equals
+$u\log B_{\rm f}+h\E_s S(\rho_s(v))$. Divide by $h$ and pass to
+the limit to obtain the claimed bound at the original length $j$.
+
+If the assignment conclusion failed along $k\to\infty$ at any
+lengths $j$, the excess would be at most $O(j/k)=o(kj)$, contradicting
+Theorem~\ref{tn:inverse} after conversion of units.
+\end{proof}
+
+\subsection{Exact normalization}
+
+At fixed $k$ let $G=G_n$ be the maximum of $l^{-1}\log F_l(x)$
+over $1\le l\le n$, all allocations of $l$ pairs and unit vectors.
+This maximum exists by finiteness of allocations and compactness in
+each finite dimension. References give $G\ge0$. Define
+\begin{equation}\label{tn:weight}
+ \calM(x)=\max_{\Phi,J,r} e^{-\omega(r+\beta j)}
+                  \norm{P_\Phi(J,r)x},\qquad j=|J|,\quad 0\le r\le n-j
+\end{equation}
+with integer radii. We use two bounds from
+\cite[Lemmas~14.1--14.3]{One}. On a vector $x$ in a cylinder
+with parameters $j,r$, a restriction to at least $u$ missed changes
+outside $J$ on one specified side has matrix norm at most
+\begin{equation}\label{tn:miss}
+ (p-1)^{r/2}\binom ru^{1/2}e^{-ku/4+G(j+r)}\norm{x}.
+\end{equation}
+The restriction may depend on the exact set of differences,
+with further commuting sector projections on that side and a
+projection on the other, provided that the blocks arise by
+selecting Bell words as in \cite[(14.4)]{One}. If $P$ is a
+maximizer in \eqref{tn:weight} for $x\ne0$, the normalized
+$v=Px/\norm{Px}$ satisfies the annulus bound
+\begin{equation}\label{tn:annulus}
+ F(v)\le e^{G(j+r)-c\theta\omega r}.
+\end{equation}
+
+Here are the checks on using those lemmas for the new law.
+The splitting by exact difference set in \cite[(14.2)]{One}
+uses Hilbert--Schmidt orthogonality of the Bell matrices and flat
+singular values of the unchanged letter. Both follow at each flag
+from the isometry and Theorem~\ref{tn:inverse}. For $u$ specified
+misses the restricted local isometry has Gram matrix at most $I$
+and mean at most $e^{-ku}I$ on the changed letters by diagonality
+and independence. Thus the weighted $p$th power estimate in the
+proof of \cite[(14.3)]{One} costs at most
+$e^{-ku+2d_0\theta u}$ from these pairs, including $R^{\theta u}$.
+Its $p$th root is at most $e^{-ku/4}$. Stripping all unchanged
+reference factors leaves an admissible allocation. Summing the
+squares over specified sets of misses and splitting by exact
+difference set gives \eqref{tn:miss}.
+
+For \eqref{tn:annulus}, maximality gives the same spread estimate
+\cite[(14.6)]{One}. In the distribution of outside difference
+sets $I$ with weights $\norm{v_I}^2$ from the orthogonal expansion,
+\[
+ \Pr\{|I\setminus C|\le u\}\le e^{-2\omega(r-u-\beta |C|)}
+ \quad (|C|\le r,\ 0\le u\le r)
+\]
+by adding $C$ to the free set. Thus the interpolation in
+\cite[(14.8)--(14.9)]{One} applies unchanged. Specifically for
+$\alpha=1/100$ discard patterns with more than $\alpha r$ misses
+on either side, first on $Y$ then on $E$. For $r\ge1$ this costs at
+most $2(p-1)^{r/2}2^{r/2}e^{-k\alpha r/4}\le e^{-k\alpha r/8}$
+in units of $e^{G(j+r)}$. In the remaining blocks of detected sets,
+each exact pattern contributes to at most $e^{2\bin(\alpha)r}$
+blocks. Rows sharing a column with row $C$ use only patterns with
+$|I\setminus C|\le3\alpha r$, of total mass at most $e^{-\omega r}$.
+Consequently the scalar matrix of block norms has squared norm
+sum at most $C_r$ and Schatten fourth power at most
+$C_r^2 e^{-\omega r}$, where
+\[
+ C_r=(p-1)^r e^{2\bin(\alpha)r(1-2/p)+2G(j+r)} .
+\]
+The cited interpolation bounds the retained field by
+$C_r^{1/2}e^{-(2-4/p)\omega r/4}\le e^{G(j+r)-\theta\omega r/8}$.
+Adding the discard gives \eqref{tn:annulus} with $c=1/16$, since
+for $z=\theta\omega r/16$ one has
+$e^{-k\alpha r/8+2z}\le e^{-k\alpha/16}\le z\le e^z-1$.
+For $r=0$ remove the reference factors directly.
+
+We show
+\begin{equation}\label{tn:exact}
+ F_n(x)\le\norm{x}
+\end{equation}
+for all allocations and lengths once $k$ is sufficiently large.
+Suppose this fails along a sequence $k\to\infty$. For each such $k$
+choose a record, meaning $G_n$ is attained at length $n$, with
+$nG_n\ge k$. Indeed infinitely many strict increases give arbitrarily
+large positive records bounded below by the first positive one.
+If there are only finitely many increases, tensor powers of a final
+maximizer attain the same positive value per pair at arbitrarily
+large lengths, by \eqref{tn:copied}. Take a unit maximizing $\xi$
+at the chosen record and put
+\[
+ T_\xi=\E_s V_s^\dagger\big((R^n\rho_s(\xi))^\theta\otimes I\big)V_s .
+\]
+Schatten and scalar H\"older with exponents $p,p/(p-2),p$ give
+\[
+ |\langle x,T_\xi y\rangle|\le F(x)F(\xi)^{p-2}F(y).
+\]
+Indeed $\theta p/(p-2)=p/2$. Hence
+$\norm{T_\xi\xi}\le F(\xi)^p$ since $F(x)\le F(\xi)\norm x$.
+Equality in $\langle\xi,T_\xi\xi\rangle=F(\xi)^p$ implies
+$T_\xi\xi=F(\xi)^p\xi$ and $F^*(\xi)\le1/F(\xi)\le1$.
+Lemma~\ref{tn:dual} and Theorem~\ref{tn:inverse} give a partial
+assignment on all but $o(n)$ pairs with overlap at least
+$e^{-o(kn)}$. Thus $\calM(\xi)\ge e^{-o(kn)}$ and every maximizing
+cylinder has $j+r=o(n)$.
+
+Write $D_P=\norm{P\xi}$ and $v=P\xi/D_P$. In the H\"older estimate
+for $\langle v,T_\xi y\rangle$ we may restrict the last matrix on
+$E$ to at most $r$ detections outside $J$, because the projection
+fixes $V_s v$ and commutes with the multiplier on $Y$. Split
+$y=\xi$ through radius $r+u_0$, $u_0=\lfloor c\theta r/2\rfloor$,
+and then into exact layers $r+u$ for $u>u_0$, capping all radii at
+$n-j$. The first part has restricted matrix norm at most
+$e^{Gn}D_Pe^{\omega u_0}$ by maximality and the record bound.
+Each further layer has Hilbert norm at most $D_Pe^{\omega u}$
+and must miss at least $u$ changes, so \eqref{tn:miss} bounds its
+restricted norm by
+\[
+ (p-1)^{(r+u)/2}\binom{r+u}{u}^{1/2}
+    e^{-ku/4+G(j+r+u)}D_P e^{\omega u}
+ \le e^{-ku/8+Gn}D_P .
+\]
+Indeed $r/u<2/(c\theta)$ and the log of the first two factors
+is at most $u(2/c+\theta+(1+\log(1+2/(c\theta)))/2)=o(ku)$
+uniformly. Now $\langle v,T_\xi\xi\rangle=F(\xi)^pD_P$.
+Using \eqref{tn:annulus} and cancelling gives
+\[
+ 1\le e^{-G(n-j-r)-c\theta\omega r}
+        \left(e^{\omega u_0}+\sum_{u\ge1}e^{-ku/8}\right)
+ \le \frac{e^{-k/2}}{1-e^{-k/8}}
+\]
+eventually, a contradiction. This proves \eqref{tn:exact}. For a
+unit input sample a conditional eigenvalue $\gamma$ by spectral
+mass. Then $\E(R^n\gamma)^\theta=F_n(\psi)^p\le1$. Jensen's
+inequality gives $\E_s S(\rho_s(\psi))\ge n\log R$, so $b\ge0$.
+
+\subsection{Small-rank filters}
+
+Allow any field of positive contractions $A_s$ of rank at most
+$R^n e^{B_0}$ with $B_0\ge1$, and let
+$T_A=\E_s V_s^\dagger(A_s\otimes I)V_s$. For a cylinder
+$P=P_\Phi(J,r)$ let $Q_s^Y(P),Q_s^E(P)$ project onto at most $r$
+detections outside $J$. Each projection fixes $V_s P$ on its side.
+Set
+\[
+ g_*=\frac{c\theta\omega}2=\frac{k^{-39}}{32000}.
+\]
+For either side $D'=Y,E$ we have
+\begin{equation}\label{tn:sector}
+ \left(\E_s\norm{Q_s^{D'}(P)V_s y}^2\right)^{1/2}
+ \le 2e^{\omega(r+\beta j)+g_*r}\calM(y).
+\end{equation}
+As in \cite[(16.2)]{One}, the layers through $r+u_0$ have Hilbert
+norm at most $e^{\omega(r+\beta j+u_0)}\calM(y)$, with
+$u_0=\lfloor c\theta r/2\rfloor$. At radius $r+u$, $u>u_0$, the
+survival probability on any word is at most $\binom{r+u}u e^{-ku}$
+by independence. Diagonality gives the bound on the whole layer.
+After taking a square root, $\binom{r+u}u^{1/2}e^{-ku/2+\omega u}
+\le e^{-ku/4}$ by the same estimate as above. Summing proves
+\eqref{tn:sector} since $\omega u_0\le g_*r$.
+
+For $v$ in the cylinder, applying Cauchy--Schwarz with $A_s^{1/2}$
+and inserting the commuting environment projection gives
+\begin{align}
+ |\langle v,T_A y\rangle|
+ &\le\langle v,T_Av\rangle^{1/2}
+        \left(\E_s\norm{Q_s^E(P)V_s y}^2\right)^{1/2},\notag\\
+ \langle v,T_Av\rangle^{1/2}
+ &\le e^{B_0\theta/p}F(v).                                  \label{tn:cs}
+\end{align}
+For the latter use H\"older with exponents $(1+\theta)/\theta$
+and $1+\theta$ on $\Tr A_s\rho_s(v)$ and then concavity on
+averaging, since $\Tr A_s^{(1+\theta)/\theta}\le R^n e^{B_0}$.
+For $x=T_Ay\ne0$, choose any maximizing cylinder for $x$ and take
+$v=Px/\norm{Px}$. Now $G=0$ by \eqref{tn:exact}. Use
+\eqref{tn:annulus} and cancel $e^{\omega(r+\beta j)}$ to obtain
+\begin{equation}\label{tn:radius}
+ \calM(x)\le 2e^{B_0\theta/p-g_*r}\calM(y).
+\end{equation}
+
+\begin{lemma}\label{tn:filter}
+For all sufficiently large $k$, uniformly in the field, $B_0\ge1$
+and the length, every such maximizing cylinder satisfies
+\[
+ j+r>k^{200}B_0\quad\Longrightarrow\quad
+ \calM(x)\le e^{-2B_0}\calM(y).
+\]
+\end{lemma}
+
+We prepare two estimates to track the constants in the proof.
+
+\anote{A Fourier bound}
+On one finite abelian group of size $s$ with uniform measure let
+$\tau_s=1/(10\sqrt s)$. The map $A+u\mapsto A+\tau_s u$, $A$
+constant and $u$ of mean zero, contracts $L_2$ to $L_4$. Indeed
+for $v=\norm{u}_2$ use $\norm{u}_\infty\le\sqrt s\,v$ in the
+expansion of the fourth moment. The terms beyond $|A|^4$ are at most
+\[
+ 6\tau_s^2|A|^2v^2+4\tau_s^3\sqrt s\,|A|v^3+\tau_s^4 s v^4
+ \le 2|A|^2v^2+v^4
+\]
+by $2|A|v\le |A|^2+v^2$. This contraction tensorizes by
+Minkowski's inequality. Multiplying the input Fourier coefficients
+on supports of size $h$ by $\tau_s^{-h}$ and using Parseval gives
+$\norm f_4^4\le \tau_s^{-4r}\norm f_2^4$ for degree at most $r$,
+as in \cite[Lemma~10.2]{One}. The bound holds also for functions
+valued in a Hilbert space, by summing squared components using the
+triangle inequality in $L_2$.
+
+The Bell alphabet has size $s_*=7^{2m}$. Thus in
+\cite[Lemma~10.3]{One} we may use
+\begin{equation}\label{tn:purity}
+ \Tr\rho_s(u)^2\le
+ \frac{e^{C_0 r}}{\rank\rho_s(\Phi)},\qquad
+ C_0=4\log(10\sqrt{s_*})\le k^2
+\end{equation}
+for each subunit $u=P_\Phi(r)u$ and any Weyl mask, even one
+coupling the slots. Indeed index the Bell letters by characters
+with the reference translated to zero. All word matrices have the
+same flat rank for this mask. In the fourth-order expansion of
+purity, applying a stabilizer leaves the four-cycle trace unchanged
+by its product action on $Y,E$, and multiplies it by the alternating
+product of the four characters. Thus the indices must have
+alternating sum zero for the trace to survive. Its modulus is at
+most the reciprocal rank by Schatten H\"older. The remaining sum
+of absolute coefficient products is the fourth moment of the
+Fourier polynomial with the coefficient moduli, supported through
+degree $r$ and of squared norm at most one. This proves
+\eqref{tn:purity} including the stated constant.
+
+\anote{Transfer from independent signs}
+At each pair outside $J$ give every nonreference letter an
+independent uniform sign, using independent copies at all the
+pairs. Denote the sign string by $\sigma$. For outside words $d$
+let $g_d$ be the product of their nonreference signs and $|d|$
+the number of such letters. The $g_d$ are orthonormal Walsh
+characters. For a function $h$ of the signs with values on the
+$j$ free pairs put
+\[
+ h^{[r]}=\sum_{|d|\le r}\Phi_d\otimes\E_\sigma g_d h ,
+\]
+where $\Phi_d$ is the outside Bell word. The bound we need from
+\cite[(17.2)--(17.3)]{One} is
+\begin{equation}\label{tn:sign}
+ F(h^{[r]})\le e^{C_2r}\left(\E_\sigma F_j(h)^p\right)^{1/p},
+ \qquad C_2=\log(2s_*^2)\le k^2 .
+\end{equation}
+We check this dependence on $s_*$. At a single outside pair and a
+fixed mask write $L_i=\sqrt R\,Y_s(\Phi_i)$ for its letter matrices,
+with reference $i=0$. These are rank-$R$ partial isometries and
+$R^{-1}\Tr L_i^\dagger L_l=\ind_{i=l}$. For an arbitrary rectangular
+matrix function $X$ of the signs on this pair let $A=\E X$,
+$B_i=\E\sigma_i X$. At $|z|\le\kappa=s_*^{-2}$ one has
+\[
+ R^{-1}\Tr\left|L_0\otimes A+z\sum_{i>0}L_i\otimes B_i\right|^p
+ \le \E\Tr|X|^p .
+\]
+At exponent two this is Bessel's inequality. At four, the right
+side is at least $\Tr|A|^4+U$ with
+\[
+ U=\sum_{i>0}\left(\Tr A^\dagger A B_i^\dagger B_i+
+                  \Tr AA^\dagger B_i B_i^\dagger+\Tr|B_i|^4\right).
+\]
+Indeed use $\E X^\dagger X\ge A^\dagger A+\sum_i B_i^\dagger B_i$,
+convexity of squared Hilbert--Schmidt norm and the analogous
+estimate for $X^\dagger$, averaging the two bounds. In the expansion
+on the left, terms with one nonreference letter vanish since
+$L_0L_0^\dagger L_0=L_0$ and the letters are orthogonal. Every
+remaining nonconstant term has modulus at most $|z|^2U$. Its local
+normalized trace is bounded by one by H\"older. Split the other
+four-cycle into two adjacent pairs each containing at least one
+$B_i$ or its adjoint. A mixed pair has squared Hilbert--Schmidt
+norm at most $U$ by cyclicity, and a pair of two such letters has
+the same bound by H\"older. Apply Cauchy--Schwarz. There are at
+most $s_*^4$ terms and $s_*^4\kappa^2=1$. Interpolation at fixed
+trace weights as in \cite[Lemma~17.2]{One} gives the displayed
+inequality for $2\le p\le4$.
+
+Apply the one-pair inequality in succession with other indices
+as spectators. Since $R^{p/2}/R=R^\theta$, after averaging over
+masks it bounds $F$ of the full polynomial with coefficients
+$z^{|d|}\Phi_d\otimes\E_\sigma g_d h$ by
+$(\E_\sigma F_j(h)^p)^{1/p}$ on the disk. Cauchy's coefficient
+formula and $\sum_{i=0}^r\kappa^{-i}\le(2/\kappa)^r$ prove
+\eqref{tn:sign}, also for $r=0$.
+
+\begin{proof}[Proof of Lemma~\ref{tn:filter}]
+Suppose $j+r>k^{200}B_0$ and $\calM(x)>e^{-2B_0}\calM(y)$.
+Equation~\eqref{tn:radius} gives
+$g_* r\le2B_0+\log 2+B_0\theta/p\le4B_0$. Hence eventually
+\[
+ r\le k^{40}B_0,\qquad j\ge k^{200}B_0/2 .
+\]
+For $v=Px/\norm{Px}$ and any $h'$ in that cylinder,
+\eqref{tn:sector}--\eqref{tn:cs} give
+\begin{equation}\label{tn:test}
+ |\langle v,h'\rangle|
+ \le 2e^{2B_0+B_0\theta/p+g_*r}F(h').
+\end{equation}
+Indeed divide the estimate on $\langle h',T_A y\rangle$ by
+$\norm{Px}=e^{\omega(r+\beta j)}\calM(x)$.
+
+Write $v=\sum_{|d|\le r}\Phi_d\otimes v_d$ and
+$w(\sigma)=\sum_{|d|\le r}g_d(\sigma)v_d$. We obtain
+\begin{align}
+ \E\norm{w}^2&=1,\qquad
+   \left(\E F_j^*(w)^{p'}\right)^{1/p'}\le e^{j/k^{100}},
+ \qquad \E\norm{w}^4\le e^{j/k^{100}}.                  \label{tn:moments}
+\end{align}
+The first equality is orthogonality. For the second bound apply
+\eqref{tn:test} to $h^{[r]}$ and use \eqref{tn:sign} with
+$\E\langle w,h\rangle=\langle v,h^{[r]}\rangle$.
+Duality in the finite weighted sum of the $F_j$ spaces gives the
+bound with exponent $\log 2+2B_0+B_0\theta/p+g_*r+C_2r$.
+The fourth moment costs at most $\tau_2^{-4r}$ by the Fourier
+estimate on signs. Both log costs are $O(k^{42}B_0)\le j/k^{100}$
+for large $k$.
+
+Every fixed partial assignment $H_0$ of $l$ pairs among the free
+slots satisfies
+\begin{equation}\label{tn:fixed}
+ \E\norm{P_{H_0}w}^2=\norm{(I\otimes P_{H_0})v}^2
+                    \le e^{-2\omega\beta l}.
+\end{equation}
+Indeed on the free slots change the matching to extend $H_0$ and
+leave $j-l$ pairs free. Keeping radius $r$, the resulting cylinder
+contains the intersection of the original cylinder with the new
+specification. These two conditions act on disjoint factors.
+The new cylinder has weight larger by $e^{\omega\beta l}$ in
+\eqref{tn:weight}, giving the inequality by maximality.
+
+By Cauchy--Schwarz and \eqref{tn:moments}, the event
+$\norm{w}\ge1/2$ has probability at least $(9/16)e^{-j/k^{100}}$.
+The probability of $F_j^*(w)>\tfrac12 e^{j/k^{42}}$ is at most
+\[
+ 2^{p'}\exp\big(-p'j(k^{-42}-k^{-100})\big)
+\]
+by Markov's inequality. Since $j\ge k^{200}/2$, imposing both
+desired conditions leaves an event $\Omega$ of probability at
+least $e^{-2j/k^{100}}$ for all large $k$. On $\Omega$ apply
+Lemma~\ref{tn:dual} to $w/\norm w$ since $\theta/k^2=k^{-42}$.
+Choose a partial assignment $H(\sigma)$ specifying at least
+$(1-\eta)j$ pairs with $\norm{P_{H(\sigma)}w}\ge
+\tfrac12 e^{-\eta k j}$. Set $h(\sigma)=P_{H(\sigma)}w(\sigma)$
+on $\Omega$ and zero elsewhere.
+
+Couple sign strings $\sigma,\sigma'$ by independent pairs of
+corresponding uniform signs with correlation $\lambda=\tau_2^2$.
+The Walsh multiplier $T_{\tau_2}$ with eigenvalues
+$\tau_2^{|I|}$ on supports $I$ contracts $L_2$ to $L_4$ and
+hence $L_{4/3}$ to $L_2$ by duality. Thus every event $\calA$
+satisfies
+\[
+ \Pr\{\sigma,\sigma'\in\calA\}=\norm{T_{\tau_2}\ind_\calA}_2^2
+                               \le \Pr(\calA)^{3/2}.
+\]
+On the other hand the degree bound on $w$ and Cauchy--Schwarz
+through degree $r$ give
+\begin{align}
+ \E\langle h(\sigma),h(\sigma')\rangle
+ &=\sum_I\lambda^{|I|}\norm{\widehat h(I)}^2
+ \ge\lambda^r |\E\langle w,h\rangle|^2\notag\\
+ &\ge \tfrac1{16}\lambda^r e^{-4\eta kj-4j/k^{100}},      \label{tn:lower}
+\end{align}
+using $\langle w,h\rangle=\norm h^2$.
+
+Put $l=\lfloor0.9j\rfloor$. If the two assignments on $\Omega$
+have fewer than $l$ identical pairs, including sign and character,
+then
+$\norm{P_H P_{H'}}_{\op}\le e^{-kj/20}$ by
+\cite[Lemma~17.3]{One}. To check the rank here, a common signed
+edge with different characters gives orthogonal projections.
+Otherwise complete both assignments to signed matchings,
+with signed permutations $U,U'$ differing on at least
+$(0.1-2\eta)j$ inputs. Each nonsingleton cycle of $U^\top U'$
+has kernel dimension at most one for $I-U^\top U'$ and a negative
+singleton has zero kernel. The scalar rank is thus at least half
+the number of differences. The cross pairing of the full graphs
+in each species has matrix $(I-U^\top U')\otimes\epsilon J_i$ in
+the corresponding block. Deleting omitted rows and columns costs
+at most $2\eta j$ in total scalar rank, leaving pairing rank at
+least $2m((0.1-2\eta)/2-2\eta)j$. The overlap estimate of
+\cite[Lemma~2.2]{One} gives the asserted bound. By Cauchy--Schwarz
+and $\E\norm{w}^2=1$ the absolute contribution of this case to
+\eqref{tn:lower} is at most $e^{-kj/20}$.
+
+For the other case fix $l$ free $A$ slots. Partition the part of
+$\Omega$ prescribing all these slots by their exact assignments
+$H_0$. On each part $\norm{P_{H_0}w}\ge\tfrac12 e^{-\eta kj}$,
+so \eqref{tn:fixed} bounds its probability by
+$u=4e^{2\eta kj-2\omega\beta l}$. The probability that both
+strings lie in the same part is at most $u^{1/2}$ by the event
+inequality and disjointness. Sum over at most $2^j$ choices of
+slots. Cauchy--Schwarz on the event and then on the two squared
+norms bounds this contribution in modulus by
+\[
+ e^{j/(2k^{100})}\big(2^j u^{1/2}\big)^{1/2}.
+\]
+After taking logs and dividing by $kj$, the lower bound in
+\eqref{tn:lower} has limit $-4\eta$ as $k\to\infty$ since
+$r/j\le2k^{-160}$. The two upper bounds have respective limits
+$-1/20$ and $-(2\cdot0.9/4000-2\eta)/4$, both strictly smaller
+than $-4\eta$. This comparison is uniform because
+$j\ge k^{200}/2$ and $\omega\beta=k/4000$. The sum of the two
+upper bounds contradicts \eqref{tn:lower} for all sufficiently
+large $k$.
+\end{proof}
+
+\subsection{Extraction and the marginal entropy}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{tn:cost}]
+Take
+\[
+ A_0=k^{200},\qquad D_1=k^{205},\qquad L=k^{210}.
+\]
+We use the extraction of \cite[Section~18]{One} with these explicit
+constants. Call a cylinder small if $j+r\le A_0B_0$. Start with
+$B_s=R_s$. Whenever a small cylinder $P$ satisfies
+\[
+ \E_s R^{-n}\Tr B_s^\dagger Q_s^Y(P)B_s\ge e^{-D_1B_0},
+\]
+record $Q_s^Y(P)B_s$ and replace $B_s$ by $(I-Q_s^Y(P))B_s$.
+The fields remain contractions of rank at most $R^n e^{B_0}$.
+The mean of $R^{-n}\Tr B_s^\dagger B_s$ starts at most $e^{B_0}$
+and drops by at least $e^{-D_1B_0}$ at each step. Hence there are
+at most $e^{(D_1+1)B_0}$ recorded fields. Together with the final
+residual they sum to the original field by telescoping.
+
+For the residual let $A_s=B_sB_s^\dagger$. For a unit $v$ in
+a small cylinder $P$, set $Q_s=Q_s^Y(P)$. We have
+\begin{align*}
+ \langle v,T_Av\rangle
+   &=\E_s\Tr\rho_s(v)Q_s B_sB_s^\dagger Q_s\\
+   &\le e^{C_0 A_0 B_0/2}
+       \left(\E_s R^{-n}\Tr B_s^\dagger Q_s B_s\right)^{1/2}
+    \le e^{(C_0 A_0-D_1)B_0/2}.
+\end{align*}
+Indeed $P$ lies in a cylinder of radius $A_0B_0$ without a free
+set. Use \eqref{tn:purity}, Hilbert--Schmidt Cauchy--Schwarz, the
+bound $\Tr C^2\le\Tr C$ for positive contractions, and the stopping
+condition. For $x=T_A y\ne0$ take a maximizing cylinder in
+\eqref{tn:weight}. If it is large, Lemma~\ref{tn:filter} gives
+$\calM(x)\le e^{-2B_0}\calM(y)$. If small, take $v=Px/\norm{Px}$
+in \eqref{tn:cs}. With \eqref{tn:sector} we obtain
+\[
+ \calM(x)\le 2e^{((C_0 A_0-D_1)/4+g_*A_0)B_0}\calM(y)
+        \le e^{-2B_0}\calM(y),
+\]
+since $C_0\le k^2$, $g_*<1$ and $B_0\ge1$. Apply the inequality
+to a top eigenvector of $T_A$. Positivity gives
+$\norm{T_A}_{\op}\le e^{-2B_0}$. Testing between unit vectors
+and placing $B_s^\dagger$ on the first in Cauchy--Schwarz gives
+\[
+ \left\|\E_s V_s^\dagger(B_s\otimes I)V_s\right\|_{\op}
+ \le e^{-B_0}.
+\]
+
+For each recorded field at its own step the vector
+$u=\E_s V_s^\dagger((Q_s^Y(P)B_s)\otimes I)V_s y$ has norm at most
+one. Enlarge $P$ to $P'$ with the same reference and free set
+and radius $r'=\min(n-j,\lfloor LB_0\rfloor-j)$. If this leaves
+any outside word, its number $d$ of differences outside $J$
+satisfies $d>LB_0-j$, so $d-r>(L-A_0)B_0$ and
+$d/(d-r)\le 1+A_0/(L-A_0)$. The probability of at most $r$
+detections is at most
+\[
+ \binom dr e^{-k(d-r)}\le 2^d e^{-k(d-r)}\le e^{-kLB_0/5}
+\]
+for large $k$. By diagonality the same survival bound holds for
+all unit vectors orthogonal to $P'$. Testing $u$ against such
+vectors and applying Cauchy--Schwarz shows
+$\norm{u-P'u}\le e^{-kLB_0/10}$. The new vector $P'u$ lies in
+the range of $P_\Phi(LB_0)$. As $D_1+1\le L$, we have the required
+count, and the total error is at most
+\[
+ e^{-B_0}+e^{(D_1+1-kL/10)B_0}\le2e^{-B_0}.
+\]
+
+\anote{Independent repetitions}
+Fix $a,n,\psi$ and $\delta>0$. With $\ell$ repetitions take
+$B_0$ as in \eqref{tn:repetition}. This tends to infinity even
+when $b=0$. Sample the flags and then an eigenvalue according
+to spectral weight in each block. Its negative log has mean
+$n\log R+b\log 7$, and the negative logs add independently for
+the repeated input. The projections at each flag onto eigenvalues
+at least $R^{-n\ell}e^{-B_0}$ have rank at most $R^{n\ell}e^{B_0}$
+and mean mass $1-o(1)$ by the law of large numbers. The induced
+input operator $T$ is a positive contraction, so
+\[
+ \norm{(I-T)\psi^{\otimes\ell}}^2
+ \le 1-\langle\psi^{\otimes\ell},T\psi^{\otimes\ell}\rangle=o(1).
+\]
+The list estimate just proved gives \eqref{tn:repetition}.
+
+\anote{A constant-rank comparison}
+Retain every $A$ label and zero $B$ labels. For every reference
+the output is tracial of rank $7^{2N\ell}$, including for matchings
+across repetitions. For the actual input the output is
+$\rho_A^{\otimes\ell}$ tensored with a tracial $B$ factor.
+Let $a_{\rm out}=2N\ell\log 7$, $C_*=(C_0+4)L+2$, and let
+$\eta_{\rm list}=o(1)$ denote the norm error in
+\eqref{tn:repetition}. We spell out the constant in
+\cite[Corollary~10.4]{One}. For an output projection of rank at
+most $e^z$, \eqref{tn:purity} and Cauchy--Schwarz bound the
+projected norm of each summand after the isometry by
+$e^{(z+C_0 LB_0-a_{\rm out})/4}$. If $z<a_{\rm out}-C_*B_0$,
+the projected norm on the full input is therefore at most
+\[
+ \eta_{\rm list}+e^{LB_0+(C_0L-C_*)B_0/4}
+             =\eta_{\rm list}+e^{-B_0/2}.
+\]
+Choose the spectral projection at eigenvalues at least $e^{-z}$.
+The square of this bound controls the distribution function of
+the negative log eigenvalue under spectral sampling. Integrating
+its complementary lower bound on $[0,a_{\rm out}]$ gives
+\begin{align*}
+ \ell\big(N\log 7+S(\rho_A)\big)
+ &\ge (a_{\rm out}-C_*B_0)_+
+       -a_{\rm out}(\eta_{\rm list}+e^{-B_0/2})^2\\
+ &\ge 2N\ell\log 7-C_*B_0-o(\ell).
+\end{align*}
+Divide by $\ell\log 7$ and first let $\ell\to\infty$. We obtain
+$N-S_7(\rho_A)\le C_*(b+\delta n/\log 7)$. Now let
+$\delta\downarrow0$. Since $C_0\le k^2$ and $L=k^{210}$, we have
+$C_*\le k^{215}$ for sufficiently large $k$, proving
+\eqref{tn:marginal}.
+\end{proof}

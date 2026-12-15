@@ -1,0 +1,378 @@
+\section{One-way distillation and formation}\label{st:section}
+
+Here a state is on finite-dimensional complex Hilbert spaces and
+has a real rational density matrix in the specified product basis.
+For $\dto$ and $K_\to$ the public communication goes from Alice to
+Bob. In $K_\to$ the adversary holds a purification and the whole
+public transcript. The entanglement cost $\Ec$ allows two-way
+classical communication. We use asymptotically vanishing error in
+all three definitions.
+
+\begin{theorem}\label{st:transfer}
+The ranges of $\dto$ and $K_\to$, separately, are the nonnegative
+left-\ce\ reals. The range of $\Ec$ is the nonnegative right-\ce\
+reals. For each $R>0$ the local dimensions can be fixed for all
+targets in $[0,R]$.
+\end{theorem}
+
+Two related quantities will occur. Write $s(N)$ for the infimum
+of the minimum output entropy of $N^{\otimes n}$ divided by $n$
+over $n\ge1$. For a nonzero bipartite projection $P$ write $e(P)$
+for the infimum over $n\ge1$ of $1/n$ times the minimum pure-state
+entanglement in $\im P^{\otimes n}$. Pure-state entanglement is
+the entropy of one reduced density matrix.
+
+\begin{theorem}\label{st:tail}
+There is a finite $T$ such that every right-\ce\ real $\xi>T$
+occurs as $s(N)$ for a real rational Choi matrix and as $e(P)$
+for a real rational orthogonal projection. In the latter case the
+normalized projection has entanglement cost $\xi$. Dimensions may
+be fixed on each bounded interval above $T$. Each of $s(N)$ and
+$e(P)$ with such data is nonnegative and right-\ce.
+\end{theorem}
+
+Theorem~\ref{st:tail} does not assert a full range down to zero.
+The flag mixture used for small entanglement costs in
+Theorem~\ref{st:transfer} need not be a normalized projection.
+
+\subsection{Coding formulas and upper or lower approximation}
+
+We recall the one-way coding formulas of Devetak and Winter
+\cite[journal Theorems~2.8 and 3.4]{DW}. The preprint numbers are
+8 and 13. For a state $\omega$ write
+\begin{align}
+  \dto(\omega)&=\sup_{n\ge1}\frac{1}{n}D^{(1)}_\to(\omega^{\otimes n}),
+       \notag\\
+  K_\to(\omega)&=\sup_{n\ge1}\frac{1}{n}K^{(1)}_\to(\omega^{\otimes n}).
+       \label{st:oneway}
+\end{align}
+The block quantities on the right are totals. In the first, take
+the supremum over Alice's instruments with a quantum output $A'$
+and public outcome, averaging $S(B)-S(A'B)$ on the conditional
+states. In the second, Alice measures with outcome $X$ and forms
+a public $T'$ by a classical channel from $X$. Take the supremum
+of $I(X:B\mid T')-I(X:E\mid T')$ for the resulting state.
+Each branch receives its probability once. The preprint display
+in Theorem~8 omits the factor $1/n$ present in the journal version.
+For the converse with an unrestricted transcript one may use the
+conditional entropy continuity argument in \cite[Section~8]{One},
+which uses \cite[Lemma~2]{Winter} with the key as the system whose
+dimension enters the bound.
+
+These formulas give lower semicomputability. Enumerate finite
+instruments by dilating them to isometries with finite classical
+outcome and environment registers, using a dense computable family
+of isometries in each size. Such a family is obtained by applying
+Gram--Schmidt to rational complex columns of full rank. Classical
+postprocessing matrices with rational entries are dense as well.
+The conditional objectives are continuous, as is seen by keeping
+their classical registers inside the entropy formulas. Block sizes
+and register sizes can be dovetailed. For a fixed rational state
+a purification can be obtained using its positive square root.
+Taking running maxima of certified rational lower approximations
+over this enumeration gives the required cut.
+
+For formation we use \cite[Theorem~1]{HHT},
+\begin{equation}\label{st:formation}
+ \Ec(\omega)=\inf_{n\ge1}\frac1n\Ef(\omega^{\otimes n}),
+\end{equation}
+where $\Ef$ is the infimum of ensemble mean pure-state entanglement
+at prescribed mean state. Finite ensembles suffice by convexity in
+finite dimension and compactness of the graph of pure-state
+entanglement. To enumerate ensembles without perturbing the mean,
+start with a full-column-rank matrix $L$ on the support with
+$LL^\dagger=\omega^{\otimes n}$. Its algebraic entries can be
+computed by diagonalization. For any matrix $Y$ of unnormalized
+ensemble columns one has $YY^\dagger=LL^\dagger$. Its columns lie
+in $\im L$, so $Y=LV$ and $VV^\dagger=I$ by a left inverse of $L$.
+Conversely each such $V$ works. Enumerate dense isometries
+$V^\dagger$ as above, counting zero columns with weight zero.
+The weighted objective is continuous also at zero columns.
+This gives upper semicomputability in \eqref{st:formation}.
+For $e(P)$ and $s(N)$ enumerate dense unit vectors on each tensor
+power of the range and the input, respectively. Pure inputs suffice
+for minimum output entropy by concavity.
+
+\subsection{Choi states with a label at Alice}
+Choi-state postselection occurs in
+\cite[Proposition~II.4 and Lemmas~II.5--II.6]{ASW} and
+\cite[Theorem~5.2]{S2}. We follow the construction of
+\cite[Section~8]{One}, spelling out the tracial mean condition for
+the new channels. For a channel on an input of dimension $a$ its
+normalized Choi state is obtained by acting on the second half of
+$a^{-1/2}\sum_i\ket i\ket i$. Alice holds the first half.
+
+At rational $p$ and rational score parameters take the nonzero
+mode channels in Proposition~\ref{qu:scaling} for distillation and those in Proposition~\ref{pr:equal} for key.
+In either case, with normalized Choi states $\gamma_\kappa$, use
+\[
+          \omega=\frac16\sum_{\kappa=1}^6
+             \proj{\widehat\kappa}_{A_0}\otimes\gamma_\kappa,
+ \qquad \ket{\widehat\kappa}=7^{-1/2}
+                 \sum_{j=0}^6\zeta^{j\kappa}\ket j .
+\]
+The label is at Alice alone. The spectral projectors and channel
+states have entries in $\Q(\zeta)$ and their paired terms are
+permuted by all six Galois automorphisms. Thus $\omega$ is real
+rational. We claim, for the respective choices of channel, that
+\begin{equation}\label{st:two}
+        \dto(\omega_Q)=p(\log M+r_0-h_Q),\qquad
+        K_\to(\omega_P)=\log d-h_P+pr\log7 .
+\end{equation}
+Here $p$ denotes the probability in the corresponding construction
+and $h_Q,h_P$ the entropies in \eqref{du:offset} and
+Theorem~\ref{ms:thin}. The two states and constants may differ.
+
+For the first upper bound reveal the mode string and refine every
+instrument branch to a single Kraus operator. Coherent information
+is convex in the joint state, by concavity of conditional entropy,
+so refinement suffices for an upper bound. At fixed string each
+refined branch before the channels is a pure state of Alice's
+remaining system and the inputs. Applying the channels gives the
+coherent information of the corresponding input, bounded by the
+all-mode converse in Proposition~\ref{qu:scaling}.
+For key choose a purification that places a copy of the string at
+Eve, with the channel environments purifying the Choi states at
+fixed string. Dephasing Eve's copy can only increase the private
+difference. Give a copy to Bob for the upper bound. The two
+information terms for that label cancel by the chain rule.
+Conditioned on the string and on $T'$, the measurement on the
+reference prepares an ensemble of channel inputs. Its private
+information is at most its Holevo information at Bob. The bound
+in Proposition~\ref{pr:equal} holds for every such ensemble and
+every string.
+
+For the lower bounds Alice reads and announces the string. At any
+fixed tolerance take a block for each of the six constant modes
+meeting the corresponding rate to that tolerance. Within a long
+string group positions by mode and use these blocks repeatedly.
+The unused number of positions is at most the sum of the six block
+lengths, independent of the string. It suffices to produce the
+ensembles on those blocks with the correct tracial mean input.
+
+For distillation take the tracial control and pure data of the
+proof of Proposition~\ref{qu:scaling} and displace the data by a
+uniform block Weyl, announcing its label. At fixed control the Gram
+matrix of the permanent displacements is still tracial on the
+permanent labels. At Eve every twirl commutes with conjugation by a
+displacement, so the entropy at each copied subset is unchanged.
+For key take the ensemble of Proposition~\ref{pr:equal}, again
+adding an independent uniform block displacement of the data and
+announcing it. At each fixed displacement the environment is still
+independent of the private message and Bob's data entropy is
+unchanged by covariance. The displacement is part of the public
+variable, not an additional secret message.
+
+In each case the full ensemble now has mean $I/a$ on the joint
+block input of dimension $a$. Any ensemble $\sum_i p_i\rho_i=I/a$
+is steered from a maximally entangled vector by effects
+$ap_i\rho_i^{\mathsf T}$, since the unnormalized steered state
+is the transpose of the effect divided by $a$. Using a single
+square-root Kraus operator for each effect leaves a purification
+at Alice for distillation. Public announcement of the mode string
+also removes coherences between different labels in Eve's
+purification, since Alice measured her own orthogonal labels.
+Thus the lower bounds apply against a purifying adversary.
+Let the number of copies grow first and the tolerance then tend to
+zero. This proves \eqref{st:two}.
+
+\subsection{A projector with a prescribed mean}
+Fix the masks in Theorem~\ref{ms:thin} with $a_0<1/2$. Write
+$u$ for a prefix in Lemma~\ref{gd:header} and set
+\[
+ p_s=p_s(\nu(u)),\quad H(u)=-\sum_s p_s\log p_s,\quad
+ h_0=\log d-a_0\log7,\quad c=\lambda\log7 .
+\]
+In particular $h_0>0$. The flagged mask channel has minimum output
+entropy rate
+\begin{equation}\label{st:offset}
+                    H(u)+h_0-cV(\nu(u)).
+\end{equation}
+To obtain a real rational channel, use the seven-dimensional
+selector of Section~\ref{qu:section} with the nonzero mask modes
+and the tracial replacement on data at zero, always using the same
+flag law. Concavity after measurement of the mode and tracial
+replacement at zero give the lower bound for every block. A
+constant nonzero mode and the references give the reverse bound.
+
+The relation of formation to a Stinespring image is due to
+Matsumoto, Shimono and Winter \cite[Theorem~1 and Section~7]{MSW}.
+See also \cite[Lemma~4]{WangEC} for the displacement orbit and
+\cite[Section~8]{One} for the use of all mode strings. Here the
+denominators of the probabilities may grow without a bound, so
+splitting the flags into equiprobable copies would lose control of
+the dimensions.
+
+Choose a fixed finite vector space $G$ over $\Fseven$ large enough
+to map linearly onto each space of displacements in
+\eqref{tn:mask}. Use a fixed surjection for each flag and denote
+the resulting Weyls by $W^{(\kappa)}_{s,j}$ for $j\in G$.
+For every $s$ choose four rational amplitudes $a_{s,i}$ with
+$\sum_{i=1}^4 a_{s,i}^2=p_s/|G|$. Indeed, for a nonnegative
+fraction $l/m$ write $lm$ as a sum of four integer squares and
+divide each integer by $m$, using Lagrange's theorem
+\cite[p.~1]{BH}. Four-square decompositions for rational quantum
+data are also used in \cite[Lemma~6.1]{S2} and
+\cite[Section~II]{Wang}. Form
+\begin{align}
+ V_\kappa v&=\sum_s\sum_{j\in G}\sum_{i=1}^4
+ a_{s,i}\big(\ket s\otimes W^{(\kappa)}_{s,j}v\big)
+                            \otimes\ket{s,j,i},\notag\\
+ \omega_F&=\frac16\sum_{\kappa=1}^6
+ \proj{\widehat\kappa}_{A_0}\otimes\proj{\widehat\kappa}_{B_0}
+        \otimes V_\kappa(I/d)V_\kappa^\dagger .
+        \label{st:projector}
+\end{align}
+In the first line $s$ ranges over flags and $j$ over $G$.
+The factor in parentheses is on the first side. The amplitude
+index $i$ is on the purifying side only. The amplitudes and the
+equal-size fibers give $V_\kappa^\dagger V_\kappa=I$ and make the
+first marginal exactly the flagged mask output. The spectral labels
+on \emph{both} sides of $\omega_F$ are permuted together with
+the isometries under Galois conjugation. Thus
+$P=6d\,\omega_F$ is a real rational projection of rank $6d$.
+
+Every unit vector in $\im P^{\otimes n}$ is a superposition of
+vectors in distinct mode strings having orthogonal labels on both
+sides. The entropy of entanglement is the mean of the component
+entanglements plus the entropy of their squared norms. In each
+component the reduced state is a flagged output on a block input.
+By \eqref{ms:charge} its entropy is at least $n$ times
+\eqref{st:offset}. This bounds both the minimum on the range and
+the mean in every pure decomposition of $\omega_F^{\otimes n}$,
+since every vector of positive weight belongs to the range.
+
+For the reverse bound, at any fixed tolerance use the constant-mode
+references and group the positions by mode as in the distillation
+argument. Use any pure input for the bounded number of leftovers.
+In each string take the uniform displacement orbit of the resulting
+data vector. Every displacement has the same pure entanglement by
+covariance, and the mean input is tracial. After application of the
+isometries these ensembles, weighted by $6^{-n}$ over strings,
+decompose $\omega_F^{\otimes n}$. First take $n\to\infty$ and then
+let the tolerance tend to zero. By \eqref{st:formation} we obtain
+\begin{equation}\label{st:match}
+      \Ec(\omega_F)=e(P)=H(u)+h_0-cV(\nu(u)).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{st:tail}]
+Take $T=h_0+\log s_*$, where $s_*$ is the fixed number of flags.
+For the channel append an independent output with rational
+classical law. This adds its entropy to $s(N)$ on the nose, by
+tensoring a constant state on every use. For the projection tensor
+the range with a one-dimensional space spanned by a pure vector
+of rational real coefficients. This adds its entanglement to both
+quantities in \eqref{st:match}. Indeed every pure decomposition
+of the enlarged normalized projector factors off that same vector,
+also on every tensor power.
+
+Both additions can realize a computable dense set in $[0,\log m]$
+for any fixed integer $m\ge2$. Rational laws are dense. For the
+second addition use $\sum_{i=1}^m v_i\ket i\ket i$ with $v$ on
+the rational unit sphere, dense by stereographic parametrization.
+The entropy of the squared coordinates is continuous with range
+$[0,\log m]$. For targets bounded above by $R$ choose
+$\log m>R+1$. For each construction and each $\xi>T$, apply
+Lemma~\ref{gd:transfer} with $\sigma=-1$ to the offset
+$H(u)+h_0$ plus the chosen addition and slope $c$. Indeed for
+large $j$ the grid point rounded up exceeds $H(u)+h_0$ and is
+below $R+1$. Search the dense list until the total offset lies
+strictly between $r_j$ and $r_j+e_j$. All data of that search
+are available from the prefix and the fixed lists. This proves
+the claim.
+\end{proof}
+
+\subsection{Dilution of one resource}
+For a state $\omega$, integer $k\ge1$ and rational $0<q\le1$
+let $\tau$ be the mixture of $k$ copies of $\omega$ with probability
+$q$ and a fixed product pure state otherwise, marked by two identical
+orthogonal classical flags, one on each side. For each
+$F\in\{\dto,K_\to,\Ec\}$,
+\begin{equation}\label{st:dilution}
+                        F(\tau)=qkF(\omega).
+\end{equation}
+For precedents on flags and typical counts see
+\cite[Eq.~(13)]{BHPV}, \cite[Theorem~4]{LYT} and
+\cite[Lemma~7]{WangEC}. The restriction to one nontrivial resource
+matters. A general rule averaging the separate rates of different
+resources would require additional justification.
+
+Fix $0<q<1$ and $0<\varepsilon<\min(q,1-q)$. With $n$ flagged
+copies, measure the flags and retain exactly
+$\lfloor n(q-\varepsilon)\rfloor$ useful blocks if possible.
+Use product filler on the exceptional event, whose probability
+tends to zero. Conversely simulate $n$ flagged copies from
+$\lceil n(q+\varepsilon)\rceil$ useful blocks. Alice draws the
+independent flags and publicly announces them, the parties place
+the available blocks as specified, and on overflow use a product
+filler. Again the trace error tends to zero. Both conversions
+use only local operations and forward public communication.
+
+For key extraction Eve can be given the entire flag string.
+The measured successful blocks have their product purification
+up to an isometry on Eve, independently of which positions were
+chosen. In the simulation, the public string and any discarded
+systems form part of an extension of the simulated state.
+A purification of that state can be chosen at vanishing trace
+distance from a purification of the ideal product by the explicit flag
+purification below. Every extension of the simulated state is
+obtained by an operation on a purifying register. Contractivity
+therefore carries secrecy to the simulation with vanishing
+additional error. Purify with orthogonal flags at Eve and use identical
+purifications on all strings except overflow, so the overlap tends
+to one. Thus the rate comparisons work also with an adversary
+holding arbitrary side information compatible with the simulation.
+
+Apply the conversions before distillation or after formation.
+Taking rates gives bounds with the two factors $k(q-\varepsilon)$
+and $k(q+\varepsilon)$, using the block formulas for grouping fixed
+numbers of copies. For example the first conversion yields
+$F(\tau)\ge k(q-\varepsilon)F(\omega)$ for the two distillation
+rates, and the second yields the reverse bound with $q+\varepsilon$.
+For cost the first gives the lower bound by using any preparation of
+$\tau$ to prepare copies of $\omega$, and the second gives the upper
+bound. Let $\varepsilon$ tend to zero. For $q=1$ the grouping is
+deterministic. This proves \eqref{st:dilution}.
+
+\begin{proof}[Proof of Theorem~\ref{st:transfer}]
+For distillation the first formula in \eqref{st:two} and
+Theorem~\ref{qu:rate} give all values in $[0,R]$ directly.
+For key use Theorem~\ref{pr:rate} on a compact interval $[A,2A]$
+with $A>R$. The second formula in \eqref{st:two} realizes all
+left-\ce\ targets on that interval in fixed dimensions. For cost
+choose $A>\max(R,T)$ and use Theorem~\ref{st:tail} on $[A,2A]$.
+
+In either of the latter two cases, for $0<\xi\le R$ choose an
+integer $m\ge0$ with $2^m\xi\in[A,2A]$. This scaling preserves
+the relevant cut condition. Take the state constructed for the
+larger target and use \eqref{st:dilution} with $k=1$ and $q=2^{-m}$.
+The two flags have fixed dimension even though the rational
+denominator may grow. A product state realizes zero. Use local
+isometric embeddings if needed to put all states in common spaces.
+The approximation arguments gave the reverse inclusions.
+\end{proof}
+
+\begin{corollary}\label{st:separate}
+For each $R,\gamma>0$, in fixed local dimensions every left-\ce\
+$\xi\in[0,R]$ occurs on a real rational state $\omega$ with
+\[
+                   K_\to(\omega)=\xi,\qquad
+                         0\le\dto(\omega)<\gamma .
+\]
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{sq:small} on $[A,2A]$ with $A>R$ and tolerance
+$\gamma$. Take the normalized Choi states of its nonzero modes
+with the spectral label at Alice. The key upper bound in
+\eqref{st:two} uses only the all-mode classical converse, which
+holds also with the additional input $K_0$. The key lower bound
+there uses this additional input independently tracial. Thus the
+larger key target is obtained exactly. For distillation refine
+Alice's instrument and reveal the mode string as in the proof of
+\eqref{st:two}. Every refined branch obeys \eqref{sq:Q}, with
+right side strictly below $\gamma$ for the chosen channel,
+independently of the block and branch. Hence the distillation rate
+is bounded by this same number. Apply the preceding dyadic
+dilution to both rates at once, or use a product state for zero.
+\end{proof}

@@ -1,0 +1,824 @@
+\section{Masks with a small entropy deficit}\label{ms:section}
+
+We turn a local score into an entropy deficit with an arbitrarily
+small constant term. The permutation tests and the comparison by a
+common list originate in \cite[Sections~10--13]{One}. The thin row
+spaces and the independent decisions to keep columns change both
+the rank calculation and the margin available for the comparison.
+In particular a column can be absent while its latent plane still
+determines whether an extra direction can be offered.
+
+Use a fixed finite list of words in permutations and their inverses,
+with fixed-point bits \(z_w(x)=[w x=x]\). Let \(\phi_\nu\) be a table
+on these bits with entries rational affine in \(\nu\) on a fixed
+nonempty rational polytope. Write \(V(\nu)\) for the supremum of its
+mean over all nonempty finite actions. This includes
+Theorem~\ref{sc:G}, with the two score parameters grouped into \(\nu\).
+We reserve \(t\) here for the row dimension. A flag specifies a
+retained label space \(L_s\) and the corresponding conditional
+expectation \(\mn_{L_s}\). In mode \(\kappa\in\Fseven^\times\) replace
+the primitive seventh root \(\zeta\) in the displacements by
+\(\zeta^\kappa\), writing \(\mn_{L_s}^{(\kappa)}\) for this channel.
+
+\begin{theorem}\label{ms:thin}
+For every \(\varepsilon>0\) there are a data dimension
+\(d=7^{m_0}\), a fixed list of \(s_*\) flags with rational affine
+probabilities \(p_s(\nu)\), and rational constants
+\[
+ 0<a_0<\varepsilon,\qquad \lambda>0,\qquad \alpha>0
+\]
+independent of \(\nu\). With entropy in nats put
+\[
+ h=\log d-(a_0+\lambda V(\nu))\log 7.
+\]
+For every block of \(n_0\) positions, independent flags with this law,
+any prescribed string of nonzero modes, and every state \(\rho\) of
+the block and an optional finite system \(R\),
+\begin{equation}\label{ms:charge}
+ \E_{\boldsymbol s} S\left(
+ \left(\id_R\ten\bigotimes_{x=1}^{n_0}
+        \mn_{L_{s_x}}^{(\kappa_x)}\right)(\rho)\right)
+ \ \ge\ n_0 h+\alpha S(\rho).
+\end{equation}
+In each constant nonzero mode, pure reference inputs on the data
+approach \(h\) per position. Each finite action realizes the same
+formula for the conditional entropy per position with its own mean
+in place of \(V(\nu)\). The list includes flags of probability zero
+at particular parameters. At rational \(\nu\) there is a channel with
+real rational Choi matrix and classical capacity
+\((a_0+\lambda V(\nu))\log 7\).
+\end{theorem}
+
+\subsection{Permutation tests on distinct arms}\label{ms:names}
+
+We give the construction for one parameter \(\nu\) used throughout
+the block. The list of tests will be fixed before the calibration
+dimension is chosen. Use names for the identity \(o\), the generators
+and their inverses. Require each inverse times its generator to
+equal \(o\). Reading queried words from right to left, introduce
+names for successive products with their defining equations.
+The empty word is represented by \(o\). There are \(s_{\rm name}\)
+names. Use a representative arm for each name and four fresh arms
+for each product equation. More precisely, a triangle
+\(\Delta=(i,j,l)\) tests \(P_jP_i=P_l\) on three occurrence arms.
+Link \(i\) to the fourth arm \(r\) and \(r\) to the representative
+of the name at \(i\). Link \(j\) and \(l\) directly to their respective
+representatives. Occurrences are distinct even for repeated names.
+Write \(\calT,\mathcal E\) for the triangles and links, and \(D\) for
+the total number of arms.
+
+A reference matching over the positions is specified by a permutation
+\(P_v\) for each arm \(v\), mapping \(A_v\) at \(x\) to \(B_v\) at
+\(P_vx\). These permutations preserve any prescribed partition by
+species sign. Put
+\[
+ Z_v(x)=[P_vx=x],\qquad L_{vw}(x)=[P_vx=P_wx],\qquad
+ T_\Delta(x)=[P_jP_i x=P_lx].
+\]
+Let \(\Phi_\nu\) be \(\phi_\nu\) on the completed-word bits of the
+representatives, multiplied by the bit \(Z_o\). This multiplication
+does not change the score on genuine actions and makes
+\(\Phi_\nu(0)=0\) for every parameter. Choose a positive integer \(B\)
+bounding the absolute score on the entire Boolean cube and parameter
+polytope by checking the vertices. Set
+\[
+ P=1+2B\,3^{s_{\rm name}},\qquad P'=P+1 .
+\]
+We use the score
+\begin{align}
+ \Psi_\nu(x)={}&\Phi_\nu(Z(x))-P(1-Z_o(x))
+     -P\sum_{\Delta\in\calT}(1-T_\Delta(x)) \notag\\
+ &\hspace{23mm}{}-P'\sum_{vw\in\mathcal E}(1-L_{vw}(x)).
+ \label{ms:penalty}
+\end{align}
+
+At each length the maximum mean of \(\Psi_\nu\) is the maximum
+over genuine actions with the same species constraint. We recall
+the correction argument of \cite[Section~13.1]{One}. Normalized
+Hamming distance of permutations is invariant under composition on
+either side. Replace all occurrence and intermediate permutations
+by their representatives. The change in each triangle failure
+fraction is bounded by the sum of the three replacement distances.
+The distance for \(i\) is at most the sum of its two link failures,
+and the distances for \(j,l\) are the direct link failures. Each link
+is used once in this bound. Since the links now all hold and
+\(P'>P\), the mean score has not decreased.
+
+After correcting all links, record \emph{simultaneously}, before
+changing any representative, the failure fractions \(\delta_v\) of
+the definitions of the names \(v\). Use zero for generators and the
+identity-test failure for \(o\). Keep the generators and correct
+the identity, inverses and successive product names in this order,
+copying each to all of its arms. Keep the recorded fractions fixed
+throughout. For an inverse the change
+in permutation is at most \(\delta_v+\delta_o\) in normalized distance.
+For a product it is at most \(\delta_v\) plus the distances already
+paid on its two factors, counted twice if the factors coincide.
+The cumulative distance after adding a name is therefore at most
+three times the preceding sum plus \(\delta_v\). At most a fraction
+\(3^{s_{\rm name}}\sum_v\delta_v\) of points have any changed
+representative bit. The possible reward loss is at most \(2B\) times
+this fraction, covered by the removed penalties. Both corrections
+preserve the sign partition. Conversely every genuine action
+specifies all the permutations with zero penalties.
+
+Multilinear expansion on the representative bits gives
+\begin{equation}\label{ms:expansion}
+ \Psi_\nu(x)=c_\varnothing+
+ \sum_{I\ne\varnothing}c_I(\nu)\prod_{v\in I}Z_v(x)
+ +P'\sum_{vw\in\mathcal E}L_{vw}(x)+P\sum_{\Delta\in\calT}T_\Delta(x).
+\end{equation}
+The sets \(I\) consist of distinct representatives. The coefficients
+are rational affine by inclusion-exclusion on the Boolean cube,
+with the identity penalty contributing \(P\) to the singleton
+\(\{o\}\). In particular
+\[
+ c_\varnothing=-P(1+|\calT|)-P'|\mathcal E|
+\]
+is fixed across all parameters.
+
+\subsection{Latent planes and offers}\label{ms:offers}
+
+Fix a sufficiently large even \(a\) as in the thin calibration, with
+\[
+ k=a^4,\quad q=7^k,\quad m=2ak,\quad t=a/2-12,\quad
+ \pi=k^{-3},\quad m_0=2mD .
+\]
+Each position has the \(D\) pairs of slots above, with the alternating
+forms of the calibration. Each slot has label space
+\(\calX=\F_q^a\ten_{\F_q}\F_q^4\). Fix a basis \(z,z'\) of the avoided
+plane \(Z\) and \(0\ne e\in\F_q^4\). At every position independently,
+draw the thin \(t\)-spaces \(U_v\) disjoint from \(Z\) and the uniform
+column planes \(V_v\), independently over all slots. Retain
+\(U_v\ten\F_q^4\) on \(A_v\). On \(B_v\) use a fresh Bernoulli coin
+\(C_v\) of mean \(\pi\), starting with \(\F_q^a\ten V_v\) if it is
+one and the zero space otherwise. Draw \(V_v\) even when \(C_v=0\).
+
+The additions to this space use the incidence pattern of
+\cite[Section~11.2]{One}. Draw independent fair signs at the position,
+one for each link assigned to both ends, one per triangle assigned
+to \(j,l\), and one private sign \(\xi_v\) for each representative.
+Write \(\sigma_v\) for the sum of the signs assigned to \(v\).
+Fix rational \(\tau>0\) so that \(|\tau\sigma_v|\le1/8\) in every
+case. These signs are independent of all initial spaces and coins.
+An offer takes effect only when its own independent activation coin
+is one. There is a separate activation probability for each ordinary
+type below, common across positions with independent draws.
+
+\begin{enumerate}[label=(\roman*)]
+\item On each arm use the latent bit \(H_v^0=[e\in V_v]\).
+When it is zero, offer to add \(\F_q^a\ten\langle e\rangle\)
+on \(B_v\) with probability \(1/4+\tau\sigma_v\). Let \(E_v\)
+indicate activation of this offer. The resulting column space
+\(V'_v\) has dimension \(2C_v+E_v\), with
+\[
+ H_v=[e\in V'_v]=C_v H_v^0+E_v .
+\]
+\item On the first arm \(i\) of each triangle, when \(H_i^0=0\)
+offer with probability \(1/4\) the bridge line
+\[
+     (b' z\ten e,\ b' z'\ten e)_{B_i,A_j},\qquad b'\in\F_q .
+\]
+This and the enlargement at \(i\) are mutually exclusive offers,
+with total probability at most \(5/8\). Neither is offered if
+\(H_i^0=1\). Write \(J'_i\) for the active bridge indicator,
+so \(J'_iH_i=0\). Given the signs and latent spaces, make the
+choices in (i) and (ii) independently across arms.
+\item Offer at most one probe line
+\[
+           (g z\ten e)_{A_v,\ v\in I},\qquad g\in\F_q .
+\]
+The possible types are a link on its two ends, a triangle on
+\(i,l\), and two signed types for each nonempty monomial set \(I\).
+The categorical choice, including a null outcome, is independent
+of the other offers and masks given the signs. Its probabilities
+are specified below. A probe meets at most one first arm and omits
+its successor if it meets that arm.
+\end{enumerate}
+
+Write \(s_{\rm ord}=D+2|\calT|+|\mathcal E|+
+2(2^{s_{\rm name}}-1)\) for the number of ordinary activation types,
+including those of zero offer probability. Also allow separate
+independent full-retention coins \(F_v,G_v\) on the \(A,B\) slots of
+each arm. A full coin adds the entire slot space, leaving the
+definitions of the other indicators unchanged. We sample all
+activation coins, even those for absent offers, independently of
+the other choices. The flag \(s\) records the choices and \(L_s\)
+is the sum of the initial spaces and the activated additions.
+At the final parameter values every ordinary coin has probability
+\(u\) and every full coin probability \(f_+\). The case \(f_+=0\)
+will also be useful.
+
+\subsection{Rank for each mask}\label{ms:ranks}
+
+On a block put \(L=\bigoplus_x L_{s_x}\) and let \(\calL\) be the
+direction space of a Bell reference \(\Phi\). Its edges impose
+\(B_v(P_vx)=\eta_{v,x} A_v(x)\), with \(\eta_{v,x}=\pm1\).
+The deficit \(f_\Phi(L)\) in units of \(\log 7\) is
+\(\dim_{\Fseven}(\calL\cap L)\) by \cite[Eq.~(2.2)]{One}.
+It is independent of the character. The graph and retained spaces
+are linear over \(\F_q\), so their intersection dimension over that
+field is multiplied by \(k\).
+
+For the edge of \(v\) starting at \(x\), evaluate \(F_v\) at \(x\)
+and \(C_v,E_v,G_v,H_v\) at \(P_vx\). Write
+\[
+ W_v=F_v\vee G_v\vee H_v .
+\]
+For a first arm \(i\) evaluate \(J'_i\) at \(y=P_ix\), and read the
+successor edge of \(j\) at source \(y\), with destination \(P_jP_ix\).
+All other arms in the probe use the original source \(x\). Put
+\[
+ K_v=
+ \begin{cases}
+ W_i+(1-F_i)(1-G_i)J'_i W_j,&v=i\text{ first in a triangle},\\
+ W_v,&\text{otherwise}.
+ \end{cases}
+\]
+The summands for \(K_i\) are disjoint because \(J'_iH_i=0\).
+The three contributions to the total deficit are indexed by edges,
+triangle sources and active probes, respectively. Their values are
+\begin{align}
+ &k[t+(a-t)F_v]\big[(1-G_v)(2C_v+E_v)+4G_v\big]
+       &&\text{per edge},\label{ms:base}\\
+ &kJ'_i\big[(F_i\vee G_i)W_j-G_iF_j\big]
+       &&\text{per triangle source},\label{ms:bridge}\\
+ &k\left(\prod_{v\in I}K_v-\prod_{v\in I}F_v\right)
+       &&\text{per active probe}.\label{ms:probe}
+\end{align}
+
+To verify the count, first omit all bridge and probe lines, and
+call the remaining space \(L_{\rm ord}\). On an edge write
+\(A_0=U_0\ten\F_q^4\) and \(B_0'=\F_q^a\ten V_0\) for the retained
+spaces, including the full coins. Here \(U_0\) is the thin row or
+the entire row space and \(V_0\) is \(V'_v\) or the entire column
+space. By extending bases in both factors, the graph solutions
+are parametrized by \(A_0\cap B_0'=U_0\ten V_0\), proving
+\eqref{ms:base}. This applies to column dimensions \(0,1,2,3,4\).
+
+Give each active line a scalar parameter. Map their joint parameter
+space to \(L/L_{\rm ord}\) by insertion of these lines, and call the
+map \(\Theta\). On an edge carrying inserted entries \(a_1,b_1\),
+ordinary entries can be chosen to solve the graph equation if and
+only if \(b_1-\eta_{v,x}a_1\) vanishes in
+\[
+ \calX/(A_0+B_0')=
+ (\F_q^a/U_0)\ten_{\F_q}(\F_q^4/V_0).
+\]
+Let \(\partial\) collect these discrepancies. Edges are disjoint,
+so all ordinary adjustments can be performed independently.
+The image of \(\calL\cap L\) in the quotient by \(L_{\rm ord}\)
+is \(\Theta(\ker\partial)\), and \(\ker\Theta\subseteq\ker\partial\).
+The additional dimension over \(\F_q\) is thus
+\(\dim\ker\partial-\dim\ker\Theta\).
+
+For the kernel of \(\Theta\), at each nonfull row the two classes
+of \(z,z'\) are independent modulo the row space. Thus neither
+a probe nor an incoming bridge can be canceled by the other.
+An active bridge has \(e\) outside its ordinary column space, so its
+column entry survives unless \(G_i=1\). Its whole line is redundant
+precisely for \(G_iF_j=1\). A probe is redundant precisely when all
+its rows are full. This accounts for the subtractions in
+\eqref{ms:bridge} and \eqref{ms:probe}.
+
+For \(\ker\partial\), an edge other than a first edge has extra row
+entry \((g z+b' z')\ten e\) and no extra column entry, with missing
+coefficients read as zero. If \(W_v=1\), the discrepancy vanishes.
+If \(W_v=0\), the two coefficients must separately vanish. On a
+first edge without bridge the same test applies to \(g\) alone.
+With a bridge and both full coins off the first edge instead forces
+\(b'=\eta_{i,x}g\). Its successor then forces \(b'=0\) unless
+\(W_j=1\). There is no independent bridge parameter in this case.
+With a bridge and \(F_i\vee G_i=1\), the first edge imposes no
+constraint and the bridge parameter is free precisely for \(W_j=1\).
+Each bridge
+at \(y\) is counted once, at \(P_i^{-1}y\). After eliminating the
+dependent bridge parameters each probe coordinate is free if and
+only if all its \(K_v\)'s equal one. This gives the positive terms
+of \eqref{ms:bridge} and \eqref{ms:probe}, including coincidences
+of positions or a separate probe at a successor.
+
+\paragraph{Dependence on activation probabilities.}
+For each reference the expected deficit is separately affine in
+each ordinary activation probability, even though a probability
+is used at every position. Indeed, freeze the initial masks, signs,
+offers and full coins. Each summand in \eqref{ms:base}--\eqref{ms:probe}
+reads at most one coin for each ordinary type. The bridge uses a
+single successor enlargement. A probe involving a first arm omits
+its successor, and no second first arm occurs in that probe.
+Each remaining factor reads at most one enlargement per arm.
+One Bernoulli draw gives affine dependence, and the contributions
+add. When all ordinary activations are off, \eqref{ms:base} alone
+also gives separate affinity in the \(2D\) full probabilities.
+At their zero or one endpoints the row dimension on each arm is
+constant across positions. Summing its product with the destination
+column dimension over a permutation then gives a rank independent
+of the matching for every realization of the retained columns.
+
+\subsection{Averaging the tests}\label{ms:law}
+
+At the common probabilities \(u,f_+\) define
+\begin{align*}
+ h_e&=\frac{q^2-1}{q^4-1},&
+ d_0&=(1-h_e)u/4,&
+ d_*&=(1-f_+)^2d_0,\\
+ H_*&=1-(1-f_+)^2(1-\pi h_e-d_0),&
+ \epsilon_*&=(1-f_+)^2(1-h_e)u\tau .
+\end{align*}
+The probability that the latent plane contains \(e\) is \(h_e\)
+by counting its nonzero vectors and using transitivity. Given the
+sign array \(\omega\), at destination \(y=P_vx\) one has
+\begin{align*}
+ \E(E_v\mid\omega)&=d_0+(1-h_e)u\tau\sigma_v(y),\\
+ \E(H_v\mid\omega)&=\pi h_e+\E(E_v\mid\omega),\\
+ \E(W_v\mid\omega)&=H_*+\epsilon_*\sigma_v(y),\\
+ \E(J'_i\mid\omega)&=d_0,\qquad
+ \E((1-F_i)(1-G_i)J'_i\mid\omega)=d_* .
+\end{align*}
+Only the initial membership term uses the additional factor \(\pi\).
+The contributions of \eqref{ms:base} per edge and
+\eqref{ms:bridge} per triangle source have respective means
+\begin{align}
+ B_{\rm pair}&=k[t+(a-t)f_+]\big[(1-f_+)(2\pi+d_0)+4f_+\big],
+ \label{ms:pairmean}\\
+ B_{\rm bridge}&=k d_0\big[(2f_+-f_+^2)H_*-f_+^2\big].
+ \label{ms:bridgemean}
+\end{align}
+For the first equality the row factor is independent of the column
+factor. In the second, given \(\omega\) the first-arm factors are
+independent of the successor's, and the bridge probability is
+constant. Averaging the successor sign sum gives zero.
+
+For different arms let \(S_v,S_w\) be their sets of sign indices.
+Independence across positions gives
+\[
+ \E[\sigma_v(y)\sigma_w(y')]=[y=y']\,|S_v\cap S_w|.
+\]
+Given the signs, the mask choices at distinct arms are independent.
+For a link or triangle probe offered with constant probability \(p'\),
+its mean rank contribution is \(ku p'\) times the corresponding
+expression below. Write \(b_{vw}^0,b_{\rm tri}^0\) for the parts
+independent of the tested coincidences.
+\begin{align}
+ b_{vw}^0+\epsilon_*^2 L_{vw}(x),\qquad
+ & b_{vw}^0=H_*^2-f_+^2+
+ [vw\text{ meets a first arm}]d_*H_*^2 ,
+ \label{ms:linkgain}\\
+ b_{\rm tri}^0+d_*\epsilon_*^2 T_\Delta(x),\qquad
+ & b_{\rm tri}^0=H_*^2-f_+^2+d_*H_*^2 .
+ \label{ms:trigain}
+\end{align}
+Two link ends share just their link sign. For the link from \(i\)
+to its intermediate arm \(r\), the extra product \(W_j(P_ix)W_r(x)\)
+has mean \(H_*^2\), since \(j,r\) share no signs. In this notation
+the argument of a \(W\) is its source. For a triangle, \(i,l\)
+share no sign and \(j,l\) share exactly the triangle sign. Thus
+\(W_j(P_ix)W_l(x)\) has the additional mean
+\(\epsilon_*^2[P_jP_ix=P_lx]\). In each case the extra product is
+multiplied by a conditional mean \(d_*\) from arm \(i\), and the
+redundancy subtraction has mean \(f_+^2\).
+
+For nonempty \(I\) set \(\Xi_I(x)=\prod_{v\in I}\xi_v(x)\).
+An offer probability \(p'_\pm(1\pm\Xi_I(x))\), with \(p'_\pm\)
+independent of the signs, gives mean contribution
+\begin{equation}\label{ms:mongain}
+ ku p'_\pm\left(b_I^0\ \pm\
+        \epsilon_*^{|I|}\prod_{v\in I} Z_v(x)\right),
+ \qquad b_I^0=H_*^{|I|}-f_+^{|I|}.
+\end{equation}
+The representatives have disjoint sign lists. Multiplication by
+\(\xi_v(x)\) selects only the private sign at \(P_vx=x\) in the
+conditional mean of \(W_v\), giving \(\epsilon_* Z_v(x)\).
+The product of the full coins has mean \(f_+^{|I|}\) and its mean
+against \(\Xi_I\) is zero. This proves \eqref{ms:mongain}. Only
+one probe can be offered, but the means of its alternatives add.
+
+\subsection{Coefficients of the mask law}\label{ms:compile}
+
+For now take \(0<u<1/2\) and \(0\le f_+\le1/2\) rational.
+The constants \(d_*,\epsilon_*\) are positive. As in
+\cite[Section~13.2]{One}, put
+\[
+ a_{\rm link}=\frac{P'}{\epsilon_*^2},\qquad
+ a_{\rm tri}=\frac{P}{d_*\epsilon_*^2},\qquad
+ b_I(\nu)=\frac{c_I(\nu)}{\epsilon_*^{|I|}} .
+\]
+Choose rational \(B_I\ge\max_\nu |b_I(\nu)|\) from the vertices,
+and set
+\[
+ \mu=\left(1+|\mathcal E|a_{\rm link}+|\calT|a_{\rm tri}
+                  +2\sum_{I\ne\varnothing} B_I\right)^{-1},
+ \qquad \lambda=ku\mu .
+\]
+Use offer probabilities \(\mu a_{\rm link}\) and \(\mu a_{\rm tri}\)
+per link and triangle. The two monomial probabilities at \(x\) are
+\begin{equation}\label{ms:monoffer}
+       \mu\,\frac{B_I\pm b_I(\nu)}2\,(1\pm\Xi_I(x)).
+\end{equation}
+They are nonnegative and sum to
+\(\mu(B_I+b_I(\nu)\Xi_I(x))\le2\mu B_I\), leaving a valid null
+probability. Their mean sum over the signs is \(\mu B_I\).
+Only this one categorical choice depends on \(\nu\). Each complete
+flag probability is rational affine, since all its other conditional
+factors are fixed rationals. In particular a single list suffices at
+all parameters, with fixed activation types even at zero probabilities.
+
+In \eqref{ms:mongain} the two signs now give a combined coefficient
+\(\lambda B_I\) on \(b_I^0\) and \(\lambda c_I(\nu)\) on the
+fixed-point product. The link and triangle coincidence coefficients
+are \(\lambda P'\) and \(\lambda P\) by \eqref{ms:linkgain} and
+\eqref{ms:trigain}. Define
+\begin{align}
+ a_0={}&D B_{\rm pair}+|\calT|B_{\rm bridge}-\lambda c_\varnothing
+ \notag\\
+ &+\lambda\left(
+ a_{\rm link}\sum_{vw\in\mathcal E}b_{vw}^0+
+ |\calT|a_{\rm tri}b_{\rm tri}^0+\sum_{I\ne\varnothing} B_I b_I^0
+ \right).
+ \label{ms:offset}
+\end{align}
+For every reference, before any correction of its permutations,
+\begin{equation}\label{ms:ref}
+              \E_s f_\Phi(L)=\sum_x(a_0+\lambda\Psi_\nu(x)).
+\end{equation}
+In particular, the entire offset is independent of \(\nu\).
+
+We record an estimate uniform in all subsequent choices with
+\(u,f_+\le\pi\). Since \(H_*\ge2f_+-f_+^2\ge f_+\), the bridge
+mean is nonnegative and at most \(k u\), and the unsigned probe
+terms \(b^0\) lie in \([0,2]\). The sum of their contributions
+is at most \(2ku\) by the definition of \(\mu\). The base term
+is strictly positive. As \(d_0\le u\) and \(c_\varnothing<0\),
+\begin{equation}\label{ms:small}
+ 0<a_0\le Dka(2\pi+u+4f_+)
+       +ku\big(|\calT|+2+|c_\varnothing|\big).
+\end{equation}
+Here \(ka\pi=k^{-7/4}\), so the right side tends to zero as the
+calibration dimension grows. The slope \(\lambda\) need only be
+positive at the subsequently fixed parameters.
+
+\subsection{Comparing mask laws on a common list}
+
+The next proposition adapts the simultaneous comparison of
+\cite[Proposition~10.1 and Corollary~10.4]{One} to thin calibration.
+One distribution on the list is needed because different experiments
+can favor different matchings.
+In this comparison all entropies and log ranks are in nats.
+
+\begin{proposition}\label{ms:comparison}
+Take \(n_0\) positions with prescribed species signs, \(n=Dn_0\)
+pairs and a pure input \(\psi\). Let \(b\) be its thin calibration
+excess in units of \(\log 7\). Fix \(\delta>0\), use \(\ell\)
+independent repetitions of the input, and put
+\[
+       B_0=\ell(b\log 7+\delta n).
+\]
+There is a distribution \(\omega_i\) on a list of references
+\(\Phi_i\) on the repeated block, independent of the following new
+mask laws. At each position independently allow any mask law with a
+component of probability at least \(\gamma>0\) equal to the independent
+thin calibration at that position. For \(L\) the resulting direct
+sum of retained label spaces, put
+\(a_{i,s}=\log\rank\mn_L(\Phi_i)\). Then
+\begin{equation}\label{ms:simul}
+ \E_s S(\mn_L(\psi^{\ten\ell}))
+ \ \ge\ \sum_i\omega_i\E_s a_{i,s}-C B_0-o(\ell).
+\end{equation}
+The constant depends only on the fixed dimensions, list constant,
+\(D\) and \(\gamma\). The error divided by \(\ell\) tends to zero
+at fixed input and slack, uniformly over the indicated laws.
+For laws with the same realized rank on every reference one may omit
+the component assumption.
+\end{proposition}
+
+\begin{proof}
+Write \(\Psi=\psi^{\ten\ell}\). The thin list estimate of
+Theorem~\ref{tn:cost} and its repetition consequence \eqref{tn:repetition}
+give, for a fixed \(L_0\),
+\[
+  \left\|\Psi-\sum_{i=1}^{M}u_i\right\|=o(1),\qquad
+  M\le e^{L_0 B_0},\qquad
+  \norm{u_i}\le1,\quad u_i=P_{\Phi_i}(L_0 B_0)u_i .
+\]
+Here \(P_\Phi(r)\) projects onto Bell words differing on at most
+\(r\) pairs in the basis of that signed matching. The references can
+pair slots across repetitions. The following two estimates from
+\cite[Section~10]{One} concern arbitrary masks and Bell words, so
+their dimensions and bases are unchanged. If \(d(i,j)\) counts
+edges with changed partner or Bell sign, dropping these edges from
+both direction spaces gives
+\begin{equation}\label{ms:lip}
+       |a_{i,s}-a_{j,s}|\le 2m(\log 7)d(i,j).
+\end{equation}
+For an output projection \(R_s\) of rank at most \(e^z\), with
+\(V_s\) the conditional mask isometry, we have
+\begin{equation}\label{ms:smalloutput}
+ \norm{(R_s\ten\one)V_su_i}^2
+ \le \exp\big((z+C_0L_0 B_0-a_{i,s})/2\big).
+\end{equation}
+Indeed \cite[Lemma~10.3]{One} bounds the purity on this cylinder by
+\(\exp(C_0 L_0 B_0-a_{i,s})\). Hilbert--Schmidt Cauchy--Schwarz
+gives \eqref{ms:smalloutput}. This purity estimate uses the product
+of the one-pair character groups and the common flat rank at all
+characters of a signed matching.
+
+Declare a computational basis outcome compatible with \(i\) if it
+fails at most \(L_0 B_0\) of the affine pair equations
+\(x_A=\pm x_B+\mathrm{shift}\) of \(\Phi_i\). Let \(D_j\) project
+onto outcomes assigned to the first compatible entry \(j\).
+Since \(u_i\) is supported on compatible outcomes, the unassigned
+component of \(\Psi\) has norm \(o(1)\). Take
+\(\omega_j=\norm{D_j\Psi}^2\), distributing the residual mass
+arbitrarily. This construction uses no mask data.
+
+For any sufficiently large fixed \(H\) and then sufficiently large
+\(A\), the separation estimate \cite[Eq.~(10.6)]{One} gives
+\begin{equation}\label{ms:sep}
+ \norm{P_{\Phi_i}(H B_0)D_j}_{\op}\le e^{-c' d(i,j)}
+ \qquad (d(i,j)>A B_0)
+\end{equation}
+with \(c'>0\) independent of \(A\). To recall its scope, in each
+shift sector of this cylinder the amplitudes relative to the
+uniform affine graph are a phase times a Fourier polynomial of
+degree at most \(H B_0\). Among \(d(i,j)\) changed constraints one
+can choose at least \(d(i,j)/3\) on disjoint sets of \(B\) labels.
+Each uses one or two labels, each label occurring at most twice,
+and each has uniform success probability at most \(1/7\), including
+a changed sign since the characteristic is odd. The mean number of
+failures in this independent subfamily is at least \(2d(i,j)/7\).
+For \(A\ge7L_0\), compatibility requires at most half this mean.
+The binomial lower-tail bound gives measure at most
+\(e^{-c_2d(i,j)}\) with \(c_2=1/28\). By the fourth moment bound
+\cite[Lemma~10.2]{One} and Cauchy--Schwarz, the relative squared
+mass there is at most \(\exp((C_1H B_0-c_2d(i,j))/2)\).
+The shift sectors have disjoint computational supports. Increasing
+\(A\), summing the squared bounds and taking adjoints proves
+\eqref{ms:sep}.
+
+Record the independent calibration components of the new law.
+On the environment side test each pair of \(\Phi_i\) whose two
+positions use those components. Let \(Q_{i,s}\)
+project onto detection of at most \(L_0 B_0\) differences.
+It fixes \(V_su_i\) on the environment side. For any subunit
+vector \(w\) independent of \(s\) one has
+\begin{equation}\label{ms:env}
+ \E_s\norm{(\one\ten Q_{i,s})V_s w}^2
+   \le\norm{P_{\Phi_i}(H B_0)w}^2+e^{-cH B_0}.
+\end{equation}
+In fact, on a Bell word with \(r>H B_0\) differences, greedily
+choose at least \(r/(4D)\) differing pairs with disjoint sets of
+endpoint positions. Each is tested and detected with probability
+at least \(p_{\rm det}=\gamma^2(1-e^{-k})\) by the thin detector estimate
+in Theorem~\ref{tn:inverse}, even if the two positions coincide. The
+chosen events are independent. Taking \(H\ge8DL_0/p_{\rm det}\)
+makes the cutoff at most half the mean number of detections.
+The lower-tail bound gives \eqref{ms:env} on each such word with
+\(c=p_{\rm det}/(32D)\). The tested pairs are isolated
+tensor factors in the calibration component and the pulled-back
+test is diagonal on the Bell words. Thus the estimate holds for
+superpositions. This is the step that uses the changed calibration.
+
+For a fixed \(z\ge0\), let \(R_s\) be as in \eqref{ms:smalloutput}
+and set \(T_s=V_s^\dagger(R_s\ten\one)V_s\),
+\(m_s=\ip{\Psi}{T_s\Psi}\).
+For \(J_s=\{j:a_{j,s}>z+C B_0\}\), we claim
+\begin{equation}\label{ms:cross}
+ \E_s\ind_{\{j\in J_s\}}
+    \big|\ip{D_j\Psi}{T_s u_i}\big|
+       \le e^{-(2L_0+1)B_0}
+\end{equation}
+for all \(i,j\) and large \(\ell\). When \(d(i,j)>A B_0\), insert
+the environment projection fixing \(V_su_i\) and use
+Cauchy--Schwarz. The left side is at most
+\((e^{-2c'A B_0}+e^{-cH B_0})^{1/2}\) by \eqref{ms:sep} and
+\eqref{ms:env}, since \(D_j\Psi\) is independent of \(s\).
+When \(d(i,j)\le A B_0\), \eqref{ms:lip} and
+\eqref{ms:smalloutput} instead give on the indicated event
+\[
+ \exp\left((C_0L_0+2m(\log 7)A-C)B_0/4\right).
+\]
+Choose \(H\), then \(A\) so that both \(cH\) and \(2c'A\) exceed
+\(4L_0+2\), then take \(C>C_0L_0+2m(\log7)A+8L_0+4\). This proves
+\eqref{ms:cross} uniformly in \(z\) and in the mask laws.
+
+Split the first vector of \(m_s\) by the projection
+\(\sum_{j\in J_s}D_j\), its assigned complement and the unassigned
+projection. For the first part substitute the list in the second
+vector at a single cost \(o(1)\), then sum \eqref{ms:cross} over
+at most \(e^{2L_0 B_0}\) pairs. The unassigned part costs \(o(1)\).
+The remaining part is at most
+\((\sum_{j\notin J_s}\omega_j)^{1/2}\sqrt{m_s}\) since
+\(0\le T_s\le\one\). Bounding this product by half the sum of
+the squares gives
+\[
+ \E_s m_s\le
+ \sum_j\omega_j\Pr_s\{a_{j,s}\le z+C B_0\}+o(1).
+\]
+Choose \(R_s\) as the spectral projection of \(\mn_L(\Psi)\) on
+eigenvalues at least \(e^{-z}\). Its rank is at most \(e^z\).
+Now \(m_s\) is the distribution function of the negative log of
+an eigenvalue sampled with its own weight. Integrate the complementary
+bound from zero to \(\ell n_0\log d\), which dominates all log ranks.
+The left integral is at most the mean entropy, and the right gives
+\(\sum_j\omega_j\E_s(a_{j,s}-C B_0)_+-o(\ell)\).
+This proves \eqref{ms:simul}.
+
+If \(a_{j,s}=a_s\) for all references, then on \(a_s>z+C B_0\)
+equation \eqref{ms:smalloutput} and the list approximation give
+\[
+ \sqrt{m_s}\le o(1)+
+ e^{L_0 B_0}\exp((C_0L_0-C)B_0/4)=o(1)
+\]
+for \(C>C_0L_0+4L_0\). The same spectral integration proves the
+claim with any distribution on the list and no calibration component.
+\end{proof}
+
+\subsection{Endpoint interpolation}\label{ms:convex}
+
+Consider one activation probability common to all positions.
+Condition on all other choices, including the offers. If \(L(J)\)
+is the retained space when precisely the positions in \(J\) have
+that coin on, then
+\[
+ L(J)+L(J')=L(J\cup J'),\qquad
+ L(J)\cap L(J')=L(J\cap J').
+\]
+Indeed at each position the off space is contained in the on space,
+and the sums over positions are direct. Supermodularity of the mask
+deficit \cite[Lemma~2.1]{One} gives nonnegative second differences
+in pairs of distinct bits. In the multilinear extension to independent
+probabilities, the pure second partials vanish and the mixed partials
+average these differences. Thus the expected deficit is convex in
+the common probability, and the expected entropy is concave.
+The argument holds also with an identity channel on \(R\).
+For this extension the conditional expectations still compose to
+the intersection, and
+\(D(\sigma\Vert\mathcal M\sigma)=S(\mathcal M\sigma)-S(\sigma)\)
+for each extended expectation \(\mathcal M\). Applying relative
+entropy data processing by the second expectation to the outputs
+of the sum and the first space gives the same supermodularity.
+
+Set \(u_0=1/2\). Compare each ordinary activation probability \(u\)
+to the endpoints \(0,u_0\) with respective weights
+\(1-u/u_0,u/u_0\), independently across types. Only at the endpoint
+with all ordinary probabilities zero compare each full probability
+\(f_+\) to zero and one. We obtain a lower bound on expected entropy
+by the weighted endpoint average. Each endpoint law is a product
+over positions once its parameters have been selected. The weight
+of the first all-zero choice is \(w\), and the weights after the
+second comparison of the experiment with all full coins off and
+the experiment with all full coins on are \(w_0,\alpha\), where
+\begin{equation}\label{ms:weights}
+ w=(1-u/u_0)^{s_{\rm ord}},\qquad
+ w_0=w(1-f_+)^{2D},\qquad
+ \alpha=w f_+^{2D}.
+\end{equation}
+These are weights of endpoint laws on the whole block. In particular
+the charge \(\alpha\) has no exponent depending on the block length.
+For each reference the interpolation is an equality by the separate
+affinity proved in Section~\ref{ms:ranks}.
+
+At every first-stage endpoint with some ordinary probability nonzero,
+there is an independent thin calibration component of weight at least
+\[
+                 \gamma=\pi^D 2^{-2D}(1-u_0)^{s_{\rm ord}} .
+\]
+Require all columns kept, all full coins off and all ordinary coins
+off at that position. This event is independent of the latent spaces
+and applies even to coins for absent offers. At every second-stage
+endpoint the realized rank is independent of the matching by
+Section~\ref{ms:ranks}. Hence a single \(C\) in
+Proposition~\ref{ms:comparison} suffices, independently of the offer
+probabilities and all eventual choices \(f_+\le1/2\), \(0<u<u_0\).
+
+We can now specify the choices in order. The names, arms and
+ordinary types depend only on the fixed score family. Choose the
+even \(a\) large enough for Theorem~\ref{tn:cost},
+Proposition~\ref{rr:rare} and the bound \eqref{ms:small} with
+\(u,f_+\le\pi\) to give \(a_0<\varepsilon\). Fix the forms and
+the preceding comparison constant \(C\). First choose a small
+positive rational \(f_+\le\pi\) and then a small positive rational
+\(u\le\pi\) so that
+\begin{equation}\label{ms:margin}
+             w_0\pi/2>C(1-w_0).
+\end{equation}
+This is possible because \(w_0\) tends to one as both probabilities
+decrease to zero. Now evaluate the offer probabilities of
+Section~\ref{ms:compile}. This yields both \(\lambda>0\) and
+\(\alpha>0\). If no input entropy term is needed one may instead
+set \(f_+=0\), with \(\alpha=0\).
+
+\subsection{The entropy bound and its attainment}
+
+\begin{proof}[Proof of Theorem~\ref{ms:thin}]
+First work with given species signs and a pure data input \(\psi\).
+Use the repetitions and \(B_0\) of Proposition~\ref{ms:comparison}.
+At the endpoint of weight \(w_0\) we have exactly the thin rows
+and the independent columns of probability \(\pi\), without any
+other additions. Proposition~\ref{rr:rare} gives an entropy at least
+the mean reference entropy there plus
+\(\ell(\pi b/2)\log 7\), since the reference deficit is always
+\(2kt\pi\ell n\) in units of \(\log 7\) after averaging. In particular
+the same distribution on references can be used here as at the
+other endpoints. At the endpoint of weight \(\alpha\) the mask is
+the identity, with zero entropy on pure data and on references.
+Apply \eqref{ms:simul} at the remaining endpoints. The correction
+to the common reference average is bounded below by
+\[
+  w_0\ell(\pi b/2)\log7-(1-w_0)C B_0-o(\ell)
+   \ge -C\ell\delta n-o(\ell),
+\]
+by \eqref{ms:margin} and \(b\ge0\).
+For each reference the weighted endpoint average is its actual
+mean entropy. By \eqref{ms:ref} and the correction of
+\eqref{ms:penalty}, this is at least \(\ell n_0 h\). Indeed the
+matching on the repeated block is allowed to cross repetitions,
+and any resulting genuine action has mean at most \(V(\nu)\).
+The imposed species partition can only restrict those actions.
+Divide by \(\ell\), using additivity of the endpoint means on
+independent repetitions of \(\psi\), and send first \(\ell\) to
+infinity and then \(\delta\) to zero. Thus the weighted sum over
+all endpoints other than full retention is at least \(n_0 h\)
+for every pure data input.
+
+For a general input, keep the exact contribution \(\alpha S(\rho)\)
+at full retention. At all other endpoints use a common pure
+decomposition of \(\rho\) and entropy concavity. If \(R\) is present,
+for a pure joint component and each fixed mask the output entropy
+including \(R\) equals the entropy of the complementary channel on
+the component's data marginal. Decompose that marginal into pure
+data states independently of the masks and endpoint choices.
+Concavity on the complement bounds its entropy below by their mean
+complementary entropy, equal on each pure data state to the data
+output entropy. The preceding pure estimate now applies to that
+same decomposition across all remaining endpoints. Restoring the
+full-retention term proves \eqref{ms:charge} for the prescribed
+species. This argument uses the row entropy estimate only for data
+without an auxiliary system.
+
+\paragraph{Prescribed modes.}
+For \(\kappa\in\Fseven^\times\) write \(\kappa=\epsilon c^2\)
+with \(\epsilon=\pm1\), since the squares \(1,2,4\) and their
+negatives exhaust the nonzero field elements. Use the same \(c\)
+on all slots at that position. In the Weyl multiplication rule
+the mode multiplies the phase exponent by \(\kappa\). The labels
+\(cz,cz'\) in species \(\epsilon\) give the form
+\(\epsilon[cz,cz']=\kappa[z,z']\). This correspondence of Weyl
+bases preserves products and adjoints, hence is a unitary conjugation
+of the full matrix algebra \cite[Sections~2 and~13.3]{One}.
+Common scaling preserves every mask subspace and its orthogonal
+complement in these coordinates, including lines shared across
+slots. Tensor the identifications over positions, acting trivially
+on \(R\). The input is arbitrary and its entropy is preserved, so
+the species estimate gives \eqref{ms:charge} for all mode strings.
+
+At constant mode take the same \(c\) throughout, so each transported
+Bell pair still has a signed graph with an allowed character.
+Every finite action gives a reference with the indicated permutations,
+zero definition penalties and the prescribed conditional entropy
+by \eqref{ms:ref}. Taking actions with means tending to \(V(\nu)\)
+gives the infimum \(h\) per position. To realize the limit at all
+large lengths, take disjoint copies of any fixed such action and
+the identity action on the leftover positions. Their fraction
+tends to zero and the score is bounded by \(B\).
+
+\paragraph{A channel with rational entries.}
+At rational \(\nu\) let \(\mn^{(\kappa)}\) report the flag and apply
+\(\mn_{L_s}^{(\kappa)}\) to the data. For \(\kappa=0\) use the same
+flag law and replace the data by the tracial state. Use the selector
+of \cite[Sections~4.1--4.2]{One}, adding a seven-dimensional input
+measured in the Fourier basis
+\[
+       \ket{\widehat\kappa}=7^{-1/2}\sum_{j=0}^6\zeta^{j\kappa}\ket j.
+\]
+Apply the selected channel and omit the mode from the output.
+Up to ordering factors the resulting Choi matrix is
+\[
+       \sum_{\kappa\in\Fseven}
+        \proj{\widehat\kappa}^{\mathsf T}\ten J(\mn^{(\kappa)}).
+\]
+Each entry is in \(\Q(\zeta)\) by the rational flag probabilities,
+the displacement averages \eqref{tn:mask} and the Fourier
+projectors. Each automorphism \(\zeta\mapsto\zeta^c\),
+\(c\in\Fseven^\times\), permutes the nonzero summands and fixes
+the zero summand. All entries are therefore real rational.
+
+In a block, conditioning on the measured modes gives a state of
+the data independent of the subsequent flags. A zero mode can be
+implemented by a nonzero mode followed by tracial replacement at
+that site, an average over displacements which cannot decrease
+joint entropy. The lower bound \(n_0 h\) on the mean data entropy
+holds for each conditional state, hence by concavity also after
+forgetting the modes. The flag law is independent of the message.
+For any ensemble, its block Holevo information is thus at most
+\(n_0(\log d-h)\), using the dimension bound for the averaged
+data output. Conversely, fix mode one and use the uniform
+displacement orbit of an approaching reference input. Each
+conditional mask is covariant under displacement conjugations,
+so every member has the same conditional entropy and the orbit
+mean is tracial. This approaches \(\log d-h\) per position.
+The regularized classical coding formula
+\cite{Holevo,SW}, in the form \cite[Eq.~(4.3)]{One}, gives the
+claimed capacity.
+\end{proof}
+

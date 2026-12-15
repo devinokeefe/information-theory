@@ -1,0 +1,218 @@
+\begin{abstract}
+The unassisted quantum capacities of finite memoryless channels
+with real rational Choi matrices are exactly the finite nonnegative
+lower semicomputable numbers. The same range holds for private
+and classical capacity, even when the two must be equal on the
+same channel and its quantum capacity must be smaller than a
+prescribed positive number. A single pair of dimensions suffices
+on any bounded interval for quantum capacity and on any compact
+positive interval for the common rate. We also obtain the
+classical range for random Weyl displacements. For real rational
+bipartite states, one-way distillable entanglement and one-way
+secret key each have the lower semicomputable range, and
+entanglement cost has the upper semicomputable range. The proof
+uses two companion papers, one on fixed-channel hardness and one
+on nonlocal games. We encode the cut of a real number by a local
+score on permutations and control the entropy cost of realizing
+that score when the desired rate is small.
+\end{abstract}
+\maketitle
+
+\section{Which numbers occur?}\label{in:section}
+
+The capacity of a finite memoryless quantum channel is defined
+using arbitrarily many independent uses of a single linear map.
+Even with rational entries, the supremum over lengths can
+be noncomputable. We ask for the exact set of numbers that
+can arise in this way. For example, can one specify every digit
+of a noncomputable quantum capacity in advance? Can the capacity
+be made arbitrarily small without changing the dimensions?
+
+A real number is \emph{left computably enumerable} (left-\ce)
+if it is the limit of a nondecreasing computable sequence of
+rationals. Equivalently its strict rational lower cut is
+computably enumerable. A right-\ce\ number is defined with the
+inequalities reversed. These are also called lower and upper
+semicomputable numbers. Write $\mathcal L_+$ and $\mathcal R_+$
+for the respective sets of finite nonnegative reals. Computable
+reals have both properties.
+
+All channels in the main result are completely positive and
+trace preserving between finite matrix algebras. Rationality
+refers to the entries of the Choi matrix in fixed product bases.
+We use the ordinary vanishing-error unassisted capacities $Q$
+for quantum communication, $\prv$ for private classical
+communication against the complementary output, and $C$ for
+classical communication. Each use of the channel has independent
+noise. Inputs may be entangled across uses. Rates and entropies
+are in nats except where a logarithm base is indicated. The
+sets of possible numbers are unchanged in bits, since multiplication
+by a positive computable constant preserves each cut condition.
+
+\begin{theorem}[Channels]\label{in:channels}
+As $N$ ranges over channels with real rational Choi matrices,
+each of $Q(N)$, $\prv(N)$ and $C(N)$ has range $\mathcal L_+$.
+More precisely,
+\begin{enumerate}[(i)]
+\item For every $R>0$ there are fixed dimensions in which $Q$
+realizes $\mathcal L_+\cap[0,R]$.
+\item For every $0<A\le R$ and every $\gamma>0$ there are fixed
+dimensions in which each $\xi\in\mathcal L_+\cap(\{0\}\cup[A,R])$
+is realized on a single channel by
+\[
+                 C(N)=\prv(N)=\xi,\qquad Q(N)<\gamma .
+\]
+\end{enumerate}
+\end{theorem}
+
+The quantum construction is Theorem~\ref{qu:rate}. The joint
+construction is Theorem~\ref{pr:rate} with the refinement in
+Theorem~\ref{sq:small}. We do not prescribe all three values
+independently. For the reverse inclusions use the regularized coding
+formulas \cite{Devetak,Holevo,SW}. For each length enumerate
+finite ensembles with rational probabilities and states of the
+form $XX^\dagger/\Tr(XX^\dagger)$ for nonzero rational complex
+matrices $X$. These are dense. A Stinespring isometry is computable
+from a rational Choi matrix by taking its positive square root and
+reshaping the columns to Kraus operators. All entropies on these
+inputs are computable by finite spectral approximation with
+$0\log0=0$. Dovetail the finite choices, block lengths and
+precision, taking running maxima of rational lower bounds on rates
+per use. Coherent information requires only a single input state.
+The output dimension bounds all three quantities and zero is
+always a lower bound.
+
+\begin{theorem}[States]\label{in:states}
+For bipartite density matrices with real rational entries, the
+one-way distillable entanglement $\dto$ and one-way distillable
+secret key $K_\to$ each have range $\mathcal L_+$.
+The entanglement cost $\Ec$ under local operations and classical
+communication has range $\mathcal R_+$. For each $R>0$ fixed
+local dimensions suffice on $[0,R]$. For any $\gamma>0$ the
+realizations of $K_\to$ on this interval can be chosen with
+$\dto<\gamma$, with dimensions allowed to depend on $\gamma$.
+\end{theorem}
+
+See Theorem~\ref{st:transfer} and Corollary~\ref{st:separate}.
+The rates are prescribed separately except for the indicated
+upper bound. For regularized minimum output entropy and regularized
+minimum entanglement on a projection range, Theorem~\ref{st:tail}
+gives every sufficiently large right-\ce\ number. It also realizes
+those entanglement costs on normalized projections.
+
+\begin{theorem}[Weyl channels]\label{in:weyl}
+Random Weyl displacements on arrays of seven-level systems with a
+rational probability law and no separate output flag realize
+exactly $\mathcal L_+$ as classical capacity. The same holds with
+a common change of input and output basis giving a real rational
+Choi matrix. In either class, fixed dimension suffices on every
+compact positive interval, and no fixed dimension suffices on
+$[0,R]$ for any $R>0$.
+\end{theorem}
+
+Theorems~\ref{wy:rate} and~\ref{wy:descent} give the constructions.
+The second uses a unitary over the seventh cyclotomic field.
+Rational displacement probabilities alone need not give a rational
+Choi matrix in the standard Weyl basis. Proposition~\ref{wy:small}
+proves the small-capacity obstruction. It uses unitality and
+covariance and leaves open the corresponding dimension question
+for arbitrary channels in Theorem~\ref{in:channels}(ii).
+
+\subsection{Effectivity}
+These are range theorems. A fixed dimension can be very large.
+In particular the sufficiently large dimension in the inverse
+argument of \cite[Parts~III--V]{One} is non-effective. Even after
+it is chosen, our proof selects a finite initial segment of the
+desired rate existentially. We make no assertion of a uniform
+algorithm from a one-sided name of a real to a channel or state.
+There is no infinite parameter in the resulting object. The
+unbounded resource in its definition of capacity is block length.
+
+For instance, let $H$ be a computably enumerable complete halting
+set and $u=\sum_{i\in H}4^{-i-2}$, indexing from zero. Enumerating
+$H$ approximates $u$ from below. Each digit has a possible tail
+bounded by one third of its weight, so arbitrary-precision access
+to $u$ computes $H$. The same applies to $1-u$.
+Theorems~\ref{in:channels} and~\ref{in:states} allow the exact
+numbers $u$ for a quantum capacity and $1-u$ for a formation cost.
+Replacing $H$ by any computably enumerable set works without
+a completeness assumption.
+
+\subsection{Prior results and inputs}
+The cut conditions have a long history. Boche, B\"ock and Deppe
+\cite[Theorem~21 and Corollary~22]{BBD} relate lower semicomputability
+to normalized superadditive limits. Douglas and Mghirbi
+\cite[Theorem~2.1 and Corollary~2.2]{DM} give the upper complexity
+bound for quantum capacity. A single noncomputable capacity already
+occurs for computable colored Gaussian noise \cite[Theorem~4]{BGSP}.
+The distinction between the models is important here.
+
+Douglas and Mghirbi \cite[Theorem~5.4 and Corollary~10.7]{PFA}
+realize all left-\ce\ values in the unit interval by rational
+probabilistic automata and by classical channels with memory.
+Their quantum link construction \cite[Theorems~A--C]{DMLink}
+already realizes such quantum rates in bits per use for computable
+stationary noise processes with memory. Their Remark~2.1 also
+uses a controlled finite-state link with reset and freeze operations.
+In the present paper each channel use is the same finite map on
+a fresh system with no retained state. The address construction of
+Section~\ref{sc:section} uses the separation by quadratic tangent
+planes in \cite[Lemma~12.1 and Theorem~12.2]{PFA}.
+
+Uniform noncomputability as channel data vary is known for $Q$
+from Xiao \cite{Xiao} and for $Q,\prv,C$ and regularized minimum
+output entropy from Wang \cite{Wang}. Related threshold questions
+are treated in \cite{WangP,S1,S2}. Flagged Weyl noise, entropy
+deficits, permutation tests and the initial channel reductions
+in \cite{WangAdd,Wang,WangDelay} are direct precedents.
+The companion \cite{One} proves exact identities that hold at a
+single finite choice of the mask dimensions. In particular it
+already gives one rational channel with three strictly ordered
+noncomputable capacities and realizes prescribed computably
+enumerable degrees. Prescribing an exact number is a stronger
+constraint than prescribing its degree. The present proof also
+needs to control the entropy contributed by the construction
+itself as the target approaches zero.
+
+We use the following two companion manuscripts, identified by
+length and date in the references.
+\begin{itemize}
+\item From \cite{Fin} we use the games and tracial equation
+construction in Sections~2--3. Section~\ref{sv:sec} here makes
+the signed permutation and polynomial-time properties explicit.
+The underlying tests and compression originate in the work of
+Bowen, Chapman, Lubotzky and Vidick \cite{BCLV} and Bowen,
+Chapman and Vidick \cite{BCV}. We use the witness given in the
+proof of \cite[Theorem~4.36]{BCV}. The numerical range of game
+values in \cite{Fin} is not assumed.
+\item From \cite{One} we use the Weyl calculus, fixed-scale inverse
+theorem and projection comparisons, the finite-action interpreter
+and the mode selector. Sections~\ref{tn:section}--\ref{ms:section}
+below check the changed scales, the uniformity in the block length
+and the new rank averages. In particular Theorem~\ref{tn:inverse}
+uses the actual coarse estimates of \cite[Part~IV]{One} before
+applying its inverse theorem.
+\end{itemize}
+The new steps include a local score whose entire list of
+permutations is fixed before choosing the target, a mask with an
+arbitrarily small positive constant in its entropy deficit, an
+exact scaling rule for coherent information and the controlled
+swap construction with a prescribed common classical and private
+rate. The state reductions keep the spectral labels and probability
+denominators separate from the dimensions.
+
+\subsection{Reading the paper}
+Section~\ref{gd:section} gives the numerical convention shared by
+the constructions. Readers interested in a particular rate can
+take Theorems~\ref{sc:G} and~\ref{ms:thin} as the two central
+interfaces, using also Theorem~\ref{du:dual} and Lemma~\ref{du:split}
+for quantum capacity. The converse for the latter requires the
+specific masks in Section~\ref{ms:offers}. The final sections give
+separate constructions for the rates, including the distinction
+between a probability law of displacements and the entries of its
+Choi matrix.
+
+\begingroup
+\setlength{\parskip}{0pt}
+\tableofcontents
+\endgroup

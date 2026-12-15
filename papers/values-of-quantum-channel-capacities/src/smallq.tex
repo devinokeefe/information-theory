@@ -1,0 +1,233 @@
+\section{A small quantum rate at a prescribed private rate}\label{sq:section}
+
+The common value in Theorem~\ref{pr:rate} leaves considerable
+freedom in quantum capacity. Private channels with a large separation
+are already known \cite{LLSS,Plat,WW,WZ}. In particular taking
+square integer parameters in \cite[Example~5]{WZ} gives real
+rational examples with $\prv=C=\log(n+1)$ and arbitrarily small
+quantum capacity for each fixed positive integer $n$. We make the
+common value arbitrary subject to lower semicomputability.
+
+\begin{theorem}\label{sq:small}
+For any $\gamma>0$ and finite nonnegative left-\ce\ real $\xi$
+there is a memoryless channel with real rational Choi matrix for
+which
+\[
+                   \prv=C=\xi,\qquad 0\le Q<\gamma .
+\]
+For fixed $\gamma$ the dimensions can be fixed over
+$\{0\}\cup[A_-,A_+]$ for every $0<A_-\le A_+<\infty$.
+\end{theorem}
+
+This is an upper estimate on $Q$, with no assertion of vanishing
+$Q$ for a positive common value. Channels with $\prv>0$ and $Q=0$
+are known by different constructions \cite{HPHH,SY,OSS}.
+The argument below bounds the entropy at Eve by controlling overlaps
+at unequal label strings, following the method of
+\cite[Eqs.~(10)--(17)]{LLSS}. In this setting deleting part of Eve's
+input can change her conditional purity. We estimate it twice and
+interpolate the estimates before summing over label strings.
+
+\subsection{A second input reaching Eve}
+In Section~\ref{pr:section} write $\eta$ for the exponent there
+called $\theta$, so that $0<\eta\le\alpha/2$ and
+$b^{-\eta}\le6p/7$. Define
+\[
+   \epsilon_b=\log(1+b^{-\eta}),\qquad 0<\theta<1 .
+\]
+Add an input $K_0$ of dimension $M=7^\ell$ with a freely chosen
+positive integer $\ell$. Independently draw for each $w\in\Fseven^r$
+a uniform Weyl displacement $T_w$ on $K_0$. Draw a fresh table
+at each site and report the entire table at both outputs.
+Coherently apply $T_{y(u)}$ to $K_0$ and route this register to
+Eve. The failure symbol is identified with $0$ and the $Y$ space
+on failure is still one-dimensional. All nonzero modes use the
+corresponding primitive root throughout. The extra operation
+preserves the isometry since the character argument on $F'G'$
+is unchanged. The added Weyl entries belong to the same cyclotomic field.
+At rational parameters the selector construction again gives a real
+rational Choi matrix. The input dimension is multiplied by $M$.
+The additional flag has $M^{2\cdot7^r}$ values, a number independent
+of the chosen prefix.
+
+We claim \eqref{pr:expression} is unchanged. The lower bound uses
+an independent tracial $K_0$. For the upper bound, in the proof
+of Lemma~\ref{pr:purity} include $K_0^n$ in the environment for
+the cross matrices. The ket and bra may see different table unitaries.
+They do not change either individual $B^n K_J$ marginal. Thus the
+pinching with $b^{|J|}$ is unchanged. For the other pinching use
+the joint support of $K^n K_0^n$ \emph{before} the table unitary,
+then trace out $K_0^n K_{J^c}$. This proves \eqref{pr:mismatch}
+when this joint support has rank at most $e^t$. In the repeated
+block proof project the joint register $K^nK_0^n$ in place of
+$K^n$. Its conditional entropy on a pure input equals that of the
+data. All the remaining factors in \eqref{pr:product} and
+\eqref{pr:mean} are unchanged. This gives the classical converse
+for arbitrary inputs.
+
+\subsection{Two estimates on conditional environments}
+Consider $n$ positions, a prescribed nonzero mode string and an
+arbitrary mixed input. Denote the linear bijections and success bits
+by $a$, the mask string by $s$ and a possible visible label string by
+$y$. Hypothetically measure $Y^n$ in its computational basis.
+This can only increase Bob's entropy and leaves Eve's marginal
+unchanged. Its probabilities $q_a(y)$ are the input probabilities
+of the subspaces spanned by control strings giving $y$, since the
+isometry maps each such subspace into the indicated summand.
+Conditioned on $a,y$, the normalized projected input may still be
+coherent within that subspace. It is independent of the mask and
+the table. Before applying the table, write $\tau_{a,s,y}$ for
+the resulting state of all of Eve's quantum registers, including
+$K_0^n$. The actual state at Eve conditional on all flags is
+\begin{equation}\label{sq:mixture}
+          \omega=\sum_y q_a(y) T_y\tau_{a,s,y}T_y^\dagger,
+            \qquad T_y=\bigotimes_{i=1}^n T_{i,y_i},
+\end{equation}
+with the identity on the other registers. This expression needs no
+independence of the visible labels within a block.
+
+\begin{lemma}\label{sq:bounds}
+At fixed $a,y$ of positive probability,
+\begin{align}
+ \E_s S(\tau_{a,s,y})&\ge n(\log R+h-\epsilon_b),\label{sq:first}\\
+ \Tr\left[(\Tr_{K_{0,J}}\tau_{a,s,y})^2\right]
+              &\le R^{-n}(1+b^{-1})^n
+           \quad(J\subseteq[n]).\label{sq:second}
+\end{align}
+The second inequality holds for every mask string.
+\end{lemma}
+
+\begin{proof}
+For a pure projected input the entropy on Eve's side before the
+table is that of $B^nF^n$, since $Y^n$ is fixed. Repeat the block
+and use the two cutoffs in Proposition~\ref{pr:entropy}, with
+the joint key register just described. In \eqref{pr:product} each
+factor is bounded by $1+b^{-\eta}$ without any averaging in $a$.
+For $L$ repetitions the estimate \eqref{pr:mean} is therefore
+multiplied by at most $\exp(nL\epsilon_b)$. The masks are still
+independent of the input. The negative log purity bound after
+division by $L$ loses at most $n\epsilon_b$, proving
+\eqref{sq:first} for pure inputs. For a mixed input use a fixed
+pure decomposition on the specified subspace and concavity of
+output entropy.
+
+For \eqref{sq:second} trace out the indicated $K_0$ systems at
+the input. They have undergone no operation at this stage.
+Decompose the remaining input into pure states on the same
+visible-label subspace. In each component Eve's purity equals
+that of $B^n F^n$. For every mismatch set $J'$ the matrix
+$X_{\mathbf u\mathbf v,J'}$ in Lemma~\ref{pr:purity} has squared
+Hilbert--Schmidt norm at most one by the two subunit marginals.
+Thus the cost per mismatch in that proof is $1/b$, without any
+pinching or spectral truncation. The grouping of the cross terms
+gives $R^n\Tr\sigma^2\le(1+1/b)^n$. Convexity of the squared
+Hilbert--Schmidt norm gives \eqref{sq:second}.
+\end{proof}
+
+\subsection{Coherent-information bound}
+Let $D_*=\E_a H(q_a)$ and $H_*=n(\log R+h-\epsilon_b)$.
+We claim
+\begin{equation}\label{sq:price}
+ \E S(\omega)\ \ge\
+ D_*+n\bigl(\log R+(1-\theta)h-\epsilon_b
+                 -\log(1+(7^r-1)M^{-\theta})\bigr).
+\end{equation}
+The average now includes the table choices. Repeat this fixed
+block and mode string independently $L$ times. Use the same
+notation $a,s,y$ for the repeated arrays and $q_a(y),\tau_{a,s,y}$
+for the corresponding products. Fix $\delta>0$. Omit terms of
+\eqref{sq:mixture} with $q_a(y)>e^{-L(D_*-\delta)}$. In the
+remaining terms use only the part of $\tau_{a,s,y}$ on eigenvalues
+at most $e^{-L(H_*-\delta)}$. Write $\tau'_{a,s,y}$ for these
+truncations, setting the omitted terms to zero. Then
+\[
+  0\le\tau'_{a,s,y}\le\tau_{a,s,y},\qquad
+  \E_{a,s}\sum_y q_a(y)\Tr\tau'_{a,s,y}\longrightarrow1.
+\]
+Indeed $-\log q_a(y)$ has single-block mean $D_*$, and a spectral
+sample of the negative log of the conditional Eve matrix has mean
+at least $H_*$ by \eqref{sq:first}. The two conclusions follow
+from the law of large numbers on independent blocks. No table
+choices enter the truncation.
+
+For $J\subseteq[nL]$ and $j=|J|$, abbreviate any of the truncated
+operators to $\tau'$. Two bounds give
+\begin{equation}\label{sq:trace}
+ \Tr\left[(\Tr_{K_{0,J}}\tau')^2\right]
+ \le \min\left\{M^j e^{-L(H_*-\delta)},\
+                        R^{-nL}(1+b^{-1})^{nL}\right\}.
+\end{equation}
+The spectral norm increases by at most the traced dimension and
+the trace remains at most one. For the other bound use
+\eqref{sq:second} on the repetitions and positive order after
+partial trace. For $0\le X\le Y$ we have
+$\Tr(Y^2-X^2)=\Tr((Y-X)(Y+X))\ge0$.
+
+Let $\omega'$ be the truncated sum. In its purity take the term
+with strings $y,z$ and write $J=\{i:y_i\ne z_i\}$. On the other
+positions the unitaries cancel by cyclicity of trace. On $J$ each
+relative unitary $T_{i,y_i}^\dagger T_{i,z_i}$ is independently
+uniform Weyl up to phase. Its average conjugation replaces that
+system by the tracial state and takes a partial trace. Omitting the
+probabilities, the expected term is exactly
+\[
+ M^{-j}\Tr\left[
+   (\Tr_{K_{0,J}}\tau'_{a,s,y})(\Tr_{K_{0,J}}\tau'_{a,s,z})
+           \right].
+\]
+By Cauchy--Schwarz and the geometric mean of the two bounds in
+\eqref{sq:trace} with weights $1-\theta,\theta$, this is at most
+\[
+ M^{-\theta j}
+ \exp\big[-nL(\log R+(1-\theta)h-\epsilon_b)+L(1-\theta)\delta\big],
+\]
+where $\log(1+b^{-1})\le\epsilon_b$. For each $y$ the sum of
+$M^{-\theta j}$ over $z$ is at most
+$(1+(7^r-1)M^{-\theta})^{nL}$. Bound the retained weights
+$q_a(z)$ by $e^{-L(D_*-\delta)}$ and sum the weights $q_a(y)$
+to at most one. Writing $D$ for the right side of \eqref{sq:price},
+we get
+\[
+                  \E\Tr[(\omega')^2]\le e^{-L(D-2\delta)}.
+\]
+The mean lost trace tends to zero and $0\le\omega'\le\omega$ for
+the repeated outputs. With probability tending to one the trace
+is at least $1/2$ and the purity is at most $e^{-L(D-3\delta)}$,
+by Markov's inequality. Normalize on this event and use any state
+otherwise. Mean trace-norm error tends to zero, and entropy
+continuity costs $o(L)$ for fixed $n,\delta$ and fixed system
+dimensions. On the good event the entropy is at least
+$L(D-3\delta)-\log4$. The actual unprojected entropy is additive
+on the independent repetitions. Division by $L$, followed by
+$L\to\infty$ and $\delta\downarrow0$, proves \eqref{sq:price}.
+
+After dephasing the visible labels, Bob's mean entropy conditional
+on the flags is at most $D_*+n\log(dR)$. Subtracting
+\eqref{sq:price} and using that dephasing did not lower this entropy
+gives
+\begin{equation}\label{sq:Q}
+ \frac1n\ic\ \le\ \log d-h+\epsilon_b+\theta h
+                       +\log(1+(7^r-1)M^{-\theta}).
+\end{equation}
+This holds for every nonzero mode string. To handle the physical
+selector, measure its mode and give the original label to both
+outputs, including the indicator of zero. Use mode one in place of
+zero. Bob can recover the prescribed channel by replacing the output
+on the flagged zeros and forgetting the labels. Thus
+\eqref{sq:Q} bounds the coherent information by data processing and
+averaging the conditional differences.
+
+\begin{proof}[Proof of Theorem~\ref{sq:small}]
+Choose $a_0$ in Theorem~\ref{ms:thin} so small that
+$a_0\log 7<\min(A_-,\gamma/8)$. Fix $r$ and choose $b$ as in the
+proof of Theorem~\ref{pr:rate}, increasing it so that
+$\epsilon_b<\gamma/4$. Next choose $0<\theta<1$ with
+$\theta\log d<\gamma/4$, and then $M$ a power of seven with
+$\log(1+(7^r-1)M^{-\theta})<\gamma/4$. All choices are uniform
+on the interval. The prefix in that proof can be taken so long
+that $(a_0+\lambda V)\log 7<\gamma/4$, by
+\eqref{gd:sectionvalue}. We still have the exact common rate.
+Since $0\le h\le\log d$, the right side of \eqref{sq:Q} is
+strictly less than $\gamma$. Apply \eqref{qu:coding} and use a
+constant rational channel for zero.
+\end{proof}

@@ -1,0 +1,428 @@
+\section{A signed permutation verifier}\label{sv:sec}
+
+A signed permutation of a finite nonempty set $\Omega$ is a matrix
+\[
+                  U e_x=\sigma(x)e_{\pi(x)}
+       \qquad (x\in\Omega)
+\]
+in the standard basis of $\C^\Omega$, where $\pi$ is a permutation
+and $\sigma$ takes values in $\{-1,1\}$.  In a word of such matrices
+follow the letters from right to left and multiply the signs on the
+path.  For $U^*=U^{-1}$ the sign at $x$ is $\sigma(\pi^{-1}(x))$.
+The empty word is the identity $I$.
+
+Consider an equation $R=0$ in which $R$ is a rational linear
+combination of words.  To test the column $R e_x$, group the paths
+from $x$ by their final points.  In each group sum the coefficients
+multiplied by the respective path signs.  The column vanishes exactly
+when every group sum is zero.  Thus a bound on the number and lengths
+of the words bounds the number of signs and point comparisons needed
+for one test.
+
+\begin{theorem}\label{sv:gap}
+Fix a computably enumerable language $W\subseteq\bits^*$.  There
+is a deterministic polynomial-time algorithm which on input
+$y\in\bits^n$ prints a list of signed permutation variables numbered
+$0,\ldots,m-1$, with $m\ge1$, and a list of equations $R=0$.
+Each $R$ is a sum of a bounded number of words of bounded length
+in the variables and their inverses, with coefficients in a fixed
+finite set of rationals.  Both list sizes and the printing time
+are bounded by a fixed polynomial in $n+1$.
+
+\begin{enumerate}
+\item If $y\in W$, there is a positive integer $d$ such that an
+exact assignment exists on any set of size $kd$, $k=1,2,\ldots$.
+\item If $y\notin W$, every assignment on every finite nonempty
+set $\Omega$ satisfies
+\begin{equation}\label{sv:columns}
+ \frac{|\{x\in\Omega:\ R e_x\ne0\text{ for some printed }R\}|}
+      {|\Omega|}\ \ge\ \frac{1}{p(n+1)}
+\end{equation}
+for a fixed polynomial $p$ with positive integer coefficients.
+\end{enumerate}
+The polynomial bounds may depend on the construction for $W$.
+They impose no bound on the size of an exact assignment.
+\end{theorem}
+
+We use the tracial equations of \cite[Theorem~3.1]{Fin}.  Their
+decision circuits evaluate arbitrary Boolean gates on all answer
+bits.  Even if the signs representing the inputs are signed
+permutations, the sign representing their conjunction need not be
+one.  For instance, for the two coordinate flips $S,T$ of $\F_2^2$
+the sign $I-(I-S)(I-T)/2$ has four nonzero entries per column.
+We will compute the coefficients of parity checks using only
+diagonal bits in the exact assignment.  Products of signed
+permutations then evaluate the parities on the full answers.
+For the gap we show how to fill in the original Boolean circuits
+with contractions at polynomial cost in the error.
+
+\subsection{The intermediate verifier}
+
+Recall the game in \cite[Lemma~2.1]{Fin} for the input $y$.  A
+uniform edge $tt'$ of a fixed graph on nine types and an independent
+uniform seed $z\in\F_2^r$ give the questions
+\[
+                        (t,s_t(z)),\qquad(t',s_{t'}(z)).
+\]
+The maps depend on $y$.  For each type the seed coordinates are
+partitioned in three levels, with empty levels allowed.  At level
+$j$ the earlier outputs specify a set $I_j$ of unused coordinates
+and a binary matrix $K_j$ giving the output $K_j z_{I_j}$ there.
+The seed length, the answer lengths and the time to compute the
+questions and the realized sets and matrices are polynomial in
+$n+1$.  A tracial strategy uses one projection-valued measurement
+per question in a common finite dimension.  The probability of
+outcomes with projections $P,Q$ on two questions is $\tr(PQ)$,
+where $\tr$ denotes normalized trace.  For $y\notin W$, every such
+strategy has seed-averaged rejection at least an inverse polynomial
+on some type edge.
+
+We need two more properties of the particular game used in the
+proof of that lemma.  It is the game denoted by $H_{i_0}$ in
+\cite[Sections~2.1--2.2]{Fin}, after the question and answer
+reductions of Bowen, Chapman and Vidick and before the repetition
+step.  The construction inside the fixed point still uses repetition.
+
+\anote{Controlled parity checks}
+Each answer consists of a readable part and a linear part.
+Given the questions and the two readable parts, a processor prints
+affine parity checks on the two full answers.  All the checks must
+pass.  This follows from the normal form in
+\cite[Definitions~2.24 and 2.41--2.48]{BCV}.  In particular the
+extra variable $J$ in a row has value one.  The length and constraint
+machines at this stage run in polynomial time in $n+1$ by
+\cite[Section~2]{Fin}, using \cite[Theorems~4.36 and 5.1]{BCV}.
+The lengths are decoded in unary.  The checks of the output format
+in the canonical decider can be performed given the lengths and
+the processor output.  Where a malformed output entails rejection,
+use the single inconsistent row $1=0$.  An empty constraint list
+imposes no condition.
+
+Choose common polynomial lengths separately for the two answer
+parts and pad each part to its own length.  This keeps the readable
+positions fixed even when the lengths depend on the question.
+The processor drops unused readable positions and inserts zero
+coefficients at all unused answer positions.  Pad the list of rows
+to a polynomial bound by tautologies.  On a loop use the same
+answer for both slots, with the constant coefficient counted once
+per row.  The resulting coefficient bits have Boolean circuits
+printable in polynomial time by unrolling the bounded computations
+on $y,z$ and the readable answers, including the question computation.
+
+This choice of padding is also used in the tracial list below.
+Appending zeros extends any strategy, and summing the projections
+over unused bits recovers a strategy for the original game with
+the same rejection probabilities.  Which bits to drop is determined
+by the individual question.  The hypotheses of
+\cite[Lemma~2.1]{Fin} thus hold with this layout.  The list
+construction and gap proof of \cite[Sections~3.2--3.4]{Fin} apply
+directly, using the decision circuit for these padded strings.
+
+\anote{A common signed basis}
+For $y\in W$ the intermediate game admits a perfect Z-aligned
+permutation strategy commuting along edges (ZPC) in the terminology
+of \cite[Definition~2.27]{BCV}.  In detail, the
+observable $I-2P$ of each answer bit, with $P$ its bit-one
+projection, is a signed permutation in one common basis.  Every
+readable observable is diagonal in that basis.  Observables of one
+question commute, and all observables of the two questions on each
+sampled edge commute with one another.  Padding uses $I$ for the
+extra observables.
+
+To see why the stronger property is available, use the fixed
+point in the proof of \cite[Lemma~2.1]{Fin}.  In the notation
+there, the three stages take
+\[
+                    V_{2^i}\longrightarrow U_i
+                       \longrightarrow H_i\longrightarrow V'_i .
+\]
+In the question reduction the edge commutation follows from the
+completeness proof of
+\cite[Theorem~4.36, p.~129]{BCV}, using Fact~4.48,
+Theorem~4.24(1) and Corollary~4.42 of that paper.  The answer
+reduction preserves ZPC by \cite[Theorem~5.1(1)]{BCV}.  Copying
+question measurements, giving empty answers at anchors and
+taking tensor products preserve the same properties in the
+repetition step.
+
+Starting at $2^{i_0}$, iterate $i\mapsto 2^i$ until the index
+exceeds the halting time of the semidecision on $y$.  There the
+always accepting game has a trivial perfect ZPC strategy.  Going
+backwards, at each index $i$ either $V_i$ already accepts always
+or $V_i=V'_i$ and the three stages give the desired strategy.
+This supplies one for $V_{2^{i_0}}$.  Use just the first two stages
+at $i_0$ to obtain it for $H_{i_0}$.
+
+\subsection{Printing the equations}
+
+Start from the list in \cite[Section~3.3]{Fin}, with prescribed
+input bits $y_1 I,\ldots,y_n I$.  Substitute these constants and
+remove the decision circuits, retaining their shared inputs.
+We describe the remaining equations and the replacements.  Every
+matrix variable printed is a signed permutation.  A bit $D$ is
+shorthand for
+\[
+                           D=(I-S_D)/2 .
+\]
+Use the equations $S_D^*=S_D$, $S_D^2=I$ and include
+$D^*=D$, $D^2=D$ after substitution.  Requiring these equations
+also in the bit notation will simplify the error comparison.
+They hold identically for the prescribed scalar bits with signs
+$(-1)^{y_i}I$.
+
+\anote{Seed, answers and gates}
+For $1\le i\le r$ print the Pauli variables $X_i,Z_i$ with
+self-adjointness and square $I$, and require
+\[
+ [X_i,X_j]=[Z_i,Z_j]=0,\qquad
+ X_i Z_j=(-1)^{\Id_{i=j}} Z_j X_i .
+\]
+Use $B_i=(I-Z_i)/2$ as seed bits.  For each type $t$ and each
+padded answer position $l$ print a sign $A_{t,l}$ for the bit
+$P_{t,l}=(I-A_{t,l})/2$.  Use the same variables on all edges
+incident to $t$.  Require commutation of the bits within each
+type and across each supported type edge.
+
+Represent a Boolean circuit by bits for its wires, with equations
+chosen from
+\[
+           D=0,\qquad D=I,\qquad D=E,\qquad
+           D=I-E,\qquad D=EF .
+\]
+Use fresh internal wires for each circuit.  Require every answer
+bit and wire to commute with every $Z_i$.  Within each circuit
+impose pairwise commutation of all its bits, including the seed
+inputs.  For an edge circuit include \emph{both entire answer
+families} in this commutation requirement, even positions never
+read by a gate.
+
+\anote{Preserving a question}
+Retain the translations of \cite[Section~3.2]{Fin}.  For a type
+$t$, level $j$ and index $l$, let $\gamma=(t,j,l)$ and let
+$w_\gamma(z)$ be the $l$th vector of a deterministic basis of
+$\ker K_j$ on the branch of $z$.  Extend the vectors by zero off
+$I_j$ and pad the list with zero vectors to length $r$.  Binary
+elimination in coordinate order gives polynomial-time circuits on
+the seed and the prescribed bits for all these vectors.  With
+$D_i$ the output bit for coordinate $i$ of one such vector, use
+fresh signed permutations $V_0,\ldots,V_r$ for this $\gamma$ and
+impose
+\begin{equation}\label{sv:translate}
+ \begin{aligned}
+ V_0&=I,\\
+ V_i&=(I-D_i+X_iD_i)V_{i-1} &&(1\le i\le r),\\
+ [V_r,P_{t,l'}]&=0 &&\text{for every answer position }l'.
+ \end{aligned}
+\end{equation}
+The product variables are separate from the bit wires.  They are
+not required to commute with the seed signs.
+
+\anote{Testing the answers}
+For each supported type edge print the circuit for the parity
+coefficients.  Write $b$ for the total number of positions in the
+two padded answers.  For one row write $C_0,C_1,\ldots,C_b$ for
+its output bits, with $C_0$ the constant term, and $A_1,\ldots,A_b$
+for the corresponding answer signs in order.  A sign may occur
+twice on a loop.  With fresh signed permutations $L_0,\ldots,L_b$
+for this row impose
+\begin{equation}\label{sv:parity}
+ \begin{aligned}
+ L_0&=I-2C_0,\\
+ L_i&=(I-C_i+A_iC_i)L_{i-1} \qquad(1\le i\le b),\\
+ L_b&=I .
+ \end{aligned}
+\end{equation}
+In the answer test only the computation of the coefficients calls
+for Boolean gates, and its answer inputs are all readable.
+
+Print each difference of the two sides after expanding all the bit
+expressions.  Include its adjoint, using inverse letters.  Each
+difference is from a fixed finite set of expressions up to variable
+indices.  For example, a commutator of two bits expands to at most
+eight terms.  Even the two product recurrences have degree at most
+three.  There are polynomially many wires, parity rows and
+translations, and printing all pairs for the commutation conditions
+still takes polynomial time.  Number the variables consecutively,
+adding an identity variable if necessary.  The running time bound
+holds on every input, including inputs outside $W$.
+
+\subsection{Exact signed assignments}
+
+Suppose $y\in W$.  Take the tensor product of the seed space and
+the strategy space, using the common signed basis for the latter.
+In the resulting basis indexed by
+$(z,x)$ let $X_i$ flip $z_i$ and let $Z_i$ multiply by $(-1)^{z_i}$.
+On the block indexed by $z$ let $A_{t,l}$ act by the observable for
+position $l$ at question $(t,s_t(z))$.  The direct sums are signed
+permutations.  All seed and readable inputs are diagonal, so the
+ordinary evaluation of every Boolean circuit gives diagonal bit
+projections and diagonal signs.
+
+For \eqref{sv:translate}, the factor at $i$ flips coordinate $i$
+if $(w_\gamma(z))_i=1$.  A selected coordinate lies in $I_j$.
+Flipping it leaves all earlier outputs unchanged because the sets
+are disjoint and each is chosen from still earlier outputs.
+Consequently $I_j,K_j$ and the whole vector $w_\gamma$ are
+unchanged.  Each elementary map is an involution, and their product
+sends $z$ to $z+w_\gamma(z)$.  The final seed gives the same
+level-$j$ output by the kernel condition and the same later outputs
+because the later coordinates are unchanged.  Thus all partial
+products are permutations and the full one preserves $s_t$.
+The answer observables of type $t$ are constant on its fibres,
+as required by the last line of \eqref{sv:translate}.
+
+For \eqref{sv:parity}, each diagonal $C_i$ commutes with $A_i$
+by commutation of the edge observables.  Hence $A_i$ preserves
+the set of basis points selected by $C_i$.  The factor
+$I-C_i+A_iC_i$ acts there by $A_i$ and elsewhere by the identity.
+It is a signed permutation, as is $I-2C_0$.  Take the true products
+for $L_i$.  In a simultaneous eigenbasis for the answers on a fixed
+seed block, the last product has eigenvalue
+\[
+                     (-1)^{c_0+\sum_{i=1}^b c_i a_i}
+\]
+on an answer string with bits $a_i$ and selected coefficients $c_i$.
+Every occurring joint answer has positive tracial probability,
+since its joint spectral projection is nonzero.  Each edge and seed
+has positive sampling probability, so perfection forces the displayed
+sign to be $+1$ everywhere.  This proves $L_b=I$ on the whole
+space.  Taking disjoint copies of the basis gives all the stated
+multiples.
+
+\subsection{Comparison with the tracial list}
+
+Write $\norm{D}_\tau^2=\tr(D^*D)$ and let $\norm{D}$ be the
+operator norm.  Fix a polynomial $M=M(n+1)\ge2$ bounding the
+combined sizes of both lists, including the circuits, bit counts
+and row lengths.  All constants are independent of $y$ and
+$|\Omega|$.
+
+\begin{lemma}\label{sv:extension}
+If the largest normalized residual norm of a signed permutation
+assignment is $\delta$, the tracial list of
+\cite[Theorem~3.1]{Fin} with the padding above and the prescribed
+input $y$ has a contraction assignment in the same dimension
+with every normalized residual norm at most
+$C M^{7/2}\delta$.
+\end{lemma}
+
+\begin{proof}
+Use the original $X_i,Z_i$, the bits $B_i,P_{t,l}$ and the
+translation circuits and products of the signed assignment.
+These are contractions, since even for a general unitary $S$
+we have $\norm{(I-S)/2}\le1$.  All their required equations
+outside the decision circuits are included after substitution,
+or hold identically.  In particular the old seed wires are assigned
+exactly $(I-Z_i)/2$.  We must fill in the internal wires of each
+original decision circuit, with output required to be $I$.
+
+\anote{Repair on one edge}
+Fix an edge and take the tuple of seed bits, all its answer bits
+and all wires of its coefficient circuit, using a single copy of
+each shared input.  Scalar bits of $y$ can be left out of the tuple
+and held fixed.  The self-adjointness, projection and pairwise
+commutation residuals for this tuple have normalized norms at most
+$\delta$.  By \cite[Lemma~3.3]{Fin} there are commuting projections
+$\widehat D$ on the same space with
+\begin{equation}\label{sv:repair}
+             \norm{D-\widehat D}_\tau\le\eta,
+             \qquad \eta=C_1 M^2\delta
+\end{equation}
+for each bit in the tuple.  This repair is temporary and can depend
+on the edge.  No repair of a product variable is needed.
+
+After substitution of the repaired bits, each residual of a Boolean
+gate has norm at most $\delta+3\eta$ by
+$\norm{ADB}_\tau\le\norm{A}\norm{D}_\tau\norm{B}$.  In a common
+eigenbasis each such gate residual has entries $0,1,-1$ on the
+diagonal.  For a uniformly chosen basis vector the probability of
+any gate failure is therefore at most
+\begin{equation}\label{sv:gates}
+                    M(\delta+3\eta)^2=O(M^5\delta^2).
+\end{equation}
+Away from these failures the coefficient bits are correct for the
+seed and the readable answers in this basis.  This statement needs
+no uniformity of the distribution of the repaired seed bits.
+
+\anote{Parity errors}
+For one row let $\widehat A_i$ denote the repaired answer signs.
+Then $\norm{A_i-\widehat A_i}_\tau\le2\eta$.  Write the original
+and repaired factors as
+\[
+ U_i=I-C_i+A_iC_i,\qquad
+ \widehat U_i=I-\widehat C_i+\widehat A_i\widehat C_i .
+\]
+Then $\norm{U_i-\widehat U_i}_\tau\le4\eta$ by expanding
+$(A_i-I)(C_i-\widehat C_i)+(A_i-\widehat A_i)\widehat C_i$.
+Commutation makes $\widehat U_i$ a unitary.  Define
+$\widehat L_0=I-2\widehat C_0$ and
+$\widehat L_i=\widehat U_i\widehat L_{i-1}$.
+The identity
+\[
+\begin{aligned}
+ L_i-\widehat L_i
+   ={}&(L_i-U_i L_{i-1})+(U_i-\widehat U_i)L_{i-1}\\
+      &+\widehat U_i(L_{i-1}-\widehat L_{i-1})
+\end{aligned}
+\]
+puts the repaired unitary on the previous error.  Since the original
+$L_{i-1}$ is unitary too, each step adds at most $\delta+4\eta$
+to the norm bound.  Using the initial and terminal equations of
+\eqref{sv:parity} gives
+\[
+ \norm{\widehat L_b-I}_\tau
+     \le (\delta+2\eta)+b(\delta+4\eta)+\delta
+     = O(M^3\delta).
+\]
+In the same common eigenbasis, a failed parity with the repaired
+coefficients has sign $-1$.  Its probability is exactly
+$\norm{\widehat L_b-I}_\tau^2/4$.  Summing over at most $M$
+rows and adding \eqref{sv:gates}, we find that the true decision
+on the repaired input bits rejects with probability at most
+$C_2 M^7\delta^2$.
+
+\anote{Filling the original gates}
+Evaluate every internal wire of the original full decision circuit
+on the repaired seed and answer bits, with $y$ fixed.  These
+internal wires are commuting projections.  The output differs
+from $I$ in normalized norm at most $\sqrt{C_2}M^{7/2}\delta$,
+by the rejection estimate.  Use a final copy gate if needed so
+the output has its own wire.
+
+Keep these internal wires and use the original shared inputs in
+the tracial list.  By \eqref{sv:repair} each gate or commutation
+equation changes by $O(\eta)$, since it has boundedly many factors
+and all are contractions.  For any added wire $D'$ the required
+commutation with $Z_i$ follows to the same accuracy from
+\[
+ \norm{[Z_i,D']}_\tau
+     =2\norm{[B_i-\widehat B_i,D']}_\tau\le4\eta .
+\]
+The internal wires for different edges are separate.  Thus the
+assignments just given work simultaneously and preserve every
+shared variable.  An adjoint residual has the same normalized
+norm as the original one.  These bounds prove the lemma.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{sv:gap}]
+For $y\notin W$ let $1/q(n+1)$ be the lower bound on the maximum
+normalized residual norm from \cite[Theorem~3.1]{Fin}.
+Lemma~\ref{sv:extension} gives
+\[
+                   1/q(n+1)\le C M^{7/2}\delta .
+\]
+Let $\theta$ be the fraction on the left of \eqref{sv:columns}.
+The sum of absolute coefficients in any printed $R$ is bounded by
+a fixed $C_3$.  Each word sends a basis vector to a signed basis
+vector, so
+\[
+         \norm{R}_\tau^2
+           =\frac1{|\Omega|}\sum_{x\in\Omega}\norm{R e_x}^2
+           \le C_3^2\theta .
+\]
+Choose $p$ with positive integer coefficients large enough that
+$p(n+1)\ge C^2 C_3^2 M(n+1)^7 q(n+1)^2$ for every $n$.
+Taking the maximum gives \eqref{sv:columns}.  This argument
+bounds the union of the failing columns without any lower bound
+on a nonzero entry.
+\end{proof}

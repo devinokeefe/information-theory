@@ -1,0 +1,223 @@
+\section{Rare column masks}\label{rr:section}
+
+We keep all the thin row masks and retain a column plane only with
+probability $\pi=k^{-3}$. For a reference vector the expected deficit
+then drops by a factor of $\pi$. To compare an arbitrary input with
+the references, we first bound how much of its deficit can survive
+on the row side alone.
+
+\subsection{Contraction on the row side}
+
+Use $n$ slots on $A$, with the forms and thin row law of the preceding
+section. Write $L_s^A$ for the direct sum of their retained spaces
+$U_i\otimes\F_q^4$ at realization $s$. We use $f$ in base seven
+as in~\eqref{tn:mask}.
+
+\begin{lemma}\label{rr:row}
+For all sufficiently large $a$ and every density matrix $\rho_A$ on
+these slots,
+\begin{equation}\label{rr:contract}
+ \E_s f_{\rho_A}(L_s^A)
+ \le 2\cdot 7^{-5k}\bigl(N-S_7(\rho_A)\bigr),
+ \qquad N=mn.
+\end{equation}
+The state may entangle the slots arbitrarily. There is no additional
+system in either entropy.
+\end{lemma}
+
+\begin{proof}
+Put $d_A=7^N$, $\trn=\Tr/d_A$ and
+$\norm{X}_v=(\trn|X|^v)^{1/v}$. We write
+$\mc X=(\mn_{L_s^A}(X))_s$ and give this direct sum the trace
+$\trn_{\out}Y=\E_s\trn Y_s$. We will prove
+\begin{equation}\label{rr:norm}
+       \norm{\mc X}_2\le\norm{X}_{1+\eta},
+       \qquad \eta=7^{-5k}.
+\end{equation}
+Both the small exponent increment and its independence of $n$
+will be important.
+
+\anote{Weyl coefficients on a fixed set of slots}
+Let $E_i$ replace slot $i$ by its normalized trace times identity.
+These projections commute. For $I\subseteq[n]$ put
+\[
+ X_I=\Bigl(\prod_{i\in I}(\id-E_i)\Bigr)
+                 \Bigl(\prod_{i\notin I}E_i\Bigr)X .
+\]
+The Weyl expansion of $X_I$ uses only words with nonzero labels
+precisely at the sites of $I$. Thus $X=\sum_I X_I$, and the
+$\mc X_I$ are orthogonal in $L_2$, since each mask keeps or kills
+each Weyl coefficient. We claim
+\begin{equation}\label{rr:support}
+       \norm{\mc X_I}_2^2\le\eta^{|I|}\norm{X_I}_1^2 .
+\end{equation}
+For $I=\varnothing$ this is equality.
+
+For nonempty $I$ we group the labels by their row spans as
+in~\cite[Section~20.1]{One}. At $i\in I$ a label is an $a$ by $4$
+matrix over $\F_q$ of rank $j_i\in\{1,2,3,4\}$. Its column image
+must lie in $U_i$ for it to survive. Without conditioning, the
+probability that the random $t$-space contains this image is
+\[
+      \prod_{l=0}^{j_i-1}\frac{q^t-q^l}{q^a-q^l}
+                    \le q^{-(a-t)j_i}.
+\]
+The probability of meeting $Z$ nontrivially is at most
+$q^{2+t-a}$ by a union bound over nonzero vectors in $Z$.
+Conditioning on disjointness therefore costs a factor at most two
+for large $a$. Since $a-t=a/2+12$, independence gives the bound
+$\prod_{i\in I}2q^{-(a/2+12)j_i}$ on survival of the whole word.
+
+Fix the row spans $V_i\le\F_q^4$. All these words belong to the
+direct sum $W$ of the column spaces $\F_q^a\otimes V_i$ over
+$i\in I$, with zero labels elsewhere. Its prime-field dimension is
+$\sum_{i\in I}akj_i$. Its radical has dimension at most $|I|g(a)$
+by~\eqref{tn:forms} and~\cite[Proposition~19.2(a)]{One}. By
+Parseval and the purity bound of~\cite[Lemma~2.1]{One}, for $Y\ge0$
+\[
+ \sum_{z\in W}\abs{\trn W_z^\dagger Y}^2
+   =\norm{\mn_W(Y)}_2^2
+   \le 7^{(\dim W+\dim(\rad W))/2}\norm{Y}_1^2 .
+\]
+Indeed apply the purity bound to $Y/\Tr Y$ when $Y\ne0$.
+For arbitrary $Y$, split its Hermitian real and imaginary parts
+into positive and negative parts. The sum of the four trace norms
+is at most $2\norm Y_1$ by the triangle inequality. Applying the
+triangle inequality to the coefficient vectors gives the displayed
+upper bound with a factor four.
+
+For $Y=X_I$, restricting the sum to the prescribed exact row spans
+and multiplying by the survival bound gives a contribution to
+$\norm{\mc X_I}_2^2$ of at most
+\[
+  4\norm{X_I}_1^2\prod_{i\in I}
+                  \bigl(2\cdot 7^{g(a)/2-12kj_i}\bigr).
+\]
+Here $q^{-aj_i/2}$ cancels the dimension factor $7^{akj_i/2}$.
+There are at most $6q^4$ row spans at one site. Indeed the count
+in dimension $j$ is at most
+$q^{j(4-j)}/\prod_{l=1}^j(1-q^{-l})$, and the denominator is at
+least $1-\sum_{l\ge1}q^{-l}\ge5/6$. Summing over the spans and
+using $|I|\ge1$ gives
+\[
+ \norm{\mc X_I}_2^2
+ \le 4\bigl(12\cdot 7^{g(a)/2-8k}\bigr)^{|I|}\norm{X_I}_1^2
+ \le \eta^{|I|}\norm{X_I}_1^2 ,
+\]
+since $g(a)=o(k)$ implies $48\cdot7^{g(a)/2-8k}\le\eta$ for
+large $a$. This proves~\eqref{rr:support}.
+
+\anote{Combining the supports}
+Set $v=1+\eta$. Each $E_i$ is a trace-preserving conditional
+expectation onto a unital matrix subalgebra. In the finite tracial
+setting the modular invariance assumption is automatic, so the
+martingale convexity inequality of Ricard and Xu~\cite[Theorem~1, Eq.~(1)]{RX}
+gives, for $1<v\le2$,
+\[
+     \norm Y_v^2\ge \norm{E_iY}_v^2+(v-1)\norm{Y-E_iY}_v^2 .
+\]
+Ricard and Xu~\cite[Corollary~4]{RX} give the iteration over all
+choices of $E_i$ and $\id-E_i$. Choosing $\id-E_i$ precisely on
+$I$ gives $X_I$ with weight $(v-1)^{|I|}$ in the sum of squared
+norms. Using orthogonality,~\eqref{rr:support}, monotonicity of
+normalized norms and then their corollary gives
+\[
+ \norm{\mc X}_2^2
+  =\sum_I\norm{\mc X_I}_2^2
+  \le\sum_I \eta^{|I|}\norm{X_I}_1^2
+  \le\sum_I (v-1)^{|I|}\norm{X_I}_v^2
+  \le\norm X_v^2 .
+\]
+
+\anote{From norms to entropy}
+Take $X=d_A\rho_A$ and $Y=\mc X$. For positive matrices of
+normalized trace one put
+\[
+ \operatorname{Ent}(X)=\trn(X\log_7 X),\qquad
+ \operatorname{Ent}_{\out}(Y)=\trn_{\out}(Y\log_7 Y).
+\]
+These quantities are the input deficit and the mean conditional
+output deficit, respectively. To compare them directly, diagonalize
+$X$ and each $Y_s$, with eigenvalues $x_i,y_{sj}$ and rank-one
+eigenprojections $P_i,Q_{sj}$. Set
+\[
+  B_s(j,i)=\Tr\bigl(Q_{sj}\mn_{L_s^A}(P_i)\bigr).
+\]
+Each $B_s$ is doubly stochastic by unitality and trace preservation,
+and $y_{sj}=\sum_i B_s(j,i)x_i$. With $w_s$ the probability of mask
+$s$, the numbers $w_s B_s(j,i)x_i/d_A$ form a joint law on $(s,j,i)$.
+Its marginals on $i$ and $(s,j)$ are $x_i/d_A$ and $w_s y_{sj}/d_A$.
+In particular both $x_i$ and $y_{sj}$ are positive almost surely.
+Apply Jensen's inequality to the logarithm of
+$y_{sj}^{1/2} x_i^{1/v-1}$ to obtain
+\begin{align*}
+ \tfrac12\operatorname{Ent}_{\out}(Y)
+       -(1-1/v)\operatorname{Ent}(X)
+ &\le \log_7\trn_{\out}\bigl(Y^{1/2}\mc(X^{1/v})\bigr)\\
+ &\le \log_7\bigl(\norm{Y^{1/2}}_2
+                              \norm{X^{1/v}}_v\bigr)=0 .
+\end{align*}
+The first line expands the expectation in the chosen eigenbases.
+The second uses Cauchy--Schwarz and~\eqref{rr:norm}. The two norms
+are one because $\trn_{\out}Y=\trn X=1$. This proves
+\eqref{rr:contract} with the factor $2\eta/(1+\eta)\le2\eta$.
+\end{proof}
+
+The restriction to the row side matters. A Bell vector on one
+slot and an untouched copy with the opposite form has input
+deficit $2m$. With the thin
+row mask on the first slot its joint output deficit is $4kt$ by
+the graph intersection formula~\cite[Eq.~(2.2)]{One}. The ratio
+$t/a$ tends to $1/2$.
+
+\subsection{Independent retention of the column planes}
+
+For the $n$ pairs sample all masks as in thin calibration. At each
+$B$ slot independently keep the sampled column plane with probability
+$x\in[0,1]$ and otherwise retain the zero subspace. The coins are
+independent of the sampled spaces. Write $F_x(\psi)$ for the mean
+deficit in this experiment.
+
+\begin{proposition}\label{rr:rare}
+Let $\pi=k^{-3}$. For every sufficiently large $a$ and every unit input $\psi$, put
+$b=2ktn-F_1(\psi)$, the excess in thin calibration. Then
+\begin{equation}\label{rr:pay}
+            F_\pi(\psi)\le 2kt\pi n-\frac{\pi}{2}b .
+\end{equation}
+Every reference vector has mean deficit $2kt\pi n$.
+\end{proposition}
+
+\begin{proof}
+Fix all the sampled spaces before tossing the coins. Let $L(T)$ be
+the retained space when precisely the $B$ sites in $T\subseteq[n]$
+keep their planes. All $A$ spaces are unchanged. The sum and
+intersection of two such spaces correspond to union and intersection
+of the index sets, since the $B$ sites are disjoint. Consequently
+$G(T)=f_\psi(L(T))$ is supermodular by~\cite[Lemma~2.1]{One}.
+Add the sites of $T$ in increasing order. The gain at $i\in T$
+is at most the gain from adding $i$ after all of $[i-1]$, so
+\[
+ G(T)\le G(\varnothing)+\sum_{i\in T}\bigl(G([i])-G([i-1])\bigr),
+ \qquad [0]=\varnothing .
+\]
+Averaging over the coins and then the spaces gives
+$F_\pi(\psi)\le (1-\pi)F_0(\psi)+\pi F_1(\psi)$.
+
+When $T=\varnothing$, the output is the masked marginal on $A$
+tensored with the tracial state on $B$. Lemma~\ref{rr:row} thus
+applies to $\rho_A=\Tr_B\proj{\psi}$, and Theorem~\ref{tn:cost}
+gives $N-S_7(\rho_A)\le k^{215}b$ and $b\ge0$. Hence
+\[
+ F_\pi(\psi)
+ \le 2kt\pi n-\bigl(\pi-2\cdot7^{-5k}k^{215}\bigr)b .
+\]
+The subtracted coefficient is at least $\pi/2$ for large $a$.
+
+Finally a signed Bell graph meets the retained labels on its two
+endpoints in a copy of $U\otimes V$ if the destination plane $V$
+is kept, and only in zero otherwise. The corresponding deficits
+are $2kt$ and zero by~\cite[Eq.~(2.2)]{One}. Each edge has a single
+destination coin, so summing the means gives $2kt\pi n$ for every
+matching.
+\end{proof}
+

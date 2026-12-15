@@ -1,0 +1,521 @@
+\section{Splitting the labels of a Weyl twirl}\label{du:section}
+
+We now use a mask as the space of displacements to average over.
+The quantum control in the next section will act on one summand
+of that space. We need both an entropy estimate on arbitrary
+inputs and an exact answer on reference vectors when the controlled
+summand is available at only some positions.
+
+For a subspace $L$ of the prime-field label space, write
+$\mn_L$ for the conditional expectation retaining the Weyls in $L$
+and put
+\begin{equation}\label{du:twirl}
+ T_L(\rho)=\frac1{|L|}\sum_{z\in L}W_z\rho W_z^\dagger
+          =\mn_{L^\perp}(\rho),\qquad
+ F_\rho(L)=\log d_{\rm tot}-S(\mn_L(\rho)).
+\end{equation}
+Here $d_{\rm tot}$ is the Hilbert dimension, possibly for a whole block.
+We use the deficit $f_\rho$ of \eqref{tn:mask} in nats by setting
+$F_\rho(L)=f_\rho(L)\log 7$. The orthogonal complement is for the
+alternating form, as in \cite[(2.1)]{One}. For a signed Bell
+reference $\Phi$ with stabilizer direction $\calL$ we have
+$F_\Phi(L)=\log|\calL\cap L|$ by \cite[(2.2)]{One}.
+
+\begin{lemma}\label{du:identity}
+For every pure input $\psi$,
+\[
+                    S(T_L(\psi))=\log |L|-F_\psi(L).
+\]
+\end{lemma}
+\begin{proof}
+For an arbitrary input $\rho$, the complementary state of the
+uniform twirl has entries
+$\sigma_{x,y}=|L|^{-1}\Tr(W_x\rho W_y^\dagger)$ for $x,y\in L$.
+Use the algebra spanned by $W_x$ for $x\in L$, with inner product
+$d_{\rm tot}^{-1}\Tr(A^\dagger B)$. In its orthonormal Weyl basis right
+multiplication by $X=d_{\rm tot}\mn_L(\rho)$ has entry in row $y$, column
+$x$ equal to
+\[
+ d_{\rm tot}^{-1}\Tr(W_y^\dagger W_x X)=\Tr(W_x\rho W_y^\dagger),
+\]
+since $W_y^\dagger W_x$ belongs to the algebra. Thus this
+multiplication operator has matrix $|L|\sigma^{\mathsf T}$.
+Right multiplication by any element $Y$ has normalized matrix
+trace $d_{\rm tot}^{-1}\Tr Y$, as seen on the diagonal. Powers of right
+multiplication by $X$ act by the corresponding powers of $X$.
+Finite spectral calculus with $0\log0=0$ therefore gives
+\[
+ \log |L|-S(\sigma)
+   =|L|^{-1}\Tr\big((|L|\sigma)\log(|L|\sigma)\big)
+   =d_{\rm tot}^{-1}\Tr(X\log X)=F_\rho(L).
+\]
+For a pure input the two marginals of the isometric image have
+equal entropy. This proves the claim, including degenerate $L$.
+\end{proof}
+
+Fix the list of local queries and the affine parameter box as in
+Theorem~\ref{sc:G}, or any fixed score treated by the mask
+construction of Section~\ref{ms:section}. At a common parameter
+$\nu$ denote the supremum of the mean score over finite actions
+by $V=V(\nu)$. We keep the identity representative convention
+that makes the formal constant coefficient independent of $\nu$.
+Use $D$ arms per position and, for sufficiently large even $a$,
+\[
+ k=a^4,\qquad m=2ak,\qquad q=7^k,\qquad t=a/2-12,\qquad
+ \pi=k^{-3},\qquad d=7^{2mD}.
+\]
+Here $t$ denotes the row dimension and $d$ the data dimension per
+position.
+
+\begin{theorem}\label{du:dual}
+There is a fixed finite flag set with split label spaces
+$L_s=L_s^0\oplus L_s^1$ and flag probabilities rational affine
+in $\nu$, satisfying $\Pr_s(L_s^0\ne0)<1/2$. There are positive
+rational constants $a_0,\lambda,\alpha$ independent of $\nu$.
+Set
+\begin{equation}\label{du:offset}
+ r_0=\E_s\log|L_s^0|,\qquad r=\E_s\log|L_s|,\qquad
+ h=r-(a_0+\lambda V)\log 7 .
+\end{equation}
+Both $r_0/\log 7$ and $r/\log 7$ are rational and independent
+of $\nu$. For $n_0$ positions, draw the flags independently and
+put $L=\bigoplus_{x=1}^{n_0} L_{s_x}$. For every string of nonzero
+modes and every block input $\rho$,
+\begin{equation}\label{du:charge}
+                  \E_s S(T_L(\rho))\ \ge\ n_0 h+\alpha S(\rho).
+\end{equation}
+In a constant nonzero mode, signed Bell references have infimum
+$h$ of expected output entropy per position over all lengths.
+The split has the intersection property of Lemma~\ref{du:split}
+below. All labels, spaces and dimensions can be fixed before
+choosing the geometric prefix.
+\end{theorem}
+
+\subsection{The two summands}
+We use the arms, signs and ordinary offers of
+Sections~\ref{ms:names} and~\ref{ms:offers}, following
+\cite[Sections~11.1--11.2]{One}. The two full-retention
+probabilities are zero. Independently in each arm $v$ and position
+draw $U_v$ uniformly among the $t$-spaces of $\F_q^a$ disjoint
+from $Z=\langle z,z'\rangle$, and a uniform latent column plane
+$V_v\le\F_q^4$. Use independent keep bits $R_v,C_v$ with
+probabilities $1-f,\pi$ respectively, where $0<f\le1/2$. All
+ordinary activation probabilities will be $u\in(0,1/2)$, fixed
+below. The row dropout affects only the ordinary row subspace.
+
+For the fixed column vector $e\ne0$ the eligibility test for
+enlargement and bridge offers uses $H_v^0=[e\in V_v]$ even if
+$C_v=0$. Let $E_v$ denote an active enlargement and $J'_i$ an
+active bridge for the first arm $i$ of a triangle $(i,j,l)$.
+Writing $U'_v=R_vU_v$ and $V'_v=C_vV_v+\langle E_v e\rangle$,
+we have
+\[
+ \dim_q V'_v=2C_v+E_v,\qquad
+ H_v=[e\in V'_v]=C_vH_v^0+E_v,\qquad J'_iH_i=0.
+\]
+Indeed the two offers at a first column are mutually exclusive
+and both require the latent plane to miss $e$.
+
+At each position use the following subspaces, writing tensor
+products over $\F_q$.
+\begin{itemize}
+\item $L_s^0$ contains the ordinary columns
+$\F_q^a\otimes V'_v$ at $B_v$ and, for each active bridge,
+the line
+$(b z\otimes e,b z'\otimes e)_{B_i,A_j}$, $b\in\F_q$.
+\item $L_s^1$ contains the ordinary rows
+$U'_v\otimes\F_q^4$ at $A_v$ and, for the active probe if
+present, the line $(g z\otimes e)_{A_v,\,v\in I}$, $g\in\F_q$.
+\end{itemize}
+Each space is exactly the sum indicated. A probe set $I$ consists
+of the ends of a link, the pair $i,l$ of a triangle, or a nonempty
+set of representatives. In particular at most one first arm can
+occur, and its successor $j$ is then absent. The bridge itself
+lies at a single position.
+
+The sum is direct. In a dependence, each active bridge has an
+entry on its own first column outside the ordinary column, so its
+coefficient vanishes. The classes of $z,z'$ remain independent
+modulo $U'_v$, even when the row is dropped. Thus the probe
+coefficient vanishes as well. With $Q_s$ the indicator of any
+active probe, the dimensions are
+\begin{equation}\label{du:dimensions}
+ \dim_q L_s^0=a\sum_v(2C_v+E_v)+\sum_i J'_i,\qquad
+ \dim_q L_s^1=4t\sum_v R_v+Q_s .
+\end{equation}
+The sum over $i$ is over first arms. In particular, by a union
+bound for one position,
+\begin{equation}\label{du:probability}
+ \Pr_s(L_s^0\ne0)\le D\pi+(D+|\calT|)u ,
+\end{equation}
+where $\calT$ is the triangle list.
+
+\subsection{Projecting a reference intersection}
+Use the sign coordinates of \cite[Section~13.3]{One}.
+For each mode $\kappa_x\in\Fseven^\times$ write
+$\kappa_x=\epsilon_x c_x^2$, $\epsilon_x=\pm1$. Multiplication
+of every label at $x$ by $c_x$ identifies the mode Weyl law with
+the law for species $\epsilon_x$, since it preserves the phase
+exponent and the adjoint. The resulting isomorphism of matrix
+algebras is implemented by a unitary. The same scalar on every
+slot preserves each summand, including the two entries of a
+bridge and all entries of a probe. Thus the change of coordinates
+works for the split, with no change in entropy.
+
+Fix a realization throughout a block. Put
+$L^b=\bigoplus_x L_{s_x}^b$ for $b=0,1$ and let
+$\operatorname{pr}_1$ project $L$ onto $L^1$ along $L^0$.
+A reference graph $\calL$ has equations
+$B_v(P_v x)=\gamma_{v,x}A_v(x)$, with a species-preserving
+permutation $P_v$ for each arm. In sign coordinates
+$\gamma_{v,x}=\eta_{v,x}=\pm1$ is the Bell sign. In the original
+coordinates it is $\eta_{v,x}c_x/c_{P_vx}$. The calculation
+requires only that these scalars be nonzero.
+
+\begin{lemma}\label{du:split}
+For every such graph,
+\[
+ \calL\cap L^0=0,\qquad
+ \operatorname{pr}_1(\calL\cap L)=\bigoplus_x H_x,
+ \qquad H_x\le L_{s_x}^1 .
+\]
+The source subspace $H_x$ can depend on flags at other positions.
+For any $T\subseteq\{1,\ldots,n_0\}$ put
+$L(T)=L^0\oplus\bigoplus_{x\in T}L_{s_x}^1$. Then
+\begin{equation}\label{du:intersection}
+        \log|\calL\cap L(T)|=\sum_{x\in T}\log |H_x|.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A vector in $\calL\cap L^0$ vanishes on the $A$ slots of every
+first arm, since none is a successor. It must vanish on their
+$B$ slots too. As $J'_iH_i=0$, an active bridge on $B_i$
+cannot be canceled by an ordinary column. All bridge coefficients
+vanish, leaving all $A$ entries zero and hence all $B$ entries
+zero.
+
+Consider arm $v$ with source $x$, destination $y=P_vx$ and
+scalar $\gamma=\gamma_{v,x}$. With only ordinary terms present
+its solution space at the source is
+$U'_v(x)\otimes V'_v(y)$, with the signed copy at the
+destination. Indeed this is the intersection of the ordinary
+row and column. Given extra entries $a_1,b_1$ on this edge,
+ordinary corrections exist exactly when $b_1-\gamma a_1$
+vanishes in
+\[
+ (\F_q^a/U'_v(x))\otimes(\F_q^4/V'_v(y)).
+\]
+Extending bases of the two subspaces shows that the kernel is
+the sum of the ordinary row and column. Ordinary corrections
+on distinct edges are independent.
+
+If $v$ is not a first arm, the extra entries are $b_1=0$ and
+$a_1=(g z+b z')\otimes e$, with absent coefficients set to
+zero. The probe coefficient $g$ and the incident bridge
+coefficient $b$ must both vanish if $H_v(y)=0$, by independence
+of the two row classes. If $H_v(y)=1$ either term can be matched
+directly in the ordinary column. This includes a successor with
+a probe of its own.
+
+On a first arm $i$ there is no entering $z'$ term. If a bridge
+is active at $y=P_i x$, then $H_i(y)=0$ and the quotient equation
+forces $b=\gamma_{i,x}g$. This is zero if no probe uses $i$ at
+$x$. The successor edge on $j$ with source $y$ admits a nonzero
+$b$ precisely if $H_j(P_j y)=1$. Without the bridge a nonzero
+$g$ requires $H_i(y)=1$. Thus put
+\[
+ K_{v,x}=
+ \begin{cases}
+ H_i(P_i x)+J'_i(P_i x)H_j(P_jP_i x)&
+               v=i\text{ first in }(i,j,l),\\
+ H_v(P_v x)&\text{otherwise}.
+ \end{cases}
+\]
+The alternatives in the first line are disjoint. Every bridge
+is determined by its unique first source. An active probe on
+$I$ at $x$ has a free coefficient exactly when
+$\prod_{v\in I}K_{v,x}=1$.
+
+For an explicit lift of a free probe, take its own line at $x$.
+For a direct match add $\gamma_{v,x}g z\otimes e$ at $B_v(P_vx)$.
+For a bridge match add the bridge at $y=P_i x$ with coefficient
+$\gamma_{i,x}g$ and the ordinary column entry
+$\gamma_{j,y}\gamma_{i,x}g z'\otimes e$ at $B_j(P_j y)$.
+No ordinary row correction is needed. These lifts work even for
+coincident positions, since a probe on the successor only uses
+the independent $z$ direction. Subtract all the lifts from any
+solution. Only ordinary solutions remain.
+
+In projection along $L^0$ the whole bridge disappears, including
+its entry on the successor row. Thus the projected source space
+$H_x$ is the direct sum of $U'_v(x)\otimes V'_v(P_vx)$ over
+arms and the free probe line at $x$ if present. In particular
+\begin{equation}\label{du:localrank}
+ \dim_q H_x=\sum_v t R_v(x)\big(2C_v(P_v x)+E_v(P_v x)\big)
+     +\sum_{I\ {\rm active\ at}\ x}\ \prod_{v\in I} K_{v,x}.
+\end{equation}
+Here $H_x$ denotes a subspace, while $H_v(y)$ is a bit.
+The projection is injective on the intersection by the first
+assertion. Restricting its image to positions in $T$ is exactly
+the constraint of belonging to $L(T)$, proving
+\eqref{du:intersection}.
+\end{proof}
+
+\subsection{Mean rank and constant offsets}
+We give the constants to track all dependence on $\nu$.
+With the sign coefficient $\tau$ of the offer law, set
+\[
+ h_e=\frac{q^2-1}{q^4-1},\quad d_0=(1-h_e)u/4,\quad
+ H_*=\pi h_e+d_0,\quad \epsilon_*=(1-h_e)u\tau .
+\]
+The conditional means given the sign array are
+$H_*+\epsilon_*\sigma_v$ for $H_v$ and $d_0$ for $J'_i$.
+Here $\sigma_v$ is the sum of signs at the arm, and $h_e$ is
+the probability that the latent plane contains $e$. The ordinary
+mean contribution per arm in prime-field dimensions is
+$kt(1-f)(2\pi+d_0)$. The extra term in \eqref{du:localrank}
+is independent of row dropouts. In particular the probe
+expectations in \eqref{ms:linkgain}--\eqref{ms:mongain} at
+$f_+=0$ are unchanged.
+
+More explicitly, write $\mathcal E$ for the link list and
+$I$ for a nonempty representative set. For a link $e'=(v,w)$
+let $\delta_{e'}$ indicate incidence with a first arm. The
+three mean probe factors before scalar weights, activation and
+conversion of dimensions are
+\begin{align*}
+ b_{e'}^0+\epsilon_*^2[P_vx=P_wx],
+   &\qquad b_{e'}^0=(1+\delta_{e'}d_0)H_*^2,\\
+ b_{\rm tri}^0+d_0\epsilon_*^2[P_jP_ix=P_lx],
+   &\qquad b_{\rm tri}^0=(1+d_0)H_*^2,\\
+ b_I^0\ \pm\ \epsilon_*^{|I|}\prod_{v\in I}[P_vx=x],
+   &\qquad b_I^0=H_*^{|I|}.
+\end{align*}
+In the last line the factor $1\pm\Xi_I(x)$ of the signed
+offer is included, with $\Xi_I(x)$ the product of the private
+representative signs. Indeed distinct arms have independent
+offer draws given the signs. For a link the two ends share
+one sign. If one end is first, its successor shares none with
+the intermediate arm. For the triangle the direct pair $i,l$
+shares none, and the successor $j$ shares one with $l$.
+The sign in each shared pair contributes only at a common
+destination. For representatives the sign lists are disjoint,
+and each private sign at $x$ can pair only with its own arm
+at destination $x$. This proves the formulas including collisions.
+
+Write $\Psi_\nu$ for the penalized score of \eqref{ms:expansion},
+with constant term $c_\varnothing$, monomial coefficients $c_I(\nu)$,
+link coefficient $P'$ and triangle coefficient $P$. The reward
+has its extra identity bit, so $c_\varnothing$ is fixed and
+nonpositive. Use the same normalization as in
+\cite[Section~13.2]{One}, with the present gains,
+\begin{align*}
+ a_{\rm link}&=P'/\epsilon_*^2,\qquad
+ a_{\rm tri}=P/(d_0\epsilon_*^2),\qquad
+ b_I(\nu)=c_I(\nu)/\epsilon_*^{|I|},\\
+ \mu&=\left(1+|\mathcal E|a_{\rm link}
+                  +|\calT|a_{\rm tri}+2\sum_I B_I\right)^{-1},
+ \qquad \lambda=ku\mu ,
+\end{align*}
+where $B_I\ge\max_\nu |b_I(\nu)|$ are rational. Offer each link
+and triangle probe with probabilities $\mu a_{\rm link}$ and
+$\mu a_{\rm tri}$ respectively, and the two signed offers with
+probabilities $\mu(B_I\pm b_I(\nu))(1\pm\Xi_I(x))/2$.
+Their sum for each $I$ is at most $2\mu B_I$ at every sign
+array, with mean $\mu B_I$ since $\E\Xi_I(x)=0$. The remaining
+mass is a null offer. This is the only draw depending on $\nu$.
+Hence the complete flag law including all latent choices is
+rational affine on a fixed finite alphabet.
+
+Taking means in \eqref{du:dimensions} gives
+\begin{align*}
+ \frac{r_0}{\log7}
+   &=k\big(Da(2\pi+d_0)+|\calT|d_0\big),\\
+ \frac{r-r_0}{\log7}
+   &=k\left(4Dt(1-f)
+        +u\mu\left(|\mathcal E|a_{\rm link}
+                      +|\calT|a_{\rm tri}+\sum_I B_I\right)\right).
+\end{align*}
+The active bridge contributes one extension-field dimension to
+$L_s^0$. Its coefficient is forced on the graph, so there is
+no separate bridge term in \eqref{du:localrank}. Summing the
+three mean factors above, with the signed difference selecting
+$c_I(\nu)$ and the unsigned sum selecting $B_I$, now gives
+\begin{align*}
+ a_0={}&Dkt(1-f)(2\pi+d_0)\\
+      &+\lambda\left(a_{\rm link}\sum_{e'\in\mathcal E} b_{e'}^0
+       +|\calT|a_{\rm tri}b_{\rm tri}^0
+       +\sum_I B_I b_I^0-c_\varnothing\right),\\
+ \frac{\E_s\log|\calL\cap L|}{\log 7}
+     ={}&\sum_{x=1}^{n_0}\big(a_0+\lambda\Psi_\nu(x)\big).
+\end{align*}
+In particular $a_0>0$ is independent of $\nu$.
+The correction in Section~\ref{ms:names}, following
+\cite[Section~13.1]{One}, identifies occurrences and then replaces
+the identity, inverses and products in dependency order.
+The link penalties cover the first change, and the identity and
+product penalties cover the second. Both corrections preserve
+each species. Thus the mean of $\Psi_\nu$ is bounded above by
+$V$, and in a constant mode its supremum over finite lengths
+equals $V$ since genuine actions give all required permutations.
+By Lemma~\ref{du:identity},
+\begin{equation}\label{du:reference}
+       \E_s S(T_L(\Phi))=n_0 r-\E_s\log|\calL\cap L|\ge n_0 h .
+\end{equation}
+This gives the assertion on reference inputs, including the
+approaching sequence.
+
+\subsection{Endpoint comparison for the twirl}
+By \cite[Lemma~2.1]{One}, $F_\rho$ is supermodular on subspaces
+for every state $\rho$. Orthogonal complementation
+interchanges sums and intersections, so
+$S(T_L(\rho))=\log d_{\rm tot}-F_\rho(L^\perp)$ is submodular in $L$.
+Consider one ordinary activation type with a common probability
+at all positions. Freeze all other choices and let $L_A$ be the
+space obtained with precisely the coins in $A$ on for this type.
+The possible additions are direct summands, with a zero addition
+for an absent offer. Thus $L_{A\cup B}=L_A+L_B$ and
+$L_{A\cap B}=L_A\cap L_B$. The expected entropy is concave in
+the common probability. Indeed the independent-coin expectation
+is affine separately in each coin probability. On setting these
+probabilities equal, its second derivative is the sum over ordered
+distinct pairs of the mean second differences
+\[
+      g(A\cup\{i,j\})-g(A\cup\{i\})-g(A\cup\{j\})+g(A)
+      \ \le\ 0
+\]
+where $g(A)=S(T_{L_A}(\rho))$ and $A$ is the set selected by
+the remaining coins. Averaging over frozen choices preserves
+concavity.
+
+Keep the offer laws computed at the final $u$ fixed during all
+comparisons, including the weights in $\mu$. For each of the
+$s_{\rm ord}$ ordinary activation types compare $u$ to the
+endpoints $0,u_0$ with $u_0=1/2$. The lower endpoint for every
+type has joint weight $w=(1-u/u_0)^{s_{\rm ord}}$.
+Only there compare the common row keep probability $1-f$ to
+zero and one, now over all row slots. When all rows are off
+compare the common column probability $\pi$ to zero and one.
+The same direct-sum argument applies at these steps. Thus a
+lower bound on the expected entropy is the weighted sum over
+the following experiments.
+\[
+\begin{array}{ll}
+ \text{At least one ordinary parameter at }u_0
+                                &1-w\ \text{in total}\\
+ \text{No ordinary activation, all rows, independent columns}
+                                &w(1-f)\\
+ \text{No ordinary activation, no rows, all columns}
+                                &wf\pi\\
+ \text{No ordinary activation, no rows or columns}
+                                &wf(1-\pi)
+\end{array}
+\]
+The endpoint choices are shared across the block. Within any
+one endpoint the flags at distinct positions are independent.
+In particular the last weight $\alpha=wf(1-\pi)$ is independent
+of blocklength and the last twirl is the identity.
+
+All comparisons are equalities on every reference. Indeed,
+by Lemma~\ref{du:identity} it suffices to check separate affinity
+of the means of \eqref{du:dimensions} and \eqref{du:localrank}.
+In each term of the latter formula at most one coin of any given
+ordinary type is read. The bridge alternative reads the bridge
+and a successor enlargement, and the successor does not belong
+to the probe. No probe uses two first arms. The dimension
+formulas are additive. Once ordinary activations are off the
+intersection dimension reduces to
+$\sum_{v,x}2tR_v(x)C_v(P_vx)$, affine in expectation separately
+in the common row and column probabilities. The same is true
+of the label dimensions.
+
+\subsection{A uniform entropy charge}
+We now compare the weighted sum of endpoint entropies on a pure
+input $\psi$ with the same sum on references. Write $n=Dn_0$
+for the number of pairs. Use the excess $b\ge0$ in units of
+$\log 7$ from Proposition~\ref{rr:rare}, measured with every
+row and column kept and no ordinary activations. Take $\ell$
+independent repetitions of the block with its prescribed mode
+string. For fixed $\delta>0$ take the list with allowance in nats
+\[
+                        B_0=\ell(b\log 7+\delta n).
+\]
+We use the comparison in Proposition~\ref{ms:comparison} for the thin
+calibration, based on \cite[Proposition~10.1 and Corollary~10.4]{One}.
+It applies to the output retaining $L$. For pure inputs the change
+from retained entropy to twirl entropy adds
+$\log |L|-\log d_{\rm tot}$ at each realization, the same for the input
+and every reference by Lemma~\ref{du:identity}. The following
+estimates are therefore in nats for the twirl.
+
+At an endpoint with some ordinary parameter at $u_0$, require all
+rows and columns present at a given position and every ordinary
+activation coin there off, even for absent offers. The probability
+is at least
+\[
+              (\pi/2)^D(1-u_0)^{s_{\rm ord}}
+\]
+for $f\le1/2$. The event is independent of the latent calibration
+masks and occurs independently across positions. It supplies
+exactly the thin calibration component required for the
+simultaneous comparison. Thus there is a common distribution
+$\omega_i$ on repeated references $\Phi_i$ such that at every
+such endpoint
+\[
+ \E_s S(T_L(\psi^{\ten\ell}))
+    \ \ge\ \sum_i\omega_i \E_s S(T_L(\Phi_i))-C B_0-o(\ell).
+\]
+Here both expectations use the indicated endpoint law. The
+references may pair slots in different repetitions.
+At the endpoint with no rows and every column on, all reference
+intersections vanish. The retained outputs there have the same
+flat rank on all references for each flag, so the constant-rank
+comparison gives the same bound with that distribution. A single
+$C\ge1$ suffices independently of the offers, $f\le1/2$ and
+$0<u<u_0$, by the displayed component bound.
+
+At the endpoint with all rows and independent columns,
+Proposition~\ref{rr:rare} gives an improvement in twirl entropy
+of at least $\ell\pi b(\log7)/2$ over the common reference
+mean. Indeed the retained deficit on the repeated product input
+is at most $\ell(2kt\pi n-\pi b/2)$ in units of $\log7$, and
+every reference on the repeated block has mean deficit
+$2kt\pi\ell n$. The last endpoint gives zero on all pure inputs.
+
+Choose $a$ sufficiently large for these estimates and $D\pi<1/2$.
+With the resulting comparison constant fixed, take a small rational
+$f>0$ and then a small rational $u>0$ such that
+\[
+     D\pi+(D+|\calT|)u<1/2,\qquad
+     w(1-f)\pi/2>C\big(1-w(1-f)\big).
+\]
+The second inequality is strict at $f=u=0$ by continuity of
+$w$, and the comparison constant was fixed without using the
+offer weights. These choices justify \eqref{du:probability}
+with the required strict bound and allow all normalizations
+above with $\lambda>0$.
+
+Let $A(\psi)$ be the weighted sum of expected endpoint entropies
+on the original block. The corresponding sum on the repeated
+product input equals $\ell A(\psi)$ by additivity within each
+endpoint. For each repeated reference the weighted sum equals
+its actual mean by separate affinity and is at least
+$\ell n_0 h$ by \eqref{du:reference}. Using the common
+distribution and adding the preceding estimates yields
+\[
+ \ell A(\psi)\ge \ell n_0 h
+   +\ell b\log7\left(\frac{w(1-f)\pi}{2}
+                       -C\big(1-w(1-f)\big)\right)
+   -C\ell\delta n-o(\ell).
+\]
+First let $\ell\to\infty$ after division by $\ell$, keeping
+the block and slack fixed, then let $\delta\downarrow0$.
+Thus $A(\psi)\ge n_0h$.
+
+Finally interpolate on a mixed input $\rho$ before taking a
+decomposition. Retain the last endpoint contribution
+$\alpha S(\rho)$. At every other endpoint apply entropy
+concavity to the same pure decomposition of $\rho$, independent
+of the flags. Each component contributes its weighted sum
+$A(\psi)$ since its omitted identity term is zero. This gives
+\eqref{du:charge} and completes Theorem~\ref{du:dual}.

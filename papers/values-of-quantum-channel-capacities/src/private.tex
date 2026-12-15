@@ -1,0 +1,392 @@
+\section{Equal classical and private capacities}\label{pr:section}
+
+A classical rate can be transmitted privately if Eve cannot distinguish
+the messages. A difficulty with a quantum input is that coherent
+superpositions of the intended classical messages may increase the
+classical capacity. We use controlled swaps to limit this extra
+information. A small probability of revealing a linear function of
+the message at Bob pays for all the cross terms.
+
+\begin{theorem}\label{pr:rate}
+For every $0<A_-\le A_+<\infty$ there are fixed finite input and
+output dimensions such that for every left-\ce\ real
+$\xi\in\{0\}\cup[A_-,A_+]$ a channel $N$ of these dimensions with
+real rational Choi matrix satisfies
+\[
+                         C(N)=\prv(N)=\xi .
+\]
+\end{theorem}
+
+We use the regularized Holevo formula \cite{Holevo,SW} and the
+regularized private-information formula
+\cite[Eqs.~(30)--(31)]{Devetak}. On a block of $n$ uses these maximize,
+respectively, $I(X:B)$ and $I(X:B)-I(X:E)$ over finite ensembles of
+input states labelled by $X$, with $B,E$ the outputs of the block
+isometry. Take the supremum over $n$ after dividing by $n$.
+In particular $\prv\le C$.
+
+Leung, Li, Smith and Smolin \cite[Eq.~(5) and Appendix~A]{LLSS}
+obtain $C=\prv=\log d$ for their construction. They estimate a
+purity by Hamming distance and apply typical projections on
+independent repetitions of a block, there for a converse on quantum
+capacity. We use both ideas for the classical converse. For a
+swap with a tracial ancillary state in the theory of private states
+see \cite[Eqs.~(48)--(50)]{HHHO}. The qutrit example of
+\cite[Propositions~15--16]{WXD} has $C=\prv=\log 2$.
+For the corrected input ensemble see
+\cite[Eqs.~(128)--(129)]{Plat}, and for the controlled swap
+form see \cite[Section~9]{Plat}. Other related constructions include
+the random control of \cite[Fig.~1 and Lemma~2]{LWZG}, the depolarizing blocks of
+\cite[Theorem~3 and Example~5]{WZ}, and the equality in
+\cite[Section~5.1]{One}. Here the prescribed value can be
+noncomputable. Two different spectral cutoffs will let us use the
+input entropy term of \eqref{ms:charge}.
+
+\subsection{A channel with one swap per use}
+Use Theorem~\ref{ms:thin} with $d=7^{m_0}$ and write $M_s$ for the
+conditional expectation at a given mask and nonzero mode. The value
+$h$ and charge $\alpha$ in this section always refer to that theorem.
+We can decrease $\alpha$ to ensure $\alpha\le1$.
+Choose an integer $r\ge1$, a positive integer $b$ and a probability
+$0<p\le1$. Put
+\[
+  \uu=\Fseven^{2m_0+r},\qquad l=|\uu|,\qquad R=b^l 7^l.
+\]
+The inputs are a quantum control $U$ with basis indexed by $\uu$,
+a $b$-dimensional system $K$, and the $d$-dimensional data $D$.
+Prepare an ancillary maximally entangled vector on $FG$ with
+dimension $R$ on each side. Regard it as a product of pairs
+$F_uG_u$ of dimension $b$ on each side, one per $u\in\uu$, and one
+further pair $F'G'$ with basis indexed by $x\in\Fseven^{\uu}$.
+Use the vector $j^{-1/2}\sum_{i=1}^j\ket i\ket i$ for each pair of
+dimension $j$.
+
+Independently sample a mask $s$, a uniform $A\in\gl(\uu)$ and a bit
+with success probability $p$. Use independent choices at different
+positions. The settings are classical flags at both outputs, realized
+by a coherent sum of branches with identical orthogonal labels on
+the two sides. In mode $\kappa\ne0$ use the primitive root
+$\zeta^\kappa$ throughout. At fixed flags use the following linear
+rule on a basis ket $\ket u$.
+\begin{enumerate}
+\item Write $Au=(z,w)\in\Fseven^{2m_0}\oplus\Fseven^r$.
+Use a Stinespring isometry $D\to BE_s$ of $M_s$, then apply the
+displacement $W_z$ to $B$.
+\item Interchange $K$ and $G_u$. On $G'$ multiply each $\ket x$
+by $\zeta^{\kappa x_u}$.
+\item Bob receives $B,F$ and the ket $\ket{y(u)}_Y$, with $y(u)=w$
+on success and a fixed symbol on failure. Eve receives $E_s,K,G$
+after the operations. There is no other copy of $u$.
+\end{enumerate}
+The output is a direct sum over flags. The dimension of $Y$ is
+$7^r$ on success and \emph{one} on failure.
+
+At a fixed $u$ these operations preserve inner products. For $u\ne v$
+the two vectors on $F'G'$ are orthogonal because
+$7^{-l}\sum_x\zeta^{\kappa(x_u-x_v)}=0$. Hence the rule is isometric.
+For the channel to Bob, tracing $E_s$ in a cross term with data matrix
+$X$ gives $W_{z(u)} M_s(X) W_{z(v)}^\dagger$. The pair $FG$ supplies
+a factor $1/R$ and phases. Thus at rational parameters all Choi
+entries belong to $\Q(\zeta)$ and its six embeddings permute the six
+channels.
+
+\subsection{A bound for matrices with two spectral cutoffs}
+For a block of $n$ positions fix all modes and settings. Use bold
+letters for strings. Expand a pure input as
+$\sum_{\mathbf u}\sqrt{q_{\mathbf u}}\ket{\mathbf u}v_{\mathbf u}$,
+where $q$ is a probability law and the conditional vectors are unit
+vectors on $K^nD^n$. Just after the data isometries, before the
+displacements and swaps, allow their images to be replaced by
+arbitrary vectors $\xi_{\mathbf u}$ of norm at most one on
+$B^nE_{\mathbf s}K^n$. They may depend on the settings.
+Continue the construction with the original amplitudes. Denote the
+resulting subnormalized Bob matrix by $\sigma$, omitting fixed flags.
+
+\begin{lemma}\label{pr:purity}
+Suppose for each $\mathbf u$ of positive mass that the $B^n$
+marginal of $\xi_{\mathbf u}$ has operator norm at most $e^{-H}$
+and its $K^n$ marginal has rank at most $e^t$. For $0\le\theta\le1$,
+\begin{equation}\label{pr:product}
+ R^n\Tr\sigma^2\ \le\
+ e^{-H+2\theta t}
+ \sum_{\mathbf u,\mathbf v}q_{\mathbf u}q_{\mathbf v}
+ \prod_{i:\,u_i\ne v_i}
+  \left(\ind_{\{y_i(u_i)=y_i(v_i)\}}+b^{-\theta}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First compute a single ancillary factor on a matrix unit
+$\ket a\bra c$ of $K$. Equal controls on the two sides of this matrix
+leave $\ind_{\{a=c\}}\Id_F/R$ after tracing Eve. With distinct ket
+and bra controls $u,v$, the factor on $F_uF_v$ is
+\[
+              b^{-2}\sum_{j=1}^b \ket{j,c}\bra{a,j}.
+\]
+Indeed the final $K$ labels identify the original $G_u$ ket index
+and $G_v$ bra index, both denoted by $j$. Tracing $G_u,G_v$ fixes
+the other two indices. This matrix has squared Hilbert--Schmidt
+norm $b^{-3}$ and different ordered pairs $(a,c)$ give orthogonal
+matrices. The other $b$-level factors are tracial. The entries on
+$F'$ are diagonal, $7^{-l}\zeta^{\kappa(x_u-x_v)}$, with squared
+norm $7^{-l}$ for the whole factor. The characters for distinct
+ordered pairs of unequal controls are mutually orthogonal and
+orthogonal to the constant character, since the vectors
+$\kappa(e_u-e_v)$ are distinct and nonzero. Thus for one fixed
+unequal pair the map on $K$ multiplies squared Hilbert--Schmidt
+norm by $R^{-1}b^{-1}$. By expansion in matrix units the same factor
+holds with any extra matrix system untouched.
+
+For a pair of block strings let $J=\{i:u_i\ne v_i\}$. The
+calculation traces out $K_{J^c}$ and multiplies the squared norm
+by $R^{-n}b^{-|J|}$. Up to unitary displacements on the left and
+right and a unit-norm matrix unit on $Y^n$, the matrix before
+this scaling is
+\[
+ X_{\mathbf u\mathbf v,J}
+       =\Tr_{E_{\mathbf s}K_{J^c}}
+                    \ket{\xi_{\mathbf u}}\bra{\xi_{\mathbf v}}.
+\]
+Write $\rho_{\mathbf u,J}$ for the marginal on $B^nK_J$.
+Writing the two vectors as rectangular matrices with rows indexed
+by this system gives $X_{\mathbf u\mathbf v,J}=T_{\mathbf u}
+T_{\mathbf v}^\dagger$ and $\rho_{\mathbf u,J}=T_{\mathbf u}
+T_{\mathbf u}^\dagger$. Trace Cauchy--Schwarz applied to
+$T_{\mathbf u}^\dagger T_{\mathbf u}$ and
+$T_{\mathbf v}^\dagger T_{\mathbf v}$ gives
+\[
+ \norm{X_{\mathbf u\mathbf v,J}}_2^2
+ \le \left(\Tr\rho_{\mathbf u,J}^2
+                 \Tr\rho_{\mathbf v,J}^2\right)^{1/2}.
+\]
+Here $\norm{\cdot}_2$ uses the ordinary trace.
+
+Pinching the $b^{|J|}$ coordinate blocks of $K_J$ gives
+$\rho_{\mathbf u,J}\le b^{|J|}\rho_{\mathbf u,\varnothing}
+\otimes\Id_{K_J}$. Indeed the unpinched matrix is at most the
+number of blocks times the pinched matrix, by Cauchy--Schwarz
+on the block components of the square root. Each diagonal block
+is bounded by the sum of all diagonal blocks. Alternatively, if $P$
+is the support projection of the entire $K^n$ marginal, pinching
+in a basis of its range gives
+\[
+ \rho_{\mathbf u,[n]}\le e^t\rho_{\mathbf u,\varnothing}\otimes P.
+\]
+The partial trace of $P$ over $K_{J^c}$ has operator norm at most
+its trace, which is at most $e^t$. The two bounds give
+$\norm{\rho_{\mathbf u,J}}_\infty\le e^{-H}\min(b^{|J|},e^{2t})$.
+Each marginal has trace at most one. It follows that
+\begin{equation}\label{pr:mismatch}
+ b^{-|J|}\norm{X_{\mathbf u\mathbf v,J}}_2^2
+ \le e^{-H}\min(1,e^{2t}b^{-|J|})
+ \le e^{-H+2\theta t} b^{-\theta |J|}.
+\end{equation}
+
+Different pairs can still contribute to the same output matrix
+entries. Group the pairs by $J$, their ordered unequal substrings
+$a=\mathbf u_J$, $c=\mathbf v_J$ and the common output substring
+$\gamma=y_{J^c}(\mathbf u_{J^c})=y_{J^c}(\mathbf v_{J^c})$.
+Different groups are orthogonal by the characters on the $F'$
+systems and the matrix units on $Y^n$. Within a group let $z'$ be
+the matching input substring on $J^c$, and use $q_{a,z'}$ for
+the probability with these substrings in their original positions.
+By the triangle inequality and \eqref{pr:mismatch} the contribution
+of this group to $R^n\Tr\sigma^2$ is at most
+\[
+ e^{-H+2\theta t}b^{-\theta|J|}
+ \left(\sum_{z':\,y_{J^c}(z')=\gamma}
+             \sqrt{q_{a,z'}q_{c,z'}}\right)^2 .
+\]
+By Cauchy--Schwarz the square is at most the product of the two
+sums of probabilities. This permits two independently chosen
+substrings on $J^c$ subject to the same output condition. For a
+pair $\mathbf u,\mathbf v$ in the resulting sum, the possible $J$
+are subsets of the mismatch positions. Each mismatch outside $J$
+requires equal outputs, and each one in $J$ costs $b^{-\theta}$.
+Summing over $J$ proves \eqref{pr:product}.
+\end{proof}
+
+\subsection{An entropy bound on each finite block}
+Choose
+\begin{equation}\label{pr:parameters}
+           0<\theta\le\alpha/2,\qquad b^{-\theta}\le 6p/7 .
+\end{equation}
+For distinct $u,v$ the vector $A(u-v)$ is uniform among nonzero
+vectors. Conditional on success, the collision probability of the
+two output labels is
+$(7^{2m_0}-1)/(7^{2m_0+r}-1)\le1/7$. The expectation of each
+factor on the right of \eqref{pr:product} is therefore at most one.
+Settings are independent across sites. For $H,t,q$ fixed independently
+of those settings we conclude
+\begin{equation}\label{pr:mean}
+                \E R^n\Tr\sigma^2\le e^{-H+2\theta t}.
+\end{equation}
+The projected conditional vectors themselves may depend on the
+settings.
+
+\begin{proposition}\label{pr:entropy}
+For any string of nonzero modes and any input on $n$ uses the mean
+entropy at Bob, conditional on all the flags, satisfies
+\begin{equation}\label{pr:entropybound}
+               \E S(B^n F^n Y^n)\ge n(\log R+h) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By concavity it suffices to start with a pure input as above.
+Write $\rho_{\mathbf u}$ for the conditional data marginal of
+$v_{\mathbf u}$, $M_{\mathbf s}$ for the product mask, and put
+\[
+ t_0=\sum_{\mathbf u}q_{\mathbf u}S(\rho_{\mathbf u}),\qquad
+ H_0=\E_{\mathbf s}\sum_{\mathbf u}q_{\mathbf u}
+                          S(M_{\mathbf s}(\rho_{\mathbf u})).
+\]
+The mean conditional entropy of $K^n$ is also $t_0$ by purity.
+By \eqref{ms:charge}, $H_0\ge nh+\alpha t_0$.
+
+Fix this entire block, including its mode string. Repeat the block
+independently $L$ times. This use of repetition places no independence
+constraint within the original $n$ uses. For $\delta>0$ set
+$t=L(t_0+\delta)$ and $H=L(H_0-\delta)$. At each repeated string
+of labels and settings use two projections on the product vector
+just after the data isometries.
+\begin{enumerate}
+\item On the repeated $K$ system retain the eigenspaces of its
+original conditional marginal of eigenvalue at least $e^{-t}$.
+\item On the repeated $B$ system retain the eigenspaces of its
+original conditional marginal of eigenvalue at most $e^{-H}$.
+\end{enumerate}
+The projections commute. The first restricts the rank to at most
+$e^t$. The second restricts the operator norm to at most $e^{-H}$,
+which remains valid after the first projection since projecting on
+a system that is traced out can only decrease a marginal in positive
+order.
+
+The mean squared norm discarded tends to zero for each projection.
+For $K$ draw one block label according to $q$ and sample an eigenvalue
+of its conditional marginal according to spectral weight. Its negative
+logarithm has mean $t_0$. For $B$ sample also the independent mask
+string and use the eigenvalues of $M_{\mathbf s}(\rho_{\mathbf u})$,
+with mean negative logarithm $H_0$. Zero eigenvalues have zero
+sampling probability. In the repeated experiment the logarithms add,
+so both assertions follow from the law of large numbers. The joint
+loss is bounded by the sum of the two losses.
+
+Use the projected conditional vectors with unchanged amplitudes
+$\sqrt{q^{\otimes L}}$. Orthogonality of the label components shows
+that the mean squared Euclidean distance from the original vector
+tends to zero. This remains true after the isometry with swaps
+and outgoing labels. Partial trace contracts the trace norm and the
+distance of the subunit rank-one matrices is at most twice the
+distance of their defining vectors. Cauchy--Schwarz now gives a
+mean trace-norm error tending to zero for Bob.
+
+By \eqref{pr:mean} applied to $nL$ positions, the projected matrix
+satisfies
+\[
+ \E\Tr\sigma^2\le
+ \exp\big[-L\big(n\log R+H_0-2\theta t_0-(1+2\theta)\delta\big)\big].
+\]
+Except with probability at most $e^{-L\delta}$ its purity is at
+most this bound times $e^{L\delta}$. Also $\Tr\sigma\ge1/2$ with
+probability tending to one. On the intersection, the entropy
+of the normalized projection is at least
+\[
+        L\big(n\log R+H_0-2\theta t_0-(2+2\theta)\delta\big)-\log4
+\]
+by the negative log purity bound. Normalize also off that event,
+choosing any state if the trace is zero. The additional mean
+trace-norm error is bounded by the mean lost trace. The output
+dimension at fixed flags is at most $(dR7^r)^{nL}$, so the entropy
+continuity bound of Audenaert and Petz as stated in
+\cite[Lemma~1]{Winter} and concavity of binary
+entropy change the expected entropy by $o(L)$ with $n,\delta$
+fixed. Use nonnegativity off the good event. The original mean
+entropy on the repetitions is exactly $L$ times the one-block mean.
+Divide by $L$, take $L\to\infty$ and then $\delta\downarrow0$. Thus
+\[
+ \E S(B^n F^n Y^n)\ge n\log R+H_0-2\theta t_0
+                      \ge n(\log R+h),
+\]
+as claimed.
+\end{proof}
+
+\subsection{The same value for both capacities}
+Use the mode selector from Section~\ref{qu:section}. As there, in
+each of the six nonzero modes the input is acted on by the corresponding
+channel and the mode is not sent to Bob. On mode zero draw the
+\emph{same} settings with the same law and prepare the tracial state
+on $B\otimes F\otimes Y$ within the indicated summand. In particular
+$Y$ on failure is the fixed symbol in every mode. A replacement
+uniform on a larger padded alphabet could leak the choice of mode.
+At rational parameters the zero term is rational, and conjugacy
+permutes the other six
+terms including their spectral labels. Hence the selector channel
+$N$ has real rational Choi matrix whenever the parameters are
+rational.
+
+\begin{proposition}\label{pr:equal}
+Subject to \eqref{pr:parameters},
+\begin{equation}\label{pr:expression}
+             C(N)=\prv(N)=\log d-h+pr\log7 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+The flags are independent of the ensemble letter. Conditional on the
+flags the entropy of the mean output is bounded by the logarithm of
+the allowed dimension, with expectation
+$n(\log d+\log R+pr\log7)$. For a single letter we may further
+condition on the measured mode string for a lower entropy bound by
+concavity. The resulting probabilities and conditional inputs are
+independent of the settings. At each zero mode first use mode one
+and then replace the output by the tracial state of its allowed
+summand. This cannot decrease the joint entropy, by subadditivity
+and the dimension bound. Thus \eqref{pr:entropybound} applies also
+in the presence of zero modes. This covers arbitrary inputs
+entangling the selector with the other registers. Subtraction gives
+the upper bound for $C$.
+
+For the reverse bound use a constant nonzero mode. On a block take
+a fixed pure data input $\psi$ and an independent tracial $K^n$.
+Use uniform classical messages $\mathbf u\in\uu^n$. At each setting
+and fixed message Eve has the unchanged data environment and an
+independent tracial state on $K^nG^n$. The displacement acts on
+Bob's system alone, and the swaps and phases on Eve's other systems
+preserve the tracial state. We used mixed inputs on $K^n$, so their
+purifying systems stay with the sender. For the selector one may
+implement the mode measurement coherently with a label held by Eve.
+Its value is fixed on this code. The setting flags are copied to
+Bob and hence are classical for Eve as well. Thus Eve learns
+nothing.
+
+Bob's letter entropy at fixed settings is
+$n\log R+S(M_{\mathbf s}(\psi))$. For fixed invertible maps the
+pairs $(z,w)$ are uniform and independent over positions, and the
+two components are independent. Averaging all displacements sends
+any data state to the tracial state, independently of $Y^n$, which
+is uniform in its allowed space. This attains the upper bound on the
+mean-state entropy. In each constant mode choose pure reference
+inputs with mean data entropy per use approaching $h$ by
+Theorem~\ref{ms:thin}. Taking the supremum over blocks proves
+\eqref{pr:expression}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pr:rate}]
+Use the language of Lemma~\ref{gd:header}, the table of
+Theorem~\ref{sc:G} and then Theorem~\ref{ms:thin}. Choose its
+constant $a_0$ less than $A_-/\log 7$. Fix an integer $r>A_+/\log 7$,
+put $\theta=\alpha/2$ and choose $b$ so large that
+\[
+ b^{-\theta}<\frac{6}{7r}\left(\frac{A_-}{\log7}-a_0\right).
+\]
+Keep all these choices fixed. For $A_-\le\xi\le A_+$ put
+$T=\xi/\log7-a_0>0$. The target for the scaled and shifted
+capacity is $T$, and \eqref{pr:expression} gives $pr+\lambda V$.
+Apply Lemma~\ref{gd:transfer} with $\sigma=1$ and
+$e_j=2^{-8j}$, $r_j=e_j\lfloor T/e_j\rfloor$. Take
+$p=(r_j-e_j/2)/r$. This is rational, belongs to $(0,1)$ and
+satisfies \eqref{pr:parameters} for all sufficiently large $j$.
+The offset $pr$ lies exactly $e_j/2$ below the grid point and
+the slope is fixed positive. Thus the transfer gives $\xi$ in
+nats, with dimensions fixed before $\xi$ and $j$. A rational
+constant channel on the same spaces supplies zero.
+\end{proof}

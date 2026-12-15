@@ -1,0 +1,466 @@
+\section{A local score for all prefixes}\label{sc:section}
+
+We now choose which inputs of the interpreter receive a reward.
+The outer word $u$ specifies a section of one language. The inner
+word $w$ gives a finite approximation to the value in that section.
+We use two geometric counts. One limits the number of roots with a
+given outer length. The other lets the digits of an inner word
+contribute in their correct places even when many different inner
+words occur together.
+
+\subsection{Parameters and value}
+
+For a binary word $x=x_1\cdots x_l$ put
+$\binval(x)=\sum_{i=1}^l x_i2^{-i}$, with
+$\binval(\varnothing)=0$. For $W\subseteq\bits^*$ write
+$W_u=\{x\in\bits^*:ux\in W\}$. When $|u|=64j$, $j\ge1$, write
+$u_{hi}$ for bit $i$ of chunk $h$ in the original order. Define its
+address by
+\begin{equation}\label{sc:address}
+             v_i(u)=\sum_{h=1}^j(1+u_{hi})4^{-h}
+                   \qquad(1\le i\le64).
+\end{equation}
+Use parameters $\nu=(t,c)$ in the rational box
+$[0,1]^{64}\times[0,64]$.
+
+For a finite list $\calW$ of words in permutation names and their
+inverses write $z_a(x)=[a x=x]$ for $a\in\calW$. A local score is a
+table $\phi_\nu$ on the corresponding Boolean cube. Denote the
+supremum of the mean over all nonempty finite actions by
+\[
+ V(\nu)=V(t,c)=
+ \sup_{X,\,\text{permutations}}
+ \frac1{|X|}\sum_{x\in X}\phi_\nu\big((z_a(x))_{a\in\calW}\big).
+\]
+
+\begin{theorem}\label{sc:G}
+Fix a computably enumerable language $W\subseteq\bits^*$.
+There are a fixed finite list of permutation names, a fixed finite
+word list $\calW$, a table $\phi_\nu$ with rational affine entries
+in $\nu$ and an integer $B_*\ge1$ with the following property.
+For every $j\ge1$ and $u\in\bits^{64j}$ for which
+\[
+ W_u=\{x\in\bits^*:\ \binval(x)=0
+                       \ \text{or}\ \binval(x)<\beta_u\}
+                     \qquad(0\le\beta_u\le1),
+\]
+one has
+\begin{equation}\label{sc:value}
+          V\big(v(u),\norm{v(u)}^2\big)
+                     =\frac{2^{-6j-5}}{B_*}\,\beta_u .
+\end{equation}
+The table satisfies $\phi_\nu(0)=0$ throughout the box. All the
+finite data, including $B_*$, are chosen before the section $u$.
+No condition is imposed on the other sections of $W$.
+\end{theorem}
+
+The address selection uses the quadratic tangent planes of
+Douglas and Mghirbi \cite[Lemma~12.1 and Theorem~12.2]{PFA}.
+Here the correction at an address is supplied by finite permutation
+actions. We will bound the effect of failed computations by a
+fixed penalty even though an action can include roots with many
+different input lengths.
+
+\subsection{Nominal rewards and separation}
+
+Put $\delta_j=2^{-4j-5}$. At a root with input $(u,w)$ of lengths
+$j,k$ as in Theorem~\ref{interp:theorem}, prescribe the following
+nominal reward. An \emph{initial root} has $k=0$ and receives
+\begin{equation}\label{sc:initial}
+                 2^{-j}\big(2t\cdot v(u)-\norm{v(u)}^2-c\big).
+\end{equation}
+A \emph{suffix root} has $w=d_1\cdots d_k$ with $k\ge1$ and receives
+\begin{equation}\label{sc:suffix}
+                             2^{-j-k}\delta_j d_k .
+\end{equation}
+These numbers involve whole words. We will realize their aggregate
+using only local tests.
+
+For any other word $u'$ made of one or more whole chunks,
+\begin{equation}\label{sc:separation}
+               \norm{v(u)-v(u')}^2\ge 16^{-(j+1)}>\delta_j .
+\end{equation}
+In fact, if a first differing chunk occurs at $h\le j$, choose a
+coordinate where those chunks differ. Its leading difference has
+magnitude $4^{-h}$. The opposing tail is bounded by
+$2\sum_{a>h}4^{-a}=(2/3)4^{-h}$, allowing either word to end
+first. This leaves at least $4^{-h}/3\ge4^{-j-1}$. When one word
+is a proper prefix of the other, the first extra digit contributes
+at least $4^{-j-1}$ in each coordinate with no cancellation.
+In particular the bound uses the length of the candidate $u$ even
+if the designated prefix $u'$ is much longer.
+
+Fix a designated prefix $u_*$ of length $64j_*$ satisfying the
+section hypothesis, and write $\beta=\beta_{u_*}$. At
+$t=v(u_*)$, $c=\norm{t}^2$ we are in the parameter box since
+$0<v_i(u_*)<2/3$. The bracket in \eqref{sc:initial}
+is $-\norm{v(u)-t}^2$. Hence a total suffix allowance of at most
+$2^{-j}\delta_j$ per initial root will leave every incorrect
+prefix with a negative net contribution. The rules below are
+independent of $u_*$ and $\beta$.
+
+\subsection{Two counts of roots}
+
+We use the following convention on requests. A request of a given
+number goes along a specified permutation edge. Its conditions are
+checked at the source, using the list comparisons of
+Lemma~\ref{interp:marks}. When several request numbers must have
+disjoint targets, put an incoming slot field at the target and
+require it to show the request number. Together with injectivity
+within each number, this makes all successful requests in that
+family disjoint. Different families have independent fields and
+permutations. There is no rule requiring that an incoming slot be
+used.
+
+Add carrier records with one unary grade $j\ge0$. Use an integer
+$B_*$ to be chosen in the construction of witnesses. Require the
+following three families of requests.
+\begin{enumerate}[(i)]
+\item Each initial root at grade $j$ and each carrier of positive
+grade $j$ makes two disjoint requests for carriers of grade $j-1$.
+The two permutations and their incoming slot field are common to
+both kinds of sources. Check the decrement on their unary lists.
+\item Each grade-zero carrier makes $B_*$ disjoint requests to
+arbitrary vertices, using $B_*$ permutations and a new slot field.
+These targets need no lists. Even padding vertices may receive
+such a request.
+\item Each suffix root $(u,w)$ makes two disjoint requests for
+roots $(u,w^-)$, where $w^-$ deletes the last digit of $w$.
+Compare the chunk words for equality and check the single deletion
+on the reversed digit lists. Check also equality of $j$ and
+decrement of $k$ on the unary lists. At $k=1$ the requested
+parents are initial roots.
+\end{enumerate}
+In particular an initial root can receive a request in (iii)
+while making requests in (i).
+
+Use the marking of Lemma~\ref{interp:marks} for the full list of
+rules, including the payment rules below. The maps in (ii) need
+no marking of target lists. Continue to write $M=C_0E$ for the
+bound on marked records and put $N=|X|$. In counts and nominal
+sums retain only readable records. For the new subtypes this means
+valid lists. The prescribed unary length agreements on histories
+are included as before. Every unmarked request for a record has
+a readable target of the required type, even if the target is marked.
+
+Let $H_j$ count the grade $j$ carriers and the grade $j$ initial
+roots together, with just carriers at zero. The first two families
+of requests give
+\[
+ B_*(H_0-M)\le N,\qquad 2(H_j-M)\le H_{j-1}\quad(j\ge1).
+\]
+Consequently
+\begin{equation}\label{sc:counts}
+ H_j\le\frac{N}{B_*2^j}+(2-2^{-j})M
+                  \le\frac{N}{B_*2^j}+2M .
+\end{equation}
+The third family gives the corresponding two-parent constraint
+within each prefix. We will use it with weights depending on the
+actual suffix words.
+
+\subsection{Local payments}
+
+The payment construction of \cite[Sections~37.3--37.5]{One} uses
+claims and debts to account for the two signs of a dyadic amount.
+Here a further precaution is needed. An erroneous computation may
+supply an arbitrary binary amount, but the bound
+\eqref{interp:count} grows polynomially with both lengths. We make
+the factor $2^{-j-k}$ depend directly on the two unary lists
+whose lengths were checked against the inputs.
+
+Each root uses the components in the following table. A row indexed
+by $i$ gives a separate type for each $1\le i\le64$. The listed
+amount is the binary fraction to be written in a static output list.
+The coefficient is external to the computation.
+\[
+\begin{array}{llll}
+ \toprule
+ \text{Root}&\text{Sign}&\text{Amount}&\text{Coefficient}\\
+ \midrule
+ \text{Initial}&+&v_i(u)&2t_i\\
+ \text{Initial}&-&v_i(u)^2&1\\
+ \text{Initial}&-&1/2&2c\\
+ \text{Suffix}&+&\delta_j d_k&1\\
+ \bottomrule
+\end{array}
+\]
+All amounts are dyadic in $[0,1)$, since $v_i(u)<2/3$.
+Generate their bits by a fixed polynomial-time algorithm in
+$j+k+1$, setting unused lists empty. For example the denominators
+of $v_i(u)$ and $v_i(u)^2$ divide $2^{2j}$ and $2^{4j}$,
+respectively, and $\delta_j d_k$ needs at most $4j+5$ binary
+places. Use this output algorithm in Theorem~\ref{interp:theorem}
+with the fixed language $W$. The computation is independent of
+$t,c$. The coefficients in the table are nonnegative and bounded
+by $128$ on the whole parameter box.
+
+For two unary lists of lengths $a,b$ and a binary word $z$ put
+\[
+          e=(a,b,z),\qquad f(e)=2^{-a-b}\binval(z).
+\]
+The triple is nonempty when $a+b+|z|>0$. Its tail $\partial e$
+decrements $a$ if positive, otherwise decrements $b$ if positive,
+and otherwise deletes the first bit of $z$ if present. The empty
+triple has itself as tail. Let $\ell(e)$ be zero if either counter
+is positive, and the first bit of $z$ otherwise, using zero for
+the empty word. Then
+\begin{equation}\label{sc:tail}
+                         2f(e)=\ell(e)+f(\partial e).
+\end{equation}
+The triple for a component of a root uses $a=j,b=k$ on the
+\emph{same} input length lists as before, and the component's
+stored binary word $z$. The signed sum of the coefficient times
+$f(e)$ over a root's components equals its nominal reward when
+the outputs are correct.
+
+Give each component type its own auxiliary record subtype carrying
+a nonempty triple and its own request maps. For the two signs the
+rules are as follows.
+\begin{enumerate}[(i)]
+\item A positive type uses \emph{claims}. A claim with triple $e$
+makes two disjoint requests. Each target is either a root using
+this component with triple $e$, or a claim of this type with triple
+$e'$ satisfying $\partial e'=e$.
+\item A negative type uses \emph{debts}. A root using the component
+with nonempty triple $e$ requests one debt of this type with triple
+$e$. A debt with nonempty tail requests one debt of this type with
+that tail as triple. Use two common permutations for both kinds of
+sources, with a bit at the source choosing which one to use. At
+most two requests can reach any one debt.
+\end{enumerate}
+Whether a triple or its tail is empty is decided by the first two
+beads of its lists. A tail comparison checks the corresponding
+single deletion and two equalities, with the active list determined
+at the endpoint bearing the longer triple. These are all bounded
+local reads and comparisons.
+
+The actual local payment is the component coefficient times
+$\ell(e)$ at a claim, its negative at a debt, and zero elsewhere.
+Use a bit in $\{0,1\}$ even on malformed reads. Denote the sum of
+these payments by $L$. We will subtract $K E$ from $L$ for a fixed
+integer $K$ at the end.
+
+\begin{lemma}\label{sc:payments}
+Uniformly on the parameter box, $L$ is at most the sum of
+\eqref{sc:initial} and \eqref{sc:suffix} over the readable roots,
+plus $C_1 E$ for a fixed constant $C_1$.
+\end{lemma}
+
+\begin{proof}
+For a positive type let $A$ be its readable claims and $I$ its
+applicable readable roots. Discarding marked sources in the request
+count and using $0\le f\le1$ gives
+\[
+ 2\sum_{x\in A}f(e_x)
+       \le \sum_{x\in I}f(e_x)+\sum_{x\in A}f(\partial e_x)+2M .
+\]
+Indeed every unmarked claim takes two distinct targets, and each
+target can supply its indicated value just once. For a negative
+type let $D$ be its readable debts and $I$ its applicable readable
+roots. The incoming bound of two gives
+\[
+ \sum_{x\in I}f(e_x)+\sum_{x\in D}f(\partial e_x)
+                         \le 2\sum_{x\in D} f(e_x)+M .
+\]
+This time each marked source loses at most one request. Empty
+tails contribute zero. By \eqref{sc:tail} the first inequality
+bounds the sum of the claim bits from above and the second bounds
+the sum of the debt bits from below. Multiply by the corresponding
+nonnegative coefficients with the prescribed signs. The coefficients
+sum to at most $129$ over positive types and $192$ over negative
+types. Unreadable records cost at most $128M$ more in direct
+payments. Thus $L$ is at most the sum over readable roots computed
+with the \emph{stored} amounts, plus
+$(2\cdot129+192+128)M=578M$.
+
+Even for a false output, $f(j,k,z)\le2^{-j-k}$ for every stored
+word $z$. Put
+\begin{equation}\label{sc:sum}
+             \Delta=\sum_{j\ge1,\,k\ge0}2^{-j-k}P(j+k+1)
+                    =\sum_{l\ge1} l\,2^{-l}P(l+1)<\infty .
+\end{equation}
+At any one root the coefficients sum to at most $320$.
+By \eqref{interp:count}, replacing the stored amounts by the
+correct ones therefore costs at most $320\Delta E$.
+This proves the lemma with $C_1=578C_0+320\Delta$.
+\end{proof}
+
+\subsection{Bounding all the suffixes}
+
+Consider the readable roots at the designated parameters. For the
+purpose of this estimate declare every suffix of $u\ne u_*$ valid,
+and assign it continuation value $J_u(w)=1$, including for the
+empty suffix. For $u=u_*$ declare $w$ valid precisely when
+$[w]_2\in W_{u_*}$. The empty suffix is valid, and removing the
+last digit of a valid word preserves validity because truncation
+does not increase its fractional value. At a valid $w$ put
+\[
+ J_{u_*}(w)=\sup\left\{\binval([z]_2):
+                  z\text{ is a finite digit word and }wz
+                                    \text{ is valid}\right\}.
+\]
+The empty extension is allowed. In particular $J_{u_*}(\varnothing)
+=\beta$. For $\beta>0$ the finite base-four fractions below $\beta$
+approach it, also when $\beta=1$. For $\beta=0$ only zero has
+been admitted. In all cases $0\le J_u(w)\le1$ and for a valid
+child $wd$ one has
+\begin{equation}\label{sc:continuation}
+                         d+J_u(wd)\le4J_u(w).
+\end{equation}
+For the designated prefix this follows by prepending $d$ to the
+extensions of $wd$. For the other prefixes it is just $d+1\le4$.
+
+Let $U_{j,k}$ be the sum of $2^{-j-k}\delta_j J_u(w)$ over
+the valid readable roots of lengths $j,k$. For $k\ge1$ let
+$D_{j,k}$ be the sum of their nominal suffix payments
+\eqref{sc:suffix}. An unmarked valid child of lengths $j,k$
+contributes at most $4\cdot2^{-j-k}\delta_j J_u(w^-)$ to
+$D_{j,k}+U_{j,k}$ by \eqref{sc:continuation}. Each of its two
+requested parents contributes $2\cdot2^{-j-k}\delta_j J_u(w^-)$
+to $U_{j,k-1}$. Both parents are readable and valid. Disjointness
+of the targets allows their contributions to be used only once.
+Adding back the marked children gives
+\[
+             D_{j,k}+U_{j,k}
+                  \le U_{j,k-1}+4\cdot2^{-j-k}\delta_j M .
+\]
+Summing in $k$ leaves only the initial continuation value on the
+right, besides the summable errors. No parent is required to have
+a child. On a finite action only finitely many of these sums are
+nonzero. The invalid suffix roots all have $u=u_*$ and
+$u[w]_2\notin W$. Their total nominal payment is bounded by
+$3\Delta E$ by \eqref{sc:sum} and the second count in
+Theorem~\ref{interp:theorem}(i).
+
+Combining this estimate with Lemma~\ref{sc:payments} gives
+\[
+ L\le
+ \sum_{\text{readable initial roots}}
+ 2^{-j}\big(\delta_j J_u(\varnothing)-\norm{v(u)-t}^2\big)
+ +C_2 E .
+\]
+Here $C_2=C_1+4C_0+3\Delta$ suffices since
+$\sum_{j,k\ge1}2^{-j-k}=1$.
+By \eqref{sc:separation} every summand at a different prefix is
+negative. At $u_*$ each is $2^{-j_*}\delta_{j_*}\beta$. Using
+\eqref{sc:counts} at that grade yields
+\begin{equation}\label{sc:upper}
+             L\le\frac{N}{B_*}\,2^{-2j_*}\delta_{j_*}\beta
+                         +C_3 E .
+\end{equation}
+We may take $C_3=C_2+2C_0$. The constants depend on the fixed construction, including the
+choice of $B_*$, and are independent of the designated prefix,
+the cut value and the action. Once $B_*$ is chosen, use an integer
+$K>C_3$. The local score given by the actual payment less $K$
+at a vertex with any failed check has mean $(L-K E)/N$. This
+proves the upper bound in \eqref{sc:value} for the coloured
+construction.
+
+\subsection{Filling the requests exactly}
+
+We determine $B_*$ by bounding the size of error-free examples.
+Fix the designated word $u_*$ and any valid suffix
+$w=d_1\cdots d_{k_*}$. Choose a positive integer $N_0$ subject
+to finitely many divisibility conditions below. At each length
+$0\le k\le k_*$ take
+\[
+                     \frac{N_0}{2^{j_*+k}}
+\]
+roots with the designated word and the length $k$ prefix of $w$.
+There are no other roots. All the nonempty digit prefixes pass
+the membership test, so Theorem~\ref{interp:theorem}(ii) provides
+these histories upon making each count a multiple of its required
+integer. Add $N_0/2^j$ carriers at each grade $0\le j<j_*$.
+In each of the two-parent constructions, the preceding layer has
+twice the size of the layer making the requests. Split it into
+equal incoming slot classes and use a bijection to each class.
+This includes the requests from initial roots to carriers and
+from the first suffix layer to initial roots.
+
+For a component on a group of $r$ roots with common nonempty
+triple $e$, take $r/2$ payment records of its type with triple
+$e$, then $r/4$ with $\partial e$ if nonempty, and continue
+halving until the next triple is empty. A positive component uses
+the two disjoint bijections from each claim layer onto the two
+halves of the preceding layer, beginning with the roots. For a
+negative component, split the preceding layer in half and use a
+bijection from each half onto the next debt layer. The two values of
+the source bit distinguish these bijections. Use separate chains for different
+components and groups, even for coincident triples. By
+\eqref{sc:tail} the sum of the first bits on a chain is
+\[
+            r\sum_{a\ge0}2^{-a-1}\ell(\partial^a e)=r f(e).
+\]
+Thus each component pays exactly its nominal amount with the
+desired sign and coefficient. Every chain has finite length.
+Taking a sufficiently divisible $N_0$ meets all requirements for
+these halvings and for the histories simultaneously.
+
+The number of payment records in each chain is at most $r$. Their
+list lengths are polynomially bounded in $j+k+1$ by the actual
+output lengths and the two unary counters. Lemma~\ref{interp:marks}
+allows all true comparisons to be realized on the private lists.
+With $h$ list positions after adding the auxiliary records and
+the time and length bound $T$ of the interpreter, we can take
+\[
+                P_1=\big((T+1)^2+130\big)\big(1+h(T+1)\big).
+\]
+Indeed there are at most $130$ component types and auxiliary list
+lengths only decrease along a chain. This bounds the number of
+vertices per root by $P_1(j+k+1)$ including its share of histories,
+payment records and beads. It also bounds the cost of a carrier
+by $P_1(j+1)$, taking $T(l)\ge l$. The combined count is at most
+\[
+ N_0\left(\sum_{j\ge0}2^{-j}P_1(j+1)
+       +\sum_{j\ge1,\,k\ge0}2^{-j-k}P_1(j+k+1)\right).
+\]
+Both sums are finite. The grade-zero slots use only extra
+permutation names and an independent slot label in the colour
+of each vertex. They need no additional records or lists, so $P_1$ can
+be chosen independently of $B_*$. Neither $P_1$ nor the sums
+depend on the divisibility requirements for $N_0$.
+
+Choose $B_*$ once, larger than the parenthesis. Add padding to
+reach $N=B_*N_0$ vertices. Partition all vertices into $B_*$
+classes of size $N_0$ by the new slot field. Map the grade-zero
+carriers bijectively to each class under its designated request
+map. Every partial injection for a given name has disjoint
+sources and disjoint targets, and the unused domains can be
+matched to the unused ranges independently. All checks now pass.
+The initial rewards sum to zero at the designated parameters,
+so the mean is
+\[
+ \frac{1}{B_*N_0}\sum_{k=1}^{k_*}
+       \frac{N_0}{2^{j_*+k}}\,2^{-j_*-k}\delta_{j_*}d_k
+     =\frac{2^{-6j_*-5}}{B_*}\sum_{k=1}^{k_*}d_k4^{-k}.
+\]
+Take the empty suffix for $\beta=0$ and valid finite fractions
+approaching $\beta$ from below for $\beta>0$. This supplies the
+required lower bound with a single $B_*$ and penalty $K$.
+
+\subsection{Removing the colours}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{sc:G}]
+Introduce a permutation $P$ for each colour bit and read the bit
+as $[P x=x]$. Every uncoloured action gives a colouring this way.
+Conversely, given a coloured action, take two copies and use the
+old permutations within each copy. For each bit let its new
+permutation fix both copies at vertices where the bit is one,
+and interchange the copies at the remaining vertices. This
+preserves the mean exactly. Reading the bit at $a x$ uses the
+fixed-point query for $a^{-1}P a$. The endpoint comparisons
+were already fixed-point queries. Thus there is a single finite
+word list for all the tests and payments.
+
+Every entry of the resulting table is rational affine in $(t,c)$,
+since the rules do not use these parameters and the coefficient
+table is affine. Include the empty word and multiply the entire
+table by its Boolean bit. This bit is one in every action, so
+the bounds just proved are unchanged. On the formal Boolean cube
+the resulting table $\phi_\nu$ vanishes at zero and
+$|\phi_\nu|\le K+128$ on the whole cube. In particular its
+multilinear expansion has zero constant term when the identity
+representative is kept as a formal variable, as in
+\cite[Sections~13.1--13.2]{One}. This is the convention used in
+passing to entropy deficits below.
+\end{proof}
