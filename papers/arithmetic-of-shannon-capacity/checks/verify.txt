@@ -1,0 +1,8 @@
+Petersen: rank 5 for K-J, stars and binomial bound through n=80
+Binary pair: exact PSD rank for X minus J = 25
+Binary pair: exact PSD rank for Y minus J = 6
+Sign graph: independence 4 by exhaustion, paths through n=4
+Quintic: 552 trial divisions mod 23, irreducible (2,3) factors mod 13
+Three length sets through n=89, rational denominators through d=120,
+and the strict finite cubic bound at multiples of 3 through n=60
+All finite checks passed.

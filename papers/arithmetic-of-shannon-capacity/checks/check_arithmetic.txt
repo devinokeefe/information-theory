@@ -1,0 +1,5 @@
+Degree schedules: 12 generator-set and divisor pairs
+Quadratic field: two signed integral targets, eight allowed exponents
+Positive representation: eight positive multiplicities and zero derivative
+Progression: 6 value and derivative identities including both residue endpoints
+All arithmetic checks passed.

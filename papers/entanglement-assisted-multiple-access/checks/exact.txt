@@ -1,0 +1,7 @@
+Choi partial trace: 144 entries per channel, exact
+Positive Choi lower bound: 2^-42 times I_48
+Re((20+i)^32) = -12457391190494371373909503487110534598399
+16 |Re((20+i)^32)| < 401^16: passed
+Witness length 16: F > 9/10, L <= 31, both noise levels
+9/310 > 11/[401(1-46 eta)]: passed
+Exact two-tag covariance comparisons: 14300

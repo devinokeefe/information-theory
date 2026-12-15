@@ -1,0 +1,107 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\newcommand{\EACap}{\mathcal C_{\rm E}}
+\newcommand{\Dep}{\mathcal D_\eta}
+\newcommand{\Env}{\mathcal E_\eta}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\mix}{\tau}
+\newcommand{\lam}{\rho}
+\newcommand{\hb}{h_2}
+\newcommand{\rel}{D_{\rm bin}}
+\newcommand{\fin}{\mathcal T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\di}{\operatorname{diag}}
+\title[Entanglement-assisted multiple access]{Unbounded block lengths for the\\
+entanglement-assisted classical capacity\\
+region of a multiple-access channel}
+\date{15 December 2026}
+\keywords{Quantum multiple access, entanglement assistance, classical capacity region, regularization, superadditivity}
+\hypersetup{pdftitle={Unbounded block lengths for the entanglement-assisted classical capacity region of a multiple-access channel},
+pdfauthor={},pdfsubject={A fixed channel with two independent senders and output dimension four}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We give a two-sender quantum multiple-access channel for which no finite block cutoff in the Hsieh--Devetak--Winter formula yields the full entanglement-assisted classical capacity region. The inputs have dimensions $2$ and $6$, and the output has dimension $4$. The Choi matrix has entries in $\mathbb Q(i)$ and can be chosen positive definite. Each sender shares unlimited entanglement independently with the receiver. A single use attains the maximum sum rate. To separate the regions near this point we compare the first sender's rate with the loss in sum rate. Even if a finite block attains the optimal first-order ratio, correlations impose an extra quadratic cost at every fixed cutoff. Randomizing the positions of a fixed pattern in longer blocks reduces this cost.
+\end{abstract}
+\maketitle
+\noindent{\small\textit{Research disclosure.} The arguments, manuscript and code were developed in an AI research session. The accompanying repository describes the checks and their scope.}
+
+\section{The region and the example}\label{sec:intro}
+Two senders $A,C$ transmit independent classical messages to one receiver $B$ over a memoryless quantum channel. Each sender can share arbitrary prior entanglement with the receiver. The two shared states are independent, and the senders neither communicate nor share entanglement with one another. The receiver decodes jointly. Write $\EACap$ for the closed region of achievable rates in bits per channel use, with vanishing maximal error over message pairs in the model of Hsieh, Devetak and Winter \cite[\S III.C]{HDW}.
+
+In Section VI of their paper \cite[p.~10]{HDW}, the authors write, \textquotedblleft We do not know if the regularization in our main theorem is actually necessary.\textquotedblright\ We give an example where their formula requires arbitrarily long blocks. The conclusion concerns that formula and leaves open the possibility of other descriptions of the same region.
+
+\subsection{The cutoff}
+All logarithms are base two except $\ln$. Write $S$ for von Neumann entropy, $H$ for Shannon entropy and $\hb$ for binary entropy. For $k$ channel uses take a product of purifications
+$\ket{\psi}_{R_A A^k}\ket{\varphi}_{R_C C^k}$.
+Within each sender's block all correlations are allowed. On the output define
+\begin{equation}\label{eq:triple}
+ f=I(R_A:B^kR_C),\quad g=I(R_C:B^kR_A),\quad
+ s=I(R_A R_C:B^k).
+\end{equation}
+Independence gives $I(R_A:R_C)=0$, so $f=I(R_A:B^k|R_C)$ and likewise for $g$. Let $\fin_k$ be the set of all triples $(f,g,s)/k$. For each positive integer $b$ define
+\begin{equation}\label{eq:cutoff}
+ \Reg_b=\left\{(R_1,R_2)\in\R_{\ge0}^2\ \middle|\
+ \begin{aligned}
+ &(R_1,R_2,R_1+R_2)\le t\\
+ &\text{for some }t\in\conv\bigcup_{k=1}^b\fin_k
+ \end{aligned}\right\}
+\end{equation}
+with coordinatewise inequality. The three upper bounds can be averaged before imposing the rate constraints. The cutoff concerns the formula for the region. Achieving a point given by one block can involve coding over many repetitions.
+
+\begin{theorem}\label{th:fixed}
+For either fixed value $\eta\in\{0,2^{-40}\}$ the channel $\chan_\eta$ below has dimensions $(2,6)\to4$ and Choi entries in $\mathbb Q(i)$. Its Choi matrix is positive definite for $\eta=2^{-40}$. For every finite $b\ge1$,
+\[
+                 \Reg_b(\chan_\eta)\subsetneq\EACap(\chan_\eta).
+\]
+The maximum of $R_1+R_2$ is attained only at $(0,T)\in\Reg_1$, with
+\begin{equation}\label{eq:T}
+ T=4-H(1-15\eta/16,\underbrace{\eta/16,\ldots,\eta/16}_{15}).
+\end{equation}
+For each $b$ there is a $t>0$ such that the maximum of $R_1+t(R_1+R_2)$ on $\EACap$ strictly exceeds its maximum on $\Reg_b$.
+\end{theorem}
+
+\subsection{The channel}
+Let $d=4$, $\ell=\log d=2$, $\mix=I_d/d$, $\theta=\arctan(1/20)$ and $Z=\di(1,-1)$. Measure $A$ in the computational basis to obtain $x\in\{0,1\}$. On $C=\mathbb C^4\oplus\mathbb C^2$ measure which summand is occupied. On the first, called the \emph{payload}, pass the state to the output unchanged. On the second, called \emph{active}, apply
+\begin{equation}\label{eq:gate}
+ U_x=\exp(i(-1)^x\theta Z)=\frac{20 I+i(-1)^x Z}{\sqrt{401}}
+\end{equation}
+and embed the result into the first two output coordinates. Discard both measured labels. This defines $\chan_0$. Put $\lam=1-\eta$ and
+\[
+ \chan_\eta=\Dep\circ\chan_0,\qquad
+ \Dep(D)=\lam D+\eta\mix\tr D.
+\]
+The four Kraus maps for $\chan_0$ each select one value of $x$ and one summand, then apply the indicated isometry. Their squared denominators are $1$ or $401$. For the unnormalized Choi matrix with input index first,
+\[
+ J(\chan_\eta)=\lam J(\chan_0)+\eta I_{12}\otimes\mix.
+\]
+This proves the arithmetic and definiteness claims.
+
+\subsection{Operational interpretation and support functions}
+The coding theorem \cite[Theorem~6, (42)--(44)]{HDW} gives the closure of the union of the rate polygons from single triples of all lengths. The chain rule gives
+\[
+ 0\le f,g\le s,\quad s-f=I(R_C:B^k),\quad
+ s-g=I(R_A:B^k),\quad f+g-s=I(R_A:R_C|B^k)\ge0 .
+\]
+For a nonnegative linear objective with first weight at least the second, a maximizing vertex is $(f,s-f)/k$. For the opposite ordering interchange the senders. The same vertex formulas hold for convex combinations of triples, so averaging the bounds gives precisely the convex hull of the individual polygons. Indeed, their support functions agree in all nonnegative directions, and a negative weight can be set to zero by downward closure. These sets are compact because the input density matrices form compact sets, purifications may use the canonical square root and the entropies are continuous. The convex hull of a compact set in finite dimensions is compact. Time sharing by concatenating codes gives convexity of $\EACap$. Consequently
+\begin{equation}\label{eq:support}
+ \EACap=\overline{\bigcup_b\Reg_b},\qquad
+ \max_{\Reg_b}\{R_1+t(R_1+R_2-T)\}
+       =\max_{1\le k\le b,\ \psi,\varphi}\frac{f-t(kT-s)}{k}\quad(t>0).
+\end{equation}
+
+\subsection{Related work and proof idea}
+Hsieh, Devetak and Winter already gave a single-use sum bound \cite[(45)]{HDW}. Czekaj and Horodecki \cite[p.~3]{CH} raised the assisted additivity question in their work on unassisted classical communication. Shi et al.\ \cite[Theorem~1 and p.~8]{Shi} obtained the region for more senders and asked about superadditivity. Shi and Zhuang \cite[Theorem~1, Lemma~3]{SZ} proved sum-rate additivity and bounded a subset rate under an independence condition across uses on the other inputs. Here both senders can correlate their own inputs across uses. The question in \cite[\S VI]{SZ} about phase-insensitive bosonic Gaussian channels concerns a different class of channels.
+
+Parallel weak gates can generate more entanglement per gate on correlated inputs \cite[\S V.A.2]{Nielsen}. For binary unitary memory cells, Lupo and Pirandola \cite[(12)--(18)]{LP} give the repetition strategy used on the active positions in Section~\ref{sec:active}. Here the relative unitary $U_0^\dagger U_1$ has eigenphase separation $4\theta$, and the second sender with its reference supplies the probe. The key issue is what happens if the best ratio of information to activation cost is already attained by some finite pattern. Section~\ref{sec:cost} detects active pairs through their output correlations. Section~\ref{sec:spread} spreads each bit over many possible positions. Section~\ref{sec:gap} compares the resulting quadratic losses. The supporting direction can depend on $b$. We draw no conclusion about a fixed exposed point or the computability of the region.
+
+\input{active}
+\input{cost}
+\input{spread}
+\input{gap}
+\appendix
+\input{contraction}
+\input{references}
+\end{document}

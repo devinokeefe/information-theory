@@ -1,0 +1,90 @@
+\section{A code from partial fractions}\label{s:rate}
+
+A perfect qubit after a long wait need give only a very small rate by repetition. The construction in this section makes the wait a one-time cost. We give a graph which remains transitive alongside \emph{any} transitive space, yet admits a large code as soon as a small noiseless system can be supplied. The logarithm of the required helper dimension per use tends to zero.
+
+\subsection{The scalar cancellation}
+Fix $n\ge2$. Let
+\[
+             x_j=2j\quad(0\le j\le n),\qquad a_i=2i-1\quad(1\le i\le n).
+\]
+These local $a_i$ have no relation to the parameter $a$ in the seed. Define the rational weights $p_j$ by
+\begin{equation}\label{e:cauchy}
+ \frac{\prod_{i=1}^n (x-a_i)}{\prod_{j=0}^n(x-x_j)}
+      = \sum_{j=0}^n\frac{p_j}{x-x_j},\qquad
+ p_j=\frac{\prod_i(x_j-a_i)}{\prod_{l\ne j}(x_j-x_l)}.
+\end{equation}
+The two lists interlace, so each residue is positive. Comparing leading terms gives $\sum_jp_j=1$. For \emph{every} nonempty $J\subseteq\{1,\ldots,n\}$ one has
+\begin{equation}\label{e:cancel}
+                    \sum_{j=0}^n p_j\prod_{i\in J}(x_j-a_i)^{-1}=0 .
+\end{equation}
+Indeed the singleton identities follow by evaluating \eqref{e:cauchy} at the $a_i$. The rational function $\prod_{i\in J}(x-a_i)^{-1}$ is a linear combination of the corresponding simple fractions.
+
+\subsection{A lattice of shifts}
+
+Park and Heo \cite[Theorems~12 and 15]{PH} used two adjacent shifts with a noiseless qubit for a classical code. In one coordinate with multiplier $-1$ we keep the alternating off-diagonals and restrict the diagonal to the span of the identity and the alternating signs. This allows scalar compression. Multiple coordinates will implement all the factors in~\eqref{e:cancel} with the same control register.
+Choose nonzero rational coordinates $\lambda_1,\ldots,\lambda_r$ and nonnegative integral shift vectors $\delta_{ij}\in\{0,\ldots,w\}^r$ such that
+\begin{equation}\label{e:shift}
+       \lambda^{\delta_{ij}}=(x_j-a_i)^{-1},\qquad
+                         z^\beta=\prod_{\nu=1}^r z_\nu^{\beta_\nu}.
+\end{equation}
+For example take one coordinate per distinct signed odd difference $x_j-a_i$, give it the reciprocal value and use a single unit shift. This needs $r=2n$ and $w=1$.
+
+For the sharper bound we can use one coordinate of value $-1$ and one coordinate of value $1/p$ per odd prime $p\le2n$. The shifts are the sign bit and the prime exponents of $|x_j-a_i|$. Then $r=O(n/\log n)$ and $w=\lceil\log_2(2n)\rceil$ works. For the elementary prime count bound, each prime between $l$ and $2l$, excluding $l$, divides $\binom{2l}l\le4^l$. This bounds the sum of their logarithms by $O(l)$. Summing over dyadic ranges and separating primes below $\sqrt{2n}$ gives the asserted count.
+
+Fix integers $L>w$ and $M\ge1$. Put
+\[
+         P=\{0,\ldots,L-1\}^r,\quad P'=\{0,\ldots,L-w-1\}^r,
+             \qquad \ell=(L-1)\bbone .
+\]
+On $\C^P\otimes\C^M$ use the graph $G$ spanned by identity together with
+\begin{equation}\label{e:grid}
+    u(t)v(t)^\TT\otimes Z,\qquad
+    u(t)_\alpha=t^\alpha,\quad v(t)_\alpha=\lambda^\alpha t^{\ell-\alpha},
+      \quad \alpha\in P,\quad Z\in M_M ,
+\end{equation}
+for nonzero rational values of each coordinate of $t$. Equivalently, take all the coefficient matrices. This is a rational operator system. The coefficient for difference $\alpha-\beta=c$ has entries $\lambda^\beta$ in those positions and zero elsewhere. Its transpose is $\lambda^{-c}$ times the coefficient for $-c$. Both polynomial vector families span, since the monomials are distinct and all weights are nonzero. Taking rank-one $Z$ with independent vector factors shows by Lemma~\ref{l:polynomial} that $G$ preserves transitivity under tensor product.
+
+\begin{lemma}[Recyclable code]\label{l:amplify}
+With a noiseless system of dimension $n+1$ the graph $G^{\otimes n}$ admits a quantum code of dimension
+\[
+                         B=\big[M(L-w)^r\big]^n .
+\]
+\end{lemma}
+\begin{proof}
+For position $i$ and label $j$, the isometry $U_{ij}$ embeds $\C^{P'}\otimes\C^M$ into $\C^P\otimes\C^M$ by shifting the first index by $\delta_{ij}$ and leaving the second index alone. Use as joint encoding the isometry
+\[
+       U\psi=\sum_{j=0}^n\sqrt{p_j}
+                    \left(\bigotimes_{i=1}^n U_{ij}\right)\psi\otimes\ket j .
+\]
+The last factor is transmitted by the noiseless system. For a test in \eqref{e:grid}, compression by $U_{ij}$ gives its unshifted compression multiplied by $\lambda^{\delta_{ij}}$. In fact the two shifted indices contribute inverse powers of $t$ which cancel, leaving exactly this scalar from the second factor. Identity always compresses to identity.
+
+Test the last register by identity as required for a noiseless system. Cross terms in $j$ vanish. For a product of local tests with generators of \eqref{e:grid} in a nonempty set $J$ of positions and identities elsewhere, the compressed matrix is its unshifted compression times the sum in \eqref{e:cancel}, by \eqref{e:shift}. Thus it is zero. The all-identity test has scalar compression as well. Linearity proves the claim.
+\end{proof}
+
+For instance, $n=2$ gives $x=(0,2,4)$ and weights $(3,2,3)/8$. The two rows of shift multipliers are $(-1,1,1/3)$ and $(-1/3,-1,1)$. Both rows and their entrywise product have mean zero. Precisely the same three weights work for all choices of the two local graph tests.
+
+\subsection{Removing all assistance}
+Take the combined graph
+\[
+              S=S_+\boxD S_-\boxD G
+\]
+and add a full matrix block by the same operation if padding is needed. Use the parameters from Lemma~\ref{l:delay}. Every word through length $h$ is transitive by the property of $G$, full matrix spaces and the seed. Lemma~\ref{l:roles} gives $\alpha_C(S^{\otimes h})=1$.
+
+A finite number of seed words supplies at least $n+1$ perfect dimensions. Suppose $R$ dimensions have already been obtained. Inside their code choose a subspace of dimension $(n+1)\ff{R/(n+1)}$. Use the first factor of this subspace for the last register of Lemma~\ref{l:amplify}, with $n$ fresh $G$ sites, and leave the other factor untouched. This gives
+\begin{equation}\label{e:iterate}
+                    R_{\rm new}=B\ff{R/(n+1)}.
+\end{equation}
+This is a composition of encoders on a single block. To check it directly, compress each product test first on the old code, giving a scalar times identity there, and then on the new code. No communication from the receiver, prior entanglement or external helper is used. When $B>2(n+1)$, \eqref{e:iterate} grows at least geometrically from $R\ge n+1$. The successive ratios tend to $B/(n+1)$. Dividing the logarithms by the total number of sites, the initial seed cost disappears and
+\begin{equation}\label{e:rate}
+             Q_0(S)\ \ge\ \log_2(ML^r)
+               -r\log_2\frac{L}{L-w}-\frac{\log_2(n+1)}n .
+\end{equation}
+Here capacities of a graph mean those of any realization.
+
+\begin{proof}[Proof of Theorems~\ref{t:main} and~\ref{t:pair}]
+Use the prime coordinates, $L=n^3$ and $n=\ff{\gamma\log_2d}$ for a sufficiently small constant $\gamma>0$. Since $r=O(n/\log n)$ we have $L^r\le\sqrt d$ eventually. Let $M=\ff{(d-64)/L^r}$ and pad the unused input dimensions. Then $ML^r\ge d-64-\sqrt d$ and $r\log_2(L/(L-w))=O(n^{-2})$. Equation \eqref{e:rate} gives \eqref{e:main}. Lemma~\ref{l:realization} realizes $S$ in the claimed arithmetic and dimensions.
+
+For the pair give each channel its own $G$ but only one of the two seed types, using the same full-rectangle construction and padding to $d$. Individual transitivity at every length follows from Lemma~\ref{l:delay}(ii), and the short mixed products are transitive as before. Within finitely many paired uses one can run any required finite word of the two seed types, fixing the unused inputs. Prepare two helper systems in this way. Run \eqref{e:iterate} on the two $G$ blocks in parallel. The lower bound is twice \eqref{e:rate} per paired use.
+\end{proof}
+
+The single-channel proof also gives a useful dichotomy for arbitrary positive $a,b$. If all mixed seed words are transitive then the combined channel has $C_0=0$. If one word transmits a qubit then \eqref{e:rate} holds. We shall use this dichotomy in Section~\ref{s:decision}.

@@ -1,0 +1,145 @@
+\section{The loss in sum rate}\label{sec:cost}
+
+Write $D$ for relative entropy in bits and $\rel(u\Vert v)=D(\Ber(u)\Vert\Ber(v))$. The following estimate concerns classical inputs to the quantum complementary channel. We give the proof in Appendix~\ref{sec:appendix}.
+\begin{lemma}[Contraction]\label{lem:contr}
+For all distributions $P,Q$ on the four basis labels,
+\[
+ D(\Env(P)\Vert\Env(Q))\le \tfrac12 D(P\Vert Q).
+\]
+\end{lemma}
+Define for any such $P$
+\[
+ G(P)=D(P\Vert\mix)-D(\Env(P)\Vert\sigma),\quad
+ P_u=(u/2,u/2,(1-u)/2,(1-u)/2),\quad G_0(u)=G(P_u).
+\]
+For any mixture $P=\sum_a q_a P_a$, subtraction of the two relative entropy identities and Lemma~\ref{lem:contr} give
+\begin{equation}\label{eq:Jensen}
+ \sum_a q_a G(P_a)-G(P)
+ =\sum_a q_a[D(P_a\Vert P)-D(\Env(P_a)\Vert\Env(P))]
+ \ge \tfrac12\sum_a q_a D(P_a\Vert P).
+\end{equation}
+In particular $G$ is convex. The fixed diagonal gives $D(\Env(P)\Vert\sigma)=e-S(\Env(P))$, with the logarithm taken on the support. Using a purification as in Lemma~\ref{lem:flip}, unitary covariance of $\Dep$ gives invariance of $G$ under permutations of the four labels. Thus if the first two labels have total probability $u$, averaging within each pair gives $G(P)\ge G_0(u)$. Put $v=1/2$. We have
+\begin{equation}\label{eq:G}
+ \tfrac12\rel(u\Vert v)\le G_0(u)\le \rel(u\Vert v),\qquad G_0(v)=0.
+\end{equation}
+
+\subsection{The one-site cost}
+For $0\le p,u\le1$ set
+\begin{equation}\label{eq:U}
+ \begin{split}
+ w(p,u)&=\eta v+\lam[p+(1-p)u],\\
+ A(p,u)&=(1-p)G_0(u)+\rel(w(p,u)\Vert v),\\
+ U(p)&=\min_{0\le u\le1} A(p,u).
+ \end{split}
+\end{equation}
+The variable $p$ will be the probability of an active tag, and $u$ the probability that an inactive payload falls in the first two coordinates before noise.
+\begin{lemma}\label{lem:U}
+For both channels,
+\begin{equation}\label{eq:Ubound}
+ p^2/12\le U(p)\le2p^2,\qquad
+ U(p)=c p^2+o(p^2)\quad(p\downarrow0),
+ \qquad c=\frac{a d_1}{4(a+d_1)},
+\end{equation}
+where $a=G_0''(v)/2$ and $d_1=2\lam^2/\ln2$. Every minimizer satisfies $|u-v|\le2p$ when $p\le1/2$.
+\end{lemma}
+\begin{proof}
+Pinsker's inequality in bits is $D(P\Vert Q)\ge(2/\ln2)\tv(P,Q)^2$, where $\tv=\norm{P-Q}_1/2$. Put $z=(1-p)(u-v)$. From \eqref{eq:G} and $\lam\ge1/2$,
+\[
+ A(p,u)\ge (1-p)(u-v)^2+\tfrac12(z+p/2)^2
+       \ge z^2+\tfrac12(z+p/2)^2\ge p^2/12.
+\]
+At $u=v$, the bound $D(P\Vert Q)\le\chi^2(P,Q)/\ln2$ from $\ln x\le x-1$ gives $A(p,v)\le \lam^2p^2/\ln2\le2p^2$. The estimate on a minimizer follows from the first square above.
+
+For $\eta>0$ the output $\Env(P_v)=\sigma$ is strictly positive, so $G_0$ is smooth near $v$. At $\eta=0$ it is just $\rel(u\Vert v)$. Its first derivative at $v$ vanishes, and \eqref{eq:G} gives $1/\ln2\le a\le2/\ln2$. For $u=v+tp$ Taylor expansion gives
+\[
+ A(p,u)/p^2=a t^2+d_1(t+1/2)^2+o(1)
+\]
+uniformly on $|t|\le2$. The quadratic is minimized at $t=-d_1/[2(a+d_1)]$, an admissible value for small $p$. The uniform expansion and the bound on all minimizers prove \eqref{eq:Ubound}.
+\end{proof}
+
+\subsection{Conditional payload costs}
+For the random set $r$, let $p_i=\Pr(i\in r)$, $p_{ij}=\Pr(i,j\in r)$ for $i\ne j$ and $p=k^{-1}\sum_i p_i$. Write $\Delta=kT-s$. We claim that
+\begin{equation}\label{eq:Delta}
+ \Delta-L=D(B^k\Vert\mix^{\otimes k})+\sum_r\pi_r\,D_r ,
+\end{equation}
+where in active-first order
+\begin{equation}\label{eq:Dr}
+ \begin{split}
+ D_r={}&D(P_r\Vert P_{Y_r}\otimes\mix^{\otimes(k-m)})\\
+       &-D(\Env^{\otimes k}(P_r)\Vert
+              \Env^{\otimes m}(P_{Y_r})\otimes\sigma^{\otimes(k-m)}).
+ \end{split}
+\end{equation}
+Indeed the first divergence in \eqref{eq:Dr} is $(k-m)\ell-H(W_{r^c}|Y_r)$, while the second equals
+\[
+ S(\Env^{\otimes m}(P_{Y_r}))+(k-m)e-S(\Env^{\otimes k}(P_r)).
+\]
+This follows by tracing against the logarithm of the product reference, using its actual active marginal and the fixed complementary diagonal at inactive sites. Substitution of \eqref{eq:L} and \eqref{eq:s} gives \eqref{eq:Delta}.
+
+Order the inactive positions and put $V_i=(Y_r,W_{<i})$, with $W_{<i}$ the earlier payloads. For every $r$ with positive probability,
+\begin{equation}\label{eq:chain}
+       D_r\ge \sum_{i\notin r}\E_{V_i|r}G(P_{W_i|r,V_i}).
+\end{equation}
+The first divergence has the classical chain rule. For the second, let $E_{<i}$ consist of the active and earlier complementary outputs and $E_i$ the new one. Its successive increments are
+$D(P_{E_{<i} E_i}\Vert P_{E_{<i}}\otimes\sigma)$,
+where $P_E$ denotes the corresponding quantum state. This sum telescopes by the entropy identity above. Each increment is at most $\E_{V_i|r}D(\Env(P_{W_i|r,V_i})\Vert\sigma)$ by data processing from the classical record $V_i$ to $E_{<i}$. For product payloads independent of $Y_r$ given $r$, every such comparison is an equality.
+
+Let $Z_i$ indicate that the output coordinate lies in the first pair before noise, and $\widetilde Z_i$ the same indicator after noise. We have $Z_i=1$ on active sites. Define
+\[
+ u_i=\Pr(Z_i=1\mid i\notin r),\qquad w_i=w(p_i,u_i),
+\]
+using $u_i=v$ on null conditioning. Thus $\Pr(\widetilde Z_i=1)=w_i$. Put
+\begin{align}
+ D_{\rm out}&=D(P_{\widetilde Z}\Vert\textstyle\bigotimes_i\Ber(w_i)),\nonumber\\
+ D_{\rm in}&=\sum_r\pi_r D(P_{Z_{r^c}|r}\Vert
+                         \textstyle\bigotimes_{i\notin r}\Ber(u_i)).
+ \label{eq:remainders}
+\end{align}
+In \eqref{eq:chain}, average at each $i$ over the histories and sets $r$ conditional on $i\notin r$. The mean law $\bar P_i$ of $W_i$ has first-pair probability $u_i$. By \eqref{eq:Jensen} the total contribution is at least
+\[
+ \sum_i(1-p_i)G_0(u_i)+
+ \tfrac12\sum_r\pi_r D(P_r\Vert P_{Y_r}\otimes
+                    \textstyle\bigotimes_{i\notin r}\bar P_i).
+\]
+The second sum comes from the classical chain rule against the fixed inactive marginals. Dropping $Y_r$ and retaining only the payload indicators gives at least $D_{\rm in}/2$ for the last term. On the output side, coarse-graining to $\widetilde Z$ and expanding against a product gives
+\[
+ D(B^k\Vert\mix^{\otimes k})\ge\sum_i\rel(w_i\Vert v)+D_{\rm out}.
+\]
+No independence among the input sites was assumed.
+
+\subsection{The cost of active pairs}
+\begin{proposition}\label{prop:pair}
+At any length $k$ and all diagonal inputs, put
+\[
+ R=D_{\rm out}+\tfrac12D_{\rm in}
+                   +\sum_i\big[A(p_i,u_i)-U(p_i)\big]\ge0.
+\]
+Then
+\begin{equation}\label{eq:pair}
+ \Delta\ge L+\sum_i U(p_i)+R,\qquad
+ R\ge 2^{-13}(p_{ij}-p_i p_j)^2\quad(i\ne j).
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first bound follows from \eqref{eq:Delta} and the preceding estimates. For the second, use a comparison experiment with the same $r$. Set all active indicators to one and draw inactive indicators independently with means $u_i$. Then independently at each site replace the bit by an unbiased bit with probability $\eta$, exactly the transition induced by $\Dep$. The resulting law $Q$ has marginals $\Ber(w_i)$. Data processing from the joint record of $r$ and the inactive indicators yields $D(P_{\widetilde Z}\Vert Q)\le D_{\rm in}$. By Pinsker and the triangle inequality,
+\[
+ \tv(Q,\textstyle\bigotimes_i\Ber(w_i))
+ \le\sqrt{\ln2/2}\,(\sqrt{D_{\rm in}}+\sqrt{D_{\rm out}})
+ \le\sqrt{2R}.
+\]
+In the comparison experiment the two post-noise bits are independent given $r$, with conditional means $\eta v+\lam[u_i+(1-u_i)\ind_{\{i\in r\}}]$. Their covariance is
+\[
+           \lam^2(1-u_i)(1-u_j)(p_{ij}-p_i p_j).
+\]
+Its magnitude is bounded by the displayed total variation distance by testing the event that both bits equal one. If $u_i,u_j\le3/4$, the coefficient is at least $1/64$. This gives the stated constant.
+
+If $u_i>3/4$, then $w(p_i,u_i)\ge w(p_i,v)\ge v$. Comparing with $u=v$ in \eqref{eq:U}, using monotonicity of the binary divergence above $v$ and \eqref{eq:G}, gives
+\[
+ R\ge A(p_i,u_i)-A(p_i,v)
+       \ge(1-p_i)G_0(u_i)\ge(1-p_i)/16.
+\]
+Now $|p_{ij}-p_i p_j|\le1-p_i$ by writing the covariance in terms of the complement of the first event. The case $u_j>3/4$ is identical.
+\end{proof}
+
+\paragraph{The endpoint.}
+In particular $\Delta\ge L\ge0$, so $f\le\gamma\Delta$. By Lemma~\ref{lem:diag}, both bounds $s\le kT$ and $f\le\gamma(kT-s)$ persist for all inputs. Thus $R_1\le\gamma(T-R_1-R_2)$ on the closed region. A one-use all-payload input with law $\mix$ gives $f=0$ and $s=T$ by \eqref{eq:s}. This proves the assertion about the maximum sum in Theorem~\ref{th:fixed}.

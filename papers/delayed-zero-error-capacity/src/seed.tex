@@ -1,0 +1,90 @@
+\section{A delayed perfect qubit in a fixed dimension}\label{s:seed}
+
+We will use two graphs, each on a space of dimension $32$. For chosen positive numbers $a,b$ their product in certain multiplicities transmits a qubit. For generic $a,b$ every product is transitive. Both facts will follow from the same family of matrices.
+
+\subsection{A family on one bond}
+For an even integer $D\ge4$ write $H=M_D(\Q)$ with the real entrywise inner product, extended bilinearly when using complex coefficients. Let $\theta$ be the transpose map on $H$. Write $V$ for the span of the coefficient matrices of
+\begin{equation}\label{e:curve}
+ u(z)v(z)^\TT,\qquad
+ u(z)_j=z^j,\quad v(z)_j=(-1)^j z^{D-1-j},\quad 0\le j<D .
+\end{equation}
+These are Bhat's product vectors \cite[Theorems~1--3]{Bhat} with a signed reversal on the second side. Both vector families span. The trace vanishes by parity. The $2D-1$ coefficient matrices have disjoint nonempty supports, one on each diagonal. Transpose interchanges opposite diagonals up to a sign and fixes the middle coefficient. Thus $V\subseteq I_D^\perp$ is invariant under $\theta$, with symmetric and skew dimensions $D,D-1$ respectively.
+
+For $m\ge2$ take $D=2m$. Choose pairwise orthogonal rational subspaces $D_0,\ldots,D_{m-1}$ of $I_D^\perp$, with $D_0=V$, invariant under transpose with these same parity dimensions. This is possible since
+\[
+      mD\le D(D+1)/2-1,\qquad m(D-1)=D(D-1)/2 .
+\]
+Orthogonal rational bases within each parity can be obtained without normalization. Fix transpose-preserving identifications of all $D_i$ with $V$. These need only be linear isomorphisms.
+
+\subsection{Transfer matrices}
+For physical spaces of dimensions $D_+,D_-$, view a matrix in $M_{D_+}\otimes M_{D_-}$ as a linear map from $M_{D_-}$ to $M_{D_+}$. A simple tensor $A\otimes B$ gives the map
+\[
+                         Z\longmapsto A\,\Tr(B^\TT Z).
+\]
+We call this map the transfer matrix, using matrix units as coordinate vectors. Physical transpose of a block acts on its transfer as $X\mapsto\theta_+X\theta_-$. It does not reverse the direction of the transfer.
+
+At each of $l$ sites place an outgoing and an incoming space of dimension $D$. On every bond pair the outgoing space of site $i$ with the incoming space of $i+1$ by the normalized vector $D^{-1/2}\sum_j\ket{j,j}$, with cyclic indices. The expectation of physical blocks with transfers $X_i$ in this product of Bell vectors is
+\begin{equation}\label{e:cycle}
+                     D^{-l}\Tr(X_l\cdots X_1).
+\end{equation}
+Indeed a single bond contracts physical matrices by $D^{-1}\Tr(A^\TT B)$. Apply this to simple tensors and extend linearly. The formula also computes a matrix element between two codewords occupying different copies of the same physical spaces, by using the corresponding off-diagonal block at each site.
+
+\subsection{The two graphs}
+Here take $m=2$, $D=4$. At a site there are two physical blocks, labelled $c=0,1$. Each block is $\C^D\otimes\C^D$. Write
+\[
+            H=\Q I_D\oplus D_0\oplus D_1\oplus R
+\]
+orthogonally. For parameters $(t,\sigma)$ with $t\in\R$ and $\sigma\in\{1,-1\}$, define an operator system $S(t,\sigma)$ by the following transfer matrices. Tuples denote block diagonal action on this decomposition of $H$, after extending scalars to $\C$.
+\begin{align}
+ X^{00}&=(z,A_0,t A_1,0),&
+ X^{11}&=(z,A_1,t A_0,0),\label{e:diagrams}\\
+ X^{01}&=(0,A,\sigma t A,0).\label{e:cross}
+\end{align}
+Here $z$ is an arbitrary scalar and $A_0,A_1,A$ are arbitrary endomorphisms of $V$. The block $X^{10}$ ranges independently over the \emph{physical transposes} of the space in \eqref{e:cross}. Every block is given by its transfer. Transpose closure follows from the fixed identifications respecting $\theta$. The physical identity in each diagonal block is the transfer $Z\mapsto I_D\Tr Z$, acting by $D$ on the identity line and zero elsewhere. Hence this is an operator system. The generators can be taken polynomial in $t$ over $\Q$ and linearly independent for every $t$, by reading the first copy of $V$ and the scalar coordinate. We take the two types
+\[
+                      S_+=S(a,1),\qquad S_-=S(b,-1).
+\]
+
+\begin{lemma}[Resonance]\label{l:resonance}
+If $a^N b^M=1$ for positive integers $N,M$ with $M$ odd, a word of $N$ copies of $S_+$ and $M$ copies of $S_-$ has a two-dimensional quantum code.
+\end{lemma}
+\begin{proof}
+Use the Bell cycle of length $N+M$ with every site in label 0 for one codeword and every site in label 1 for the other. These are orthonormal. In \eqref{e:cycle} the diagonal expectations agree, because the two traces involving $A_0$ and $A_1$ trade places and the factor on the second trace is $a^Nb^M=1$. For the upper off-diagonal the trace is the trace of the product of the $A$'s times $1+(-1)^M a^N b^M=0$. The lower one vanishes by adjoint closure. These computations hold for arbitrary simple product tests, proving scalar compression.
+\end{proof}
+
+We state the algebraic step for any finite alphabet. The closedness for fixed tensor powers is related to the argument of Cubitt, Chen and Harrow \cite[Definition~14 and Lemma~15]{CCH}. We use the same degree search for a different alphabet in Section~\ref{s:symmetric}.
+
+\begin{lemma}[Finite obstructions]\label{l:obstruction}
+For each letter of a finite alphabet let a finite list of square matrices over $\Q[a,b]$ be given. The size may depend on the letter. Suppose every nonempty word of length at most $h$ gives a transitive product of spans over $\C$ at $(0,0)$. There is an effectively obtainable polynomial $P_h\in\Q[a,b]$ with $P_h(0,0)\ne0$ such that all these products remain transitive wherever $P_h\ne0$. In particular this holds for the two types $S_+,S_-$.
+\end{lemma}
+\begin{proof}
+Fix a word $w=(w_1,\ldots,w_l)$. Let $D_w$ be the product of its matrix sizes. Form the list $B_j(a,b)$ of all simple tensors obtained by taking one generator from each list in order. Its span is the product in question, even where some generating lists lose rank.
+
+Use $D_w^2$ variables $X_{rs}$. Impose the linear forms
+\[
+         \sum_{r,s}(B_j(a,b))_{rs}X_{rs}=0\qquad\text{for all }j
+\]
+and the vanishing of every two-by-two minor of $X$. A nonzero solution has rank exactly one, so it is $xy^\TT$ with $x,y\ne0$. Thus the equations have a nonzero solution exactly when transitivity fails. At the origin their only common zero is zero.
+
+In the polynomial ring over $\C$ at these fixed parameter values, the Nullstellensatz gives an exponent $e_{rs}\ge1$ with $X_{rs}^{e_{rs}}$ in the homogeneous ideal of the equations. Every monomial of degree greater than $\sum_{rs}(e_{rs}-1)$ is then in the ideal. In any such degree $d'$ take the coefficient rows of all products of an equation of degree $i$ with a monomial of degree $d'-i$, omitting negative degrees. These rows span the entire degree-$d'$ space at the origin, by taking homogeneous parts of any ideal representation. They are rational there. Successive degrees and exact Gaussian elimination therefore find full column rank without knowing the exponents.
+
+Keep one nonsingular square minor with all the columns and form its determinant $P_w(a,b)$ before specialization. Wherever it is nonzero, every degree-$d'$ monomial is again in the corresponding ideal. In particular each $X_{rs}^{d'}$ vanishes on every solution. Take $P_h=\prod_{1\le |w|\le h}P_w$. This finite product is nonzero at the origin. The construction supplies a search procedure but no numerical bound on the successful degree.
+
+For the two types at zero, any of the four ordered physical blocks separately contains $V\otimes V$. In the diagonal blocks set $z=0$ and choose either $A_0$ or $A_1$ freely with the other zero. In an off-diagonal block use its free endomorphism and transpose invariance of $V$. Indeed, a map supported on $V$ is spanned by maps $Z\mapsto A\Tr(B^\TT Z)$ with $A,B\in V$, by orthogonality of the splitting. Applying Lemma~\ref{l:polynomial} with independently chosen parameters on the two physical factors and at every site proves transitivity at the origin.
+\end{proof}
+
+\begin{lemma}[Rational parameters]\label{l:delay}
+For every $h$ there exist positive rational $a,b$ with all the following properties.
+\begin{enumerate}[label=(\roman*)]
+ \item Every word through total length $h$ is transitive.
+ \item All powers of $S_+$ alone, and all powers of $S_-$ alone, are transitive.
+ \item Some finite mixed word has a perfect qubit code.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix two distinct odd primes $p,q$ avoiding finitely many denominators and determinants of the basis changes above, so that the orthogonal splittings and identifications remain valid after reduction. If $v_p(a)>0$ and $v_q(b)>0$, where $v_p$ denotes prime exponent, reduction of the respective generators gives the zero-parameter families in characteristics $p$ and $q$. The curve in \eqref{e:curve} still spans in both arguments over the algebraic closures. Hence (ii) follows from Lemmas~\ref{l:polynomial} and~\ref{l:prime}.
+
+Take $N>\max(h,\deg_a P_h)$ and $b=a^{-N}$. Distinct monomials in $P_h$ have distinct powers after substitution, since exponents in $a$ differ by less than $N$. Choose $a$ among the positive integral powers of $p/q$ avoiding the finitely many roots of this nonzero Laurent polynomial. The two valuations have the desired signs. Lemmas~\ref{l:obstruction} and~\ref{l:resonance} give (i) and (iii).
+\end{proof}
+
+In particular the $64$-dimensional graph $S_+\boxD S_-$ has no perfect bit through length $h$, by Lemma~\ref{l:roles}, and supplies a perfect qubit after finitely many uses. We call this the seed. This construction does not specify the first successful length. Section~\ref{s:path} gives a different construction for that purpose.

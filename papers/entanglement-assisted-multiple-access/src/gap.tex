@@ -1,0 +1,91 @@
+\section{Separation at every finite cutoff}\label{sec:gap}
+
+Fix one of the two channels throughout. For $0<\epsilon<\gamma$ let $V_b(\epsilon)$ be the maximum on $\Reg_b$ of
+\begin{equation}\label{eq:objective}
+          R_1+(\gamma-\epsilon)(R_1+R_2-T),
+\end{equation}
+and let $V_\infty$ use $\EACap$. Both values are nonnegative from the all-payload point. By \eqref{eq:support} and Lemma~\ref{lem:diag}, $V_b$ is the largest of the maxima of
+\[
+ W=\frac{f-(\gamma-\epsilon)\Delta}{k}
+\]
+over diagonal inputs at the lengths $1\le k\le b$. In particular a positive maximum is achieved by a single block for the analysis of this direction. Write $\gamma_b$ for the maximum of $F/L_0$ over the patterns of length $m\le b$. Compactness and \eqref{eq:Lbounds} give attainment. We must include the possibility that $\gamma_b=\gamma$.
+
+\subsection{If no pattern of length at most \texorpdfstring{$b$}{b} optimizes}
+Suppose $\gamma_b<\gamma$. For $0<\epsilon<\gamma-\gamma_b$ we have $f\le\gamma_b L$ on lengths at most $b$, so $W\le0$ and $V_b=0$. Choose any finite pattern with $F_0/L_0>\gamma-\epsilon$ and use Lemma~\ref{lem:flip} to give $Y$ uniform one-bit marginals, retaining the strict inequality. In Lemma~\ref{lem:spread} take $h=1$. Since $U(p)\le2p^2$, this gives
+\[
+ V_\infty(\epsilon)\ge \frac{p}{m}\big(F_0-(\gamma-\epsilon)L_0\big)
+                  -(\gamma-\epsilon)(2+C_m)p^2>0
+\]
+for sufficiently small positive $p$.
+
+\subsection{If a pattern of length at most \texorpdfstring{$b$}{b} optimizes}
+Now $\gamma_b=\gamma$. Define
+\[
+  g_b=\max\{L_0/m:1\le m\le b,\ F=\gamma L_0\},\qquad
+  c_b=2^{-17}/b^3.
+\]
+The maximizing set is compact and nonempty, and $g_b\ge1/2$. Every optimizer has length at least two by Lemma~\ref{lem:gain}. Applying Lemma~\ref{lem:flip} to a pattern attaining $g_b$ must leave both $F$ and $L_0$ unchanged, since a strict gain or strict cost reduction would increase the positive ratio beyond $\gamma$.
+
+\begin{proposition}\label{prop:quadratic}
+In this case
+\begin{equation}\label{eq:quadratic}
+ \limsup_{\epsilon\downarrow0}\frac{V_b(\epsilon)}{\epsilon^2}
+ \le\frac{g_b^2}{4\gamma(c+c_b)}
+ <\liminf_{\epsilon\downarrow0}\frac{V_\infty(\epsilon)}{\epsilon^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+For any diagonal input with $k\le b$, put $D_*=\gamma L-f\ge0$. Proposition~\ref{prop:pair} gives
+\begin{equation}\label{eq:upper}
+ W\le \epsilon L/k-D_*/k
+          -(\gamma-\epsilon)\left[k^{-1}\sum_i U(p_i)+R/k\right].
+\end{equation}
+Consider only $W>0$, since other blocks already obey the desired nonnegative upper bound. From $p/2\le L/k\le2p$ and $k^{-1}\sum_i U(p_i)\ge p^2/12$, for $0<\epsilon<\gamma/2$ this implies
+\begin{equation}\label{eq:small}
+          0<p<48\epsilon/\gamma,\qquad D_* /(kp)<2\epsilon .
+\end{equation}
+
+\paragraph{Concentration near optimal patterns.}
+On nonempty $r$ use the weights $\nu_r=\pi_r |r|/(kp)$, which sum to one. Write $d_r=(\gamma L_r-F_r)/|r|\ge0$. By \eqref{eq:f},
+\[
+              \sum_r\nu_r d_r\le D_* /(kp)<2\epsilon .
+\]
+For any fixed $\xi>0$, the closed set $L_0/m\ge g_b+\xi$ in the finite union of pattern simplices for $m\le b$ contains no optimizer. If nonempty, the slack $(\gamma L_0-F)/m$ has a strictly positive minimum $\mu_b(\xi)$ there. Its total $\nu$-mass is therefore at most $2\epsilon/\mu_b(\xi)$. Using $L_r/|r|\le2$ gives
+\[
+ \frac{L}{kp}=\sum_r\nu_r\frac{L_r}{|r|}
+       \le g_b+\xi+\frac{4\epsilon}{\mu_b(\xi)}
+\]
+with the last term omitted for an empty set. Letting $\epsilon$ tend to zero and then $\xi$ to zero yields the uniform upper estimate $L/(kp)\le g_b+o(1)$ over all such positive blocks.
+
+\paragraph{A pair must be correlated.}
+At $m=1$ the slack is at least $\delta=\gamma(1-46\eta)-11/401>0$ by the proof of Lemma~\ref{lem:gain}. For $\epsilon\le\delta/4$ the $\nu$-mass of singletons is at most $2\epsilon/\delta\le1/2$. Consequently $k\ge2$ and
+\[
+ \sum_{i<j}p_{ij}=\sum_r\pi_r\binom{|r|}{2}
+       \ge\tfrac12\sum_{|r|\ge2}\pi_r|r|\ge kp/4.
+\]
+Some pair has $p_{ij}\ge p/[2(k-1)]\ge p/(2b)$. Each $p_i\le kp\le bp$. For $\epsilon\le\gamma/(192b^3)$, \eqref{eq:small} gives $p_i p_j\le b^2 p^2\le p/(4b)$. For this one pair \eqref{eq:pair} implies
+\[
+                 R/k\ge 2^{-13}p^2/(16b^3)=c_b p^2.
+\]
+
+\paragraph{Upper quadratic.}
+Since $\max_i p_i\le bp\to0$ uniformly at fixed $b$, Lemma~\ref{lem:U} gives
+$k^{-1}\sum_i U(p_i)\ge(c-o(1))k^{-1}\sum_i p_i^2\ge(c-o(1))p^2$.
+Inserting these estimates in \eqref{eq:upper} and dropping $-D_*/k$ gives
+\[
+ W\le \epsilon(g_b+o(1))p-(\gamma-\epsilon)(c+c_b-o(1))p^2
+ \le\frac{\epsilon^2(g_b+o(1))^2}
+          {4(\gamma-\epsilon)(c+c_b-o(1))}.
+\]
+The last step maximizes a quadratic over $p\ge0$ for sufficiently small $\epsilon$. This establishes the upper limit also along sequences on which $V_b=0$.
+
+\paragraph{A longer block.}
+Fix the pattern attaining $g_b$ with uniform $Y$ marginals and length $m$. Choose an integer $h>C_m/c_b$ and keep it fixed. With $d_*=c+C_m/h<c+c_b$ put $p=\epsilon g_b/(2\gamma d_*)$. This satisfies the hypothesis $p\le1/(32m^2h^2)$ of Lemma~\ref{lem:spread} for all sufficiently small $\epsilon$. Since $F_0=\gamma L_0$ and $L_0/m=g_b$, that lemma gives
+\[
+ V_\infty(\epsilon)\ge\epsilon g_b p-
+        (\gamma-\epsilon)\big[U(p)+C_m p^2/h\big].
+\]
+Divide by $\epsilon^2$ and use $U(p)/p^2\to c$ at this fixed $h$. The resulting lower limit is at least $g_b^2/(4\gamma d_*)$, strictly larger than the upper bound in \eqref{eq:quadratic}.
+\end{proof}
+
+Thus in either case the support values differ strictly for all sufficiently small positive $\epsilon$ at the given cutoff. Taking $t=\gamma-\epsilon$ proves Theorem~\ref{th:fixed}. The pattern length and direction may depend on the cutoff. The phase in \eqref{eq:gate} and the replacement probability remain fixed.

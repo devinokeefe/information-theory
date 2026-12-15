@@ -1,0 +1,18 @@
+
+\begin{corollary}[Noise model]\label{c:degradable}
+The realization in Lemma~\ref{l:realization} can be chosen degradable, with entanglement-breaking complement, and arbitrarily close in diamond norm to a fixed isometric channel. This holds uniformly also in the rational-function version, with a fixed output dimension.
+\end{corollary}
+\begin{proof}
+Take $\eta$ uniformly small. The Choi matrix of $T^*$ then lies in the separable cone. Indeed the positive rank-one matrices on the vectors $e_i$ and $e_i\pm e_j,e_i\pm\mathrm i e_j$ for $i<j$ span the Hermitian matrices over $\R$ and sum to a positive multiple of identity. Their pairwise tensor products have the corresponding two properties on the joint space. A fixed linear right inverse for this spanning list absorbs every sufficiently small perturbation of identity into its strictly positive coefficients. The allowable radius can be chosen effectively by finite linear algebra, and the Choi perturbation has entries bounded by $\eta$. Decomposing this separable Choi matrix into products of positive rank-one matrices gives rank-one Kraus operators for $T^*$.
+
+For any complementary channel with such a Kraus representation, measuring its Kraus label and preparing the corresponding normalized output ray of $T^*$ simulates $T^*$. This is degradability. One can use the same simulation with our rational isometry since two dilations of a common channel differ only by an isometry on their minimal environment supports. Equivalently, both Kraus factorizations of the same Choi matrix are isometric enlargements of a minimal factorization.
+
+To obtain the asserted proximity, replace $T^*$ by
+\[
+       \rho\ \longmapsto\
+          (1-\delta)\Tr(\rho)\proj{0}+\delta T^*(\rho).
+\]
+Its adjoint still has range $S$, since it is unital and modulo scalars the other terms have just been rescaled. Its Choi matrix is positive definite and separable. Use orthogonal Kraus labels for the two branches and take $\sqrt{\delta}$ and $\sqrt{1-\delta}$ positive rational, possible with $\delta$ arbitrarily small by rational parametrization of the circle. The isometry of the first branch sends the full input to the Kraus register with a fixed pure state on the other output. The joint isometry differs from this one by at most $1-\sqrt{1-\delta}+\sqrt\delta$ in operator norm, uniformly over $S$. The diamond distance of the channels is at most twice this bound, by expanding the difference on any joint input with an auxiliary register.
+\end{proof}
+
+This observation applies to Theorems~\ref{t:main} and~\ref{t:pair} and to the single-channel decision constructions below. It concerns the realization of an arbitrary graph. We do not assert degradability of both outputs in the separate complementary pair construction.

@@ -1,0 +1,115 @@
+\section{Realizing algebraic numbers}\label{s:numbers}
+
+\subsection{Small rational examples}
+The pair itself gives $\Theta(X\sqcup Y)=34/3$, since $x+D/x$ is increasing on $[6,8]$. This value also follows from the fractional rank bound and Mergen~\cite[Theorem 1, (4)]{Merg} with $t=32/6$. For fraction graphs, Buys, Polak and Zuiddam~\cite[Theorem 1.2]{BPZ} obtain a vanishing absolute gap to $p/q$ as $p/q$ grows. We produce exact rational values using a different family. For a prescribed denominator $d\ge2$ and $1\le r<d$ take
+\[
+             G=Y\sqcup\big((4d+r)X\join\emp{32d}\big).
+\]
+The function $32/x+\max((4d+r)x,32d)$ decreases up to the crossing $x=32d/(4d+r)\in(6,8)$ and increases thereafter. Hence
+\[
+                    \Theta(G)=32d+4+\frac rd,\qquad
+                    |V(G)|\le192d+32 .
+\]
+Adding isolated vertices increases the value by their number, by~\eqref{e:formula}. A final universal vertex makes the graph connected. Thus every rational of denominator $d$ above $32d+4$ occurs.
+
+\subsection{A reduction to values and derivatives}
+For $j\in\Z\setminus\{0\}$ set
+\[
+        H_j=
+        \begin{cases}
+         \Pow X j & j>0,\\
+         \Pow Y{-j}& j<0 ,
+        \end{cases}
+        \qquad
+        h_j(z)=D^{(-j)_+}z^j,\qquad
+        v_j(z)=\big(h_j(z),j h_j(z)\big).
+\]
+A disjoint union of $c_j$ copies of $H_j$, with $c_j\in\N$ of finite nonempty support, has value function $P(z)=\sum_j c_jh_j(z)$. In particular
+\begin{equation}\label{e:goal}
+           \sum_j c_jv_j(x)=(\lambda,0),\quad 6<x<8
+           \quad\Longrightarrow\quad \Theta\Big(\bigsqcup_j c_jH_j\Big)=\lambda .
+\end{equation}
+Indeed $P(x)=\lambda$, and $xP'(x)=0$ gives a global minimum by convexity in $\log x$. Terms with coefficient zero are omitted.
+
+\Needspace{7\baselineskip}
+Fix real algebraic $a>0$ and $b$. We will use the number field $K=\Q(a,b)\subset\R$ of degree $d$. A point $x\in K$ is suitable if
+\begin{enumerate}[(i)]
+\item $6<x<8$ and its images under the $d$ embeddings of $K$ into $\C$ are distinct,
+\item for every embedding $\sigma$ other than the given inclusion, $|\sigma(x)|>x$ and $\sigma(x)\notin(0,\infty)$.
+\end{enumerate}
+A suitable point generates $K$. Such points exist. The simultaneous embedding of $K$ is dense in the real vector space of lists of complex coordinates respecting conjugate pairs. In a power basis the embedding matrix is an invertible Vandermonde matrix giving a real-linear isomorphism after allowing real coefficients, and the rational coefficient vectors are dense. Choose targets with the given coordinate strictly inside $(6,8)$, all other real coordinates distinct and less than $-9$, and the remaining targets distinct nonreal conjugate pairs of modulus above nine. The required conditions are open.
+
+\subsection{The positive cone}
+Write $K_{\R}=K\otimes_{\Q}\R$ for the real space just described, and $z_1$ for the coordinate at the given real embedding.
+
+\begin{lemma}\label{l:cone}
+For suitable $x$, the cone of all finite nonnegative real combinations of the vectors $v_j(x)$, $j\ne0$, contains the open half-space
+\[
+                        \{(z,w)\in K_\R^2:z_1>0\}.
+\]
+If $z,w$ belong to $K$, the coefficients in such a representation can be taken rational.
+\end{lemma}
+
+\begin{proof}
+A real-linear functional nonnegative on the cone must give nonnegative values on $(x^j,jx^j)$ for all $j\ne0$, since the omitted factors are positive. Expressing the functional in embedding coordinates gives
+\begin{equation}\label{e:signs}
+                \sum_\sigma (A_\sigma+jB_\sigma)\sigma(x)^j\ge0
+                \qquad(j\in\Z\setminus\{0\}),
+\end{equation}
+where the coefficients respect conjugate pairs. Suppose some pair of coefficients at another embedding is nonzero. Among the active embeddings take the largest modulus $R$, necessarily $R>x$. At this modulus let $e=1$ if a linear coefficient is nonzero and $e=0$ otherwise. Dividing~\eqref{e:signs} by $R^j j^e$ as $j\to+\infty$ gives
+\[
+                  T_j+o(1)\ge0,\qquad T_j=\sum_{\ell} u_\ell\zeta_\ell^j
+\]
+for a nonempty sum with nonzero coefficients, distinct unit phases $\zeta_\ell\ne1$, and $T_j$ real. By geometric summation the Ces\`aro mean of $T_j$ tends to zero and the mean of $|T_j|^2$ tends to $\sum_\ell|u_\ell|^2>0$. Yet the negative part of $T_j$ tends to zero, so the mean of $|T_j|$ tends to zero. This contradicts boundedness and the positive mean square.
+
+Only the given embedding remains. Nonnegativity of $(A+jB)x^j$ for both signs of $j$ forces $B=0,\ A\ge0$. Thus the dual cone is the ray of nonnegative multiples of the first-coordinate evaluation. Finite-dimensional separation identifies the closure of the original cone with the closed half-space $z_1\ge0$. Every interior point belongs to the cone itself. Surround the point with a simplex in the open half-space and approximate its vertices by elements of the cone, preserving strict containment.
+
+For a point of $K^2$, take a representation with the fewest nonzero coefficients. The corresponding generators are linearly independent, since otherwise a multiple of a dependence could be subtracted until one coefficient vanished with the others still nonnegative. In a fixed rational basis all entries of the resulting linear system are rational. Uniqueness on this support gives rational coefficients.
+\end{proof}
+
+\Needspace{13\baselineskip}
+\subsection{Integral coefficients without an overall dilation}
+The preceding lemma already realizes a positive integer multiple of any positive algebraic number. For the full progression we need separate control of the lattice of signed combinations.
+
+\begin{lemma}\label{l:integral}
+One can choose a suitable $x$ so that each of $(a,0)$ and $(b,0)$ is a signed integral combination of $v_j(x)$, $1\le |j|\le 2d$.
+\end{lemma}
+
+\begin{proof}
+Start with any suitable $y$. The $2d$ vectors $v_j(y)$ for $1\le j\le2d$ form a basis of $K^2$ over $\Q$. Indeed a dependence gives a polynomial of degree at most $2d$ with zero constant term, vanishing together with its derivative at $y$. The square of the minimal polynomial would divide it, impossible for a nonzero such polynomial because $y\ne0$. The negative indices $-1,\ldots,-2d$ alone also give a basis by the same argument at $1/y$, absorbing the powers of $D$ and reversing the derivative sign.
+
+Express both target vectors in each of the two bases. Take a positive integer $B$ divisible by all denominators and large enough that $x=(B+1)y/B$ is still suitable. In the positive basis at $x$ each old coefficient gains a factor $(B/(B+1))^j$ for $j>0$. Thus the new denominators divide $(B+1)^{2d}$. In the negative basis each gains $((B+1)/B)^{-j}$ for $j<0$, so the denominators divide $B^{2d+1}$, including the original denominator. Clearing each list and applying B\'ezout to the two coprime clearing factors gives a signed integral representation of each target vector.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:number}]
+Let $x$ be given by Lemma~\ref{l:integral} and denote the two signed coefficient lists by $u$ and $w$. Write $I$ for the union of their supports. Subtract from $(a,0)$ a sufficiently small positive rational multiple of $\sum_{j\in I}v_j(x)$. The first coordinate at the given embedding remains positive. Apply Lemma~\ref{l:cone} and add back the subtracted terms. Clearing denominators gives a positive integer $L$ and a finite nonnegative integral list $p$ with
+\[
+           \sum_j p_j v_j(x)=(La,0),\qquad p_j>0\quad(j\in I).
+\]
+For $n=mL+r$, $0\le r<L$, use $c=mp+ru+w$. These coefficients are nonnegative for all sufficiently large $m$, uniformly in $r$. Their value and derivative vector is $(na+b,0)$, so~\eqref{e:goal} applies. The graphs use a fixed finite list of powers. Adjoin a universal vertex as in Section~\ref{s:intro}.
+
+For effectiveness take the algebraic inputs in exact form, for example by minimal polynomials and rational isolating intervals. One may enumerate field elements in a rational basis and use exact comparisons of algebraic numbers to find $y$. All further basis operations are rational linear algebra. A finite rational representation in Lemma~\ref{l:cone} can be found by enumerating finite independent lists of indices and checking their unique solutions. A threshold follows by checking the $L$ possible remainders. No efficient size bound is asserted.
+\end{proof}
+
+The same proof works for any finite list of translations $b$ at once, by adjoining them all to $K$ and including every corresponding signed support in $I$.
+
+\subsection{An explicit example beyond radicals}
+Algebraic equations for code growth factors and upper bounds already occur in the literature. For instance, Charpenay and Le Treust~\cite[Theorem III.4]{VL} treat variable-length codes and Csonka and Simonyi~\cite[Theorem 2 and (3)]{Myc} derive a cubic for a theta parameter. Here we compute the exact unrestricted capacity of one graph.
+
+The disjoint union
+\[
+             (\Pow X4)\sqcup X\sqcup(982Y)
+\]
+has $P(z)=z^4+z+31424/z$. Its minimizer $x$ lies in $(6,8)$, since
+\[
+               z^2P'(z)=g(z)=4z^5+z^2-31424
+\]
+is negative at six and positive at eight, and increases for $z>0$. The capacity is
+\[
+                     P(x)=5x^4+2x.
+\]
+We include details of the algebraic obstruction. Modulo $23$, $g$ has no monic divisor of degree one or two, as can be checked by the $23+23^2$ trial divisions in the accompanying verification script. Thus it is irreducible of degree five. Modulo $13$ the factorization is
+\[
+               (z^2+8z+5)(4z^3+7z^2+2z+2).
+\]
+Both factors lack a root modulo $13$, so they are irreducible. The Frobenius factorization criterion~\cite{Con} applies, for instance to the monic polynomial $4^4g(z/4)$, which has the same factorization degrees at these two primes. The Galois group contains a five-cycle and an element of cycle type $(2,3)$, whose cube is a transposition. Conjugating this transposition by the cycle gives the edges of a connected graph on the five letters. Its edge transpositions generate $S_5$. Now $5x^4+2x$ is irrational by the degree of $x$. It therefore generates the full field $\Q(x)$ of prime degree five, with the same normal closure. Since $S_5$ is not solvable, the capacity cannot be expressed by radicals.

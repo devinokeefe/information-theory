@@ -1,0 +1,27 @@
+NumPy 2.4.6, PCG64 seed=20261215, tol=1e-10, alert=1e-12
+D=6 f=5
+  helper  s_min=3.783302316e-02  condition=23.053108  trace error=1.110e-16
+  m=2     partner Kraus count=12, joint count=120, TP error=2.220e-16, Gram error=2.776e-17
+          KL residual=3.469e-18, trace error=0.000e+00, min eigenvalue=2.247553e-03
+  M_3     four basis recoveries, 12 complex combinations, max error=2.095e-15
+  mixed   squared Bell overlap (absolute roundoff)=2.337e-17
+  T       n=1  starts=48  sweeps=50  smallest norm=1.185297281e-01  square=1.404929644e-02
+  T       n=2  starts=12  sweeps=40  smallest norm=1.404929644e-02  square=1.973827306e-04
+  T       n=3  starts= 6  sweeps=30  smallest norm=1.665259288e-03  square=2.773088495e-06
+  T-perp  n=1  starts=48  sweeps=50  smallest norm=2.903881714e-04  square=8.432529007e-08
+  T-perp  n=2  starts=12  sweeps=40  smallest norm=8.432529007e-08  square=7.110754545e-15  tiny square
+  T-perp  n=3  starts= 6  sweeps=30  smallest norm=2.448706665e-11  square=5.996164332e-22  tiny square
+  P_2     n=1  starts=24  sweeps=40  smallest norm=2.903881714e-04  square=8.432529007e-08
+  P_2     n=2  starts= 6  sweeps=30  smallest norm=8.432529007e-08  square=7.110754545e-15  tiny square
+D=15 f=15
+  helper  s_min=5.666848761e-02  condition=14.065201  trace error=2.220e-16
+  m=2     partner Kraus count=37, joint count=1110, TP error=6.661e-16, Gram error=1.388e-17
+          KL residual=4.337e-19, trace error=0.000e+00, min eigenvalue=2.303074e-04
+  M_3     four basis recoveries, 12 complex combinations, max error=2.701e-15
+  mixed   squared Bell overlap (absolute roundoff)=1.344e-18
+  T       n=1  starts=48  sweeps=50  smallest norm=3.346165932e-02  square=1.119682645e-03
+  T       n=2  starts= 6  sweeps=30  smallest norm=1.119682645e-03  square=1.253689225e-06
+  T-perp  n=1  starts=48  sweeps=50  smallest norm=9.618907925e-02  square=9.252338968e-03
+  T-perp  n=2  starts= 6  sweeps=30  smallest norm=9.252338968e-03  square=8.560577637e-05
+  P_2     n=1  starts=24  sweeps=40  smallest norm=9.618907925e-02  square=9.252338968e-03
+PASS  All numerical controls completed. Search minima are upper bounds only.

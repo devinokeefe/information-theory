@@ -1,0 +1,46 @@
+\section{Exact finite powers without joins}\label{s:powers}
+
+In the absence of joins the formula admits a probability interpretation. Distribute products over disjoint unions as in the expansion of Schrijver~\cite[(22)]{Sch}. The graph becomes a disjoint union of monomials $\Pow X a\boxtimes\Pow Y b$, allowing repetitions and zero exponents. Corollary~\ref{c:monomial} evaluates each resulting mixed product exactly. Write $P=F_G$ and fix $x\in[6,8]$. Give each monomial probability
+\[
+                        \frac{x^a(D/x)^b}{P(x)} .
+\]
+Let $Z$ be $a-b$ for this random monomial, and let $S_n$ be the sum of $n$ independent copies of $Z$. In particular $\E Z=xP'(x)/P(x)$.
+
+\begin{proposition}\label{p:powers}
+At every length one has
+\begin{equation}\label{e:prob}
+ \frac{\alpha(\Pow G n)}{P(x)^n}
+       =\E\left[\left(\frac6x\right)^{(S_n)_+}
+                \left(\frac x8\right)^{(-S_n)_+}\right].
+\end{equation}
+Suppose $x$ is a minimizer on $[6,8]$ and the distribution of $Z$ is nonconstant.
+\begin{enumerate}[(a)]
+\item At an interior minimum the ratio in~\eqref{e:prob} lies between positive constant multiples of $n^{-1/2}$.
+\item At an endpoint with $P'(x)=0$ the ratio tends to $1/2$.
+\item At an endpoint with $P'(x)\ne0$ the ratio tends to one.
+\end{enumerate}
+If $Z$ is constant, the capacity is attained at every length.
+\end{proposition}
+
+\begin{proof}
+Each ordered selection of $n$ monomials gives a disjoint summand. Its contribution is exactly~\eqref{e:monomial} with the exponents summed. Division by $P(x)^n$ and summation gives~\eqref{e:prob}. If $Z$ is constant, the value at a minimum has all its mass on exponents for which the two correction factors are one.
+
+At $x=6$ the correction equals one for $S_n\ge0$, and decays geometrically for $S_n<0$. Here $\E Z\ge0$. A strictly positive mean gives the limit one by the law of large numbers. At zero mean use the central limit theorem. The probability on the nonnegative side tends to $1/2$ and the contribution of the negative side tends to zero, by first cutting off at a fixed distance from zero and then increasing the cutoff. The argument at $x=8$ is the same with signs reversed.
+
+At an interior minimum, $\E Z=0$ and both tails are weighted geometrically. For completeness, let $h$ be the greatest common divisor of all differences of support points, choose a support point $z_0$, and set $T=(Z-z_0)/h$. This integer law has span one. Write $\mu=\E T$, $\sigma^2=\operatorname{Var}(T)>0$ and $\phi(t)=\E e^{it(T-\mu)}$. Fourier inversion gives, for $k\in\Z$,
+\[
+       \Pr(S_n=n z_0+hk)=
+       \frac1{2\pi}\int_{-\pi}^{\pi}e^{-it(k-n\mu)}\phi(t)^n\,dt.
+\]
+The modulus of $\phi$ is strictly below one for $0<|t|\le\pi$, by the span condition. Near zero $\phi(t)=1-\sigma^2t^2/2+O(|t|^3)$. Thus $|\phi(t)|\le e^{-c t^2}$ on $[-\pi,\pi]$ for some $c>0$. Every point mass is $O(n^{-1/2})$, which gives the upper bound after summing the geometric weights. Take $k$ nearest to $n\mu$, so $|n z_0+hk|\le h/2$. Rescaling $t$ by $1/\sqrt n$ and using Gaussian domination gives a mass asymptotic to $1/(\sigma\sqrt{2\pi n})$. The correction there is bounded below by a positive constant. This proves (a).
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{envelopes.pdf}
+\caption{Different operations at the same minimizing parameter $x_0=\sqrt[3]{320}$. On the left the join has capacity $x_0^2$ and attains exactly at multiples of three. On the right the disjoint union has capacity $3x_0^2$ and attains at no length. The vertical scales differ.}\label{fig:env}
+\end{figure}
+
+For the graph $(\Pow X2)\sqcup(20Y)$ we have $P(x)=x^2+640/x$. The minimum is at $x_0=\sqrt[3]{320}$ and its value is $3x_0^2$. At that point $Z=2$ with probability $1/3$ and $Z=-1$ with probability $2/3$. At every length there is positive probability of a nonzero sum, so~\eqref{e:prob} rules out equality even at multiples of three. Compare Example~\ref{ex:three} and Figure~\ref{fig:env}.
+
+For every graph built without joins the same identity gives a simple dichotomy. If every monomial exponent $a-b$ has the same weak sign, every length attains. If there is both a positive and a negative exponent, each length admits a summand with a strictly subunit correction at any fixed minimizer, and no length attains. It is the ability to choose between tied parts of a join, without having to include the other schedules, that permitted the length prescription in Section~\ref{s:attain}.

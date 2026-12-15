@@ -1,0 +1,96 @@
+\section{Active positions and the gain from repetition}\label{sec:active}
+
+\begin{lemma}[Diagonal reduction]\label{lem:diag}
+At every $k$, replacing the two input densities by their computational diagonals can only increase $f$ and $s$ weakly.
+\end{lemma}
+\begin{proof}
+Both quantities are separately concave in the two densities. For $f$ see also \cite[Lemma~8, (J9)]{SZ}. To verify this, recall that the mutual information of a channel from a purifying reference to the output $D$ is concave in the input. Indeed, with complementary output $E$ it equals $S(D)+S(D|E)$ by purity, and both terms are concave. This gives the claim for $s$ and, with the second purification fixed and $R_C$ included at the output, for $f$ as a function of the first density. With the first purification fixed write $f=S(R_A)+S(R_A|E)$, now for the complement of the joint channel. The $R_A E$ marginal is linear in the second density, giving the other concavity.
+
+Independently at each use, average over signs on the two $A$ labels and then over relative signs between the two summands of $C$. The channel discards those coherences. Next apply independent signs to the four payload coordinates and use the same first two signs on the active qubit. This input unitary acts on the output by the corresponding four signs, since \eqref{eq:gate} is diagonal and $\Dep$ is unitarily covariant. Each such change preserves both information quantities. Averaging removes all remaining off-diagonal entries within each summand. Separate concavity justifies each average for arbitrary $k$.
+\end{proof}
+
+\subsection{Reference states and the depolarizing complement}
+Identify a classical distribution with its diagonal density when applying quantum maps. Use the four-dimensional Weyl matrices $W_{ab}\ket j=i^{bj}\ket{j+a\bmod4}$, $0\le a,b,j<4$. A dilation of $\Dep$ is
+\[
+ Vv=\sum_{a,b}\sqrt{\sigma_{ab}}\, W_{ab}v\otimes\ket{a,b},\qquad
+ \sigma_{ab}=\lam\ind_{\{a=b=0\}}+\eta/16 .
+\]
+Indeed the uniform Weyl average is complete replacement by $\mix$. Let $\Env$ be the complementary channel from this dilation and $\sigma=\di(\sigma_{ab})$. Orthogonality of the Weyls gives $\Env(\mix)=\sigma$, and every output of $\Env^{\otimes n}$ has diagonal $\sigma^{\otimes n}$ for every $n$, even on correlated inputs. Set $e=S(\sigma)$, so that $T=2\ell-e$. A Bernoulli choice between the identity and a uniform Weyl gives
+\begin{equation}\label{eq:e}
+ e\le\hb(\eta)+4\eta\le46\eta .
+\end{equation}
+Here $\hb(z)\le z\log(1/z)+z/\ln2$ for $0<z\le1$ follows from $-(1-z)\ln(1-z)\le z$, and $1/\ln2<2$. At $\eta=0$ the complement is constant and pure.
+
+Take arbitrary diagonal inputs. The first sender has a word $X$ of $k$ bits. Independently the second sender chooses a subset $r\subseteq[k]$ of active positions with probability $\pi_r$, then active bits $Y_r$ and payload symbols $W_{r^c}\in\{0,1,2,3\}^{k-|r|}$ with any joint conditional distribution $P_r$. In expressions indexed by $r$ all laws and entropies of these variables are conditional on this choice. For $m=|r|$ use the increasing order in each subset. Denote the full output by $B^k$. Its marginal is diagonal.
+
+\subsection{A pattern on active positions}
+For arbitrary independent laws $P_X,P_Y$ on $m$-bit words define an ensemble indexed by $x\sim P_X$. Its state for $x$ is obtained from
+\begin{equation}\label{eq:vx}
+ \ket{v_x}=\sum_y\sqrt{P_Y(y)}
+      \exp\left(i\theta\sum_{j=1}^m(-1)^{x_j+y_j}\right)\ket y\ket y
+\end{equation}
+by embedding the first register in the first two coordinates at each site and applying $\Dep^{\otimes m}$ there. The second register remains intact. Write $F$ for the Holevo information of this ensemble, the entropy of the mean minus the mean entropy. Define
+\begin{equation}\label{eq:L}
+ L_0=m(\ell-e)-H(Y)+S(\Env^{\otimes m}(P_Y)),\qquad
+ \gamma=\sup_{m\ge1,\ P_X,P_Y}\frac{F}{L_0}.
+\end{equation}
+Here and below $P_Y$ as input to $\Env$ uses the same embedding. Call the laws together with $m$ a pattern. We use $F_r,L_r$ for these two values on the actual laws of $X_r,Y_r$ and put both values equal to zero when $r$ is empty. For nonempty patterns
+\begin{equation}\label{eq:Lbounds}
+ 0\le F\le H(X)\le m,\qquad
+ m/2\le (1-e)m\le L_0\le 2m-H(Y).
+\end{equation}
+The last inequality uses the fixed diagonal of the complement and entropy increase under dephasing. All quantities are continuous on the law simplices at fixed $m$.
+
+\begin{lemma}[Block formulas]\label{lem:block}
+For all diagonal inputs, with $L=\sum_r\pi_r L_r$,
+\begin{align}
+ f&\le\sum_r\pi_r F_r\le\gamma L,\label{eq:f}\\
+ s&= S(B^k)+\sum_r\pi_r\big[H(P_r)-S(\Env^{\otimes k}(P_r))\big].
+ \label{eq:s}
+\end{align}
+The first inequality is an equality whenever the payloads are independent of $Y_r$ given $r$, in particular for the product payloads used below.
+\end{lemma}
+\begin{proof}
+Use the copy purification $\sum_z\sqrt{P(z)}\ket z\ket z$ for each input law. The measurements leave $X$ classical in $R_A$ and $r$ classical in $R_C$. Given $x,r$, the state of the output before noise together with $R_C$ is a pure phase-modified copy purification of $P_r$. Its output marginal is $P_r$, independent of $x$. After noise the joint entropy in this branch is therefore $S(\Env^{\otimes k}(P_r))$. The entropy of $R_A R_C B^k$ is the average of these entropies plus $H(X,r)$, while $S(R_A R_C)=H(X,r)+\sum_r\pi_r H(P_r)$. This proves \eqref{eq:s}.
+
+In $f$ the register $X$ has no information about $r$. The conditional ensemble depends only on $X_r$. Before processing the payloads, their input systems together with $R_C$ purify the active input. This purification differs from the copy purification of the active word by a fixed isometry on its reference, independent of $x$. Processing the payload systems cannot increase the Holevo information. If the conditional law factors between active and inactive positions, the extra output and reference factor is independent of $x$, giving equality.
+\end{proof}
+
+\subsection{A strict one-site comparison}
+\begin{lemma}\label{lem:gain}
+For both values of $\eta$,
+\begin{equation}\label{eq:gain}
+ \gamma>\frac{9}{310} >
+       \frac{11}{401(1-46\eta)}
+       \ \ge\ \max_{m=1}\frac{F}{L_0}.
+\end{equation}
+No unbiasedness assumption is needed for the one-site upper bound.
+\end{lemma}
+\begin{proof}
+Noise cannot increase $F$. At zero noise the letters in \eqref{eq:vx} are pure. Purify their average by attaching a register for $x$ with coefficients $\sqrt{P_X(x)}$. Identifying $\ket y\ket y$ on the second side with $\ket y$, the resulting bipartite vector has coefficients
+\[
+ \sqrt{P_X(x)P_Y(y)}
+ \exp\left(i\theta\sum_j(-1)^{x_j+y_j}\right).
+\]
+Its entropy of entanglement equals the noiseless $F$. For $m=1$ its coefficient matrix is a rank-one term times $\cos\theta$ plus a rank-one term of Frobenius norm $\sin\theta$. The smaller singular value is at most $\sin\theta$ by restricting to the kernel of the first term. Thus $F\le\hb(1/401)<11/401$, since $\sin^2\theta=1/401$ and $\log401<9$. Apply \eqref{eq:Lbounds} and \eqref{eq:e}.
+
+Now take $m=16$ and let each sender independently choose the all-zero or all-one word with equal probabilities. The coefficient matrix on the two constant words has diagonal $e^{16i\theta}/2$ and off-diagonal $e^{-16i\theta}/2$. The squared singular values are $(1\pm\cos(32\theta))/2$. The exact bound
+\[
+ 16\,|\Re((20+i)^{32})|<401^{16}
+\]
+follows by squaring $(20+i)^2=399+40i$ four more times. Thus $|\cos(32\theta)|<1/16$. The chord bound $\hb((1+z)/2)\ge1-|z|$ gives noiseless information $F^{(0)}>15/16$.
+
+In the noisy ensemble attach the binary flag of at least one replacement. Its probability is $q=1-(1-\eta)^{16}\le2^{-36}$. Keeping the flag gives information at least $(1-q)F^{(0)}$ by independence from $X$. Discarding it loses at most $\hb(q)$ by the chain rule and nonnegative conditional entropy of a classical register. Hence
+\[
+ F\ge(1-q)F^{(0)}-\hb(q)>
+ (1-2^{-36})15/16-38\cdot2^{-36}>9/10 .
+\]
+Since $H(Y)=1$, we have $L_0\le31$. The middle inequality of \eqref{eq:gain} follows by cross multiplication.
+\end{proof}
+
+\begin{lemma}[Unbiased active marginals]\label{lem:flip}
+Replacing $P_Y$ by its average with the law of the simultaneous complement of all bits preserves or increases $F$ and preserves or decreases $L_0$. All one-site marginals of the new $Y$ are uniform.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:vx} complementation conjugates the phases and permutes the two active basis labels on both registers. Depolarization commutes with conjugation and these permutations. Hence $F$ is unchanged under the flip. For each input, complementary entropy is the entropy of the depolarized system together with its purifying reference. This proves the same invariance for $L_0$. By the concavity argument of Lemma~\ref{lem:diag} at fixed active tag, $F$ is concave in $P_Y$. The difference $H(Y)-S(\Env^{\otimes m}(P_Y))$ is concave because its Jensen gap is input Holevo information minus output Holevo information, nonnegative by data processing. Averaging proves the claim. No independence among the bits of $Y$ follows or is needed.
+\end{proof}

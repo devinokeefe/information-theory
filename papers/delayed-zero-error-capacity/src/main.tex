@@ -1,0 +1,123 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\title[Delayed zero-error communication]{Almost maximal quantum zero-error capacity\\ after an arbitrary delay}
+\date{15 December 2026}
+\keywords{Zero-error capacity, noncommutative graphs, superactivation, transitive matrix spaces, computability}
+\subjclass[2020]{Primary 81P45, Secondary 94B05, 15A30, 03D35}
+\hypersetup{pdftitle={Almost maximal quantum zero-error capacity after an arbitrary delay},pdfauthor={},pdfsubject={An asymptotically sharp bound for Shirokov's delayed capacity problem}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\F}{\mathbb F}
+\newcommand{\K}{\mathbb K}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\sN}{\mathcal N}
+\newcommand{\boxD}{\mathop{\boxplus}}
+\newcommand{\zero}{\{0\}}
+\newcommand{\bbone}{\mathbf1}
+\newcommand{\ff}[1]{\lfloor #1\rfloor}
+\newcommand{\anote}[1]{\par\noindent\textit{#1.}\enspace}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+How high can the quantum zero-error capacity of a channel be if its first $h$ uses cannot send even one classical bit perfectly? For input dimension $d$ we obtain $\log_2d-o(1)$ qubits per use as $d$ tends to infinity, uniformly over all finite $h$. This gives an affirmative answer to Shirokov's question with a stronger delay condition. The channels can have real rational Choi matrices and output dimension bounded in terms of $d$ alone. We also obtain a pair with zero individual classical zero-error capacities, no perfect bit on any word through length $h$, and joint rate within $o(1)$ of $2\log_2d$. A single use of a fixed self-complementary channel on six inputs can enable nearly the full asymptotic rate of a second channel after such a delay. This last assertion is an existence result for general $h$. We exhibit channels for $h=1$. The construction combines an algebraic condition on a cycle with a code based on partial fractions. We also prescribe which coalitions can transmit perfectly. Finally, over one computable ordered field in fixed dimensions, deciding zero capacity against almost maximal capacity has the degree of the halting problem.
+\end{abstract}
+\maketitle
+\noindent{\small\textit{Research disclosure.} The arguments and text were developed in an AI research session. The accompanying repository describes the checks and their scope.}
+
+\section{How much perfect communication can be postponed?}
+All channels are finite dimensional and memoryless. All communication is unassisted. Write $\alpha_C(\sN)$ for the maximum number of classical messages distinguishable with certainty in one use of $\sN$, and $\alpha_Q(\sN)$ for the largest dimension of a quantum system that can be transmitted perfectly. In bits or qubits per use, put
+\[
+ C_0(\sN)=\sup_{r\ge1}\frac1r\log_2\alpha_C(\sN^{\otimes r}),
+ \qquad Q_0(\sN)=\sup_{r\ge1}\frac1r\log_2\alpha_Q(\sN^{\otimes r}).
+\]
+The limits exist by concatenation. We have $0\le Q_0\le C_0\le\log_2d$ on $d$-dimensional inputs. A prohibition of a perfect bit at length $h$ includes every shorter length by padding.
+
+For a fixed input dimension $d$ and positive integer $h$, Shirokov \cite[p.~7, (16)--(17)]{Sh} defined, in our notation,
+\[
+ S_d(h)=\sup_{\sN:\,\dim\text{ input}=d,\ \alpha_Q(\sN^{\otimes h})=1} Q_0(\sN),
+ \qquad S_*(h)=\sup_d S_d(h).
+\]
+He wrote, ``It seems reasonable to conjecture that $S_*(n)=+\infty$ for all $n$.'' Here $n$ is our $h$. The case $h=1$ was already known by Shirokov and Shulman \cite[Theorem~2]{SS13b}. For arbitrary $h$, Shirokov's four-input construction gives a lower bound of order $1/h$ \cite[Corollary~1 and Remark~4]{Sh}. Its graph in (11) commutes with reversal, so vectors of opposite reversal parity already transmit a classical bit. We require that even a perfect bit be impossible up to the specified length. We obtain an additive error tending to zero from the absolute input dimension bound.
+
+\Needspace{12\baselineskip}
+\begin{theorem}[Arbitrary delay]\label{t:main}
+For every sufficiently large integer $d$ and every positive integer $h$ there is a channel $\sN$ with $d$-dimensional input and real rational Choi matrix such that
+\begin{equation}\label{e:main}
+ \alpha_C(\sN^{\otimes h})=1,\qquad Q_0(\sN)\ge\log_2 d-\epsilon_d ,
+ \qquad \epsilon_d=O\left(\frac{\log\log d}{\log d}\right).
+\end{equation}
+The output dimension is bounded in terms of $d$ alone. One may choose a degradable channel arbitrarily close in diamond norm to an isometric channel. In particular
+\[
+                    \inf_{h\ge1} S_d(h)=\log_2d-o(1).
+\]
+\end{theorem}
+
+The choice of channel may depend on $h$. The assertion allows $h$ to grow arbitrarily quickly with $d$. At each fixed dimension covered by the theorem, the guaranteed rate does not decay as the requested delay increases.
+
+\begin{theorem}[Joint use]\label{t:pair}
+With the same asymptotic bound on $\epsilon_d$, there are two real rational channels $\sN_1,\sN_2$, each with input dimension $d$, satisfying
+\begin{align*}
+ C_0(\sN_1)&=C_0(\sN_2)=0,\\
+ \alpha_C(\sN_1^{\otimes u}\otimes\sN_2^{\otimes v})&=1
+                            &&(u,v\ge0,\ 1\le u+v\le h),\\
+ Q_0(\sN_1\otimes\sN_2)&\ge 2\log_2 d-2\epsilon_d .
+\end{align*}
+\end{theorem}
+
+We can also fix the second channel once and for all and use it only once. A channel identical to its complement is called self-complementary.
+\Needspace{20\baselineskip}
+\begin{theorem}[A single use of a symmetric helper]\label{t:fixedhelper}
+There is one self-complementary real rational channel $\B$ of input dimension six and output dimension ten, with $C_0(\B)=0$ and with ordinary quantum and private capacities zero, satisfying both statements below.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For each $m\ge2$ there is a channel $\A$ of input dimension $6m$ with $C_0(\A)=0$ and $\alpha_Q(\A\otimes\B)\ge m$.
+\item For all sufficiently large $d$ and every $h\ge1$, there is a channel $\A$ of input dimension $d$ such that $C_0(\A)=0$,
+\[
+           \alpha_C(\A^{\otimes u}\otimes\B^{\otimes v})=1
+             \qquad (u,v\ge0,\ 1\le u+v\le h),
+\]
+yet
+\[
+       \liminf_{r\to\infty}\frac1r\log_2
+                    \alpha_Q(\A^{\otimes r}\otimes\B)
+                             \ge \log_2 d-\epsilon_d
+\]
+with the same order of error as in~\eqref{e:main}. The output dimension of $\A$ can be bounded in terms of $d$ alone. For general $h$ this is an existence assertion. The proof gives a terminating search, with no numerical degree bound for the obstruction polynomial and no evaluated parameters for $h>1$. Section~\ref{s:one} gives a direct construction for $h=1$.
+\end{enumerate}
+In both statements $\A$ can be taken real rational, degradable and arbitrarily close to an isometric channel.
+\end{theorem}
+
+Duan \cite[Theorems~1--3]{Du} gave early activation examples. Cubitt, Chen and Harrow \cite{CCH} showed that two channels with zero classical zero-error capacity can together send a perfect bit. Cubitt and Smith \cite[Theorems~3 and 15]{CS} obtained a joint perfect qubit under the same individual prohibition. Grouping copies therefore already gives arbitrarily large joint codes as dimensions grow \cite[Corollary~27]{QI}. Theorem~\ref{t:pair} controls both the joint delay and the loss from twice the dimension bound.
+
+For Theorem~\ref{t:fixedhelper}, a noiseless qubit already enables an $m$-dimensional code on a $2m$-input channel in \cite[Theorem~3]{Du}. A qualitative version with a fixed helper with $C_0=0$ follows from the complementary matrix spaces of \cite[(41) and \S V.D]{CCH} and the contraction in Section~\ref{s:symmetric}. Here the helper is small, rational and self-complementary, and is needed only once for the whole stream.
+
+Section~\ref{s:path} treats several channels. We prescribe an increasing family of subsets that permit a perfect quantum code, while all other subsets fail even a perfect bit with arbitrary repetitions. We can also prescribe the exact first successful length for one channel, at a cost in dimension. Earlier results include a three-channel one-shot construction of Shirokov \cite[Theorem~1]{Shn}, the two-site dimensions in \cite[Corollaries~3--4]{SS13a}, and Shcherbakov's minimum input dimension three for one-shot quantum superactivation \cite[Theorem~2]{Shch}. The latter condition allows the individual channels to send a classical bit. In classical graph theory Alon and Lubetzky \cite[Theorems~1--2]{ALj} obtain large jumps at specified powers, with a bit available from the first use.
+
+The proof of Theorem~\ref{t:main} needs only Sections~\ref{s:setup}--\ref{s:rate}. We first obtain a perfect qubit after some finite delay with a fixed input dimension cost. We then use that qubit, recycled through a larger code, to obtain a rate near $\log_2d$. The code cancels every nonconstant tensor of error tests by one partial fraction identity. Section~\ref{s:symmetric} gives an explicit helper using two reductions of a single rational isometry. Section~\ref{s:decision} concerns the separate issue of deciding whether any positive rate is possible. The field of coefficients matters there.
+
+\input{setup}
+\input{seed}
+\input{rate}
+\input{path}
+\input{access}
+\input{symmetric}
+\input{decision}
+\input{references}
+\end{document}

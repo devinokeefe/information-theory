@@ -1,0 +1,58 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\usepackage{graphicx}
+\title[Arithmetic of Shannon capacity]{The arithmetic of Shannon capacity\\and the powers that attain it}
+\date{15 December 2026}
+\keywords{Shannon capacity, strong graph product, additive semigroup, algebraic number}
+\subjclass[2020]{Primary 05C69, Secondary 05C76, 94A15, 11R04}
+\hypersetup{
+ pdftitle={The arithmetic of Shannon capacity and the powers that attain it},
+ pdfauthor={},pdfsubject={Attaining lengths and algebraic values of graph capacity},
+ pdfkeywords={graph, independence number, strong product, algebraic number, Shannon capacity}
+}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\join}{\mathbin{\ast}}
+\newcommand{\emp}[1]{\overline K_{#1}}
+\newcommand{\len}{\mathcal L}
+\newcommand{\capg}{\Theta}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\Pow}[2]{#1^{\boxtimes #2}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\nplus}{\mathbb N_{>0}}
+\newcommand{\decl}[1]{\textit{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+The lengths at which a finite graph attains its Shannon capacity can form any subset of the positive integers closed under addition, including the empty set. Each such set is realizable by a connected graph with integer capacity. For a nonempty set, the possible algebraic degrees of the capacity are precisely the divisors of its greatest common divisor.
+
+For any real algebraic numbers $a>0$ and $b$, every sufficiently late term $na+b$ is the capacity of a finite connected graph. We prove both results by studying graphs built from a complementary pair on 32 vertices. Spectral results give a formula for capacity as a minimum over an interval. We give a direct proof with finite codes, including an equality condition on every codeword. As a preliminary example we deduce from earlier results that the disjoint union of the Petersen graph and its complement has capacity $13/2$.
+\end{abstract}
+\maketitle
+\noindent{\small\textit{Research disclosure.} The arguments and text were developed in an AI research session. The accompanying repository describes the checks and their scope.}
+\let\amssection\section
+\renewcommand{\leftmark}{\rightmark}
+\renewcommand{\section}[1]{%
+ \amssection{#1}%
+ \edef\currentsection{\thesection}%
+ \expandafter\sectionheading\expandafter{\currentsection}{#1}}
+\newcommand{\sectionheading}[2]{\markboth{}{\textsc{#1.\enspace #2}}}
+
+\input{introduction}
+\input{pair}
+\input{formula}
+\input{attainment}
+\input{numbers}
+\input{powers}
+\clearpage
+\let\section\amssection
+\markboth{}{\textsc{References}}
+\raggedright
+\input{references}
+\end{document}

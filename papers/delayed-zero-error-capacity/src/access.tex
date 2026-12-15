@@ -1,0 +1,51 @@
+\section{Exact first use, complementary channels and coalitions}\label{s:access}
+
+\begin{corollary}[First successful block]\label{c:exact}
+For any $k,m\ge2$ a single real rational channel on $4m^2+(k-2)4m^3$ input dimensions can have $\alpha_C=1$ on its first $k-1$ powers and $\alpha_Q\ge m$ at its $k$th power.
+\end{corollary}
+\begin{proof}
+Use the full rectangles of Lemma~\ref{l:roles} to combine all sites of Theorem~\ref{t:path}. A shorter word omits a site, whereas the ordered word of length $k$ gives the full code. Add the input dimensions and use Lemma~\ref{l:realization}.
+\end{proof}
+
+This is already enough to prove $\sup_d S_d(h)=+\infty$ for each $h$, by taking $k=h+1$ and increasing $m$. The fixed-dimension seed and partial fraction argument were used to give the stronger uniform conclusion of Theorem~\ref{t:main}.
+
+\begin{corollary}[Complementary outputs]\label{c:complement}
+For every $m\ge2$ there is a real rational isometry with input dimension $4m^2$ and two outputs $B,E$ such that the marginal channel to each output has zero classical zero-error capacity, but one use of each marginal channel on independent input registers permits transmission of $m$ quantum levels with zero error.
+\end{corollary}
+
+The independent registers here are separate channel inputs on which a joint code is permitted. This does not assert simultaneous transmission to both receivers from one application of the isometry.
+
+\begin{proof}
+Take the two graphs $S_1,S_2$ of Theorem~\ref{t:path} for $k=2$. For each use the isometry of Lemma~\ref{l:realization}. For the first isometry let $B$ have graph $S_1$ and $E$ full graph. For the second interchange the outputs, so that $E$ has graph $S_2$ and $B$ full graph.
+
+Each isometry can be contracted against a rational unit vector on either one of the outputs to give a map of full column rank to the remaining output. Indeed contracting the Kraus label allows linear combinations of a complete Kraus span and hence an invertible map. Full column rank is open and rational unit vectors are dense by stereographic parametrization. Contracting a unit vector on the opposite output gives positive definite Gram matrix since the Kraus operators span all matrices. Make the chosen vectors first basis vectors by rational orthogonal changes of bases, using reflections. The two choices do not interfere since a unitary on the remaining output preserves rank.
+
+Use the direct sum of the two inputs as two roles. In each role take two coherent copies of its isometry, with amplitudes $3/5$ and $4/5$, in two mutually orthogonal sectors on each output. Within the first sector let the $B$ spaces for the two roles share exactly the first basis vector, with all remaining basis vectors disjoint. Let the $E$ spaces there be disjoint. In the second sector reverse the roles of $B$ and $E$. The input roles have orthogonal images in both sectors, giving an isometry on their direct sum.
+
+Test $E$ to compute the graph of $B$. In the first sector, independent diagonal blocks of $E$ give the two desired graph spaces. A rectangle $A$ between the two $E$ spaces yields, up to a nonzero scalar, the off-diagonal block $V_{1,b}^\dagger A V_{2,b}$, where $V_{i,b}$ is the contraction at the shared $B$ basis vector. This ranges over all rectangles by full column rank. The second sector cannot enlarge the diagonal spaces, and cross-sector tests do not contribute since the $B$ sectors are orthogonal. Reversing the argument using the second sector gives the graph for $E$. Thus the two graphs are $S_1\boxD M_{2m^2}$ and $M_{2m^2}\boxD S_2$. Lemmas~\ref{l:polynomial} and~\ref{l:roles} give individual transitivity at all lengths. Together the two marginals allow the original pair of input roles and their quantum code.
+\end{proof}
+
+The use of different fields for capacity bounds goes back to Alon \cite[\S\S2--3]{Alon}. Alon and Lubetzky \cite[Theorem~1.1 and Lemma~2.2]{ALp} already assign a common prime to each maximal losing subset to separate high from low capacity for classical graphs. We use their assignment principle. Here losing sets have zero classical zero-error capacity, and every winning set has a perfect quantum code.
+
+\begin{corollary}[Prescribed coalitions]\label{c:family}
+Fix a finite set of players and an increasing family of winning subsets, with the empty set losing. For each $m\ge2$ one can give each player a real rational channel such that every winning subset can transmit $m$ quantum levels with one use per member. No losing subset can transmit a classical bit perfectly even with arbitrary finite repetitions.
+\end{corollary}
+\begin{proof}
+Use one path for each minimal winning subset of size at least two. Tensor all channels assigned to each player. A singleton winner can use an identity channel of dimension $m$, and a player with no assignment can use a constant channel.
+
+It is important to choose primes \emph{jointly} across paths. Assign a distinct good prime to each losing subset. For each path and each such prime choose a member of the path absent from that subset. Impose the corresponding exponent profile of \eqref{e:primes} at that prime on this path, using products of prime powers to meet all requirements. A member may be designated more than once or never. The full-product code works for any nonzero bond parameters. Each losing subset now has a single prime certifying the required polynomial tests simultaneously on every one of its factors, also for arbitrary repetitions. Every winning subset can run the code of a contained minimal winner while fixing unused inputs.
+\end{proof}
+\begin{corollary}[Rate at the first successful block]\label{c:early}
+For every $k\ge2$ there is a constant $c_k=O(\log k)$ such that for every sufficiently large $d$ there is a rational channel of input dimension $d$ with
+\[
+       \alpha_C(\sN^{\otimes(k-1)})=1,\qquad
+       k^{-1}\log_2\alpha_Q(\sN^{\otimes k})\ge\log_2d-c_k .
+\]
+\end{corollary}
+\begin{proof}
+Use Corollary~\ref{c:exact} with $m=k+1$, on $s=4m^2+(k-2)4m^3$ inputs. Tensor this graph with the lattice graph of Section~\ref{s:rate} for $n=k$, $r=2k$, $w=1$, $L=4k$, $M=\ff{d/(sL^r)}$. Pad with a full block using Lemma~\ref{l:roles}. The lattice factor preserves transitivity of every shorter product. At length $k$ the first graph supplies exactly the helper size required for the encoding of Lemma~\ref{l:amplify}, within that same block of $k$ uses. The rate is at least $\log_2 M+r\log_2(L-1)$, which is at least
+\[
+             \log_2d-\log_2s-1-2k\log_2(4k/(4k-1))
+\]
+when $d\ge sL^r$. This gives the stated bound.
+\end{proof}

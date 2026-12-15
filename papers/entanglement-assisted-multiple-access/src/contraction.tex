@@ -1,0 +1,66 @@
+\section{Classical inputs to the complementary channel}\label{sec:appendix}
+
+We prove Lemma~\ref{lem:contr}. The case $\eta=0$ is immediate. We give an elementary bound with an explicit dependence on the nonzero noise level. Natural logarithms are used throughout this appendix.
+
+\subsection{A family of nearby purifications}
+For input $\ket j$ the dilation $V$ in Section~\ref{sec:active} purifies $\Env(\ket j\bra j)$. Undo the translation by $j$ on the purifying output. The resulting vector is
+\[
+ \ket{v_j}=\sum_{a,b}\sqrt{\sigma_{ab}}\,i^{bj}\ket a\ket{a,b}.
+\]
+Let $M$ have columns $v_j$. Their Gram matrix is
+\[
+             G=M^\dagger M=\eta I+\lam\mathbf1\mathbf1^\top
+\]
+by summing over $b$. By partial trace it suffices to bound the relative entropy contraction of $q\mapsto X(q)=M\di(q)M^\dagger$. This linear map has fixed support $\operatorname{span}\{v_j\}$ for strictly positive laws $q$, since the Gram matrix is invertible.
+
+A general estimate already implies the factor $1/2$. The channel measuring the computational basis and preparing $v_j$ contracts trace distance by at most $\sqrt{1-\lam^2}$. Indeed two distinct prepared states have this trace distance by the pure-state formula. Subtract the common part of the two measured distributions and use convexity on the residual pair of mixtures, whose weight is the total variation distance. By \cite[Lemma~4.1, (4.10)]{HT}, the relative entropy contraction coefficient is no larger. Here $\sqrt{1-\lam^2}<1/2$. For completeness the following direct argument gives a smaller bound for this channel.
+
+Take a real direction $z$ with $\sum_i z_i=0$. The Hessian of $\sum_i q_i\ln q_i$ in this direction is $J=\sum_i z_i^2/q_i$. For the output negative entropy $\Phi(q)=\tr X(q)\ln X(q)$, the first derivative is $\tr M\di(z)M^\dagger(I+\ln X(q))$ on the fixed support. Differentiating the resolvent integral
+$\ln X=\int_0^\infty[(1+t)^{-1}I-(X+tI)^{-1}]\,dt$
+there gives
+\begin{equation}\label{eq:hess}
+ \Phi''(q)[z,z]=\int_0^\infty
+       \tr\big[(K\di(z))^2\big]\,dt,\qquad
+ K=M^\dagger(X(q)+tI)^{-1}M=(\di(q)+tG^{-1})^{-1}.
+\end{equation}
+For the last identity use the polar decomposition $M=U G^{1/2}$ with $U$ an isometry. Near a strictly positive $q$, the positive spectral lower bound on the support and decay of the differentiated integrand as $t^{-2}$ justify differentiation.
+
+\subsection{Integrated estimate}
+Put $x=t/\eta$, $d_i=q_i+x$, $u_i=x/d_i$ and
+\[
+ \beta=\left(x\eta/\lam+\sum_i q_i u_i\right)^{-1}.
+\]
+Direct inversion gives $G^{-1}=\eta^{-1}(I-\lam\mathbf1\mathbf1^\top/(\eta+d\lam))$. Inverting this rank-one correction in \eqref{eq:hess} gives
+\[
+ K=\di(1/d_i)+\beta u u^\top .
+\]
+Indeed the denominator after the second inversion uses
+$d-\sum_i x/d_i=\sum_i q_i/d_i$. Expanding the trace gives three nonnegative terms
+\[
+ \sum_i z_i^2/d_i^2
+   +2\beta\sum_i z_i^2 u_i^2/d_i
+   +\beta^2\left(\sum_i z_i u_i\right)^2 .
+\]
+Integrate first in $dx$. Since $\sum_i q_i u_i\ge x/(1+x)$, we have
+$\beta\le\min((1+x)/x,1/(\eta x))$.
+
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item The first term integrates to $J$.
+\item On $0<x\le1$ the second term integrates to at most
+$\sum_i 4 z_i^2\int_0^\infty x/(q_i+x)^3\,dx=2J$.
+On $1\le x\le1/\eta$ use $\beta\le2$, $u_i\le1$ and $d_i\ge x$, giving at most $4J\ln(1/\eta)$. The remaining integral is at most
+$2J\int_{1/\eta}^\infty 1/(\eta x^2)\,dx=2J$.
+\item On $0<x\le1$ the third term is at most
+$J\sum_i q_i(\beta u_i)^2\le4J\sum_i q_i/(q_i+x)^2$
+by Cauchy--Schwarz. This integrates to at most $4dJ$. On $x\ge1$, replace $u_i$ by $u_i-1$ in the sum, since $\sum_i z_i=0$. We have $|u_i-1|\le1/x$ and $\beta\le2$. A second application of Cauchy--Schwarz gives a bound $4J/x^2$ with integral $4J$.
+\end{enumerate}
+Restoring $dt=\eta\,dx$ and using $d=4$ gives
+\[
+ \Phi''(q)[z,z]\le \eta(25+4\ln(1/\eta))J
+              \le185\cdot2^{-40}J\le\tfrac12J .
+\]
+
+\subsection{Relative entropy and the boundary}
+For positive $P,Q$ take $q=Q+s(P-Q)$ and $z=P-Q$. Integrate the two Hessians against $(1-s)\,ds$ from zero to one. The output integral is
+$\Phi(P)-\Phi(Q)-\Phi'(Q)[P-Q]=D(X(P)\Vert X(Q))$
+in natural units by linearity of $X$. The input integral is $D(P\Vert Q)$. This proves the desired comparison on the interior, and partial trace gives the assertion for $\Env$. When $D(P\Vert Q)$ is finite, mix both inputs with the uniform law with weight $\xi>0$. The input divergence is then at most $(1-\xi)D(P\Vert Q)$ by joint convexity. Taking $\xi\downarrow0$ and using lower semicontinuity at the output gives the same inequality on the boundary. Infinite input divergence needs no estimate. Returning to bits leaves the coefficient unchanged.

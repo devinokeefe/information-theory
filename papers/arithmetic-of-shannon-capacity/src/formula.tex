@@ -1,0 +1,91 @@
+\section{An exact formula on an interval}\label{s:formula}
+
+Consider any fixed expression $G$ in $X,Y,K_1$ with the three binary operations in Lemma~\ref{l:rules}. We denote its graph by the same letter. For $x>0$ set
+\[
+\begin{aligned}
+ F_X(x)&=x,&F_Y(x)&=D/x,&F_{K_1}(x)&=1,\\
+ F_{H\boxtimes L}&=F_H F_L,&
+ F_{H\sqcup L}&=F_H+F_L,&
+ F_{H\join L}&=\max(F_H,F_L).
+\end{aligned}
+\]
+For a vertex of $G$, count the occurrences of $X$ and $Y$ used to specify it. A product uses both children. A union or join uses just the part containing the vertex. For a word $z$ of length $n$ add these counts over the $n$ symbols, obtaining $a_z$ and $b_z$.
+
+\begin{theorem}\label{t:formula}
+For every independent code $\CC$ in $\Pow G n$ and all $s,x\in[6,8]$,
+\begin{equation}\label{e:weighted}
+                   \sum_{z\in\CC}(x/s)^{a_z-b_z}\le F_G(x)^n.
+\end{equation}
+Furthermore, with $m=\min_{6\le x\le8} F_G(x)$ there exists $c=c(G)\ge0$ such that for every $n\ge1$,
+\begin{equation}\label{e:poly}
+             (n+1)^{-c}m^n\le\alpha(\Pow G n)\le m^n.
+\end{equation}
+In particular $\Theta(G)=m$. If a minimum occurs at an interior point and $|\CC|=m^n$, then \emph{every} word $z\in\CC$ satisfies $a_z=b_z$.
+\end{theorem}
+
+\paragraph{A derivation of the weighted bound from prior work.}
+Take the spectral point with pair $(s,32/s)$ from Section~\ref{s:intro}. Write $R_s(H,Q)$ for its logarithmic probabilistic refinement at a distribution $Q$ on the vertices of $H$. By Vrana~\cite[Theorem 1.1 and Corollary 3.11]{Vra}, for the leaf count difference $d=a-b$,
+\[
+ R_s(H,Q)+\E_Q[d]\log(x/s)\le\log F_H(x).
+\]
+Indeed, at a leaf use the unrefined spectral bound. Products use subadditivity on marginals. At a union the refinement averages the two conditional values and adds binary entropy, giving at most the logarithm of the sum after optimizing the split. At a join it just averages, giving at most the larger value. This proves the inequality by induction. On an independent code the refinement equals Shannon entropy, by restriction to the support and the edgeless-graph identity. Apply the inequality to $\Pow G n$ with probabilities proportional to $(x/s)^{d(z)}$ on a nonempty code. The left side becomes the logarithm of the sum in~\eqref{e:weighted}. We next give a direct proof and extract the equality condition.
+\subsection{A weighted upper bound}
+At $s=6$ use rank certificates, and at $s=8$ use handles. The costs in Lemma~\ref{l:seeds} are $F_X(s),F_Y(s)$ in the two cases. Our aim is to insert a weight at every leaf while keeping the certificate of the same kind.
+
+First give each leaf an arbitrary positive rational multiplier. Let $T_H$ be the value at a subexpression $H$ when each leaf cost at $s$ is multiplied by its multiplier, and the three operations on values remain as above. Write $p(v)$ for the product of the multipliers used by a vertex $v$ of $H$. There is an integer $l\ge1$ and a modified graph $H'$ with a certificate of cost $lT_H$, in which each $v$ has a set of $l p(v)$ copies with the following properties.
+\begin{itemize}
+\item The copies of the same vertex are pairwise distinguishable.
+\item All copies of distinguishable vertices remain distinguishable.
+\end{itemize}
+To multiply the number of copies and the cost by a positive integer $k$, take the strong product with the edgeless graph $\emp{k}$, a disjoint union of $k$ singletons. For a leaf with multiplier $k/l$, do this with $k$. For a product take the product of the two modified graphs and multiply their scales $l$. For a union or join first increase each scale to a common multiple by the same integer-copy operation, then apply the original union or join. This proves the two properties by induction, and Lemma~\ref{l:rules} gives the costs at every step.
+
+Apply this construction to $G$ and take the $n$th strong power of the modified graph. Every codeword expands to $l^n$ times the product of its multipliers in independent copies, with distinct words still distinguishable. Cancelling $l^n$ from the certificate bound and passing to limits allows arbitrary positive real multipliers. Take $x/s$ at $X$, $s/x$ at $Y$ and one at $K_1$. Then $T_G=F_G(x)$, proving~\eqref{e:weighted} at both endpoints $s$.
+
+For fixed $x$, the left side of~\eqref{e:weighted} is convex in $\log s$. Its second derivative is a sum of nonnegative terms, strictly positive if some $a_z-b_z$ is nonzero. This proves~\eqref{e:weighted} on the whole interval and gives the equality condition at $s=x\in(6,8)$. Taking $s=x$ also gives the upper bound in~\eqref{e:poly}.
+
+\subsection{Constructing the codes}
+The fixed-type construction of Vrana~\cite[Lemma 3.9]{Vra} and the union bound of Mergen~\cite[proof of Theorem 1]{Merg} use counts of component choices. Here we keep those counts through nested products, unions and joins while tracking a prescribed derivative.
+For $t\in\R$ put $f_H(t)=\log F_H(e^t)$, with natural logarithms. These functions are convex. They start from affine functions and use sums, maxima and
+\[
+                 (u,v)\longmapsto\log(e^u+e^v),
+\]
+which is convex and increasing in both entries. Write $\partial f(t)$ for the interval between the left and right derivatives at $t$, computed on the whole line.
+
+\begin{lemma}\label{l:pack}
+Fix $t=\log x$ and $r\in\partial f_H(t)$. For every $n\ge1$ some induced subgraph of $\Pow H n$ is a disjoint union of $M_n$ copies of $\Pow X{a_n}\boxtimes\Pow Y{b_n}$ with
+\begin{align}
+              a_n-b_n &= nr+O(1),\label{e:diff}\\
+ \log\big(M_n x^{a_n}(D/x)^{b_n}\big)&=nf_H(t)+O(\log(n+1)).\label{e:pack}
+\end{align}
+The constants may depend on the fixed expression, $t$ and $r$.
+\end{lemma}
+
+\begin{proof}
+The claim holds at the three leaves with $M_n=1$. At a product the derivative interval is the sum of the children's intervals. Split $r$ into two corresponding slopes. Take the product of the two subgraphs, adding the counts and multiplying the numbers of copies.
+
+At a disjoint union of $H_1,H_2$ put $p=F_{H_1}(x)/F_H(x)$. The one-sided derivatives give
+\[
+                 \partial f_H(t)=p\,\partial f_{H_1}(t)+(1-p)\,\partial f_{H_2}(t).
+\]
+Choose a representation $r=pr_1+(1-p)r_2$ accordingly. Take $k=\lfloor np\rfloor$ positions for the first child and $n-k$ for the second. For each choice of the positions use the two induction constructions on the corresponding subwords. Distinct choices differ in at least one disjoint-union part, giving a disjoint collection of copies. The multiplicity gains a factor $\binom nk$. Equation~\eqref{e:diff} follows by rounding, and~\eqref{e:pack} by
+\[
+ \log\binom nk=n[-p\log p-(1-p)\log(1-p)]+O(\log(n+1))
+\]
+and the identity $pf_{H_1}+(1-p)f_{H_2}-p\log p-(1-p)\log(1-p)=f_H$ at $t$.
+
+At a join, only the children with $f_{H_i}(t)=f_H(t)$ are used. The derivative interval is the convex hull of their intervals, by taking the smallest active left derivative and the largest active right derivative. For a mixture of slopes with weights $p,1-p$ use a \emph{single} fixed choice of $\lfloor np\rfloor$ first-child positions. This time no binomial factor is needed, since both active values already equal the target. A child with zero share can be omitted. In all cases a subword of length zero contributes one copy of $K_1$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:formula}]
+Choose a minimizer $x$. When $6<x<8$ take $r=0$. When $x=6$ take the right derivative, which is nonnegative, and when $x=8$ take the left derivative, which is nonpositive. Apply Lemma~\ref{l:pack} to $G$. By~\eqref{e:monomial} the copies together admit a code of size
+\[
+ M_n x^{a_n}(D/x)^{b_n}
+ \left(\frac6x\right)^{(a_n-b_n)_+}
+ \left(\frac x8\right)^{(b_n-a_n)_+}.
+\]
+Every base strictly below one has bounded exponent by~\eqref{e:diff}. Thus the logarithm of this size differs from $n\log m$ by $O(\log(n+1))$, which proves the remaining bound.
+\end{proof}
+
+\begin{remark}
+The formula is effective for this class. Expanding the expression gives a maximum of finitely many Laurent polynomials with nonnegative integral coefficients. After discarding duplicates, minima can be found by checking the endpoints, crossings of distinct polynomials and stationary points of nonconstant polynomials. A constant active on an interval has its value at an endpoint of that interval. In particular all these capacities are algebraic.
+\end{remark}

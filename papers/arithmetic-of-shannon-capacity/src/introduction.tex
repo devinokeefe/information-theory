@@ -1,0 +1,82 @@
+\section{Two questions and a twenty-vertex example}\label{s:intro}
+
+All graphs here are nonempty, finite, simple and undirected. Two vertices are \emph{confusable} if equal or adjacent. In the strong product $G\boxtimes H$, two vertex pairs are confusable precisely when both coordinate pairs are confusable. An independent set of words in $\Pow{G}{n}$ is a zero-error code for $n$ uses of this relation. With $\alpha$ denoting the independence number, the Shannon capacity~\cite{Sha} and its set of attaining lengths are
+\[
+ \Theta(G)=\lim_{n\to\infty}\alpha(\Pow{G}{n})^{1/n}
+          =\sup_{n\ge1}\alpha(\Pow{G}{n})^{1/n},
+ \qquad
+ \len(G)=\{n\in\nplus:\alpha(\Pow{G}{n})=\Theta(G)^n\}.
+\]
+The limit follows by multiplying codes and applying superadditivity to the logarithms. We use the convention $\Pow{G}{0}=K_1$.
+
+Lavi and Sason~\cite[\S8, questions 1 and 3]{LS} ask whether a graph can have rational nonintegral capacity, and whether finite attainment can first occur after length two. Earlier results imply short affirmative answers. Our main results prescribe $\len(G)$ and realize tails of arithmetic progressions of capacities.
+
+\begin{proposition}[Consequence of Lavi and Sason]\label{p:pet}
+For the Petersen graph $P$ we have $\Theta(P\sqcup\overline P)=13/2$, where $\sqcup$ is disjoint union.
+\end{proposition}
+
+Indeed, $\Theta(P)=\vartheta(P)=4$ and $\vartheta(\overline P)=10/4$ by Lov\'asz~\cite[Theorems 8 and 13, Corollary 6]{Lov}. The theta upper bound on the union is their sum, $13/2$. In the entropy inequality of Lavi and Sason~\cite[Theorem 7.7, (7.15)]{LS}, take $k=13$ and $p=(8/13,5/13)$. Five complementary pairs each allow ten diagonal choices. The three remaining copies of $P$ allow four choices each. Thus, with entropy in nats,
+\[
+ \Theta(P\sqcup\overline P)^{13}
+ \ge e^{13H(p)}\Theta\big(\Pow P8\boxtimes\Pow{\overline P}5\big)
+ \ge e^{13H(p)}10^5\,4^3=(13/2)^{13}.
+\]
+Alon's equal split~\cite[Theorem 2.1]{Alo} gives $2\sqrt{10}$. For fixed distributions see also Charpenay, Le Treust and Roumy~\cite[Lemma 2, Theorem 7 and Corollary 4]{Add}. Mergen's inequality~\cite[Theorem 1, (4)]{Merg} gives $13/2$ at $t=5/2$ since $\Theta(\overline P)\le5/2$ and the diagonal and theta bounds give $\Theta(P\boxtimes\overline P)=10$.
+
+\begin{proof}[Finite-length proof]
+Use the two-element subsets of $\{1,\ldots,5\}$, with adjacency in $P$ given by disjointness. The four pairs at a fixed point are independent. As in the Lov\'asz bound~\cite{Lov}, one has $\alpha(\Pow P i)\le4^i$ for every $i$. To see it directly, let $A$ be the adjacency matrix and $J$ the all-ones matrix. Then $A^2=2I-A+J$ by counting common neighbors. Thus $4I+2A-J$ is positive semidefinite, by separating the constants from their orthogonal complement. Realize $4I+2A$ as a Gram matrix of vectors obtained by adjoining the same orthogonal unit vector $h$ to Gram vectors for $4I+2A-J$. Each new vector has squared norm four and inner product one with $h$. In tensor power $i$, an independent set gives pairwise orthogonal vectors, so projection of $h^{\otimes i}$ onto their span proves the bound.
+
+In $\overline P$ the five stars of size four are cliques, each vertex in two stars. For an independent set in $\Pow P i\boxtimes\Pow{\overline P}j$, restrict each of the last $j$ letters to a uniformly chosen star, independently. On the restriction the first $i$ letters must form an independent code with no repeats. The expected fraction retained is $(2/5)^j$. Therefore
+\[
+ \alpha(\Pow P i\boxtimes\Pow{\overline P}j)\le4^i(5/2)^j.
+\]
+If $i\ge j$, pair each $\overline P$ with a distinct $P$ and take ten diagonal choices in each such pair. Distinct letters in a complementary pair are distinguishable on one side. Use four choices on every unpaired $P$. This attains the bound.
+
+The $n$th power of the disjoint union splits into disjoint summands indexed by all choices of the two graphs at each position. Summing the bound gives $(4+5/2)^n$. The summands with $i\ge j$ alone achieve a fraction at least $1/2$, since this fraction is the probability of at least $n/2$ successes in $n$ trials with success probability $8/13$. Taking $n$th roots proves the assertion.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.98\linewidth]{petersen.pdf}
+\caption{The same ten labels form the two components. The four highlighted labels are independent on the left and form a clique on the right. A matched pair of positions can carry any one of the ten labels.}\label{fig:pet}
+\end{figure}
+
+No positive power of $13/2$ is an integer, so the union never attains its capacity. A connected example follows by adjoining a universal vertex. This operation preserves every positive-power independence number. Map the new vertex to any one old vertex. Every distinguishable pair is preserved, so on an independent code the coordinatewise map preserves independence and is injective. The reverse inequality follows by inclusion. See Shannon~\cite[p.~13]{Sha} for this mapping principle.
+
+\Needspace{11\baselineskip}
+\subsection{Main results}
+Multiplying optimal codes forces $\len(G)$ to be closed under addition. This is the only restriction.
+
+\begin{theorem}[Attaining lengths and degrees]\label{t:attain}
+A set $S\subseteq\nplus$ occurs as $\len(G)$ if and only if it is closed under addition. One can take $G$ connected with integer capacity. For nonempty $S$, the possible degrees $[\Q(\Theta(G)):\Q]$ are exactly the positive divisors of $\gcd S$, each realizable by a connected graph.
+\end{theorem}
+
+For instance, the first attainment may occur at any prescribed $k\ge3$ and the subsequent attainments may be exactly the multiples of $k$. A graph may also attain at $4$ and $7$, with no lengths except the positive sums of those two numbers. Even when the capacity is an integer, our construction excludes every unprescribed length.
+
+\begin{theorem}[Algebraic progressions]\label{t:number}
+Let $a,b$ be real algebraic numbers with $a>0$. There is an effectively obtainable $n_0$ such that for every integer $n\ge n_0$ there is a connected graph $G_n$ satisfying
+\[
+                              \Theta(G_n)=na+b .
+\]
+One may form these graphs by disjoint unions from a fixed finite list depending on $a,b$, followed by adjoining a universal vertex.
+\end{theorem}
+
+Taking $a=1$ shows that every real algebraic number becomes a graph capacity on addition of any sufficiently large integer. Section~\ref{s:numbers} gives small explicit constructions for general rational denominators and an example with a capacity that cannot be expressed by radicals. We leave open whether a finite graph can have transcendental capacity.
+
+Both proofs use the complementary graphs $X,Y$ on 32 vertices defined in Section~\ref{s:pair}. For any expression $G$ in $X,Y,K_1$ with operations strong product, disjoint union and complete join, let $F_G(x)$ replace those operations by multiplication, addition and maximum, respectively, and the three graphs by $x,32/x,1$. Then
+\begin{equation}\label{e:formula}
+                           \Theta(G)=\min_{6\le x\le8} F_G(x).
+\end{equation}
+The same $x$ is used for every occurrence of either graph. For example, joining $\Pow X2$ to a disjoint union of ten copies of $Y$ gives the minimum of $\max(x^2,320/x)$, namely $320^{2/3}$. A length-three code attains the cube of this value. The capacity itself has degree three, precluding attainment at one or two. This answers question~3 of~\cite[\S8]{LS} (Example~\ref{ex:three}).
+
+\subsection{Relation to prior work}
+Alon and Lubetzky~\cite[Theorems 1 and 2]{AL} prescribe large jumps in the sequence $\alpha(\Pow G n)^{1/n}$ without identifying the terms that equal its supremum. Csonka and Simonyi~\cite[Theorem 1]{Myc} use finite attainment as a hypothesis. Lavi and Sason~\cite[Theorems 5.2, 5.6 and 5.10]{LS} give families with no attaining length. Even the connected integer-capacity case with no attainment follows by combining their path construction with Sason's lexicographic product results~\cite[Proposition 1 and Corollary 3]{Sas}. Section~\ref{s:attain} explains this implication and the relation of our exact counts to the delayed codes of Kripner et al.~\cite{KRS}.
+
+Schrijver~\cite[Theorem 3]{Sch} characterizes when every graph polynomial in disjoint union and strong product can be evaluated by substituting the individual capacities. The examples of Lavi and Sason~\cite[Theorems 3.4 and 3.7, Example 3.5]{LS} include sums of square roots. Here $\Theta(X)=6$ and $\Theta(Y)=4$, yet $\Theta(X\boxtimes Y)=32$. We use the freedom to choose the minimizing point in~\eqref{e:formula} to prescribe a value and a vanishing derivative together. The integral coefficients in Section~\ref{s:numbers} allow arbitrary algebraic translations and all sufficiently large indices.
+
+\subsection{What follows from spectral results}
+For clarity we record a short derivation of~\eqref{e:formula} from the literature. The direct proofs from Section~\ref{s:pair} onward do not require the spectral formalism. By Zuiddam~\cite[Theorem 1.1(ii)]{Zui}, capacity is the minimum over spectral points $f$. These bound $\alpha$ from above, take $K_1$ to one, multiply on strong products and add on disjoint unions. They take the maximum on joins by Vrana~\cite[Proposition 4.3]{Vra}.
+
+For $u=f(X),v=f(Y)$ we have $u\ge6$, $v\ge4$, $uv\ge32$ by the one-letter codes and the diagonal code. Hence $(u,v)$ dominates $(x,32/x)$ with $x=\min(u,8)$. The fractional Haemers bound over $\F_2$ and Lov\'asz theta are spectral points~\cite[\S5]{Zui} giving $(6,32/6)$ and $(8,4)$. For these costs see Zeiss~\cite[Lemma E.1 and (G.1)]{Zei} in the complementary OR convention, together with Lov\'asz~\cite[Theorem 8]{Lov}. Spectral interpolation~\cite[(67)]{Vra}, \cite[(2.3)]{Zei} gives a single point bounded in both coordinates by the respective weighted geometric means. Their product is 32, so both bounds must be equalities. Equivalently one can use the simultaneous interpolation theorem for vertex-transitive graphs of Luchnikov, Wittebol and Zuiddam~\cite[Lemma 5.1]{Uni}. Thus every $(x,32/x)$ on the interval occurs. Monotonicity of the three operations proves~\eqref{e:formula}.
+
+Our use of the formula requires finite-length information. The weighted bound~\eqref{e:weighted} can also be deduced from Vrana's probabilistic refinement, as explained in Section~\ref{s:formula}. Its equality case restricts \emph{each word} of an optimal code. Conversely, rounding the proportions of the two children recursively in an expression gives a code at every length with loss at most a polynomial factor. For expressions without joins, Section~\ref{s:powers} computes every independence number.

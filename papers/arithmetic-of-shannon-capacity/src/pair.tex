@@ -1,0 +1,84 @@
+\section{Complementary graphs and two bounds}\label{s:pair}
+
+\subsection{Certificates}
+We use two ways to certify $\alpha(H)\le t$. The cost $t$ need not be integral. For Blasiak's fractional Haemers bound we use the matrix formulation of Bukh and Cox~\cite[Theorem 1 and Proposition 5]{BC}. The second bound uses the orthogonal representations of Lov\'asz~\cite[Lemmas 1--3]{Lov}.
+
+\begin{enumerate}[(i)]
+\item A \emph{rank certificate} of cost $M/d$ assigns to each vertex $v$ linear maps
+\[
+ U_v:\F_2^d\longrightarrow\F_2^M,
+ \qquad T_v:\F_2^M\longrightarrow\F_2^d
+\]
+such that $T_vU_v=I_d$ and $T_vU_w=0$ for distinguishable $v,w$. Here and below, distinguishable means distinct and nonadjacent. On an independent set, stacking the $T_v$ and concatenating the $U_v$ factors an identity matrix through dimension $M$.
+\item A \emph{handle certificate} of cost $t$ consists of a real unit vector $h$ and real vectors $q_v$ of squared norm $t$ with $\langle h,q_v\rangle=1$ and $\langle q_v,q_w\rangle=0$ for distinguishable $v,w$. Projecting $h$ onto the span of the vectors for an independent set gives the bound. It suffices to give a symmetric matrix $K$ with diagonal $t$, zeros on distinguishable pairs, and $K-J$ positive semidefinite. Indeed, adjoin $h$ as a common unit component to Gram vectors for $K-J$.
+\end{enumerate}
+
+\begin{lemma}\label{l:rules}
+Within either kind of certificate the costs $t_1,t_2$ for two graphs give costs $t_1t_2$, $t_1+t_2$ and $\max(t_1,t_2)$ for their strong product, disjoint union and complete join, respectively. The complete join $H_1\join H_2$ adds all edges across the two parts of their disjoint union.
+\end{lemma}
+
+\begin{proof}
+Both certificates tensor on strong products. For rank certificates first equalize $d$ by tensoring both maps for a vertex with an identity of the requisite dimension. On a disjoint union, place the ambient spaces in direct sum and extend the maps $T_v$ by zero. On a join use the larger ambient space for both, with any split inclusion of the smaller one. There are no zero conditions across the join.
+
+For handles, on a join identify the two handle directions and take the other directions in orthogonal summands. Pad squared norms up to the larger cost by adding components in fresh mutually orthogonal directions. On a disjoint union put the two spaces in orthogonal summands. With $t=t_1+t_2$, take $h=\sum_{i=1}^2\sqrt{t_i/t}\,h_i$ and multiply each vertex vector of part $i$ by $\sqrt{t/t_i}$.
+\end{proof}
+
+\subsection{The graphs}
+Let $V$ be the $D=32$ vectors of odd Hamming weight in $\F_2^6$. For distinct $u,v\in V$ let
+\[
+ u\sim_X v\ \Longleftrightarrow\ u\cdot v=1,
+ \qquad
+ u\sim_Y v\ \Longleftrightarrow\ u\cdot v=0,
+\]
+using the binary dot product. In $X\boxtimes Y$ the $D$ diagonal pairs $(u,u)$ are independent.
+
+In Zeiss's notation~\cite[Appendices E and G]{Zei}, $U_6=Y$ as an abstract graph. Clique codes for its OR powers correspond to independent codes for the strong powers of $X$. The costs below follow from his Lemma E.1 and (G.1) and the vertex-transitive theta identity. His Proposition E.2 combines the analogous bounds for $U_8$ with the diagonal and interpolation. We include direct certificates in our convention.
+
+\begin{lemma}\label{l:seeds}
+The following costs are valid.
+\[
+\begin{array}{c@{\quad}cc}
+\toprule
+ & X&Y\\
+\midrule
+\text{rank} & 6 & 32/6\\
+\text{handle} & 8 & 32/8\\
+\bottomrule
+\end{array}
+\]
+Moreover $\alpha(X)=6$ and $\alpha(Y)=4$.
+\end{lemma}
+
+\begin{proof}
+The six coordinate vectors are independent in $X$. In $Y$ take
+\[
+             e_1+\spanop_{\F_2}\{e_2+e_3,e_4+e_5\}.
+\]
+All pairwise dot products in this four-element set are one.
+
+For $X$ take the rank certificate $U_v=v,\ T_v=v^{\mathsf T}$. For $Y$, the orthogonal group acts transitively on $V$. Indeed $u\in V$ has a zero coordinate $j$. Writing $w=u+e_j$ gives $w\cdot w=0$ and the dot-product-preserving map $v\mapsto v+(v\cdot w)w$ sends $u$ to $e_j$. Coordinate permutations complete the argument. List all images of the coordinate basis under the group, once per group element. Each image is a six-clique in $Y$. If there are $M$ images in this list, every vertex occurs in the same number $d$ of them, with $32d=6M$. For $U_v$ use the $d$ distinct standard columns in $\F_2^M$ indexed by images containing $v$, and put $T_v=U_v^{\mathsf T}$. No distinguishable vertices share an index.
+
+For the two handles use the real symmetric matrix $W_{uv}=(-1)^{u\cdot v}$ and the permutation matrix $B$ of $u\mapsto u+\ind$, where $\ind$ is the all-ones vector. Summing the binary characters over the odd coset gives
+\[
+             W\ind=0,\qquad WB=-W,\qquad W^2=32(I-B).
+\]
+In the last identity the sum for $(u,v)$ vanishes unless $u+v$ is zero or $\ind$, giving $32$ and $-32$ respectively. Take
+\[
+ K_X=\tfrac45(J-W+8I),\qquad
+ K_Y=J+W+4(I-B).
+\]
+The diagonals and required zeros follow by inspection, using $u\cdot(u+\ind)=0$. Both $K_X-J$ and $K_Y-J$ vanish on constants. On the orthogonal complement, $W$ is zero on the $+1$ eigenspace of $B$ and has eigenvalues among $\pm8$ on the $-1$ eigenspace. This proves the two positivity assertions.
+\end{proof}
+
+We will often use the following exact consequence.
+\begin{corollary}\label{c:monomial}
+For all $a,b\in\N=\{0,1,\ldots\}$,
+\begin{equation}\label{e:monomial}
+ \alpha(\Pow X a\boxtimes\Pow Y b)=
+ D^{\min(a,b)}6^{(a-b)_+}4^{(b-a)_+},
+ \qquad u_+=\max(u,0).
+\end{equation}
+\end{corollary}
+\begin{proof}
+The right side is the lesser of the two product bounds. For equality, use a diagonal code for each matched pair and the appropriate one-letter code for each remaining position.
+\end{proof}

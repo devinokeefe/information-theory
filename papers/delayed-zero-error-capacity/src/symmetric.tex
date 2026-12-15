@@ -1,0 +1,180 @@
+\section{One use of a fixed symmetric channel}\label{s:symmetric}
+
+The two channels in Theorem~\ref{t:pair} have equal input dimensions. We now keep one of the two fixed, use it only once, and let it deliver exactly the same marginal to the environment as to the receiver. We first construct a small matrix space $T$ such that both $T$ and $T^\perp$ are transitive in every tensor power. The space $T$ must also be the graph of a channel with the required symmetry. Orthogonality of matrices in this section refers to the bilinear entrywise pairing $\Tr(X^\TT Y)$.
+
+\subsection{Two finite specializations}
+
+Let $U(x,y,z)=x\ket{00}+y(\ket{01}+\ket{10})+z\ket{11}$ and $D=U^\TT U=\operatorname{diag}(1,2,1)$. Take five $3$ by $6$ matrices $W_i$ satisfying $\sum_i W_i^\TT D W_i=I_6$. Define
+\begin{equation}\label{e:helper}
+            V=\sum_{i=1}^5 \ket{i}_B\ket{i}_E\otimes U W_i .
+\end{equation}
+The two qubits in $U$ go one to each side. Thus $V$ is an isometry to $\C^{10}\otimes\C^{10}$ fixed by interchange of the factors. Since the flag is copied to both, the graph of either channel is
+\[
+ T=\sum_{i=1}^5 W_i^\TT T_0 W_i,\qquad
+ T_0=U^\TT(M_2\otimes I)U
+     =\left\{\begin{pmatrix}
+             a&b&0\\c&a+d&b\\0&c&d
+             \end{pmatrix}:a,b,c,d\in\C\right\}.
+\]
+The displayed matrix formula applies over the other fields below as well.
+
+A sufficient test for transitivity of all powers of a space is that for every nonzero pair $x,y$ one can choose a rank-one member $uv^\TT$ with $x^\TT u,v^\TT y$ both nonzero. Indeed select a nonzero first-slot slice of each tensor, choose such a test for those slices and contract the first slot. This gives two nonzero remaining tensors. The same argument shows that tensoring with such a space preserves transitivity of any transitive space. The test is invariant under invertible changes on both sides. In particular, for the following calculations we can normalize all $W_i$ by a common right transformation after the tests. Under such a transformation $T$ changes by congruence and its orthogonal complement by the inverse congruence.
+
+\anote{Modulo seven}
+In the order displayed take
+\[
+            g_i(t)=1,\quad 1+t^3,\quad 1-t^2,\quad
+                              t+t^3,\quad t^2-t^3 .
+\]
+Before normalization take the rows of $W_i$ to be the coefficient rows of $g_i(t),t g_i(t),t^2 g_i(t)$ from degree zero to degree five. Two small determinant calculations will be useful:
+\begin{align*}
+ \det\left(\sum_i W_i^\TT D W_i\right)&=18575\equiv4\pmod7,\\
+ \det\left([x^ay^b]\,g_i(x)g_i(y)h(x,y)\right)_{(i,h),(a,b)}&=8 .
+\end{align*}
+Here $h=1,x+y,xy$ in order for each $i$, and $0\le a\le b\le4$ in lexicographic order. Both integer calculations are included in \texttt{helper.py}. The first gives a nonsingular form congruent to identity modulo seven. For example diagonalize, scale each entry to $1$ or $3$ and pair the even number of nonsquares. The vectors $(1,3),(3,-1)$ are orthogonal of norm squared $3$ in the standard form modulo seven. Thus a common invertible right normalization gives the required frame.
+
+In the bivariate representation $M\mapsto\sum_{a,b=0}^5 M_{ab}x^ay^b$ the four generators at each $i$ before normalization are
+\[
+                  (1+xy)g_i(x)g_i(y)\cdot\{1,x,y,xy\}.
+\]
+The second determinant proves independence of the 15 symmetric polynomials before the common factor. In particular the five products $g_i(x)g_i(y)$ are independent. Multiplying these by $x-y$ gives five independent antisymmetric polynomials. The two spans are disjoint in odd characteristic, and multiplication by $1+xy$ is injective. Thus the 20 generators are independent.
+
+Over the algebraic closure let
+\[
+               u(t)_j=t^j,\qquad v(t)_j=(-1)^j t^{5-j},
+                           \qquad 0\le j\le5 .
+\]
+Then $W_i u(t)$ and $W_i v(t)$ are respectively $g_i(t)(1,t,t^2)^\TT$ and $t^3g_i(-1/t)(t^2,-t,1)^\TT$, as polynomial identities. Their images under $U$ are multiples of $(1,t)^{\otimes2}$ and $(t,-1)^{\otimes2}$. Hence $u(t)v(t)^\TT$ is in the orthogonal complement of all the generators. The two curves each span, giving the rank-one test for this complement as in Lemma~\ref{l:polynomial}.
+
+\anote{Modulo 241}
+Take $\xi=6$, of order 20, and the ten rows
+\[
+                   r_s=(\xi^{(2j-5)s})_{j=0}^5,\qquad 0\le s<10 .
+\]
+Pair them in order. Use the first row of each pair, the second divided by $22$, and the zero row for one $W_i$. Since $22^2=2$ in this field, the Gram is ten times the reversal matrix by summing powers of tenth roots. Sums and differences of opposite coordinate vectors diagonalize this form to entries $20,-20$, both squares, giving the common normalization.
+
+Before normalization a nonzero vector over the algebraic closure is killed by at most five of the rows $r_s$ by evaluation of a polynomial of degree at most five at the ten distinct $\xi^{2s}$. Hence at most two entire pairs kill it. For two nonzero vectors there is a pair with a surviving row for each. These can be different rows. Their outer product belongs to $T$ since the restriction of $T_0$ to the first two coordinates is the full matrix space. This proves the rank-one test for $T$ at this prime.
+
+\subsection{Lifting both frames to a rational isometry}
+
+Stack the $W_i$ into a six-frame in dimension 15 with form $D^{\oplus5}$. Start with six coordinate vectors in positions of norm squared one. At each prime align the frame with its target one unit column at a time by reflections. For columns $a,b$ reflect in $a-b$ if nonisotropic. Otherwise $a+b$ is nonisotropic, since the two squared norms sum to four. Reflect in $a+b$ and then in $b$. These operations fix every previously aligned column. Pad the shorter list with reflections orthogonal to the target frame, possible since its complement is nondegenerate of dimension nine. Lift the corresponding pairs of reflection normals by the Chinese remainder theorem to integer vectors $h$. Each reflection
+\[
+                    x\longmapsto x-2\frac{x^\TT D^{\oplus5}h}
+                                       {h^\TT D^{\oplus5}h}h
+\]
+is rational with denominator prime to both primes. Apply the lifted list in the rational form. This gives one exact frame with the two specified reductions. The file \texttt{checks/helper.json} gives all 90 rational coefficients as strings in the array \texttt{W}. With zero-based row indices, rows $3i,3i+1,3i+2$ give $W_{i+1}$ in the order $x,y,z$ of~\eqref{e:helper}, $0\le i<5$. Columns are input coordinates. The script \texttt{helper.py} regenerates the array and verifies both reductions.
+
+The 20 generators are independent modulo seven and therefore also over $\Q$. In particular $T^\perp$ has dimension 16, and its reduction at seven is the entire orthogonal complement of the reduced list by Lemma~\ref{l:prime} and dimension. At 241 it suffices that the reduction of $T$ contains the displayed generators. Applying Lemma~\ref{l:prime} separately at every length yields
+\begin{equation}\label{e:bothtrans}
+                    T^{\otimes n},\quad (T^\perp)^{\otimes n}
+                   \quad\text{transitive for every }n\ge1 .
+\end{equation}
+The need for exact arithmetic is visible even at two uses. For a real unit vector $x_0$ given in \texttt{checks/near\_miss.py}, the squared Frobenius distance from $x_0x_0^\TT$ to $T$ is about $8.43\cdot10^{-8}$. The squared projection onto $(T^\perp)^{\otimes n}$ for the corresponding product input is the $n$th power of that number. Numerical searches cannot reliably exclude zero here. The all-length assertion for $T^\perp$ rests on the certificate at seven.
+
+In particular the channel $\B$ in~\eqref{e:helper} has $C_0(\B)=0$. Since its complement coincides with it, it is degradable and antidegradable. Its ordinary private capacity is zero because the environment can use the same decoder, and its ordinary quantum capacity is zero by no-cloning.
+
+\Needspace{11\baselineskip}
+\subsection{An alternative frame on fifteen inputs}
+
+The file \texttt{D15.json} in \texttt{checks/replication} gives a second exact rational matrix, of size $45$ by $15$. Consecutive triples of rows give the fifteen matrices $W_i$ in~\eqref{e:helper}, now with $15$ flags, input dimension $15$ and two outputs of dimension $30$. The script \texttt{frame15.py} generates all $675$ entries. Here are the two frames it normalizes and lifts.
+
+At seven take the fifteen $1$ by $5$ rows $r_i$ given by the coordinate rows and the sums of two distinct coordinate rows. Put $W_i=r_i\otimes I_3$ before normalization, a $3$ by $15$ matrix. Their Gram matrix is $(4I_5+J)\otimes D$, where $J$ is all ones. It is $R^\TT R$ for $R=(2I_5+J/5)\otimes\operatorname{diag}(1,3,1)$ in this field. The fifteen matrices $r_i^\TT r_i$ span the symmetric matrices by subtracting the two single-coordinate terms from each pair. Thus the graph before normalization is $\operatorname{Sym}_5\otimes T_0$ of dimension $60$. Its orthogonal complement contains $M_5\otimes T_0^\perp$, and $(1,t,t^2)^\TT (t^2,-t,1)$ supplies the polynomial test in $T_0^\perp$.
+
+At $241$ take the thirty distinct roots $x^{30}=1$ in increasing order of representatives. Pair the rows $x^{-7}(1,x,\ldots,x^{14})$ consecutively, dividing the second of each pair by $22$ and taking the zero row third. The Gram matrix is thirty times reversal. The scalars $30,2,-1$ are squares in this field, so one can normalize as before. A nonzero vector is killed by at most fourteen rows, hence by at most seven pairs. Two nonzero vectors cannot account for all fifteen pairs. The surviving rows give a rank-one test in the graph.
+
+The rational lift uses the reflection procedure above. The sixty generators have rank $60$ modulo seven and hence over $\Q$, but rank only $59$ modulo $241$, as checked by elimination in \texttt{exact.py}. This does not reduce the dimension of the full reduction in Lemma~\ref{l:prime}. At $241$ we need only the span of the displayed reductions, which still contains every required rank-one test. At seven the full rank lets us identify the reduction of the orthogonal complement. Thus~\eqref{e:bothtrans} holds also for this example. We return to the six-input helper below.
+
+\subsection{A graph recovered by one additional use}
+
+For a graph $S$ on $s$ dimensions define
+\begin{equation}\label{e:lift}
+                   \mathcal L(S)=S\otimes M_6+ M_s\otimes T^\perp .
+\end{equation}
+This is an operator system, real rational whenever $S$ is, by the transpose-invariant real basis of $T$. Its powers are transitive by the second summand alone using~\eqref{e:bothtrans}. On adjoining $\B$, encode by tensoring the original input with the normalized Bell vector on the two six-dimensional spaces. Then the compressed graph of $\mathcal L(S)\otimes T$ is \emph{exactly} $S$. Indeed pairing with $T$ on the Bell vector contracts two matrices $X,Y$ to $\Tr(X^\TT Y)/6$. This kills the second summand, the first yields only elements of $S$, and the two identities on the auxiliary systems yield every element of $S$. The formula holds in arbitrary products with other tests by linearity.
+
+The same contraction with a noiseless qubit in place of $T$ and $S=\C I_m$ gives the graph in \cite[Theorem~3, (8)]{Du}, also displayed in \cite[p.~15]{DSW}. For a fixed helper with $C_0=0$, one could alternatively use the space in \cite[(41) and \S V.D]{CCH}. That space and its orthogonal complement have transitive tensor powers. It contains a positive definite member, so congruence by its inverse square root makes the space unital. Adjoint closure is preserved, and invertible transformations of the two factors preserve transitivity of the space and of its complement. For the bilinear convention, conjugation of the orthogonal complement is harmless. The small symmetric realization above imposes further constraints on the channel.
+
+For $S=\C I_m$ we get a perfect $m$-level channel in one joint use. For $S$ a block of a longer code we can use the same construction on just that block.
+
+\subsection{One helper use for an entire stream}
+We prove the remaining assertion of Theorem~\ref{t:fixedhelper}. Combine the roles
+\begin{equation}\label{e:hroles}
+                      S_+(a)\boxD \mathcal L(S_-(b))\boxD G
+\end{equation}
+with a full matrix padding block if needed. The first two roles together cost $32+32\cdot6=224$ inputs. Call the resulting channel $\A$. Choose $G$ as in the proof of Theorem~\ref{t:main}, with $M=\ff{(d-224)/L^r}$.
+
+\anote{Powers of the main channel}
+Take $a=7^j$ for a sufficiently large integer $j$. At seven the reduction of $S_+(a)$ contains the separate copies of $V\otimes V$ in every ordered physical block used at parameter zero in Lemma~\ref{l:obstruction}. Here $V$ denotes the curve space in~\eqref{e:curve}. To see this even if the chosen basis changes have denominators divisible by seven, start with integral coefficient generators of the desired blocks at zero. For each, take a fixed rational linear combination of the polynomial generators equal to it at zero. Every nonconstant term has positive valuation at $a=7^j$ for all large $j$. The polynomial tests survive modulo seven by their distinct monomials. At the same prime the second role has the rank-one tests of $M_{32}\otimes T^\perp$ in its reduction, regardless of $b$. All products of these two roles are consequently transitive over $\C$ by Lemma~\ref{l:prime}. Adding $G$ and padding preserves transitivity, now in characteristic zero. Lemma~\ref{l:roles} gives $C_0(\A)=0$.
+
+\anote{Short mixed words}
+Fix $h$. Use an alphabet of three matrix spaces
+\[
+        X(a)=S_+(a),\qquad Y(b)=S_-(b)\otimes M_6,\qquad Z=T .
+\]
+In particular, $Y(b)$ is only a subspace of the second role in~\eqref{e:hroles}. Use the polynomial lists of~\eqref{e:diagrams}--\eqref{e:cross}, tensoring the second list with the matrix units of $M_6$, and use the twenty rational generators of $T$ for the third list. These are lists over $\Q[a,b]$ with respective matrix sizes $32,192,6$.
+
+Take any word of length $l$ with $1\le l\le h$, with $i,k,v$ occurrences respectively. Permuting the positions is a simultaneous change of coordinates on the two test vectors. At $(0,0)$ start with $T^{\otimes v}$, transitive by~\eqref{e:bothtrans}, or the scalar space if $v=0$. Adjoin the $k$ full matrix factors, one at a time. Each preserves transitivity by its matrix units. Then adjoin all $i+k$ seed factors at zero. In each ordered physical block they contain $V\otimes V$ with zeros elsewhere, as shown in Lemma~\ref{l:obstruction}. The two independent parameters in~\eqref{e:curve} give the polynomial rank-one tests of Lemma~\ref{l:polynomial}. Thus the entire product is transitive, including when any two of the counts vanish. We never tensor $T$ with $T^\perp$ in this argument.
+
+For clarity, a word with these counts uses $D_w=32^i\cdot192^k\cdot6^v$ in Lemma~\ref{l:obstruction}. Its equations are all two-by-two minors of the $D_w$ by $D_w$ variable matrix and one linear form for each tensor of entries from the three generating lists. The determinant obtained at the origin for this word is nonzero there. Multiply the determinants over the finite list of words to obtain $P_h(a,b)$ with $P_h(0,0)\ne0$. Choose
+\[
+             N>\max\{h,\deg_a P_h\},\qquad b=a^{-N}.
+\]
+If two exponents $r-Ns$ and $r'-Ns'$ from the monomials agree, then $r-r'=N(s-s')$ and $|r-r'|<N$. Thus the monomials are identical. The substituted Laurent polynomial is nonzero and has only finitely many positive roots. We can choose $a=7^j$ with $j$ arbitrarily large, both clearing the finitely many valuation conditions above and avoiding those roots. This is the existence step in part~(ii). We give no computed value of the degree, $N$ or $j$ for a general delay.
+
+Now fix $u,v\ge0$ with $1\le u+v\le h$. Enlarge $Y(b)$ to $\mathcal L(S_-(b))$. No detecting test disappears. Any sequence of at most $u$ main roles, tensored with $T^{\otimes v}$, is transitive. Indeed, discard temporarily the $G$ and padding positions. The remaining word is covered by the preceding three-letter argument, or it is the empty product on the scalars. Put back the discarded positions one at a time, using the polynomial tests for $G$ and matrix units for padding. This covers also the sequence with no main roles.
+
+Apply Lemma~\ref{l:roles} with $F=T^{\otimes v}$. Given two nonzero components with different main-role strings, each differing position can be contracted with one rectangular matrix unit chosen for those components. If $q$ positions differ, the two surviving slices live on $u-q$ common main roles and all $v$ helper positions. The word just treated has length $u-q+v\le h$, so some simple tensor of its tests detects those slices. Combined with the $q$ matrix units, this test is supported only between the selected components. The same argument includes $q=0$, $q=u$ and $v=0$, with the scalar test if nothing remains. Thus $\alpha_C(\A^{\otimes u}\otimes\B^{\otimes v})=1$. This proves the full mixed prohibition, including multiple helper uses.
+
+\anote{Long words with the helper used exactly once}
+Take $N$ copies of the first role and one of the second. With a single use of $\B$ the encoding after~\eqref{e:lift} gives the product of $N$ copies of $S_+(a)$ and one copy of $S_-(b)$ on compression. Lemma~\ref{l:resonance} yields one perfect qubit.
+
+Use this qubit as a two-dimensional noiseless register with just one fresh $G$ slot. In the code of Lemma~\ref{l:amplify} use two equal weights and the shifts zero and one unit on the $-1$ coordinate, acting on $P'$. The two compressions of every generator in~\eqref{e:grid} cancel and identity is preserved. This gives $M(L-w)^r$ noiseless dimensions, at least $n+1$ for large $d$. Thus the iteration~\eqref{e:iterate} now applies repeatedly using only $\A$ slots. The initial one qubit was obtained just once. The same bound~\eqref{e:rate} holds per use of $\A$ in the limit inferior, since any remaining fewer than $n$ slots can be filled with fixed inputs. This proves Theorem~\ref{t:fixedhelper} using Corollary~\ref{c:degradable} for $\A$.\hfill$\square$
+
+The bound in the single-helper statement is asymptotically sharp even at the level of input dimensions, since $\alpha_Q(\A^{\otimes r}\otimes\B)\le 6d^r$. There is no assertion that ordinary quantum capacity of $\A$ vanishes. The gain here concerns exact recovery.
+
+\subsection{Explicit channels for delay one}\label{s:one}
+
+At $h=1$ the mixed prohibition only tests the two individual channels. In place of the two seed roles in~\eqref{e:hroles} take just
+\[
+                 \mathcal L(\C I_2)\boxD G,
+\]
+with optional full padding. Both the first role and $T$ are transitive in all their own powers. The polynomial tests for $G$ and Lemma~\ref{l:roles} give $C_0(\A)=0$. With one use of $\B$ the first role gives a qubit immediately. The one-slot enlargement and the iteration above now apply. For large $d$, use $M=\ff{(d-12)/L^r}$ with the same lattice choices as in Section~\ref{s:rate}. This gives the claimed asymptotic bound at $h=1$ without selecting any obstruction polynomial.
+
+Here is one finite example including the channel matrices. Use
+\[
+       n=2,\quad r=2,\quad \lambda=(-1,1/3),\quad
+       w=1,\quad L=3,\quad M=1 .
+\]
+The input dimension is $12+9=21$. On the first lattice use, the two equally weighted shifts $(0,0),(1,0)$ with the Bell qubit give $R_0=4$ perfect dimensions. On each subsequent pair of lattice uses, the multipliers are $(-1,1,1/3)$ and $(-1/3,-1,1)$ with weights $(3,2,3)/8$. Thus after $2+2k$ main uses and a single helper use the available dimensions satisfy
+\[
+ R_{k+1}=16\ff{R_k/3},\qquad
+ R_{k+1}-32/13\ge (16/3)(R_k-32/13).
+\]
+Since $R_0>32/13$, padding any last unused position gives a limit inferior of at least $\tfrac12\log_2(16/3)$ qubits per main use. This particular number illustrates the iteration at a small dimension. The asymptotic estimate uses the growing lattice.
+
+To specify rational Kraus operators, put $d=21$ and take the reduced row echelon bases of the symmetric and skew-symmetric parts of the graph, in that order, flattening matrices in row-major order. The lift uses the first twelve coordinates in qubit-major order, followed by the lattice in lexicographic order. Its dimension as a matrix space is
+$36+4\cdot16-16=84$, since the two summands intersect in $\C I_2\otimes T^\perp$. The lattice contributes $25$ independent difference matrices and the identity, independent because the zero-difference diagonal is nonconstant. The two off-diagonal rectangles contribute $216$. Thus there are $326$ basis matrices. Append twelve zero matrices to get $338$ matrices $H$.
+
+For each $H$ use a separate receiver sector of dimension $2d+d\binom d2=4452$. With $v_i^\TT$ the rows of $H$ and $c=\norm H_F^2$, give this sector the two Kraus operators
+\[
+ E_{H,0}x=\frac{(x,0,0)}{26},\qquad
+ E_{H,1}x=\frac{\big(2Hx,(2v_i\wedge x)_{i=1}^d,(1-c)x\big)}{26(1+c)} .
+\]
+Here a repeated zero matrix uses its own sector, and $(v\wedge x)_{jl}=v_jx_l-v_lx_j$ for $j<l$. Since the $v_i$ are real,
+\[
+ \sum_i\norm{v_i\wedge x}^2=c\norm x^2-\norm{Hx}^2 .
+\]
+Both diagonal products $E_{H,b}^\dagger E_{H,b}$ are $I/676$ and the cross product $E_{H,0}^\dagger E_{H,1}$ is $2H/[676(1+c)]$. Cross-sector products vanish. This proves trace preservation and identifies the graph exactly.
+
+For symmetric $H$ put $\tau=1$, and for skew $H$ put $\tau=\mathrm i$. Replacing the pair by $(E_{H,0}\pm\tau E_{H,1})/\sqrt2$ gives orthogonal ranges, since the two diagonal products agree and $\tau H$ is Hermitian. Measuring these ranges reproduces the Kraus label and hence the complementary output in this basis. The channel is degradable. The displayed rational realization has output dimension $1\,504\,776$. The script \texttt{checks/h1.py} supplies all its nonzero entries and verifies the products. The separate option of approaching an isometry follows from Corollary~\ref{c:degradable}. It is not required of this numerical example.
+
+\subsection{Consequences for complementary outputs}
+
+\begin{corollary}\label{c:smallcomp}
+The input dimension in Corollary~\ref{c:complement} can alternatively be taken to be $6m+6$. For every sufficiently large $d$ and arbitrary $h$ there are two complementary outputs on a common input of dimension $d$, each of zero classical zero-error capacity, with no perfect classical bit in any word through total length $h$, having joint quantum zero-error capacity at least $2\log_2 d-2-o(1)$ per use of each. One may alternatively arrange rate at least $\log_2d-o(1)$ per use of one output channel with just one use of the other, under the same prohibitions.
+\end{corollary}
+\begin{proof}
+The construction in Corollary~\ref{c:complement} works for any two real rational graphs on dimensions $s,t$, giving marginal graphs $S_1\boxD M_t$ and $M_s\boxD S_2$ with common input dimension $s+t$. Indeed the full column rank argument there uses the separate realization in Lemma~\ref{l:realization} for each graph. Use that realization even for the graph of $\B$, since only the graph needs to be preserved. Padding either graph by a full block is harmless. Short mixed prohibitions persist by Lemma~\ref{l:roles} applied to the combined list of roles at the fixed output choices. A full matrix factor preserves transitivity. Every original code is still available on the original input roles.
+
+Use Theorem~\ref{t:fixedhelper}(i) for the first claim. For the second, take Theorem~\ref{t:pair} at dimension $\ff{d/2}$ and pad if necessary. For the last use Theorem~\ref{t:fixedhelper}(ii) at dimension $d-6$.
+\end{proof}

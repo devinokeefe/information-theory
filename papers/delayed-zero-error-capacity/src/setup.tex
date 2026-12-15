@@ -1,0 +1,76 @@
+\section{Error tests and transitive spaces}\label{s:setup}
+
+An operator system is a complex linear matrix space containing identity and closed under adjoint. The graph of a channel with Kraus operators $E_i$ is the operator system
+\[
+                S=\operatorname{span}\{E_i^\dagger E_j:i,j\}.
+\]
+The graph of a product is the tensor product of the graphs. Two pure inputs $x,y$ have orthogonal output supports if and only if $x^\dagger S y=0$, by taking inner products of Kraus images. Mixed inputs do not enlarge the maximum classical code, since choosing a pure component only reduces the output support. As $I\in S$, the inputs of a perfect classical code are orthogonal. By the Knill--Laflamme criterion \cite{KL}, a perfect quantum code of dimension $m$ is equivalent to an isometry $U$ from $\C^m$ satisfying
+\[
+                   U^\dagger S U\subseteq\C I_m.
+\]
+For general encoding channels one can restrict to a nonzero encoding Kraus operator and rescale it to an isometry by the same scalar conditions. We write $\alpha_C(S),\alpha_Q(S)$ for the two code sizes. These descriptions agree with the noncommutative graph formalism \cite{DSW}.
+
+Call a matrix space $S$ \emph{transitive} over a field if for any two nonzero column vectors $x,y$ there is $A\in S$ with $x^\TT A y\ne0$. We use ordinary transpose $\TT$ in this definition, since over $\C$ the first vector is arbitrary. Thus transitivity over $\C$ means $\alpha_C(S)=1$ for a graph. Except when a field is specified, spans are complex. Real rational spaces are complex spans of matrices with rational entries.
+
+Tensoring with a transitive space spanned by rank-one matrices preserves transitivity \cite[Corollary~3.4]{DMR}. We use the following polynomial formulation over several fields.
+
+\begin{lemma}[Polynomial tests]\label{l:polynomial}
+Over an infinite field suppose a matrix space contains $u(t)v(t)^\TT$ for a polynomial parameter $t$, possibly a tuple, where the values of $u$ and of $v$ each span the corresponding full vector space. Its tensor product with any transitive space is transitive. The same holds if the matrices are partitioned into blocks and such a family is present separately in each ordered block, with zeros elsewhere.
+\end{lemma}
+\begin{proof}
+Choose a nonzero block component of each of the two test vectors. Contract the first with $u(t)^\TT$ and the second with $v(t)^\TT$ in the indicated blocks. Each result is a polynomial vector which is not identically zero by spanning. A common parameter makes both nonzero since a product of two nonzero scalar polynomials cannot vanish everywhere. Now use transitivity on the remaining factor. Equivalently one may use the spans of the polynomial coefficients. The assertion then works over an algebraic closure of a finite field as well.
+\end{proof}
+
+The next operation is the complete union of \cite[Proposition~17]{DSW}. Its word property also follows by iterating \cite[Theorem~4(ii)]{PK}. We include the argument with additional factors left fixed, as needed for the helper channel.
+
+\begin{lemma}[Combining roles]\label{l:roles}
+For graphs $S_1,\ldots,S_k$ on separate spaces let $S_1\boxD\cdots\boxD S_k$ denote the graph on their direct sum with independent diagonal blocks $S_i$ and all off-diagonal rectangles independently unrestricted. A prescribed sequence of roles realizes its product graph by restricting the inputs. If every role sequence of length at most $h$ is transitive, so are the first $h$ powers of the combined graph.
+
+More generally, let $F$ be a fixed product of additional matrix spaces. If $F$ tensored with every role sequence of length at most $u$, including the empty sequence, is transitive, so is $F$ tensored with the $u$th power of the combined graph.
+\end{lemma}
+\begin{proof}
+Use the scalar space as $F$ for the first assertion. Write the two nonzero test vectors as direct sums indexed by role strings of length $u$. Choose a nonzero component $x_I$ of the first and $y_J$ of the second. Let $D=\{k:I_k\ne J_k\}$. At the positions in $D$, choose coordinate indices $a_k$ on the row side so that the corresponding slice of $x_I$ is nonzero. Independently choose $b_k$ on the column side giving a nonzero slice of $y_J$. Use the rectangular matrix units $e_{a_k}e_{b_k}^{\TT}$ in blocks $(I_k,J_k)$ and zero elsewhere. This leaves two nonzero vectors on the positions outside $D$ together with \emph{all} factors belonging to $F$.
+
+The remaining role indices agree and their number is $u-|D|$. By hypothesis some product test on those roles and $F$ detects the two slices. A simple tensor suffices since the products span. Embed each of its role matrices in the indicated diagonal block alone. Every component pair except $(I,J)$ now contributes zero, and the selected pair gives the nonzero contraction. If $D$ contains every role position, this is precisely the assumed transitivity of $F$. Finally, restriction to a single role pattern gives exactly its product graph by independence of the diagonal blocks.
+\end{proof}
+
+The realization of operator systems as graphs is due to Duan \cite[Lemma~2]{Du}. An entanglement-breaking complement is possible by \cite[Proposition~2]{SS13a}. For rational data see also Wang \cite[\S II.B]{W2} for a four-square Gram factorization. We give a version that also controls the parameter dependence.
+
+\begin{lemma}[Realization]\label{l:realization}
+Every real rational operator system $S\subseteq M_s$ is the graph of a channel with a real rational Stinespring isometry, output dimension bounded in terms of $s$ alone and complementary channel of full graph. For a family with a continuously varying basis given by rational functions of real parameters, there is such a realization by continuous rational functions with fixed dimensions.
+\end{lemma}
+\begin{proof}
+Let $P$ be Hilbert--Schmidt orthogonal projection onto the traceless part of $S$. It is real, preserves adjoints and is expressed by the Gram inverse formula on a basis of $S$, subtracting the scalar projection. Use the unital map
+\[
+              T(X)=\frac{\Tr X}{s}I+\eta P(X),\qquad 0<\eta<s^{-3}
+\]
+with $\eta$ rational. Its range is $S$. Its unnormalized Choi matrix is $s^{-1}I+\eta D$, where $D$ is a real symmetric rearrangement of the entries of the $s^2$-by-$s^2$ matrix $P$. All entries of $D$ have modulus at most one. Hence the Choi matrix is positive definite by strict diagonal dominance. Use a dilation of the trace-preserving channel $T^*$ and take the other output as our channel. The graph is the range of $T$ by the Kraus formula above, and the graph of $T^*$ is full since its Kraus operators span all matrices.
+
+For fixed rational data, positive diagonal elimination and the four-square theorem give a rational Gram factorization of the Choi matrix with at most $4s^2$ columns, hence rational Kraus operators. Here a positive rational $a/b$ is a sum of four rational squares by applying the integer theorem to $ab$ and dividing by $b^2$.
+
+For a uniform rational-function realization note that
+\[
+ 1\pm P_{xy}=\tfrac12\left(
+ \norm{Pe_x\pm Pe_y}^2+\norm{(I-P)e_x}^2+\norm{(I-P)e_y}^2\right).
+\]
+Thus $1\pm D_{ij}$ are sums of squares of rational functions with a bounded number of terms. For each $i<j$ use both signs in
+\[
+   \frac{\eta}{2}(1\pm D_{ij})(e_i\pm e_j)(e_i\pm e_j)^\TT .
+\]
+This supplies the two off-diagonal entries and costs $\eta$ on each incident diagonal. Complete diagonal $i$ by adding
+\[
+         \big[(s^{-1}-s^2\eta)+\eta(1+D_{ii})\big]e_i e_i^\TT .
+\]
+All constant multipliers are sums of rational squares, so this gives a fixed-size rational-function Gram factorization. Reshaping its columns into Kraus operators finishes the construction.
+\end{proof}
+
+\input{near}
+A different field will sometimes certify simultaneous transitivity at all lengths.
+\begin{lemma}[Reduction at a prime]\label{l:prime}
+For a rational subspace $S$ let $S[p]$ be the span over $\ol{\F}_p$ of the reductions of its rational members integral at $p$. Then $\dim S[p]=\dim S$. If a product of such reduced spaces is transitive, so is the corresponding product over $\C$.
+\end{lemma}
+\begin{proof}
+Use a basis matrix with columns in the subspace. Choose a nonsingular maximal minor of minimum $p$-adic valuation and change basis so these rows become identity. Cramer's rule makes all entries integral at $p$. The chosen rows read out the coefficients of any vector integral at $p$, which proves the dimension statement.
+
+A failure over $\C$ gives a nonzero pair annihilating every product test. Fix one nonzero coordinate in each vector to be one. The resulting polynomial system has a solution over a number field by the Nullstellensatz. At a place above $p$ divide each vector by a coordinate of maximal local absolute value. Both reductions are nonzero and jointly annihilate every product of integral representatives. This contradicts the hypothesis over $\ol{\F}_p$.
+\end{proof}

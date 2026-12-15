@@ -1,0 +1,66 @@
+\section{Exact activation along a path}\label{s:path}
+This section is independent of the rate analysis and of the specialization in Lemma~\ref{l:delay}. It uses the bond coordinates of Section~\ref{s:seed}. We obtain explicit all-or-nothing families by assigning a different prime to each absent party.
+
+\begin{theorem}\label{t:path}
+For any integers $k,m\ge2$ one can construct $k$ real rational channels with the following two properties.
+\begin{enumerate}[label=(\roman*)]
+\item No word using a proper subset of the channels, with arbitrary repetitions, transmits one classical bit perfectly.
+\item One use of each channel together transmits an $m$-dimensional quantum system perfectly.
+\end{enumerate}
+Two endpoint inputs have dimension $2m^2$ and the $k-2$ internal inputs have dimension $4m^3$. For a qubit, these dimensions are $8$ and $32$, independent of the number of channels.
+\end{theorem}
+
+\subsection{Local maps}
+Take $D=2m$ and the spaces $D_c$ of Section~\ref{s:seed}, with $0\le c<m$. Let $\Pi_c$ project orthogonally onto $D_c$. Define $P_c$ by swapping fixed rational parity bases of $D_0=V$ and $D_c$ and acting as identity on their common orthogonal complement. Take $P_0=I_H$. These maps commute with $\theta$, fix the identity vector in both row and column conventions, and map $D_c^\perp$ onto $V^\perp$. For nonzero rational $r$ let
+\[
+                    G_c(r)=P_c(I_H-\Pi_c+r^{-1}\Pi_c).
+\]
+Separately choose a rational subspace $E\subseteq H$ of dimension $D^2/2$ containing $V$. This is possible since $2D-1\le D^2/2$. In fixed rational bases of $E\oplus E^\perp$ put
+\[
+               Y(r)=\begin{pmatrix}0&r^{-1}I\\rI&0\end{pmatrix}.
+\]
+This is an involution with equal eigenspace dimensions. All these data are fixed before choosing primes. Exclude the prime 2 and the finitely many primes dividing denominators or nonzero determinants of the basis changes or their inverses. Include Gram matrices of the chosen subspaces among these restrictions. Then all orthogonal decompositions and changes of coordinates used below remain valid over the residue fields.
+
+Take $k$ sites with bond dimensions $d_i=D$ for $1\le i<k$, and $d_0=d_k=1$ at the endpoints. Write $H_i=M_{d_i}$. Choose distinct allowed primes $p_1,\ldots,p_k$. At internal bond $i$ put
+\begin{equation}\label{e:primes}
+ r_i=\prod_{j=1}^k p_j^{e_{ij}},\qquad
+ e_{ij}=\begin{cases} i,&i<j,\\ i-k,&i\ge j.\end{cases}
+\end{equation}
+Use $G_{i,c}=G_c(r_i)$ and $Y_i=Y(r_i)$. At the two external bonds set all the $G$'s equal to $1$ and set $Y_0=1$, $Y_k=-1$.
+
+At site $i$ there are $m$ physical blocks, each of dimension $d_i d_{i-1}$. As before, its matrix entries between blocks are given as transfers $H_{i-1}\to H_i$. Define the graph by
+\begin{align}
+ X_i^{cc}&=G_{i,c}Z_i G_{i-1,c}^{-1}
+          &&\text{for one arbitrary transfer $Z_i$ shared by all $c$},\label{e:pathdiag}\\
+ Y_i X_i^{ce}&=X_i^{ce}Y_{i-1}
+          &&\text{for each $c<e$, independently}.\label{e:pathoff}
+\end{align}
+The lower blocks range independently over physical transposes of the corresponding upper block spaces. The diagonal part is closed under physical transpose by the parity property. Taking $Z_i$ to be the outer product of the outgoing and incoming identity vectors supplies physical identity, since both $G_{i,c}$ and its transpose fix the identity vector. This is a real rational operator system of the required input dimension.
+
+\subsection{The full product}
+Use the product of normalized Bell states on the $k-1$ internal bonds, in the common physical label $c$ at all sites, for each of the $m$ codewords. For a product of graph tests the matrix element between labels $c,e$ equals
+\[
+              D^{-(k-1)}X_k^{ce}X_{k-1}^{ce}\cdots X_1^{ce}.
+\]
+The outer spaces are one dimensional, so the product is scalar. On the diagonal the $G$'s cancel by \eqref{e:pathdiag}. For $c<e$ the product intertwines the boundary values $1$ and $-1$ by \eqref{e:pathoff}, so it vanishes. Lower entries vanish by adjoint closure. This proves part (ii).
+
+\subsection{A missing site}
+Fix a missing site $j$ and reduce simultaneously at $p=p_j$. For a matrix write $v_p$ for the least entry valuation, taking $v_p(0)=+\infty$. This valuation is unchanged by the allowed fixed basis changes. We show that every ordered physical block at a site $i<j$ independently contains $V\otimes H_{i-1}$ after reduction, and at a site $i>j$ independently contains $H_i\otimes V$. All assertions of containment here are over the algebraic closure of the residue field. We use integral vectors from the chosen rational bases to verify them.
+
+\emph{Diagonal blocks to the left.}
+Let $i<j$. The outgoing exponent is $i$ and the incoming one is $i-1$, also valid with exponent zero for the external bond. To prescribe $vw^\TT$ with $v\in V$ in block $c$, take $Z_i=G_{i,c}^{-1}vw^\TT G_{i-1,c}$. Every other block $e\ne c$ gives
+\begin{equation}\label{e:bad}
+             (G_{i,e}G_{i,c}^{-1}v)
+                     (w^\TT G_{i-1,c}G_{i-1,e}^{-1}).
+\end{equation}
+The first parenthesis has valuation at least $i$, since $G_{i,c}^{-1}v=r_iP_c^{-1}v$ lies in $D_c$ and $\Pi_e$ kills that subspace. The second has valuation at least $-(i-1)$ directly from the definition of $G$. Thus \eqref{e:bad} vanishes after reduction.
+
+\emph{Diagonal blocks to the right.}
+For $i>j$ set $l=k-i+1$. The incoming exponent is $-l$ and the outgoing exponent is $-(l-1)$. Prescribe $wv^\TT$ with $v\in V$ in block $c$. In any other diagonal block the row $v^\TT G_{i-1,c}G_{i-1,e}^{-1}$ has valuation at least $l$. Indeed $v^\TT P_c$ annihilates $D_c^\perp$, so the first map supplies the factor $r_{i-1}^{-1}$ and the resulting functional kills $D_e$. This removes the potentially negative exponent from the inverse. The column $G_{i,e}G_{i,c}^{-1}w$ has valuation at least $-(l-1)$. The reduction again has the desired single block.
+
+\emph{Off-diagonal blocks.}
+The space in \eqref{e:pathoff} has dimension $\dim(H_i)\dim(H_{i-1})/2$ by the eigenspaces of the two involutions, at least one of which has equally sized eigenspaces. For $i<j$, multiply \eqref{e:pathoff} by $r_i$ before reducing any integral solution. The right side becomes zero and the left becomes $NX_i^{ce}$, where $N$ maps $E^\perp$ isomorphically onto $E$ and kills $E$. Thus the reduced space consists of maps into $E$. It contains all these maps by the dimension equality of Lemma~\ref{l:prime}.
+
+For $i>j$, multiply by $r_{i-1}^{-1}$. Reduction yields $X_i^{ce}N'=0$, where $N'$ maps $E$ isomorphically onto $E^\perp$ and kills $E^\perp$. By dimension we obtain all maps annihilating $E^\perp$, including all tensors with incoming factor in $V$. The lower blocks give the same inclusions by physical transpose, since $V$ is transpose invariant.
+
+Every site other than $j$ now has the polynomial tests of Lemma~\ref{l:polynomial} in each ordered block, using \eqref{e:curve} and arbitrary rank-one vectors on the unrestricted factor. All repetitions of these sites are jointly transitive by Lemma~\ref{l:prime}. This proves part (i), and Lemma~\ref{l:realization} finishes Theorem~\ref{t:path}.\hfill$\square$

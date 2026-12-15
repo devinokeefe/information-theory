@@ -1,0 +1,11 @@
+X,Y: alpha 6 4 handle Gram ranks 26 7 Y rank certificate clique count 32 distinct cliques 32
+P, complement: alpha 4 2 handle Gram ranks 6 5
+C5 sign construction n / size 1 4
+C5 sign construction n / size 2 20
+C5 sign construction n / size 3 100
+C5 sign construction n / size 4 500
+cyclic sign functions tested (orders 1 through 9) 61
+semigroup / degree parameter pairs 13
+rational templates tested 19900
+quintic reductions mod 3, 5 [[2, 1], [2, 2, 1, 1, 1]] [[2, 1, 1], [2, 4, 4, 1]] quartic remainders [[2, 1], [1], [0, 2]]
+quintic root approx 6.010911971071293 capacity approx 6539.2902917587535

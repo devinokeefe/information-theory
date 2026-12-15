@@ -1,0 +1,59 @@
+\section{Prescribing the attaining powers}\label{s:attain}
+
+We prove Theorem~\ref{t:attain}. Write $kH$ for the disjoint union of $k$ copies of $H$.
+
+\subsection{Restrictions}
+If $m,n\in\len(G)$, a product code attains at $m+n$. Suppose now that $n\in\len(G)$ and put $\theta=\Theta(G)$. Since $\theta^n$ is an integer, $\theta$ is an algebraic integer, and all its conjugates have absolute value $\theta$. With $d=[\Q(\theta):\Q]$, the absolute value of its norm is $\theta^d\in\N$. Consequently $\theta^{\gcd(n,d)}$ is rational by B\'ezout. The minimal polynomial of $\theta$ has degree $d$, so $d\le\gcd(n,d)$. Thus $d$ divides every attaining length.
+
+\subsection{Every nonempty additive set}
+Let $S\subseteq\nplus$ be nonempty and closed under addition. It has finitely many generators $k_1,\ldots,k_l$. Indeed, take the least member $m$ and the least member in each represented residue class modulo $m$. All remaining members in a class differ from its representative by a nonnegative multiple of $m$.
+
+Choose $\gamma>0$ with $\gamma^{k_i}\in\Q$ for all $i$. Take a positive rational $q$ with $x=q/\gamma\in(6,8)$. Choose a positive integer $C$ clearing all denominators in the copy counts
+\[
+             m_i=\frac{C\gamma^{k_i}}{q^{\,k_i-1}},
+             \qquad m_0=\frac{Cq}{D}.
+\]
+Form the complete join
+\[
+             G=(m_0Y)\join\big(m_1\,\Pow X{k_1-1}\big)\join\cdots\join\big(m_l\,\Pow X{k_l-1}\big),
+\]
+where the indicated iterated operation joins every two different parts. At $x$ all parts have the same value $C\gamma$, giving $\Theta(G)\le C\gamma$. For each $i$ use one position of part $i$ and $k_i-1$ positions of part zero. Choose copies freely within each position and match the $X$ and $Y$ factors by diagonal codes. The size attained is
+\[
+           m_i m_0^{k_i-1} D^{k_i-1}=(C\gamma)^{k_i}.
+\]
+This also covers $k_i=1$. Hence $\Theta(G)=C\gamma$ and $\len(G)$ contains $S$.
+
+Conversely, in any attaining code every word has equally many $X$ and $Y$ factors by Theorem~\ref{t:formula}. If the word uses the various parts $c_0,c_1,\ldots,c_l$ times, then
+\[
+                 c_0=\sum_{i=1}^l(k_i-1)c_i,\qquad
+                 n=c_0+\sum_{i=1}^l c_i=\sum_{i=1}^l k_i c_i .
+\]
+Thus $n\in S$. The graph is connected. Taking $\gamma=1$ gives integer capacity. Taking $\gamma=2^{1/d}$ for any $d\mid\gcd S$ gives degree $d$ by Eisenstein's criterion.
+
+\begin{example}\label{ex:three}
+The connected graph
+\[
+                       (\Pow X2)\join(10Y)
+\]
+has value function $\max(x^2,320/x)$, minimized at $x_0=\sqrt[3]{320}$. The capacity $x_0^2$ has degree three, since $320$ is not a rational cube and $x_0=320/x_0^2$. One first-part and two second-part positions attain $(x_0^2)^3=10^2D^2$. The equality condition gives exactly the positive multiples of three. Section~\ref{s:powers} compares this example with a disjoint union at the same minimizer.
+\end{example}
+
+\subsection{Integer capacity with no attaining power}
+For existence alone, let $L=C_5\circ C_5$ be the lexicographic square of the pentagon. We have $\alpha(L)=4$ and $\Theta(L)=5$ by Sason~\cite[Proposition 1 and Corollary 3]{Sas} and Lov\'asz~\cite[Theorem 2]{Lov}. Join one vertex of $L$ by a single edge to an endpoint of a disjoint two-vertex path. The resulting graph is connected and has capacity six with no attaining length by Lavi and Sason~\cite[Theorem 5.10 and its proof]{LS}. This uses the nonattainment criterion of Guo and Watanabe as reproduced in~\cite[Theorem 5.2 and Appendix D]{LS}.
+
+We give a related construction with an exact formula at each length. In $V_0=\Z/5\Z$ set $s(0)=0,\ s(\pm1)=-1,\ s(\pm2)=1$. On $V_0^2$ make $(x,y)$ and $(x',y')$ confusable when
+\[
+                           s(x-x')\ge s(y-y').
+\]
+The resulting graph $H$ is translation invariant and connected, since moves $(\pm2,0)$ and $(0,\pm1)$ are allowed. Label the outer pentagon of $L$ by edge differences $\pm2$ and the inner one by $\pm1$. Then $H$ adds edges to $L$ precisely when both differences are $\pm1$. Kripner et al.~\cite[Lemma 3.1 and \S3.1]{KRS} give a delayed code of size $5^{n-1}$ on $L$ with fixed endpoints. We allow four endpoint pairs on $H$ and use the extra edges for an upper bound. We claim
+\begin{equation}\label{e:order}
+                  \alpha(\Pow H n)=4\cdot5^{n-1}\qquad(n\ge1).
+\end{equation}
+
+For an independent set in $H$ the distinct first coordinates have all differences of sign $-1$, and the distinct second coordinates have all differences of sign $+1$. Each projection has size at most two, since each of the two difference graphs is a five-cycle. Conversely $A=\{0,1\}\times\{0,2\}$ is independent. For a code of length $n$, specify the values of $x-y$ at the first $n-1$ positions. Each specified value selects a clique. Consequently the last letters in each such class are distinct and independent. This gives the upper bound.
+
+For equality take all paths $(x_1,\ldots,x_{n+1})$ with $(x_1,x_{n+1})\in A$, transmitting the consecutive pairs $(x_i,x_{i+1})$. If two words are confusable, the sequence $s(x_i-x'_i)$ is nonincreasing. Distinct endpoint pairs in $A$ require a strict increase between the endpoints. Equal endpoint pairs give zero at both ends, hence zeros throughout, forcing the paths to coincide. This proves~\eqref{e:order}, so $\Theta(H)=5$ and $\len(H)=\varnothing$. This completes the proof of Theorem~\ref{t:attain}.
+
+\begin{remark}
+The same proof works on any finite abelian group of order $v$ with an even function into $\{-1,0,1\}$ that vanishes exactly at zero. If $k_-$ and $k_+$ are the largest sizes of sets with all nonzero differences of the specified sign, the exact answer is $k_-k_+v^{n-1}$. In particular the ratio $\alpha(\Pow H n)/\Theta(H)^n=k_-k_+/v$ is independent of the length.
+\end{remark}

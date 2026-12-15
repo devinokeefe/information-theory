@@ -1,0 +1,5 @@
+Direct off-diagonal comparisons: 16
+Conditional product inputs: 12
+Uniform all-payload endpoints: 4
+Two-bit placement laws: 8, group sizes 1 to 4
+All finite matrix checks passed.

@@ -1,0 +1,2 @@
+quadratic example common denominator 6300371517440000 N 75604458209280000 cone support after reserving slack (1, -1, 2, 10)
+verified signed targets 3 residue period digits 331 threshold digits 797 translated checks 8

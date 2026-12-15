@@ -1,0 +1,81 @@
+\section{Deciding whether perfect communication is possible}\label{s:decision}
+
+In this section we distinguish exact arithmetic on a specified field, arbitrary real inputs described by approximations and individual values on fixed channels. This distinction is essential in zero-error problems, where even deciding that an entry vanishes can be problematic for general computable inputs. See Boche and Deppe \cite{BD} on classical discrete memoryless channels. Our first reduction permits exact polynomial comparisons, including equality, and makes every fixed blocklength decision computable.
+
+For fixed classical alphabet sizes, Boche, B\"ock, Deppe and Fitzek \cite[Theorem~3]{BBDF} give an exact real-machine calculation from the support and a finite table. The quantum family below has a different property even with exact real arithmetic. Other decision problems allow entanglement assistance at a single use \cite[Corollary~4.2]{BMZ}, \cite[Theorem~C]{DM}, or concern the ordinary quantum capacity with growing dimensions \cite[Theorem~1]{W1}, \cite[\S10]{Xiao}. The tests below are unassisted, involve arbitrarily long blocks, and require perfect recovery.
+
+\subsection{A rational-function curve}
+Choose distinct good primes $p_{12},p_{13},p_{23}$ for the two-label construction of Section~\ref{s:seed}. Choose positive rational $r<1<s$ such that
+\begin{equation}\label{e:logs}
+ \begin{aligned}
+ (v_{12}(r),v_{13}(r),v_{23}(r))&=(1,1,-2),\\
+ (v_{12}(s),v_{13}(s),v_{23}(s))&=(1,-2,1),&
+ \qquad\tfrac12<-\frac{\log s}{\log r}<2 ,
+ \end{aligned}
+\end{equation}
+where $v_{ij}=v_{p_{ij}}$. To arrange this, multiply the prescribed prime powers by positive rationals of valuation zero at all three primes, which are dense. For example take numerator and denominator congruent to one modulo the product of the three primes. The logarithm ratio is irrational, since the valuation vectors are linearly independent.
+
+Merge $S(r,1),S(s,1),S(t,-1)$ by the full rectangles of Lemma~\ref{l:roles}, with one variable $t>0$. The seed now costs 96 input dimensions. Append the lattice role and padding exactly as in the proof of Theorem~\ref{t:main}, replacing $64$ by $96$. Use Lemma~\ref{l:realization} to realize the whole graph by a channel $\sN_t$ with continuous rational-function entries. Indeed the bases from \eqref{e:diagrams}--\eqref{e:cross} stay linearly independent, and all other roles and rectangles have fixed bases. For all sufficiently large fixed $d$ write $H_d$ for the explicit positive right side in \eqref{e:rate} using this choice of padding. Thus $H_d=\log_2 d-o(1)$.
+
+\begin{proposition}\label{p:curve}
+Along this curve $C_0(\sN_t)=0$ outside a countable set of algebraic numbers. Each of the following sets is dense in the positive real line.
+\[
+ \{t\in\Q_{>0}: C_0(\sN_t)=0\},\qquad
+ \{t\in\Q_{>0}: Q_0(\sN_t)\ge H_d\}.
+\]
+The two density statements have effective constructions in arbitrary rational open intervals.
+\end{proposition}
+\begin{proof}
+At $t=0$ all three role graphs have the polynomial tests after reduction at $p_{12}$. Hence every mixed word there is transitive. The determinant argument of Lemma~\ref{l:obstruction} in one variable gives, for each fixed word, a nonzero rational polynomial vanishing wherever transitivity fails. This proves the first assertion using the transitivity-preserving property of the lattice role. Every positive rational $t$ with $v_{12}(t)>0$ works by the same reduction and these values are dense.
+
+For positive integers $N,M$ with $1/2<N/M<2$ take
+\[
+                             t=r^{-N}s^{-M}.
+\]
+These positive rationals form a dense subset. Indeed for $\beta=-\log s/\log r$ the fractional parts of $\beta M$ are dense even after discarding any finite prefix, so $N-\beta M$ approximates any real number along unbounded $N,M$ with $N/M\to\beta$. For completeness, the pigeonhole principle gives a positive integer multiple of $\beta$ at arbitrarily small nonzero distance from an integer. Its successive multiples form a net of that mesh on the circle, even after translation. This proves the required density. Enumeration suffices to find a desired value.
+
+Use $N$ copies of the first role, $M$ of the second and one of the third. The cycle proof of Lemma~\ref{l:resonance} applies with coefficient $r^N s^M t=1$ on the second diagonal trace and its negative off diagonal. It supplies a perfect qubit. Thus \eqref{e:rate} holds. In fact each proper subset of these roles has zero capacity at all lengths even at resonance, since $v_{13}(t)=2M-N>0$, $v_{23}(t)=2N-M>0$, and the indicated common prime works for each pair.
+\end{proof}
+
+All the hardness constructions below can be confined to a small open interval on which any prescribed finite list of short products is transitive. The determinant tests at zero are nonzero polynomials, so only finitely many parameter values need be avoided.
+
+\subsection{One field with exact arithmetic}
+\begin{theorem}\label{t:field}
+There is a single computably presented ordered subfield $\K\subset\R$ of computable numbers such that, for every sufficiently large fixed $d$, a computable sequence of channels with entries in $\K$ and fixed input and output dimensions satisfies the following dichotomy for each machine index $e$.
+\[
+ \begin{array}{ll}
+ e\text{ does not halt} & C_0(\sN_{t_e})=0,\\
+ e\text{ halts} & Q_0(\sN_{t_e})\ge H_d.
+ \end{array}
+\]
+The second case has rational entries. Polynomial signs can be decided simultaneously on the entries from arbitrary finite lists of instances. Each fixed-length classical or quantum zero-error code size is uniformly computable. Positivity of either capacity on this sequence has the degree of the halting problem.
+\end{theorem}
+\begin{proof}
+Construct a computable sequence $(x_e)$ of jointly algebraically independent positive reals in a bounded rational open interval. Enumerate nonzero rational polynomials in finitely many of the countably many variable names. At stage $l$ include the names used so far and the first $l$ names. In the current open boxes find a rational point where the next polynomial does not vanish. Shrink to closed rational subboxes in their interiors, of diameters below $2^{-l}$, throughout which its sign is certified nonzero by interval arithmetic. Use the interiors for the next stage. The search terminates because the zero set of a nonzero polynomial has empty interior. The nested boxes determine the sequence.
+
+If machine $e$ never halts set $t_e=x_e$. If it first halts at time $l$, choose by a fixed search a high rational resonance from Proposition~\ref{p:curve} in the same interval within $2^{-l}$ of $x_e$. These $t_e$ are uniformly computable as reals by bounded simulation. Take $\K=\Q(t_e:e\in\N)$, with expressions in the $t_e$ as names. The original $x_e$ are used for approximation and need not be field generators.
+
+To decide a polynomial sign, run all the finitely many named machines for $l$ steps, increasing $l$. Substitute exact rationals for those already halted. If the resulting polynomial is formally zero, return zero. Otherwise evaluate by interval arithmetic around the remaining base values using intervals containing every possible later choice, for instance centers within $2^{-l}$ of $x_e$ and radii $3\cdot 2^{-l}$. Return the sign as soon as zero is excluded. All answers are valid. After the last actual halt in the list, the residual polynomial is fixed. Unless formally zero, it has nonzero value at the remaining independent variables, so the procedure terminates. Rational functions are handled by numerator and denominator signs. To make names unique one can take the least code of a valid expression equal to the given one, testing only finitely many codes.
+
+The channels use only rational functions of $t_e$. Thus Theorem~\ref{t:field}'s dichotomy follows from Proposition~\ref{p:curve}. For each length and code size the graph conditions are polynomial after splitting complex coordinates into real and imaginary parts. The rational-function Kraus realization is available. Quantifier elimination over real closed fields reduces the existence questions to polynomial signs in the instance data. Hence all finite tests are decidable. Existence of a successful length is computably enumerable, and the displayed reduction gives the matching lower bound.
+\end{proof}
+
+Both the field and the algorithms for its order are fixed. This theorem does not establish undecidability of positivity for an input list of rational matrices. In particular, the negative instances used here are specified using transcendental parameters.
+
+\subsection{Topology and approximation names}
+The following results concern the usual Euclidean topology on Choi matrices of fixed dimensions, or names by rational approximations with certified errors. Boldface $\boldsymbol\Sigma^0_2$ denotes the class of countable unions of closed sets. Completeness here uses continuous reductions from Cantor space. The effective assertion uses computable reductions. For the promise on indices, the upper bound means that a single predicate of the stated complexity agrees with the decision on every valid name. Hardness reductions always return valid names.
+
+\begin{theorem}\label{t:baire}
+For the fixed dimensions in Proposition~\ref{p:curve}, both $C_0$ and $Q_0$ have Baire class exactly two. For either capacity and each computable $0\le R<H_d$, the strict superlevel set at $R$ is $\boldsymbol\Sigma^0_2$-complete. On indices promised to describe valid computable channels by rapidly convergent Cauchy names, the decision has arithmetical complexity $\Sigma^0_2$-complete. Hardness holds with the promise $C_0=0$ or $Q_0\ge H_d$.
+\end{theorem}
+\begin{proof}
+At a fixed length, possessing a classical or quantum code of a given size is a closed condition. Use normalized input vectors and a decoding measurement for a classical code, or a code isometry and recovery channel for a quantum code. All auxiliary variables range over compact sets, and the perfect conditions are continuous polynomial equalities with semialgebraic constraints. Thus each set is effectively closed, for instance by real quantifier elimination and rational closed boxes for the channel, testing emptiness of the intersection. Enumerate length and size pairs giving rate strictly above $R$. For names, the strict inequality for a candidate rate is semidecidable since $R$ is computable. Failure of the corresponding fixed code test is also semidecidable by searching for a disjoint rational box containing the input in its interior. Thus on valid names one may guess a length, code size and successful rate-comparison stage, and require that no stage rejects the code test. This proves the two upper bounds on superlevel sets. Finite-length optimum rates are upper semicontinuous, as are running finite maxima. Upper semicontinuous bounded functions on a compact metric space have Baire class at most one, for example by approximation from above by Lipschitz envelopes. The capacities are limits of these maxima, hence of class at most two. Their restrictions along our continuous curve have no continuity point on a nondegenerate closed subinterval by Proposition~\ref{p:curve}, ruling out Baire class one by the Baire category theorem.
+
+For hardness reduce the set $\mathrm{FIN}$ of binary sequences with finitely many ones. Start with a high rational resonance in a closed rational interval inside the parameter domain, away from its endpoints. Whenever the $k$th one occurs, at time $l$, choose a closed rational subinterval in the previous interior, within $2^{-l}$ of the current resonance, avoiding the zeros of the first $k$ nonzero rational polynomials in one variable. In its interior choose another high rational resonance. On zeros do nothing. Searches are effective by Proposition~\ref{p:curve}, and nested intervals make the limiting parameter a continuous computable function of the sequence with a uniform tail bound. After finitely many ones the parameter is a high resonance. Infinitely many ones give a transcendental limit and zero classical capacity.
+
+To see the requisite completeness of $\mathrm{FIN}$, represent a countable union of closed sets of binary sequences by their prefix trees. At step $l$ take the least index among the first $l$ trees still containing the current prefix, using $l+1$ if none remains. The index is nondecreasing. Emit a one when it increases. There are finitely many increases exactly on the union. For the effective version use finite-stage nonrejection by the open complements. On machine indices take any predicate $\exists i\,\forall j\,R(e,i,j)$ with decidable $R$ and test $i,j\le l$ at stage $l$. The same rule gives a uniformly computable binary sequence. This proves both hardness statements.
+\end{proof}
+
+There are two further distinctions. First, even a real machine using exact field operations, comparisons and finitely many arbitrary real constants cannot semidecide the zero side on the promised real inputs. Choose $t$ transcendental over the countable field generated by its constants. Any finite accepting computation there would persist in a neighborhood, since equality tests along the path are rational functions vanishing identically and strict tests persist. The neighborhood contains a high resonance.
+
+Second, for any \emph{one} finite channel with computable entries, each of its two zero-error capacities is lower semicomputable nonuniformly. Indeed the ideal of rational polynomial relations among the real and imaginary parts of its entries is finitely generated by the Hilbert basis theorem. Hardcode a list of generators. Membership can be detected by enumerating polynomial multipliers, while nonmembership can be detected by approximating a nonzero value. Thus all signs for that tuple are decidable, and the finite code tests followed by a supremum give the claim. This observation makes no uniform assertion about finding those generators.

@@ -1,0 +1,13 @@
+D=6 f=5 canonical SHA-256 d45c0808524ceebf40a878cf7efdbab5f04129cbc33c9e8fc5c9109955424962
+  V*V=I, equal marginals on 36 matrix units, graph dimension 20
+  p=241  generator rank 20, 10 subsets of 3, minimum row rank 6/6
+  p=7    generator rank 20, coefficient equations 70x36, nullity 1, both coefficient ranks 6, 220 zero coefficients
+  T-perp dimension 16 (6 symmetric, 10 skew), rank mod 7 = 16
+  Bell   320 exact zero contractions, identity factor 1, matrix units checked at logical sizes 1,2,3,5
+D=15 f=15 canonical SHA-256 a2dd5b88446ff24792bea56236a984a99c7cc0b179803d42bf41a399917383e0
+  V*V=I, equal marginals on 225 matrix units, graph dimension 60
+  p=241  generator rank 59, 6435 subsets of 8, minimum row rank 15/15
+  p=7    generator rank 60, coefficient equations 120x45, nullity 5, both coefficient ranks 15, 1740 zero coefficients
+  T-perp dimension 165 (75 symmetric, 90 skew), rank mod 7 = 165
+  Bell   9900 exact zero contractions, identity factor 1, matrix units checked at logical sizes 1,2,3,5
+PASS  All exact checks completed.

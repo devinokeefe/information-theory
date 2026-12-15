@@ -1,0 +1,52 @@
+\section{Spreading an active pattern}\label{sec:spread}
+The lower construction needs unbiased one-site marginals for the active word $Y$. Lemma~\ref{lem:flip} ensures this without decreasing the ratio in \eqref{eq:L}. The coordinates of $Y$ can remain strongly correlated.
+
+\begin{lemma}\label{lem:spread}
+Fix a pattern of length $m\ge1$ with uniform one-bit marginals of $Y$ and values $F_0,L_0$. For any integer $h\ge1$, put $k=mh$,
+\[
+ M_m=8^m+1+3m,\qquad C_m=\frac{4(1+m M_m)^2}{m}.
+\]
+For every $0<p\le1/(32k^2)$ there are independent sender inputs of length $k$ satisfying
+\begin{equation}\label{eq:spread}
+ \frac f k=\frac{p F_0}{m},\qquad
+ 0\le\frac{\Delta}{k}-\frac{p L_0}{m}-U(p)\le \frac{C_m}{h}p^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use $m$ groups of $h$ sites each. The first sender repeats each bit of $X$ identically within its group. Independently, the second sender takes the all-payload pattern with probability $1-hp$. Otherwise, choose a placement $J$ of the active bits by selecting a single site in each group, uniformly and independently of the other choices and of $Y$. Put the $m$ bits of $Y$ at those sites in order. Draw all remaining payloads independently with common law $P_u$, where $u$ is a minimizer in \eqref{eq:U}. In particular $hp<1$. Each site is active with probability $p$, and for every nonempty placement the restricted first word has the original law.
+
+The equality case of \eqref{eq:f} gives $f=hp F_0$, and $L=hp L_0$. The terms in \eqref{eq:Dr} factor over the payloads for fixed $r$, so their difference averaged over $r$ is exactly $k(1-p)G_0(u)$. Let $b_0=\Dep(P_u)$ and $b_1=\Dep(P_1)$ as classical laws. By the unbiasedness hypothesis each selected output coordinate has law $b_1$. Thus the actual output has the same marginal $b=(1-p)b_0+p b_1$ at every site, and $b=P_{w(p,u)}$. Expanding its relative entropy against $\mix^{\otimes k}$ in \eqref{eq:Delta} now gives the exact identity
+\begin{equation}\label{eq:excess}
+ \Delta=hp L_0+k U(p)+D(B^k\Vert b^{\otimes k}).
+\end{equation}
+
+Use $\mu=b_0^{\otimes k}$ as a reference on output words. Lemma~\ref{lem:U} gives $|u-v|\le2p\le1/4$, so each mass of $b_0$ is at least $1/8$. Let $a_i$ be $b_1/b_0-1$ at coordinate $i$. These functions have mean zero under $\mu$ and lie in $[-1,3]$. For a fixed placement $J$ let $Z_J$ be the likelihood ratio of the conditional output law relative to $\mu$. It depends only on the selected coordinates and $0\le Z_J\le8^m$. At any selected coordinate $i$, its conditional mean given that coordinate is $1+a_i$, since the corresponding active bit is unbiased. Therefore
+\[
+ Z_J=1+\sum_{i\in J}a_i+D_J,\qquad
+ \norm{D_J}_\infty\le M_m,\qquad
+ \E_\mu[D_J\mid\text{coordinate }i]=0\quad\text{for every }i .
+\]
+The last equality at an unselected coordinate follows from independence. For two fixed placements sharing at most one coordinate, conditioning on their intersection shows $\E_\mu D_JD_{J'}=0$. Two independent uniform placements share two or more coordinates with probability at most $\binom m2/h^2$ by the union bound over pairs of groups. Hence
+\[
+ \norm{\E_J D_J}_{L^2(\mu)}^2
+       =\E_{J,J'}\E_\mu D_J D_{J'}\le M_m^2\binom m2/h^2 .
+\]
+
+The likelihood ratios of the actual output and of its product of marginals are respectively
+\[
+ Z_{\rm act}=1+p\sum_i a_i+hp\,\E_J D_J,\qquad
+ Z_{\rm prod}=\prod_i(1+p a_i).
+\]
+The linear terms agree because each position has placement probability $1/h$. Also $Z_{\rm prod}\ge(1-p)^k\ge1-kp\ge1/2$, and
+\[
+ \left|Z_{\rm prod}-1-p\sum_i a_i\right|
+ \le\sum_{j\ge2}(3kp)^j\le18k^2p^2\le p.
+\]
+Thus $\norm{Z_{\rm act}-Z_{\rm prod}}_{L^2(\mu)}\le(1+m M_m)p$. The chi-squared bound yields
+\[
+ D(B^k\Vert b^{\otimes k})
+ \le\frac{1}{\ln2}\E_\mu\frac{(Z_{\rm act}-Z_{\rm prod})^2}{Z_{\rm prod}}
+ \le4(1+m M_m)^2p^2 .
+\]
+Divide \eqref{eq:excess} by $mh$ to obtain \eqref{eq:spread}.
+\end{proof}
