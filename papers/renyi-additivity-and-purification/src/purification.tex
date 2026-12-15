@@ -16,7 +16,22 @@ For each finite $p_0>1$ there is a finite bipartite state $\rho$ with real ratio
 The same witness works if countably infinite ancillary dimensions are allowed.
 \end{theorem}
 
-Faraji and Baghali Khanian \cite[Eqs.~(11)--(12), Theorem~32 and Corollary~34]{RA} formulated this problem in terms of a constrained output norm and obtained additivity results at order two for several channel families. Faraji \cite[Theorem~10 and Corollary~11]{R2W} proved order-two additivity for products of symmetric Werner states. For ordinary minimum output entropy, compare the counterexamples in \cite{LL} and the simultaneous ones in \cite{ZZ}. In the constrained formulation of \cite{RA} the joint marginal on the two channel inputs must be the tracial product. The maximally entangled input of \cite{ZZ} does not meet this condition.
+Faraji and Baghali Khanian \cite[Eqs.~(11)--(12), Theorem~32 and Corollary~34]{RA} formulated this problem in terms of a constrained output norm and obtained additivity results at order two for several channel families. Faraji \cite[Theorem~10 and Corollary~11]{R2W} proved order-two additivity for products of symmetric Werner states. Vuong \cite[Corollary~1.2]{Vuong} proves additivity for every $1\le p\le\infty$ when one factor is binary classical--quantum and the other is arbitrary. The witnesses \eqref{e:state} are entangled. Indeed, selecting one pair of local register values with label $-$ has positive probability and leaves the Bell state $\Phi_-$. Local selections preserve separability, so neither copy can be classical--quantum.
+
+\paragraph{Why ordinary output norms do not suffice.}
+For a channel $\cN:X\to A$ with isometry $V:X\to A\ot B$ and tracial input $\pi_X$, compare
+\[
+ \nu_p(\cN)=\max_{\omega_X}\norm{\cN(\omega_X)}_p,\qquad
+ v_p(\cN)=\sup_{\sigma_{XE}:\,\sigma_X=\pi_X}
+                   \norm{(\cN\ot\id_E)(\sigma)}_p .
+\]
+The second supremum allows any finite $E$. Applying $V$ to a purification of $\sigma$ gives a purification of $V\pi_X V^\dagger$. Conversely every purification of that state is supported on the range of $V$ on $AB$ and arises this way. Hence $E_{P,p}(V\pi_X V^\dagger)=\tfrac{p}{1-p}\log v_p(\cN)$ for $1<p<\infty$, with coefficient $-1$ at infinity. See \cite[Eqs.~(9)--(12)]{RA}.
+
+Ordinary counterexamples include \cite{WH,HW,LL,ZZ}. For $v_p$ on two channels, the entire input marginal must be $\pi_{X_1}\ot\pi_{X_2}$. A Bell pair between the inputs has a pure joint marginal. Even a pure \emph{feasible} extension yields just the product of the complementary output norms at the tracial inputs, by equality of the two nonzero spectra in a pure bipartition.
+
+In fact the same channel can violate multiplicativity of $\nu_p$ on its square while obeying multiplicativity of $v_p$. For a channel with positive partial transpose (PPT) Choi matrix, any feasible output $Y_{AE}$ is PPT, since transposition after the channel is completely positive. Applying the completely positive map $Z\mapsto(\Tr Z)I-Z^{\mathsf T}$ to the $E$ system of $Y^{T_E}$ gives $Y\le Y_A\ot I_E$. The map's Choi matrix is the identity minus the swap. By Hiroshima \cite[Theorem~1]{Hir}, the eigenvalues of $Y$ are majorized by those of $Y_A$ padded with zeros. Thus $v_p(\cN)=\norm{\cN(\pi_X)}_p$, attained with a pure uncorrelated register. This formula multiplies on pairs of PPT channels.
+
+Fukuda and Nechita \cite[Theorem~10.5]{FN} give a PPT channel $\cN$ and a finite $p>1$ with $\nu_p(\cN\ot\ov{\cN})>\nu_p(\cN)^2$, where the bar denotes complex conjugation. Measure an input bit and apply $\cN$ or $\ov{\cN}$ according to its value. This channel has a block diagonal PPT Choi matrix and ordinary maximum $\nu_p(\cN)$ by convexity. Fixing opposite bits on two uses realizes the violating pair. Thus the ordinary failure alone does not imply the constrained one.
 
 We will use a dual norm on purifications. At $p=\infty$ the quantity in \eqref{e:epdef} is $I_{1/2}$, as we show below. The construction in Section~\ref{s:half} therefore already works at infinity. To reach an interval of finite orders we scale the blocks carrying the coherent perturbation by a small parameter $\varepsilon$. The two-copy test gains a positive multiple of $\varepsilon^2$. For one copy the cost of allowing a more general dual test at order $p_0$ will be $O(\varepsilon^{2p_0})$. The strict inequality $2p_0>2$ permits the comparison.
 

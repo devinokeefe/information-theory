@@ -1,0 +1,17 @@
+PASS edge 32 exact nonnegative multipliers, 255 coefficients
+Negative controls, labels ordered as XYKGLVTJ
+ remove charge 1 linear observations, gap, omitted charge ('10010100', -1, 1)
+ remove charge 2 linear observations, gap, omitted charge ('11023110', -1, 1)
+ remove charge 3 linear observations, gap, omitted charge ('00010100', -1, 1)
+ remove charge 4 linear observations, gap, omitted charge ('11230110', -1, 1)
+ remove charge 5 linear observations, gap, omitted charge ('10000100', -1, 1)
+ remove charge 6 linear observations, gap, omitted charge ('11000110', -1, 1)
+ remove charge 7 linear observations, gap, omitted charge ('11000100', -1, 1)
+PASS vertical 17 exact nonnegative multipliers, 127 coefficients
+Negative controls, labels ordered as ABCDSTU
+ remove charge 1 linear observations, gap, omitted charge ('0110100', -1, 1)
+ remove charge 2 linear observations, gap, omitted charge ('0001011', -1, 1)
+ remove charge 3 linear observations, gap, omitted charge ('1000100', -1, 1)
+ remove charge 4 linear observations, gap, omitted charge ('0100010', -1, 1)
+ remove charge 5 linear observations, gap, omitted charge ('0100100', -1, 1)
+ remove charge 6 linear observations, gap, omitted charge ('0120230', -1, 1)

@@ -1,0 +1,11 @@
+carrier dimension 21975 slots 879
+edges 26
+All local recoveries and squares checked in both orientations by track symmetry
+base (0, 0) r 1 sums (24, 24) (24, 24) (0, 0)
+base (0, 1) r 2 sums (32, 32) (32, 32) (0, 0)
+base (1, 0) r 2 sums (64, 64) (64, 64) (0, 0)
+base (1, 1) r 2 sums (128, 128) (128, 128) (0, 0)
+base (2, 0) r 3 sums (128, 128) (128, 128) (0, 0)
+base (2, 1) r 3 sums (512, 512) (512, 512) (1024, 1024)
+PASS 832 edge-orientation checks after shift elimination
+PASS readout [16, 8]

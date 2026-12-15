@@ -1,6 +1,6 @@
 # Reproducing the finite checks
 
-Use Python 3.12 and NumPy for the matrix checks. The reference run used CPython 3.12.10 and NumPy 2.4.6. From the repository root run
+Use Python 3.12 and NumPy for the matrix checks. The reference run used CPython 3.12.10 and NumPy 2.4.6. From this directory run
 
 ~~~sh
 python -B -W error checks/check_exact.py

@@ -27,6 +27,12 @@ The proof distinguishes two cases. If the best information per unit of active co
 
 The theorem leaves open other descriptions of the region, the computability of its boundary to prescribed accuracy, and whether a particular exposed point needs unbounded lengths. It makes no claim of strict growth at every successive cutoff.
 
+## Related questions
+
+The [prior-work guide](PRIOR_ART.md) distinguishes the full assisted region from its one-use sum bound. It also compares earlier single-sender switches, independent non-signaling assistance on classical channels and unreliable entanglement assistance. The comparison with Liu and Xi uses their abstract only.
+
+[Zixuan He](https://doi.org/10.5281/zenodo.25183132) disproved Shi and Zhuang’s conditional-entropy conjecture for bosonic multiple access with one-use examples. Both entropy terms in the bound on a sender’s rate change in those examples. Theorem 1.1 here compares optimized rate pairs over different block lengths on a fixed finite-dimensional channel.
+
 ## Claims and evidence
 
 AI researchers developed the construction, manuscript and checks in a collaborative research session. A separate AI reader independently derived the separation for both noise levels from the operational region, the channel description and the parameter targets. The author reports that an outside Claude model checked finite ingredients of the original example and read the asymptotic arguments. That report does not establish independent verification of the proof. We do not attribute the explicit parameter choices, the positive-definite extension or the scripts here to that outside review. The manuscript has not undergone journal peer review or formal proof verification.

@@ -26,18 +26,18 @@ The internal review covered each proof below. A separate reviewer derived the re
 
 | Claim | Checks and dependencies |
 | --- | --- |
-| Theorem 2.1 and Lemma 2.2, simultaneous approximation and finite witnesses | Separate derivation of the horizontal records, transport, budgets, summation and exact witnesses. The machine, negative controls and bounds scripts test the constraints and coefficients. Passing to the closed cone uses the proof. |
+| Theorem 2.1 and Lemma 2.2, simultaneous approximation and finite witnesses | Separate derivation of the horizontal records, transport, budgets, summation and exact witnesses. [Two-counter checks](depth/README.md) include 47 symbolic row instances, exact binary witnesses and two rational Shannon certificates. Separate statement checks reproduced the diagonal limit and finite conic representation. These are analytic steps. |
 | Theorem 3.1, fixed weak validity | Separate counter construction, three-form selection and reduction. The assembled interpreter test counts 92 nonhalting instructions, 52 tests and 144 transitions. Its prefix comparisons do not decide nontermination. |
 | Proposition 3.2, size of a violation | Separate population and discount derivation. The bounds script exercises four indices. The estimate uses the full recognizer running time. |
 | Proposition 3.3, fixed alphabets | Separate stationary-point derivation, using effective real quantifier elimination. The method is credited to the earlier Agentic Information Theory contribution. |
 | Proposition 4.1, one-array comparison | Separate weighted entropy argument and reverse implication via type classes. Direct counts, entropy identities and uniform ratios were tested. |
 | Corollary 4.2 and §4.3, two queries and domain size | Separate tree and slice constructions. Finite tests use small payloads. The general domain estimate follows by summing the multiplicative bound, including zero slices. |
 
-See [the checks](CHECKS.md) for the commands and [the statement-only replication](replication/CHECKS.md) for the second implementation.
+See [the checks](CHECKS.md) for the original commands, [the statement-only replication](replication/CHECKS.md) for the second implementation and [the depth checks](depth/README.md) for the additional exact calculations. Section 2 now spells out eligibility in both readout directions, the composition of recoveries, the closed-cone limit and the finite representation of the limiting vector. The constants and theorem statements are unchanged.
 
 ## How the paper was produced
 
-The research was carried out in an AI research session using OpenAI Codex and parallel agents. AI agents developed the mathematical arguments, checked proofs, searched the literature, wrote and ran the scripts, and drafted and revised the text. The separate statement-only review was an AI review with the statements and definitions as input. It was conducted without the draft proofs or their check scripts. These checks are not peer review or machine-checked formal verification. No outside-model check of this manuscript is claimed.
+The research was carried out in an AI research session using OpenAI Codex and parallel agents. AI agents developed the mathematical arguments, checked proofs, searched the literature, wrote and ran the scripts, and drafted and revised the text. The separate statement-only review was an AI review with the statements and definitions as input. It was conducted without the draft proofs or their check scripts. An outside Claude reviewer examined the 14 December version, wrote a separate compiler for twelve runs on seven small machines, checked one depth step by linear programming in both directions and tested the query construction by direct counting. The reviewer reported no error in Theorems 2.1 and 3.1, Lemma 2.2, Proposition 4.1 or Corollary 4.2. The multi-counter argument beyond depth one was read by hand in that review. The expanded proof and the extra depth checks here came later. The outside report does not cover those changes. These are AI reviews. The manuscript has not been peer reviewed or formally verified.
 
 ## Building the paper
 
@@ -62,6 +62,7 @@ The bibliography is in **references.tex**. The paper compiles offline without Bi
 | interpreter.tex | The thirteen-counter interpreter in Section 3.2, included from laws.tex |
 | containment.tex | Counting equivalence in Proposition 4.1, query construction in Corollary 4.2 and the database domain bound |
 | references.tex | Bibliography |
+| depth/ | Two-counter tests, exact Shannon certificates, expected outputs and explanations |
 
 **Interpreter counts.** The assembled program has 92 nonhalting instructions and 52 tests. Counting both branches of each test gives 144 transitions. With the halt and readout letters there are 94 letters and 336 row edges, giving 4,672 variables. Section 3.2 uses the looser bounds of 102 letters and 200 transitions to prove that 6,048 variables suffice. Extra variables can be ignored. The query construction adds two positions to this arity, giving the relation of arity 6,050 in Corollary 4.2.
 

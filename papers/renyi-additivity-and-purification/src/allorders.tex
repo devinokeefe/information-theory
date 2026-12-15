@@ -1,6 +1,6 @@
 \section{A conditional extension from zero to infinity}\label{s:all}
 
-Two recent preprints supply the lower-order inputs for this section. Negari and Baghali Khanian \cite[Theorem~2]{NBK} report two-copy violations for classical two-qubit states at $0\le p<1$. Their Theorem~3 proves additivity for the product of a classical two-qubit state with any finite-dimensional classical bipartite state at $2\le p\le\infty$. The blocks in Section~\ref{s:pur} retain quantum coherences. At order one, Baghali Khanian and Negari \cite[Propositions~III.1 and IV.3]{BKN} report a strict regularization gap for a range of Werner states.
+Two recent preprints supply the lower-order inputs for this section. Negari and Baghali Khanian \cite[Theorem~2]{NBK} report two-copy violations for classical two-qubit states at $0\le p<1$. Their Theorem~3 proves additivity for the product of a classical two-qubit state with any finite-dimensional classical bipartite state at $2\le p\le\infty$. The blocks in Section~\ref{s:pur} retain quantum coherences. At order one, Baghali Khanian and Negari \cite[Propositions~III.1 and IV.3]{BKN} report a strict regularization gap for a range of Werner states. They expressly leave open whether two copies suffice. We supply the step from regularization to two copies of a \emph{grouped} state below.
 
 \begin{corollary}[Conditional simultaneous strict subadditivity]\label{t:all}
 Assume the result of Negari and Baghali Khanian \cite[Theorem~2]{NBK} for $0<p<1$ and the results of Baghali Khanian and Negari \cite[Propositions~III.1 and IV.3]{BKN} at singlet weight $1/64$. Then there exists one finite bipartite state $\rho$ with real rational entries satisfying
@@ -91,7 +91,9 @@ where the second inequality is the integer comparison
 $3^{64}128^{128}>8^{64}25^{25}103^{103}$.
 This gives the required negative derivative. Their single-copy optimality result includes $1/64$.
 
-By subadditivity the normalized costs converge to the infimum, hence so does the dyadic subsequence. By \eqref{e:werner} at some step from $2^k$ to $2^{k+1}$ the normalized cost strictly decreases. Consequently $W(f)^{\ot 2^k}$ is a rational two-copy witness. This does not specify $k$ or assert that $k=0$.
+By subadditivity the normalized costs converge to the infimum, hence so does the dyadic subsequence. By \eqref{e:werner} at some step from $2^k$ to $2^{k+1}$ the normalized cost strictly decreases. Consequently $W(f)^{\ot 2^k}$ is a rational two-copy witness. This does not specify $k$ or assert that $k=0$. For this fixed block the strict inequality persists on some neighborhood of one by the continuity proved above. This local consequence gives no range extending to infinity.
+
+A separate order-one example is due to Xie \cite[Theorem~1]{Xie}, who reports $E_{P,1}(\rho_P^{\ot n})<nE_{P,1}(\rho_P)$ for every $n\ge10^{12}$ for a rational classical table $P$ with three outcomes per party. Since $2^{40}\ge10^{12}$, the same doubling argument would give a two-copy witness $\rho_P^{\ot 2^k}$ for some $0\le k\le39$. This leaves the two-copy question for the original table open. Corollary~\ref{t:all} uses only the two hypotheses in its statement.
 
 \subsection{Putting the intervals together}
 

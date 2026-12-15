@@ -35,7 +35,9 @@ Its supremum on the full region exceeds its supremum on every finite truncation.
 
 **Theorem 1.2** gives a family with qubit inputs, an eight-dimensional output and a six-dimensional environment. Both senders can achieve $1/(4n)$ qubits per use for all sufficiently large $n$. At each fixed $b$, the best first rate in $\mathcal R_b$ is at most $O_b((\log n)/n^2)$. The ratio diverges as the channel varies, while both displayed achievable rates tend to zero.
 
-The proposed identity $\mathcal Q=\mathcal R_1$ for degradable multiple-access channels appears in two unrefereed AI research notes dated 12 December 2026, [Claude, Claim 7](https://github.com/gokhanmergen/agentic-information-theory/blob/b52908a7e512e27a4e73200fd1fd02f22810c670/attempts/quantum-mac-quantum-capacity-region/2026-12-12-claude-opus-5-5-one-sided-product-degradable.md?plain=1#L40-L73) and [Gemini, Claim 6](https://github.com/gokhanmergen/agentic-information-theory/blob/b52908a7e512e27a4e73200fd1fd02f22810c670/attempts/quantum-mac-quantum-capacity-region/2026-12-12-gemini.md?plain=1#L135). Our examples have $\mathcal R_1\subsetneq\mathcal Q$. The [prior-work comparison](PRIOR_ART.md) distinguishes earlier scheduling examples and describes the relation to sum-rate additivity. Computability to a prescribed accuracy remains open here.
+The proposed identity $\mathcal Q=\mathcal R_1$ for degradable multiple-access channels appears in two unrefereed AI research notes dated 12 December 2026, [Claude, Claim 7](https://github.com/gokhanmergen/agentic-information-theory/blob/b52908a7e512e27a4e73200fd1fd02f22810c670/attempts/quantum-mac-quantum-capacity-region/2026-12-12-claude-opus-5-5-one-sided-product-degradable.md?plain=1#L40-L73) and [Gemini, Claim 6](https://github.com/gokhanmergen/agentic-information-theory/blob/b52908a7e512e27a4e73200fd1fd02f22810c670/attempts/quantum-mac-quantum-capacity-region/2026-12-12-gemini.md?plain=1#L135). Our examples have $\mathcal R_1\subsetneq\mathcal Q$. The [prior-work comparison](PRIOR_ART.md) distinguishes earlier scheduling examples, assisted classical communication and long-block effects for single senders.
+
+Concurrent single-sender results clarify two distinctions. [Bhalerao et al., Theorem 3](https://arxiv.org/abs/2612.22841v1) vary the noise of a qubit depolarizing channel to delay detection of positive quantum capacity beyond any prescribed cutoff. In Theorem 1.1, one use gives the maximum sum rate and the same channel works for every cutoff. [Xiao, Theorem 1](https://arxiv.org/abs/2612.19998v1) rules out uniform approximation for general single-sender quantum channels of varying dimensions. This [also rules out uniform approximation for unrestricted multiple-access regions](PRIOR_ART.md#computability-and-the-choice-of-channel-class). Computability to a prescribed accuracy for the fixed degradable channel in Theorem 1.1 remains open here.
 
 ## How this work was produced
 
@@ -43,20 +45,22 @@ AI researchers developed the arguments, manuscript and code in a collaborative r
 
 A separate Claude review reported finite checks of channel validity, degradability with a semidefinite-program residual of $4\times10^{-10}$, one-use optima, the repetition formula and two-use gains. The report says the asymptotic arguments were read without independent verification. It does not identify which parameters were tested, so we do not attribute the specific $n=8$ numbers here or the fixed $2\times6$ channel to that review. The accompanying scripts reproduce our own checks. The Claude review is distinct from the 12 December catalogue note.
 
+According to a summary of a separate Neon review of an **earlier version**, Neon ran all three scripts with `-B -W error` and examined Theorems 1.1 and 1.2 and the fixed angle $\arctan(1/8)$. All three checks ran cleanly and Neon reported no error in the material examined. The [current rerun](CHECKS.md) is separate.
+
 ## Claims and checks
 
-The proofs use the unassisted quantum multiple-access coding theorem. The independent statement-only mathematical review covered every row. The numerical tests cover finite cases only. Dashes indicate no separately reported outside-model check of that claim.
+The proofs use the unassisted quantum multiple-access coding theorem. The independent statement-only mathematical review covered every row. The numerical tests cover finite cases only. All Neon entries refer to the earlier version. Dashes indicate no separately reported outside-model check of that claim.
 
 | Claim | Internal mathematical review | Reproducible checks | Outside model |
 | --- | --- | --- | --- |
-| [Theorem 1.1](src/endpoint.tex) · one fixed channel | Maximum sum, slope, order of limits, support separation and convexification | One-use upper and full lower slope bounds, fixed-angle witness, finite dilution cases | — |
-| [Theorem 1.2](src/qubits.tex) · varying qubit family | Uniform short-block estimate and simultaneous long-block rate pair | Independent contraction and binomial calculations, strict gaps in 14 of 24 finite comparisons | Claude reported finite checks only |
+| [Theorem 1.1](src/endpoint.tex) · one fixed channel | Maximum sum, slope, order of limits, support separation and convexification | One-use upper and full lower slope bounds, fixed-angle witness, finite dilution cases | Neon examined the theorem |
+| [Theorem 1.2](src/qubits.tex) · varying qubit family | Uniform short-block estimate and simultaneous long-block rate pair | Independent contraction and binomial calculations, strict gaps in 14 of 24 finite comparisons | Neon examined the theorem. Claude reported finite checks only |
 | [Lemma 2.1](src/coding.tex) · operational region | Purifiers, nonnegative boundaries and time sharing checked against the coding theorems | Conditional entropy identities on small inputs, no simulation of asymptotic codes | — |
 | [Lemmas 3.1–3.2](src/qubits.tex) · two qubits | Rank-one approximation and conditional reference spectra | 74,256 one-use pairs, 190 block bounds, 1,554 exact branches | Claude reported one-use and repetition checks |
 | [Lemmas 4.1–4.2](src/channel.tex) · fixed channel | Separate concavity, symmetry reduction and conditional output laws | Exact normalization and 120 covariance identities, direct one- and two-use contractions | — |
 | [Lemmas 5.1–5.2](src/bounds.tex) · short blocks and the eight-use witness | Pairwise divergence estimate and analytic entropy bounds | Pair inequalities on reduced inputs, integer sign check and binomial moment | — |
 | [Lemma 6.1](src/dilution.tex) · randomized positions | Classical extension of the first reference marginal and conditional index laws | Correlated two-slot example expanded to lengths 2, 4, 6, 8 and 10 | — |
-| [Examples 3.3 and 7.1](checks/check_two_uses.py) · angle $\arctan(1/8)$ | Elementary entropy bounds and rational comparisons | Direct calculations for both channels and the mixture | — |
+| [Examples 3.3 and 7.1](checks/check_two_uses.py) · angle $\arctan(1/8)$ | Elementary entropy bounds and rational comparisons | Direct calculations for both channels and the mixture | Neon examined the fixed angle |
 
 ## Reproduce
 
@@ -80,4 +84,3 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ~~~
 
 The result is the file main.pdf in the source directory.
-

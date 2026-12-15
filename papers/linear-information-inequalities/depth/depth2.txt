@@ -1,0 +1,9 @@
+Compiled 528 variables, 38 edges, 2081 delta summands.
+Checked 4 conditional-copy leakage bounds, one delta each.
+Checked 47 rows and 348 directed edge instances.
+Maximum row charge 626 delta. E = 1536.
+Both readouts verified in both signs. Charges 6 and 2, allowed 34.
+Positive control: delta = 0 and 2 s(N,(2,2)) = s(H,(2,2)) = 4.
+Negative control: omitting one second-square recovery leaves 1 bit unknown.
+Negative control: sharing draws leaks 1 bit per track despite delta = 0.
+Negative control: dropping other arrivals gives 2 bits against a 1-bit bound.

@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-Run from the repository root with Python 3.12 and NumPy. The reference run used CPython 3.12.10 and NumPy 2.4.6. The scripts set common BLAS thread counts to one and require normal Python assertions. They exit with code 0 on success. Integer identities should agree across platforms. Last digits of floating-point diagnostics can depend on the linear algebra library.
+Run from this directory with Python 3.12 and NumPy. The reference run used CPython 3.12.10 and NumPy 2.4.6. The scripts set common BLAS thread counts to one and require normal Python assertions. They exit with code 0 on success. Integer identities should agree across platforms. Last digits of floating-point diagnostics can depend on the linear algebra library.
 
 ~~~sh
 python -B -W error checks/check_two_uses.py
@@ -9,6 +9,8 @@ python -B -W error checks/check_qubits.py
 ~~~
 
 The complete reference outputs are [two_uses.txt](checks/two_uses.txt), [fixed.txt](checks/fixed.txt) and [qubits.txt](checks/qubits.txt). These are finite tests of the constructions and inequalities. None of the scripts optimizes over all block lengths, computes the entire capacity region, or simulates a vanishing-error code.
+
+The 15 December 2026 rerun of this revision used the commands above with CPython 3.12.10 and NumPy 2.4.6. All three scripts exited with code 0, wrote nothing to standard error and matched the reference outputs byte for byte. The [Neon review](README.md#how-this-work-was-produced) covered an earlier version.
 
 ## Finite comparisons at a specified angle
 

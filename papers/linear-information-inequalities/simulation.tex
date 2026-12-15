@@ -28,9 +28,11 @@ whenever the branch is enabled. Introduce just one more letter $Y$ and the rule
 \begin{equation}\label{eq:readout}
          L Y(f)=\sum_{j=1}^a Y(f+e_j)+R(f),\qquad L=2a ,
 \end{equation}
-where $e_j$ denotes a unit vector. Regard this equality as two directed inequalities. We refer to these finitely many templates as rows. Each applies at all eligible grades. The readouts are the values of $Y$ at the neighboring grades $e_j$.
+where $e_j$ denotes a unit vector. Regard this equality as two directed inequalities. We call the resulting finite list of templates \emph{rows}. The readouts are the values of $Y$ at the neighboring grades $e_j$.
 
-A row has distinct \emph{occurrences} of letters, even when the same letter appears several times. Call the left side the source and the right side the target. Join each source occurrence to each target occurrence by a separate directed edge. The edges of a row have private names. For each edge $s$ its displacement $d_s$ is the change from its source grade to its target grade, either zero or a signed unit vector. A source occurrence can have a guard, meaning that a specified counter is zero or is positive. In \eqref{eq:doubling} this is the branch test. In the reverse of \eqref{eq:readout}, a source at $f+e_j$ has the positive guard on counter $j$. Thus the eligible grades of any one source occurrence determine the corresponding base grade uniquely. This convention is important at the boundary of the counter array.
+The \emph{base grade} of either display is the vector $f$. For a transition it is eligible exactly when that transition is enabled at $f$. In particular the positive branch of a decrement requires $f_c\ge1$, so $f+d$ is nonnegative. For \emph{both} directions of \eqref{eq:readout} every $f\in\N^b$ is eligible, including zero. The grade of a letter occurrence may differ from the base. The forward row has $L$ sources at $f$ and targets at $f+e_1,\ldots,f+e_a,f$. The reverse row has these $a+1$ sources and $L$ targets at $f$.
+
+A row has distinct \emph{occurrences} of letters, even when the same letter appears several times. Call the left side the source and the right side the target. Join each source occurrence to each target occurrence by a separate directed edge. The edges of a row have private names. For each edge $s$ its displacement $d_s$ is the change from its source grade to its target grade, either zero or a signed unit vector. A source occurrence can have a guard, meaning that a specified counter is zero or is positive. In \eqref{eq:doubling} this is the branch test. In the reverse of \eqref{eq:readout} the guard on a shifted source $Y(x)$ tests $x_j>0$ at its \emph{own} grade $x=f+e_j$. This ensures that $x-e_j$ is a valid base and places no positivity restriction on $f_j$. The reverse source $R(f)$ and the forward sources have no guard. A source occurrence and its own eligible grade thus determine the base uniquely. This convention is important at the boundary of the counter array.
 
 \subsection{Compiling the rows into entropy forms}\label{sec:compiler}
 We specify the entire list of variables by giving the terms to be added to $\delta$. To \emph{recover $T$ from $S$} means to add $H(T\mid S)$ to $\delta$. To \emph{require independence} of $T,S$ means to add $I(T:S)$. The terminology describes what the term enforces at zero. We will prove an estimate for arbitrary values of these terms.
@@ -82,7 +84,12 @@ By the chain rule,
  I(\mathcal L_h:\mathcal H_0)\le8bh\delta,\qquad
  I(\mathcal L_{h+1}\setminus\mathcal L_h:\mathcal H_h)\le8b\delta .
 \end{equation}
-Here the set difference denotes just the appended tuple.
+Here the set difference denotes just the appended tuple. More explicitly, in one depth list the new shift pairs in their sampling order as $S_1,\ldots,S_b$. In the second bound the contribution of $S_c$ is
+\[
+ I(S_c:\mathcal H_h\mid S_1,\ldots,S_{c-1})
+ \le I(S_c:\mathcal H_h,S_1,\ldots,S_{c-1})\le8\delta .
+\]
+The tuple on the right is contained in the history immediately before that draw. The same argument over all $bh$ draws gives the first bound. Thus interleaving the chains requires no unconditional independence among their shifts.
 
 Write $\widehat B^c_i(k)$ for the index-zero test of type $B=U,W$ at depth $k$ in the chain for $c$, on the track starting at $i\in\{1,2\}$. Thus $\widehat U^c_i(0)=U^c_{0,i}$, while $\widehat U^c_i(1)$ is a test one layer away, distinct from $U^c_{1,i}$ in the original law. For a grade $f$ set $h=\max_c f_c$ and define
 \begin{align}
@@ -98,7 +105,13 @@ Let $E=64L(a+1)b$. For each row at an eligible base grade $f$ of maximum coordin
 \end{equation}
 \end{lemma}
 \begin{proof}
-Use common depth $r=h+1$ for the row. A source grade has maximum coordinate $h$ or $h+1$, even in the reversed row. Appending the last shift tuple to a source term costs at most $8b\delta$ per track by \eqref{eq:history}. For a target the conditioning can subsequently be reduced to its prescribed depth with only an increase. In particular the maximum can fall to $h-1$ on a machine decrement.
+Use the common depth $r=h+1$ for the row. A source grade has maximum coordinate $h$ or $h+1$, even in the reversed row. For a source of height $h$ put $S=\mathcal L_r\setminus\mathcal L_h$. The loss on a track in conditioning on these extra shifts is
+\[
+ I(X_i:S\mid K_i,\mathcal L_h)
+ \le I(X_i,K_i,\mathcal L_h:S)
+ \le I(\mathcal H_h:S)\le8b\delta
+\]
+by \eqref{eq:history}, since all the variables in the enlarged first argument are already in $\mathcal H_h$. For a source of height $r$ the loss is zero. For a target the conditioning can subsequently be reduced to its prescribed depth with only an increase. In particular the maximum can fall to $h-1$ on a machine decrement.
 
 Fix a row edge $s$ on the first layer from track $i$ to track $j$. Write $K,K'$ for the observations at its source and target grades in \eqref{eq:array}, $G$ for its horizontal label there, and $J_-$ for the other arrivals at its target occurrence. We have
 \begin{align}
@@ -106,7 +119,14 @@ Fix a row edge $s$ on the first layer from track $i$ to track $j$. Write $K,K'$ 
  H(K',J_-\mid K,G,\mathcal L_r)&\le[1+b(3r+2)]\delta .
  \label{eq:observe}
 \end{align}
-Each recovery costs at most $\delta$, by the chain rule and conditioning.
+\par\smallskip\noindent\emph{Composing recoveries.}\enspace
+If the starting observations are $A$, list the recovered variables or tuples as $T_1,\ldots,T_q$. For each $l$, let $D_l$ consist of the inputs for its recovery. We require $D_l$ to be a subtuple of $(A,T_1,\ldots,T_{l-1})$. For any requested subtuple $T$ of the recovered outputs,
+\[
+ H(T\mid A)\le
+ \sum_{l=1}^q H(T_l\mid A,T_1,\ldots,T_{l-1})
+ \le\sum_{l=1}^q H(T_l\mid D_l)\le q\delta .
+\]
+Each final conditional entropy is evaluated on the marginal of one bundle or one adjacent pair with its two shifts. These are the original marginals by construction. This is a bound on conditional entropy, so no guessed values of an earlier output are substituted into a later recovery.
 For each counter $c$ let $k$ be its value at the \emph{source} and
 put $d=d_{s,c}$.
 On this counter's chain let $B_{i,u}[t]$ denote the index-$u$ test on
@@ -119,9 +139,16 @@ This gives the first bound.
 For the second, item 5 at depth zero recovers the target mask,
 the other arrivals and, on an increment, $W_{j,0}[0]$ of the incremented
 counter in a single tuple. Indeed its inputs $F,G$ are available from $K,G$.
-For each counter propagate the horizontal label to depths $1,\ldots,r$
-by item 4. The arrows below are numbered by compiler item.
-Item 3 uses the horizontal label at the displayed depth.
+Fix one counter $c$. Write $S_i[t],S_j[t]$ for its two shifts from depth $t$ to depth $t-1$, and $G[t]$ for the copy of this same horizontal label at depth $t$ on this chain, with track order $i\to j$. In particular $G[0]=G$ at every counter. The carrier and label recoveries at step $t\ge1$ use
+\[
+ \begin{aligned}
+ (X_i[t-1],S_i[t])&\longrightarrow X_i[t],\\
+ (G[t-1],S_i[t],S_j[t])&\longrightarrow G[t].
+ \end{aligned}
+\]
+Here $X_i[0]=X_i$. The first line is item 2 and the second is \eqref{eq:square}. The new bundle retains $G[t]$ when it becomes the current bundle of the next draw. Thus, for example, the second square takes as input the very label recovered by the first square. Inductively the list $G[1],\ldots,G[r]$ costs at most $r\delta$ given $G,\mathcal L_r$. Only the label line is needed for the second inequality in \eqref{eq:observe}.
+
+With $S_i[t]$ available, item 2 recovers $B_{i,0}[t]$ from $B_{i,1}[t-1]$ or the latter from the former. It works the same way on track $j$. With $G[t]$ available, item 3 recovers $B_{j,u+d}[t]$ from $B_{i,u}[t]$ for $u=\max(0,-d)$. The following table gives the schedules after recovering the labels. Superscripts on arrows are compiler item numbers.
 \[
 \begin{array}{cclc}
 d &\text{Range of }(B,t) &\text{Recoveries}&\text{Count}\\ \midrule
@@ -137,8 +164,11 @@ has $t\ge1$. The final tests, including the one from item 5 on an increment, are
 $D_{k+d}$. No depth exceeds $r$. Counting at most $r$ label recoveries
 and $2(r+1)$ test recoveries per counter gives the second bound.
 
-For example, when the coordinate decreases from two to one, the source tests are $\widehat U_i(2),\widehat W_i(0),\widehat W_i(1)$, suppressing the counter. The first and last move back one level by the shift. They then cross horizontally as index-one to index-zero tests, supplying $\widehat U_j(1),\widehat W_j(0)$. The remaining $\widehat W_i(0)$ provides the positive guard.
+The schedules can be concatenated over the counters in any fixed order. Each starts with its own tests in $K$, the common $G[0]$ and its own shifts in $\mathcal L_r$. The labels at positive depths on different chains need not agree. The recovery sum above applies to the concatenated list, so no independence of these labels is being used.
 
+For example, take $a=b=2$ and the reverse readout edge from $Y(2,2)$ to $Y(2,1)$ with base $(2,1)$. On the first chain use the two consecutive squares to get $G[1],G[2]$. Cross horizontally with $W$ at depths zero and one and $U$ at depth two. On the second chain use the first square to get that chain's $G[1]$. Move $U$ at depth two and $W$ at depth one back by the two respective shifts, then cross using $G[1]$ and $G[0]$ respectively. This supplies $U$ at depth one and $W$ at zero on the target track. The source $W$ at zero on this second chain supplies the positive guard in the initial tuple recovery. Here the common prefix has depth three, but none of the recoveries needs its last two shift pairs.
+
+\par\smallskip\noindent\emph{Combining the edges.}\enspace
 For the departure variable $V$ of this edge, conditioning on the observations does not create too much dependence on $G$. Indeed
 \begin{align*}
  I(G:V\mid K,\mathcal L_r)
@@ -186,7 +216,16 @@ $2L(a+1)[8+b(13r+11)]\delta\le Er\delta$.
 Finally, for \eqref{eq:neighbor}, with the first shift tuple present the depth-one $U$ test and the initial index-one test determine each other at cost at most $\delta$ in each direction. Their substitution changes each residual by at most $\delta$. The remaining observations are in the original history, so removing the shifts costs at most $8b\delta$ per track. This proves the lemma.
 \end{proof}
 
-The estimates also hold with a single common array at any point of the closed classical cone. Approximate by rescaled finite laws and rescale their arrays by the same factors. The bounds by the two carrier entropies are uniform along this sequence. Extract a diagonal subsequence on the countable set of entries and pass each row and \eqref{eq:neighbor} to the limit. The limiting array need not itself come from a single law. We choose it once for the given cone point, before selecting any input $g$, path through the readout tree or number of steps.
+\paragraph{A common array at a point of the closed cone}
+For an entropy vector $z$ write $B_0(z)=H_z(X_1)+H_z(X_2)$. The quantities $B_0,\delta,M_j$ are linear forms on the original finite coordinate space. The preceding construction for one finite law gives a whole array with
+\[
+                  0\le s(P,f)\le B_0(z).
+\]
+Indeed each entry is computed on a finite prefix. Extending that prefix preserves its law, so all entries in any one row can be evaluated together. At a finite conic combination $z=\sum_\nu t_\nu z_\nu$, $t_\nu\ge0$, choose an array for each law and take their entrywise sum with weights $t_\nu$. The displayed bounds, every directed row estimate and both signs of \eqref{eq:neighbor} are linear inequalities in the array and the original forms. They therefore hold at $z$ with this one array. No uniqueness of the array as a function of $z$ is needed.
+
+Fix a point $z$ of the closed classical cone and take finite conic combinations $z_m\to z$. Choose one such array $s_m$ for each $m$. The bounds $B_0(z_m)$ have finite supremum. Enumerate all letter--grade pairs. Pass to a subsequence on which the first coordinate converges, then a further subsequence for the second, and so on. Taking the $m$th term of the $m$th subsequence gives a single subsequence converging at every coordinate. Denote its limit by $s$. Each row at a fixed eligible base involves only finitely many coordinates, and its coefficient $E(h+1)$ is fixed there. Passing to the limit gives every row estimate at $z$, together with \eqref{eq:neighbor} and $0\le s(P,f)\le B_0(z)$. No uniform convergence in the grade and no joint law for the limiting array are required.
+
+We now fix this array before choosing any input, computation or path. This order matters because $\cone W$ in Theorem~\ref{thm:machine} is a finite conic hull. Merely passing to a limit of vectors already in $\cone W$ could give a point only in its closure.
 
 \subsection{Discounted paths and the common weights}
 In this subsection write $R_g=s(R,(g,0))$ for $g\in\N^a$ and $|g|=\sum_j g_j$. Let $B_0$ be a common bound for the array. If $g\notin W$, follow the infinite run for $N$ steps. The maximum coordinate grows by at most one per step. Iterating \eqref{eq:doubling} with the row estimate gives
@@ -210,15 +249,32 @@ interpreted as zero for $g_j=0$. This identity explains why a single scalar recu
  v=\sum_{g\in W\setminus\{0\}}
        \frac{\binom{|g|}{g} L^{-|g|} r_g}{|g|}\,g .
 \end{equation}
-The sum converges absolutely by boundedness and the geometric factor. At depth $m$ from $e_j$ the row error costs at most $E(m+2)\delta$ per path before weighting, and replacing any terminal $R_g$ by $r_g$ costs at most $E(m+3)\delta$. By \eqref{eq:neighbor},
+For each $n\ge1$, the sum of the $\ell^1$ norms of the terms with $|g|=n$ is at most
+\[
+           B_0 L^{-n}\sum_{|g|=n}\binom{n}{g}
+             =B_0(a/L)^n=B_0\,2^{-n}.
+\]
+Here the sum in the bound includes all grades of that size, whether accepted or not. In particular \eqref{eq:bary} converges absolutely. At depth $m$ from $e_j$ the row error costs at most $E(m+2)\delta$ per path before weighting, and replacing any terminal $R_g$ by $r_g$ costs at most $E(m+3)\delta$. By \eqref{eq:neighbor},
 \[
  |M_j-v_j|
  \le\left(16b+2+\frac{E}{L}\sum_{m\ge0}2^{-m}(2m+5)\right)\delta
  \le 1024(a+1)b\,\delta .
 \]
-We take $D=1024(a+1)b$.
+Indeed $\sum_{m\ge0}2^{-m}(2m+5)=14$ and $14E/L=896(a+1)b$. We take $D=1024(a+1)b$.
 
-The vector in \eqref{eq:bary} belongs to $\cone W$ even if this cone is not closed. Here is the finite-dimensional reason. Normalize the nonzero summands by their $\ell^1$ norms and weight the resulting points proportionally to those norms. Their barycenter lies in the closed convex hull. A point in its relative interior lies in the convex hull itself, as one sees by approximating the vertices of a small simplex around the point. At a relative boundary point a supporting hyperplane contains every positive-weight summand, so induction on affine dimension applies. Rescale to obtain a finite conic combination. The zero vector requires no argument. This proves part (i) of Theorem~\ref{thm:machine}.
+\paragraph{Absorbing the tail}
+Write \eqref{eq:bary} as $\sum_g c_g g$. If there are no positive coefficients, take the empty combination. Otherwise choose a basis $g^{(1)},\ldots,g^{(u)}$ for the span of the positive-coefficient generators from among those generators. For sufficiently large $N$ the finite sum over $|g|\le N$ contains all these basis elements, with fixed positive coefficients $c_{g^{(l)}}$. The tail lies in the same span, a closed finite-dimensional subspace, so write it as $\sum_l b_l(N)g^{(l)}$. Its norm tends to zero. The coordinate functionals in this fixed basis are continuous, so $b_l(N)\to0$ for every $l$. Choose one $N$ with $|b_l(N)|<c_{g^{(l)}}$ for every $l$. Adding these signed corrections to the basis coefficients of the finite sum gives exactly $v$ with all coefficients still nonnegative. This proves $v\in\cone W$ and completes part (i) of Theorem~\ref{thm:machine}.
+
+\paragraph{Size of the penalties}
+The constants $E$ and $D$ are convenient upper bounds. We charge the entire defect for each use of a recovery, even when several uses can be paid for by distinct summands of the same defect. For instance the shift estimate \eqref{eq:history} used $8\delta$ per new pair. Let $A,B$ be the old carriers, $C,D'$ the new ones, $U$ the rest of the old bundle and $S,T$ the respective shifts. Then
+\[
+ \begin{aligned}
+ I(ST:ABU)&\le H(U\mid AB)+I(S:A)+I(T:B)+I(AS:BT)\\
+ &\le H(U\mid AB)+I(S:A)+I(T:B)+I(AC:BD')\\
+ &\hspace{2em}{}+H(S\mid AC)+H(T\mid BD')\le\delta .
+ \end{aligned}
+\]
+The first line bounds $I(ST:AB)$ by the total correlation of $S,T,A,B$. For the second, enlarge the two sides to include $C,D'$ and use the chain rule. The term $I(AC:BD')$ is bounded by the carrier total correlation. The other terms are paid for by distinct bundle and shift charges. The fresh draw makes the shifts independent of the earlier history conditional on the old bundle. This smaller local cost illustrates the slack in the constants. The argument above uses the original uniform allowances.
 
 \subsection{Exact finite witnesses}\label{sec:witness}
 \begin{proof}[Proof of parts (ii) and (iii) of Theorem~\ref{thm:machine}]

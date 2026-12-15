@@ -77,3 +77,9 @@ These finite tests do not establish correctness for arbitrary machines, laws or 
 ## Separate statement-only checks
 
 The [independent implementation](replication/CHECKS.md) includes a different 13-counter recognizer, expansion of its coefficient template, direct binary row reduction for a smaller witness and a separate enumeration of weighted examples. Its printed times belong to its own interpreter. Run the commands from the replication subdirectory.
+
+## Additional checks for Lemma 2.2
+
+The [depth guide](depth/README.md) lists four more commands, exact expected outputs and the coefficient conventions for the two certificates. One implementation checked 47 rows of a two-counter machine by symbolic entropy identities. A separate implementation used binary row reduction and a 26-edge example with 21,975 bits per carrier. At base $(1,1)$ the two directed readout rows each compare 128 bits with 128 bits. The readouts are 16 and 8 bits.
+
+The constants in Section 2 are upper bounds. In a separate review of the original version, the reviewer reported local linear-programming optima of 1 or 2 in tests with a budget of 21. We did not receive those programs. These figures concern individual comparisons and do not give optimal values of $E$ or $D$. The included vertical certificate independently checks a bound of one defect per draw for the joint shift leakage, compared with the eight used in the proof. The depth tests include negative controls and leave the unbounded-depth limit to the argument in the paper.

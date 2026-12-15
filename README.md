@@ -8,7 +8,7 @@ The three manuscripts below were first posted as review copies on 14 December 20
 
 | Paper | Pages | Materials |
 | --- | ---: | --- |
-| [Arity and Witness Bounds for Information Inequalities and Bag Containment](papers/linear-information-inequalities/undecidability-of-linear-information-inequalities-and-bag-containment.pdf) (revised 15 December) | 16 | [Source, prior work and checks](papers/linear-information-inequalities/) |
+| [Arity and Witness Bounds for Information Inequalities and Bag Containment](papers/linear-information-inequalities/undecidability-of-linear-information-inequalities-and-bag-containment.pdf) (revised 15 December) || 18 | [Source, prior work and checks](papers/linear-information-inequalities/) |
 | [Eight-System Entropy Inequalities and an Integer Retraction onto the Classical Cone](papers/quantum-entropy-inequalities/unconditional-quantum-entropy-inequalities.pdf) (revised 15 December) | 35 | [Source, prior work and checks](papers/quantum-entropy-inequalities/) |
 | [Support Profiles and Finite Attainment in Entropy Optimization](papers/entropy-optimization/universal-sections-and-noncomputable-optima.pdf) (revised 15 December) | 17 | [Source, prior work and checks](papers/entropy-optimization/) |
 
@@ -34,7 +34,7 @@ Dated 15 December 2026.
 | [Noncomputable Capacities of a Single Quantum Channel](papers/one-channel-capacities/one-channel-capacities.pdf) | 104 | [Source, prior work and checks](papers/one-channel-capacities/) |
 | [Undecidable Gaps between Negligible Classical and Large Quantum Communication Rates](papers/undecidable-capacity-gaps/undecidable-capacity-gaps.pdf) | 21 | [Source, prior work and checks](papers/undecidable-capacity-gaps/) |
 | [A Two-User Interference Channel with Noncomputable Capacity](papers/interference-channel/interference-channel.pdf) | 23 | [Source, prior work and checks](papers/interference-channel/) |
-| [Additivity of Doubly Minimized Sandwiched Rényi Mutual Information and Rényi Entanglement of Purification](papers/renyi-additivity-and-purification/renyi-additivity-and-purification.pdf) | 33 | [Source, prior work and checks](papers/renyi-additivity-and-purification/) |
+| [Additivity of Doubly Minimized Sandwiched Rényi Mutual Information and Rényi Entanglement of Purification](papers/renyi-additivity-and-purification/renyi-additivity-and-purification.pdf) || 34 | [Source, prior work and checks](papers/renyi-additivity-and-purification/) |
 
 Theorem 1.1 of the Schmidt-rank paper gives the sharp minimum of the squared Frobenius norm after projecting a matrix of rank at most $d$ onto traceless matrices at every tensor factor, for each list of singular values. At rank two this is Conjecture S1 of Das, Bäuml and Horodecki. The paper's [README](papers/sharp-schmidt-rank-margins/README.md) lists which cases were already known, what checked each theorem, and how to run the checks.
 
