@@ -1,0 +1,65 @@
+\section{Classical complementary channels}\label{sec:coding}
+
+We describe each channel by a quantum instrument. Its complete labels $\ell$ specify the branch and every reported outcome. For each label there is a single Kraus map $K_\ell$ to a residual system $W_\ell$, including the square root of the branch probability. When $\sum_\ell K_\ell^\dagger K_\ell=I$, we use the isometry
+\begin{equation}\label{eq:isom}
+ V\ket{\xi}=\sum_\ell \big(\ket{\ell}\otimes K_\ell\ket{\xi}\big)_B\ket{\ell}_E,
+ \qquad B=\bigoplus_\ell\big(\ket{\ell}\otimes W_\ell\big).
+\end{equation}
+The environment sees only the distribution of the label. Measuring the sector of $B$ and discarding the residual system reproduces this distribution, even in the presence of a reference. The channel is therefore degradable and its complement is entanglement breaking. Such channels are called Hadamard channels. An instrument with a classical complement can still measure in a basis entangled across the two inputs.
+
+\begin{lemma}\label{lem:coding}
+For both channels, on product purifications,
+\begin{equation}\label{eq:classical}
+ f=S(R_A|E^k),\qquad g=S(R_C|E^k),\qquad
+ s=S(R_AR_C|E^k)=S(B^k)-S(E^k).
+\end{equation}
+For these purifications the three quantities are nonnegative and $f+g\ge s$. Allowing arbitrary independent mixed extensions in \eqref{eq:triple} leaves $\Reg_b$ unchanged, even though their bounds may be negative. Each $\Reg_b$ is compact, $\Reg_b\subseteq\Q$, and $\Q=\overline{\bigcup_b\Reg_b}$.
+\end{lemma}
+
+\begin{proof}
+Purity gives \eqref{eq:classical}. Each conditional entropy is the mean entropy of a reference state given the complete label string. Subadditivity on each such state gives $f+g\ge s$. Conditional on the string, the references and the residual receiver systems are jointly pure, so $s$ is also the mean entropy of those systems.
+
+For mixed extensions, append purifying registers $F_A,F_C$ on the respective sides. For $f$, first include $F_C$ with $B^kR_C$. This can only increase coherent information by strong subadditivity. Enlarging $R_A$ by $F_A$ now changes the value by
+\[
+ -S(F_A|R_A B^kR_C F_C)=S(F_A|E^k)\ge0.
+\]
+Exchange the senders for $g$. Appending both purifiers to the joint reference increases $s$ by $S(F_AF_C|E^k)\ge0$. Thus one pair of purifications dominates all three original bounds.
+
+The references for pure inputs can be chosen to have the corresponding input dimensions by Schmidt decomposition. Compactness of the pure state spaces and continuity of entropy make each $\mathcal T_k$ compact. A finite union and its convex hull in $\R^3$ are compact, which gives compactness of \eqref{eq:R} by projection of a closed bounded set.
+
+For achievability, the simultaneous decoding theorem of Colomer and Winter \cite[Corollary~6.19, (6.25)--(6.26)]{CW} allows averaging the three coherent informations before imposing the inequalities. For a finite mixture of different lengths take a common multiple $K$ of the lengths. Repeat each length-$k$ input independently $K/k$ times to get an input to the $K$-use channel. Its normalized triple is unchanged by additivity on tensor products. Apply the cited result to the ensemble on this channel and divide rates by $K$.
+
+For clarity, strict inequalities as in \cite[Theorem~2]{YDH} also suffice here. Each example has a triple $\tau^+$ with all entries positive, exhibited in Sections~\ref{sec:family} and~\ref{sec:fixed}. Given a feasible pair and triple $\tau$ in \eqref{eq:R}, multiply the rates by $1-\eta$ and replace $\tau$ by $(1-\eta)\tau+\eta\tau^+$ for $0<\eta<1$. All inequalities become strict, even at a zero coordinate. Approximate the weights by rational numbers sufficiently closely to retain strictness, and concatenate the common-length inputs in those proportions. The resulting single block satisfies the strict inequalities. Take the closure as $\eta\downarrow0$.
+
+The converse \cite[pp.~17--18]{YDH} bounds each achievable pair by normalized triples up to errors tending to zero. This argument also applies to mixed encoders before appending the purifiers above. Indeed, data processing through the decoder bounds each quantity in \eqref{eq:triple} from below by its decoded counterpart. At vanishing error and finite rates, entropy continuity on the message and reference systems puts each decoded quantity within $o(k)$ of the relevant message log dimension or their sum. If the normalized errors are at most $\epsilon$, reduce each rate by $\epsilon$ and floor it at zero. The total reduction is at least $\epsilon$ unless both rates drop to zero. Nonnegativity of the dominating purified bounds makes the resulting pair feasible. This proves the reverse inclusion in the closure.
+\end{proof}
+
+We will use the corner $(f/k,(s-f)/k)$ only when $f\le s$. In that case $s-f\le g$ makes it feasible. The other ordering need not produce a nonnegative corner.
+
+\subsection*{Why the sum bound behaves differently}
+For a degradable multiple-access channel denote the one-use bounds at the time-$i$ input marginals by $f_i,g_i,s_i$, computed with new purifications of those marginals. The two inputs at time $i$ are independent. Because the degrading map acts separately on each receiver output,
+\begin{equation}\label{eq:summed}
+ \sum_i s_i-s
+ =\sum_{i=2}^k\big[I(B_i:B_{<i})-I(E_i:E_{<i})\big]\ge0
+\end{equation}
+by the entropy chain rule and data processing. This proves additivity of the optimized joint coherent information, since an optimal one-use input can be repeated. See \cite[\S9.2]{Yard} and \cite[Lemma~8]{Chou}. For our product purifications $f,g,s\ge0$ and $f+g\ge s$, so the full sum $s$ can always be allocated between the two senders.
+
+For the first bound, fixing the other sender's purification induces a degradable channel from $A^k$ to $B^k R_C$. When $C$ prepares an input correlated or entangled across uses, this induced channel need not factor over the uses. Likewise a reference purifying a correlated $A^k$ need not contain separate purifiers of its time marginals. The argument in \eqref{eq:summed} thus has no direct analogue for $f$.
+
+As observed in \cite[Claims~1--4]{AITa}, if the density on $A^k$ factors, we can choose $R_A=\bigotimes_i R_{A,i}$ with each $R_{A,i}$ purifying its local input. Strong subadditivity then gives
+\begin{align*}
+ f&=S(R_A|E^k)\le\sum_i S(R_{A,i}|E_i)=\sum_i f_i,\\
+ g&=s+S(R_A|B^k)\le\sum_i\big[s_i+S(R_{A,i}|B_i)\big]=\sum_i g_i .
+\end{align*}
+The same holds when $C$ factors, by exchanging senders. The examples use correlations within both senders' blocks, while the senders themselves remain independent.
+
+\subsection*{An entropy estimate}
+Let $\psi$ be a possibly unnormalized bipartite vector of squared norm $p>0$. Write $\delta$ for one minus its largest normalized squared Schmidt coefficient. For any product vector $\phi$, including zero,
+\begin{equation}\label{eq:rank}
+ p\delta\le \norm{\psi-\phi}^2 .
+\end{equation}
+Indeed, projection onto the best unit product direction captures squared norm $p(1-\delta)$ by Schmidt decomposition. If the Schmidt rank is at most $D\ge2$, the entropy of either side after normalization is at most
+\begin{equation}\label{eq:ent}
+ h_2(\delta)+\delta\log(D-1),
+\end{equation}
+since the remaining weight $\delta$ is spread over at most $D-1$ entries. We give a zero vector weight zero in any average.

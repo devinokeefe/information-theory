@@ -1,0 +1,68 @@
+\section{What a bounded block can gain}\label{sec:bounds}
+
+Write $h=h_2(\sin^2\theta)=h_2(1/65)$. If at most one gate acts with tag one, its entropic effect is controlled by $h$. Multiple such gates can do better. We quantify the cost of arranging them by using a revealed tag at one position to predict a calibration output at another.
+
+\begin{lemma}\label{lem:pair}
+For the reduced inputs, $f\le tP$. For $i\ne j$ and $p_i>0$,
+\begin{equation}\label{eq:pair}
+ \Delta\ge \kappa\,\frac{p_{ij}^2}{p_i},
+ \qquad \kappa=\frac{2t(1-t)(1-a)^2}{\ln 2}.
+\end{equation}
+For $k\le b$ one has
+\begin{equation}\label{eq:short}
+ f\le thP+2t^2\sum_{i<j}p_{ij}
+   \le thP+C_b\sqrt{P\Delta},
+ \qquad C_b=\frac{2t^2}{\sqrt{\kappa}}\binom b2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed $L$, the phase in \eqref{eq:phase} is a product of $\abs T$ factors
+$\cos\theta+i\sin\theta\,(-1)^{x_i}(-1)^{y_i}$.
+Expanding gives at most $2^{\abs T}$ product terms. The entropy is at most $\abs T$, hence $f\le\E\abs T=tP$. When $\abs T=1$ the sine term has norm $\sin\theta$, so \eqref{eq:rank}--\eqref{eq:ent} bound the entropy by $h$. Since
+$m\ind_{\{m\ge2\}}\le2\binom m2$ and
+$\Pr\{i,j\in T\}=t^2p_{ij}$ for $i\ne j$, averaging proves the first bound in \eqref{eq:short}.
+
+The event $i\in T,\ j\notin J$ is known from $L$ and has probability $t(1-t)p_i$. Restrict the nonnegative average in \eqref{eq:delta} to this event. For each retained $L$ keep only the bit $Z_j$, decreasing divergence by marginalization. By convexity we can then average the conditional laws of this bit over the retained $L$. Its resulting probability of one is
+\[
+     a+(1-a)\Pr\{r_j=1\mid r_i=1\}
+     =a+(1-a)p_{ij}/p_i ,
+\]
+since branch choices are independent of tags. For $v\in[0,1]$,
+$D_{\rm KL}(\Ber(v)\Vert\Ber(a))\ge 2(v-a)^2/\ln 2$.
+Indeed the function of $v$ and its derivative vanish at $a$, and the second derivative is $1/(v(1-v)\ln 2)\ge4/\ln 2$ in the interior. This proves \eqref{eq:pair} after multiplying by the event probability. Each $p_{ij}$ is thus at most $\sqrt{P\Delta/\kappa}$, including when $p_i=0$, giving the final estimate.
+\end{proof}
+
+We measure the first bound per expected active tag by
+\begin{equation}\label{eq:F}
+ F_*=\sup\left\{\frac fP\ \middle|\ k\ge1,\ P>0,\
+                 \text{inputs as in Lemma~\ref{lem:twirl}}\right\}.
+\end{equation}
+This definition uses the first information bound alone. A large value of $f/P$ need not come with enough sum rate to attain $f/k$.
+
+\begin{lemma}[An eight-use witness]\label{lem:eight}
+The fixed angle $\theta=\arctan(1/8)$ gives $th<F_*\le t$.
+For eight slots, all tags one and $x,y$ independently uniform on the two constant words, one has $f>1/2>8th$.
+\end{lemma}
+
+\begin{proof}
+The upper bound follows from Lemma~\ref{lem:pair}. For the specified input $P=8$. Formula \eqref{eq:phase} reduces to the two-bit phase calculation of \eqref{eq:cat}, so
+$f=\E h_2(\sin^2(M\theta))$ for $M\sim\Bin(8,1/2)$.
+Use $h_2(v)\ge4v(1-v)$. For completeness, the logarithm series gives
+\[
+ 1-h_2((1-z)/2)=\frac1{\ln 2}
+       \sum_{j\ge1}\frac{z^{2j}}{2j(2j-1)}\qquad (-1\le z\le1).
+\]
+The coefficients are positive and sum to one by continuity at $z=1$, so the series is bounded by $z^2$. Hence
+\[
+ f\ \ge\ \E\sin^2(2M\theta)
+    =\frac{1-\cos^8(2\theta)\cos(16\theta)}2>\frac12 .
+\]
+The equality follows by taking real parts of $\E e^{4iM\theta}=((1+e^{4i\theta})/2)^8$. Integrating $1/(1+x^2)$ from zero to $1/8$ gives $\pi/2<128/65<16\theta<2<\pi$. Finally
+\[
+           8th=4h_2(1/65)\le \frac4{65}\log(65e)<\frac{32}{65}<\frac12.
+ \qedhere
+\]
+\end{proof}
+
+In fact the all-tag-one input itself has $s=0$, since every residual output is then fixed by the label. The next step converts the gain in $f/P$ into a rate tradeoff.

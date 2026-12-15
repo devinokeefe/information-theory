@@ -1,0 +1,14 @@
+Exact normalization: 24 labels, Choi denominator divides 10400
+Exact covariance: 120 matrix identities
+Direct contractions: 10 twirls, 10 formula comparisons, 4 tag extremes
+Absolute tolerance: 3e-12 bits
+Eight uses: f=0.7199812760, moment bound=0.6583818094, 4h=0.4587020213
+Endpoint: c=0.5707202713, lambda=0.5561470984
+One-use slope upper bound 0.1030981782, full slope lower bound 0.1618234812
+Two original slots, all gate patterns and calibration outputs
+ d         P             f         Delta      upper bound
+ 1  1.1093750000  0.0670787897  0.0065109679  0.0294427559
+ 2  1.1093750000  0.0671039491  0.0035243853  0.0368034449
+ 3  1.1093750000  0.0671140285  0.0023725081  0.0355766634
+ 4  1.1093750000  0.0671188230  0.0017778071  0.0315896236
+ 5  1.1093750000  0.0671214423  0.0014186210  0.0272038797

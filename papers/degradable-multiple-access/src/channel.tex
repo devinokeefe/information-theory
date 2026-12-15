@@ -1,0 +1,103 @@
+\section{A fixed channel with two input tags}\label{sec:fixed}
+
+The input $A$ of $\chan$ is a qubit. The input $C=YD$ consists of a qubit $Y$ and a three-dimensional space $D$ with basis $\ket0,\ket1,\ket{*}$. Call the span of $\ket0,\ket1$ the tag-zero subspace and $\ket{*}$ the tag-one vector. The tag-zero subspace carries a qubit, called the payload. Fix
+\[
+ t=\frac12,\qquad a=\frac{49}{50},\qquad \theta=\arctan(1/8).
+\]
+Each use has a fresh independent branch choice. Apply \eqref{eq:isom} with residual output a qubit in every sector.
+
+\paragraph{Gate branch, probability $t$.}
+Project $D$ onto the two tag spaces and report the tag $r$. Apply
+$\exp(ir\theta\Z_A\Z_Y)$ and measure $A,Y$ in the $\X$ basis, reporting both outcomes. Send the payload unchanged for $r=0$ and output $\ket0$ for $r=1$.
+
+\paragraph{Calibration branch, probability $1-t$.}
+Measure $A,Y$ in the $\X$ basis and report the outcomes, with no gate. On $D$ apply a four-outcome instrument. Report $u\in\{0,1\}$ and $\epsilon\in\{1,-1\}$ and send its output qubit. The maps for this instrument alone are
+\begin{equation}\label{eq:calibration}
+ \begin{aligned}
+ K_{u,\epsilon}\ket u &=\sqrt{a/2}\ket u,&
+ K_{u,\epsilon}\ket{1-u}&=\sqrt{(1-a)/2}\ket{1-u},&
+ K_{u,\epsilon}\ket{*}&=\frac{\epsilon}{2}\ket u .
+ \end{aligned}
+\end{equation}
+In $\sum_{u,\epsilon}K_{u,\epsilon}^{\dagger}K_{u,\epsilon}$ the two signs cancel the cross terms, and the three diagonal entries are one. Both branches therefore define channels. There are $2\cdot4=8$ gate labels and $4\cdot4=16$ calibration labels, giving dimensions $48$ for $B$ and $24$ for $E$. The first two coefficients in \eqref{eq:calibration} are $7/10$ and $1/10$. Including the branch and measurement factors, the Kraus maps have Gaussian-integer numerators and squared denominators $8$, $520$ and $800$ in the two gate sectors and the calibration branch respectively. Thus $\chan$ has Choi entries in $\mathbb Q(i)$.
+
+\subsection*{Reducing the input states}
+We use separate concavity and local symmetries as in \cite[Claim~1]{AITc}. Here the classical complement can detect off-diagonal entries between computational basis words, so we will keep the entire word distributions.
+
+\begin{lemma}\label{lem:twirl}
+For each length $k$, one may replace the input densities by the following diagonal densities, taking fresh local purifications, without decreasing any of $f,g,s$.
+\begin{enumerate}[(i)]
+\item Sender $A$ has a binary word $x$ of law $p$.
+\item Independently, sender $C$ has a pair of binary words $(y,r)$ with an arbitrary joint law, specifying the $Y$ word and tags. For every tag-zero position, the payload is an independent uniform bit, independent also of $(y,r)$.
+\end{enumerate}
+The laws on $x$ and $(y,r)$ are the original diagonal marginals, summing over payload values.
+\end{lemma}
+
+\begin{proof}
+The three right sides depend only on the input densities, since any two purifications are related by isometries on their supports. Each right side is concave in each density separately. To see this, recall that for a degradable channel with output $B'$ and complement $E'$ the concavity gap in $S(B')-S(E')$ for a mixture with classical index $U$ is
+$I(U:B')-I(U:E')\ge0$ by data processing. This applies to $s$ for the joint channel. With a fixed purification of $C^k$, the induced channel from $A^k$ to $B^kR_C$ has complement $E^k$ and is degradable by ignoring $R_C$ and degrading each receiver output. This proves concavity of $f$ in the $A$ density. With a fixed purification of $A^k$, the state on $R_A E^k$ depends affinely on the $C$ density, so concavity of conditional entropy gives the other assertion for $f$. Exchange senders for $g$.
+
+Each of the following single-site input operations merely permutes outcomes and applies a label-dependent unitary to the residual output, up to an irrelevant phase.
+\begin{itemize}
+\item Applying $\Z$ on $A$ or $Y$ flips its $\X$ outcome and commutes with the gate.
+\item Negating $\ket{*}$ exchanges the calibration signs.
+\item Swapping $\ket0,\ket1$ in $D$ while fixing $\ket{*}$ exchanges the labels $u$ and swaps output coordinates in calibration. It swaps the payload on a tag-zero gate.
+\item Applying $\operatorname{diag}(1,-1,1)$ on $D$ acts as $\Z$ on a tag-zero gate payload. In calibration it acts as $\Z$ on the output together with $\epsilon\mapsto(-1)^u\epsilon$, as follows from \eqref{eq:calibration}.
+\end{itemize}
+All three entropies in \eqref{eq:classical} are invariant under each operation. Averaging over its presence or absence cannot decrease any of them by separate concavity. At every site, average first over the diagonal signs to remove all off-diagonal entries. Then average independently over the swaps, making every tag-zero payload uniform even conditional on the words and the other payloads. These operations preserve the stated marginals.
+\end{proof}
+
+\subsection*{Two formulas on the reduced inputs}
+Write
+\[
+ p_i=\Pr\{r_i=1\},\qquad p_{ij}=\Pr\{r_i=r_j=1\},\qquad P=\sum_{i=1}^k p_i .
+\]
+Thus $P$ counts the expected number of tag-one positions before the independent channel branches are chosen.
+Let $J$ be the set of gate positions, $L=(J,r_J)$ and $T=\{i\in J:r_i=1\}$.
+Write $q_L$ for the conditional law of $y$ given $L$.
+
+For a calibration position $i\notin J$, let $Z_i$ be one if its output payload in the computational basis agrees with the reported $u$, and zero otherwise. Equivalently, given $J,r$ generate independent bits $Z_i$ with probability of one equal to $a$ for $r_i=0$ and one for $r_i=1$. The next proof verifies this equivalence. Define the mean relative entropy in bits by
+\begin{equation}\label{eq:delta}
+ \Delta=\E_L D_{\rm KL}\!\left(\Law(Z_{J^c}\mid L)
+          \,\middle\|\,\Ber(a)^{\otimes\abs{J^c}}\right),
+\end{equation}
+with zero divergence for the empty set. Here $\Ber(a)$ has probability $a$ of one. Put
+\begin{equation}\label{eq:constants}
+ c=t+(1-t)h_2(a),\qquad
+ \lambda=t+(1-t)(1-a)\log\frac{a}{1-a}>0.
+\end{equation}
+
+\begin{lemma}\label{lem:formulas}
+For the inputs of Lemma~\ref{lem:twirl}, $f$ is the mean over $L$ of the entropy on the first side of the unit vector
+\begin{equation}\label{eq:phase}
+ \sum_{x,y}\sqrt{p(x)q_L(y)}\,
+ \exp\!\left(i\theta\sum_{i\in T}(-1)^{x_i+y_i}\right)\ket x\ket y .
+\end{equation}
+The sum bound satisfies the exact identity
+\begin{equation}\label{eq:cost}
+              kc-s=\lambda P+\Delta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the copy purifications of the diagonal densities. For example the first is
+$\sum_x\sqrt{p(x)}\ket x_{R_A}\ket x_{A^k}$.
+For fixed words, all $\X$ outcomes are uniform. In a calibration slot with tag zero, averaging over the uniform input payload gives probability
+$\tfrac12(a/2+(1-a)/2)=1/4$ for each $(u,\epsilon)$. The probability on tag one is also $1/4$. Thus, after averaging over input payloads, the labels besides $L$ are independent uniform outcomes conditional on $L$ and the words. Individual input payloads need not be independent of these labels.
+
+For the $R_A$ state given the full label, trace out $R_C$ and the residual systems. Orthogonality of the copy labels of $R_C$ eliminates cross terms between different $y$, tags or payloads. For each fixed $y$, the phases on $x$ come from the gates on $T$ and from known signs of the $\X$ outcomes on $A$. Removing the latter by a diagonal unitary, the conditional $R_A$ state is the mixture with weights $q_L(y)$ of the vectors
+\[
+ \sum_x\sqrt{p(x)}\exp\!\left(i\theta\sum_{i\in T}(-1)^{x_i+y_i}\right)\ket x .
+\]
+This is exactly the first marginal of \eqref{eq:phase}.
+
+For $s$ trace out both references. Given the full label the residual output is diagonal. A gate at tag zero contributes an independent uniform bit, and a gate at tag one contributes a fixed pure state. For calibration, conditioned on $(u,\epsilon)$ and the tag, the probability of output $u$ is $a$ on tag zero and one on tag one by \eqref{eq:calibration}. These outputs are independent given the tag word and labels. Without the calibration tags the resulting bit law is precisely the conditional law in \eqref{eq:delta}, with no further information about those tags in the other labels.
+
+By Lemma~\ref{lem:coding} the gate contribution to $s$ is $t(k-P)$. For the calibration bits write their joint conditional entropy as the cross entropy against the product reference law in \eqref{eq:delta} minus the divergence. Each calibration tag zero contributes $h_2(a)$ to the cross entropy in expectation. For tag one this becomes $-\log a$, less by $(1-a)\log(a/(1-a))$. Hence
+\[
+ s=t(k-P)+(1-t)\left[kh_2(a)-P(1-a)\log\frac{a}{1-a}\right]-\Delta ,
+\]
+as claimed.
+\end{proof}
+
+For the positive triple used in Lemma~\ref{lem:coding}, take one slot with $x,y,r$ independent and unbiased. The event of a gate with tag one gives $f=t h_2(\sin^2\theta)/2>0$ after averaging, by \eqref{eq:phase}. The event of a gate with tag zero has probability $t/2$ and gives one bit conditionally to each of $g,s$ from the transmitted payload.

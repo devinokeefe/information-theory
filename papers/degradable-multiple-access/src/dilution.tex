@@ -1,0 +1,43 @@
+\section{Spreading the tags over more positions}\label{sec:dilution}
+
+Fix any reduced input of length $k$. For a positive integer $d$, replace each position by a group of $d$ positions. Repeat each bit of $x$ and $y$ throughout its group. Sender $C$ draws an index $U_i$ independently and uniformly in each group, independently of the words. Put the old tag $r_i$ at that index and set all other tags to zero. Supply fresh independent uniform bits on all tag-zero payloads. These instructions specify the new diagonal densities, which the two senders purify separately. Sender $A$ has no access to the indices. Repeating computational basis labels defines an isometry on their span.
+
+\begin{lemma}\label{lem:dilution}
+For this input of length $kd$, write $P_d,f_d,s_d,\Delta_d$ for the corresponding quantities. Then
+\begin{equation}\label{eq:spread}
+     P_d=P,\qquad f_d\ge f,\qquad
+     kd\,c-s_d=\lambda P+\Delta_d,\qquad
+     \lim_{d\to\infty}\Delta_d=0
+\end{equation}
+for every fixed original input.
+\end{lemma}
+
+\begin{proof}
+The count of tag-one positions is unchanged, giving the first and third assertions by \eqref{eq:cost}.
+
+\paragraph{The first reference.}
+Use a classical extension of the marginal on $R_A E^{kd}$ containing $U=(U_1,\ldots,U_k)$. To see that this extension exists, trace out the second reference. The second input density is exactly the uniform mixture of the densities built with each fixed $U$, independent of the first purification. The channel and this marginal are linear in that density. We may thus keep the mixture index even when different choices give identical tags. Strong subadditivity gives
+\[
+       f_d=S(R_A|E^{kd})\ \ge\ S(R_A|E^{kd}U).
+\]
+Given the indices, only the selected positions can carry tag one. Their gate indicators are fresh independent Bernoulli variables of parameter $t$. All unselected gate tags are zero. Hence the posterior law of $y$ given the indices and gate data is the old conditional law given the selected gate data. In \eqref{eq:phase} only the selected positions contribute phases. The repeated $x$ and $y$ labels are isometric copies of the originals, so the conditional first entropy is the old one for those data. Averaging gives $S(R_A|E^{kd}U)=f$. We use this extension only to lower bound the first entropy. The divergence in \eqref{eq:delta} is computed without revealing $U$.
+
+\paragraph{The calibration outputs.}
+Condition on the full gate set and its tags, denoted by $L_d$. Let $m_i$ be the number of calibration positions in group $i$, and further condition on the set of groups containing a calibration tag one. In each such group the position of this tag is uniform over the $m_i$ calibration positions. The positions are conditionally independent across those groups. Indeed, for fixed original tags compatible with these data, each selected index in such a group is restricted only to the calibration positions of its own group. The corresponding conditional product of uniform laws is the same for every compatible original tag word. Thus correlations in the original law do not change this conclusion.
+
+Consider a group known to contain a calibration tag one, with $m\ge1$ calibration positions. Relative to the law $\nu=\Ber(a)^{\otimes m}$, its output law has likelihood ratio
+\[
+        W(z)=\frac1{am}\sum_{j=1}^m z_j .
+\]
+Indeed, forcing coordinate $j$ to one multiplies the reference density by $z_j/a$, and the choice is uniform. The divergence in bits is bounded using $\ln w\le w-1$ and $0\log 0=0$,
+\[
+       \E_\nu[W\log W]\le
+       \frac{\E_\nu W^2-1}{\ln 2}=\frac{1-a}{am\ln 2}.
+\]
+All other groups contribute zero. With the group set fixed the laws factor across groups, so the bounds add. Averaging away this set can only reduce divergence by convexity. Finally $m_i$ before conditioning has law $\Bin(d,1-t)$, and consequently
+\begin{equation}\label{eq:delta-d}
+ 0\le\Delta_d\le\frac{k(1-a)}{a\ln 2}\,
+       \E_{M\sim\Bin(d,1-t)}\!\left[\frac{\ind_{\{M>0\}}}{M}\right],
+\end{equation}
+where the fraction is defined to be zero at $M=0$. This bounded random variable tends to zero in probability as $d\to\infty$. Its mean tends to zero as required.
+\end{proof}

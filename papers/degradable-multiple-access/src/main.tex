@@ -1,0 +1,99 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\title[Unbounded block lengths for degradable multiple access]{Unbounded block lengths for the quantum capacity\\
+region of a degradable multiple-access channel}
+\date{15 December 2026}
+\keywords{Quantum multiple access, coherent information, degradable channels, Hadamard channels, regularization}
+\hypersetup{pdftitle={Unbounded block lengths for the quantum capacity region of a degradable multiple-access channel},
+pdfauthor={},pdfsubject={A fixed two-sender channel with a classical complement}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We give two examples of degradable quantum multiple-access channels with classical complements. For one fixed channel with input dimensions $2$ and $6$, no finite truncation of the coherent-information formula gives the full quantum capacity region. This holds even when one averages all three bounds before imposing the rate constraints. A one-use input attains the maximum sum rate. Near that point the first sender can gain strictly more per unit of sum rate lost than any fixed cutoff allows. In a family with two qubit inputs, the first sender can beat the best rate at any prescribed cutoff by an arbitrarily large factor as the channel varies. At a specified angle, two uses already give a strict gain.
+\end{abstract}
+\maketitle
+\noindent{\small\textit{Research disclosure.} The arguments and text were developed in an AI research session. The accompanying repository describes the checks and their scope.}
+
+\section{The capacity region and its finite truncations}
+
+Two independent senders use a memoryless quantum channel $AC\to B$.
+Each wants to transmit one half of a maximally entangled state to the same receiver.
+The encoders act separately, with no prior shared resources, and the receiver decodes jointly.
+Write $\Q$ for the closure of the rate pairs achievable with vanishing joint error, in qubits per channel use. A channel is \emph{degradable} if processing its receiver output can reproduce its complementary channel to the environment $E$. For degradable channels the maximum sum rate has a one-use formula \cite[\S6]{YDH}, \cite[Theorem~3]{Chou}. Does this simplification extend to the whole region?
+
+To specify what is truncated, take any positive integer $k$ and independent purifications
+$\ket{\alpha}_{R_A A^k}\ket{\beta}_{R_C C^k}$.
+Within each sender's block we allow arbitrary correlations. On the output of $k$ uses put
+\begin{equation}\label{eq:triple}
+ f=I(R_A\rangle B^kR_C),\qquad g=I(R_C\rangle B^kR_A),\qquad
+ s=I(R_AR_C\rangle B^k).
+\end{equation}
+Here $I(U\rangle V)=-S(U|V)=S(V)-S(UV)$, with von Neumann entropy in bits.
+All logarithms are base two except $\ln$, and $h_2$ denotes binary entropy.
+Let $\mathcal T_k$ be the set of triples $(f,g,s)/k$.
+Throughout, each cutoff $b$ is a positive integer. Define
+\begin{equation}\label{eq:R}
+ \Reg_b=\left\{(Q_A,Q_C)\in\R_{\ge0}^2\ \middle|\
+ \begin{aligned}
+  &(Q_A,Q_C,Q_A+Q_C)\le \tau\\
+  &\text{for some }\tau\in\conv\bigcup_{k=1}^{b}\mathcal T_k
+ \end{aligned}\right\},
+\end{equation}
+with a coordinatewise inequality. The convex weights are fractions of channel uses.
+Thus we average all three right sides before requiring nonnegative rates.
+This includes the convex hull of the rate polygons obtained by imposing nonnegativity on each block separately.
+
+The regularized coding theorem of Yard, Devetak and Hayden \cite[Theorem~2]{YDH} gives $\Q=\overline{\bigcup_b\Reg_b}$ for our channels. We justify the precise convention in Section~\ref{sec:coding}. The cutoff $b$ limits the states used in this information formula. Even a single such state can call for coding over many independent repetitions.
+
+\Needspace{17\baselineskip}
+\begin{theorem}[One fixed channel]\label{th:fixed}
+The channel $\chan$ of Section~\ref{sec:fixed} has input dimensions $2$ and $6$, receiver dimension $48$ and a classical complement of dimension $24$. It is degradable and its Choi entries belong to $\mathbb Q(i)$. For every integer $b\ge1$,
+\[
+             \Reg_b(\chan)\subsetneq\Q(\chan).
+\]
+The unique maximum-sum point is $(0,c)\in\Reg_1$, with
+$c=(1+h_2(49/50))/2$. For any of these regions define
+\begin{equation}\label{eq:slope}
+ \Gamma(\mathcal S)=
+ \sup_{\substack{(Q_A,Q_C)\in\mathcal S\\Q_A+Q_C<c}}
+       \frac{Q_A}{c-Q_A-Q_C}.
+\end{equation}
+Then
+\[
+ \Gamma(\Reg_b)<\Gamma(\Q)=F_*/\lambda<\infty ,
+\]
+where $\lambda$ and $F_*$ are given in \eqref{eq:constants} and \eqref{eq:F}.
+The full supremum can be approached arbitrarily close to $(0,c)$.
+For each $\Gamma(\Reg_b)<\gamma<\Gamma(\Q)$,
+\begin{equation}\label{eq:support}
+ \max_{\Reg_b}\big[Q_A+\gamma(Q_A+Q_C)\big]=\gamma c
+ <\max_{\Q}\big[Q_A+\gamma(Q_A+Q_C)\big].
+\end{equation}
+\end{theorem}
+
+The ratio in \eqref{eq:slope} measures the first sender's rate per unit of sum rate sacrificed. The separating direction in \eqref{eq:support} can depend on $b$. The theorem leaves open whether a particular exposed point needs arbitrarily long blocks. The exact slope formula uses a supremum over finite blocks of unrestricted length. We draw no conclusion about the computability of the region to a given accuracy.
+
+\begin{theorem}[Two qubit inputs]\label{th:family}
+For each integer $n\ge1$ the channel $\M_n$ of Section~\ref{sec:family} has two qubit inputs, receiver dimension $8$ and a classical complement of dimension $6$. It is degradable and its Choi entries belong to $\mathbb Q(i)$. Write $\theta_n=\arctan(1/n)$.
+For all sufficiently large $n$,
+\[
+     (1/(4n),1/(4n))\in\Q(\M_n).
+\]
+For $q=b^2\theta_n^2<1/2$, every pair in $\Reg_b(\M_n)$ satisfies
+$Q_A\le h_2(q)+q$. For each fixed $b$, the ratio of $1/(4n)$ to the largest first rate in $\Reg_b(\M_n)$ tends to infinity as $n\to\infty$.
+\end{theorem}
+
+The channel varies with $n$ in Theorem~\ref{th:family}, and the displayed achievable rates tend to zero. The example illustrates the mechanism used later. A weak phase gate creates little entanglement on short blocks. Repeating a bit coherently at each sender makes the phases add. To keep the channel fixed in Theorem~\ref{th:fixed}, we let an input tag switch the phase on and give the receiver a qubit whose entropy depends on the tag. Across short blocks, several active tags cost extra sum rate. Randomizing their positions in a long block makes that extra cost vanish.
+
+For a finite comparison, both constructions use the same explicit angle $\arctan(1/8)$. Example~\ref{ex:two} gives $(1/15,1/4)$ with one two-use input for $\M_8$, while $Q_A<4/65$ throughout $\Reg_1(\M_8)$. Example~\ref{ex:mix} compares $\Reg_2$ and $\Reg_1$ for $\chan$ using a mixture of two triples.
+
+\input{related}
+\input{coding}
+\input{qubits}
+\input{channel}
+\input{bounds}
+\input{dilution}
+\input{endpoint}
+\input{references}
+\end{document}

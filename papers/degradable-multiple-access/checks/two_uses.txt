@@ -1,0 +1,5 @@
+Exact rational comparisons for both examples passed
+Qubits at n=8: one-use maximum 0.0573377527, two-use witness 0.0698925446
+First-rate gain 0.0125547919, strict feasible pair (1/15, 1/4)
+Fixed channel: mixed pair (0.0333333333, 0.2520268023)
+Mixed ratio 0.1168114574, one-use ceiling 0.1030981782

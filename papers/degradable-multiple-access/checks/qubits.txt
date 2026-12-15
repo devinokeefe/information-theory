@@ -1,0 +1,15 @@
+Exact GHZ branches: 1554
+Direct comparisons: 48 isometry, 15 GHZ, max error < 2e-12
+Block bounds: 190 checks, min slack 8.178560e-07 (n=4096, k=1, b=1)
+One use: 74256 pairs, 8 equality witnesses, min other slack 3.439657e-13 (n=4096)
+      n  I_A           abs error to limit
+     32  0.7627119174  1.503580e-2
+    128  0.7739613263  3.786391e-3
+    512  0.7767995617  9.481553e-4
+   2048  0.7775105833  2.371337e-4
+   8192  0.7776884277  5.928931e-5
+  32768  0.7777328943  1.482270e-5
+Limit 0.7777477170, min block slacks A=0.250000, C=0.735671, sum=0 (next 0.250000)
+Min I_C minus sum: 6.154864e-9865
+Strict separations: 14/24, min gap 6.053287e-6 (n=32768, b=8)
+Ratios at n=32768 for b=1,2,4,8: 252.506766 67.273939 18.001107 4.840656

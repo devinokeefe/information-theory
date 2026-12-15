@@ -1,0 +1,54 @@
+\section{Separation at the maximum-sum point}\label{sec:endpoint}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Section~\ref{sec:fixed} proves the channel specifications. By Lemma~\ref{lem:twirl} it suffices to prove upper bounds on the reduced inputs whenever they are preserved by decreasing the three right sides. For each reduced input,
+\begin{equation}\label{eq:linear}
+      s\le kc,\qquad f\le F_*P\le (F_*/\lambda)(kc-s)
+\end{equation}
+by \eqref{eq:cost} and \eqref{eq:F}, with $f=0$ when $P=0$. These bounds persist for arbitrary inputs. Divide by $k$, take convex combinations and then use the rate inequalities in \eqref{eq:R}. By Lemma~\ref{lem:coding} and closure, throughout $\Q$,
+\begin{equation}\label{eq:full}
+ Q_A+Q_C\le c,\qquad
+ Q_A\le(F_*/\lambda)(c-Q_A-Q_C).
+\end{equation}
+With all tags zero at one use the reduced input has $\Delta=P=f=0$ and $s=c$. Since $g\ge s-f$, this gives $(0,c)\in\Reg_1$. The second inequality in \eqref{eq:full} shows uniqueness at maximum sum.
+
+\paragraph{Sharpness of the slope.}
+Fix any reduced input with $P>0$, and use Lemma~\ref{lem:dilution}. As $d\to\infty$, $s_d=kd\,c-\lambda P-o(1)$ grows linearly while $f_d\le tP$. Thus for all sufficiently large $d$ we have $s_d\ge f_d$. The feasible pair
+\[
+       (Q_A,Q_C)=\left(\frac{f_d}{kd},\,\frac{s_d-f_d}{kd}\right)
+\]
+converges to $(0,c)$, and satisfies
+\[
+       \frac{Q_A}{c-Q_A-Q_C}
+         =\frac{f_d}{\lambda P+\Delta_d}
+         \ge\frac{f}{\lambda P+\Delta_d}.
+\]
+For each fixed original input the right side tends to $f/(\lambda P)$. Taking original inputs with $f/P$ arbitrarily close to $F_*$ proves $\Gamma(\Q)=F_*/\lambda$ by \eqref{eq:full}. The argument works in every neighborhood of $(0,c)$. It needs no uniformity of the convergence in the original block length.
+
+\paragraph{Strict loss at every finite cutoff.}
+Fix $b$ and define
+\begin{equation}\label{eq:gamma}
+ \gamma_b=\sup_{z\ge0}
+       \frac{\min\{F_*,\,th+C_b\sqrt z\}}{\lambda+z}
+        <\frac{F_*}{\lambda}.
+\end{equation}
+For strictness, at $z=0$ the numerator is $th<F_*$ by Lemma~\ref{lem:eight}. At every positive $z$ the denominator exceeds $\lambda$ and the numerator is at most $F_*$. The continuous quotient tends to zero at infinity, so its maximum is strictly below $F_*/\lambda$.
+
+For a reduced input with $k\le b$ and $P>0$, substitute $z=\Delta/P$ in \eqref{eq:gamma}. Equations \eqref{eq:cost}, \eqref{eq:short} and \eqref{eq:F} give $f\le\gamma_b(kc-s)$. This also holds for $P=0$ and, by Lemma~\ref{lem:twirl}, for all inputs. The same averaging as in \eqref{eq:linear}--\eqref{eq:full} yields
+$\Gamma(\Reg_b)\le\gamma_b<\Gamma(\Q)$.
+
+Finally for $\Gamma(\Reg_b)<\gamma<\Gamma(\Q)$, the linear objective in \eqref{eq:support} is at most $\gamma c$ on $\Reg_b$, with equality at $(0,c)$. Some point of $\Q$ has ratio greater than $\gamma$ and hence larger objective. The maximum exists by closedness and the sum bound. This proves \eqref{eq:support} and the strict inclusion.
+\end{proof}
+
+\begin{example}[Averaging two short triples]\label{ex:mix}
+The same angle as in Example~\ref{ex:two} gives a finite comparison for $\chan$ under the convention \eqref{eq:R}. Use two slots with both tags one, and take the two-use repetition purifications on $A$ and $Y$. The residual output is fixed by the labels, so $s=0$ and the references are conditionally pure together. Equation~\eqref{eq:phase} gives $f=g=2w$. This input alone supports no positive sum. Give its normalized triple $(w,w,0)$ and the one-use all-tag-zero triple $(0,c,c)$ equal weights. The average admits
+\[
+               (Q_A,Q_C)=\left(\frac1{30},\,\frac c2-\frac1{30}\right)
+\]
+in $\Reg_2$ by \eqref{eq:two}. To exclude this pair from $\Reg_1$, note that $c<29/50$ by $h_2(1/50)<8/50$, and $\lambda>11/20$ by $\log 49>5$. Since $C_1=0$, the pair has ratio
+\[
+ \frac1{15c}>\frac{10}{87}>\frac{16}{143}>
+        \frac{th}{\lambda}\ge\Gamma(\Reg_1),
+\]
+using \eqref{eq:two} and \eqref{eq:gamma}. This comparison uses time sharing of the bounds. The all-cutoff proof above additionally needs the limit in Lemma~\ref{lem:dilution}.
+\end{example}

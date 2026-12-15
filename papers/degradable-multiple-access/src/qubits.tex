@@ -1,0 +1,85 @@
+\section{Two qubit inputs and a weak phase gate}\label{sec:family}
+
+Write $\X,\Z$ for the Pauli matrices, with $\Z\ket{a}=(-1)^a\ket{a}$.
+The $\X$-basis measurement has rows
+$\bra{\widehat v}=(\bra0+(-1)^v\bra1)/\sqrt2$, $v\in\{0,1\}$.
+On each use of $\M_n$, choose one of two branches independently with equal probabilities.
+\begin{itemize}
+\item Apply $U_n=\exp(i\theta_n\Z_A\Z_C)$ and measure both qubits in the $\X$ basis.
+\item Measure $A$ in the $\X$ basis and transmit $C$ unchanged.
+\end{itemize}
+Use \eqref{eq:isom} with all labels reported. There are four scalar sectors and two qubit sectors, giving $(\dim B,\dim E)=(8,6)$. Each branch is trace preserving before the factor $1/2$ in probability. The gate is $(nI+i\Z_A\Z_C)/\sqrt{n^2+1}$. Each Kraus map thus has Gaussian-integer entries up to a common scalar with rational squared modulus. In the sum of vectorized Kraus outer products defining the Choi matrix, all entries belong to $\mathbb Q(i)$.
+
+\begin{lemma}[Short blocks]\label{lem:short}
+For $k\le b$ and $q=b^2\theta_n^2<1/2$, one has $f\le h_2(q)+kq$. The exact one-use maximum of $f$ is $\tfrac12 h_2(1/(n^2+1))$ for every $n\ge1$.
+\end{lemma}
+
+\begin{proof}
+Fix the branch string, with $m$ gates in $k$ uses. For each outcome string $w$ let $\psi_w$ be the unnormalized vector on the references and the surviving receiver qubits, with the branch probability omitted. Thus $p_w=\norm{\psi_w}^2$ sums to one. Let $\phi_w$ use the same input and outcomes with all gates replaced by identities. Each $\phi_w$ is a product across $R_A$ versus everything else, since the two senders are independent and all $A$ qubits have been measured separately.
+
+The complete measurement preserves the squared norm when summed over outcomes. The difference of the product of $m$ gates from the identity has operator norm at most $m\theta_n$ by telescoping, since $\norm{U_n-I}_{\rm op}=2\sin(\theta_n/2)\le\theta_n$. Consequently \eqref{eq:rank} gives
+\[
+ \sum_w p_w\delta_w
+ \le\sum_w\norm{\psi_w-\phi_w}^2
+ \le m^2\theta_n^2\le q .
+\]
+The first reference has support of dimension at most $2^k$. By \eqref{eq:ent}, concavity of $h_2$ and its monotonicity up to $1/2$, the mean entropy is at most $h_2(q)+kq$. Average also over branch strings.
+
+At one use the branch transmitting $C$ contributes zero to $f$. In the gate branch compare with the product term $\cos(\theta_n)I$ in $U_n$.
+The omitted term is $i\sin(\theta_n)\Z_A\Z_C$, so the mean $\delta_w$ is at most $\sin^2\theta_n\le1/2$. With $D=2$ this gives the stated bound. For equality take both inputs maximally mixed with separate maximally entangled purifications. For any joint outcome the two terms put orthogonal $\X$-basis vectors on each reference, with normalized amplitudes of magnitudes $\cos\theta_n$ and $\sin\theta_n$. The other branch leaves the second reference maximally mixed and gives $s=1$ conditionally. Hence this input gives all three right sides strictly positive.
+\end{proof}
+
+\Needspace{10\baselineskip}
+\begin{lemma}[Repetition]\label{lem:long}
+At each sender take the purification
+\[
+    \frac{\ket0\ket{0^n}+\ket1\ket{1^n}}{\sqrt2}.
+\]
+If $M\sim\Bin(n,1/2)$, then
+\begin{align}
+ f&=\E h_2(\sin^2(M\theta_n))
+       \longrightarrow h_2(\sin^2(1/2))>1/4,\label{eq:long}\\
+ s&=1-2^{-n},\qquad
+ g=s+2^{-n}h_2(\sin^2(n\theta_n)).\notag
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Given $m$ gates and the outcomes, all measurement amplitudes on computational basis inputs have the same magnitude. Their signs factor into signs on the two references. Up to these local signs the conditional unit vector is
+\begin{equation}\label{eq:cat}
+ \frac12\sum_{a,v=0}^1 e^{im\theta_n(-1)^{a+v}}
+   \ket a_{R_A}\ket v_{R_C}\ket{v^{\,n-m}}_B ,
+\end{equation}
+where the last factor is trivial at $m=n$. The first reduced state has diagonal entries $1/2$ and off-diagonal entries $\cos(2m\theta_n)/2$. Its entropy is $h_2(\sin^2(m\theta_n))$. If $m<n$, the transmitted strings for $v=0,1$ are orthogonal, so $R_C$ and the residual receiver system each have entropy one. At $m=n$ the references are jointly pure and have equal individual entropies. This gives the formulas by \eqref{eq:classical}.
+
+Since $M/n\to1/2$ in probability and $n\theta_n\to1$, bounded continuity gives the limit. It exceeds $1/4$ because $\sin(1/2)\ge 1/2-(1/2)^3/6$, $\sin^2(1/2)<1/2$ and $h_2(x)\ge2x$ for $0\le x\le1/2$ by concavity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:family}]
+For large $n$ the triple in Lemma~\ref{lem:long} strictly dominates $(1/4,1/4,1/2)$. This gives the rate pair after division by $n$. Each normalized first bound at $k\le b$ is at most $h_2(q)/k+q\le h_2(q)+q$ by Lemma~\ref{lem:short}. That same bound holds under \eqref{eq:R}. For fixed $b$ it is $O_b((\log n)/n^2)$ by $h_2(x)\le x\log(e/x)$, which follows from $-(1-x)\ln(1-x)\le x$. The one-use positive triple ensures a positive denominator in the claimed ratio.
+\end{proof}
+
+\begin{example}[Two uses at $n=8$]\label{ex:two}
+Fix $\M_8$ and set
+\[
+ \alpha=\sin^2\theta_8=\frac1{65},\qquad
+ \beta=\sin^2(2\theta_8)=\frac{256}{4225},\qquad
+ w=\frac{h_2(\alpha)}4+\frac{h_2(\beta)}8 .
+\]
+By Lemma~\ref{lem:short}, the maximum first rate in $\Reg_1$ is $h_2(\alpha)/2$. Indeed the maximizing input there has $s=1/2$ and $g\ge1/2$, so the first bound is feasible. For two uses, each sender purifies its input as $(\ket0\ket{00}+\ket1\ket{11})/\sqrt2$. The calculation in \eqref{eq:cat} with two positions and angle $\theta_8$ gives the unnormalized triple
+\[
+     (f,g,s)=\left(2w,\ \frac34+\frac{h_2(\beta)}4,\ \frac34\right).
+\]
+Here the numbers of gates $0,1,2$ have probabilities $1/4,1/2,1/4$.
+
+The comparison is strict by elementary bounds. For $0<x<1$,
+\[
+ x\left[\log(1/x)+\frac43(1-x)\right]<h_2(x)\le x\log(e/x).
+\]
+For the lower bound use $-\ln(1-x)\ge x$ and $\ln 2<3/4$, the latter by integrating the chord bound for $1/u$ on $[1,2]$. Since $\alpha<1/64$ and $\beta<1/16$, substitution gives $h_2(\alpha)>1/9$ and $h_2(\beta)>5/16$. Hence
+\begin{equation}\label{eq:two}
+   \frac{h_2(\alpha)}2<\frac4{65}<\frac1{15}
+     <\frac1{36}+\frac5{128}<w,
+\end{equation}
+using $65e<256$ on the left. Thus $(1/15,1/4)$ satisfies all three two-use inequalities strictly and lies outside $\Reg_1$. The one-use maximum is about $0.05734$ and the two-use witness permits $w\approx0.06989$ for the first sender, with positive room for the second since $w<3/8$.
+\end{example}
