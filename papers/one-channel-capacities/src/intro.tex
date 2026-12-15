@@ -1,0 +1,98 @@
+\section{The individual-value problem}\label{s:intro}
+
+Suppose the Choi matrix of a memoryless quantum channel is given exactly with rational entries. For any fixed number of uses, we can approximate the optimal coherent information, private information and Holevo information by finite-dimensional optimization. Dividing by the number of uses and keeping the best result so far gives lower approximations to the corresponding capacities. What can prevent us from certifying their accuracy?
+
+One obstruction would be a family for which no algorithm works uniformly on all input matrices. A stronger obstruction can occur for a single matrix. Even an algorithm designed specifically for that channel, with precision as its only input, can fail to exist for each of the three rates.
+
+\begin{theorem}\label{t:main}
+There exists a finite-dimensional memoryless quantum channel $N$ with real rational Choi matrix such that
+\[
+                0<Q(N)<\prv(N)<C(N)
+\]
+and all three numbers have Turing degree $\Dzero$. These are the ordinary unassisted quantum, private classical and classical capacities. There is also a Weyl channel, given by rational probabilities on a finite array of seven-level systems, with classical capacity of degree $\Dzero$.
+\end{theorem}
+
+Here and below, having degree $\Dzero$ means that arbitrarily accurate approximations compute the halting problem, and conversely a halting oracle computes such approximations. Precision is the only variable input. For the upper bound on quantum capacity, Douglas and Mghirbi~\cite[Theorem~2.1 and Corollary~2.2]{DM} give effective lower approximations and a computably enumerable strict lower cut. A halting oracle therefore suffices. Neither encoding nor decoding is computationally restricted. The maps remain unchanged at every use, with no side communication or prior correlation.
+
+A set of positive integers is \emph{computably enumerable} (c.e.) if a machine can list its members. A c.e.\ degree is the Turing degree of such a set. On any computable finite channel each of the three capacities has a c.e.\ degree. Its strict rational lower cut is enumerable by the finite-block optimizations in Section~\ref{s:slow}. See also~\cite[Theorem~21]{BBD} for the general superadditive setting and~\cite[Theorem~2.1]{DM} for quantum capacity. For irrational values this cut and two-sided approximations compute each other, and rational values have computable degree. The next result prescribes these degrees independently while keeping the rates strictly ordered.
+
+\begin{theorem}[Independent prescription]\label{t:spectrum}
+Fix any uniformly computable sequence of distinct $y_e\in[0,1]$ and any uniformly c.e.\ sequence of triples of sets $(A_{e,Q},A_{e,P},A_{e,C})$. There are two channels $N_0,N_1$ of the same finite dimensions with real rational Choi matrices such that for $N_y=(1-y)N_0+yN_1$ one has
+\[
+    \big(\deg Q(N_{y_e}),\deg\prv(N_{y_e}),\deg C(N_{y_e})\big)
+       =\big(\deg A_{e,Q},\deg A_{e,P},\deg A_{e,C}\big)
+\]
+for every $e$. The real rates remain positive and strictly ordered on the whole segment.
+\end{theorem}
+
+In particular, a single segment has \emph{all} triples of c.e.\ degrees on its rational points in every open subinterval. List all triples of machine indices, each paired with every open rational subinterval, and choose unused rational points successively inside those subintervals. We can even prescribe the degrees at every rational point by using an enumeration without repetition. The degree statements are pointwise.
+
+There is a further distinction between using a channel in isolation and using it together with another one. The segment in Theorem~\ref{t:spectrum} can consist of tensor products of a fixed auxiliary channel with members of a segment on which each rate is constant and attained in one use (Theorem~\ref{t:helper}). On another segment each individual rate is again constant and attained in one use. The tensor product of \emph{any} two distinct computable members has strictly superadditive rates, all of degree $\Dzero$ (Theorem~\ref{t:activation}).
+
+\begin{theorem}\label{t:states}
+There are fixed finite bipartite density matrices $\omega_F,\omega_D,\omega_K$ with real rational entries such that
+\[
+             \Ec(\omega_F),\qquad \dto(\omega_D),\qquad K_\to(\omega_K)
+\]
+each have degree $\Dzero$. The first is the ordinary entanglement cost. The other two allow one-way classical communication, from the first party to the second, for distillation of entanglement and of secret key, respectively. The state $\omega_F$ is a normalized projector.
+\end{theorem}
+
+There is a joint result as well. Write $D_{\leftrightarrow},K_{\leftrightarrow}$ for distillable entanglement and secret key with two-way classical communication. Write $E_R$ for relative entropy of entanglement with respect to all separable states and $E_R^\infty$ for its regularization.
+
+\begin{theorem}[Three degrees on one state]\label{t:statearc}
+Fix the data of Theorem~\ref{t:spectrum}. There is a curve of bipartite states $\omega(t)$ on $0\le t\le1$ whose entries are rational functions over $\Q$ with common denominator $(1+t^2)^2$. At each $t=y_e$ the degrees of
+\[
+                       \dto,\qquad K_\to,\qquad \Ec
+\]
+on that state are the three prescribed degrees, in order. On the whole curve
+\[
+     0<\dto<K_\to<D_{\leftrightarrow}<K_{\leftrightarrow}
+                       =E_R^\infty=E_R<\Ec .
+\]
+The common value of the three equal quantities is computable from $t$. We make no assertion on the degree of $D_{\leftrightarrow}$.
+\end{theorem}
+
+In particular a single state with real rational entries exhibits the strict inequalities with all three prescribed rates of degree $\Dzero$. Section~\ref{s:states} proves the separate assertions by short reductions. Part VII deals with the interactions that arise in the joint statement.
+
+The proof of Theorem~\ref{t:states} also gives this degree for the regularized minimum output entropy of one rational channel and for the regularized minimum entanglement in the range of one rational projector. Every normalized finite-block approximation from the respective coding or formation formula stays strictly on its own side of the answer. For the fixed examples constructed for Theorems~\ref{t:main} and~\ref{t:states}, the first blocklength giving error at most $2^{-j}$ eventually exceeds every computable function of $j$ (Section~\ref{s:slow}). Here the assertion concerns these particular regularized formulas.
+
+\subsection{What changes when one fixes the channel}
+
+\anote{The question}
+Wolf, Cubitt and P\'erez-Garc\'ia~\cite[p.~2, n.~2, and Section~3.6]{WCP} distinguished computing a capacity from deciding whether it vanishes. Perales-Eceiza et al.~\cite[Section~5.2.3]{Perales} asked about computability of the classical and quantum capacities of memoryless quantum channels. Theorem~\ref{t:main} exhibits noncomputable values of both, and of the private capacity, on one finite rational channel. All three are positive. The zero-capacity questions are separate.
+
+\anote{Uniform hardness}
+Even the halting indicator is a noncomputable sequence of individually computable numbers. For ordinary quantum capacity, Xiao~\cite[Theorems~1 and~3]{Xiao} gives fixed-error hardness with the matrix and dimensions as input. The companion Lean repository~\cite{XiaoLean} explicitly distinguishes this result from an individual example. Wang~\cite[Theorem~1 and corollaries]{Wang} reports halting-degree hardness at fixed accuracy for all three capacities and regularized minimum output entropy on variable real rational data. See also the Prove2Me entry~\cite{WangLean} for the non-estimability assertion. Wang~\cite[p.~3]{Wang} asks whether one rational channel can have a noncomputable capacity. We claim no priority for uniform hardness and use neither channel hardness theorem as a premise.
+
+\anote{Other channel models}
+An individual noncomputable capacity is already known for a band-limited Gaussian channel with a computable noise spectrum on a continuous frequency interval~\cite[Theorem~4]{BGSP}. Our description uses a finite matrix of exact fractions. For classical finite-state channels see Elkouss and P\'erez-Garc\'ia~\cite{EP} and Boche, Schaefer and Poor~\cite[Theorem~19 and Remark~25]{BSPmem}. Boche and Deppe~\cite[Theorem~22 and Remark~23]{BDep} study the zero-error capacity function on classical memoryless channels presented by computable reals. Majumdar~\cite[Definition~III.1]{Maj} considers exact threshold decisions for feedback capacity with memory.
+
+For memoryless quantum channels, Bhattacharyya, Mehta and Zhao~\cite{BMZ} studied succinct descriptions and a restricted assisted zero-error problem. The manuscripts~\cite{S1,S2} connect complete information orders to strict positivity of quantum and private capacity and one-way distillation rates. Wang~\cite[Theorem~6]{WangP} reports hardness for strict comparison of quantum and private capacity with any fixed nonnegative rational threshold. For the state question, Dong et al.~\cite[Theorem~1 and Eqs.~(4)--(5)]{Dong} give a computable entanglement cost formula for two qubits. Theorem~\ref{t:states} allows larger fixed local dimensions.
+
+\anote{Blocklength}
+Earlier examples delay detection of quantum capacity or improvements in private information to arbitrarily large lengths as the channel varies~\cite{CEMOPS,ES}. Mergen~\cite{Mergen} and Bhalerao et al.~\cite{Bhalerao} study delays even for qubit families. Wang~\cite{WangDelay} gives delayed increases in classical capacity. Iyer et al.~\cite[Theorem~6.1 and Proposition~6.11]{Iyer} distinguish nonattainment in auxiliary dimension with assistance from nonattainment in blocklength for one unassisted channel on a countably infinite direct sum. Here the system is finite and unassisted. Section~\ref{s:slow} treats the first adequate length for one fixed example as the precision increases.
+
+\anote{Methods}
+The construction uses work on subgroup tests and tailored games~\cite{BCLV,BCV}. Xiao~\cite[Proposition~2 and Appendix~B]{Xiao} already gives a Boolean challenge for an individual machine. The extra step in Section~\ref{s:score} is to combine an entire enumeration in a single fixed test. The same interpreter is used in companion work on interference channels and on directional derivatives of channel capacities. We include it here in full.
+
+The use of Weyl masks, Bell labels, displacement orbits and entropy comparisons has precedents in~\cite{WangAdd,WangEC,WangDelay}. In particular, Wang~\cite[Sections~III--VII]{Wang} uses pairings of Bell systems across uses to represent permutations, controls approximate matches and tests fixed points through short relations. That construction recovers the finite-action optimum with an error small relative to a growing scale. Theorem~\ref{t:entropy} gives an exact equality of infima at a fixed scale, with a lower bound on every block and a positive multiple of the input entropy. The projection estimate in Section~\ref{s:transfer} follows~\cite[Proposition~6]{Wang} closely. We include its proof and describe its antecedents there.
+
+\subsection{Why a fixed example is harder}
+There are two separate obstacles. A decision problem supplies a sequence of instances, whereas one fixed value must encode infinitely many answers. We use a single local program on a finite set of points with permutation edges. Its optimal mean is a positive weighted sum of all the individual suprema. The sum is set up so that watching the lower approximations and knowing the total suffices to recover any one term. Part~VI gives the program and its error analysis.
+
+The second obstacle concerns the physical implementation. Entanglement between uses allows permutation edges to be drawn by the input. A more general input could encode much more than a permutation. An error going to zero as a local dimension tends to infinity would still leave an unknown error at the fixed dimension in Theorem~\ref{t:main}. We therefore prove an exact entropy inequality. Its stability term has a constant depending on the finite apparatus, but no dependence on blocklength. In particular the number of exceptional positions enters linearly, without the entropy of choosing their locations. That distinction will matter at arbitrarily small error rates.
+
+\subsection{Inputs to the argument}
+
+We separate the following external results from the lemmas proved in this paper. The references to preprint theorem numbers throughout use the linked versions.
+
+\anote{Operational formulas}
+For ordinary unassisted transmission, we use the regularized coherent information, private information and Holevo information formulas in Section~\ref{s:consequences}. The coding theorems permit arbitrary inputs on a block~\cite{Devetak,Holevo,SW}. For states, the operational inputs are the identification of entanglement cost with regularized formation~\cite{HHT}, the one-way distillation and key formulas~\cite{DW}, and the relative entropy upper bound on two-way key~\cite{HHHO}. We use the conditional entropy continuity bound~\cite{Winter} in the key converse.
+
+\anote{Analytic and additive estimates}
+The proof at fixed dimension uses uniform smoothness of Schatten norms~\cite[Fact~4.1]{HNTW}. In Section~\ref{s:clifford} the polynomial Balog--Szemer\'edi--Gowers estimate~\cite[Theorem~1.2]{RS} extracts a set of Weyl labels with small difference set. The bounded-torsion theorem of Gowers, Green, Manners and Tao~\cite[Theorem~1.1]{GGMT} then supplies a cover by cosets of a subspace. Showing that sufficiently many of these labels commute is a separate step.
+
+\anote{Computational input}
+We use the algorithm of Bowen, Chapman and Vidick~\cite[Theorem~2.31 and Remark~5.8]{BCV}. A machine that halts yields a perfect signed-permutation strategy for the associated finite game. Otherwise the supremum over finite-dimensional synchronous strategies is at most $1/2$. Section~\ref{s:score} gives the passage to one finite Boolean test per machine, with explicit loss in the reduction to three generators, and then to one fixed score. No attainment assumption in the nonhalting case is needed.
+
+The comparison with growing families concerns the order of quantifiers. In the inverse estimate the blocklength may vary while the dimension grows. The conclusion of Part~III permits fixing a sufficiently large finite dimension \emph{before} taking the supremum over blocklengths. The algorithmic obstruction concerns the resulting capacities, even if all these finite choices have already been made.

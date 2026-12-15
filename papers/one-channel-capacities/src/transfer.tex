@@ -1,0 +1,112 @@
+\section{Transferring a dual bound to entropy}\label{s:transfer}
+
+The inverse in Part IV is about ordinary entropy. Here we show that it also controls vectors of small dual norm. A maximizer at a record length is one such vector. This permits the same transfer in the exact entropy proof and later in the approximation argument.
+
+\subsection{Approximating a tensor product of projections}
+
+The polynomial estimate and the ensuing Schmidt-rank count follow Wang~\cite[Proposition~6]{Wang}. For the low-degree projection method see Beigi and Tomamichel~\cite[Lemma~3]{BT}. For the scalar approximation see Wu and Yang~\cite[Lemma~1, Eq.~(17)]{WuYang}. We include the argument for the precise residual used here.
+
+\begin{lemma}\label{t:poly}
+For commuting orthogonal projections $P_1,\ldots,P_n$ and $0\le l<n$, the product $\prod_i P_i$ is approximated in operator norm by a linear combination of products using at most $l$ distinct indices, with error at most
+\begin{equation}\label{e:polyerror}
+                \left(\prod_{i=0}^l\frac{n-i}{n+1+i}\right)^{1/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices to approximate the indicator of zero on the integers $0,\ldots,n$ by a polynomial of degree $l$, then substitute $\sum_i(I-P_i)$. Bound the maximum error by the unnormalized Euclidean norm of the least-squares residual. Let $D(t)$ denote the Gram determinant of $1,x,\ldots,x^l$ evaluated with unit weights at $0,\ldots,t-1$. The squared residual is $D(n)/D(n+1)$. Indeed deleting the row for zero subtracts a rank-one matrix from the full Gram matrix. The determinant ratio is one minus the diagonal entry of the orthogonal projection onto the polynomial columns at that row. Translation by one has triangular change-of-basis matrix of determinant one.
+
+The matrix entries are polynomials in $t$, the entry in position $i,j$ of degree at most $i+j+1$ for indices starting at zero. Hence $D$ has degree at most $(l+1)^2$. At each integer $t$ with $|t|\le l$ it vanishes to order at least $l+1-|t|$ by the rank bound at that point. For negative $t$ the polynomial sums are the negatives of the sums from $t$ through $-1$, by the finite-difference identity. The multiplicity follows by constant row operations making that many rows vanish. These roots exhaust the degree and $D(l+1)>0$. Factoring and taking the ratio gives~\eqref{e:polyerror}.
+\end{proof}
+
+For $l=\lfloor u n\rfloor$ and fixed $0<u<1/2$, the error is at most $e^{-u^2n/2+o_n(n)}$ by taking logarithms. Suppose $P_i$ acts on the two parties' local spaces at position $i$, with both log dimensions at most $d_0$. Expand the approximating operator in a basis on the first party containing the identity at each position. The number of required tensor strings is at most
+\[
+           \sum_{j=0}^l\binom nj e^{2d_0 j}
+                       \le \exp\big(n[\bin(u)+2d_0u]\big).
+\]
+For each string collect all coefficients on the other side in one operator. Thus applying the approximation multiplies Schmidt rank by at most this number.
+
+\subsection{One range projection for all masks}
+
+Let $V$ now denote the isometry with copied mask labels, with the copies respectively at the output and the environment. Its application across any chosen pairing is the product of the one-pair isometries, which can differ in species. Up to reordering of factors its matrix on an input $v$ is
+\[
+                    B^{-n/2}\bigoplus_s Y_s(v).
+\]
+Here $B$ is the one-pair mask count from Section~\ref{s:annulus}. Consequently
+\begin{equation}\label{e:globalF}
+               F(v)=(BR)^{n\theta/p}\|Vv\|_{S_p}.
+\end{equation}
+In this equation the last norm is the ordinary Schatten norm of the coefficient matrix. Equal flag probabilities and the common rank eliminate any dependence on a typical set of masks.
+
+\begin{lemma}\label{t:dualent}
+For each sufficiently large $k$ and all sufficiently large $n$ depending on $k$, any unit vector $v$ with $\log F^*(v)\le n\theta/k^2$ satisfies
+\[
+                       \E_s S(\rho_s(v))
+                               \le n\log R+O(n/k).
+\]
+The implicit constant is absolute.
+\end{lemma}
+\begin{proof}
+Put $S_0=BR$. By dual extension on the range of the map in~\eqref{e:globalF}, there is a vector $Z$, regarded as a coefficient matrix, such that
+\[
+         V^\dagger Z=v,\qquad
+         \|Z\|_{S_{p'}}\le S_0^{n\theta/p} e^{n\theta/k^2}.
+\]
+Indeed the functional $Vw\mapsto\langle v,w\rangle$ has at most the displayed norm for the ordinary Schatten $p$ norm on that range. Since $p'<2$, the same upper bound holds for the Hilbert norm of $Z$.
+
+Discard singular values of $Z$ below $S_0^{-n/2}e^{-n/k}$, obtaining $Z_0$. From $1/p'-1/2=\theta/p$,
+\begin{align*}
+        \|Z-Z_0\|_2^2
+             &\le \exp\big(-(2-p')n/k+p'n\theta/k^2\big),\\
+        \rank Z_0
+             &\le S_0^n\exp\big(p'n/k+p'n\theta/k^2\big).
+\end{align*}
+The first estimate tends to zero exponentially in $n$ for each sufficiently large $k$. In particular no coefficient exponential in $n\log R$ remains in that error.
+
+The projection $VV^\dagger$ is a product of commuting local range projections. Apply Lemma~\ref{t:poly} with $u=k^{-8}$ to $Z_0$. The polynomial error times $\|Z_0\|_2$ tends to zero exponentially for fixed large $k$, since $\theta d_0+\theta/k^2=o(u^2)$ as $k\to\infty$. The exact projection of $Z$ is $Vv$. Hence $Vv$ is approximated to vanishing norm error by a vector of log Schmidt rank at most
+\[
+          n\big(\log S_0+p'/k+p'\theta/k^2+\bin(u)+2d_0u\big).
+\]
+For detail on the entropy step, project the first party onto the support of this approximating vector on that side. The missed probability tends to zero. Pinching by the projection and its complement gives an upper bound of the displayed log rank plus $\log 2$ and the missed probability times $nd_0$. For sufficiently large $n$ the latter errors are at most $n/k$. The entropy of the first party is $n\log B+\E_s S(\rho_s(v))$, proving the lemma.
+\end{proof}
+
+\subsection{Exact normalized norm on all powers}
+
+\begin{proposition}\label{t:exactF}
+For all sufficiently large $k$ in the calibration family and every length and allocation,
+\[
+                                  F(x)\le\|x\| .
+\]
+Consequently~\eqref{e:exactcal} holds.
+\end{proposition}
+\begin{proof}
+Suppose the conclusion fails for a sequence of $k$ tending to infinity. At each such $k$ there exist arbitrarily large records with $nG_n$ arbitrarily large. Indeed, starting with one positive record, either larger record values occur indefinitely or the final value is achieved on all tensor powers of a maximizing vector. Choose records with $nG_n\to\infty$ and $n$ sufficiently large to apply Lemma~\ref{t:dualent} at each $k$.
+
+Write $\xi$ for a corresponding unit maximizer and $G=G_n$. Differentiating the $p$th power of its norm on the sphere gives
+\begin{equation}\label{e:norming}
+     T=\E_s V_s^\dagger\left((R^n\rho_s(\xi))^\theta\otimes I\right)V_s,
+              \qquad T\xi=F(\xi)^p\xi .
+\end{equation}
+In fact the real differential in direction $x$ is $p\Re\langle x,T\xi\rangle$. By Schatten H\"older followed by scalar H\"older,
+\begin{equation}\label{e:tholder}
+      |\langle x,Ty\rangle|\le F(\xi)^{p-2}F(x)F(y).
+\end{equation}
+Taking $y=\xi$ gives $F^*(\xi)\le1/F(\xi)\le1$. The dual transfer lemma and Theorem~\ref{t:inverse} therefore give some partial Bell product on all but $o(n)$ pairs with overlap at least $e^{-o(kn)}$. In particular $\mathcal M(\xi)\ge e^{-o(kn)}$. For a maximizing $P=P_\Phi(J,r)$ in~\eqref{e:weighted} it follows that $j+r=o(n)$. Put $L=\|P\xi\|$ and $v=P\xi/L$.
+
+For $x=v$ in~\eqref{e:tholder} we can restrict the matrix of $y$ on $E$ to the sector of at most $r$ detections outside $J$. This projector fixes the environment support of the matrix for $v$ and commutes with the multiplier acting on $Y$. The last factor $F(y)$ may accordingly be replaced by the restricted matrix norm. Write $t_0=\lfloor c\theta r/2\rfloor$ with $c$ from Lemma~\ref{t:annulus}. Split $y=\xi$ into the component of radius at most $r+t_0$ and the layers of exact radius $r+t$, $t>t_0$. Radii may be capped at $n-j$. The first component has norm at most $Le^{\omega t_0}$ by~\eqref{e:weighted}, hence its restricted matrix norm is at most $e^{Gn}Le^{\omega t_0}$.
+
+On a further layer there must be at least $t$ misses on $E$. Its Hilbert norm is at most $Le^{\omega t}$, and by~\eqref{e:miss2} its restricted matrix norm is at most
+\begin{align*}
+ &(p-1)^{(r+t)/2}\binom{r+t}t^{1/2}
+        e^{-kt/4+G(j+r+t)}Le^{\omega t}
+              \le e^{-kt/8}e^{Gn}L .
+\end{align*}
+Indeed $r/t\le 2/(c\theta)$, so the first two factors have combined logarithm $O(t(1+\log(1/\theta)))=o(kt)$. Apply~\eqref{e:tholder} by linearity to these layers in $\langle v,T\xi\rangle=F(\xi)^pL$, and use~\eqref{e:ann} and $F(\xi)=e^{Gn}$. Cancelling gives
+\[
+      1\le e^{-G(n-j-r)}e^{-c\theta\omega r}
+                    \left[e^{\omega t_0}+\sum_{t\ge1}e^{-kt/8}\right].
+\]
+The last two factors together are bounded and the first tends to zero. This contradiction proves the norm bound at all lengths for sufficiently large $k$.
+
+Finally sample the flags and then an eigenvalue $\lambda$ of $\rho_s(x)$ with spectral probabilities, for any unit input. We have
+$\E (R^n\lambda)^\theta=F(x)^p\le1$. Take logarithms and use Jensen to obtain~\eqref{e:exactcal}.
+\end{proof}

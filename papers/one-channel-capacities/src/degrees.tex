@@ -1,0 +1,150 @@
+\section{Prescribing three degrees on a line}\label{s:degrees}
+
+We give the additional construction for Theorem~\ref{t:spectrum}. It is independent of the use of Theorem~\ref{t:score} for Theorems~\ref{t:main} and~\ref{t:states}. The main issue is to make an interpreter with fixed local rules respond to a real parameter $y$ that appears only \emph{affinely} in its local rewards.
+
+\subsection{Making the test values two-valued}
+
+Fix one uniformly c.e.\ sequence $A_e$ from the statement. For each $e,i\ge1$ take the \emph{unscaled} finite Boolean test of Section~\ref{s:score} for the machine that halts just when $i\in A_e$. Write $k=k_{ei}$ for its number of names, including $J$, and $v$ for its value. Thus $v=1$ for membership and $v\le1/2$ otherwise.
+
+Give every point a colour bit marking an active subset. Score $3/4$ at inactive points. At an active point use the Boolean test, rejecting if any queried walk leaves the active set even at an intermediate step. The new value is $\max(v,3/4)$. Indeed, on a nonempty active set the restricted generator edges are partial bijections. Complete each to a permutation of that set. Every accepted walk survives, including inverse steps since their forward edges have both endpoints active. Thus the mean on the active part is at most $v$. The all-active and all-inactive choices give the reverse bound on the supremum.
+
+Read the bit by testing a fresh permutation for a fixed point, conjugating to inspect intermediate points. Doubling the action and swapping the copies just at inactive points realizes every marking. Use two more permutations for the cycle construction of Section~\ref{s:score} with denominator four, then reduce the $k+3$ names to three. The resulting Boolean test has value
+\begin{equation}\label{e:twoval}
+     v_{ei}=a_{ei}-b_{ei}+b_{ei}\ind_{\{i\in A_e\}}
+\end{equation}
+with $a_{ei}=1/(k+3)$ and $b_{ei}=1/[4(k+3)]$, uniformly computable positive rationals satisfying $b_{ei}\le a_{ei}\le1$.
+
+\subsection{Localized dependence on the parameter}
+
+Let $y_e$ be the distinct computable reals of the theorem, given uniformly. For every $e,i$ choose dyadic rationals $p_{ei}\in[0,1]$ and $0<r_{ei}<1/4$ with
+\begin{equation}\label{e:tent}
+ |y_e-p_{ei}|<r_{ei}/2,\qquad
+ |y_j-p_{ei}|>r_{ei}\quad(1\le j\le e+i,\ j\ne e).
+\end{equation}
+The finitely many required separations are positive. Search in parallel for strict inequalities certified by rational intervals. Let $s_0=1/4$. At the output tick of test $(e,i)$ we want to offer two rewards to every point and a third to every accepting point,
+\begin{equation}\label{e:offers}
+        s_0(y-p_{ei}),\qquad s_0(p_{ei}-y),\qquad s_0 r_{ei}.
+\end{equation}
+One may also decline. The optimal mean for this test alone is
+\[
+       m_{ei}(y)=s_0\left[|y-p_{ei}|+
+                      (r_{ei}-|y-p_{ei}|)_+v_{ei}\right].
+\]
+Indeed each accepting point gains the indicated nonnegative additional amount. The large-scale goal is a weighted sum of these means over all tests, with a strictly positive weight on every test.
+
+\begin{lemma}\label{t:line}
+There are two rational local scores on the same fixed list of queries whose affine mixture at $y$ has value
+\begin{equation}\label{e:series}
+                 V(y)=\frac1B\sum_{e,i}8^{-\tau_{ei}}m_{ei}(y),
+\end{equation}
+for a positive integer $B$ and strictly increasing computable positive times $\tau_{ei}$ in a computable listing of the pairs.
+\end{lemma}
+
+\subsection{Words on the lists}
+
+We prove the lemma by modifying Section~\ref{s:score}. The interpreter now runs one fixed algorithm listing all pairs and computing their tests, output times and the dyadic data. Here the output time is simply the tick at which the current test is finished. The program emits the same kind of commands in disjunctive normal form and resets between tests. Neither the control nor the clocks depend on the answers. There are finitely many counters and states. For instance, simulate an enumerating Turing machine by two stacks with a finite control. A stack is an integer in a fixed base with a sentinel digit. Use unit updates and zero tests with scratch counters for multiplication and addition on a push and quotient and remainder on a pop. Further ticks for these operations have no effect on the argument. Start the ordinary counters at zero.
+
+A binary word $w$ of length $j$ can be stored on the first $j$ beads of a list of length $j+1$, with the final bead reserved as the end marker. The suffix checks of Section~\ref{s:beads}, with equality of the bit fields added, check equality of words, insertion of a specified first bit and deletion of the first bit. They also work between two different named lists or at the same record. Use an independent matching permutation and activity field for each comparison type, and the identity record map for a comparison at one record. The proof charging a false comparison on valid lists to a failed check of the source or its own beads is unchanged. These rules suffice to write and check three work words whose values as binary fractions at a finished test are
+\[
+                  s_0,\qquad s_0p_{ei},\qquad s_0r_{ei}.
+\]
+Use nonempty words, allowing trailing zeros. Each is built from the empty list by unit updates. Thus on a correct history up to tick $t$ all lengths are at most $t$.
+
+Use the same computation records, called histories, with the same time, data and duration rules. Add two kinds of auxiliary records below. All records have private lists for the same fixed total of $h$ counters and word fields, with unused lists allowed to store zero. The number of requests at a duration-zero root is now $B=12(h+1)$. The factor four for positive durations stays the same. Time and data obligations apply only to histories. All required predecessors and successors for the computation, data, signal and positive-duration rules must also be histories. Encode the exclusion of mode three on debts in the alphabet.
+
+A signalled history carries a choice of one of the three modes in~\eqref{e:offers} and three extra nonempty words. Its signal requests obey the previous rules, preserving the mode and the three words along each requested edge. A signalled terminal must be at a finished test, with the three extra words equal to the three work words there. Only the third mode requires acceptance. The extra signal words are independent of the time transition on the ordinary work words.
+
+\subsection{Paying a variable dyadic amount by local checks}
+
+For a word $w$ write $f(w)=.w$ in binary, with $f(\varnothing)=0$. Write $\partial w$ for deletion of the first bit and $b(w)$ for that bit. The identity
+\begin{equation}\label{e:digit}
+                      2f(w)-f(\partial w)=b(w)
+\end{equation}
+allows both positive and negative payments, with bounded loss even on corrupt long words.
+
+At a signalled root, denote its three signal words by $w_1,w_2,w_3$. The nominal reward of the root is the positive entry minus the negative entry in the following table. These nominal numbers are used only in the proof.
+\[
+\begin{array}{ccc}
+ \toprule
+ \text{Mode}&\text{Positive}&\text{Negative}\\
+ \midrule
+ 1& y f(w_1)&f(w_2)\\
+ 2& f(w_2)&y f(w_1)\\
+ 3& f(w_3)&0\\
+ \bottomrule
+\end{array}
+\]
+In each applicable entry the coefficient is either one or $y$, and is determined by mode and column. The auxiliary records have a mode and a nonempty word. All the following requests preserve the mode.
+
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item A \emph{claim} with word $w$ sends two requests using separate permutations. Each target is either a signalled root with positive word $w$, or a claim with word $z$ satisfying $\partial z=w$. A target slot field as in Section~\ref{s:score} ensures disjointness of the two incoming request types. No incoming request is required.
+\item A \emph{debt} is allowed only in modes one and two. Every signalled root of these modes sends one request to a debt with word equal to the root's negative word. Every debt with word $z$ of length greater than one sends a request to a debt with word $\partial z$. Use two common permutations, the source choosing one by a bit, for both kinds of requests. Thus at most two requests arrive at any debt.
+\end{enumerate}
+
+The actual local reward is $b(w)$ times the column coefficient on a claim, its negative with the corresponding coefficient on a debt, and zero elsewhere. Deduct $4096$ at every vertex with a failed local check. All conditions use bounded walks and finite colours. The reward is affine in $y$ with rational endpoint values.
+
+\subsection{Soundness and realization}
+
+Let $E$ count the vertices with any failed check. Mark records as in Section~\ref{s:score} and also account for the new request permutations, using the same single marking step for targets with invalid lists. We may take $B_0=64E$. Indeed each invalid list or false comparison on valid lists still charges to a check on the source or its private beads, and we have added just four possible outgoing request permutations. Call records with all their lists valid \emph{readable}. Ignore unreadable records in the sums below. Their number is at most $E$. A marked but readable record may contribute its nominal number with magnitude at most one. In sums using the table, an empty malformed positive or negative word has value zero. Unrecognized modes can be forbidden by the finite alphabet.
+
+Put $C(w)$ for the positive-column coefficient of a claim times $f(w)$, and $D(w)$ for the negative-column coefficient of a debt times $f(w)$, always at the mode of that record. Let $R_+$ and $R_-$ be the sums of the two columns over readable signalled roots. Since unmarked sources have readable targets, the request capacities give
+\begin{align*}
+ 2\sum_{\rm claims} C(w)
+    &\le R_+ +\sum_{\rm claims} C(\partial w)+2B_0,\\
+ R_-+\sum_{\rm debts} D(\partial w)
+    &\le 2\sum_{\rm debts} D(w)+B_0 .
+\end{align*}
+For a malformed empty word take the value on its tail to be zero as well. In particular it is enough to pay for each marked source once, or twice for a claim. By~\eqref{e:digit}, including unreadable records and any malformed first-bit readings costs at most another $2B_0$. The total before penalties is at most $R_+-R_-+5B_0$.
+
+Replace each nominal root amount by its positive part. The resulting weight in $[0,1]$ is preserved by the two signal requests at every unmarked signalled nonterminal. Use $S_s,T_s$ from Section~\ref{s:score} with counts replaced by sums of these weights on readable records. Again $S_s\le T_s+B_0+S_{s+1}/2$. At a finished tick the ideal total on the complete histories is bounded by $m_{ei}(y)|U_t|$ because at each terminal the chosen weight is bounded by the best permitted reward there. The erroneous simulations and incomplete histories have exactly the same bounds as before. At other ticks unmarked terminal signals with correct histories are impossible. Consequently the proof of~\eqref{e:value} bounds $S_0$ by the total number of vertices times~\eqref{e:series} plus $27B_0$. Since $(27+5)64<4096$, the required upper bound follows.
+
+For the reverse bound use the same finite truncations. Choose the best mode at each finished terminal, taking the third mode only on acceptance, and propagate signals back with the given mode and words, halving the counts separately for each choice. All cardinalities may be multiplied by an arbitrarily divisible common factor. For $L$ signalled roots with the same positive word $w$ of length $j$ in one mode, make $L/2^k$ claims with the suffix starting at digit $k$, for $1\le k\le j$. Use their two requests to cover the preceding level, starting with the roots. Do the same with the negative words and debts, reversing the requests so that exactly two reach each debt. Independent permutation completions and the separate matching fields implement these finite prescriptions. The total reward is precisely the sum of the nominal root rewards, by the binary expansion.
+
+At duration $t$ there are $N_t=N_0/4^t$ histories starting at clock zero. Each contains $t+1$ records with their lists. The new construction adds at most $2N_t$ auxiliary records, each with lists of lengths at most $t+1$. The total space required is at most
+\[
+      (h+1)N_0\sum_{t\ge0}
+               \frac{(t+1)^2+2(t+1)}{4^t}<B N_0.
+\]
+Pad exactly as before. This proves Lemma~\ref{t:line}.
+
+\subsection{Decoding the degrees}
+
+At any computable $y$ the contribution of the first term $s_0|y-p_{ei}|$ in each mean is computable, by the geometric tail bound from the increasing output times. Fix $k$ and set $y=y_k$. By~\eqref{e:tent} the terms with $e\ne k$ and $e+i\ge k$ have no contribution beyond that first term. The finitely many remaining off-diagonal terms are computable numbers individually, since each uses a single bit in~\eqref{e:twoval}. This need not give a uniform method for finding those bits from $k$. They are finite constants for the degree assertion at this point.
+
+Subtract those computable terms and the known defaults $a_{ki}-b_{ki}$ on the diagonal with their weights. What remains is
+\[
+  \sum_{i\in A_k} c_{ki},\qquad
+  c_{ki}=\frac{s_0}{B}\,8^{-\tau_{ki}}
+          (r_{ki}-|y_k-p_{ki}|)\,b_{ki}>0 .
+\]
+All these coefficients are computable. With oracle $A_k$ the geometric tail again gives arbitrarily precise approximations. Conversely enumerate $A_k$ without repetitions and maintain increasing certified lower bounds on its partial sums. Seeing $i$ proves membership. If $i$ is absent from a partial sum and a certified upper bound on the total minus that lower bound is less than $c_{ki}$, then $i$ cannot occur. One of these tests terminates. This proves $\deg V(y_k)=\deg A_k$.
+
+Apply this construction to each of the three sequences. Use the colour elimination of Section~\ref{s:principle}, Remark~\ref{r:line} and Proposition~\ref{t:joint}. Each exponent or entropy offset there is computable at a computable parameter, except for the designated score term. The three rates have the three required degrees. Since the Choi matrix depends affinely on $y$ with rational endpoints, this proves Theorem~\ref{t:spectrum}.
+
+\begin{corollary}\label{t:sparse}
+There is also a line with arbitrary prescribed c.e.\ degrees as above at $y_e=2^{-e}$, and all three rates computable at every other computable parameter.
+\end{corollary}
+\begin{proof}
+Use $p_{ei}=2^{-e}$ and $r_{ei}=2^{-e-i-3}$. The intervals in~\eqref{e:tent} for different $e$ are disjoint. At a point other than the centers only finitely many of the additional contributions can be nonzero. As in the preceding argument they use only finitely many bits.
+\end{proof}
+
+
+\subsection{The index problem}
+
+For completeness, recognizing when a capacity is itself computable has an exact level in the arithmetical hierarchy. Call a set $\Sigma^0_3$ if it has a description
+\[
+             x\in S\quad\Longleftrightarrow\quad
+                    \exists a\ \forall b\ \exists c\ T(x,a,b,c)
+\]
+with a decidable predicate on nonnegative integers. Completeness here means under computable many-one reductions.
+
+\begin{corollary}\label{t:index}
+For each of $Q,\prv,C$, deciding whether its value on a real rational Choi matrix is a computable number is $\Sigma^0_3$-complete. The same holds for simultaneous computability of all three. Hardness already holds for a sequence with parameters $2^{-e}$ on one fixed segment with positive strictly ordered rates.
+\end{corollary}
+\begin{proof}
+Each strict rational lower cut is uniformly c.e.\ by the finite-block formulas. Its real is computable exactly when this cut is recursive, as explained before Theorem~\ref{t:spectrum}. Equivalently there exists a c.e.\ set disjoint from this cut whose union with it covers every rational. Disjointness is a universal test of all finite stages, and coverage requires for each rational the existence of a finite witnessing stage. This gives the stated upper bound, also for the conjunction.
+
+We include the standard marker argument for the converse. Given $S$ as above, put $l(a,t)$ equal to the largest $l\le t$ for which every $b<l$ has a witness $c\le t$, at the fixed input $x$. The sequence increases weakly and is unbounded just when $a$ witnesses the first quantifier. Build a c.e.\ set in columns $j\ge0$, putting a marker in each column when it is started, by stage $j$. Whenever $l(a,t)$ increases for some $a\le j$, enumerate the old marker and choose a fresh one in column $j$. At stage $t$, in columns $j\le t$, enumerate the first $t$ positions other than their current markers. A fresh marker is always chosen beyond the current stage and all previously used positions in its column. For each current marker, simulate the $j$th partial computable function on the code of that position, for increasingly many steps. If it returns zero, enumerate the marker as well, keeping its designation until the next change.
+
+If some $a$ succeeds, all columns $j\ge a$ change infinitely often and are eventually filled pointwise. Only finitely many positions in total can be missing. Otherwise every column has a last marker. No total computable characteristic function can describe the set, since at the last marker of its own column it would disagree with membership. This constructs uniformly c.e.\ sets recursive exactly on $S$. Apply Corollary~\ref{t:sparse} to an enumeration of all c.e.\ sets, using the same set in all three places and computing an index for this construction from $x$. The two fixed rational endpoints can be constants of the reduction.
+\end{proof}

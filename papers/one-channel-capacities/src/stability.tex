@@ -1,0 +1,76 @@
+\section{The reference experiment}\label{s:stability}
+
+Part II gives the entropy representation using a precise estimate on a simpler experiment. This estimate occupies Parts III--V. We state it here so the role of each hypothesis can be seen separately.
+
+\subsection{Slots, signs and matchings}
+
+Fix a positive integer $D$, the number of arms. Take an even integer $a$, and put
+\[
+       k=a^4,\qquad q=7^k,\qquad m=2ak .
+\]
+Each slot contains $m$ seven-level particles. Its displacement space is identified, by a linear map over $\Fseven$, with the space
+\[
+                  \mathcal X=\F_q^a\otimes_{\F_q}\F_q^4
+\]
+of $a$ by $4$ matrices. We use the phrases row space and column space for the two \emph{index} spaces $\F_q^a$ and $\F_q^4$, respectively. The displacement space has prime-field dimension $4ak=2m$. The form for arm $i$ is a nondegenerate alternating form $J_i$ on this prime-field space, with $-J_i$ on its partner. It need not be bilinear over $\F_q$.
+
+Allow two species for each arm, indexed by $(i,\epsilon)$, $\epsilon=\pm1$. An $A$ slot of this species has form $\epsilon J_i$ and a $B$ slot has form $-\epsilon J_i$. In each species take equally many $A$ and $B$ slots, with total $N$ on each side. A \emph{matching} bijects $A$ to $B$ respecting species. A sign on each edge chooses the graph $z\mapsto\pm z$ in the two label spaces. A character on each such graph specifies a displacement, giving a product $\Phi$ of Bell vectors. We call this a reference vector. For a fixed signed matching, the choices of all characters form an orthonormal basis.
+
+Write $P_\Phi(J,r)$ for the projection onto the span of the words in this basis differing from $\Phi$ on at most $r$ pairs outside $J$, with no condition on the pairs in $J$. Pairs are indexed by their $A$ slots. We call this subspace a cylinder. When $J$ is empty, abbreviate the projection to $P_\Phi(r)$. Real-valued radius bounds use integer parts. A cylinder with free set $J$ lies in the cylinder of radius $|J|+r$ with no free set.
+
+\subsection{Masks and the benchmark}
+
+Fix a two-dimensional subspace $Z$ of $\F_q^a$. All slots are sampled independently, including the two endpoints of each possible match. Use the following retained spaces in~\eqref{e:mask}.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+ Slot & Retained labels & Law\\
+\midrule
+ $A$ & $U\otimes\F_q^4$ & Uniform $U$ of dimension $a/2$ with $U\cap Z=0$\\
+ $B$ & $\F_q^a\otimes V$ & Uniform plane $V$ of dimension two\\
+\bottomrule
+\end{tabular}
+\end{center}
+Call this law \emph{calibration}. It also works without the conditioning on $Z$. At every realization, the retained part of a signed Bell graph on a pair is isomorphic to $U\otimes V$. Its prime-field dimension is $ak=m/2$. Equation~\eqref{e:ideal} therefore gives a common flat output rank
+\begin{equation}\label{e:bench}
+                R^N,\qquad R=7^{3m/2}.
+\end{equation}
+The deficit from the logarithm of full dimension is $N(m/2)\log 7$.
+
+For later use the two measurements at the end of Section~\ref{s:weyl} detect a change of character on any pair with high probability, separately on the output and on the environment. Here is the precise estimate.
+
+\begin{lemma}\label{t:detect}
+For every different character, the probability of missing the change on the output is at most $e^{-k}$, and so is the probability on the environment, for all sufficiently large $a$. The tests are diagonal on the images of the Bell basis. On disjoint pairs the mask choices are independent.
+\end{lemma}
+\begin{proof}
+A nonzero prime-field functional on $\mathcal X$ is the field trace of a unique $\F_q$-linear functional. It vanishes on an extension-linear space exactly when the latter functional does, by nondegeneracy of the trace pairing. On the output the test fails just when this functional vanishes on $U\otimes V$. For a fixed nonzero matrix representing the functional, its restriction on the second argument to a uniform plane is zero with probability $O(q^{-2})$ by counting subspaces of a hyperplane. Otherwise a nonzero functional must vanish on the uniform $U$, with probability $O(q^{-a/2})$ before conditioning. The probability that $U$ meets $Z$ nontrivially is $O(q^{2-a/2})$ by a union bound over vectors, so conditioning preserves the asserted estimate.
+
+For the environment one intersects the Bell graph with the annihilators. In ordinary dual coordinates, using the common invertible form to identify labels with functionals, the intersection is the product of the annihilators of $U,V$. Their unconditioned distributions are again uniform of the same dimensions. Apply the same count and divide by the probability of the conditioning event. The measurement and independence assertions follow from the isometry and the product law.
+\end{proof}
+
+\subsection{The approximation to be proved}
+
+Write $V_s$ for the tensor product of the conditional isometries, $Y$ for the output and $E$ for its environment. Write $\rho_s(v)$ for the marginal on $Y$ of $V_s v$.
+
+\begin{theorem}[Calibration and lists]\label{t:packing}
+For every fixed $D$ and all sufficiently large even $a$, the forms $J_i$ can be chosen so the following holds for arbitrary slot counts, including empty species.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For every unit vector $\psi$,
+\begin{equation}\label{e:exactcal}
+                         \E_s S(\rho_s(\psi))\ge N\log R .
+\end{equation}
+\item There is a finite constant $L$, independent of the counts, with the following property. For every $b\ge1$ and any family of orthogonal projections $R_s$ on $Y$ of ranks at most $R^N e^b$, put
+\[
+                 T=\E_s V_s^\dagger(R_s\otimes I)V_s .
+\]
+For every unit $v$, $Tv$ differs in norm by at most $2e^{-b}$ from a sum of at most $e^{Lb}$ vectors of norms at most one, each lying in the range of some $P_\Phi(Lb)$. The reference vectors may differ between summands.
+\end{enumerate}
+\end{theorem}
+
+Only the following consequence of (ii) is needed in Part II. Fix a pure input on $n$ positions, each with one pair per arm, of common species sign within a position. Thus $N=Dn$. Write $b_0$ for its entropy in~\eqref{e:exactcal} minus $N\log R$. Repeat this entire block independently many times. Throughout the next sections we retain $n,N,b_0,\psi$ for the \emph{new} length, pair count, total excess and input after repetition. For any fixed $\delta>0$, let $b=b_0+\delta n$. Then
+\begin{equation}\label{e:list}
+       \left\|\psi-\sum_{i=1}^{K} u_i\right\|=o(1),\qquad
+       K\le e^{Lb},\qquad
+       u_i=P_{\Phi_i}(Lb)u_i,\quad \|u_i\|\le1 .
+\end{equation}
+Indeed condition on the flags, then sample an eigenvalue according to its spectral weight. The negative logarithm has mean equal to the conditional entropy averaged over those flags. Over independent blocks these quantities add independently. By the law of large numbers the projections onto eigenvalues at least $R^{-N}e^{-b}$ carry mean mass $1-o(1)$. They have the required ranks, and $0\le T\le I$ implies $\|(I-T)\psi\|^2\le1-\langle\psi,T\psi\rangle=o(1)$. This proves~\eqref{e:list}. Matchings in the list may run between different repetitions of the original block. No bounds on their number of crossings will be needed.

@@ -1,0 +1,55 @@
+\section{Small rank and partially specified matchings}\label{s:dual}
+
+We have obtained the exact entropy bound of Theorem~\ref{t:packing}(i). For (ii) a dimension is now fixed. The goal is a list whose log size, and whose allowed number of changes, are both at most a constant times $b$, however small $b/n$ may be.
+
+\subsection{A consequence at a fixed dimension}
+
+On any $j$ pairs write $F_j$ for the corresponding norm, with the allocation implicit. A \emph{partial assignment} specifies disjoint admissible pairs and on each such pair its sign and character. Its projection $P_H$ is the product of the corresponding rank-one projectors with identity on the leftover systems. The latter have equal numbers of $A,B$ per species, and can be matched arbitrarily within each species.
+
+\begin{corollary}\label{t:coarsedual}
+Fix $\eta=10^{-5}$. For all sufficiently large $k$ and all sufficiently large $j$ depending on $k$, any unit vector $w$ on $j$ pairs satisfying
+\[
+                           F_j^*(w)\le e^{j\theta/k^2}
+\]
+has a partial assignment $H$ specifying at least $(1-\eta)j$ pairs with $\|P_H w\|\ge e^{-\eta k j}$.
+\end{corollary}
+\begin{proof}
+If this were false one could take $k\to\infty$ and at each $k$ choose a violating $j$ large enough for Lemma~\ref{t:dualent}. The resulting entropy bound $j\log R+O(j/k)$ contradicts Theorem~\ref{t:inverse} on that sequence.
+\end{proof}
+
+The corollary controls one projection. Passing directly from this projection to a decomposition by individual words would introduce a count of all placements of the exceptional symbols. We work with the norm $\calM$ in~\eqref{e:weighted} to avoid this loss.
+
+\subsection{Filtering on the two sides}
+
+Allow a positive contraction $A_s$ on $Y$ for each mask string, of rank at most $R^n e^b$, $b\ge1$. Define
+\begin{equation}\label{e:filter}
+                  T_A=\E_s V_s^\dagger(A_s\otimes I)V_s .
+\end{equation}
+For a cylinder $P=P_\Phi(J,r)$, $j=|J|$, let $Q_s^Y(P),Q_s^E(P)$ be the projections on the two sides for at most $r$ detected differences outside $J$, using Lemma~\ref{t:detect}. Each fixes the corresponding side of $V_s P$. We let projections act by identity on unmentioned factors. For the absolute $c$ in Lemma~\ref{t:annulus}, both sides $D=Y,E$ satisfy
+\begin{equation}\label{e:sectorM}
+ \left(\E_s\|Q_s^D(P)V_s y\|^2\right)^{1/2}\le
+      2e^{\omega(r+\beta j)+c\theta\omega r/2}\calM(y).
+\end{equation}
+Indeed keep the first $r+t_0$ layers together, $t_0=\lfloor c\theta r/2\rfloor$, capping as necessary. Their Hilbert norm is at most $e^{\omega(r+\beta j+t_0)}\calM(y)$. At an exact radius $r+t$, $t>t_0$, the probability of survival on any word is at most $\binom{r+t}{t}e^{-kt}$ by independence. This bound extends to the entire layer by diagonality. After taking a square root the extra cost $e^{\omega t}$ from~\eqref{e:weighted} leaves at most $e^{-kt/4}$ relative to $e^{\omega(r+\beta j)}\calM(y)$, using $r/t\le2/(c\theta)$. Sum the norm bounds over the layers.
+
+For any $v$ in the cylinder,
+\begin{equation}\label{e:filterCS}
+ |\langle v,T_A y\rangle|
+       \le \langle v,T_Av\rangle^{1/2}
+              \left(\E_s\|Q_s^E(P)V_s y\|^2\right)^{1/2},
+            \qquad
+ \langle v,T_Av\rangle^{1/2}\le e^{b\theta/p}F(v).
+\end{equation}
+For the first inequality use $A_s^{1/2}$ on each factor in Cauchy--Schwarz. The $E$ projection commutes with it and fixes $V_s v$. For the second, apply H\"older to $\Tr A_s\rho_s(v)$ with exponents $(1+\theta)/\theta$ and $1+\theta$. This gives
+\[
+ \Tr A_s\rho_s(v)
+     \le \big(e^{b\theta}R^{n\theta}\Tr \rho_s(v)^{1+\theta}\big)^{1/(1+\theta)}.
+\]
+Use concavity on averaging.
+
+Now put $x=T_A y\ne0$ and take a maximizing cylinder $P$ in $\calM(x)$. Use $v=Px/\|Px\|$ in~\eqref{e:filterCS}. By Proposition~\ref{t:exactF} we can take $G=0$ in Lemma~\ref{t:annulus}. We obtain
+\begin{equation}\label{e:firstr}
+             \calM(x)\le 2e^{b\theta/p-c\theta\omega r/2}\calM(y).
+\end{equation}
+We will need a loss also for the number $j$ of free pairs. The difficulty is that among the other $n-j$ pairs, even $r=o(j)$ changes may be placed in far more than exponentially many ways in $j$. The next argument transfers their coefficients to a low-degree polynomial of independent signs, without counting placements.
+

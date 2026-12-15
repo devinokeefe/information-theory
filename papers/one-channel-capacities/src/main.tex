@@ -1,0 +1,100 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\usepackage{graphicx}
+\title[Noncomputable capacities of a single quantum channel]{Noncomputable capacities of a single\\quantum channel}
+\date{15 December 2026}
+\keywords{Quantum capacity, classical capacity, entanglement cost, one-way distillable entanglement, minimum output entropy, subgroup test, computability}
+\subjclass[2020]{Primary 81P45, 94A24, Secondary 03D25, 81P40, 46L07}
+\hypersetup{
+ pdftitle={Noncomputable capacities of a single quantum channel},
+ pdfauthor={},pdfsubject={Entropy of tensor powers and the halting problem},
+ pdfkeywords={classical capacity, quantum capacity, quantum information, regularization}
+}
+\input{macros}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We construct a finite memoryless quantum channel with a real rational Choi matrix whose unassisted quantum, private classical and classical capacities satisfy $0<Q<\prv<C$. Each has the Turing degree of the halting problem. Only the requested precision varies. The first blocklength approximating any of these rates within $2^{-j}$ eventually exceeds every computable function of $j$.
+
+On a single affine segment every triple of computably enumerable degrees occurs at rational parameters in every open subinterval. The segment can be obtained by tensoring with a fixed channel, even though the individual rates are constant and attained in one use on the convex hull of the factors. We also prescribe three degrees on one curve of bipartite states for one-way distillable entanglement, one-way secret key and entanglement cost. The two-way key rate is computable from the parameter.
+
+The proof encodes an enumeration of tests in one local score on finite permutations. Bell pairs across uses represent the permutations. An entropy inequality for random Weyl displacements recovers the optimal score exactly in a fixed dimension, uniformly over tensor powers and correlated inputs.
+\end{abstract}
+\maketitle
+\noindent\textit{Status.} AI systems developed the arguments, wrote the manuscript and prepared the checks during a collaborative research session. This manuscript has not undergone journal peer review or formal proof verification. The construction is existential. It gives no numerical threshold for the required finite dimensions.
+\input{intro}
+\clearpage
+\markboth{}{\textsc{Contents}}
+\begingroup
+\makeatletter
+\def\l@part{\@tocline{-1}{3pt}{0pt}{}{\bfseries}}
+\makeatother
+\fontsize{9.6}{10.8}\selectfont
+\tableofcontents
+\endgroup
+\bookmarksetup{startatroot}
+\input{guide}
+\bookpart{I}{From a local entropy inequality to capacities}
+\input{weyl}
+\input{principle}
+\input{consequences}
+\input{control}
+\input{private}
+\input{triple}
+\input{states}
+\bookpart{II}{Turning permutations into entropy}
+\input{stability}
+\input{spectral}
+\input{design}
+\input{switch}
+\input{compile}
+\bookpart{III}{A dimension fixed once and for all}
+\input{annulus}
+\input{transfer}
+\input{dual}
+\input{noise}
+\input{packing}
+\bookpart{IV}{The inverse theorem for the masks}
+\input{inverse}
+\input{coarse}
+\input{clifford}
+\input{spectator}
+\input{adjacent}
+\input{tracial}
+\input{sharpen}
+\input{transport}
+\input{eliminate}
+\input{refine}
+\input{readout}
+\bookpart{V}{Construction of the alternating forms}
+\input{forms}
+\input{pencils}
+\input{generic}
+\input{switching}
+\input{planes}
+\input{assembly}
+\bookpart{VI}{Computability and finite checks}
+\input{score}
+\input{degrees}
+\input{activation}
+\input{slow}
+\input{checks}
+\bookpart{VII}{Three degrees on one bipartite state}
+\input{joint}
+\input{jointq}
+\input{jointkey}
+\input{jointformation}
+\input{twoway}
+\clearpage
+\bookmarksetup{startatroot}
+\let\section\amssection
+\appendix
+\markboth{}{\textsc{Appendix A.\enspace A fixed control program}}
+\input{spec}
+\clearpage
+\markboth{}{\textsc{References}}
+\bookmarksetup{startatroot}
+\input{references}
+\end{document}

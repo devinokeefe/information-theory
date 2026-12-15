@@ -1,0 +1,146 @@
+\section{From approximate matching to an exact bound}\label{s:annulus}
+
+We now prove Theorem~\ref{t:packing} assuming the inverse theorem in Part IV. The gap between the two results is substantial. The inverse theorem permits an exponentially small overlap and gives information only as the local dimension grows. Theorem~\ref{t:packing} has no loss at all in its entropy bound. Its approximation estimate must continue to work at a fixed dimension even if the entropy excess is much smaller than the number of pairs.
+
+Throughout Part III, $n$ counts \emph{pairs}, with arbitrary allocation among the species in Section~\ref{s:stability}. Removing any subset of matched pairs leaves an admissible allocation. The masks at the slots are independent. Pairing the slots in any admissible way gives the same law on the underlying product. We assume the following input from Theorem~\ref{t:inverse}.
+
+\begin{quote}
+For $k\to\infty$ along our family, if unit vectors $v$ satisfy
+$\E S(\rho_s(v))\le n\log R+o(kn)$, there is some reference $\Phi$ and a set $J$ with $|J|=o(n)$ such that
+$\|P_\Phi(J,0)v\|\ge e^{-o(kn)}$.
+\end{quote}
+
+The implication is sequential, with $n$ free to depend on $k$. We will use the same implication twice. In the first application it will prevent violations of the entropy inequality, and in the second it will control the set of pairs on which a projection imposes no restriction.
+
+\subsection{Norms close to Hilbert space}
+
+At a mask string $s$, write $Y_s(v)$ for the coefficient matrix of $V_s v$ across $Y,E$, so $\rho_s(v)=Y_s(v)Y_s(v)^\dagger$. The Hilbert norm of vectors is the ordinary Hilbert--Schmidt norm of their matrices. Let $B$ be the number of mask choices on a pair. They are equiprobable, identically on every species. We can bound the logarithms of all local dimensions, including both copies of the mask label, and of $BR$, by
+\[
+                d_0=k^3
+\]
+for all sufficiently large $k$. Indeed even listing bases of the extension subspaces takes $O(k(a^2+1))$ nats, and the other local log dimensions are $O(m)$. Choose
+\[
+     \theta=k^{-40},\quad p=2+2\theta,\quad p'=\frac p{p-1},
+            \qquad \omega=\frac{k}{1000},\quad \beta=\frac14 .
+\]
+Here $p$ denotes a Schatten exponent, and we write $7$ for the field characteristic. On matrix fields of $n$ pairs use the norm
+\[
+  \|M\|_{p,w}=\left(\E_s R^{n\theta}\Tr |M_s|^p\right)^{1/p},
+   \qquad F(v)=\|Y_s(v)\|_{p,w}.
+\]
+We similarly use $\|\cdot\|_{t,w}$ for other exponents $t$ with \emph{the same} trace weights when interpolating. The norm $F$ is one on every reference, by~\eqref{e:bench}. A tensor factor equal to a reference pair can thus be removed without changing $F$. The dual norm $F^*$ uses the input Hilbert space pairing.
+
+For this value of $k$ let
+\begin{equation}\label{e:record}
+      G_n=\max_{1\le l\le n}\ \max_{\substack{\text{allocations on }l\text{ pairs}\\
+                                              \|x\|=1}}
+                                   \frac1l\log F(x)\ge0 .
+\end{equation}
+At a \emph{record} the maximum is attained at length $n$. In this section write $G=G_n$.
+
+\subsection{Splitting according to differences}
+
+Fix any reference, and any subset $J$ of $j$ free pairs. Decompose $v=\sum_D v_D$ orthogonally according to the exact set $D$ of pairs outside $J$ where a Bell word differs from the reference. On $J$ the vector is unrestricted. Two estimates will be useful when $|D|\le r$.
+
+\begin{lemma}\label{t:annorth}
+From each $Y_s(v_D)$ retain the contribution of any subset of the Bell words, allowed to depend on $s$, and let the resulting matrix field be $M_D$. Then
+\begin{equation}\label{e:annorth}
+       \left\|\sum_D M_D\right\|_{p,w}^2
+              \le(p-1)^r \sum_D\|M_D\|_{p,w}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Split at one position into the part $M$ with the reference letter there and the part $N$ with other letters. At a fixed mask $M$ factors into the local reference matrix times a spectator matrix. The reference matrix has flat nonzero singular values and is Hilbert--Schmidt orthogonal to all the local matrices in $N$. Thus the derivative of the $p$th norm power at $M$ along $N$ is zero. Indeed the local factor of the derivative is the reference matrix multiplied by a scalar. This remains true on summing over masks and for any of the word selections in the statement.
+
+For $p\ge2$, the symmetric Schatten inequality~\cite[p.~6, Fact~4.1, Eq.~(4.3)]{HNTW} has coefficient $C_p=p-1$. It gives
+\[
+        \|M+N\|_{p,w}^2\le\|M\|_{p,w}^2+(p-1)\|N\|_{p,w}^2 .
+\]
+For detail, embed the weighted space as a block diagonal matrix by scaling each block by the $p$th root of its weight. The symmetric inequality and the scalar power mean inequality give midpoint concavity of
+$\|M+tN\|_{p,w}^2-(p-1)t^2\|N\|_{p,w}^2$ on the real line. Use its tangent at zero, with the zero matrix case immediate. Iterate through the pairs outside $J$. Along any branch a factor $p-1$ occurs only at members of $D$.
+\end{proof}
+
+\begin{lemma}[Missed differences]\label{t:miss}
+Suppose a pattern $D$ has $t$ specified members at which a change must be missed by the output tests of Lemma~\ref{t:detect}, or at which it must be missed by the environment tests. The restricted matrix field for $v_D$ has norm at most
+\begin{equation}\label{e:miss1}
+                e^{-kt/4+G(j+|D|)}\|v_D\| .
+\end{equation}
+If on a vector supported on $|D|\le r$ at least $t$ misses on the specified side are required, with locations unspecified, the corresponding norm is at most
+\begin{equation}\label{e:miss2}
+       (p-1)^{r/2}\binom rt^{1/2}e^{-kt/4+G(j+r)}\|v\| .
+\end{equation}
+In either estimate one may also impose commuting sector restrictions on that side and a projection on the other, pattern by pattern, as long as all the resulting blocks come from selecting Bell words.
+\end{lemma}
+\begin{proof}
+First strip the pairs outside $J\cup D$. On the $t$ specified pairs the restricted isometry $L$ on the nonreference symbols is a contraction, and $\E L^\dagger L\le e^{-kt}I$ by independence and diagonality. Freeze the masks on the remaining pairs and write their matrices as $A_z$, indexed by the coefficients of the vector in a basis on the $t$ pairs. For the resulting joint matrix $M$, put $\Gamma=\Tr_{Y_{\rm specified}} MM^\dagger$ and $P=\sum_z A_z A_z^\dagger$. Contraction of the two local indices uses the Gram matrix $L^\dagger L$, so
+\[
+                0\le\Gamma\le P,\qquad
+                \E_{\rm specified}\Gamma\le e^{-kt}P .
+\]
+Writing $Q=p/2=1+\theta$, the block pinching inequality used in Lemma~\ref{t:weylshift} gives $MM^\dagger\le e^{d_0t} I\otimes\Gamma$. Apply operator monotonicity of the $\theta$th power and trace against the original matrix to obtain
+\[
+ \Tr(MM^\dagger)^Q\le e^{d_0t\theta}\Tr\Gamma^Q,\qquad
+ \E_{\rm specified}\Tr\Gamma^Q\le e^{-kt}\Tr P^Q .
+\]
+The second estimate uses $\Gamma^\theta\le P^\theta$ before averaging. Include the local weight $R^{t\theta}\le e^{d_0t\theta}$. On the remaining masks use the triangle inequality in weighted Schatten $Q$ for $P$, bounding each squared matrix norm by~\eqref{e:record} applied to its input coefficient. The sum of the squared input norms is $\|v_D\|^2$. This proves~\eqref{e:miss1} since $2d_0\theta=o(k)$.
+
+For the event of at least $t$ misses on a given side, the sector projector is bounded above by the sum of those for its $t$-subsets. On the other reduced density the insertion of an effect on the given side is positive and linear. The triangle inequality in weighted Schatten $Q$ thus gives a factor at most $\binom{|D|}{t}$ on the squared norm. Further projections as stated can only reduce the corresponding matrix norms. Combine the patterns using~\eqref{e:annorth}.
+\end{proof}
+
+\subsection{Interpolation on a maximizing cylinder}
+
+Introduce a norm on the input by
+\begin{equation}\label{e:weighted}
+ \mathcal M(x)=\max_{\Phi,J,r}
+       e^{-\omega(r+\beta j)}\|P_\Phi(J,r)x\|,
+                \qquad j=|J|,\quad 0\le r\le n-j .
+\end{equation}
+Here $r$ is an integer. We have $\mathcal M(x)\ge e^{-\omega\beta n}\|x\|$. Select a maximizing cylinder $P$ for $x\ne0$, let $L=\|Px\|$, and write $v=Px/L$. At the selected matching, the probability distribution $\nu(D)=\|v_D\|^2$ has a useful spreading property. For any set $C$ of at most $r$ pairs outside $J$ and $0\le u\le r$,
+\begin{equation}\label{e:spread}
+       \nu\{D:|D\setminus C|\le u\}
+           \le \exp[-2\omega(r-u-\beta|C|)].
+\end{equation}
+Indeed enlarge $J$ by $C$ and use radius $\lfloor u\rfloor$, capped by the number of remaining pairs, in~\eqref{e:weighted}. The projection there contains the part of $Px$ on the indicated event.
+
+\begin{lemma}[Annulus estimate]\label{t:annulus}
+For an absolute $c>0$ and all sufficiently large $k$, every normalized component $v$ just defined satisfies
+\begin{equation}\label{e:ann}
+                         F(v)\le e^{G(j+r)-c\theta\omega r}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $r=0$ strip the reference factors. For $r>0$ put $\delta=1/100$. At each mask split the matrix into row sectors $A$ recording the detected differences on $Y$ outside $J$ and column sectors $B'$ recording the corresponding detections on $E$. From a pattern $D$ we have $A,B'\subseteq D$. Keep the blocks with both $|D\setminus A|$ and $|D\setminus B'|$ at most $\delta r$. By~\eqref{e:miss2} with $t=\lfloor\delta r\rfloor+1$ the discarded field has norm at most $e^{G(j+r)-c_0kr}$ for some absolute $c_0>0$. For this estimate take first the row failures, then the column failures among the remaining rows.
+
+Let $M$ be the retained field and write $X_{AB'}=\|M_{AB'}\|_{p,w}$, a scalar matrix with nonnegative entries. For each fixed $D$ there is a list of at most
+\[
+                      \left(\sum_{i\le\delta r}\binom ri\right)^2
+                           \le e^{2\bin(\delta)r}
+\]
+possible retained blocks, uniform over all masks. Here $\bin(t)=-t\log t-(1-t)\log(1-t)$. The sum of the $p$th powers of their norms for this pattern is at most $F(v_D)^p$. To see this, split rows and then columns, using
+$\sum_i\Tr C_i^{1+\theta}\le\Tr(\sum_i C_i)^{1+\theta}$ on positive summands by operator monotonicity of the $\theta$th power. Apply~\eqref{e:annorth} inside each block and scalar H\"older over the list for each pattern. The result is
+\begin{equation}\label{e:block2}
+ \sum_{A,B'}X_{AB'}^2\le C_r,\qquad
+ C_r=(p-1)^r e^{2\bin(\delta)r(1-2/p)} e^{2G(j+r)} ,
+\end{equation}
+since $F(v_D)\le e^{G(j+r)}\|v_D\|$. More generally, for any collection of blocks their sum of squares is bounded by $C_r$ times the $\nu$-mass of the patterns able to contribute to that collection.
+
+If rows $A,A'$ share a nonzero column then $|A'\setminus A|\le2\delta r$ by comparison with that column. Thus every $D$ contributing anywhere on such rows $A'$ satisfies $|D\setminus A|\le3\delta r$. Since $|A|\le r$,~\eqref{e:spread} bounds the corresponding mass by $e^{-\omega r}$. The squared lengths of all these rows sum to at most $C_r e^{-\omega r}$. By Cauchy--Schwarz for inner products of rows and~\eqref{e:block2},
+\begin{equation}\label{e:block4}
+                       \Tr(XX^\top)^2\le C_r^2 e^{-\omega r}.
+\end{equation}
+The estimate concerns the total mass of neighboring rows, avoiding any count of subsets of $n$.
+
+Let $\gamma=2-4/p$, so $1/p=(1-\gamma)/2+\gamma/4$. Then
+\[
+ \|M\|_{p,w}\le
+     \left(\sum_{A,B'}X_{AB'}^2\right)^{(1-\gamma)/2}
+                 \big(\Tr(XX^\top)^2\big)^{\gamma/4}.
+\]
+For detail, on each nonzero block write $M_{AB'}=X_{AB'} U |M_0|$ by polar decomposition after normalization. Use the analytic block
+\[
+                     X_{AB'} U |M_0|^{p((1-z)/2+z/4)}
+\]
+on the strip $0\le\Re z\le1$, leaving zero singular values at zero. At either boundary the norm of the block with the corresponding exponent is $X_{AB'}$. On the first boundary the squared field norm is the sum of the block squares. On the second one, expand the fourth moment on cycles of row and column indices. Each trace is bounded by the product of the four norms by H\"older, with the same weights across all blocks. This gives the scalar fourth moment in~\eqref{e:block4}. Apply the three-lines inequality, for example pairing with the analogous field of powers of a unit dual vector for $p'$ at the conjugate exponents. At $\gamma$ we recover $M$.
+
+We have proved $\|M\|_{p,w}\le C_r^{1/2} e^{-\gamma\omega r/4}$. Since $\log(p-1)=O(\theta)$, $1-2/p=O(\theta)$, $\gamma$ is comparable to $\theta$, and $\omega\to\infty$, this proves~\eqref{e:ann} also after adding back the discarded part. In the last step one can decrease the absolute constant $c$. The discarded exponential is smaller than the margin even at $r=1$ since $\theta^{-1}$ is polynomial in $k$.
+\end{proof}

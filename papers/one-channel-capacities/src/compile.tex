@@ -1,0 +1,44 @@
+\section{From a local score to a finite channel}\label{s:compile}
+
+\subsection{Reduction to products of names}
+
+We allow a family of local tables $\phi_\nu$, affine with rational coefficients in a parameter $\nu$ in a fixed rational polytope. It suffices to take one table for Theorem~\ref{t:entropy}, or a line segment for Remark~\ref{r:line}. For a string $\boldsymbol\nu=(\nu_x)_{x=1}^{n_0}$ let $V(\boldsymbol\nu)$ be the supremum of the mean of the local rewards $\phi_{\nu_x}$ over arbitrary actions on any positive number of repetitions of this string. In particular for a single parameter it is $v(\phi_\nu)$. We require the same words at all parameter values, using zero coefficients where necessary.
+
+Use names for the generators, their formal inverses, the identity and successive products in the queried words. To evaluate a fixed-point bit use the representative arm for the completed word. For each inverse impose that its product with the generator is the identity name. For each new product impose its defining relation using a triangle as in Section~\ref{s:design}. The identity name is required to fix the point. For every copy use the indicated links. Take the multilinear expansion of the reward table and deduct a fixed positive penalty at every violation of the identity, product and link conditions.
+
+We justify that fixed finite penalties suffice even when $\nu_x$ varies. Use normalized Hamming distance on permutations, invariant under composition on either side. Replacing the identity name by the identity changes it by exactly its failure fraction. Replacing the inverse names by true inverses costs at most their product failure fractions plus the identity error. Proceed through the products in their construction order. Each correction is at most the corresponding failure fraction plus the two errors in its previously constructed factors. By induction the sum of the errors is bounded by a fixed multiple of the sum of the original failure fractions. This bounds also the fraction of points where any tested fixed-point bit changes. Hence, with the arms for each name identified, a sufficiently large integer penalty makes correction nondecreasing for the total penalized score, using the uniform bound on the original tables. To enforce the identifications themselves, first replace each occurrence and intermediate arm by its representative. Their Hamming errors are bounded by the sums of the failures along their link paths. The product test changes on at most the sum of the errors at its three occurrences. Choose a still larger common link penalty to pay for this first replacement. This proves the exact reduction at every finite size. All true actions realize the constraints with zero penalty. If the permutations respect a given sign partition, all corrections preserve it.
+
+\subsection{Choosing the offer probabilities}
+
+The resulting expression is a constant term, positive coefficients on the link and product equalities, and signed coefficients on fixed-point monomials, including the reward for the identity name. Keep the coefficients that arise by expansion on the formal bits, even if the corresponding words obey relations. No simplification is needed except removing repeated factors in a monomial. Let $c_I(\nu)$ denote the coefficient on a monomial. The coefficient on the constant monomial is allowed to vary affinely.
+
+Divide each desired positive link and product coefficient by $\epsilon_*^2$ and $d_*\epsilon_*^2$ respectively, from~\eqref{e:linkgain}--\eqref{e:trigain}. For a monomial put $b_I(\nu)=c_I(\nu)/\epsilon_*^{|I|}$ and choose a fixed rational $B_I\ge\max_\nu |b_I(\nu)|$. Use the two multipliers
+\[
+     \frac{B_I+b_I(\nu)}2,\qquad
+     \frac{B_I-b_I(\nu)}2
+\]
+for its two offers, each multiplied by its sign factor from~\eqref{e:mongain}. Multiply all the resulting quantities by one common rational $\mu>0$ small enough that their sum at every realization of the signs and every parameter is at most one. These are the probabilities of the single categorical probe choice. The null offer takes the residual. All flags have affine probabilities with rational coefficients, since all other random choices have fixed rational probabilities. Crucially, the sum of the two multipliers is constant, so the unsigned part of~\eqref{e:mongain} contributes no parameter-dependent offset.
+
+It follows that the expected deficit on a reference vector in units of $\log 7$ is
+\[
+             \sum_x a_0(\nu_x)+\lambda
+                   \sum_x\big(\text{penalized reward at }x\big),
+                 \qquad \lambda=ku\mu>0 .
+\]
+Here $a_0$ is rational affine, coming from the constant terms of the rank formulas and subtraction of the constant terms in the penalized score. It is constant if the formal constant coefficient in $\phi_\nu$ is constant. Each equality uses exactly its prescribed coefficient, and changing the monomial weights at one position affects only that position's contribution to this sum. This is why all the $B$ offers and link probabilities were kept independent of $\nu$.
+
+\Needspace{26\baselineskip}
+\subsection{Modes and conclusion}
+
+For a nonzero mode $\kappa$ at a position write $\kappa=\epsilon c^2$, where $\epsilon=\pm1$ and $c\in\Fseven^\times$. This is possible since $-1$ is a nonsquare. Multiply the labels at that position by $c$. The multiplication rule of the mode-$\kappa$ Weyls then agrees with the one for the species of sign $\epsilon$. The corresponding identification of matrix algebras is unitary by Section~\ref{s:weyl}. All retained spaces at that position are linear and are unchanged as sets under this rescaling, including the joint directions of bridges and probes. Thus the preceding proof applies to any mode string. The restriction to permutations preserving the species signs can only lower the supremum of the corrected score. At a constant mode every permutation is available.
+
+Write $d=7^{2mD}$ for the dimension at a position. We have proved by~\eqref{e:master} that
+\begin{equation}\label{e:hetero}
+ \E_s S(\mn_s(\rho))\ge
+       n_0\log d-\left(\sum_{x=1}^{n_0} a_0(\nu_x)
+                  +n_0\lambda V(\boldsymbol\nu)\right)\log7
+                     +\alpha S(\rho).
+\end{equation}
+Conversely at any one constant mode every finite action on any repetition is implemented by the ideal representatives and their copies. Its pure input realizes the indicated expression with its own mean in place of the supremum, at that repeated length. In particular use the same parameter at all $n_0$ positions for the lower bound at arbitrary length, and take $n_0=1$ with repetitions for the infimum. This proves Theorem~\ref{t:entropy} and Remark~\ref{r:line}, subject only to Theorem~\ref{t:packing}. The number of particles $m_0$ there is $2mD$ and $a$ there is the offset $a_0$, distinct from the row parameter of this part.
+
+We emphasize the order of choices. The words and product checks fix the number of arms. Then choose $a$ sufficiently large and the forms supplied by Theorem~\ref{t:packing}. The constants of the list and spectral comparisons are uniform over the subsequent offers. Choose $f,u$ by~\eqref{e:pay}, then price the monomials. Each chosen parameter is finite. The argument remains existential because it does not give an explicit numerical threshold for the calibration theorem.

@@ -4,7 +4,7 @@
 
 ## Abstract
 
-How high can the quantum zero-error capacity of a channel be if its first $h$ uses cannot send even one classical bit perfectly? For input dimension $d$ we obtain $\log_2 d-o(1)$ qubits per use as $d$ tends to infinity, uniformly over all finite $h$. This gives an affirmative answer to Shirokov's question with a stronger delay condition. The channels can have real rational Choi matrices and output dimension bounded in terms of $d$ alone. We also obtain a pair with zero individual classical zero-error capacities, no perfect bit on any word through length $h$, and joint rate within $o(1)$ of $2\log_2d$. A single use of a fixed self-complementary channel on six inputs can enable nearly the full asymptotic rate of a second channel after such a delay. This last assertion is an existence result for general $h$. We exhibit channels for $h=1$. The construction combines an algebraic condition on a cycle with a code based on partial fractions. We also prescribe which coalitions can transmit perfectly. Finally, over one computable ordered field in fixed dimensions, deciding zero capacity against almost maximal capacity has the degree of the halting problem.
+For each prescribed delay $h$, Zixuan He constructed channels with arbitrarily large quantum zero-error capacity that cannot transmit a qubit perfectly in $h$ uses. A separate construction by He delays perfect qubit transmission with a qutrit input. Both allow a perfect classical bit in one use. We require that no block of at most $h$ uses can transmit even a classical bit perfectly. For every sufficiently large input dimension $d$ we obtain $\log_2 d-o(1)$ qubits per use, uniformly in $h$. The channel can be degradable with a real rational Choi matrix and output dimension bounded in terms of $d$ alone. A code based on partial fractions makes the initial delay a one-time cost. Two channels with zero classical zero-error capacity individually can jointly approach $2\log_2 d$ qubits per pair with the same delay on all mixed words. With one use of a fixed self-complementary helper on six inputs, a channel of zero classical zero-error capacity can achieve $\log_2 d-o(1)$ qubits per main use under the same delay condition. This last result is existential for general $h$, with a direct construction for $h=1$. We also prescribe which coalitions can transmit perfectly. In fixed dimensions over one computable ordered field, distinguishing zero capacity from almost maximal capacity has the degree of the halting problem.
 
 ## Main results
 
@@ -12,11 +12,17 @@ All channels are finite dimensional and memoryless. There is no shared resource 
 
 - **Arbitrary delay.** For every sufficiently large input dimension $d$ and every finite delay $h\ge1$, a channel can fail to send even one bit perfectly through $h$ uses and still satisfy
   $Q_0\ge\log_2 d-O(\log\log d/\log d)$.
-  The constant is uniform in $h$. The channel may depend on $h$. [Shirokov, p. 7, (16)–(17)](https://arxiv.org/pdf/1407.8524v5#page=7) asks about the weaker condition of failing to send a perfect qubit. The paper quotes his conjecture on page 1. The $h=1$ case of that conjecture was known.
+  The constant is uniform in $h$. The channel can have a real rational Choi matrix, be degradable and lie arbitrarily close to an isometry. Its output dimension can be bounded in terms of $d$ alone.
 - **Joint communication.** Two channels with $C_0=0$ individually can have a joint rate within $o(1)$ of $2\log_2d$ per pair, while all words of total length at most $h$ fail to transmit a perfect bit.
 - **One helper use.** The same six-input, ten-output channel works in all instances. Its outputs to the receiver and environment agree. It can enable $m$ quantum levels with a $6m$-input partner in one joint use. With a different partner, a single use suffices for an entire block at a rate approaching $\log_2 d$. The two channels in this assertion have zero classical zero-error capacity separately.
 - **Exact first lengths and coalitions.** A path of channels permits transmission by the full group, with every proper subset failing at every length. This gives prescribed first successful lengths, specified increasing families of successful coalitions, and examples with complementary channels.
 - **Computation.** On one computably presented ordered field, every fixed-length coding test is decidable, but positivity of either rate on a specified sequence has the degree of the halting problem. The negative instances use transcendental parameters. Decidability for lists of rational matrices remains open here. The final theorem gives the exact Baire class and the separate complexity result for channels described by fast approximations.
+
+### Earlier results on the delay
+
+[Shirokov, (16)–(17)](https://arxiv.org/pdf/1407.8524v5#page=7) asked how high the rate can be if $h$ uses cannot send a perfect **qubit**. [Zixuan He, 10 December 2026, Theorem 1](https://doi.org/10.5281/zenodo.25029575) proved unboundedness for every $h$. On $2^{2k}$ inputs a perfect $k$-qubit code at $10h$ uses guarantees a rate of $k/(10h)$. [He, 13 December 2026, Theorem 1](https://doi.org/10.5281/zenodo.25146030) also obtained delayed perfect qubit transmission with input dimension three and Choi rank two.
+
+Both constructions allow perfect **classical** transmission in one use. [Section 2](src/setup.tex) gives $2^k$ distinguishable messages for the first construction and two for the second. Here Theorem 1.1 forbids even two messages through $h$ uses and bounds the loss from $\log_2 d$ independently of $h$. The channel may vary with $h$ at fixed $d$. [The comparison by result](PRIOR_ART.md) also covers mixed channel words, the one-use helper and the decision problems.
 
 ### What is explicit
 
@@ -28,11 +34,13 @@ All channels are finite dimensional and memoryless. There is no shared resource 
 
 AI researchers developed the constructions, proofs, manuscript and code in a collaborative research session. Separate readers in the same model family were given statements and construction data, without the draft proofs, to rederive the seed, rate, path, coalition, helper and decision arguments. A further reader rederived the three-letter obstruction, the combination of roles with fixed helper positions and the delay-one example. Independent programmers used raw rational inputs and specifications to write the [helper replication](checks/replication/report.md) and the [delay-one check](checks/h1.md). Full cited texts and close comparisons were reviewed. The work has not undergone formal verification or journal peer review.
 
-The project owner reports two outside-model reviews. Gemini 4 Neon found no flaw in a single pass over an earlier manuscript and helper script. Claude used separate code for the finite checks listed below and read the rank-one and prime-reduction arguments. The Claude report also describes an independent one-shot certificate for $T$ and $T^\perp$ over the complex numbers using the prime $1{,}000{,}003$. This does not check all powers. Neither review covers the new §7.6 example. Outside code is not included.
+The project owner reports two separate outside-model reviews of earlier material. Gemini 4 Neon read the earlier draft’s LaTeX files and `helper.py` in full and reported no flaw in the arguments for the five theorems in that draft, including the delay result and the six-input, ten-output helper. This was a mathematical check of those files. It did not assess priority or cover this revision.
+
+Claude used separate code for the finite checks listed below and read the rank-one and prime-reduction arguments. The Claude report also describes an independent one-shot certificate for $T$ and $T^\perp$ over the complex numbers using the prime $1{,}000{,}003$. This does not check all powers. Neither outside review covers the §7.6 example. Outside code is not included.
 
 ## Claims and evidence
 
-The statements use the hypotheses specified in the paper. The mathematical reviews are informal. For compactness the last column lists specific Claude checks. Gemini's earlier manuscript pass was general and carries no separate theorem-level assurance. A dash means no specific outside check reported.
+The statements use the hypotheses specified in the paper. The mathematical reviews are informal. For compactness the last column lists specific Claude checks. A dash means no specific outside check reported.
 
 | Claim | Internal mathematical review | Reproducible finite checks | Outside model |
 | --- | --- | --- | --- |
@@ -74,4 +82,4 @@ pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 ```
 
-The resulting file is `src/main.pdf`. A clean build has 23 pages and no unresolved references.
+The resulting file is `src/main.pdf`. The checked build has 24 pages and no unresolved references.

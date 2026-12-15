@@ -1,0 +1,124 @@
+\section{The spectral bound from one common measurement}\label{s:tracial}
+
+For a subsystem of Hilbert dimension $7^b$ we say the state has the \emph{spectral bound} at scale $s_0$ if, for every fixed $\epsilon>0$, the total mass of eigenvalues larger than $7^{-b+\epsilon s_0}$ is $o(1)$. Equivalently its density is within trace norm $o(1)$ of a positive operator bounded by $7^{-b+o(s_0)}I$. For the forward implication delete the upper tail at a sufficiently slowly vanishing $\epsilon$. Conversely the upper spectral space has rank at most $7^{b-\epsilon s_0}$, so has mass $o(1)$ on such an approximation and hence also on the original state. This argument works on arbitrary subspaces of that rank. We will use it in place of entropy continuity, whose dimension factor can be too large at the fine scale.
+
+Write $\sigma_E$ for the pattern taking value $0$ on $E\subset[n]$ and $\infty$ elsewhere. A single label stands also for a constant array.
+
+\begin{proposition}\label{t:tracial}
+Suppose we have expansions~\eqref{e:packets} with the conclusions of Lemma~\ref{t:lastedge}, uniformly at scale $s_0$, for all the edges
+\[
+              \infty,\,0,\,1,\,\sigma_E\ \longrightarrow\ c,
+                     \qquad c\ \longrightarrow\ \infty .
+\]
+Then the input on all of $B$ has the spectral bound at that scale. In particular $\psi$ admits subunit approximations $\psi'$ with
+\begin{equation}\label{e:smoothed}
+     \|\psi'-\psi\|=o(1),\qquad
+             \rho_B(\psi')\le 7^{-N+o(s_0)}I .
+\end{equation}
+\end{proposition}
+We give the proof in several steps. We refer to a summand vector in~\eqref{e:packets} as a packet. We first work exclusively on $Z_c$, common to all edges ending at $c$.
+
+\subsection{A spectral band}
+
+Suppose, passing to a subsequence, the upper spectral tail on $Z_c$ above $7^{-d+\epsilon s_0}$ has mass bounded below by a positive constant. Bin this tail according to the exponent in intervals of width $\sqrt k\,n=o(K)$. There are at most $O(m)$ bins. Project $\psi$ onto these bins using the corresponding Schmidt projections on the \emph{other} side of this split. For each expansion the sum of the squared norms of its projected errors is $o(1)$ by orthogonality. Take the sum of these estimates for the three constant neighbours and the average for uniform $E$ in the fourth. The total mass of bins of probability below $m^{-2}$ tends to zero. By averaging there is a remaining bin on which this combined squared error divided by the bin probability tends to zero. Use its normalized vector $\psi_0$. We have all three constant expansions and a $1-o(1)$ fraction of the mixed expansions with uniformly vanishing relative errors, by Markov's inequality. Their coefficient sums are still $7^{o(s_0)}$ since normalization costs at most $m$.
+
+For a number $r_0\ge\epsilon s_0$, the squared Schmidt coefficients on the selected band before normalization lie in $7^{-d+r_0\pm o(s_0)}$. The normalized band has reduced operator norm at most $7^{-d+r_0+o(s_0)}$ and rank at most $7^{d-r_0+o(s_0)}$. In every retained expansion we may restrict to packets with
+\begin{equation}\label{e:band}
+                                  r=r_0+o(s_0)
+\end{equation}
+by operations on the other side alone. More precisely each surviving term comes from its \emph{original} normalized packet by applying a contraction on that side, with scalars kept separate. Indeed if $r<r_0-w$ the squared norm after band projection is at most $7^{-w+o(s_0)}$ by the original Schmidt maximum $7^{r-d}$ times the band rank. Choose $w=o(s_0)$ dominating the errors in the exponents and the log counts and coefficients, so this entire sum is negligible. For $r>r_0+w$ the span of the other-side supports after band projection has dimension at most $7^{d-r_0-w+o(s_0)}$, using~\eqref{e:leakB}. Project it away on that side in the whole expansion. This changes $\psi_0$ by $o(1)$ by its operator-norm estimate. The projection may be different for different expansions. This proves~\eqref{e:band} with the required one-sided operations.
+
+\subsection{Comparing directions on the same outcome}
+
+In Proposition~\ref{t:forms}(b) take direct sums over the sites and denote these again by $X,Z',\mathsf T,\mathsf K,\mathsf S$. Both $X$ and $Z'$ have dimension $d$. For each packet put
+\[
+      H_R=R\cap X,\quad J_R=\operatorname{pr}_{Z'}R,\quad
+            h_R=\dim H_R,\quad \dim J_R=r-h_R .
+\]
+Observe the characters on $X$ in $\psi_0$. Use coordinates on $Z'$ dual to $X$, so its Weyls translate the observed array, with a global sign harmless. For an original packet with density $\tau_R=7^{r-d}\Pi_R$ this measurement is uniform on an affine subspace of codimension $h_R$, the characters prescribed on $H_R$. Matrix entries of $\tau_R$ vanish unless both indices are there and their difference lies in $J_R$. Each has modulus at most $7^{h_R-d}$. These statements follow from the Weyl expansion.
+
+For any diagonal contraction $D_1$ in this basis an absolute cross term between modified packets $i,j$, without the scalars, is bounded by
+\[
+                         \|\sqrt{\tau_i}D_1\sqrt{\tau_j}\|_1 .
+\]
+Indeed their coefficient matrices across the split have the form $\sqrt{\tau_i}U_i,\sqrt{\tau_j}U_j$ with contractions $U_i,U_j$, even after the one-sided operations. To bound the squared Hilbert--Schmidt norm in this display, expand the trace with $\tau_i,\tau_j$. The first index is in the intersection of the affine supports and the difference in $J_i\cap J_j$. Hence the squared norm is at most
+\begin{align*}
+  7^{d-\dim(H_i+H_j)+\dim(J_i\cap J_j)+h_i+h_j-2d}
+            &=7^{-d+\dim(H_i\cap H_j)+\dim(J_i\cap J_j)} .
+\end{align*}
+Passing to squared trace norm costs at most $7^{d-r_0+o(s_0)}$ by~\eqref{e:band}. With subspace distance $\Delta$ equal to the sum of the two codimensions over the intersection, the cross term therefore has modulus at most
+\begin{equation}\label{e:crossband}
+            7^{-(\Delta(H_i,H_j)+\Delta(J_i,J_j))/4+o(s_0)} .
+\end{equation}
+
+Evaluate any event on $\psi_0$ by using one expansion on the left and another on the right. Replacing the complete vectors costs $o(1)$ uniformly in the event. In the resulting double sum discard all pairs for which the sum of distances exceeds a sufficiently large tolerance $w'=o(s_0)$, by~\eqref{e:crossband} and the coefficient bounds. In particular, with probability $1-o(1)$ the observed word belongs to the affine supports of a pair with
+\[
+                          H_i\simi H_j,\qquad J_i\simi J_j .
+\]
+Indeed on the event that there is no such pair, every retained cross term vanishes.
+
+Put $L_0=-2\mathsf T$. The $\infty$ family in~\eqref{e:nil} gives $\mathsf K J_i\subset H_i$ up to $o(s_0)$ dimensions by~\eqref{e:leakB}, subtracting the scalar part on the subspace mapped into $R_i$. Thus $h_i\ge r_0/2-o(s_0)$. The $0$ family gives $L_0 H_j\subset J_j$ up to $o(s_0)$ dimensions, hence $h_j\le r_0/2+o(s_0)$. Apply the preceding comparison to these families. Choose one qualifying pair as a deterministic function of the observation, with any fixed tie rule. With probability $1-o(1)$ it supplies $H=H_i$ satisfying
+\begin{equation}\label{e:commonH}
+ \dim H=r_0/2+o(s_0),\qquad
+       J_i\simi L_0 H\simi \mathsf K^{-1}H,\qquad
+                   \rank(\mathsf T|_{H\times H})=o(s_0).
+\end{equation}
+The last bound follows from $H_i\perp J_i$ in the dual coordinates by isotropy of $R_i$.
+
+\anote{Why the same choice works for further neighbours}
+For every event of size $b_0$ the $0$ expansion gives the upper bound
+\begin{equation}\label{e:wordbound}
+                       o(1)+ b_0\,7^{-d+r_0/2+o(s_0)}
+\end{equation}
+on its probability. Use first the whole-vector error and then the triangle inequality on the event, using the point probabilities of the original packets. The contractions on the other side cannot increase their projected norms.
+
+Compare the $\infty$ expansion against any one further retained expansion. This gives a new qualifying pair on the same observation with probability $1-o(1)$. Its $\infty$ direction $H'$ has dimension at least $r_0/2-o(s_0)$. With probability $1-o(1)$ we have $H'\simi H$. In fact if their distance exceeds a new sufficiently large $o(s_0)$ tolerance, the sum has dimension exceeding $r_0/2$ by enough to make the union of the corresponding affine intersections negligible by~\eqref{e:wordbound}. There are only $7^{o(s_0)}$ possible pairs. This argument also bounds $\dim H'$ from above. It follows that the new $\infty$ packet has $J'\simi\mathsf K^{-1}H'\simi L_0H$, again by the nilpotent and dimensions. Hence for this further neighbour there is a packet $R$ with
+\begin{equation}\label{e:further}
+                              H_R\simi H,\qquad J_R\simi L_0 H
+\end{equation}
+with probability $1-o(1)$. All failure estimates are uniform for a single retained comparison. The first choice of $H$ is independent of which comparison is made.
+
+\subsection{From cuts to individual sites}
+
+We use a matrix observation also needed later. Row and column coordinates may be split into different sizes of blocks with the same index set. Write $D_{E,F}$ for the indicated block submatrix.
+\begin{lemma}[Diagonal completion]\label{t:completion}
+If $r_*=\max_E\rank D_{E,E^c}$, then $D$ differs from a block diagonal matrix by rank at most $6r_*$.
+\end{lemma}
+\begin{proof}
+Take a maximizing partition $U,V$ and a row basis of $D_{U,V}$, using $r_i$ rows from block $i\in U$. Then
+\[
+ \rank[D_{U\setminus i,V}\ D_{U\setminus i,i}]\le r_*,
+          \qquad\rank D_{U\setminus i,V}\ge r_*-r_i .
+\]
+Thus $D_{U\setminus i,i}$ is a linear combination of columns of $D_{U\setminus i,V}$ plus a matrix of rank at most $r_i$. Restore row block $i$ in this formula, with zero remainder there, by allowing arbitrary entries on the block diagonal. Concatenating for $i\in U$ completes $D_{U,U}$ to rank at most $r_*+\sum r_i=2r_*$. The transposed argument completes $D_{V,V}$ to rank at most $2r_*$. Each of the two cross blocks has rank at most $r_*$. These estimates include empty blocks.
+\end{proof}
+
+Apply~\eqref{e:further} to neighbour $1$. Since $M_{c,1}$ preserves $X$,~\eqref{e:leakB} applied on $H_R$ gives leakage $o(s_0)$ of $H$ under the restriction in~\eqref{e:third}. By~\eqref{e:commonH} the leakage under $\mathsf K\mathsf T$ is already $o(s_0)$, so the same holds under $\mathsf S\mathsf T$. For the mixed neighbour $\sigma_E$, project the images of $H_R$ onto $Z'$. This projection is $L_0 P_E H_R$, with $P_E$ the coordinate projection on the sites in $E$. By~\eqref{e:leakB} and~\eqref{e:further} this is contained in $L_0H$ up to $o(s_0)$ dimensions. Thus
+\begin{equation}\label{e:Hcut}
+                              \dim(H+P_E H)-\dim H=o(s_0)
+\end{equation}
+with probability $1-o(1)$ over the observation and a uniform $E$. Here the discarded mixed neighbours account for probability $o(1)$.
+
+Fix one observation satisfying all the fixed conclusions and~\eqref{e:Hcut} on a $1-o(1)$ fraction of cuts, possible by averaging. The bound then holds uniformly on every cut. Indeed every set is a symmetric difference of two good sets. Use $P_{E\triangle F}=P_E+P_F-2P_EP_F$ and subadditivity of leakage under addition and composition. For the latter, if $QH\subset H+U$ and $PH\subset H+V$, then $PQH\subset H+V+PU$.
+
+Choose scalar pivot coordinates on $H$ and write it as a graph $(x,Dx)$ on those coordinates. Its leakage under $P_E$ is the rank of $D P_E-P_E D$ with the projections on the respective coordinate sets. It bounds $\rank D_{E,E^c}$. By Lemma~\ref{t:completion} we have $H\simi\bigoplus_i H_i$ with each $H_i$ in a single site. Changing a subspace by distance $w$ changes each restriction rank and leakage by $O(w)$, by passing through the intersection. Hence the three defects of Proposition~\ref{t:forms}(c) for the $H_i$ have sum $o(s_0)$, since the matrices in the tests are direct sums. We obtain
+\[
+             r_0/2=\sum_i\dim H_i+o(s_0)
+                        \le O(n\sqrt m)+o(s_0)=o(s_0).
+\]
+Here $\sqrt m=o(k)$. This contradicts the band assumption, proving the spectral bound on $Z_c$.
+
+\subsection{Two complementary subsystems}
+
+Suppose the spectral bound holds on $Z_V$ and take any one expansion ending at $V$. Project away on $Z_V$ the span of the $\Pi_R$ ranges with $r>w$ for a sufficiently large $w=o(s_0)$. Their total span has dimension at most $7^{d-w+o(s_0)}$, so this costs $o(1)$ on the original vector, choosing $w$ after the spectral approximation slack and the log count. Apply the same projection to the whole expansion. Each remaining packet had full $B$ marginal at most $7^{-d+w}I_{Z_V}\otimes \sigma_\alpha$, and this bound survives projection. By Cauchy--Schwarz the outer product of a sum of $b$ vectors is bounded by $b$ times the sum of their outer products. Thus the projected expansion gives a positive operator $\omega_V$ on $B$ with
+\begin{equation}\label{e:halfbound}
+             \|\omega_V-\rho_B(\psi)\|_1=o(1),\qquad
+             \omega_V\le 7^{-d+o(s_0)}I_{Z_V}\otimes\sigma_V
+\end{equation}
+for a state $\sigma_V$ on the kept factor $V$.
+
+For any nondegenerate half $Y$ meeting $V$ trivially, the right side of~\eqref{e:halfbound} reduces on $Y$ to $7^{-d+o(s_0)}I_Y$. Indeed its only Weyl component on $Y$ is the scalar one. Use this first for $V=c$, $Y=Z_\infty$ by the nonsingular cross pairing. We get the spectral bound on $Z_\infty$, so we can apply~\eqref{e:halfbound} for $V=\infty$, this time with $Y=c$. The kept $c$ factor now has the spectral bound as well.
+
+In the first estimate~\eqref{e:halfbound} remove on $c$ the spectral subspace of $\sigma_c$ above $7^{-d+w'}$ for sufficiently large $w'=o(s_0)$. It has rank at most $7^{d-w'}$, hence mass $o(1)$ in the true state and in $\omega_c$. This compression changes $\omega_c$ in trace norm by $o(1)$ by Cauchy--Schwarz on a purification. The resulting bound is $7^{-2d+o(s_0)}I_B$. This proves the spectral bound on $B$ and deleting the large Schmidt coefficients gives~\eqref{e:smoothed}, completing Proposition~\ref{t:tracial}.
+
+In particular the proposition now applies at the coarse scale by Lemma~\ref{t:lastedge}. For later use this also gives entropy deficit $N-S(\rho_B)=o(N)$ by the spectral bound, splitting the expected log eigenvalue relative to tracial at $\epsilon N$ and then letting $\epsilon$ decrease. By purity the same holds on $A$.

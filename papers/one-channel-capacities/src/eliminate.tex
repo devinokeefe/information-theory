@@ -1,0 +1,76 @@
+\section{Classifying words before the fine estimate}\label{s:eliminate}
+
+An excursion $t$ denotes the two steps $c,t,c$, with endpoints shared between successive excursions. The paths we use are
+\begin{align}
+   &\infty,\ 0,\ t,\qquad
+           t\in\{\infty,0,1,\sigma_E\},                        \label{e:short}\\
+   &\infty,\ 0,\ \sigma_E,\ 1,\ \infty,\ 0
+             \quad\text{with an optional extra step to }\infty . \label{e:long}
+\end{align}
+The entries denote excursions, apart from the optional step. Thus each path starts at $c$, and the short paths end at $c$. The order is that of application.
+
+\subsection{Reading a path from the projections}
+
+\begin{lemma}\label{t:classify}
+Suppose the conclusions of Proposition~\ref{t:transport} hold on a path~\eqref{e:short} or~\eqref{e:long}. Up to $o(s_0/m)$ sites every $A$ label at every node is a doubled line. On~\eqref{e:long} they are the prescribed labels, with the possible change of $\sigma_E$ to $\sigma_{E'}$ for some set $E'$. Identify all $c$ complements in the prescribed coordinates. On this long path all central maps satisfy
+\begin{equation}\label{e:blockform}
+           F\simi\diag(C,D'),\qquad D'=C^{-\top}
+\end{equation}
+for a single invertible matrix $C$ on $d$ coordinates. It satisfies
+\begin{align}
+   C^\top\mathsf T C&\simi\mathsf T,\qquad
+       C\mathsf K\mathsf T\simi\mathsf K\mathsf T C,\qquad
+                  C\mathsf S\mathsf T\simi\mathsf S\mathsf T C, \label{e:comm3}\\
+   C P_E&\simi P_{E'} C .                                      \label{e:cutconj}
+\end{align}
+At the optional endpoint the map is within rank $o(s_0)$ of
+$R^{-1}\diag(C,D')R$ with $R=R_{c,\infty}$. All references to full fixed labels here allow arbitrary repairs of the exceptional sites at total rank cost $o(s_0)$.
+\end{lemma}
+
+\begin{proof}
+An intertwining comparison to rank $o(s_0)$ persists for every fixed polynomial by telescoping. An $\infty$ edge on $B$ has $(M-\lambda I)^2=0$ in either orientation. By Proposition~\ref{t:forms}(e) every wrong unordered edge on $A$ contributes $m-o(m)$ to the corresponding squared rank, since squaring at most doubles nullity. Thus apart from $o(s_0/m)$ exceptions the unordered edge is $\{c,\infty\}$. Likewise a $0$ edge gives $\{c,0\}$. The central node shared by these excursions must be $c$, so the ordered labels follow in both directions. This fixes the two initial excursions, the last two of~\eqref{e:long}, and the optional step. For $\sigma_E$ use
+\[
+                              (z-\lambda)^2(z-\mu)^2 .
+\]
+The sum of the nullities bounds the nullity of a product. Hence at each step the two types of unordered edges above are the only possible ones outside the exceptions. Starting at $c$ fixes the intermediate label as either $0$ or $\infty$ per site and the return as $c$.
+
+If both $A$ ends of an excursion have label $c$, its two central maps agree to rank $o(s_0)$ by~\eqref{e:transport}. Indeed both compare to the same intermediate map via the same invertible projections, allowing the rank cost for identifications. This applies also when the intermediate $A$ and $B$ labels differ. In particular the central map $F$ after the first two excursions intertwines both nilpotents of~\eqref{e:nil} with themselves. Their respective images are the two coordinate halves. Thus the off-diagonal blocks of $F$ have rank $o(s_0)$, since $F$ preserves these images up to that error. By invertibility we may make the upper left block invertible with a rank $o(s_0)$ change, calling the result $C$. Symplecticity gives~\eqref{e:blockform}. The lower nilpotent now yields $D'\mathsf T\simi\mathsf T C$, and the upper yields $C\mathsf K\simi\mathsf K D'$. This gives the first two comparisons in~\eqref{e:comm3}.
+
+On the outward step of excursion $1$,~\eqref{e:third} and preservation of $X$ imply that the lower left block of the combined $A$ operator has rank $o(s_0)$. Proposition~\ref{t:forms}(f) leaves only $1,\infty$ as possible intermediate labels outside the exceptions. For the remaining ambiguity compare the ranks of $(M-\lambda I)^2$ on both sides. Order the sites of $A,B$ by species in the same order, possible because their multiplicities agree. Outside the exceptions every $1$ block on $A$ makes \emph{exactly the same} contribution as the corresponding $B$ block, using the fixed special spaces. Every $\infty$ block instead contributes zero, losing $m-o(m)$ from that site's $B$ contribution. The total rank difference is $o(s_0)$, as is the entire size of all preceding exceptions. Cancel the matching blocks before estimating the loss. Each remaining mismatch costs at least $m/2$ for large $m$, uniformly over the finitely many species. Thus their number $r$ satisfies $rm/2\le o(s_0)$ and hence $r=o(s_0/m)$. No nullity error is charged on the matching blocks.
+
+In the long path the return from $1$ already ends at $c$ by the subsequent homogeneous excursions. For the short path ending in excursion $1$ we need only a finite list of possible final labels per site. At the preceding centre $F$ intertwines $M_{c,1}$ with itself and hence also $H_{c,1}$. With $R_1=R_{c,1}$, the intermediate map is $R_1^{-1}FR_1$ up to rank $o(s_0)$ and therefore commutes up to this error with $H_{1,c}=R_1^{-1}H_{c,1}R_1$. Consequently it intertwines $M_{1,c}$ with itself. The outward comparison from this intermediate node on the return edge forces the $A$ operator there to agree with $M_{1,c}$ to rank $o(s_0)$. Proposition~\ref{t:forms}(f) shows that only doubled lines are possible as final labels outside the allowed exceptions.
+
+For~\eqref{e:long}, comparing on $X$ in~\eqref{e:third} now gives the last comparison in~\eqref{e:comm3}. On the mixed edge at $c$ apply a polynomial equal to $1$ modulo $(z-\mu)^2$ and $0$ modulo $(z-\lambda)^2$, which exists since the scalars differ. It gives exactly the two coordinate projections on $B,A$, so on the first coordinate half this yields~\eqref{e:cutconj}. The optional step has the stated map by the first equation in~\eqref{e:transport}. All replacements of exceptional sites cost $o(s_0)$ since there are a bounded number of nodes.
+\end{proof}
+
+
+\subsection{Two uses of the path argument}
+
+Fix any path in~\eqref{e:short} or~\eqref{e:long}. Start with a subunit $\phi$ within $o(1)$ of $\psi$ satisfying~\eqref{e:smoothed} at scale $N$. The full product $T_{V_l}\cdots T_{V_0}$ on $\phi$ approximates $\psi$ in norm to $o(1)$ by contractivity and~\eqref{e:fixing}. Expand first only into words $W_i$ using the pieces $T_{W_i,V_i}$ at the fine threshold. There are at most $7^{4(l+1)K+o(K)}$ tuples, with individual operator norms at most $7^{o(K)}$. Discard tuples whose product on $\phi$ has norm less than $7^{-b_*K}$, with $b_*=10(l+1)$. The total norm cost tends to zero.
+
+For any one remaining tuple truncate each of its pieces to singular values at least $7^{-2b_*K}$. By~\eqref{e:HSactive} there are at most $7^{4b_*K+o(K)}$ singular pairs per piece, and the operator norm error of this product is at most $7^{-2b_*K+o(K)}$. Expand those pairs and make the changes of Section~\ref{s:repair}. By the triangle inequality one rank-one product between $\phi$ and a unit test has scalar of modulus $7^{-O(K)}$ or larger. Use Proposition~\ref{t:transport} at scale $N$, since $K=o(N)$. Lemma~\ref{t:classify} shows that outside $o(n)$ sites the entire tuple uses only the finite doubled list. These conclusions are uniform in the surviving tuple and the path.
+
+Consequently the number of surviving tuples is at most
+\[
+                       7^{O(n)+O(k)o(n)}=7^{o(K)} ,
+\]
+by choosing exceptional sites and using the original word counts there. Keep the \emph{original} products on these tuples. No term or coefficient selected for the large scalar need occur in the next expansion. Truncate each piece afresh, at $7^{-w}$ with $w=o(K)$ dominating the log count and the log norm bounds by a diverging factor. By telescoping on each tuple and then summing, the error is $o(1)$. By~\eqref{e:HSactive} there are now only $7^{o(K)}$ rank-one products and their coefficient moduli sum to at most $7^{o(K)}$, also after the changes of cut.
+
+\anote{First consequence}
+The short paths end with the edges to $c$ in Proposition~\ref{t:tracial}, and the optional step of a long path gives the other edge. Thus Lemma~\ref{t:lastedge} and Proposition~\ref{t:tracial} give~\eqref{e:smoothed} at scale $K$.
+
+\anote{Second consequence}
+Start again with this finer smoothing on each long path. The whole preceding tuple argument remains applicable. For a rank-one product in the final expansion test its output against an arbitrary unit $y$. At threshold $7^{-t}$, choosing $t=o(K)$ so that $7^{-t}$ times the sum of coefficient moduli tends to zero, Proposition~\ref{t:transport} now applies at scale $K$ whenever the scalar reaches threshold. This gives~\eqref{e:terminal} with the conclusions of Lemma~\ref{t:classify}. At a terminal exceptional site replace $W_l$ by the prescribed special label. This changes $o(K)$ total dimensions. Extend the terminal map to the new complement by a symplectic identification as before. Passing to its graph costs at most $7^{o(K)}$ characters by restriction to the common subspace. In particular we use the exact special terminal spaces on both sides.
+
+All these choices have uniform bounds. For every test above threshold there is thus a projection of norm at least $7^{-u}$ on that test, with $u=o(K)$ uniform, into a character space of one of these graphs. Apply~\eqref{e:support} with $7^u$ in place of $7^{Ct}$ and with sample count at least $7^{2(u+t)}$. Summing over products we have proved the following.
+\begin{corollary}\label{t:graphlist}
+For either terminal $h\in\{c,\infty\}$ and every cut $E$, there is an expansion~\eqref{e:packets} at scale $K$. Each normalized packet has a fixed character on the graph~\eqref{e:terminal} of a symplectic map $F_h$ from the $B$ terminal complement to the $A$ terminal complement, using the sign convention of Section~\ref{s:inverse}. For some invertible $C$ associated to this packet, set $D'=C^{-\top}$ and $R=R_{c,\infty}$. Then
+\[
+ \begin{array}{ll}
+ \operatorname{rank}\big(F_c-\diag(C,D')\big)=o(K) & (h=c),\\[2pt]
+ \operatorname{rank}\big(F_\infty-R^{-1}\diag(C,D')R\big)=o(K) & (h=\infty).
+ \end{array}
+\]
+The literal conjugate at $\infty$ need not be symplectic. The matrix $C$ satisfies~\eqref{e:comm3} and~\eqref{e:cutconj} for some $E'$. The packet's $B$ terminal complement is exactly tracial. Estimates are uniform over $E$.
+\end{corollary}
+Indeed, on a path with the extra step,~\eqref{e:transport} gives $F_cR\simi RF_\infty$ for the preceding central map $F_c$. Applying~\eqref{e:blockform} and multiplying by $R^{-1}$ preserves the rank error. The terminal repairs above also cost rank $o(K)$. For the traciality assertion use the actual symplectic graph. It is maximal isotropic and has trivial intersection with the $B$ labels alone. Consequently every nonidentity Weyl on that complement has zero expectation in the fixed character space.

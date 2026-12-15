@@ -1,0 +1,78 @@
+\section{A family with two nilpotent differences}\label{s:forms}
+
+We now construct the one-site data in Proposition~\ref{t:forms}. We first work in two coordinates, each of dimension $m$ over $\Fseven$, keeping eight distinguished subspaces in a fixed position. Then we apply a common random change of basis in both coordinates. This preserves the distinguished tests but puts the much larger family of extension spaces in a sufficiently general position.
+
+\subsection{The initial form}
+
+Recall $m=2\ell$, $\ell=ak$, $k=a^4$ for even $a$. Fix a nonsingular $\ell$ by $\ell$ skew matrix $\mathsf T$. Let $\mathsf K,\mathsf S$ be independent uniform skew and symmetric matrices respectively, chosen separately for each arm. First describe the positive species of one arm. On two orthogonal $m$-spaces, called centre and complement, take
+\[
+      J_c=\begin{pmatrix}-2\mathsf T&\mu I\\-\mu I&0\end{pmatrix},
+          \qquad J_*=\begin{pmatrix}0&I\\-I&0\end{pmatrix}.
+\]
+Put $\lambda=1,\mu=2$ in $\Fseven$ throughout and set
+\begin{equation}\label{e:Bdef}
+ \begin{split}
+       B&=\begin{pmatrix}
+            0&\lambda\mathsf T^{-1}\\ \mathsf T/\mu&D_1
+           \end{pmatrix},\\
+       D_1&=(\lambda/\mu)I+\mathsf T\mathsf K/(2\mu\lambda)
+                                       +\mathsf T\mathsf S .
+ \end{split}
+\end{equation}
+In the original two coordinates pull back $J_c\oplus J_*$ along
+\[
+                         (x,y)\longmapsto(x+B y,x+y).
+\]
+We require $I-B$ invertible. The label $t$ of a doubled line $(x,t x)$ now gives the map
+\[
+                 x\longmapsto ((I+tB)x,(1+t)x) .
+\]
+At infinity keep the leading coefficient, giving $(Bx,x)$. Thus $c=-1$ gives the centre itself, with complement $Z_c$ carrying $J_*$. Throughout this construction $X$ is the first half of the complement.
+
+For $t\ne c$ the graph map to the centre is $(I+tB)/(1+t)$ with the same leading-coefficient convention. The numerator of the pulled-back form in~\eqref{e:angles} is
+\begin{equation}\label{e:num}
+ (I+tB)^\top J_c(I+tB)=
+ \begin{pmatrix}
+    2(t-1)\mathsf T & B_t^\top\\
+       -B_t & -2\mu\lambda t\,\mathsf T^{-1}-t^2\mathsf K
+ \end{pmatrix},
+\end{equation}
+where
+\[
+     B_t=(\mu+\lambda t(t-1))I+
+                t\big(\mathsf K\mathsf T/(2\lambda)-\mu\mathsf S\mathsf T\big).
+\]
+This follows by multiplying~\eqref{e:Bdef} and using the transpose signs. Multiply~\eqref{e:num} on the left by $J_*^{-1}$ and divide by $(1+t)^2$. At $\infty,0,1$ this gives precisely~\eqref{e:nil} and~\eqref{e:third}. At every finite $t\ne c,1$ the lower left block is nonsingular.
+
+With probability bounded away from zero, all four matrices
+\[
+                \mathsf K,\qquad I-B,\qquad B_1,\qquad B_1+4I
+                           \quad \text{are nonsingular}.
+\]
+Indeed $\mathsf K$ has even size and a fixed nonzero vector is killed with probability $7^{1-\ell}$. Singularity yields at least $7^2-1$ nonzero kernel vectors, so the failure probability is less than $1/6$. Conditional on $\mathsf K$, failure for $I-B$ requires $D_1 z=(1-\lambda/\mu)z$ for some nonzero $z$. For a fixed line in $z$ this prescribes $\mathsf S z$, uniform on $\Fseven^\ell$ since $\mathsf S$ is uniform symmetric. A union over lines costs less than $1/6$. For the last two matrices use $\mathsf S\mathsf T z$ similarly. At $t=1$ these two conditions ensure invertibility of $M_{c,1}$ and $I+M_{c,1}$ by the block triangular formula. At $\infty,0$ the analogous conditions hold since $\lambda,\mu\ne0,-1$. By the graph description these give nondegenerate special spaces and the required cross pairings with $c$.
+
+\anote{Negative species}
+Negating the entire form and substituting $(x_1,x_2)\mapsto(x_1,-x_2)$ on each of the centre and complement, and on both original coordinates, gives exactly the same formulas with
+\[
+             (\mathsf T,\mathsf K,\mathsf S)
+                       \longmapsto(-\mathsf T,-\mathsf K,-\mathsf S).
+\]
+Indeed $D_1$ is unchanged, both off-diagonal blocks of $B$ change sign and the complement form returns to $J_*$. This is just a choice of coordinates for the doubled tests. We give the negative species the exact negative of the physical alternating form. At matched endpoints all coordinate changes agree, so signed matching graphs remain the same.
+
+\subsection{The two projection products}
+
+For two nondegenerate complementary halves $V,U$ with nonsingular cross pairing, projection onto $U$ followed by projection back to $V$, restricted to $V$, is similar to $H_{VU}$ on the complementary factor. In the coordinates of~\eqref{e:angles} its matrix is
+\[
+     L(I+M_{VU})^{-1}J_{Z_V}^{-1}L^\top J_V
+                          = L H_{VU} L^{-1}.
+\]
+The product in the opposite order is similar as well, by invertibility of the maps being composed. It follows that the two orientations have similar $M$ matrices. In particular the special nilpotent assertions hold also in reverse, with rank exactly $\ell$ for each nilpotent. For a scalar $w=\lambda$ or $\mu$ put $\theta_w=w/(1+w)$. Then the kernel dimension of $M_{VU}-wI$ is the multiplicity of the eigenspace at $\theta_w$ for the projection product, by~\eqref{e:angles}.
+
+If $G_{ij}$ denotes the matrix of the form from a basis of space $i$ to one of space $j$, the product on $V$ has matrix $G_{VV}^{-1}G_{VU}G_{UU}^{-1}G_{UV}$. Consequently the nullity required in the last paragraph is the nullity of
+\begin{equation}\label{e:anglepen}
+       \begin{pmatrix}
+         -wG_{VV} &(1+w)G_{VU}\\
+         G_{UV} &-G_{UU}
+       \end{pmatrix}.
+\end{equation}
+The second row determines the second variable and substitution gives the formula. We can evaluate this pencil even before nondegeneracy adjustments. Choosing bases agreeing on a common subspace, a change of $O(b)$ dimensions changes the rank by at most $O(b)$ by the row and column bound.

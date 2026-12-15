@@ -1,0 +1,57 @@
+\section{Using rare enlargements without an error term}\label{s:switch}
+
+The previous calculation concerns a reference vector. We now compare \emph{all} inputs with reference vectors at fixed positive probabilities of each activation type. The probabilities will be chosen before setting any of the probe offer weights. In particular the same proof works if the offer weights vary with the position.
+
+\subsection{Separate convexity on arbitrary inputs}
+
+For the supermodularity method compare~\cite[Supplement, Section~S2.2]{WangAdd}. Let $F$ denote the expected deficit of any fixed input, in nats, as a function of the activation parameters. Each parameter controls one coin at each position, independently. Condition on all offers, the initial masks and all other coins. The retained space is a direct sum over positions. The subspace at a position with the specified coin off is contained in the corresponding subspace with it on. If $S_A$ denotes the resulting mask for the set $A$ of on positions then
+\[
+           S_A+S_B=S_{A\cup B},\qquad
+           S_A\cap S_B=S_{A\cap B}.
+\]
+By Lemma~\ref{t:mask}, $A\mapsto f_\rho(S_A)$ has nonnegative second differences on distinct coordinates. Its average on independent Bernoulli bits of a common parameter $x$ is convex in $x$. Indeed in the multilinear extension the second pure partial derivatives vanish, and the mixed derivatives are averages of the nonnegative differences. Averaging over the choices held fixed shows that $F$ is separately convex.
+
+\subsection{Two successive endpoint comparisons}
+
+Let $t$ be the number of ordinary parameters, the full ones excluded. Fix $u_0=1/2$. Put the ordinary activations at a common rational $0<u<u_0$ and full probabilities at a common rational $0<f\le1/2$. Compare each ordinary parameter with its endpoints $0,u_0$. Separate convexity bounds the deficit above by the average of the deficits with each parameter at $u_0$ with probability $u/u_0$, and zero otherwise, these endpoint choices independent. The endpoint with no ordinary activation has weight
+\[
+                            w=(1-u/u_0)^t .
+\]
+Only at that endpoint, apply a second comparison to the $2D$ full-retention parameters, now using endpoints zero and one. The weights of pure calibration and of retaining the entire system are therefore
+\begin{equation}\label{e:weights}
+                     w_{\rm cal}=w(1-f)^{2D},
+              \qquad \alpha=w f^{2D}>0 .
+\end{equation}
+Each endpoint parameter is shared across the entire block. This comparison has equality on every reference vector, by the separate affinity proved in Section~\ref{s:design}. In the second comparison the rank at each endpoint is independent of the matching for any fixed realization of the other flags. Indeed~\eqref{e:baserank} has constant indicators on each side of each arm, and no ordinary activation occurs.
+
+For each endpoint in the \emph{first} comparison with at least one ordinary parameter nonzero, the probability at a position of the independent calibration component is at least
+\[
+                         2^{-2D}(1-u_0)^t .
+\]
+Use the event that all activation coins there are off, even for operations not offered. This event is independent of the calibration spaces. Thus Proposition~\ref{t:linear} applies with a uniform constant. At endpoints in the second comparison we may instead use Corollary~\ref{t:constantrank}. Let $C$ dominate both constants. The only dependence of this choice on the scores is via the fixed architecture. Choose $f$ small and then $u$ small so that
+\begin{equation}\label{e:pay}
+                  w_{\rm cal}> C(1-w_{\rm cal}).
+\end{equation}
+Both choices are now fixed.
+
+\subsection{The input entropy term}
+
+For a block of length $n_0$ and any assigned laws at its positions, let $H_{\rm ref}$ be the infimum of the expected conditional output entropy \emph{per position} on all reference vectors over all positive numbers of repetitions of the block. Retain the same assignments of species signs on each repetition. The following inequality is the reason for the separate full-retention choices,
+\begin{equation}\label{e:master}
+     \E_s S\big(\mn_s(\rho)\big)\ge n_0 H_{\rm ref}+\alpha S(\rho).
+\end{equation}
+Here $\mn_s$ is the product of the specified masks on the original block. Only the activation and offer choices of this section and Section~\ref{s:design} are used.
+
+To prove it, take a finite pure decomposition of $\rho$. Write the two endpoint comparisons as lower bounds on entropy. Use concavity at every endpoint except full retention of the entire block, where the entropy is exactly $S(\rho)$, compared with zero on pure states. Consider one of the pure components $\psi$ at all the other endpoints. Its endpoint entropies can be computed on independent repetitions of $\psi$ and divided by the repetition count, since each endpoint still uses independent masks across positions. Use $n$ for the repeated length, and $b_0,b$ as in~\eqref{e:list}. At pure calibration keep the exact excess $b_0$. At other endpoints use the same distribution $\pi$ of Proposition~\ref{t:linear} and Corollary~\ref{t:constantrank}. The total signed correction to the ideal mean is bounded below by
+\[
+         w_{\rm cal}b_0-(1-w_{\rm cal})C(b_0+\delta n)-o(n)
+                          \ge -C\delta n-o(n).
+\]
+At the fully retained endpoint the ideal entropy is zero, so this estimate may include it at no extra cost. For each reference on the list the endpoint average equals its actual expected entropy at $u,f$ and is at least $nH_{\rm ref}$. Average over $\pi$, divide out the repetitions, take their number to infinity and let $\delta$ decrease to zero. This proves the required pure-component estimate. Summing over the decomposition and restoring the full-retention term proves~\eqref{e:master}. No entropy of the list of exceptional positions has been subtracted.
+
+\begin{corollary}[Retaining another system]\label{t:retained}
+In~\eqref{e:master},~\eqref{e:hetero} and Theorem~\ref{t:entropy}(i) one may include any finite system $R$ in both entropies, with the channel acting on it as the identity. Likewise Lemma~\ref{t:control} remains valid including $R$ in both the data entropy and the output entropy.
+\end{corollary}
+\begin{proof}
+Both endpoint comparisons are unchanged since the tensor extension by the identity still composes to the intersection expectation and has the same relative entropy identity. In the final comparison the fully retained endpoint now gives exactly $S(\rho_{RD})$. For the other endpoints use a single pure decomposition of $\rho_{RD}$ across the comparisons. On each pure term the entropy of the output including $R$ equals that of the complementary channel of the data operation, applied to its marginal on $D$. Decompose this marginal further into pure states of $D$, again using a common decomposition independent of all flags. Concavity on the complement gives the corresponding mean as a lower bound. For the pure data vectors the entropy of the complement equals that of the data output. Thus we can use exactly the pure-component estimate in the proof of~\eqref{e:master}, including its zero term at full retention. The final assertion follows by the proof of Lemma~\ref{t:control} with $R$ included throughout in the quantum register.
+\end{proof}

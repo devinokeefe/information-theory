@@ -1,0 +1,72 @@
+\section{The inverse with additional tensor factors}\label{s:spectator}
+
+The transition of the preceding section will occur along with spaces carried unchanged from an input leg to an output leg. These extra systems can be arbitrarily large and entangled with the active factors.
+
+Allow identity factors of any finite dimensions on $(1,3)$, $(1,4)$, $(2,3)$ and $(2,4)$. We call them spectator factors. After fixed choices of bases write the four vectors in slices on the active factors as
+\[
+                      a_{ij},\quad b_{kl},\quad c'_{ik},\quad e_{jl}.
+\]
+The full scalar is the sum of $\Lambda(a_{ij},b_{kl},c'_{ik},e_{jl})$ over the four indices. A unitary along an individual spectator factor can be absorbed in a choice of slices.
+
+\begin{lemma}[Spectator inverse]\label{t:spectator}
+If the four full vectors are subunit and the full scalar has modulus at least $7^{-t}$, there is a \emph{single} stabilizer vector $\gamma$ on active leg $1$ such that
+\[
+                         \sum_{ij}|\langle\gamma,a_{ij}\rangle|^2
+                                                               \ge 7^{-O(t)}.
+\]
+Its Lagrangian $L_1$ satisfies~\eqref{e:formpull}. Any one leg may be designated as the first.
+\end{lemma}
+
+\begin{proof}
+Normalize the full vectors as before. Before normalizing individual slices, let $P_{ij},Q_{kl},R_{ik},S_{jl}$ be their respective squared norms. They are four probability laws. Use normalized slices and retain the weight
+\[
+                        w_{ijkl}=\sqrt{P_{ij}Q_{kl}R_{ik}S_{jl}} .
+\]
+Only nonzero slices matter. For every set $\calA$ of tuples,
+\begin{equation}\label{e:grid}
+        \sum_{\calA}w_{ijkl}\le
+                \big((P\times Q)(\calA)(R\times S)(\calA)\big)^{1/2}.
+\end{equation}
+In particular the sum of all weights is at most one.
+
+\anote{Reducing three of the four legs}
+Apply the greedy subtraction from Lemma~\ref{t:compatible} to every normalized second slice with the same threshold $7^{-t-1}$. By~\eqref{e:grid} the residual changes the total scalar by at most this threshold. For the third slices choose a threshold smaller by an additional factor exceeding ten times the maximum second list length, then for the fourth use the product of both previous maximum lengths in the same way. All list lengths are $7^{O(t)}$ and all coefficient moduli at most one. Padding by zeros, choose one list index for each of the three legs by the triangle inequality. We obtain a sum of absolute scalar moduli with weights $w_{ijkl}$ at least $7^{-O(t)}$, using one stabilizer per participating slice on legs $2,3,4$ and the original normalized slice on leg $1$. The choice of a stabilizer now depends only on the two local indices. We can restrict further to tuples on which the individual scalar has modulus at least $7^{-C_0 t}$, keeping weight at least $7^{-O(t)}$ for a sufficiently large absolute $C_0$, by~\eqref{e:grid}.
+
+\anote{Directions of a single tuple}
+Write $L_2,L_3,L_4$ for its three directions. The vector $U^\dagger(c'\otimes e)$ on the active systems, using the two selected output stabilizers, is a stabilizer vector. Its two reduced densities are flat of the same rank $7^{j'}$ by the Weyl expansion. The large scalar on a product input forces $j'=O(t)$. Its first support is a character space of an isotropic subgroup of dimension $h-j'$, where $D=7^h$ as in Section~\ref{s:clifford}. Extend this subgroup to a Lagrangian $L_1$. At most $7^{j'}$ basis elements on $L_1$ occur on that support. Expanding just the normalized first slice there, some basis element has both coefficient and four-stabilizer scalar of modulus at least $7^{-O(t)}$. In particular~\eqref{e:compat} holds for these four directions by Lemma~\ref{t:comm}. We have
+\begin{equation}\label{e:dir4}
+       L_1\approx AC^{-1}L_2,\qquad
+       L_3\approx C^{-1}L_2,\qquad L_4\approx(D')^{-1}L_2 ,
+\end{equation}
+where $\approx$ here means within $O(t)$ dimensions. Indeed for all but $O(t)$ dimensions of $L_3$ its two images lie in $L_1,L_2$, and similarly for $L_4$. The matrix $C$ in this formula is the block in~\eqref{e:clifford}.
+
+\anote{A common choice of directions}
+For any fixed normalized first slice the possible $L_1$ in the last paragraph lie in $7^{O(t)}$ balls of radius $O(t)$. To see this take a maximal separated set, choosing one witnessing stabilizer per direction. If the overlap threshold is $\delta=7^{-O(t)}$, choose the separation so that pairwise overlaps of the witnesses are at most $\delta^2/2$ by Lemma~\ref{t:comm}. For $b_0$ witnesses the sum of the squared overlaps with a unit vector is at most the norm of their Gram matrix, bounded by $1+(b_0-1)\delta^2/2$. Thus $b_0\le2/\delta^2$.
+
+It follows by~\eqref{e:dir4} that for each fixed $(i,j)$ the admissible $L_2$ are covered by at most $7^{O(t)}$ balls of some radius $r=O(t)$. Give second directions their law under $Q$, completing the choice arbitrarily on unused slices. Discard tuples on which the ball of radius $2r$ around $L_2$ has $Q$-mass below a small threshold $\delta'=7^{-C't}$. Each covering ball meeting this discarded set has mass below $\delta'$. Under $P\times Q$ the total discarded probability is at most $7^{O(t)}\delta'$ and~\eqref{e:grid} controls the lost weight. Choose $C'$ after the covering and weight bounds. A maximal $4r$-separated set of remaining second directions has size at most $1/\delta'$ by disjointness of the heavy balls. One of its covering balls retains weight at least $7^{-O(t)}$. Fix any good tuple there as reference. All four directions on the retained tuples are within $O(t)$ of their corresponding references by~\eqref{e:dir4}.
+
+The four reference Lagrangians, which we now denote $L_1,L_2,L_3,L_4$, satisfy~\eqref{e:compat}. In particular they satisfy~\eqref{e:formpull}, since on a subspace of codimension $O(t)$ in $L_3$, both $A$ and $C$ take values in the respective isotropic spaces. The pullback form is zero on the corresponding subspace of $L_1$, so has rank $O(t)$.
+
+\anote{Characters}
+Expand each of the three chosen stabilizers in the reference basis at its leg. Each expansion has at most $7^{O(t)}$ terms since the old and reference directions have common subspace of codimension $O(t)$ with fixed character. By summing absolute values and selecting one index on each leg as before, we still have a weighted sum of scalar moduli at least $7^{-O(t)}$. This time the directions are fixed. For each tuple, expand the first slice in the $L_1$ basis. With the other three characters fixed, at most $7^{O(t)}$ first characters permit nonzero scalar, by the $E_3$ relation of Lemma~\ref{t:compatible}. Discard the terms whose first coefficient is smaller than a sufficiently small $7^{-O(t)}$ in modulus, using~\eqref{e:grid}. There are at most $7^{O(t)}$ coefficients above this threshold on each first slice, by the unit norm. Index them locally and choose a single index retaining a relation of weight at least $7^{-O(t)}$. Thus on that relation all four characters are functions of their own two indices, are compatible with nonzero scalar, and the first occurs with large coefficient in the original normalized slice.
+
+Let $\nu$ be the probability law on this relation proportional to $w$, with normalizer $w_0\ge7^{-O(t)}$. Then
+\[
+       D(\nu\Vert P\times Q)+D(\nu\Vert R\times S)=-2\log w_0=O(t).
+\]
+It follows that $I_\nu(ij:kl)+I_\nu(ik:jl)=O(t)$. The total correlation of the four indices is also $O(t)$ since it equals
+$I(ij:kl)+I(i:j)+I(k:l)$. In particular $I(i:j\mid kl)=O(t)$ by the chain rule. Denote the first character by $X=X(i,j)$. The $E_3$ relation uses the other characters on $(i,k),(k,l)$ to determine $X$ except for $O(t)$ coordinates. The $E_4$ relation does this from $(j,l),(k,l)$. Consequently
+\begin{align*}
+ H(X)&\le I(ij:kl)+I(i:j\mid kl)+H(X\mid i,k,l)+H(X\mid j,k,l)\\
+     &=O(t).
+\end{align*}
+Here one can first bound $H(X\mid kl)$ by $I(i:j\mid kl)$ plus the last two conditional entropies, by submodularity. Some fixed character therefore has $\nu$-mass at least $7^{-O(t)}$. By~\eqref{e:grid} the first slice indices on that event have original $P$-mass at least $7^{-O(t)}$. Their coefficient bound for this one character proves the lemma.
+\end{proof}
+
+\subsection{Approximating a vector from tests}
+
+We record how the preceding inverses will be used. Suppose a vector $v$ of norm at most one has the following property for a family of orthogonal projections $P_S$. Every unit test $y$ with $|\langle y,v\rangle|\ge7^{-t}$ has $\|P_S y\|\ge7^{-C t}$ for some $S$, where $C$ is independent of dimension. Then
+\begin{equation}\label{e:support}
+ |\langle y,v\rangle|\le 7^{-t}\|y\|+7^{C t}\max_S\|P_S y\|
+\end{equation}
+for all $y$ (adjoin the zero projection). We take finite families here. The right hand side is the real support function of a ball of radius $7^{-t}$ plus $7^{Ct}$ times the convex hull of the subunit balls in the indicated ranges. Separation gives membership of $v$ in that sum. Replace a convex combination by an empirical average with $b\ge 7^{2(C+1)t}$ samples, rounding up. After rescaling the expected squared error is at most $7^{2Ct}/b$. We have an approximation with error at most $2\cdot7^{-t}$, with $7^{O(t)}$ terms and sum of norms at most $7^{Ct}$. This is a vector assertion, with no need for simultaneous low-rank approximation of an operator on all tests.

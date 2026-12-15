@@ -1,0 +1,77 @@
+\section{An independently variable entanglement cost}\label{s:jointformation}
+
+\subsection{The third list and the reference states}
+
+Use a third instance of the entropy construction in the form of the unflagged random displacement channel of Section~\ref{s:consequences}. Before adjoining the shifted register, the mask law may include independent extra mask factors as specified in Section~\ref{s:twoway} below. Call the data dimension before adjoining that register $D$, the mask flag law $P(s)$, and the regularized minimum conditional entropy $h_F$. The dimension $d$ in~\eqref{e:sym} includes the shifted register. With the distinct displacement labels written as $x$, use their probabilities $\pi_x$ and put
+\[
+             N_\kappa=\sum_x\pi_x\operatorname{Ad}_{W_x^{(\kappa)}},
+                          \qquad h_u=H(P)+h_F .
+\]
+The label $x$ includes the shift identifying $s$ and an independent uniform phase on the added register. Zero probabilities can be retained. By the dephasing and shift argument in Section~\ref{s:consequences}, on any string of $l$ nonzero modes the minimum output entropy is at least $l h_u$. For every $\epsilon>0$ pure inputs reach at most $l(h_u+\epsilon)+O_\epsilon(1)$ uniformly over strings, by grouping equal modes. The same claims with the extra factors are proved below. All these channels are covariant for displacements.
+
+Use fixed positive rational weights $w_A,w_B,w_C$ summing to one. Make a bipartite state $\omega$ by choosing one of $\calA,\calB,\CC$ with these probabilities and keeping local orthogonal copies of this sector at both parties. Within each sector choose a uniform nonzero mode $\kappa$ and put the Fourier label $\ket{\widehat\kappa}$ at Alice alone, as in Section~\ref{s:states}. Give Bob the output of that channel, including its public settings. Give Alice a reference purifying the input specified by the sector.
+\begin{itemize}[leftmargin=*]
+ \item for $\calA,\calB$ the tracial state on every input,
+ \item for $\CC$ the tracial state on $H_C$ and the diagonal input on $X$ with probabilities $\pi_x$.
+\end{itemize}
+Use the standard purification in the specified bases. In particular Alice does not initially know the exogenous settings of any channel.
+
+Put $L_0=w_A r_A+w_B(R_B+g_B)+w_C R_C$. We claim
+\begin{align}
+        \dto(\omega)&=L_0-w_A h_A-w_B(1-p)r,\label{e:omegad}\\
+        K_\to(\omega)&=L_0-w_B h_B,\label{e:omegak}\\
+        \Ec(\omega)&=L_0+w_C q h_u.\label{e:omegae}
+\end{align}
+
+\subsection{One-way converses and attainment}
+
+Condition on the sector and mode strings in the same way as in Section~\ref{s:states}. Compare~\cite[Theorem~III.4 and Lemma~III.5]{ASW} for orthogonal labels at Alice and the role of estimates on all product strings. For distillation refine every operation of Alice to single Kraus operators for an upper bound. Each branch is obtained by applying the prescribed channels to a purification of some input. This remains true for the diagonal source on $X$. Alice's refinement is independent of the exogenous settings. Thus~\eqref{e:stateQ} bounds the mean coherent information at the fixed counts. For key use a purification with copies of sector and mode labels at Eve, dephase those labels and give them also to Bob for the upper bound. Condition on them and the public message. Alice's measurement then prepares an input ensemble, to which~\eqref{e:stateP} applies. Averaging gives the upper bounds by the one-way formulas of~\cite{DW}.
+
+For the reverse Alice reads and announces the sector and mode strings and uses the respective ensembles in Section~\ref{s:joint}. Those on $\calA,\calB$ have tracial mean, so can be prepared from the references, with purification when needed. On $\CC$ she measures the $X$ reference in the specified basis and announces $x$. The mean input on $X$ is the required diagonal state and the control still has its original maximally entangled reference. The choice of a public $x$ for key can be implemented by including $x$ in the fine measurement outcome and announcing it as part of the public message. The bounded remainders lose vanishing rate for each fixed tolerance. This proves~\eqref{e:omegad}--\eqref{e:omegak}.
+
+\subsection{Formation in each branch}
+
+The fair local flag identity in~\cite[Eq.~(13)]{BHPV} and~\cite[Lemma~7]{WangEC} illustrates the importance of keeping the entire string. For equal flag probabilities the regularized cost can be half the cost of the product, which need not equal the average of the two costs. We condition before regularizing. For entanglement of formation we may condition on any orthogonal classical label local to either party and average. Indeed, start with any pure ensemble and read that label by a local projective measurement. The mean pure entanglement cannot increase, by concavity on the opposite party. Conversely one may combine the individual ensembles. We condition on the outer labels, including all the settings at Bob.
+
+At fixed settings the channels $\calA,\calB$ are unitaries to Bob and the environment jointly, applied to the halves of maximally entangled states. Moving a unitary by transposition to Alice's side shows that, up to a local unitary, each resulting state is a maximally entangled pair of log dimension $r_A$ or $R_B+g_B$ with a local factor at Alice. At a $\CC$ failure one obtains a maximally entangled pair of log dimension $R_C$ and a local mixed factor at Alice. These add exactly their indicated log dimensions to the formation cost even with arbitrary other factors. A pure pair factors out of every ensemble vector, and local mixed factors can be made or discarded for free.
+
+For a success the marginal on $Z$ is tracial even after its controlled displacement, since for every $x$ the state in~\eqref{e:sym} is maximally entangled. The bipartite state remaining at Alice and Bob is therefore a normalized projector. For $l$ successes it is the tracial image under the isometry
+\begin{equation}\label{e:isoprojector}
+ v\longmapsto e^{-lR_C/2}\sum_{\mathbf h}\ket{\mathbf h}_{A_H}
+       \ket{\mathbf h}_{B_H}\sum_{\mathbf x}
+          \sqrt{\pi_{\mathbf x}}\ket{\mathbf x}_{A_X}\,
+                   J_{\boldsymbol\kappa,\mathbf x}\,U_{\mathbf h}^{\top} v
+\end{equation}
+on $(\C^{2d})^{\otimes l}$. Here $J_{\boldsymbol\kappa,\mathbf x}$ is the tensor product in~\eqref{e:sym} at the indicated modes, $\pi_{\mathbf x}$ the product probability, and $U_{\mathbf h}$ the product of controlled unitaries on $Z$, identity on the qubits. Formula~\eqref{e:isoprojector} follows by contracting the purification against each computational basis vector on $Z$. The transpose moves the unitary to the other half of the Bell vector.
+
+Every pure vector in this support has the form~\eqref{e:isoprojector} with $v$ a unit vector. Its entanglement is
+\[
+       lR_C+\E_{\mathbf h}
+          S\big(\calM_{\boldsymbol\kappa}
+            (U_{\mathbf h}^{\top}\proj{v}\,\overline{U_{\mathbf h}})\big),
+      \qquad \calM_\kappa=\sum_x\pi_x\operatorname{Ad}_{J_{\kappa,x}},
+\]
+using the product of the indicated channels on a string. On a pure input to this product its output entropy equals that of its complement. The complement sees only expectations of products of the matrices $J_{\kappa,x'}^\dagger J_{\kappa,x}$, each block diagonal in the qubit. Thus the complementary output is unchanged on dephasing all input qubits. By concavity its entropy is at least the mean on the separate qubit strings with their conditional pure data vectors. At a fixed qubit the data undergo $N_\kappa$ or its version with transposed Weyls. The latter is unitarily equivalent to $N_{-\kappa}$ since in the phase convention of Section~\ref{s:weyl},
+\[
+      (W_{a,b}^{(\kappa)})^\top
+            =\calP W_{a,b}^{(-\kappa)}\calP^\dagger,\qquad
+                      \calP\ket i=\ket{-i}.
+\]
+This proves the lower bound $l(R_C+h_u)$ for every pure vector.
+
+Conversely take the uniform ensemble of input qubit basis strings. For each string use pure near-minimizing data vectors at the effective modes, including the indicated parity changes. Take their full displacement orbit for tracial mean. Each $U_{\mathbf h}^\top$ on the data is itself a displacement up to phase, and the qubits are untouched. Covariance thus preserves the entropy at each $\mathbf h$. The resulting ensemble of $v$ has tracial mean and decomposes the required projector, with cost at most $l(R_C+h_u+\epsilon)+O_\epsilon(1)$. Averaging over the independent settings, then taking blocklength to infinity and $\epsilon$ to zero, proves~\eqref{e:omegae} by~\cite{HHT}.
+
+\subsection{A rational curve}
+
+Give each of the three original mask laws an affine parameter $y$ by Remark~\ref{r:line}. The extra factors below have fixed rational laws. In particular $\pi_x(y)$ is affine with rational endpoints. Use
+\[
+      A(t)=\frac{1-t^2}{1+t^2},\qquad B(t)=\frac{2t}{1+t^2},
+                         \qquad y(t)=B(t)^2 .
+\]
+The map $t\mapsto y(t)$ is a strictly increasing bijection of $[0,1]$. For each endpoint $i=0,1$ choose a rational vector $v_{xi}$ with squared norm $\pi_x(i)$. Square a common denominator to obtain a common denominator $M$ with rational square root. Take $M\pi_x(i)$ coordinates equal to $1/\sqrt M$ and pad with zeros. Set
+\[
+                        v_x(t)=A(t)v_{x0}\oplus B(t)v_{x1}.
+\]
+Its squared norm is $\pi_x(y(t))$. Embed Alice's reference basis vector $\ket x$ locally as $\ket x\otimes v_x(t)/\sqrt{\pi_x(y(t))}$ when this probability is positive, with arbitrary completion at zero probability. This leaves all rates unchanged. The purification amplitude $\sqrt{\pi_x(y(t))}$ has now been replaced by vector entries rational in $t$.
+
+The remaining normalizations at a fixed setting are common square roots and disappear in density matrix entries. The six mode terms with Fourier labels are permuted under every Galois automorphism of $\Q(\zeta)$, with $t$ treated as a formal variable. Thus the entries of the embedded state are in $\Q(t)$ with common denominator $(1+t^2)^2$. At the prescribed parameters apply Lemma~\ref{t:line} separately to the three degree sequences at $y(y_e)$. The entropy $H(P)$ is computable at these parameters, as are the offsets and the extra costs below. By~\eqref{e:omegad}--\eqref{e:omegae} this gives the required three degrees, since the coefficients multiplying the three values are nonzero computable numbers. In particular the change of sign for the cost does not affect its degree.

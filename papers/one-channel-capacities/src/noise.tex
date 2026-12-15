@@ -1,0 +1,145 @@
+\section{Random signs and agreement of matchings}\label{s:noise}
+
+\begin{proposition}\label{t:filterdecay}
+For every sufficiently large fixed $k$ there are constants $C,c_1>0$ such that in the setting of~\eqref{e:firstr}, for every maximizing cylinder of $x=T_A y\ne0$,
+\begin{equation}\label{e:slow}
+              \calM(x)\le e^{C b-c_1(j+r)}\calM(y).
+\end{equation}
+The constants are independent of $n,b$, the allocation and the contractions.
+\end{proposition}
+
+\subsection{Transferring the outside coefficients}
+
+At a single fixed pair and fixed mask, enumerate the Bell letters in the chosen basis, starting with the reference as zero. Put
+\[
+                         L_i=\sqrt R\,Y_s(\Phi_i).
+\]
+These matrices are rank-$R$ partial isometries and $R^{-1}\Tr L_i^\dagger L_l=\ind_{i=l}$. Give each nonzero letter one independent uniform sign $\sigma_i$. For a rectangular matrix function $X$ of these signs put $A=\E X$, $B_i=\E\sigma_i X$.
+
+\begin{lemma}\label{t:sign}
+There is $\kappa>0$ depending only on the number of letters, such that for every $z\in\C$ with $|z|\le\kappa$ and $2\le p\le4$,
+\begin{equation}\label{e:sign}
+  \frac1R\Tr\left|L_0\otimes A+
+                          z\sum_{i>0}L_i\otimes B_i\right|^p
+                         \le \E\Tr |X|^p .
+\end{equation}
+There is no restriction on the sizes of $X$.
+\end{lemma}
+\begin{proof}
+For $p=2$ this is Bessel's inequality for $|z|\le1$. For $p=4$ set
+\[
+ U=\sum_{i>0}
+    \left(\Tr A^\dagger A B_i^\dagger B_i+
+                \Tr AA^\dagger B_i B_i^\dagger+\Tr |B_i|^4\right).
+\]
+Bessel applied to $Xv$ for each $v$ gives $\E X^\dagger X\ge A^\dagger A+\sum_i B_i^\dagger B_i$. By convexity of the squared Hilbert--Schmidt norm,
+\[
+       \E\Tr |X|^4\ge\Tr(\E X^\dagger X)^2
+                    \ge\Tr\left(A^\dagger A+\sum_i B_i^\dagger B_i\right)^2.
+\]
+Average this and the analogous bound for $X^\dagger$. After dropping traces of products of two positive terms for distinct $i$, this gives $\E\Tr |X|^4\ge\Tr |A|^4+U$.
+
+Expand the left of~\eqref{e:sign} at exponent four. The term containing only $A$ equals $\Tr|A|^4$. Every term with just one $B_i$ vanishes, since $L_0 L_0^\dagger L_0=L_0$ and the $L_i$ are orthogonal. All other terms have modulus at most $|z|^2 U$ for $|z|\le1$. Indeed the normalized trace of the product of the four local matrices costs at most one by H\"older. On the other trace split the four-cycle into two adjacent pairs so that each contains at least one $B_i$ or its adjoint. A mixed pair has squared Hilbert--Schmidt norm bounded by $U$ by cyclicity of trace, and a pair of two such letters has the same bound by Schatten H\"older. Apply Hilbert--Schmidt Cauchy--Schwarz. The number of terms depends only on the number of letters, giving the conclusion for sufficiently small $\kappa$.
+
+For fixed complex $z$ the map in~\eqref{e:sign} is linear in $X$. Interpolate its $2$ and $4$ bounds with fixed traces, using the probability weights on the input and $1/R$ times trace on the output. This follows also by the same polar powers and three-lines argument as in Lemma~\ref{t:annulus}.
+\end{proof}
+
+Give every pair outside $J$ an independent copy of these signs. Index the full outside Bell words by $d$, let $|d|$ count their nonreference letters, and write $g_d(\sigma)$ for the product of their nonreference signs. These are orthonormal Walsh characters. For any function $h$ of the signs with values in the space of the $j$ free pairs, define
+\[
+             h^{[r]}=\sum_{|d|\le r}\Phi_d\otimes\E_\sigma g_d h .
+\]
+Then
+\begin{equation}\label{e:transfer-sign}
+           F(h^{[r]})\le e^{C_2 r}
+                            \left(\E_\sigma F_j(h)^p\right)^{1/p}.
+\end{equation}
+To see this, sum over all words with coefficient $z^{|d|}$ inserted. At every fixed mask, start with the matrix of $h$ on $J$ and apply Lemma~\ref{t:sign} successively on the outside pairs, retaining all other indices as spectators. Each application has precisely the required normalization, since $R^{p/2}/R=R^\theta$. Averaging over masks gives the bound on the polynomial for $|z|\le\kappa$ without the exponential factor. Apply Cauchy's coefficient formula in this finite dimensional norm and sum from degree zero through $r$. The factor is one at $r=0$.
+
+\subsection{What a violation would imply}
+
+Fix $k$ sufficiently large. Suppose~\eqref{e:slow} were false. Take a sequence violating it with $C\to\infty$ and $c_1\to0$. Comparing with~\eqref{e:firstr}, since $b\ge1$, we obtain
+\[
+        j\to\infty,\quad b+r=o(j),\qquad
+        \calM(x)\ge e^{-o(j)}\calM(y) .
+\]
+All small-oh terms in the rest of this proof are for this fixed $k$. With $v=Px/\|Px\|$, every $h'$ in the range of $P$ satisfies
+\begin{equation}\label{e:test}
+                      |\langle v,h'\rangle|\le e^{o(j)} F(h').
+\end{equation}
+Indeed apply~\eqref{e:sectorM}--\eqref{e:filterCS} to $\langle h',T_A y\rangle$, then divide by $\|Px\|=e^{\omega(r+\beta j)}\calM(x)$.
+
+Expand $v=\sum_{|d|\le r}\Phi_d\otimes v_d$ and form
+\[
+                         w(\sigma)=\sum_{|d|\le r}g_d(\sigma)v_d .
+\]
+Thus
+\begin{equation}\label{e:testdual}
+    \E\|w\|^2=1,\qquad
+                  \big(\E F_j^*(w)^{p'}\big)^{1/p'}\le e^{o(j)} .
+\end{equation}
+For the second bound test against any $h$ and use $\E\langle w,h\rangle=\langle v,h^{[r]}\rangle$ with~\eqref{e:test} and~\eqref{e:transfer-sign}, then use duality. By Lemma~\ref{t:fourier} on the sign group, applied to scalar components with the triangle inequality for squared norms in $L_2$,
+\begin{equation}\label{e:w4}
+                         \E\|w\|^4\le e^{O(r)}=e^{o(j)}.
+\end{equation}
+
+Every \emph{fixed} partial assignment $H$ specifying $l$ pairs in $J$ has
+\begin{equation}\label{e:singleH}
+        \E\|P_H w\|^2=\|(I\otimes P_H)v\|^2\le e^{-2\omega\beta l}.
+\end{equation}
+To prove this, change the matching and reference on $J$ to agree with $H$, leaving $j-l$ pairs free. Use the same radius $r$ as before, now counting also the newly specified pairs. This cylinder contains the joint event of the old cylinder and $H$ on $x$ because these latter projections act on disjoint sets. Its weight in~\eqref{e:weighted} is larger by $e^{\omega\beta l}$, proving the bound by maximality.
+
+\subsection{Agreement under noise}
+
+By~\eqref{e:testdual}--\eqref{e:w4} and Cauchy--Schwarz, the set $\{\|w\|\ge1/2\}$ has probability at least $e^{-o(j)}$. We may further require $F_j^*(w)\le \tfrac12 e^{j\theta/k^2}$ at a cost exponentially small in $j$, by Markov's inequality. On the resulting set $\Omega$, Corollary~\ref{t:coarsedual} applied to the normalized vector gives a choice $H=H(\sigma)$ of at least $(1-\eta)j$ pairs with
+\[
+                        \|P_H w(\sigma)\|\ge\tfrac12 e^{-\eta k j}.
+\]
+Set $h(\sigma)=P_{H(\sigma)}w(\sigma)$ there and zero elsewhere. It follows that
+$\E\langle w,h\rangle\ge e^{-2\eta kj-o(j)}$.
+
+Couple two sign strings $\sigma,\sigma'$ with each pair of corresponding signs uniform in its marginals and of correlation $\lambda\in(0,1)$, independently across the coordinates. For an event $\calA$ of signs we can choose an absolute $\lambda>0$ so that
+\begin{equation}\label{e:noise-set}
+         \Pr\{\sigma,\sigma'\in\calA\}\le\Pr(\calA)^{3/2}.
+\end{equation}
+Indeed the Fourier multiplier $T_t$ by $t^{|S|}$ on a Walsh character of support $S$ is a contraction from $L_2$ to $L_4$ for a fixed $0<t<1$, by the proof of Lemma~\ref{t:fourier}. By duality it is contractive from $L_{4/3}$ to $L_2$. The probability on the left for $\lambda=t^2$ is $\|T_t\ind_\calA\|_2^2$.
+
+For the same coupling, expanding $h$ in Walsh characters and using that $w$ has degree at most $r$, we have
+\begin{align}
+ \E\langle h(\sigma),h(\sigma')\rangle
+      &=\sum_S \lambda^{|S|}\|\widehat h(S)\|^2\notag\\
+      &\ge \lambda^r |\E\langle w,h\rangle|^2
+                              \ge e^{-4\eta k j-o(j)} .
+                                                    \label{e:noise-lower}
+\end{align}
+Here the first inequality uses Cauchy--Schwarz on degrees through $r$ and $\E\|w\|^2=1$.
+
+We will contradict~\eqref{e:noise-lower} by considering how many \emph{identical} prescribed pairs the two assignments have. This requires agreement of both endpoints, the sign and the character. Let $l=\lfloor0.9j\rfloor$.
+
+\begin{lemma}\label{t:incompat}
+If $H,H'$ each prescribe at least $(1-\eta)j$ pairs and have fewer than $l$ identical pairs, then
+\[
+                             \|P_H P_{H'}\|_{\op}\le e^{-k j/20}.
+\]
+\end{lemma}
+\begin{proof}
+A common signed edge with different characters gives orthogonal projections. Otherwise complete both assignments to full signed matchings on the $j$ pairs. Their signed permutations $U,U'$ differ on at least $(0.1-2\eta)j$ inputs, since each completion adds at most $\eta j$ edges. Over $\Fseven$, the rank of $I-U^\top U'$ is at least half that many. In fact on each nonsingleton cycle a kernel vector is determined by one entry, and on a negative singleton it must vanish.
+
+Within one species the pairing between the two full graph stabilizers has matrix $(I-U^\top U')\otimes J_i$ up to the common sign, with the signed permutations restricted to this species. This follows by subtracting the alternating pairing of the two $B$ images from that of the $A$ inputs. For the partial stabilizers delete rows and columns for omitted pairs in the scalar matrices. Summed across the species the rank loss there is at most $2\eta j$. Each form $J_i$ has rank $2m$. Hence the actual cross pairing has rank at least
+\[
+                  2m\big((0.1-2\eta)/2-2\eta\big)j .
+\]
+Apply Lemma~\ref{t:comm}, using $m=2ak$.
+\end{proof}
+
+The contribution of these pairs of assignments to~\eqref{e:noise-lower} has modulus at most $e^{-k j/20}$ by Cauchy--Schwarz and~\eqref{e:testdual}. For greater agreement, fix $l$ of the $A$ slots in $J$. Partition the subset of $\Omega$ prescribing all of them according to the exact assignments $H_0$ on those slots. Each event in this partition has probability at most
+\[
+                          u=4e^{2\eta kj-2\omega\beta l}
+\]
+by~\eqref{e:singleH}, since $\|P_{H_0}w\|\ge\|P_H w\|$ there. By~\eqref{e:noise-set} the probability of both strings in the same event is at most $u^{1/2}$ after summing, using disjointness. Sum over the at most $2^j$ subsets of slots. We have avoided a sum over permutations.
+
+By~\eqref{e:w4} the modulus of the remaining contribution to~\eqref{e:noise-lower} is at most $e^{o(j)}(2^j u^{1/2})^{1/2}$, by Cauchy--Schwarz first on the event and then on the two norms. This contradicts~\eqref{e:noise-lower} for sufficiently large fixed $k$. Indeed $\omega\beta=k/4000$ and
+\[
+                 \frac{2\cdot0.9/4000-2\eta}{4}>4\eta .
+\]
+The strict gap times $k$ absorbs $(\log 2)/2$. This completes the proof of Proposition~\ref{t:filterdecay}.
+

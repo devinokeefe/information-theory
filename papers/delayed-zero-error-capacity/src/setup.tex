@@ -10,6 +10,19 @@ The graph of a product is the tensor product of the graphs. Two pure inputs $x,y
 \]
 For general encoding channels one can restrict to a nonzero encoding Kraus operator and rescale it to an isometry by the same scalar conditions. We write $\alpha_C(S),\alpha_Q(S)$ for the two code sizes. These descriptions agree with the noncommutative graph formalism \cite{DSW}.
 
+\anote{Classical messages in the earlier constructions}
+In Shirokov's four-input example \cite[(11)]{Sh} every graph element commutes with the reversal matrix \cite[(5), (7)--(8)]{AZ}. Unit vectors of opposite reversal parity have zero cross terms against the whole graph.
+
+For the channel in \cite[\S\S2--4]{HeRate}, write $G=\F_2^k$. The graph is spanned by deformed translations $T(X_{s,t})$ on labels $(a,b)\in G^2$, with $X_{s,t}$ adding $(s,t)$. Consider the $2^k$ vectors
+\[
+                 x_u=2^{-k/2}\sum_{a\in G}(-1)^{u\cdot a}\ket{a,0},
+                 \qquad u\in G .
+\]
+For $t\ne0$ the translation takes the support out of the $b=0$ block. For $t=0$ the deformation is trivial there since $a\cdot0=0$. Thus $T(X_{s,0})x_u=(-1)^{u\cdot s}x_u$. All cross terms between distinct vectors vanish, giving at least $2^k$ perfect classical messages in one use. The flagged realization in \cite[\S4]{HeRate} is already degradable. Its Kraus operators $\ket j\otimes\sqrt{A_j}$ give a diagonal complementary output with probabilities $\Tr(A_j\rho)$. The receiver can reproduce it by reading the flag.
+
+The qutrit graph in \cite[(1)]{HeThree} is spanned by $I,H_t,E_{01},E_{10}$, where $H_t$ is supported on the last two coordinates in the basis $0,1,2$. All four matrices have zero $(0,2)$ entry, so $\ket{0}$ and $\ket{2}$ transmit a perfect bit.
+
+\anote{Transitivity}
 Call a matrix space $S$ \emph{transitive} over a field if for any two nonzero column vectors $x,y$ there is $A\in S$ with $x^\TT A y\ne0$. We use ordinary transpose $\TT$ in this definition, since over $\C$ the first vector is arbitrary. Thus transitivity over $\C$ means $\alpha_C(S)=1$ for a graph. Except when a field is specified, spans are complex. Real rational spaces are complex spans of matrices with rational entries.
 
 Tensoring with a transitive space spanned by rank-one matrices preserves transitivity \cite[Corollary~3.4]{DMR}. We use the following polynomial formulation over several fields.

@@ -1,0 +1,55 @@
+\section{Eliminating the counting loss in the spectral bound}\label{s:sharpen}
+
+We prove~\eqref{e:upperassume} at scale $K$. This is a bound on the measured eigenvalue law, separate from the later reduction in the number of terms in a vector expansion.
+
+\begin{lemma}\label{t:pressure}
+If~\eqref{e:smoothed} holds at scale $N$ for pure inputs, then
+$\sup_V \E (X_V)_+=o(K)$.
+\end{lemma}
+\begin{proof}
+By~\eqref{e:volume} the tail integral above $5K$ is $o(1)$. It suffices to show that for every $\epsilon>0$ the probability of $X_V>\epsilon K$ tends uniformly to zero. Suppose on the contrary this probability is bounded below along a sequence. Form $T_V$ as in~\eqref{e:fixing} using just these upper spectral projections. Its expectation on the input equals the indicated probability. Being a positive contraction it retains positive expectation bounded away from zero on the smoothed vector $\psi'$.
+
+\anote{Compressing each list together}
+Use~\eqref{e:HSactive} with $z=-\epsilon K$. The piece with $A$ word $W$ has active Hilbert--Schmidt norm at most $7^{-\epsilon K/2+o(K)}$. Truncate at singular value $7^{-10K}$, at negligible total operator cost over at most $7^{4K+o(K)}$ words. There are at most $7^{20K}$ singular pairs per word. On its enlarged active factors write $a_W,b$ for the log Hilbert dimensions on $A,B$. The active $B$ factor is the same for every word. The respective marginal densities of $\psi'$ there are bounded by $7^{-a_W+o(N)}I$ and $7^{-b+o(N)}I$ by~\eqref{e:smoothed} and equality of the nonzero Schmidt spectra.
+
+For each word take the sum of the active $A$ densities of \emph{all} left and right singular vectors in that list. Remove its spectral subspace above $7^{-a_W+w}$, which has rank at most $2\cdot7^{20K+a_W-w}$. Similarly remove on the active $B$ side the subspace above $7^{-b+w}$ for its sum. Take $w=o(N)$ greater than the marginal slacks plus $100K$. Each removed subspace has exponentially small mass on $\psi'$, at most $2\cdot 7^{-80K}$. Compress the truncated piece on both sides by the tensor product of the two remaining projections, writing $D_W$ for the result, extended by the inactive identity. The aggregate change of expectation on $\psi'$ tends to zero by Cauchy--Schwarz.
+
+This common compression keeps the active Hilbert--Schmidt bound. In the original list with both vectors compressed, each vector is subunit with squared Schmidt coefficients at most
+\[
+                                 7^{-\max(a_W,b)+w} .
+\]
+Indeed its marginal on either side is bounded by the compression of the corresponding sum, since the projection on the other side can only decrease the marginal. Use both bounds on the same Schmidt spectrum. The estimate includes arbitrarily unequal active dimensions.
+
+\anote{Two words}
+For the enlarged $A$ label spaces $R,R'$ of $W,W'$, put $\Delta=\dim(R+R')-\dim(R\cap R')$. We claim
+\begin{equation}\label{e:twowords}
+ \max\{\|D_W^\dagger D_{W'}\|_{\op},\ \|D_W D_{W'}^\dagger\|_{\op}\}
+                             \le 7^{-\Delta/8+o(N)} .
+\end{equation}
+Use the lists, costing at most $7^{O(K)}$ for this estimate alone. The contraction norm between two compressed vectors on their respective active factors is the supremum of their overlap with unit vectors $y,z$ on the respective inactive $A$ factors attached. Indeed these are the two test vectors for the operator on inactive $A$ obtained by contracting on the shared active $B$, and the remaining $B$ identity can be omitted. On the common physical $A$ system the two resulting densities are bounded by
+\[
+        7^{-\max(a_W,b)+w}P,\qquad 7^{-\max(a_{W'},b)+w}P',
+  \quad P=I_R\otimes\proj y,\qquad P'=I_{R'}\otimes\proj z .
+\]
+As in~\eqref{e:crossband} their overlap is bounded by the trace norm of the product of the two density square roots. Its square is at most $7^b$ times the squared Hilbert--Schmidt norm, since the purifying factor has dimension $7^b$.
+
+Only common Weyl labels of $P,P'$ contribute to their trace pairing. Apply the mask on $(R+R')^\perp$ to both and use Lemma~\ref{t:mask} on the projections divided by their traces. The radical dimension of this mask is $o(K)$, since the unadjusted sum is a column space at each site, the adjustments cost $o(K)$ and a subspace and its orthogonal have the same radical. Thus
+\[
+ \Tr(PP')\le 7^{a_W+a_{W'}-N+(2N-\dim(R+R'))/2+o(K)}.
+\]
+The resulting exponent for the squared overlap is bounded by
+\[
+ b-\max(a_W,b)-\max(a_{W'},b)+a_W+a_{W'}-\tfrac12\dim(R+R')+o(N)
+                    \le -\Delta/4+o(N)
+\]
+using $\max(x,b)\ge(x+b)/2$ and $\dim R=2a_W$. This proves~\eqref{e:twowords}.
+
+\anote{Colouring}
+The distance $\Delta$ is at least $\ell$ times the Hamming distance of the two words minus $o(K)$. Choose $\delta\downarrow0$ so slowly that both cross norms in~\eqref{e:twowords} are at most $7^{-30K}$ for distance in sites greater than $\delta n$. Partition by greedy colouring into classes with that separation within a class. The number of colours is at most the largest Hamming ball size,
+\[
+                              2^n(7^{4k+O(1)})^{\delta n}=7^{o(K)} .
+\]
+In a class the squared norm of the sum is at most the norm of $\sum D_W^\dagger D_W$ plus $7^{-20K}$ by the first cross estimate. The latter positive sum has the same norm as the block Gram operator with entries $D_W D_{W'}^\dagger$, by stacking the maps in a column. Its norm is at most $\max_W\|D_W\|_{\op}^2+7^{-20K}$ by the second cross estimate. The diagonal term uses just the preserved Hilbert--Schmidt bound, with no list count. Even after summing the class norms we obtain $o(1)$, a contradiction.
+\end{proof}
+
+Lemma~\ref{t:transfercolumns} now applies at the fine scale. Hence~\eqref{e:fixing} holds with $z=o(K)$, and we will henceforth use those operators, whose pieces have active Hilbert--Schmidt norm at most $7^{o(K)}$.

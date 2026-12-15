@@ -1,0 +1,32 @@
+\section{A fixed control program}\label{s:spec}
+
+Here are explicit finite choices for the counter program of Section~\ref{s:score}.
+
+
+Index counters $s,u,J_0,X,R,B$ in that order. The latter four begin at zero. The state numbers are $0$ for $\ttstate{start}$, $1$ for $\ttstate{copy}$, $2$ for $\ttstate{restore}$, $3$ for $\ttstate{more}$, $4+d$ for $\ttstate{div}_d$ with $0\le d\le9$, $14$ for $\ttstate{move}$ and $15$ for $\done$. The initial state is $\ttstate{start}$. Each forward transition increments $s$ and decrements $u$. Other fields hold unless mentioned. In Table~\ref{tab:counter} each line describes a single tick, with executing a digit part of that tick. A prime denotes the next value.
+\begin{table}[htbp]
+\centering
+\caption{The blind control program. The guard tests the current value.}\label{tab:counter}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+State & Guard & Additional changes & Next state\\
+\midrule
+$\ttstate{start}$ & always & $J_0'=J_0+1$, reset register and bits & $\ttstate{copy}$\\
+$\ttstate{copy}$ & $J_0>0$ & $J_0'=J_0-1,\ X'=X+1,\ R'=R+1$ & $\ttstate{copy}$\\
+ & $J_0=0$ & none & $\ttstate{restore}$\\
+$\ttstate{restore}$ & $R>0$ & $R'=R-1,\ J_0'=J_0+1$ & $\ttstate{restore}$\\
+ & $R=0$ & none & $\ttstate{more}$\\
+$\ttstate{more}$ & $X>0$ & none & $\ttstate{div}_0$\\
+ & $X=0$ & none & $\done$\\
+$\ttstate{div}_d$ & $X>0$ & $X'=X-1,\ B'=B+\ind_{\{d=9\}}$ & $\ttstate{div}_{(d+1)\bmod 10}$\\
+ & $X=0$ & execute digit $d$ & $\ttstate{move}$\\
+$\ttstate{move}$ & $B>0$ & $B'=B-1,\ X'=X+1$ & $\ttstate{move}$\\
+ & $B=0$ & none & $\ttstate{more}$\\
+$\done$ & always & none & $\ttstate{start}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A reset sets the term to one and the answer to zero. Digit $0$ resets only $W$. Digits $1$ through $6$ use the three data generators in order, each followed by its inverse in this list. Digits $7,8,9$ update only the bits as in Section~\ref{s:score}. The copy and restore loops leave $J_0$ intact and put it in $X$. Each division reads $X\bmod10$ and replaces $X$ by its quotient, with both scratch counters cleared on returning to $\ttstate{more}$. This verifies the enumeration. For example the first nine completion times from tick zero are $10,24,41,61,84,110,139,171,206$.
+

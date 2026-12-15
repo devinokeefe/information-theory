@@ -1,0 +1,83 @@
+\section{Channels that are simple in isolation}\label{s:activation}
+
+This application needs the version with different parameters at different positions, proved in~\eqref{e:hetero}. It concerns tensor products of two channels. Mixing the very same pair of maps has a different effect.
+
+\begin{theorem}[Pairing two members of a segment]\label{t:activation}
+There is an affine segment $M_y=(1-y)M_0+yM_1$ with real rational endpoint Choi matrices with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item The positive, strictly ordered values $Q,\prv,C$ are constant along the segment, computable and equal to their respective one-use optima.
+\item For every two distinct computable $y,z\in[0,1]$, each of the three capacities of $M_y\otimes M_z$ is strictly superadditive and has degree $\Dzero$.
+\end{enumerate}
+On a second such segment satisfying (i), there is a constant $\theta_*\in(0,1)$ of degree $\Dzero$ such that all three capacities are additive at $y,z$ with $|y-z|\le\theta_*$. All three are strictly superadditive when $|y-z|>\theta_*$ and in that case all have degree $\Dzero$ for computable $y,z$.
+\end{theorem}
+
+In the second assertion, deciding full additivity has Turing degree $\Dzero$ on rational parameters, even with one member fixed at zero. Here and throughout, additivity at two channels compares their regularized rates with the regularized rate of their product. A stronger version of Theorem~\ref{t:spectrum} will follow as well.
+
+\subsection{A general product calculation}
+
+Take a common fixed architecture in each of the three sectors of Proposition~\ref{t:joint}, allowing the sectors to differ from one another. Use parameter-independent offsets $a_0$ in~\eqref{e:hetero}. Suppose a pair of parameter values satisfies the following in each sector $i$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item The score supremum for either constant parameter is zero, attained on one point.
+\item On any string using the two parameters, the supremum $V_i$ of~\eqref{e:hetero} is at most $v_i^*$. For the string consisting of one of each it is exactly $v_i^*$.
+\end{enumerate}
+Write $h_{i,0}=g_i-a_{0,i}\log 7$ and
+\[
+                         h_i'=h_{i,0}-\lambda_i v_i^*\log7 .
+\]
+The capacities on one channel are given by~\eqref{e:jointq}--\eqref{e:jointc} with $h_{i,0}$. The single-use constructions attain them, including the optimal distribution on the three input sectors for classical messages. On the product they are
+\begin{align}
+       Q&=2(r_Q-h_Q'),\nonumber\\
+    \prv&=2(r+g_P-h_P'),\label{e:product}\\
+       C&=2\log\big(e^{r_Q}+e^{r+g_P}+e^{g_C-h_C'}\big).\nonumber
+\end{align}
+Indeed every substring left after fixing sectors obeys~\eqref{e:charge} with the indicated $h_i'$, by~\eqref{e:hetero}. This is true for arbitrary nonzero modes, irrespective of the balance of the two parameters in that substring. The bounds $0\le h_i'\le g_i$ follow from sharpness on balanced repetitions. Thus the converse of Section~\ref{s:triple} applies on all $2n$ positions of $n$ copies. For $Q$ and $\prv$ use only the corresponding sector, attaining the balanced entropy limit. For $C$ use the Gibbs probabilities of~\eqref{e:product} independently at all $2n$ positions. The expected absolute difference between the counts of the two parameters in sector $C$ is $O(\sqrt n)$ by the variance bound. Pair as many as possible and repeat the same fixed near-optimal balanced block on those positions. The expected unused count is $O(\sqrt n)$ plus twice the fixed blocklength. Take $n$ to infinity and then the tolerance to zero. This proves~\eqref{e:product}.
+
+\subsection{A difference whose sum vanishes on each factor}
+
+Use a Boolean test $b(x)$ from Corollary~\ref{t:oneboolean} with mean supremum $v$ of degree $\Dzero$ and with every finite mean at most $1/2$. The last condition follows by using at least three generators before the last reduction in Section~\ref{s:score}, padding with unused ones if needed. Thus $v$ is a known positive affine transformation of $\val$ in~\eqref{e:value}, meaning that the slope is positive and the two coefficients are rational. Introduce an independent permutation $T$ and form the local difference $b(x)-b(Tx)$. Fixed points at $Tx$ are read by conjugation. Its sum is zero in every finite action.
+
+Two further permutations $R,U$ define an active set with bit
+\[
+                       A(x)=(1-z_R(x))z_U(x).
+\]
+This bit is automatically zero on one point. Any desired active set is possible after duplicating the action and using $U=I$ and swapping copies by $R$ precisely on the set. Fix a rational $0\le q_0<v$. Use the local score
+\begin{equation}\label{e:diff}
+ A(x)\,[y(b(x)-b(Tx))-q_0]
+           -K\sum_G |A(x)-A(Gx)| ,
+             \qquad 0\le y\le1 ,
+\end{equation}
+where $G$ ranges over the generators of $b$ together with $T$. All monomials after expansion, including those in the absolute differences of bits, contain an active-set query. The formal constant coefficient is zero. Choose $K$ larger than twice the sum of the lengths of all queried walks in the two occurrences of $b$.
+
+On the active set complete each restricted generator to a permutation independently. At any point whose queried paths stay inside, no reward changes. Those with a first exit are at most the total length times the number of crossing edges, by counting separately at each step using bijectivity of every prefix. The sum in~\eqref{e:diff} over all positions counts crossings in both directions, including those needed for inverse steps. Thus the change is covered by the penalty. The resulting upper bound is the total reward on an action just on the active set. The empty set gives zero.
+
+On that action the sum of $b-b\circ T$ vanishes. For two parameters $y,z$ subtract the smaller parameter times this zero sum. The positive contribution before the charge $q_0$ is at most $|y-z|$ times the number of successes of $b$ on the active set. This gives (a) and the upper bound in (b) with
+\[
+                         v_i^*=(|y-z|v-q_0)_+ .
+\]
+Use the same score in each sector. When the last display is positive, approach it on a balanced string by making every point active. Take an even multiple of a near-optimal action for $b$, placing all successes in the half of larger parameter. There are enough failures to send that entire half into them by $T$. Complete $T$ arbitrarily on the other half. Duplication to realize the active set preserves this construction. Thus (b) holds.
+
+Take $q_0=0$ for the first segment and $0<q_0<v$ for the second. Such a rational can be found by enumeration of finite witnesses. Equations~\eqref{e:product} give Theorem~\ref{t:activation} with $\theta_*=q_0/v$ in the second case. In the strictly superadditive regime all three joint values determine $v$ by computable operations at fixed computable distinct parameters. Wang~\cite[Theorem~1]{WangAdd} gives extensive superadditivity of ordinary classical capacity. For a fixed helper giving positive joint quantum capacity with every positive-private-capacity partner see~\cite[Theorem~S17]{ZhuWangA}. A fixed partner can also yield a strict quantum gain over an interval of depolarizing channels~\cite[Proposition~5]{Bhalerao}. Here all three individual rates are positive, constant and given by one-use formulas, while the three joint values can each have degree $\Dzero$.
+
+\subsection{A fixed auxiliary channel for prescribed degrees}
+
+\begin{theorem}\label{t:helper}
+The segment $N_t$ of Theorem~\ref{t:spectrum} can be taken to be
+\[
+                    N_t=H\otimes((1-t)L_0+tL_1).
+\]
+The three factors $H,L_0,L_1$ have real rational Choi matrices. On their whole convex hull all three individual rates are constant, computable, and attained in one use. Each joint capacity strictly exceeds the sum of its two individual values for every $t$.
+\end{theorem}
+\begin{proof}
+In each sector separately use any affine local score $f_t$ from Lemma~\ref{t:line}, encoding colours first, and add one to its reward. Its supremum $V_t$ is strictly positive, and $|f_t|\le B$ for a fixed integer $B\ge1$. Use new $R,U,T$ as above, and parameters $(y,t)$ in the triangle $0\le t\le y\le1$. The score now is
+\begin{equation}\label{e:helper}
+    A(x)f_t(x)-4B\big((1-y)A(x)+yA(Tx)\big)
+          -K\sum_G|A(x)-A(Gx)| ,
+\end{equation}
+where $G$ runs over the generators used in $f_t$. Take $K$ larger than $2B$ times the sum of lengths of the queried walks. This score is affine on the triangle with zero formal constant monomial. The proof of~\eqref{e:hetero} applies unchanged, using maxima over the three vertices for the uniform coefficient bounds. Every subsequent channel operation has affine Choi dependence, so the three vertices generate precisely its image. At constant parameters the penalty in parentheses sums to the entire active count. Thus (a) holds everywhere.
+
+Use the vertex $(0,0)$ for $H$ and the opposite edge $(1,t)$ for the other factor. Call their positions low and high respectively. In any string of length $n$, let $a$ be the active count, $l$ the number of active low positions, and $d$ the number of high positions whose $T$-image is active. Replace $f_0$ by $f_t$ on active low positions, at cost at most $2Bl$. Complete the restricted action on the active set as before. The total score is at most
+\[
+                  a V_t+2B l-4B(l+d)\le n V_t/2 .
+\]
+Indeed, if the two position counts are $n_L,n_H$, then $l\ge(a-n_H)_+$ and $d\ge(a-n_L)_+$, so $l+d\ge(a-n/2)_+$, and $V_t\le B$. At equal counts make exactly the high positions active. Put a near-optimal action there and use $T$ to swap the two halves. No crossing penalty for $T$ is present in~\eqref{e:helper}. As above use duplication as needed. This proves (b) with $v_i^*=V_t/2$ for that sector. Now~\eqref{e:product} gives precisely the required degrees and strict inequalities.
+\end{proof}

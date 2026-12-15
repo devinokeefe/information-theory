@@ -1,6 +1,6 @@
 # Reproducing the finite checks
 
-Run from the repository root with normal assertions enabled. The reference environment was CPython 3.12.10 with NumPy 2.4.6. Only `path_checks.py` and `replication/stress.py` require NumPy. All scripts run offline. Every command below should exit with status zero. The exact tests are deterministic. Only the last set uses floating-point tolerances.
+Run from this directory with normal assertions enabled. The reference environment was CPython 3.12.10 with NumPy 2.4.6. Only `path_checks.py` and `replication/stress.py` require NumPy. All scripts run offline. Every command below should exit with status zero. The exact tests are deterministic. Only the last set uses floating-point tolerances.
 
 ## Matrix layout
 

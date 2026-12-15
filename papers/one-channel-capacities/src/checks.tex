@@ -1,0 +1,13 @@
+\section{Finite checks and their scope}\label{s:checks}
+
+The following tests use Python integer arithmetic. From the directory containing \texttt{src} and \texttt{checks}, run \texttt{python -I -B -W error checks/verify.py} with assertions enabled. The file \texttt{CHECKS.md} gives the commands and transcripts for all tests.
+
+\begin{enumerate}[leftmargin=*]
+ \item \texttt{pencils.py} implements~\eqref{e:Gred} and~\eqref{e:anglepen} over $\Fseven$. It checks the two substitutions in Section~\ref{s:pencils} on the $64+54+54$ required ordered tests, printing the misses on the first substitution and the determinants on the second. It skips the four prescribed exceptional pencils. Their actual kernels follow from~\eqref{e:nil}.
+ \item \texttt{observable.py} implements the local rules of Theorem~\ref{t:score}, using signed generator numbers in walking order. Its $38$ bits comprise three for vertex type, two for first and final flags, four for the control state, three for the term, answer and signal, eight for incoming slot labels and $18$ for comparison activity. The $63$ permutations are the five names $D,G_1,G_2,G_3,W$, six lists, four duration matches, two signal matches, $28$ size requests and $18$ comparison permutations.
+ \item \texttt{witness.py} and \texttt{verify.py} compare the first $982$ outputs of the counter program against direct interpretation on a three-point action. They check every vertex of a $5376$-point finite truncation and detect three deliberate alterations. They also test an isolated accepting history of duration $206$ without the duration packing. This last history alone is not a legal full action for the construction.
+\end{enumerate}
+
+A separate integer test, \texttt{orbit\_check.py}, evaluates parity constraints at repeated questions and checks the use of one measurement per question in a four-point example over all triples of bit permutations for two specified sign actions. The local rules and control program use the same convention as the companion construction for the interference channel. They specify the fixed test and require no oracle.
+
+Additional tests using NumPy check small modular pullbacks in Part V and numerically evaluate the marginal in Section~\ref{s:joint} and the trace norm in~\eqref{e:five}. These checks leave the analytic and computability arguments to the proofs. They give no dimension threshold or numerical estimate of any capacity.

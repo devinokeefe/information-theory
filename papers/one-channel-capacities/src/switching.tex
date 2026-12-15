@@ -1,0 +1,65 @@
+\section{Randomizing two coordinates together}\label{s:switching}
+
+Put $R=\F_q^a\otimes_{\F_q}\F_q^2$ considered over $\Fseven$, so $\dim R=m$. In the two original coordinates $R\oplus R$ of Section~\ref{s:forms} pull the form back by $(P,P)$ with $P$ uniform in $\gl(R)$ over the prime field. This preserves every doubled line as a space. In general we need $h$ copies of $R$ with the \emph{same} $P$ in each, where $h=2$ or $4$. In this section $B$ denotes the current pullback of a fixed alternating form on these $h$ copies.
+
+Fix subspaces on the left and right in $R^h$. Let $A$ be the matrix of the pairing $B$ between them, keeping fixed bases. Take either an arbitrary such pairing with $h=2$, or an alternating restriction, with both spaces the same, with $h=4$. Let
+\[
+              z=\min(\#\text{rows},\#\text{columns})-\rank A.
+\]
+The two kernels $K_L,K_R$ have dimensions at least $z$. The following observation on how $z$ varies with $P$ will give simultaneous estimates for all the extension spaces.
+
+\subsection{Supports of a large kernel}
+
+Suppose $z\ge b$. On either kernel $K$ consider the two lists of coordinate maps
+\[
+                 X_i x=x_i\in R,\qquad
+                       Y_i x=(Bx)_i\in R^*,\qquad 1\le i\le h .
+\]
+Here $Bx$ is the covector $y\mapsto B(y,x)$. If a scalar combination within either list has rank positive but below $b/(10h)$, restrict to its kernel and repeat. At most $2h$ restrictions occur since each adds a linear relation to one list. On the remaining subspace $K'$ of dimension at least $4b/5$ choose minimal coordinate supports $U,V$ satisfying
+\[
+                   K'\subset R\otimes U,\qquad BK'\subset R^*\otimes V .
+\]
+Thus $U\le\Fseven^h$, $V\le(\Fseven^h)^*$, and each scalar observation of either list not identically zero has rank at least $b/(10h)$. Use subscripts $L,R$ to indicate the side, choosing identical restrictions in the alternating case.
+
+\begin{lemma}[A rank estimate from the two supports]\label{t:rankchange}
+Suppose that except on a set of probability at most $\beta$, for each $P$ with $z\ge b$ the restricted kernels above can be chosen to satisfy
+\begin{align}
+       \dim U_L+\dim V_L+\dim U_R+\dim V_R&\ge 2h,\label{e:nofall}\\
+        V_L(U_R)\ne0\qquad&\text{or}\qquad V_R(U_L)\ne0 .
+                                                      \label{e:der}
+\end{align}
+If $\log m=o(b)$ and $b\to\infty$, then
+\[
+                   \Pr(z\ge2b+2h)\le 7^{-\Omega(b^2)}+O(m)\beta.
+\]
+\end{lemma}
+
+\begin{proof}
+Sample independent uniform $v\in R,\ f\in R^*,\ t\in\Fseven$. Change $P$ to $P(I+t vf)$ if invertible, leaving it unchanged otherwise. This preserves the uniform law. In fact at fixed $v,f$, sending $t$ to $-t/(1+t f(v))$ permutes the permissible parameters and inverts their changes.
+
+For an arbitrary vector $x$ put $C_i(x)=f(x_i)$ and $D_i(x)=(Bx)_i(v)$. On each $K'$ the map $x\mapsto(C(x),D(x))$ surjects onto $U\oplus V$ with failure probability at most $O(7^{-b/(10h)})$ over $v,f$. To see this, a nonzero linear functional on that target uses a nonzero scalar observation from at least one of the lists. Conditional on the other random variable, its vanishing on $K'$ prescribes the corresponding functional on an image of dimension at least $b/(10h)$. Take the union over at most $7^{2h}$ functionals and over both sides. We need no independence between the two surjections.
+
+For a permissible $t$ the difference of pairings factors through the two maps $(C,D)$, on the left transposed, with middle matrix
+\[
+           \begin{pmatrix}t^2 B_v&t I\\ -tI&0\end{pmatrix}
+\]
+where $B_v$ pairs the copies of $v$ in the $h$ coordinates. This follows by expanding $B$ on the two changed vectors. The middle matrix is invertible for $t\ne0$. When both surjections hold,~\eqref{e:nofall} prevents a rank decrease. Indeed, writing the updated matrix as $A+L_0 R_0$ with inner dimension $2h$, consider
+\[
+                    \begin{pmatrix} A&L_0\\-R_0&I\end{pmatrix}.
+\]
+Its rank is $2h+\rank(A+L_0 R_0)$. Eliminating the pivots of $A$ instead gives a lower bound of $\rank A$ plus the ranks of $L_0^\top$ and $R_0$ on the respective kernels. The remaining upper left block is zero, so these two ranks add, and the surjections give the required sum.
+
+In addition,~\eqref{e:der} gives kernel vectors, one on each side, with nonzero first derivative of their pairing at zero. Choose one with pure $C$ observation and the other with pure $D$ observation. In the rectangular case append these to the rows and columns of an invertible minor of full old rank, using adapted bases. The determinant has nonzero linear coefficient. Its degree in $t$ is at most $2h=4$ by multilinearity, since the varied parts of all row vectors lie in one space of dimension at most $h$, and likewise for columns. In the alternating case take a nondegenerate part and append both kernel vectors. Use the Pfaffian of that restriction. Its linear coefficient is the Pfaffian of the nondegenerate part times the derivative pairing up to sign. The Pfaffian of a pairing on a list of vectors is alternating multilinear in that list, by the matching expansion. Its degree is thus at most $h=4$ here. In both cases among seven values of $t$, excluding at most one singular change, a positive fraction give strict rank increase.
+
+Consequently at a good point with $z\ge b$, an increase of $z$ has probability at most $O(7^{-b/(10h)})$ and a decrease has probability bounded below by a positive constant. All jumps have size at most $2h$. For $s\ge b+2h$, stationarity equates fluxes out of and into $\{z\ge s\}$. All strict decreases from $z=s$ leave this set, and entries start at $z\ge s-2h$. Hence
+\[
+           \Pr(z=s)\le C\big(7^{-b/(10h)}\Pr(z\ge s-2h)+\beta\big).
+\]
+Sum over $s\ge r$ at a cost $O(m)$, since the tested spaces have dimension at most $hm$. The coefficient on the preceding tail is still $7^{-\Omega(b)}$. Iterate from $r=2b+2h$ for $\lfloor b/(2h)\rfloor$ steps. The additive terms are bounded by a geometric series, giving the claim.
+\end{proof}
+
+We use a bounded number of applications in succession, with $b$ a sufficiently large fixed multiple of $b_0=\lceil k^{2/3}\rceil$ at each step. This choice satisfies
+\[
+                  \sqrt m=o(b_0),\qquad b_0=o(k),\qquad k=o(b_0^2).
+\]
+The number of column spaces is $7^{O(k)}$, since each is specified in a four-dimensional extension space. Even after a union over fixed-length tuples, the tail $7^{-\Omega(b_0^2)}$ remains of this order. We may include failures at preceding steps in $\beta$ and enlarge the fixed multiplier of $b_0$ to dominate all preceding rank tolerances by any needed constant.

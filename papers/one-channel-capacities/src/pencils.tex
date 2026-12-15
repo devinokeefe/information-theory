@@ -1,0 +1,46 @@
+\section{Two scalar substitutions for all doubled tests}\label{s:pencils}
+
+We show that on the doubled lines every ordinary pairing, and every pencil~\eqref{e:anglepen} on a distinct pair except the prescribed cases, has nullity at most $\lceil\sqrt\ell\rceil$ with probability tending to one. There is a short finite calculation. We include its details to separate scalar substitutions from the random-matrix argument.
+
+Write the two labels homogeneously as $(a_1,b_1),(a_2,b_2)$ with finite $t$ giving $(1,t)$ and infinity giving $(0,1)$. Write $g=(a_1+b_1)(a_2+b_2)+\mu a_1a_2+\lambda b_1b_2$. Multiply each block $G_{tu}$ by $\diag(\mathsf T^{-1},I)$ on the left and $\diag(I,\mathsf T)$ on the right. One obtains
+\begin{equation}\label{e:Gred}
+ \begin{pmatrix}
+ a_1b_2+b_1a_2-2a_1a_2 & g+a_1b_2(f+\mu s)\\
+ -g-b_1a_2(f-\mu s) &-\mu\lambda(a_1b_2+b_1a_2)-b_1b_2 h
+ \end{pmatrix},\qquad f=-\lambda+h/(2\lambda),
+\end{equation}
+where $h=\mathsf K\mathsf T$, $s=\mathsf S\mathsf T$ and scalars denote multiples of $I$. To verify the formula, expand the pairing of the two maps
+\[
+                     y\mapsto((a_i I+b_iB)y,(a_i+b_i)y).
+\]
+The cross term $J_c B$ has blocks $\mathsf T,-2\lambda I+\mu D_1,0,-\mu\lambda\mathsf T^{-1}$ in row order, and $B^\top J_c B$ is the leading coefficient in~\eqref{e:num}. This gives~\eqref{e:Gred}.
+
+\anote{Finite check}
+Treat $h,s$ in~\eqref{e:Gred} as scalars. For all $64$ ordered ordinary blocks, and the $54$ ordered pencils for each of $w=1,2$ after excluding identical labels and the two prescribed orientations at that $w$, at least one of
+\[
+                              (h,s)=(5,1),\quad(0,0)
+\]
+gives nonzero determinant. Here is the entire list of failures for $(5,1)$, with the determinants at $(0,0)$ in the last column. Use $7$ to encode infinity.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Test & Ordered pairs & Determinants in order\\
+\midrule
+Ordinary & $(1,1),(2,2),(2,4),(3,0)$ & $1,6,1,5$\\
+         & $(3,4),(5,0),(5,3),(7,2)$ & $6,1,5,4$\\
+$w=1$    & $(0,3),(3,0),(3,4),(4,3)$ & $2,2,4,4$\\
+$w=2$    & $(3,7),(7,3)$ & $2,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+One can reproduce the table by looping over both labels from $0$ to $7$, filling the four entries of~\eqref{e:Gred} with $f=4h-1$, and for the pencils arranging the four blocks as in~\eqref{e:anglepen}. In the loop for $w=1$ omit the unordered pair $\{6,7\}$, and for $w=2$ omit $\{6,0\}$, in addition to the diagonal. The accompanying script \texttt{checks/pencils.py} uses the permutation formula for determinants.
+
+\anote{Why this controls nullity}
+All matrices just considered have the form
+\[
+                 A_0\otimes I+A_1\otimes\mathsf K\mathsf T+
+                                      A_2\otimes\mathsf S\mathsf T
+\]
+for scalar matrices of size $j=2$ or $4$. Fix a vector $v\in\Fseven^j\otimes\Fseven^\ell$, let $W$ be the smallest scalar subspace such that $v\in W\otimes\Fseven^\ell$, and set $Q=A_1 W+A_2 W$. Write $v=\sum_i e_i\otimes v_i$ in a basis of $W$ so that the $v_i$ are independent. For membership in the kernel it is necessary that $A_0W\subseteq Q$. In that case $\dim Q\ge\dim W$ by the nonsingular scalar substitution. This inference does not require that the scalar substitutions themselves be admissible choices of the two random matrices.
+
+If $\mathsf K,\mathsf S$ were unrestricted independent uniform matrices, the random part on $v$ would be uniform in $Q\otimes\Fseven^\ell$ since $\mathsf T v_i$ are independent. With the skew and symmetric constraints, the restrictions to their span are uniform on spaces of codimension at most $10$ each. Indeed in a basis beginning with the prescribed vectors, using congruence on the matrices, only the upper left square of the prescribed columns is constrained. Hence the kernel probability is at most $7^{20-\ell\dim Q}$. For each $W$ at most $7^{\ell\dim W}$ vectors are considered, and the number of $W$ is bounded absolutely. This gives bounded expected kernel size. Markov's inequality proves the simultaneous nullity assertion for the fixed list.

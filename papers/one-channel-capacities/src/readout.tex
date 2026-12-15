@@ -1,0 +1,37 @@
+\section{Combining the two terminal measurements}\label{s:readout}
+
+This section concludes Theorem~\ref{t:inverse} given Proposition~\ref{t:forms}. We combine the two expansions in Corollary~\ref{t:partialterminal}, without requiring the paths or their intermediate choices to agree. Write $L_h$ for the single-site complement at $h=c,\infty$, so $Z_h$ is formed by these site spaces. The two $L_h$ span the whole label space at each site, since $c$ and $\infty$ are complementary. Their cross pairing is nondegenerate by~\eqref{e:angles}.
+
+\subsection{Predicting the two assignments simultaneously}
+
+Choose new parameters $b=o(k)$ and $\eta\downarrow0$ such that $\eta b n$ dominates $n$ and the logs of the counts and coefficient sums of the two expansions by a diverging factor. Require also that all exceptional sets have size $o(\eta n)$. These requirements are compatible by taking $\eta$ to zero sufficiently slowly. At each species choose an isotropic $b$-space in $L_c$ and an isotropic $b$-space in $L_\infty$ orthogonal to the first. This is possible since the subspace available for the second has dimension at least $m-b$ and hence has an isotropic part of dimension at least $(m-b)/2$. Use the same choices and bases throughout a species on both sides. Measure all these commuting characters on $A,B$, with branch projections $D_z$. Both the number of outcomes and the number of Weyls in the Fourier expansion of each projection are at most $7^{4bn}$.
+
+For each terminal type, the corresponding $b$-coordinate readings in a packet give an exact signed affine prediction on its own good output sites. The $B$ readings for this type on its good input sites alone are uniform. For each type and outcome choose the first compatible packet prediction, including its specified exception set, if one exists. Denote the two chosen signed assignments by $P_h(z)$.
+
+From the expansion for type $h$ projected by $D_z$, discard terms farther than $\eta n$ in signed Hamming distance from $P_h(z)$. If there is no prediction the projected sum is zero. For a fixed original normalized packet and a competing prediction at distance exceeding $\eta n$, restrict the comparisons to rows good for both and for which both input partners are good in the original packet. At most $o(\eta n)$ rows were lost by bijectivity. Before the deletions, the rank of the assignment difference on the tested coordinates was at least $b\eta n/2$. Deletion costs $o(b\eta n)$ in rank. Thus the probability of the competing prediction on this packet is at most $7^{-b\eta n/3}$ for sufficiently large parameters. Marginalize over the other terminal type in this estimate. As before, sum over predictions, take square roots, and use the coefficient sums. The resulting vectors $s_{h,z}$ satisfy
+\begin{equation}\label{e:jointbranch}
+                        \sum_z\|D_z\psi-s_{h,z}\|^2=o(1),
+                                 \qquad h=c,\infty .
+\end{equation}
+By Fourier expansion of each $D_z$, each $s_{h,z}$ is still a sum of packets of the same terminal type and exceptions, with characters possibly changed. Even summed over all branches the counts and coefficient sums are at most $7^{o(K)}$.
+
+\subsection{The cost of incompatible assignments}
+
+For assignments $P,Q$ on the two types, first ignore exceptions. The rank of the commutator pairing between their graphs is
+\[
+                            m\,\rank(I-P^\top Q),
+\]
+with the rank on the right taken on the $n$ site indices. Indeed within each species the pairing is the tensor product of the difference of the two site pairings with the nonsingular cross form between $L_c,L_\infty$. The ranks add over species. Removing the exceptional labels costs at most $m$ times the total number of exceptional sites, by restriction. By Lemma~\ref{t:comm} this bounds the modulus of the overlap of unit packets by seven to the power minus half the remaining rank.
+
+Take $\eta'\downarrow0$ sufficiently slowly that $\eta=o(\eta')$ and $m\eta' n$ dominates the log costs including the projections. Where both predictions exist but are at distance above $\eta'n$, all pairs of retained packets are at distance above $(\eta'-2\eta)n$. By the preceding bound and the cycle estimate their overlaps are at most $7^{-\Omega(m\eta' n)}$. Thus the sum over these branches of $|\langle s_{c,z},s_{\infty,z}\rangle|$ tends to zero. When a prediction is missing the inner product vanishes. By~\eqref{e:jointbranch} and Cauchy--Schwarz, the total input probability on all these branches tends to zero as well.
+
+\subsection{One partial Bell product}
+
+On every remaining branch use $P_c(z)$ as a common assignment. In each term of either expansion drop the stabilizers on its exceptional pairs and on pairs where its assignment differs from this one. This discards constraints on only $o(n)$ pairs and requires no decomposition. All remaining character subspaces belong to subgroups of the \emph{same} signed Bell graph, so their projections commute. Let $Q_{h,z}$ project onto the sum of the indicated character spaces for each list. By~\eqref{e:jointbranch} and $I-QR\le (I-Q)+(I-R)$ for commuting projections,
+\[
+            \sum_{\text{remaining }z}\|Q_{c,z}Q_{\infty,z}D_z\psi\|^2
+                                                       =1-o(1).
+\]
+The product projection is the join of at most the product of the two list sizes of pairwise intersections. On every common good pair the two terminal label spaces span the full space. Hence every nonzero intersection is contained in a partial Bell character space, unrestricted on just $o(n)$ pairs. Indeed the two sets of compatible characters fix the character on the span, and the matching and signs there are common.
+
+By the union bound for commuting projections and the $7^{o(K)}$ count, some branch and partial Bell projector satisfy $\|P_H D_z\psi\|\ge 7^{-o(K)}$. Expand $D_z$ in at most $7^{4bn}$ Weyls with coefficients of modulus at most one. One term retains a bound $7^{-o(K)}$. Undo its Weyl by changing the graph characters. This gives the required projection on $\psi$ itself and proves Theorem~\ref{t:inverse} subject to the one-site construction.

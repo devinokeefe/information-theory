@@ -1,0 +1,104 @@
+\section{The private converse with a quantum memory}\label{s:jointkey}
+
+Let $M$ index an arbitrary ensemble of inputs. At each setting use computational measurements of $H,H_C,K$ in estimates, denoting their classical outcomes by the same letters. We do \emph{not} pinch $U$ at Bob. Write $R$ for his $\calA$ output, $D$ for the $\calB$ data before its displacement, and $B=R D'$ for the residual Bob output of these channels after pinching $H$. Define
+\[
+ \begin{gathered}
+       V=(M,H,H_C),\qquad u=bR_B+cR_C-H(H,H_C),\\
+       u_B=bR_B-H(H),\qquad u_C=cR_C-H(H_C).
+ \end{gathered}
+\]
+Thus $u\ge u_B+u_C$. Write $T$ for the independent $q$-subset of $\CC$ successes, $I=T^c$ for failures. Use $Y_T,Z_T$ for the systems in~\eqref{e:sym} before the final displacement, and $Z'_T$ for the displaced system. At Eve discard the $\calA$ registers and measure her $\calB$ registers in the computational basis. This leaves
+\[
+       Z_B=K+f_t(H),\qquad E_0=(Z_B,X_I),\qquad E=E_0 Z'_T .
+\]
+Here $t$ is applied coordinatewise as in~\eqref{e:stateb}. The joint state after these measurements and the two pinchings at Bob is exactly the one obtained by first measuring the three designated computational inputs. Indeed $H,Z_B$ determine $K$ and the measured phases have no effect. Thus the conditional state on $R D K X$ given $V$, before the last two channels' operations, is independent of their settings. All the estimates below take expectations of quantities at fixed settings.
+
+\subsection{Keeping the displacement charge}
+
+In a state on $B_1 E$, pinching a subsystem of $B_1$ in a basis with outcome $W$ increases the entropy of $B_1$ by at most $H(W|E)$. For a purification with further system $L_0$, the pinched entropy is $H(W)+S(E L_0|W)$ by purity in every branch, and the original is $S(E L_0)$. Their difference is $H(W|E L_0)\le H(W|E)$.
+
+Apply this to $H,H_C$ at Bob on each letter state with the processed $E$ above. His conditional letter entropy is at least $I(H H_C:E|M)+S(BY_T|V)$. Upper bound his mean-state entropy by pinching and using log dimensions. After subtracting Eve's information the private difference is bounded by
+\begin{equation}\label{e:key0}
+ a r_A+b(R_B+g_B)+cR_C-u+
+      \E\big[|T|g_C-S(BY_T|V)-I(V:E)\big].
+\end{equation}
+Expand
+\[
+  I(V:E)=I(V:E_0)+S(Z'_T|E_0)-S(Z_T|V E_0)
+\]
+since the displacement is known given $V$. By~\eqref{e:chargecontrol}, at fixed $T$ and the other settings, averaging over the choice of control block gives
+\[
+       \E S(Z'_T|E_0)\ge |T|g_C-\delta[u_C+I(H_C:E_0 Z_T)].
+\]
+For the information on the right,
+\[
+ I(H_C:E_0 Z_T)
+   \le I(V:E_0)+I(V:Z_T)+I(Z_T:E_0|V).
+\]
+This is the chain rule and nonnegativity of $I(Z_T:E_0)$. Also
+\[
+      \E I(V:Z_T)\le \E I(V:X_T)\le \E I(V:X_I)
+                                      \le \E I(V:E_0).
+\]
+The middle step couples a random $q$-subset inside a random $(1-q)$-subset for comparison of the averages on the original state. The original state is independent of the subset choices. Finally, by the symmetry in~\eqref{e:sym},
+\[
+ S(BY_T|V)-S(Z_T|V E_0)
+         =S(B|V)-I(B:Y_T|V)+I(Y_T:E_0|V).
+\]
+It follows that the amount subtracted from $a r_A+b(R_B+g_B)+cR_C$ in~\eqref{e:key0} is at least
+\begin{align}
+ \calL={}&\E S(B|V)+u-\delta u_C+(1-2\delta)\E I(V:E_0)\nonumber\\
+         &-\E\big[I(B:Y_T|V)-(1-\delta)I(Y_T:E_0|V)\big].
+                                                       \label{e:key1}
+\end{align}
+
+\subsection{Charging correlations with the successful positions}
+
+For any state of $B,X,V$ fixed before the subset choice and local channels $X_i\to Y_i$,
+\begin{equation}\label{e:colours}
+ \E\big[I(B:Y_T|V)-I(Y_T:X_I|V)\big]\le
+                  (m_1-1)^{-1}\E I(B:X_I|V).
+\end{equation}
+Give each position an independent uniform colour in $[m_1]$, forming sets $T_j$ each distributed as $T$. For the comparison apply the channels simultaneously on all positions. For $j<m_1$ the input $X_{T_j^c}$ can be processed into $Y_{<j}$ on the earlier colours. The corresponding left summand is bounded above by
+\begin{align*}
+  I(B:Y_{T_j}|V)-I(Y_{T_j}:Y_{<j}|V)
+     &= I(B:Y_{T_j}|V Y_{<j})-I(Y_{T_j}:Y_{<j}|VB)\\
+     &\le I(B:Y_{T_j}|V Y_{<j}).
+\end{align*}
+The sum telescopes to $I(B:Y_{T_{m_1}^c}|V)$, bounded by $I(B:X_{T_{m_1}^c}|V)$. This proves~\eqref{e:colours}.
+
+Use~\eqref{e:colours} with weight $1-\delta$ since $E_0$ contains $X_I$. With weight $\delta$ use $\E I(B:Y_T|V)\le\E I(B:X_I|V)$ by the subset comparison. In these estimates discarding $Z_B$ leaves the correct $B$ marginal. The last expectation in~\eqref{e:key1} is therefore at most
+\[
+           \eta\,\E I(B:X_I|V),\qquad
+                    \eta=(m_1-1)^{-1}+\delta\le\alpha/8.
+\]
+
+\subsection{The second control pays the balance}
+
+Put
+\[
+               D_0=\E S(RD|V),\qquad v=br-\E H(K|V X_I).
+\]
+The data here are still undisplaced. By Corollary~\ref{t:retained} with $R$ retained, at each $V$ and fixed first-channel setting,
+\begin{align}
+       \E S(B|V)&\ge b h_B+(\alpha-\gamma)D_0-\gamma v,\label{e:keydata}\\
+       \E I(B:X_I|V)&\le 2D_0+\gamma v.\label{e:keycorr}
+\end{align}
+For~\eqref{e:keydata}, conditioning the classical control entropy on $X_I$ only increases its price. For~\eqref{e:keycorr}, $B$ uses $RD$ and only the sampled symbols $K_j$. In the chain rule with those symbols first, the term from $RD$ costs at most $2D_0$ by the entropy triangle inequality and classical conditioning. The first term costs at most $\gamma v$ by the sampled conditional entropy bound given $V X_I$.
+
+Couple $t$ in~\eqref{e:stateb} with a second choice $t'$ of the same law, different at every position. At each site partition the unit interval into intervals of the specified probabilities and translate a uniform point by $1/2$ modulo one. Every interval has length at most $1/2$. With the same measured records form $Z'_B=K+f_{t'}(H)$. At each pair of settings the difference $Z_B-Z'_B$ is a surjective linear function of $H$ since different blocks are used or one shift is zero. Thus
+\begin{align*}
+ H(Z_B|X_I)+H(Z'_B|X_I)&\ge H(Z_B-Z'_B|X_I)
+                                 +H(Z'_B|Z_B-Z'_B,X_I)\\
+ &\ge br-u_B-I(H:X_I)+H(K|V X_I).
+\end{align*}
+For the last line bound the lost entropy in the difference map by its log fibre size. In the other term condition further on $V$. Subtracting twice the mean of $H(K|V X_I)$ and adding $2\E I(V:X_I)$ bounds $2\E I(V:E_0)$ from below. Since $H$ is included in $V$, this gives
+\[
+                         u+\E I(V:E_0)\ge v/2 .
+\]
+Insert these inequalities in~\eqref{e:key1} to obtain
+\[
+ \calL\ge b h_B+(\alpha-\gamma-2\eta)D_0+
+            \big[(1-2\delta)/2-(1+\eta)\gamma\big]v .
+\]
+Both coefficients are nonnegative by~\eqref{e:statemargin}. This proves~\eqref{e:stateP} and Proposition~\ref{t:arbitrarycounts}.

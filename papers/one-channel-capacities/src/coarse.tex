@@ -1,0 +1,82 @@
+\section{From random rows to operators on columns}\label{s:coarse}
+
+Compare~\cite[Appendix~A.4]{WangEC} for a related grouping of Pauli coefficients in a weighted purity bound. Here we group Weyl labels according to their row spans. Fix an input as in Theorem~\ref{t:inverse}. Let $\uu$ be the random array of $A$ row subspaces. Allow any prescribed array $V$ of column spaces at the $B$ sites, with any dimensions, and put
+\[
+          d_V=\ell\sum_i\dim_q V_i,\qquad D_0=7^{2N}.
+\]
+Write $\rho_{\uu,V}$ for the output of the corresponding conditional expectation, and
+\[
+                   h(V)=\E_{\uu}\big(2N-S(\rho_{\uu,V})\big).
+\]
+At any fixed $V$ sample $\uu$ and then an eigenvalue $\gamma$ of $\rho_{\uu,V}$ according to its spectral mass. Define the random variable
+\[
+                         X_V=\log(D_0\gamma)-d_V/2 .
+\]
+Thus $\E X_V=h(V)-d_V/2$.
+
+\subsection{Counting spans}
+
+For an $A$ label at each site, an $a$ by $4$ matrix over $\F_q$, take the span of its rows in $\F_q^4$. We use the word $W$ of these spans. The chance that a matrix of rank $r$ survives the random row mask is the chance that a uniform $a/2$-space contains its column image. It is
+\[
+               \prod_{t=0}^{r-1}\frac{q^{a/2}-q^t}{q^a-q^t}
+                  \le q^{-ar/2}.
+\]
+Thus survival of a label with word $W$ costs at most $7^{-d_W/2}$. There are at most $7^{4K+O(n)}$ words, by the subspace count in dimension four over $\F_q$.
+
+Use $F(W,V)$ here for the purity times $D_0$ of the output with \emph{column} masks $W,V$ on the two sides. The normalized purity of any masked output is the sum of squared input Weyl expectations over retained labels. For terms where the $A$ labels have exact row spans $W$, enlarge to all labels in the expansion of $W$. Lemma~\ref{t:mask} and Proposition~\ref{t:forms}(a) give
+\begin{align}
+ \E 7^{X_V}
+    &=7^{-d_V/2}\E_{\uu} D_0 \Tr\rho_{\uu,V}^2 \notag\\
+    &\le\sum_W 7^{-(d_V+d_W)/2} F(W,V)
+                               \le 7^{4K+o(K)}.                    \label{e:volume}
+\end{align}
+This is uniform over $V$ and the input. In particular $\E (X_V)_+=O(K)=o(N)$. Later we will sharpen this estimate to $o(K)$ on the inputs of interest.
+
+\subsection{Prescribing an arbitrary column array}
+
+The following argument works at scale $s_0=N$ now and at $s_0=K$ after the sharpening. Assume
+\begin{equation}\label{e:upperassume}
+                         \sup_V \E (X_V)_+=o(s_0).
+\end{equation}
+
+\begin{lemma}\label{t:transfercolumns}
+Under~\eqref{e:inverse-in} and~\eqref{e:upperassume},
+$\sup_V\E|X_V|=o(s_0)$.
+\end{lemma}
+\begin{proof}
+Put $g(V)=h(V)-d_V/2$. This is supermodular under coordinatewise sum and intersection by Lemma~\ref{t:mask} and the dimension formula. It is bounded above by $o(s_0)$ uniformly. For $V$ an array of independent uniform planes, $\E_V g(V)\ge-o(s_0)$ by~\eqref{e:inverse-in}, since $d_V=N$. Call this property of a random array saturation. For any two coupled saturating arrays, both their intersection and sum saturate. Indeed the sum of their mean $g$ values can only increase under this operation, and each resulting mean still has the same uniform upper bound. A bounded number of such operations preserves saturation.
+
+Here is an explicit construction with the same operations at all sites, using independent randomness between sites. An intersection of two uniform planes coupled to meet in a line gives a uniform line, by applying a uniform change of basis to a fixed pair. Given instead a prescribed line $L$, sample two distinct planes through $L$ in an invariant way and in each choose two distinct lines other than $L$, uniformly. Each of these four lines is uniform among the lines other than $L$, by transitivity of the stabilizer of $L$. Summing the two lines in each plane and intersecting the resulting planes produces $L$. The same two sums and intersection can produce zero, using a uniform ordered complementary pair of planes and two uniform distinct lines within each. Finally, sum four such results to produce any prescribed space, padding a basis with zero choices. All sums with more than two inputs can be taken successively.
+
+The required random lines at the start of these operations have uniform marginals at each site, up to the exclusion of a single specified line. Couple each such line to a uniform one with discrepancy probability $O(q^{-3})$ per site. This can be done by independent randomization given each initial line, independently between sites, without requiring independence between the different arrays. The change in mean $g$ per array is $O(Nq^{-3})=o(K)$, since one site costs $O(m)$ by Lemma~\ref{t:mask}. Thus those arrays also saturate. The fixed construction proves saturation for every deterministic $V$, uniformly. This and~\eqref{e:upperassume} give the claim.
+\end{proof}
+
+\subsection{Operators nearly fixing the vector}
+
+Take spectral projections $P_{\uu,V}$ on eigenvalues with
+\[
+                        \log(D_0\gamma)\ge d_V/2-z
+\]
+where $z=o(s_0)$ is large enough that the missed mean mass tends to zero, uniformly by Lemma~\ref{t:transfercolumns}. Each projection belongs to the retained algebra and has normalized trace at most $7^{-d_V/2+z}$. Therefore the positive contractions
+\begin{equation}\label{e:fixing}
+                  T_V=\E_{\uu}P_{\uu,V},\qquad
+                          \|T_V\psi-\psi\|=o(1)
+\end{equation}
+nearly fix the \emph{input} vector, since the conditional expectation preserves the expectation of a retained projection. Any bounded-length ordered product of these contractions also nearly fixes it by telescoping.
+
+Group the Weyl expansion of $T_V$ according to the exact $A$ word $W$, writing the pieces $T_{W,V}$. They are supported on the column algebras of $W,V$ and satisfy
+\begin{equation}\label{e:HSnormalized}
+                   D_0^{-1}\|T_{W,V}\|_{\hs}^2
+                          \le 7^{-(d_W+d_V)/2+z}.
+\end{equation}
+Indeed for each Weyl coefficient of $P_{\uu,V}$ apply Cauchy--Schwarz to the expectation with the indicator that this coefficient is allowed. The indicator costs at most $7^{-d_W/2}$ in the squared bound. Sum the mean squares by orthonormality for normalized trace and use the trace bound for the projections. This argument holds with any real $z$ and no concentration assumption.
+
+Enlarge each column space to a nondegenerate one, adding at most $o(k)$ dimensions per site using Proposition~\ref{t:forms}(a). Pair each radical basis with dual vectors in the orthogonal complement of a maximal nondegenerate part. Use the same $B$ enlargement at a given $V$ for every $W$, and no enlargement at all on the special spaces. Each $T_{W,V}$ now acts as an operator on a tensor factor of Hilbert dimension $7^{(d_W+d_V)/2+o(K)}$, times identity. On this \emph{active factor} the ordinary Hilbert--Schmidt norm of the operator is at most
+\begin{equation}\label{e:HSactive}
+                                7^{z/2+o(K)} .
+\end{equation}
+This follows by multiplying the normalized square by the active Hilbert dimension.
+
+At scale $N$ there are only $7^{o(N)}$ words, and we can truncate each active operator at a sufficiently small singular value $7^{-o(N)}$. More precisely choose the cutoff exponent to dominate $4K+O(n)$ by a diverging factor while staying $o(N)$. The total operator norm error then tends to zero. By~\eqref{e:HSactive} the number of retained singular terms and the sum of their coefficients are both $7^{o(N)}$. The same assertion holds for a bounded ordered product of $T_V$ after expanding. First control the truncation errors on the complete factors, of norm at most one before truncation, and then multiply out. The individual terms are products of rank-one maps on successive active factors, with identities on their complements.
+
+At scale $K$ the word count prevents this direct truncation. We will return to~\eqref{e:HSactive} after the first use of the inverse argument.

@@ -1,0 +1,144 @@
+\section{Comparing different experiments with one list}\label{s:spectral}
+
+A new experiment chooses an arbitrary mask at each position. This mask can couple all the slots there. Its law is independent between positions. Assume for now that at each position there is a component of probability at least $\beta_0>0$ using exactly the independent calibration masks there. We record whether this component was used, and call the position ordinary in that event. We may vary the remaining law arbitrarily. The data output dimension stays the same.
+
+Fix the list in~\eqref{e:list} and denote the logarithmic flat ranks for the new experiment by
+\[
+       a_{i,s}=\log\rank\rho_s(\Phi_i).
+\]
+Equation~\eqref{e:ideal} shows that they do not depend on the displacements at a given signed matching. We use the distance $d(i,j)$ counting $A$ slots with a different partner or sign, without counting changes of character. Uniformly in $s$,
+\begin{equation}\label{e:lip}
+        |a_{i,s}-a_{j,s}|\le 2m(\log 7)\,d(i,j).
+\end{equation}
+Indeed the two stabilizer spaces have a common subspace obtained by dropping the differing pairs, and the codimension in each is at most $2m\,d(i,j)$.
+
+\begin{proposition}[Simultaneous comparison]\label{t:linear}
+There is a distribution $\pi$ on the list, determined by the list and $\psi$ alone, such that for every new experiment as above,
+\begin{equation}\label{e:simul}
+         \E_s S(\rho_s(\psi))
+            \ge \sum_i\pi_i\,\E_s a_{i,s}-C b-o(n).
+\end{equation}
+The constant $C$ depends only on the fixed dimensions, $L,D$ and $\beta_0$. The error is uniform over the new laws, in the repetition limit of~\eqref{e:list}.
+\end{proposition}
+
+Two different estimates are needed. A single list vector has small mass on any subspace much smaller than its ideal rank. Vectors pertaining to far apart matchings have little interaction, in the sense needed to assign weights \emph{before} the new mask is drawn. We give both arguments.
+
+\subsection{Purity of a whole cylinder}
+
+\begin{lemma}\label{t:fourier}
+For a fixed finite abelian group, a scalar function on its $N$-fold product under uniform measure, with all Fourier characters supported on at most $l$ coordinates, satisfies
+\[
+                  \|g\|_4^4\le \exp(C_1 l)\|g\|_2^4
+\]
+with $C_1$ independent of $N$.
+\end{lemma}
+\begin{proof}
+On one copy write $g=A+f$ with $A$ constant and $f$ mean zero. The map $A+f\mapsto A+t f$ is contractive from $L_2$ to $L_4$ for small enough fixed $t>0$. In the expansion of the fourth moment the first-order terms cancel. The remaining terms apart from $|A|^4$ are bounded by
+\[
+       6t^2|A|^2\|f\|_2^2+4t^3|A|\|f\|_2^2\|f\|_\infty+
+                         t^4\|f\|_2^2\|f\|_\infty^2 .
+\]
+Use $\|f\|_\infty\le\sqrt{|G|}\|f\|_2$ for the group $G$, then absorb in $2|A|^2\|f\|_2^2+\|f\|_2^4$. This contraction tensorizes by Minkowski's inequality exchanging the intermediate $L_2$ and $L_4$ norms. Multiply the input Fourier coefficients by $t^{-j}$ on supports of size $j$ and use Parseval.
+\end{proof}
+
+\begin{lemma}\label{t:cylpurity}
+For any Weyl mask $s$ on all the slots, even without independence or ordinary positions, and any unit $v=P_\Phi(l)v$,
+\begin{equation}\label{e:cylpurity}
+              \Tr \rho_s(v)^2\le
+                         \frac{\exp(C_0 l)}{\rank\rho_s(\Phi)} .
+\end{equation}
+The constant $C_0$ depends only on the fixed single-pair dimensions.
+\end{lemma}
+\begin{proof}
+Label the reference as word zero in the Bell basis by translating its characters. Write $M_z$ for the matrix of the isometric image of word $z$ across $Y$ and $E$. Its nonzero singular values are equal, and their number $r$ is independent of $z$. The product action of an input stabilizer on $Y,E$ in Section~\ref{s:weyl} preserves
+\[
+                       \Tr M_uM_v^\dagger M_w M_z^\dagger .
+\]
+At the same time each vector picks up its character. The expression must vanish unless $u-v+w-z=0$ in the character group. Its modulus is bounded by $1/r$ by Schatten H\"older. Expand the purity of the superposition with coefficients $c_z$. We obtain at most $1/r$ times the fourth moment of $\sum_z|c_z|\chi_z$ on the product of the one-pair stabilizers. The characters have support size at most $l$. Apply Lemma~\ref{t:fourier} and $\sum_z |c_z|^2=1$.
+\end{proof}
+
+In particular any projection $R_s$ of rank at most $e^z$ on $Y$ satisfies
+\begin{equation}\label{e:smalloutput}
+       \|(R_s\otimes I)V_s u_i\|^2
+                   \le \exp\big((z+C_0 L b-a_{i,s})/2\big)
+\end{equation}
+by Hilbert--Schmidt Cauchy--Schwarz. The projection can depend arbitrarily on the entire mask.
+
+\subsection{Detection by the environment}
+
+For reference $i$ test on $E$ every pair with both endpoints in ordinary positions, using the sector of Lemma~\ref{t:detect}. Use the product dilation on the ordinary slots. Let $Q_{i,s}$ project onto detection of at most $Lb$ differences on the tested pairs. Then $(I\otimes Q_{i,s})V_s u_i=V_su_i$. For a sufficiently large constant $H$ and any subunit vector $w$ independent of $s$,
+\begin{equation}\label{e:Env}
+     \E_s\|(I\otimes Q_{i,s})V_sw\|^2
+                 \le \|P_{\Phi_i}(Hb)w\|^2+e^{-c H b}
+\end{equation}
+for some $c>0$ independent of $H$.
+Indeed on a Bell word outside this larger cylinder let $t>Hb$ be the number of differences. One can select at least $t/(4D)$ differing pairs with disjoint sets of endpoint positions, by greedy deletion. Each has probability at least $\beta_0^2(1-e^{-k})$ of being tested and detected. These events are independent. A binomial lower-tail bound proves the claim on each such word for $H$ sufficiently large compared to $L$. For every $s$ the pulled-back event is diagonal on the Bell words for $i$. Tested pairs are isolated tensor factors with definite outcomes and the remaining slots are unrestricted. This proves~\eqref{e:Env} for arbitrary superpositions.
+
+\subsection{Assigning an input to a matching}
+
+For each pair in a reference vector the computational labels satisfy one equation
+\[
+                      x_A=\pm x_B+t ,
+\]
+with a fixed shift $t\in\Fseven^m$. Choose the computational coordinates consistently across slots of each species, as in Section~\ref{s:weyl}. Declare a computational outcome compatible with $i$ if it fails at most $Lb$ of the equations of $\Phi_i$. Each $u_i$ is entirely supported on outcomes compatible with $i$.
+
+Let $D_j$ be the diagonal projection onto outcomes for which $j$ is the first compatible entry. The $D_j$ are orthogonal and the unassigned subspace has probability $o(1)$ on $\psi$, by~\eqref{e:list}. Put $\pi_j=\|D_j\psi\|^2$, distributing the leftover mass arbitrarily. This defines the distribution without any actual preliminary measurement of the channel input.
+
+For sufficiently large $A$ depending on $H$ we claim
+\begin{equation}\label{e:sep}
+      \|P_{\Phi_i}(Hb)D_j\|_{\op}\le e^{-c' t}
+          \qquad(t=d(i,j)>A b)
+\end{equation}
+with $c'>0$ independent of $A$. To prove this bound, take a vector in the indicated cylinder. Split it according to its exact array of shifts in the equations of $i$, ignoring phases. The sectors have disjoint computational support even after any diagonal projection. Within a sector the amplitudes, with reference to uniform measure on the affine graph of the shifts, are a fixed phase function times a Fourier polynomial of degree at most $Hb$ in the independent $B$ labels. This follows from the computational form of Bell vectors. Each changed phase can affect only one of the changed pairs.
+
+On any such graph the $t$ differing equations of $j$ contain at least $t/3$ constraints on disjoint sets of $B$ variables. Each tests one or two variables, each of which occurs at most twice. A differing partner gives success probability at most $1/7$ by independence. A sign change with the same partner also gives at most $1/7$ since the characteristic is odd. Thus compatibility with $j$ has uniform measure at most $e^{-c_2t}$ by a binomial bound when $A$ is sufficiently large relative to $L$. The mass of the vector on this set in each sector is bounded, relative to its squared norm, by
+\[
+                     \exp(C_1 H b/2-c_2 t/2)
+\]
+by Cauchy--Schwarz and Lemma~\ref{t:fourier}. Increase $A$ and sum over the orthogonal sectors. This gives~\eqref{e:sep} by taking adjoints. In particular we did not sum over all ways of placing $Hb$ changes among $N$ slots.
+
+\subsection{Comparing the spectral distributions}
+
+\begin{proof}[Proof of Proposition~\ref{t:linear}]
+Fix $z\ge0$ and output projections $R_s$ of rank at most $e^z$. Write
+\[
+  T_s=V_s^\dagger(R_s\otimes I)V_s,\qquad
+  m_s=\langle\psi,T_s\psi\rangle,\qquad
+  \mathcal I_s=\{j:a_{j,s}>z+B b\}.
+\]
+Choose $B$ after $H$ and $A$. We first show that for every $i,j$,
+\begin{equation}\label{e:cross}
+    \E_s\ind_{\{j\in\mathcal I_s\}}
+           |\langle D_j\psi,T_s u_i\rangle|\le e^{-(2L+1)b}
+\end{equation}
+for large enough $b$. If $d(i,j)\le A b$, apply~\eqref{e:lip} and~\eqref{e:smalloutput} on that event with $B$ sufficiently large. Otherwise insert $Q_{i,s}$ on the environment side, where it fixes $V_s u_i$. Drop the indicator and bound the expectation by
+\[
+ \left(\E_s\|(I\otimes Q_{i,s})V_sD_j\psi\|^2\right)^{1/2}
+            \le \big(e^{-2c' A b}+e^{-c H b}\big)^{1/2}
+\]
+by~\eqref{e:Env} and~\eqref{e:sep}. This suffices on choosing $H$ large, then $A$ large, then $B$ large. It is essential that the vector $D_j\psi$ used here was fixed independently of $s$, though the event in~\eqref{e:cross} may depend on $s$.
+
+In the expression for $m_s$ split its first vector according to $\sum_{j\in\mathcal I_s}D_j$, the sum over the other indices, and the unassigned projection. For the first part replace the second vector by $\sum_i u_i$, at cost $o(1)$ just once because the first vector is a projection of $\psi$. Sum~\eqref{e:cross} over at most $e^{2Lb}$ pairs. For the other indices use Cauchy--Schwarz and $0\le T_s\le I$. The unassigned part has norm $o(1)$. This gives
+\[
+   m_s\le\sqrt{\sum_{j\notin\mathcal I_s}\pi_j}\sqrt{m_s}+\eta_s,
+                     \qquad\E_s|\eta_s|=o(1).
+\]
+By $2uv\le u^2+v^2$ we have
+\begin{equation}\label{e:cdf}
+       \E_s m_s\le \sum_j\pi_j\Pr_s(a_{j,s}\le z+B b)+o(1)
+\end{equation}
+with error independent of $z$.
+
+Choose $R_s$ to be the spectral projection of $\rho_s(\psi)$ for eigenvalues at least $e^{-z}$. Then the left side of~\eqref{e:cdf} is the distribution function at $z$ of negative log eigenvalue under spectral sampling. Integrate the complementary inequality from zero to the log of the data output dimension, which is $O(n)$ and bounds each $a_{j,s}$. The integral on the left is at most the mean output entropy, and the integral on the right is $\sum_j\pi_j\E_s(a_{j,s}-Bb)_+-o(n)$. This proves the proposition.
+\end{proof}
+
+\begin{corollary}\label{t:constantrank}
+If each $s$ has the same flat rank $e^{a_s}$ on \emph{all} the reference vectors, then
+\[
+        \E_s S(\rho_s(\psi))\ge \E_s a_s-Cb-o(n)
+\]
+even when no ordinary component is present.
+\end{corollary}
+\begin{proof}
+For a rank-$e^z$ test, on $a_s>z+Bb$ the estimate~\eqref{e:smalloutput} for the list vectors makes the projection of their sum $o(1)$ in norm, provided $B>C_0L+4L+1$. Apply~\eqref{e:list} once and integrate as in~\eqref{e:cdf}.
+\end{proof}

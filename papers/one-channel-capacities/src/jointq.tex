@@ -1,0 +1,69 @@
+\section{The coherent information bound for the three systems}\label{s:jointq}
+
+For the upper bound pinch the three controls $U,H,H_C$ at Bob in their computational bases. This increases his entropy weakly and leaves Eve unchanged. Use the same symbols for the resulting classical records. Put
+\[
+            u=a r_A+b R_B+cR_C-H(U,H,H_C).
+\]
+This is nonnegative. Let $I$ be the set of $\calB$ uses with $t=0$ and $J$ the set of $\CC$ failures. Both are independent random subsets, with respective inclusion probabilities $p,1-q$. Suppress all independent flag entropies on both sides. The upper bound for Bob is
+\begin{equation}\label{e:statebob}
+               a r_A+b(R_B+g_B)+c R_C-u+(c-|J|)g_C .
+\end{equation}
+
+\subsection{The data and the controls at Eve}
+
+First fix the $\calB$ data settings $s,j$ and apply the controlled operations to $D_B$, then discard their data outputs. Use $K$ for the resulting quantum registers on their way to Eve before the final displacements. The marginal on $U,H,H_C,D_A,K,X$ at this stage is independent of all remaining settings. Write
+\[
+   d_0=S(D_A),\quad x_0=S(X),\quad z_0=S(D_A X),\quad k_0=S(K),
+            \qquad m_0=2d_0+\ell(u+k_0).
+\]
+In particular $x_0\le d_0+z_0$. Let $A$ be the $\calA$ data output at Eve. By Corollary~\ref{t:retained} and Lemma~\ref{t:control},
+\begin{align}
+     \E S(A)&\ge a h_A+(\alpha-\ell)d_0-\ell u,\nonumber\\
+     \E S(AX)&\ge a h_A+(\alpha-\ell)z_0-\ell u,\label{e:statea}\\
+     \E I(A:H H_C K)&\le m_0 .\nonumber
+\end{align}
+To prove the last line, $A$ uses only the sampled symbols of $U$ and $D_A$. Conditional on those classical symbols, adding the data increases mutual information by at most $2d_0$ on average, by the entropy triangle inequality and concavity. The symbols themselves have mean information at most
+\[
+        \ell\big[a r_A-H(U|H H_C K)\big]\le \ell(u+k_0)
+\]
+by conditioning on earlier unselected symbols as in Lemma~\ref{t:control}. We used $I(U:K|H H_C)\le k_0$ since all three controls in this conditioning argument are classical.
+
+We record the cost of either final displacement. Let $V$ be a classical array of length-$L'$ blocks. At a fixed subset of positions select an independent uniform coordinate in each block of that subset, to control a local displacement on a register $D$. With a spectator $R$, suppose that for each fixed choice of sampled coordinates, replacing the selected symbols by independent uniform ones produces $\rho_R\otimes\pi_D$. Then the processed register $D'$ obeys
+\begin{equation}\label{e:chargecontrol}
+     \E S(R D')\ge S(R)+\log\dim D
+          -(L')^{-1}\big[\log\dim V-H(V)+I(V:RD)\big].
+\end{equation}
+Indeed the deficit on the left is the relative entropy from that product reference, since $R$ is unchanged. Bound it by the relative entropy before the controlled displacement and discarding the symbols. The latter is the selected log alphabet size minus conditional entropy of the selected symbols given $RD$. Averaging by the conditional chain rule as in Lemma~\ref{t:control} gives the bound for the blocks at the specified positions. Adding the remaining blocks only increases the deficit since their conditional entropy is at most their log alphabet size.
+
+\subsection{Order of the two subset estimates}
+
+Write $K'$ for the final displaced registers from $\calB$. Apply~\eqref{e:chargecontrol} first to the $\CC$ successes with spectator $AK'X_J$. The entropy of Eve's output, on average, is at least
+\[
+     \E\big[(c-|J|)g_C+S(AK'X_J)\big]
+                     -\delta(2u+k_0+m_0+2x_0).
+\]
+In fact the change of $X$ to its two types of outputs and of $H,K$ to $K'$ are processings. Hence the information price besides the control deficiency $u$ is bounded by the mean of $I(H_C:A H K X)$. Its four chain terms in order $H,K,A,X$ cost at most $u,k_0,m_0,2x_0$ in the mean, by~\eqref{e:statea} and the entropy triangle inequality. The reference required by~\eqref{e:chargecontrol} uses just the $d$-factor twirl, by~\eqref{e:sym}.
+
+Apply~\eqref{e:chargecontrol} next to the displaced part of $K'$ with spectator $A X_J K_I$. This gives
+\[
+  \E S(A K' X_J)\ge
+       (1-p)b r+\E S(A X_J K_I)-L^{-1}(u+k_0+m_0+2x_0).
+\]
+Here $I(H:K A X_J)$ costs at most $k_0+m_0+2x_0$ on average by the same chain argument. We now use the ordered conditional entropy chain with $X$ before $K$. Conditioning each selected position also on all earlier discarded positions gives
+\[
+  \E_{I,J} S(A X_J K_I)
+       \ge q S(A)+(1-q)S(A X)+p S(K|A X)
+\]
+on the state before the final operations. This holds also for negative quantum conditional entropies. By~\eqref{e:statea} the last conditional entropy averages at least $k_0-m_0-2x_0$.
+
+Combining these estimates, the excess of Eve's mean entropy over
+\[
+                        a h_A+(1-p)b r+q c g_C
+\]
+is at least
+\begin{align*}
+ &(\alpha-\ell)[q d_0+(1-q)z_0]-\ell u+p(k_0-m_0-2x_0)\\
+ &\hspace{3em}{}-L^{-1}(u+k_0+m_0+2x_0)
+                -\delta(2u+k_0+m_0+2x_0).
+\end{align*}
+This is at least $-u$. Indeed $m_0+2x_0\le4(d_0+z_0)+\ell(u+k_0)$. By~\eqref{e:statemargin} the coefficient on $d_0+z_0$ can be bounded below by $7q\alpha/8-4(9p/8)>0$, and that on $k_0$ by $p-p/8-(9p/8)\ell>0$. The coefficient on $u$ is at least $-\ell-3p/16-(9p/8)\ell>-1$. Average also over the $\calB$ data settings. Subtraction from~\eqref{e:statebob} proves~\eqref{e:stateQ}.

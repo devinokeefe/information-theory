@@ -1,0 +1,5 @@
+ordered pencils 112
+pullbacks 2 24
+pullbacks 4 24
+pullbacks 8 24
+pullbacks 12 24

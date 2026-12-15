@@ -1,0 +1,61 @@
+\section{From channels to bipartite states}\label{s:states}
+
+We describe three states. Throughout this section an \emph{input mode} means one of the six nonzero Galois choices. Alice holds the first output of a bipartite state and can communicate to Bob in the one-way tasks.
+
+\subsection{Formation}
+The relation between channel output entropy and entanglement of formation in a Stinespring image goes back to Matsumoto, Shimono and Winter~\cite[Theorem~1 and Section~7]{MSW}. For a covariant channel with tracial mean input see also~\cite[Lemma~4 and the argument following it]{WangEC}. We need a lower bound for every string of modes.
+
+First split the finite classical data flags into equiprobable copies, $F$ in number, using the rational law of Theorem~\ref{t:entropy}. For a mode $\kappa$ choose the isometry
+\begin{equation}\label{e:formationV}
+       V_\kappa v=(F|G|)^{-1/2}
+        \sum_{s,j}\big(\ket{s}\otimes W^{(\kappa)}_{s,j}v\big)
+                                      \otimes\ket{s,j}
+\end{equation}
+for the original data channel with these refined flags. The two factors in parentheses belong to the first party. The second party receives the last register. Let $\tau_\kappa=V_\kappa\pi_D V_\kappa^\dagger$ be the normalized projector on the image. Form
+\[
+  \omega_F=\frac16\sum_{\kappa\ne0}
+         \proj{\widehat\kappa}_{A_0}\otimes
+         \proj{\widehat\kappa}_{B_0}\otimes\tau_\kappa .
+\]
+The spectral labels are local to both parties. The common square root in~\eqref{e:formationV} disappears in the density matrix, and all six summands are permuted by Galois conjugation. Thus $\omega_F$ is a normalized projector with real rational entries.
+
+Every pure vector in the support of $\omega_F^{\ten n}$ is a superposition over mode strings with orthogonal labels on \emph{both} sides. Its entropy of entanglement is the average of the individual entanglements plus the entropy of the squared norms of the components. For each component~\eqref{e:charge} gives at least $n(\log F+h_*)$. This bounds from below both the minimum on the support and the entanglement of formation $\Ef(\omega_F^{\ten n})$, the least ensemble mean entanglement.
+
+For the reverse bound, fix a tolerance and a block attaining it in each constant mode. At any mode string group the positions by mode and use these blocks repeatedly within the six groups. The number of remaining positions is bounded independently of $n$. For those positions use any pure input. Take the uniform displacement orbit on the data. Each element of the orbit gives the same pure entanglement in~\eqref{e:formationV} by covariance, and the mean input is tracial. These ensembles, weighted by the probabilities of the strings, decompose the required product state. Send $n$ to infinity and then the tolerance to zero. For ordinary formation by local operations and classical communication with vanishing error, the theorem of Hayden, Horodecki and Terhal~\cite[Theorem~1]{HHT} gives
+\[
+                  \Ec(\omega_F)=\lim_{n\to\infty}
+              \frac{\Ef(\omega_F^{\ten n})}{n}=\log F+h_*.
+\]
+The regularized minimum entanglement on the support has the same value.
+
+\subsection{One-way distillation and key}
+Choi-state steering and postselection are used in~\cite[Proposition~II.4 and Lemmas~II.5--II.6]{ASW} and~\cite[Theorem~5.2]{S2}. In the latter comparison the lower-bound factor is one for a tracial mean input. We will realize that mean on long blocks while keeping an upper bound for every mode string.
+
+For $R=Q,P$ take the mode channels of~\eqref{e:unitq} and~\eqref{e:unitp} before adding a selector. Let $\gamma_{R,\kappa}$ be their normalized Choi states with Alice holding the reference. Use a mode label at Alice alone and put
+\[
+        \omega_D=\frac16\sum_{\kappa\ne0}
+                        \proj{\widehat\kappa}_{A_0}\otimes\gamma_{Q,\kappa},
+   \qquad
+        \omega_K=\frac16\sum_{\kappa\ne0}
+                        \proj{\widehat\kappa}_{A_0}\otimes\gamma_{P,\kappa}.
+\]
+Both states have real rational entries. The assertion here is
+\begin{equation}\label{e:dist}
+           \dto(\omega_D)=\log M-h_*,
+           \qquad K_\to(\omega_K)=\log M+\log d-h_* .
+\end{equation}
+Use the Devetak--Winter formulas~\cite[Theorems~13 and~8]{DW}. For a bipartite state $\rho_{AB}$ let $D_\to^{(1)}(\rho)$ maximize the mean coherent information $S(B)-S(A'B)$ in the branches of an instrument on Alice with quantum output $A'$ and announced outcome. For $K_\to^{(1)}(\rho)$ take a purification with Eve, measure at Alice with outcome $X$, and maximize $I(X:B|T)-I(X:E|T)$, where $T$ is a public random function of $X$. The optimizations on $n$ copies give block totals. Here and in Part~VII the rates per copy are
+\[
+ \dto(\rho)=\lim_{n\to\infty}\frac{1}{n}D_\to^{(1)}(\rho^{\otimes n}),
+ \qquad
+ K_\to(\rho)=\lim_{n\to\infty}\frac{1}{n}K_\to^{(1)}(\rho^{\otimes n}).
+\]
+Here the theorem numbers refer to the preprint~\cite{DW}, version~1. Its Theorem~8 display omits the factor $1/n$, which appears in Theorem~2.8 of the journal version. Each measurement outcome contributes with its Born probability once. A key of size $M$ on $n$ copies contributes rate $(\log M)/n$. These are unrestricted optimizations within the respective one-way protocols.
+
+For clarity, a bound on public transcript length is unnecessary in the key converse. For a key $K$ of alphabet size $M$ and public transcript $T$, Fano's inequality gives $H(K|BT)\le\bin(\epsilon)+\epsilon\log M$ at error $\epsilon$. Trace-distance secrecy with error at most $\epsilon$ gives $H(K|ET)\ge\log M-O(\epsilon\log M+\bin(\epsilon))$ by conditional entropy continuity~\cite[Lemma~2]{Winter}, independently of transcript size. Here $\bin$ is binary entropy. The difference is the same optimized objective before maximization with measurement outcome $(K,T)$ and public part $T$.
+
+For distillation one can reveal the mode string and refine every operation to one Kraus operator for the upper bound. Indeed coherent information is convex in the joint state by strong subadditivity. Each refined branch corresponds, before the channels, to a purification of some input, since one starts with maximally entangled states and applies a single linear operator on the reference. The coherent information is bounded by the fixed-string converse of Section~\ref{s:control}.
+
+For key choose a purification with the classical label copied to Eve, conditional on which the Choi states have the channel environments as purifying systems. Dephasing Eve's copy can only increase the difference. Give Bob the same label for free in the upper bound. Now the label terms cancel, and one may condition throughout on the string and on $T$. At a fixed string a measurement on the reference simply prepares an ensemble of input states before the channels. The private-information converse of Section~\ref{s:private} applies to each conditional ensemble. This proves both upper bounds even when Alice's operations were not initially conditioned on the labels.
+
+Conversely Alice reads and announces the label string. As above, group positions by mode and lose only a bounded remainder. The ensembles in the lower bounds in Sections~\ref{s:control} and~\ref{s:private} can both be chosen with tracial mean input. For coherent information also take a full displacement orbit of the data while keeping the control tracial. This preserves the coherent information by covariance of the conditional expectations at Eve. For the private difference the ensemble already has tracial mean on all registers. Any ensemble $\sum_i p_i\rho_i=I/b$ can be prepared on the second half of a maximally entangled vector of dimension $b$ by the measurement with effects $bp_i\rho_i^\top$ on its first half. Using the square roots as Kraus operators keeps a purification on Alice's side when required. These operations attain~\eqref{e:dist} in the limit. This completes the deduction of Theorem~\ref{t:states}.

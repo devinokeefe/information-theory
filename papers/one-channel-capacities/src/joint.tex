@@ -1,0 +1,74 @@
+\section{Three channels used in arbitrary proportions}\label{s:joint}
+
+We prove Theorem~\ref{t:statearc}. For the channel in Part I we could make a single sector optimal at the quantum rate and a different sector optimal at the private rate. Here the proportions are specified by a state. We need exact converses at \emph{every} proportion. The third system must carry a variable formation cost without disturbing either one-way optimum.
+
+Take two instances of Theorem~\ref{t:entropy} called $A,B$, with data dimensions $d_A,d_B$, logarithms $g_A,g_B$, entropy minima $h_A,h_B$ and a common rational coefficient $0<\alpha\le1$. Use the common twirling index space $G$ of Section~\ref{s:triple}. We also need a list of distinct displacements $W_x$ on a space of dimension $d$ a power of seven. Its source and probabilities will matter only for the cost calculation. We give the rules in mode one. Use the corresponding Weyls and phases at any nonzero mode. In each channel all settings are chosen independently of the input and copied to both outputs, as in Part I.
+
+\subsection{The three operations}
+
+\anote{Channel $\calA$}
+Use~\eqref{e:unitq}, with computational control $U\in G^{J_A}$ sent to Bob and with data $D_A$ sent to Eve after the sampled displacement. Put $r_A=J_A\log|G|$.
+
+\anote{Channel $\calB$}
+Take the data $D_B$, a control $K$ with alphabet $G^{J_B}$, and another control $H$ with $L$ pairs of such letters. Write these pairs in a basis label $h$ as $(f_t,z_t)$, and add the convention $(f_0,z_0)=(0,0)$. Set
+\[
+                r=J_B\log|G|,\qquad R_B=2Lr .
+\]
+Draw a data mask $s$, a uniform coordinate $j\in[J_B]$, and an independent $t$, zero with probability $p$ and otherwise uniform on $[L]$. The conditional isometry is
+\begin{equation}\label{e:stateb}
+  \ket{h,k}\,v\longmapsto
+     \big(\ket h\otimes W_{s,k_j}v\big)_{\rm Bob}\otimes
+                       \big(\zeta^{z_t\cdot k}\ket{k+f_t}\big)_{\rm Eve}.
+\end{equation}
+Thus $K$ controls a displacement before itself being displaced. At fixed settings both this map and that of $\calA$ are unitaries onto the indicated joint spaces.
+
+\anote{Channel $\CC$}
+For $X$ with basis indexed by the labels $x$ of our list, define an isometry to $Y Z$, each of dimension $2d$. Put
+\begin{equation}\label{e:sym}
+  J_x=\begin{pmatrix}0&W_x\\W_x^\top&0\end{pmatrix},\qquad
+    F\ket x=\ket{\Phi_{J_x}}=(2d)^{-1/2}\sum_{i=1}^{2d} J_x\ket i\otimes\ket i .
+\end{equation}
+These vectors are orthonormal by Weyl orthogonality. Since $J_x=J_x^\top$, the marginal channels to $Y$ and $Z$ agree on all inputs, including those with another system attached. Write $Y=Y_2Y_d$ and $Z=Z_2Z_d$. For an input $\rho_{XR}$ with reference $R$, put $\sigma_{YZR}=(F\otimes I_R)\rho_{XR}(F^\dagger\otimes I_R)$. Then
+\[
+                  \Tr_{Y Z_d}\sigma_{YZR}=\frac{I_{Z_2}}{2}\otimes\rho_R .
+\]
+Indeed the two branches have qubit labels $(Y_2,Z_2)=(0,1),(1,0)$ and equal weights. Their maps on the remaining factors are isometries by Weyl orthogonality, using the normalized vectorizations of $W_x$ and $W_x^\top$ respectively. Tracing out $Y$ kills the cross terms, and tracing out $Z_d$ leaves the same reference state in each branch. If both qubits are kept, their computational basis outcomes are perfectly anticorrelated.
+
+Include a further control $H_C$ sent coherently to Bob, with $L_C$ blocks each indexing the $d^2$ Weyls on dimension $d$. Set
+\[
+                    R_C=2L_C\log d,\qquad g_C=\log(2d).
+\]
+On failure, of probability $1-q$, send $X$ to Eve and a constant to Bob. On success apply $F$, sending $Y$ to Bob and $Z$ to Eve. Displace the $d$-factor of $Z$ coherently by the Weyl indexed by a uniform random block of $H_C$. Here only the choice of block is a flag. The qubit is untouched.
+
+For the comparison used below, fix the success positions and the sampled block indices. On Eve's marginal, after discarding the corresponding $Y$ systems, replace the selected symbols by fresh independent uniform symbols and average over them. The Weyl twirl on $Z_d$ tensors its tracial state with the untouched marginal on $Z_2R$. Thus the result on $ZR$ is $\pi_Z\otimes\rho_R$. The reference can be correlated with the input. The fresh symbols are independent of both and are discarded. Tensoring the marginal channels gives the same identity on any subset of successes. Thus the product reference in~\eqref{e:chargecontrol} holds for each fixed choice of sampled indices, before averaging over that choice. The actual control symbols may be correlated with the input.
+
+\anote{Parameters}
+Choose a positive integer $m_1\ge 1+16/\alpha$ and take
+\begin{equation}\label{e:statemargin}
+ \begin{gathered}
+    q=1/m_1,\qquad 0<p\le q\alpha/100\text{ rational},\qquad
+                           L^{-1},\ \delta=L_C^{-1}\le p/16,\\
+     \ell=1/J_A\le\alpha/8,\qquad \gamma=1/J_B\le\alpha/4,
+              \qquad r_A>g_A,\qquad (1-p)r>g_B .
+ \end{gathered}
+\end{equation}
+All numbers can be fixed uniformly for a segment of data laws as in Remark~\ref{r:line}.
+
+\begin{proposition}\label{t:arbitrarycounts}
+For $a,b,c$ uses of $\calA,\calB,\CC$ respectively, and any prescribed strings of nonzero modes, upper bounds on coherent information and private information are respectively
+\begin{align}
+    &a(r_A-h_A)+b[R_B+g_B-(1-p)r]+cR_C,\label{e:stateQ}\\
+    &a r_A+b(R_B+g_B-h_B)+cR_C .\label{e:stateP}
+\end{align}
+These hold for arbitrary correlations across the inputs and mixed letters. Both bounds are asymptotically tight on repetition.
+\end{proposition}
+
+\subsection{Inputs attaining the bounds}
+
+For $\calA$ use the constructions in Section~\ref{s:control}. For coherent information one may additionally average over a displacement orbit on the data, retaining its index as the choice of input state. This gives tracial mean and the same mean coherent information.
+
+For the coherent lower bound on $\calB$ take $H,D_B$ tracial and $K$ fixed at any basis label. Bob is tracial. Eve is tracial at positive $t$ and pure at zero. An ensemble over all basis labels of $K$ gives fully tracial mean with the same coherent information in every branch. For the private lower bound use a uniform $h$ as part of the message, an independent tracial $K$, and the displacement orbit of data vectors approaching $h_B$, with orbit index also part of the message. Eve is tracial for every message at every setting. Bob gets the $h$ label and the masked orbit.
+
+On $\CC$ fix $X$ at any $\ket x$ and take $H_C$ tracial. The two outputs besides the control are separately tracial at success and pure at failure, giving coherent information $R_C$. For private information use a uniform basis letter of $H_C$ as message, again with $x$ fixed. A public choice of $x$ with any specified law is allowed in averaging these strategies for state distillation.
+
+For prescribed strings, group the positions in each channel by mode and repeat fixed near-optimal blocks in the groups as in Section~\ref{s:states}. The cost of remainders is bounded independently of the counts at any fixed tolerance.

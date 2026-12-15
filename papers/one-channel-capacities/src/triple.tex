@@ -1,0 +1,148 @@
+\section{One channel with three independent rates}\label{s:triple}
+
+Three separate exact formulas do not suffice here. If the sender can choose among three channels, an input entangled across different choices may do better than the best separate quantum or private code. We arrange a loss large enough to exclude this possibility. For classical capacity the choices themselves also carry information. For the cancellation of a shared sector label in the private objective see~\cite[Lemma~1]{ES}.
+
+Use three instances $i=Q,P,C$ of Theorem~\ref{t:entropy}, possibly different, with parameters
+\[
+         g_i=\log d_i,\qquad h_i=h_{*,i},\qquad
+            0<\alpha\le\min(1,\alpha_Q,\alpha_P,\alpha_C)
+\]
+and a common rational $\alpha$. Choose a common index space $G$ large enough to map linearly onto every twirling subgroup in the three instances. Choose positive integers $L_Q,L_P$ and put
+\[
+             r_Q=L_Q\log|G|,\qquad r=L_P\log|G|.
+\]
+All choices of the two integers below depend only on $G,g_i,\alpha$. The construction is uniform for laws varying within those bounds.
+
+\begin{proposition}\label{t:joint}
+For sufficiently large $L_P$ with $L_Q=(1-\alpha/16)L_P$ integral, there is a single channel $N$ with
+\begin{align}
+           Q(N)&=r_Q-h_Q,\label{e:jointq}\\
+        \prv(N)&=r+g_P-h_P,\label{e:jointp}\\
+           C(N)&=\log\big(e^{r_Q}+e^{r+g_P}+e^{g_C-h_C}\big).\label{e:jointc}
+\end{align}
+In particular $0<Q(N)<\prv(N)<C(N)$. Its Choi matrix is real rational for rational mask laws. With the mask lists fixed, every entry is affine in their probabilities.
+\end{proposition}
+
+Use an orthogonal sum of input spaces, with the sector copied to Bob and Eve. Each sector separately includes the hidden selector from Section~\ref{s:consequences}. We first specify the operations at mode one, with the usual independent flags at both outputs.
+\begin{itemize}[leftmargin=*]
+\item In sector $Q$ apply~\eqref{e:unitq} with $L_Q$. Denote the control by $K_Q$ and the data by $D_Q$.
+\item In sector $P$ use Remark~\ref{r:shift} with $L_P$. Put $\mathcal U=G^{L_P}$ and $M=|\mathcal U|=e^r$. At every use draw independent uniform linear maps $F,J$ from $\mathcal U$ to itself. The conditional isometry on controls $U,K$ and data $D_P$ is
+\begin{equation}\label{e:randp}
+       \ket{u,k}\,v\longmapsto
+          \big(\ket u\otimes W_{s,k_\ell}v\big)_B\otimes
+                           \zeta^{(Ju)\cdot k}\ket{k+Fu}_E .
+\end{equation}
+Use any coordinate dot product over $\Fseven$. Write $T_u$ for the Weyl operation on the last label, including the phase.
+\item In sector $C$ use the flagged conditional expectation of Section~\ref{s:consequences}. For each flag its environment has dimension at most $|G|$.
+\end{itemize}
+All the matrices act by the same recipes under Galois conjugation. In~\eqref{e:randp} one simply replaces $J$ by $\kappa J$ and uses the corresponding mode on the data. The law of $J$ is unchanged at all nonzero modes. Formula~\eqref{e:galois} applies within each sector. It also proves the assertion about affine dependence, since the conditional operations do not depend on the mask probabilities.
+
+\subsection{The entropy cost of hiding a control}
+
+\begin{lemma}\label{t:weylshift}
+Let $U$ be an arbitrary classical string of $b$ letters from $\mathcal U$, jointly distributed with quantum systems $A,K$, the latter register having dimension $M^b$. For each realization of $U$ act on $K$ by the corresponding product of the $T_u$ of~\eqref{e:randp}, with fresh independent settings at every position. Write $K'$ for the result. With $v=br-H(U)$,
+\begin{align}
+ \E S(AK')&\ge S(A|U)-v-b\log 2, \label{e:partshift}\\
+ \E S(AK')&\ge S(A|U)+H(U)-I(A:K|U)-b\log 2 .\label{e:allshift}
+\end{align}
+The expectations are of entropies at fixed settings.
+\end{lemma}
+\begin{proof}
+Write $p_u,\rho_u$ for the probabilities and conditional states of $AK$ on whole strings. In the entropy of the mixture of conjugates, expand the state outside the logarithm and conjugate each summand back by its own $T_u$. By operator concavity of the logarithm we may move the average over settings inside each logarithm for a lower bound on entropy. For two strings $u,z$ the mean conjugation by $T_u^\dagger T_z$ twirls exactly the $j=\dist(u,z)$ positions where the strings differ. Indeed, on such a position the difference of the labels is nonzero, so $F$ and $J$ send it to independent uniform vectors. The global phase is immaterial. No joint independence over different pairs of strings is used.
+
+The resulting state from $\rho_z$ is bounded in operator order by
+$M^{b-2j}\rho_{A,z}\otimes I_K$. To see this, the $j$ twirled positions contribute $I/M^j$. On the other positions use $\sigma_{AR}\le(\dim R)\sigma_A\otimes I_R$, obtained by pinching in a basis of $R$ and summing the diagonal blocks. Thus, putting
+\[
+        Y_u=\sum_z p_z M^{b-2\dist(u,z)}\rho_{A,z},
+\]
+operator monotonicity and nonnegativity of relative entropy give
+\begin{align*}
+ \E S(AK') &\ge -\sum_u p_u\Tr\rho_{A,u}\log Y_u\\
+            &\ge S(A|U)-\sum_u p_u\log\Tr Y_u\\
+            &\ge S(A|U)+H(U)-\log\sum_u\Tr Y_u .
+\end{align*}
+We may regularize logarithms by adding $\delta I$ and pass to the limit. Every column of the kernel has sum $M^b(1+(M-1)/M^2)^b\le M^b2^b$, proving~\eqref{e:partshift}.
+
+For $K'$ alone one has the better bound $M^{-j}I_K$ on the twirled state, since the remaining marginal has norm at most one. The same logarithm argument, now with scalar kernel $M^{-\dist(u,z)}$ of column sum $(2-1/M)^b$, gives
+$\E S(K')\ge H(U)-b\log 2$. Finally at each setting
+\[
+ S(A|K')\ge S(A|K'U)=S(A|KU)=S(A|U)-I(A:K|U).
+\]
+This proves~\eqref{e:allshift}.
+\end{proof}
+
+\subsection{Joint coherent information}
+
+By Lemma~\ref{t:selector} and cancellation of the sector labels we can first fix the sector string and nonzero mode string. Ignore the $C$ sectors for the moment. Let $a,b$ be the counts of $Q,P$. Let $A$ be Eve's output on the $Q$ sectors, omitting the flags. On the $P$ sectors let $K$ be her output just before the $T_u$ operations, and $K'$ the actual output. We may dephase $K_Q,U$ on Bob since this increases his entropy and leaves Eve unchanged. Use the same symbols for the resulting classical records, and write
+\[
+   \eta=1/L_Q,\qquad
+   u_0=ar_Q-H(K_Q|U),\quad v=br-H(U),\quad t=S(D_Q|U).
+\]
+The last entropy is on the input. At fixed flags Bob's entropy after dephasing is at most
+\begin{equation}\label{e:bobjoint}
+                    ar_Q+b(r+g_P)-u_0-v .
+\end{equation}
+
+First carry out the data operation on the $P$ sectors and discard their outgoing data. This gives a state on $K,K_Q,U,D_Q$ independent of the $Q$ settings, with unchanged $K_Q,U,D_Q$ marginal. By Lemma~\ref{t:control} at each $U$,
+\[
+        \E S(A|U)\ge a h_Q+(\alpha-\eta)t-\eta u_0 .
+\]
+A second estimate exploits the independence just noted,
+\begin{equation}\label{e:jointmut}
+          \E I(A:K|U)\le 2t+\eta(u_0+br).
+\end{equation}
+Indeed $A$ is obtained by processing $D_Q$ and the sampled string $R=(K_Q)_\ell$. In the chain rule for $I(RD_Q:K|U)$, the contribution of $D_Q$ given $R,U$ is at most $2 S(D_Q|RU)\le 2t$ by the entropy triangle inequality and concavity. By the same conditional chain rule estimate as in Lemma~\ref{t:control},
+\[
+ \E_\ell I(R:K|U)
+ \le a\log|G|-\eta H(K_Q|KU)
+ =\eta\big[u_0+I(K_Q:K|U)\big]\le \eta(u_0+br).
+\]
+Here $K_Q$ is classical, so its information with $K$ is bounded by the log dimension of $K$.
+
+Give~\eqref{e:allshift} weight $\gamma=\alpha/4$ and~\eqref{e:partshift} the remaining weight. Taking expectations and substituting the last two estimates gives
+\begin{align*}
+ \E S(AK')&\ge a h_Q+(\alpha-\eta-2\gamma)t-(1+\gamma)\eta u_0\\
+           &\hspace{5em}{}-v-b\log 2+\gamma(1-\eta)br\\
+           &\ge a h_Q-u_0-v+b(\alpha r/8-\log 2)
+\end{align*}
+for $\eta\le\alpha/2$. Subtract from~\eqref{e:bobjoint}. An additional $c$ uses of $C$ change the upper bound by at most $c(g_C+\log|G|)$, by subadditivity on Bob and the entropy triangle inequality on Eve, conditional on the flags. Thus the full bound is
+\[
+ a(r_Q-h_Q)+b\big[(1-\alpha/8)r+g_P+\log2\big]+c(g_C+\log|G|).
+\]
+Choose the integers so that both reciprocals are at most $\alpha/2$ and
+\[
+          \alpha r/16>g_P+g_Q+\log2,\qquad
+          r_Q-g_Q>g_C+\log|G|.
+\]
+These conditions suffice since $0\le h_i\le g_i$. The first coefficient dominates the other two. Using sector $Q$ alone proves equality in~\eqref{e:jointq}.
+
+\subsection{Joint private information}
+
+Write $\prv^{(1)}$ for private information maximized over all ensembles. We use the identity-channel bound
+\begin{equation}\label{e:privateid}
+   \prv^{(1)}(\mathcal T\otimes\id_R)
+         \le\prv^{(1)}(\mathcal T)+\log\dim R ,
+\end{equation}
+also a special case of a potential capacity result of Winter and Yang~\cite[Proposition~21]{WY}. Here is a direct argument. The private difference is the coherent information of the mean input minus the mean coherent information of the letters. For the first term, use subadditivity at Bob. For each letter, measure $R$ in a basis and put the outcome $Y$ at both outputs. This processing on Bob can only decrease coherent information. The resulting coherent information is the average over $Y$ of that for $\mathcal T$ on the conditional inputs. The refined ensemble with index $(X,Y)$ on $\mathcal T$ has the original mean marginal. This gives~\eqref{e:privateid}, also for entangled inputs and mixed letters.
+
+As before fix any sector and nonzero mode strings, since sector and mode information cancels in the upper bound with revealed labels. Replace all sectors except $P$ by identities on their inputs, an upper bound by data processing. By~\eqref{e:privateid} and Section~\ref{s:private}, the private difference is at most
+\[
+          a(r_Q+g_Q)+b(r+g_P-h_P)+c g_C .
+\]
+The middle coefficient is largest by the dimension choices. Sector $P$ alone attains it asymptotically. This proves~\eqref{e:jointp}.
+
+\subsection{Joint classical information}
+
+Fix a sector string with counts $a,b,c$. The classical information at this string is at most
+\begin{equation}\label{e:count}
+                    a r_Q+b(r+g_P)+c(g_C-h_C).
+\end{equation}
+Indeed the first three positive terms are a dimension bound, conditional on the independent flags. We must prove that the conditional output entropy of \emph{each letter} is at least $ch_C$ on average over the flags.
+
+First fix nonzero modes. It suffices by concavity to consider pure inputs. For each choice of flags we then have a pure state on Bob and Eve. Apply local rank-one measurements to both parties' systems from sectors $Q,P$, in fixed bases. Average entanglement cannot increase, by concavity on the opposite side at each measurement. The remaining pure vectors are obtained by applying the $C$ isometries to input vectors given by contracting everything else. Those input vectors and their weights are independent of the $C$ flags, since the conditional maps there are isometries. Averaging over those flags gives the required lower bound by~\eqref{e:charge}. For zero modes use mode one and then tracial replacement at those positions, which cannot decrease entropy. Finally, for each letter, hiding the selector gives a mixture of outputs, to which entropy concavity applies. Revealing the selector to Bob in the dimension bound could give a spurious advantage.
+
+If $Z$ is the sector string, add at most $H(Z)$ to the average of~\eqref{e:count}. Maximizing over its distribution gives $n$ times the right side of~\eqref{e:jointc}, by the Gibbs variational formula. To achieve it, use the sector string as part of the message, independently sampled at each position with probabilities proportional to the three exponentials there. For $Q$ send the computational basis of the control, for $P$ fix $k$ and use the basis of $U$ and any basis of $D_P$ (the outgoing data unitary is known given the flags). For $C$ repeat a fixed near-optimal orbit ensemble, ignoring a bounded remainder. Use mode one throughout. Take the length to infinity and then the tolerance to zero. This proves~\eqref{e:jointc} and completes the proof of Proposition~\ref{t:joint}.
+
+\subsection{Computability of the three rates}
+
+Each rate in Proposition~\ref{t:joint} computes its own $h_i$ and conversely. For the classical rate, subtract the first two known exponentials after exponentiating. The difference is at least one, so logarithm presents no difficulty. Each $h_i$ in turn has the degree of the corresponding finite-action value by~\eqref{e:h}. Taking all three scores from~\eqref{e:chosen} proves Theorem~\ref{t:main}, subject only to Theorem~\ref{t:entropy} and the computability construction in Part VI.

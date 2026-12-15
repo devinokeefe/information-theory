@@ -1,0 +1,77 @@
+\section{Two-way key, relative entropy and strict inequalities}\label{s:twoway}
+
+We finish the proof of Theorem~\ref{t:statearc}. At the third data instance let $H_s=S_s^\perp$ be the twirling subgroup before adding the shifted register. Write
+\[
+  t_s=\tfrac12\rank([\ ,\ ]|_{H_s})\log7,\qquad
+          T_*=\sum_s P(s)t_s,\qquad k_*=H(P)+T_* .
+\]
+We first show
+\begin{equation}\label{e:exacttwo}
+             K_{\leftrightarrow}(\omega)
+                 =E_R^\infty(\omega)=E_R(\omega)=L_0+w_C q k_* .
+\end{equation}
+We use the bound $K_{\leftrightarrow}\le E_R^\infty\le E_R$ of~\cite[Theorems~5 and~9]{HHHO}. Theorems~3 and~4 there give related upper bounds for the relative entropy of private states with uniform key labels. Here the coherent labels can have a general law. We will give a protocol and a separable comparison attaining the same value.
+
+\subsection{Local simplification on success}
+
+All outer sectors, modes and settings are classical local labels and can now be announced. In a separable comparison, keeping those labels with their original probabilities gives exactly the branch average of the relative entropies. In a protocol the asymptotic contributions are weighted by the same probabilities, by grouping typical counts. The contributions from $\calA,\calB$ and failures of $\CC$ are already maximally entangled factors with local ancillary states as in Section~\ref{s:jointformation}.
+
+At a success return to~\eqref{e:isoprojector} with tracial input on the qubit and the $d$-system, undoing the local rational embedding. The input bit is a classical mixture and the opposite bit at Bob is already an orthogonal classical flag since $U_h$ acts trivially on the bit and $J_{\kappa,x}$ is off diagonal. At a fixed bit the range isometry uses $V_x U_h^\top$ where $V_x$ is $W_x^{(\kappa)}$ or its transpose. The two Weyls commute up to a phase depending only on $h,x$. Alice cancels this phase on her two labels and Bob removes $U_h^\top$ coherently with his own $h$. This splits off a maximally entangled pair of log dimension $R_C$ without measuring $h$ or $x$. On the transposed branch use the parity identity of Section~\ref{s:jointformation}. The right parity acts on a tracial input and the left one is removed by Bob. Thus the remaining state is the tracial image of
+\[
+                   v\longmapsto\sum_x\sqrt{\pi_x}\ket x_A
+                                             W_x^{(\kappa)}v
+\]
+at some nonzero mode.
+
+On the shifted register let $a_s$ be the distinct shifts and $v$ the uniform phase label. On an initial basis label $z$ the phase is $\zeta^{\kappa v\cdot(z+a_s/2)}$. Alice removes the contribution of $a_s/2$ with her labels. She now has an orthogonal Fourier record of $z$, a classical mixture because the original register is tracial. Announce $z$. Bob can identify the basis states $\ket{z+a_s}$ isometrically with $\ket s$. The remaining state in every such branch has the form
+\begin{equation}\label{e:shield}
+ \tau=V\pi_D V^\dagger,\qquad
+ V=\sum_s\sqrt{P(s)}\ket{s,s}\otimes V_s,\qquad
+ V_s v=|H_s|^{-1/2}\sum_{u\in H_s}\ket u_A W_u^{(\kappa)}v .
+\end{equation}
+The data go to Bob. All the changes above are local isometries in orthogonal classical blocks, with reversible additions or deletions of local factors. In contrast, the $s$ labels in~\eqref{e:shield} are still coherent.
+
+\subsection{A protocol and a comparison state}
+
+For fixed $s$ take symplectic coordinates in which $H_s$ is all labels on one subsystem, phases on another, and zero on the remainder. This follows by extending symplectic pairs and a basis of the radical. The mask operation at Bob erases the first part to a tracial state, dephases the second and preserves the third. A dilation sends the first input to Alice, adds a maximally entangled pair of log dimension $t_s$, coherently copies the dephasing label, and sends the third input to Bob. By uniqueness of dilation up to a local isometry on Alice this describes $V_s$. The original input is tracial, so besides the pure pair the state has only local tracial factors and a shared classical register. In particular $h_F\ge T_*$, since on each product mask the tracial replacement factors contribute at least their own entropies for every input.
+
+In~\eqref{e:shield} measure both $s$ labels locally \emph{without} announcing the results. Eve can be taken to hold the original purification of the tracial input. It remains tracial and independent of $s$ since each $V_s$ is an isometry. Both parties know $s$ and can extract and measure the pure pair of log dimension $t_s$. The joint classical symbol consisting of $s$ and that measurement result is exactly private and has entropy $k_*$. On independent copies classical extraction at this rate follows, for example, by extracting nearly uniform bits within each typical type class. Additional public conditioning on the outer labels does not change this conclusion, since each conditional purification describes all extensions up to processing on Eve.
+
+For a separable comparison, first dephase $s$ and then replace each conditional maximally entangled pair by its classical dephasing. The relative entropy cost of dephasing $s$ is exactly $H(P)$, since each conditional image and the original $\tau$ have entropy $\log D$. The extra cost is the mean $T_*$, by the pure-pair formula and because the logarithm of a block diagonal comparison sees only the block diagonal part. The comparison can be returned to the physical spaces by the same local identifications, restricting to local supports. This proves~\eqref{e:exacttwo}. Extracting just the pure pairs also gives
+\begin{equation}\label{e:twoentlower}
+             D_{\leftrightarrow}(\omega)\ge L_0+w_C q T_* .
+\end{equation}
+
+\subsection{Separating cost and two-way key}
+
+Adjoin two kinds of independent mask factors to the third instance, before the shifted register is included. All flags become part of $s$. The first factor is one seven-level particle dephased with equal probabilities in the computational and Fourier bases. Both subgroups are isotropic, so this adds zero to $T_*$. It adds exactly $(\log7)/2$ to $h_F$. Indeed for the two dephasings the sum of the two measurement entropies on a state $\sigma$ is at least $\log7+S(\sigma)$ by applying the second dephasing in relative entropy from $\sigma$ to its first dephasing. For a product block expose the measured symbols successively, using the inequality on the conditional input at each step with fresh independent basis. Later bases do not affect the marginal law of earlier symbols. The remaining original data have their usual lower bound even conditional on these outcomes, since their settings are independent. Computational basis inputs achieve the increment.
+
+The second kind consists of $k$ independent seven-level particles, each fully retained or replaced by its tracial state, with equal probabilities. Each adds $(\log7)/2$ both to $T_*$ and to $h_F$. The erased factors contribute their full log dimensions. The retained ones are identity factors, which cannot lower output entropy below the original minimum averaged over its settings. For this last fact take pure joint inputs by concavity, pass to the complementary output on the data marginal and use concavity on a fixed pure decomposition as in Corollary~\ref{t:retained}. Pure product inputs into these additional factors give equality. All assertions work with arbitrary strings of nonzero modes, and the extra probabilities have no parameter dependence.
+
+Thus $h_F\ge T_*+(\log7)/2$. By~\eqref{e:omegae} we have the strict inequality $E_R<\Ec$. By~\eqref{e:twoentlower} we have $D_{\leftrightarrow}>K_\to$ once $k\ge1$. Equations~\eqref{e:omegad}--\eqref{e:omegak} and the dimensions in~\eqref{e:statemargin} already give $0<\dto<K_\to$.
+
+\subsection{Separating two-way entanglement and key}
+
+Let $\Gamma$ denote partial transpose on Bob. The state~\eqref{e:shield} factors over independent mask factors by local relabelling. For one retain-or-erase particle we have exactly
+\begin{equation}\label{e:five}
+                         \|\tau^\Gamma\|_1=5 .
+\end{equation}
+Indeed after transpose the four blocks of the two coherent labels have mutually orthogonal sources and mutually orthogonal targets. Before multiplying by their common weight $1/2$, the diagonal blocks have trace norms one and seven by the pure-pair description. For a cross block write $V_0=\ket0\otimes I$, $V_1=7^{-1}\sum_u\ket u\otimes W_u$ for the two isometries, using the 49 displacements. The transpose on the data of $V_0 V_1^\dagger$ is a block row with 49 entries $\overline W_u/7$. Its product with its adjoint is $I_7$, so dividing by seven for the tracial input gives trace norm one. The opposite cross block has the same norm. This gives~\eqref{e:five}.
+
+Let $D_0$ and $s_0$ denote the original third dimension and number of original flags before either addition. For an arbitrary bipartite density matrix the partial transpose norm is at most Bob's dimension, by the Schmidt decomposition on pure states and convexity. Hence the third success contribution from~\eqref{e:shield} has log partial transpose norm at most
+\[
+                             B_*=\log(14s_0D_0)+k\log 5
+\]
+uniformly in the outer labels. Here the first additional factor has Bob dimension $14$. Each of the $k$ other particles contributes $\log(2\sqrt7)$ to $k_*$. Choose
+\[
+             k\ge1,\qquad k\log(2\sqrt7/5)>\log(14s_0D_0).
+\]
+This gives $B_*<k_*$ uniformly over the curve.
+
+For clarity about the outer average, restrict $\omega^{\otimes n}$ to typical counts of its classical sectors and settings, with frequency tolerance $n^{-1/4}$, and normalize. These approximants have trace-norm error tending to zero. Within each retained block the local identifications before~\eqref{e:shield} preserve the partial transpose norm. All additional classical labels have the same uniform upper bounds. Trace-norm convexity and tensor multiplicativity give a log partial transpose norm at most
+\[
+                           n(L_0+w_C q B_*+o(1)).
+\]
+A trace-preserving protocol of local operations and classical communication, conjugated by partial transpose, is positive and trace preserving, as is seen by conjugating Bob's Kraus operators in product branches. It therefore contracts the Hermitian trace norm, with the bound also valid in the closure. Overlap with a projector onto a maximally entangled vector of Schmidt rank $M$ is at most the partial transpose norm divided by $M$, by the transposed projector formula. Every protocol of asymptotically unit fidelity on the original state has the same property on the approximants. It follows that $D_{\leftrightarrow}\le L_0+w_Cq B_*<K_{\leftrightarrow}$.
+
+Finally $H(P)$ and $T_*$ in~\eqref{e:exacttwo} are computable from the parameter by finite sums, with the continuous convention at zero. This proves the last claim and completes Theorem~\ref{t:statearc}.

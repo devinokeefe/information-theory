@@ -1,0 +1,24 @@
+\clearpage
+\markboth{}{\textsc{Guide to the proof}}
+\subsection*{Guide to the proof}
+\noindent We prove the coding statements first, using a single entropy theorem. Each subsequent part supplies an ingredient deferred by an earlier one. The following is a reading order for checking the dependencies.
+
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=2.4em,itemsep=6pt]
+\item \textbf{Applications.} Theorem~\ref{t:entropy} has an entropy lower bound with a positive multiple of the input entropy. It gives classical capacity by a displacement orbit. Reading one random coordinate of a control turns the same inequality into a bound on coherent information. A second control and an independent binary choice give a private-information bound even for mixed message states. Random linear maps acting on the second control allow us to combine the three constructions without losing the converse for entangled inputs. We pass to real rational data and bipartite states.
+
+\item \textbf{Design.} A reference experiment tests pairs. Its quantitative conclusion, Theorem~\ref{t:packing}, controls any finite collection of further experiments at once. The comparison uses the same distribution of matchings in every experiment. We then choose the extra retained Weyl operators and compute the ideal ranks exactly. Separate convexity pays for all the errors, including those on mixed states.
+
+\item \textbf{Fixed dimension.} Here the input is a much weaker statement, Theorem~\ref{t:inverse}. It guarantees one overlap, possibly exponentially small, when dimensions grow. A weighted Schatten norm, near order two, first converts this to an exact bound for all powers at a fixed dimension. We then apply a dual argument and a Boolean noise estimate to control all the locations where a match could fail. A greedy decomposition proves Theorem~\ref{t:packing}.
+
+\item \textbf{The inverse theorem.} This is the longest step. We move between different ways of decomposing a tensor product into two factors. Large contractions across two such decompositions imply approximate invariance under many commuting displacement operators. A sequence of choices of the factors forces an approximate signed permutation. Two scales are used. The coarser gives nearly tracial marginals and reduces the number of choices. The finer gives the overlap needed in Part III.
+
+\item \textbf{Linear algebra.} A fixed number of families of alternating forms can be chosen to satisfy all the rank tests of Part IV. The choice simultaneously excludes undesired matches between types and works over all the field embeddings needed in Part I.
+
+\item \textbf{Computability.} We prove the assertion about one fixed local test independently of the quantum arguments, show how to prescribe the degrees along a line and deduce the eventual lower bound on blocklength. We describe what the finite checks do and where to find their inputs.
+
+\item \textbf{One state.} This application can be read after Parts I and VI, using the retained-factor extension of Section~\ref{s:switch}. We give separate converses for coherent information and private information on a product of three kinds of systems. Local operations on the resulting state then give its cost and two-way comparisons.
+\end{enumerate}
+
+\noindent\textit{Quantifiers.} In the inverse theorem the number of positions is arbitrary as the local dimension grows. In Part III we fix one sufficiently large dimension. All uses of tensor powers in the channel and state proofs then concern the same finite systems. The label spaces are enormous even before specifying the control alphabet. No claim of computational efficiency is intended.
+
+

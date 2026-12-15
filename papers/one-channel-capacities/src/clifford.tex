@@ -1,0 +1,81 @@
+\section{A four-vector inverse for Clifford operators}\label{s:clifford}
+
+This section uses no asymptotic convention. Consider four symplectic spaces $H_i$ of dimension $2h$ over $\Fseven$, with Hilbert spaces of dimension $D=7^h$. A Clifford unitary from systems $1,2$ to $3,4$ has the rule
+\begin{equation}\label{e:clifford}
+ U^\dagger (W_3(u)\otimes W_4(v))U
+    =\chi(u,v) W_1(Au+Bv)\otimes W_2(Cu+D'v).
+\end{equation}
+The block matrix $G=\left(\begin{smallmatrix}A&B\\ C&D'\end{smallmatrix}\right)$ is symplectic from the output to the input labels. The phase $\chi$ is a character, by the symmetric Weyl convention. Suppose all four blocks are invertible. The inverse change also has four invertible blocks since it is given by alternating adjoints. We write
+\[
+                   \Lambda(a,b,c',e)=
+                    \langle c'\otimes e,U(a\otimes b)\rangle .
+\]
+All exponents $O(t)$ below have absolute constants independent of $h$. Unless specified, $t\ge1$ and vectors have norm at most one.
+
+\subsection{An inverse on one leg}
+
+\begin{lemma}\label{t:oneleg}
+If $|\Lambda(a,b,c',e)|\ge 7^{-t}$, each of the four vectors has overlap in modulus at least $7^{-O(t)}$ with a stabilizer vector. For the first leg we can take its Lagrangian $L_1$ so that
+\begin{equation}\label{e:formpull}
+  \rank\left((x,y)\mapsto [A^{-1}x,A^{-1}y]_3
+                                  \ \text{on }L_1\right)=O(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize the four vectors. Each originally had norm at least $7^{-t}$, so this changes only the final constant. For a pure unit vector $v$ let
+\[
+                         f_v(x)=|\langle v,W_x v\rangle|^2 .
+\]
+Then $0\le f_v\le1$, $\sum_x f_v(x)=D$, and the unnormalized Fourier transform for the alternating pairing satisfies $\widehat f_v=D f_v$. For the last identity expand
+$\Tr(\rho W_y\rho W_y^\dagger)$ in the Weyl basis for $\rho=\proj v$, using $f_v(-x)=f_v(x)$.
+
+The output on system $3$ has a largest eigenvalue at least $7^{-2t}$. Its purity in the Weyl basis gives
+\begin{equation}\label{e:twoline}
+                     D^{-1}\sum_u f_a(Au) f_b(Cu)\ge 7^{-4t}.
+\end{equation}
+Dropping terms with either value below $7^{-4t}/4$ loses at most half this lower bound, since each array sums to $D$. We have a set $\Gamma$ of labels $x=Au$ of size between $D7^{-O(t)}$ and $D7^{O(t)}$ on which both $f_a(x)$ and $f_b(CA^{-1}x)$ are at least $7^{-O(t)}$.
+
+\anote{Additive extraction}
+Let $E(\Gamma)$ count additive quadruples in $\Gamma$. Fourier inversion in the preceding normalization, followed by H\"older, gives
+\[
+ D^2 7^{-O(t)}\le D\sum_{x\in\Gamma}f_a(x)
+    \le D^{3/4}\left(\sum_y|\widehat{\ind_\Gamma}(y)|^4\right)^{1/4}
+    =D^{3/4}\big(D^2 E(\Gamma)\big)^{1/4}.
+\]
+Thus $E(\Gamma)\ge|\Gamma|^3 7^{-O(t)}$. By the polynomial Balog--Szemer\'edi--Gowers theorem~\cite[Theorem~1.2]{RS}, there exists $S\subset\Gamma$ of size at least $D7^{-O(t)}$ with $|S-S|\le7^{O(t)}|S|$.
+
+For the sumset version choose nonempty $X\subset -S$ minimizing $k'=|X+S|/|X|$. Then $|X+S+Y|\le k'|X+Y|$ for every finite $Y$. Indeed when adding $y$ to $Y$ put $X'=\{x\in X:x+y\in X+Y\}$. The increase on the left is at most $|X+S|-|X'+S|\le k'(|X|-|X'|)$, as required for induction. Taking $Y=S$ gives $|S+S|\le (k')^2|S|$ with $k'\le7^{O(t)}$. By the bounded-torsion theorem of Gowers, Green, Manners and Tao~\cite[Theorem~1.1]{GGMT}, $S$ is covered by $7^{O(t)}$ translates of a subgroup $H$ of size at most $|S|$. Some coset contains $D7^{-O(t)}$ tested points.
+
+\anote{Isotropy}
+For any subspace $H$ of alternating rank $2r$ and any translate, the average of $f_v$ on that translate is at most $7^{-r}$. Indeed twirl $\proj v$ by the $H$ displacements and evaluate the resulting state on a fixed translate of $v$. This state commutes with $r$ symplectic pairs, so its largest eigenvalue is at most $7^{-r}$. The average on the coset just obtained is at least $7^{-O(t)}$, and hence $r=O(t)$. Take an isotropic subspace of $H$ of codimension $r$ and one of its cosets inside the chosen coset, still containing $D7^{-O(t)}$ tested points. Extend the direction to a Lagrangian $L_1$. Even on the enlarged coset of size $D$, the average of $f_a$ is at least $7^{-O(t)}$. The $L_1$ twirl is dephasing in its stabilizer basis, so $a$ has the required overlap.
+
+The same tested points show that $CA^{-1}L_1$ has alternating rank $O(t)$ by the bound for $f_b$. Since $G$ preserves alternating forms and $L_1$ is isotropic, this is~\eqref{e:formpull}. Interchanging the inputs, or using $U^\dagger$ and interchanging its inputs, proves the other cases.
+\end{proof}
+
+\subsection{Simultaneous endpoints of a transition}
+
+We will need compatible directions on the two legs that continue along a path. For subspaces of equal dimension use the codimension of the intersection in one of them as distance, half the earlier distance. The choice makes no difference to $O(t)$ estimates.
+
+\begin{lemma}\label{t:compatible}
+Under the same hypothesis there are four Lagrangians $L_1,\ldots,L_4$ satisfying
+\begin{equation}\label{e:compat}
+               \dist\big(L_1\oplus L_2,G(L_3\oplus L_4)\big)=O(t),
+\end{equation}
+and stabilizer vectors on $L_1,L_4$ with respective overlaps at least $7^{-O(t)}$ in modulus with the original $a,e$.
+\end{lemma}
+\begin{proof}
+We use a simple consequence of Lemma~\ref{t:oneleg}. For any of the four positions and a threshold $7^{-u}$, $u\ge1$, write a given subunit vector as a sum of $7^{O(u)}$ stabilizer vectors with coefficients of modulus at most one, plus a remainder whose scalar against \emph{every} triple of unit tests in that position is smaller than $7^{-u}$. As long as some such test reaches the threshold, subtract the projection of the current remainder onto a stabilizer vector given by the lemma. This decreases its squared norm by at least $7^{-O(u)}$.
+
+Apply this to $b$ with $u=t+1$. By the triangle inequality one can put a single stabilizer in place of $b$ and retain scalar at least $7^{-O(t)}$. Denote its direction by $L_2$. Apply~\eqref{e:twoline} to this scalar and also to the purity of system $4$. Since the squared coefficients of the new second vector are the indicator of $L_2$, the respective averages of $f_a$ over
+\[
+                     AC^{-1}L_2,\qquad B(D')^{-1}L_2
+\]
+are at least $7^{-O(t)}$, after normalizing as needed. Both spaces have alternating rank $O(t)$. By symplecticity the same holds for $C^{-1}L_2$ and $(D')^{-1}L_2$. Moreover the first displayed space and the second are alternating orthogonal to one another, since the second components of the corresponding images under $G$ belong to $L_2$. These half-dimensional spaces are therefore within $O(t)$ dimensions of each other. Choose Lagrangians $L_1,L_3,L_4$ within $O(t)$ of $AC^{-1}L_2,C^{-1}L_2,(D')^{-1}L_2$, respectively, by extending isotropic parts. This proves~\eqref{e:compat}.
+
+For the overlap assertion expand $a,c',e$ in these bases, keeping $b$ fixed at the selected stabilizer. Put
+\[
+ E_3=\{u\in L_3: Au\in L_1,\ Cu\in L_2\},\qquad
+ E_4=\{v\in L_4: Bv\in L_1,\ D'v\in L_2\}.
+\]
+Both have codimension $O(t)$ in their respective Lagrangians. For nonzero scalar the third character on $E_3$ is the product of the first and second on the images $Au,Cu$, times the fixed phase in~\eqref{e:clifford}. There is an analogous relation on $E_4$. Since all maps are invertible, fixing any one of the three varying characters allows at most $7^{O(t)}$ triples. Thus the sum of products of any two coefficient moduli over allowed triples is at most $7^{O(t)}$, by Cauchy--Schwarz and the bounded multiplicities. Discarding triples where any one coefficient has modulus below a sufficiently small $7^{-O(t)}$ leaves a nonzero scalar. This proves the simultaneous assertion.
+\end{proof}

@@ -1,0 +1,27 @@
+\section{Comparisons at a fixed centre}\label{s:assembly}
+
+It remains to prove (f) of Proposition~\ref{t:forms}. Keep a fixed doubled centre $V$, either $c$ or $1$. In coordinates on that doubled line and a second doubled line, every complementary expanded plane has the form
+\[
+                      (Ay,y),\qquad A=I_a\otimes A_0,\qquad
+                                     A_0\in M_2(\F_q).
+\]
+The expression for $A$ is over the extension field, but its action is viewed over the prime field. Map forward by the common $P$ into the initial space with its fixed form. The new graph in the two doubled lines is that of $P A P^{-1}$. In the alternating splitting $V\oplus Z_V$ of the initial space the graph map is
+\begin{equation}\label{e:affgraph}
+                      L=L_0+F P A P^{-1} G
+\end{equation}
+with $L_0,F,G$ fixed and $F,G$ invertible. Indeed projection to $Z_V$ kills the centre coordinate and is an isomorphism on the second line. Invert this latter map to give $G$. Projection from the centre to itself is an isomorphism in the chosen coordinates, giving $F$. All coordinates used for (b)--(d) can and will be transported by the same identification with the initial space. For a doubled line $U$ the graph map to $V$ is fixed in these coordinates.
+
+If $U$ is not a doubled line, $\rank(A-uI)\ge m/2$ for every $u\in\Fseven$, since $A_0-uI$ has extension rank at least one. Fix $j=\lfloor m/8\rfloor$ independent vectors $e_i$ in $Z_V$. The vectors $x_i=P^{-1}G e_i$ are a uniform frame. With failure probability $O(7^{2j-m/2})$ the $2j$ vectors $x_i,A x_i$ are independent. Indeed for independent uniform draws a prescribed nonzero linear relation has probability at most $7^{-m/2}$ by the rank bound on at least one coefficient matrix. Conditioning the draws to be a frame costs a bounded factor. Take a union over relations.
+
+Conditional on the $x_i$ and this independence, the vectors $P A x_i$ are uniform extensions of the fixed frame $G e_i$. Their joint probabilities are bounded by a constant times those of independent uniform vectors, since $2j\le m/4$. By~\eqref{e:affgraph} the same domination holds for the vectors $L e_i$. On independent uniform draws in $V$, successive pairings with earlier draws under the fixed nonsingular form $J_V$ are uniform so long as those earlier vectors are independent. Failure of that independence has probability $O(7^{j-m})$. A uniform alternating $j$ by $j$ matrix has rank less than $j/2$ with probability $7^{-\Omega(j^2)}$. Indeed a fixed $r$-space is killed with probability $7^{-rj+r(r+1)/2}$, and one may take $r=\lceil j/2\rceil$ and sum over such spaces. Subtracting any fixed alternating matrix does not change this estimate. We conclude that for any fixed alternating matrix $H$ on the test vectors,
+\[
+   \Pr\big(\rank((e_i^\top L^\top J_V L e_l)_{i,l}-H)<j/2\big)
+            \le O(7^{2j-m/2}+7^{j-m})+7^{-\Omega(j^2)} .
+\]
+
+There are at most $7^{4k}$ choices of $A_0$. Since $m/k\to\infty$ the bound holds outside a common exceptional event of probability tending to zero, for any prescribed choice of the test and $H$ at each plane. At $V=c$ take the test inside $X$ and $H=0$. The restriction of $L^\top J_c L$ there is a restriction of the lower left block of $J_*^{-1}L^\top J_c L$, by the displayed form of $J_*$. At $V=1$ take any such test and subtract the restriction for the doubled line $c$. Multiplication by the fixed invertible $J_{Z_1}^{-1}$ preserves the full rank of the difference. This gives the two lower bounds on the original graphs. For $V=c$ the required remaining doubled lines were treated directly in~\eqref{e:num}.
+
+\anote{Adjustments and simultaneous choice}
+The decomposition in Section~\ref{s:repair} used only (a), now established. For complementary halves, a prescribed nondegenerate first half can be kept exactly in that proof. The complementary graph changes by rank $o(k)$ under an adjustment of $o(k)$ dimensions keeping that centre, since the common part projects injectively to the domain. Hence the last two estimates persist, decreasing $c_0$ if necessary. The special pairs need no adjustment.
+
+Take the union of the exceptional events over the fixed number of arms, using a common $P$. Negating the form preserves all rank tests with this $P$ and the adapted central coordinates of Section~\ref{s:forms}. The initial positive probability and subsequent high probability give simultaneous choices for all sufficiently large even $a$, completing Proposition~\ref{t:forms} and the inverse theorem.

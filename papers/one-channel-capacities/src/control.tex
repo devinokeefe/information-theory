@@ -1,0 +1,59 @@
+\section{Reading one coordinate of a coherent control}\label{s:control}
+
+We now use the positive term $\alpha S(\rho)$ in~\eqref{e:charge}. It pays for the possibility that a control string contains information about the data.
+
+Choose a finite additive group $G$, a vector space over $\F_7$, and lists of displacements $W_{s,j}$ for $j\in G$ such that a uniform index gives precisely the average in~\eqref{e:mask}. For instance one can take the full label space for $G$ and a linear surjection from it to $S_s^\perp$ for each $s$. Write
+\[
+              \calA=G^L,\qquad M=|\calA|,\qquad L\ge\max(2,1/\alpha)
+\]
+for an integer $L$. A control register $K$ has computational basis indexed by $\calA$. We use $D$ for the data Hilbert space of dimension $d$ in this section and the next. For a block, $K,D$ will denote the corresponding arrays.
+
+\begin{lemma}[Random coordinate]\label{t:control}
+Consider a classical control and quantum data, in any joint state on $n$ uses, with data marginal $\rho$. Choose independent uniform coordinates $\ell_i\in[L]$. For each mask and selector string let $\sigma_{s,\ell}$ be the data state obtained by conjugating, conditional on the control, by
+\[
+             W_{s,k_\ell}=\bigotimes_{i=1}^n W_{s_i,k_{i,\ell_i}}
+\]
+and forgetting the control. Then
+\begin{equation}\label{e:keybound}
+ \E_{s,\ell} S(\sigma_{s,\ell})\ge
+ n h_*+(\alpha-L^{-1})S(\rho)
+             -L^{-1}\big(n\log M-H(K)\big).
+\end{equation}
+Any nonzero mode string is allowed.
+\end{lemma}
+\begin{proof}
+Write $\mn_s$ for the product conditional expectation. A further average over its group removes the controlled displacement on every summand, so
+$\mn_s(\sigma_{s,\ell})=\mn_s(\rho)$. By the relative entropy identity of Lemma~\ref{t:mask} and data processing under controlled conjugation followed by discarding the selected coordinates,
+\begin{align*}
+ S(\mn_s(\rho))-S(\sigma_{s,\ell})
+   &=D(\sigma_{s,\ell}\Vert\mn_s(\rho))\\
+   &\le D(\rho_{K_\ell D}\Vert\pi_{K_\ell}\otimes\rho)
+     = n\log|G|-H(K_\ell|D).
+\end{align*}
+The notation $H(K|D)$ is the von Neumann conditional entropy of the indicated classical-quantum state. Order all the $nL$ coordinates. Expand the conditional entropy of the selected coordinates by the chain rule, and condition each also on all the earlier unselected ones. Strong subadditivity and the marginal inclusion probability $1/L$ give
+\[
+      \E_\ell H(K_\ell|D)\ge L^{-1} H(K|D)
+               \ge L^{-1}\big[H(K)-S(\rho)\big],
+\]
+where the last step uses nonnegative entropy of the data states given the classical label. Insert~\eqref{e:charge}.
+\end{proof}
+
+\subsection{The channel for quantum information}
+Independently choose the mask and coordinate and give both flags to both outputs. Use the conditional isometry
+\begin{equation}\label{e:unitq}
+        \ket{k}_K v_D\ \longmapsto\
+             \ket{k}_B\otimes W_{s,k_\ell}v_E .
+\end{equation}
+Here $v$ is a data vector, and the subscript $E$ on the right indicates that the data go to the environment. In particular Bob receives the control as a quantum system. The Choi entries lie in $\Q(\zeta)$, since the Bob coefficients use products of two displacement matrices with rational probabilities. Apply~\eqref{e:galois} to get $N_Q$.
+
+For an upper bound fix any nonzero string of modes, by Lemma~\ref{t:selector}. Dephasing $K$ leaves Eve's state unchanged and dephases Bob's output, so can only increase coherent information. Now Bob's conditional entropy given the flags is $H(K)$. Eve's is the left side of~\eqref{e:keybound}. Writing $B_0=n\log M-H(K)$, we have
+\[
+         \ic\le n(\log M-h_*)-(1-L^{-1})B_0
+                                -(\alpha-L^{-1})S(\rho).
+\]
+Conversely take mode one, the control tracial and independent, and pure data from Theorem~\ref{t:entropy}(ii). Bob's conditional state is tracial and Eve sees precisely the prescribed random conditional expectations. By~\eqref{e:qcap} we have proved
+\begin{equation}\label{e:capq}
+                       Q(N_Q)=\log M-h_* .
+\end{equation}
+
+The same channel has a simple private strategy. Send the control in the computational basis using independent tracial data. Eve sees no control information and Bob reads it without error. The dimension of Bob's quantum output conditional on the independent flags bounds both the private and classical capacities by $\log M$. We need a different channel to obtain a noncomputable private rate.

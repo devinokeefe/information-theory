@@ -1,0 +1,55 @@
+\section{Extracting a short list}\label{s:packing}
+
+We finish Theorem~\ref{t:packing}. This last step works on the output projections themselves, so it does not need a stability statement about a particular input.
+
+\begin{proof}[Proof of Theorem~\ref{t:packing}(ii)]
+Fix a sufficiently large $k$ and let $R_s$ have rank at most $R^n e^b$ as in the theorem. Call a cylinder small when $j+r\le A b$. Choose $A$ sufficiently large that $C-c_1 A\le-2$ in~\eqref{e:slow}. We use two further large constants $D_1$ and $L$, in that order, allowing dependence on $k$ and earlier choices.
+
+\anote{Extraction}
+Start with $B_s=R_s$. While some small cylinder $P$ has
+\begin{equation}\label{e:greedy}
+                  \E_s R^{-n}\Tr B_s^\dagger Q_s^Y(P)B_s
+                              \ge e^{-D_1 b},
+\end{equation}
+record the field $Q_s^Y(P)B_s$ and replace $B_s$ by $(I-Q_s^Y(P))B_s$. The fields remain contractions of rank at most $R^n e^b$. The quantity $\E_s R^{-n}\Tr B_s^\dagger B_s$ starts at most $e^b$ and decreases by at least $e^{-D_1 b}$ per step. There are at most $e^{(D_1+1)b}$ steps. The recorded fields plus the final residual sum to the original field by telescoping. The successive projections need not commute.
+
+\anote{Residual}
+For the final $B_s$ take $A_s=B_sB_s^\dagger$ in~\eqref{e:filter}. For each unit vector $v$ in a small cylinder $P$, writing $Q_s=Q_s^Y(P)$ we have
+\begin{align*}
+       \langle v,T_Av\rangle
+        &=\E_s\Tr \rho_s(v)Q_s B_s B_s^\dagger Q_s\\
+        &\le e^{C_0 Ab/2}
+           \left(\E_s R^{-n}\Tr B_s^\dagger Q_s B_s\right)^{1/2}
+                  \le e^{(C_0 A-D_1)b/2}.
+\end{align*}
+Indeed $P$ lies in the cylinder of radius at most $Ab$ without a free set. Use~\eqref{e:cylpurity}, Hilbert--Schmidt Cauchy--Schwarz, and the fact that any positive contraction has squared trace moment at most its trace. The last inequality uses termination of the extraction.
+
+For $T_A y\ne0$, take a maximizing cylinder for it in~\eqref{e:weighted}. If the cylinder is large,~\eqref{e:slow} gives $\calM(T_A y)\le e^{-2b}\calM(y)$. If it is small, take $v=P T_A y/\|P T_A y\|$ in~\eqref{e:filterCS} and use the preceding display and~\eqref{e:sectorM}. This gives
+\[
+ \calM(T_A y)\le
+          2e^{(C_0 A-D_1)b/4+c\theta\omega Ab/2}\calM(y)
+                                  \le e^{-2b}\calM(y)
+\]
+by taking $D_1$ sufficiently large. Apply this bound to a top eigenvector. Positivity gives $\|T_A\|_{\op}\le e^{-2b}$ without loss from comparing norms. Consequently
+\[
+     \left\|\E_s V_s^\dagger(B_s\otimes I)V_s\right\|_{\op}\le e^{-b}.
+\]
+For the last assertion test between unit vectors and apply Cauchy--Schwarz, placing $B_s^\dagger$ on the first vector. It holds for this possibly non-Hermitian field.
+
+\anote{Each recorded term}
+For any fixed unit input $y$ consider
+\[
+        u=\E_s V_s^\dagger\big((Q_s^Y(P)B_s)\otimes I\big)V_s y
+\]
+from a single step, so $\|u\|\le1$. Increase the radius for this same reference and free set to $r'=\min(n-j,\lfloor L b\rfloor-j)$, obtaining $P'$. We claim that
+\[
+                              \|(I-P')u\|\le e^{-kLb/10}.
+\]
+If $r'=n-j$ this is immediate. Otherwise test against a unit vector orthogonal to the enlarged cylinder. On any word with $d>r'$ differences outside $J$, the probability that at most $r$ are detected is at most $\binom dr e^{-k(d-r)}$ by Lemma~\ref{t:detect}. This is at most $e^{-kLb/5}$ for $L$ large compared with $A$, since $d>Lb-j$ and $j+r\le Ab$. Diagonality gives the same bound on the whole orthogonal complement. Apply Cauchy--Schwarz to obtain the claim.
+
+Replace each $u$ by $P'u$. This belongs to the cylinder of radius $Lb$ without a free set. Choose $L\ge D_1+1$ large enough that the total error, including the residual, satisfies
+\[
+                   e^{-b}+e^{(D_1+1)b-kLb/10}\le 2e^{-b}.
+\]
+This proves the theorem, with part (i) already proved in Proposition~\ref{t:exactF}.
+\end{proof}

@@ -1,0 +1,128 @@
+\section{Reading a permutation with retained directions}\label{s:design}
+
+We construct masks on $D$ pairs of slots at one position. The initial spaces are exactly those of calibration. All modifications \emph{add} directions to be retained, never to the set of twirling labels. We first calculate their effect on reference vectors. In this calculation an ideal deficit in \emph{units of $\log7$} is just a prime-field dimension.
+
+\subsection{The names and their occurrences}
+
+The following architecture will suffice. We have finitely many names for permutations and a list of requests, each asking for the product of the permutations with two specified names to equal a third. Repetitions of names are allowed. The score will also use fixed-point monomials on the names. We allocate arms as follows.
+\begin{itemize}[leftmargin=*]
+\item Use one representative arm per name.
+\item For each product request use three fresh arms $i,j,l$ for its three occurrences, in the order $P_jP_i=P_l$. Call these three arms a triangle. Use one further fresh intermediate arm $r$.
+\item Place links from $i$ to $r$ and from $r$ to the representative of the name at $i$. Link $j$ and $l$ directly to their respective representatives.
+\end{itemize}
+These are all the arms. The intermediate arm keeps the link incident with $i$ separate from every link of $j$, even when the names in the request coincide. All links, triangles and names are fixed before choosing the dimension in Theorem~\ref{t:packing}.
+
+Take any reference on $n$ positions with the same species sign on all arms at a given position. In arm $i$ the $A$ slot at $x$ is matched to the $B$ slot at $P_i x$. For this section the $P_i$ are arbitrary permutations respecting the species signs. The expected deficit will depend on the means of the bits
+\[
+    [P_u x=P_v x]\text{ for a link }u,v,\qquad
+    [P_jP_i x=P_l x],\qquad
+    \prod_{u\in I}[P_u x=x]
+\]
+where $I$ is a nonempty set of distinct representatives. Brackets denote indicators.
+
+\subsection{Local choice of a mask}
+
+Fix a basis $z,z'$ of the avoided plane $Z$ and a nonzero $e\in\F_q^4$. At each position draw fresh independent fair signs, unrelated to the signs of a matching. There is one shared by the two ends of each link, one shared by $j,l$ in each triangle, and one private sign $\xi_u$ per representative $u$. Write $\sigma_u$ for the sum of all signs at arm $u$.
+
+There are four kinds of operations. A proposed operation is called an offer. An offer takes effect only when its activation coin is one. Each kind listed with its own parameter below uses independent coins across positions. Use distinct parameters until the calculation of expectations is finished.
+
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item \textit{Enlargement.} In arm $u$ put $H_u^0=[e\in V_u]$ for the initial $B$ plane. When this bit is zero, offer to enlarge the $B$ column space to $V_u+\langle e\rangle$ with probability
+\[
+        p_0+\tau\sigma_u,\qquad p_0=1/4,\quad |\tau\sigma_u|\le1/8 ,
+\]
+using a fixed positive rational $\tau$. Use one activation parameter $u_u$ per arm, temporarily allowing these parameters to vary separately. Let $E_u$ be the indicator that the enlargement actually takes effect, and $H_u=H_u^0+E_u$.
+\item \textit{Bridge.} On the first arm $i$ of a triangle, when $H_i^0=0$, a mutually exclusive offer of probability $p_0$ adds the line
+\begin{equation}\label{e:bridge}
+         (t z\otimes e,\ t z'\otimes e)_{B_i,A_j},
+                                 \qquad t\in\F_q .
+\end{equation}
+Use a separate activation parameter $v_i$ per triangle and write $J_i'$ for its actual bridge indicator. In particular $H_iJ_i'=0$. The offers in (i) and (ii) are sampled independently across arms given the signs and initial masks, with the residual probability used for no offer.
+\item \textit{Probe.} Offer at most one probe at a position. Each probe type specifies a nonempty set of arms $I$, and adds the single line
+\begin{equation}\label{e:probe}
+               (g z\otimes e)_{A_u,\ u\in I},\qquad g\in\F_q ,
+\end{equation}
+with the same $g$ at every specified slot. Use a separate activation parameter for each probe type. The possible sets are the two ends of a link, the pair $i,l$ of a triangle, and the sets for the fixed-point monomials. The categorical choice of the type offered, including a null choice, is independent of (i)--(ii) given the signs. Its probabilities will be specified below.
+\item \textit{Full retention.} With an independent coin on each side of each arm, add the entire displacement space of that slot. These $2D$ parameters are separate from the ordinary activation parameters (i)--(iii). They require no offers.
+\end{enumerate}
+All coins can be sampled even if the corresponding offers are absent. On each realization the mask is the sum of the indicated retained spaces and lines. All choices can be included in the output flag.
+
+\subsection{Rank at a fixed realization}
+
+For an edge on arm $u$ with source $x$, evaluate the full $A$ indicator $F_u$ at $x$, and the full $B$ indicator $G_u$, $E_u$ and $H_u$ at $P_u x$. Put
+\[
+                          W_u=F_u\vee G_u\vee H_u .
+\]
+For a triangle starting at $x$ set $y=P_i x$. Evaluate $J_i'$ at $y$ and all $j$-edge variables used in the bridge expression at the \emph{source} $y$, so their $B$ indicators are at $P_jP_i x$.
+
+We claim the total dimension is the sum of three contributions.
+\begin{enumerate}[leftmargin=*,label=(\alph*)]
+\item For every edge, including all full switches and enlargements, include
+\begin{equation}\label{e:baserank}
+            k\,[a/2+(a/2)F_u]\,[2+E_u+G_u(2-E_u)] .
+\end{equation}
+\item For each triangle at each incoming source $x$, include
+\begin{equation}\label{e:bridgerank}
+                  k J_i'\big[(F_i\vee G_i)W_j-G_i F_j\big].
+\end{equation}
+\item For each active probe of type $I$ at $x$, include
+\begin{equation}\label{e:proberank}
+           k\left[\prod_{u\in I}K_u-\prod_{u\in I}F_u\right],
+\qquad
+ K_u=\begin{cases}
+ W_i+(1-F_i)(1-G_i)J_i' W_j,&u=i\text{ first in a triangle},\\
+ W_u,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+A probe involves at most one first arm, and then does not involve its successor $j$.
+\end{enumerate}
+
+To prove these formulas, first omit the bridges and probes. Intersect each row space on the $A$ side with the column condition on the $B$ side. The resulting product gives~\eqref{e:baserank}. Quotient the proposed extra directions by the retained spaces already accounted for. A probe parameter $g$ is redundant exactly when every participating $A$ slot is full. An active bridge parameter $t$ is redundant exactly when $G_i=F_j=1$, since $e$ is outside the initial plane at its $B_i$ slot and the enlargement there was not offered. There are no further dependencies in this quotient. At most one probe occurs at a position, and a slot with both a probe and a bridge sees $z,z'$ linearly independent modulo $U$ when it is not full.
+
+It remains to determine which of these parameters are compatible with the graph of the matching. On an edge other than the first arm of a triangle, the extra $A$ entry has the form
+\[
+                       (\gamma z+\nu z')\otimes e ,
+\]
+where $\gamma$ is the incident probe variable and $\nu$ is the entering bridge variable, with absent entries zero. If $W_u=0$, reduce modulo the $A$ row space and the $B$ column space. This forces both $\gamma$ and $\nu$ to vanish. If $W_u=1$ they are unrestricted. These conditions suffice since adjustments in the two ordinary spaces solve the graph equation exactly when the discrepancy belongs to their sum.
+
+The first edge of a triangle obeys the same rule without a bridge. If a bridge is present and $F_i=G_i=0$, the two quotients now give $t=\pm\gamma$ with sign determined by the Bell edge. Thus there is no free bridge parameter and a nonzero $\gamma$ passes exactly when $W_j=1$ on the successor. If $F_i\vee G_i=1$, the first edge imposes no condition, so $t$ is free subject only to the successor test. Subtracting the redundant parameters gives~\eqref{e:bridgerank}--\eqref{e:proberank}, with a factor $k$ for each free extension-field variable. The two terms in $K_i$ are disjoint because $H_iJ_i'=0$. This reasoning covers coincident positions and a probe at the outgoing edge of another operation. The independent row directions there ensure that satisfying the condition for one parameter cannot cancel an error on the other.
+
+For each fixed matching the expected dimension is separately affine in every ordinary activation parameter. Indeed, condition first on all offers, signs and initial masks. Every monomial in the sum of the three formulas uses at most one Bernoulli outcome of each ordinary parameter. For the same reason when all ordinary parameters vanish the expectation is separately affine in the full-retention parameters. These are exact identities even at endpoints.
+
+\subsection{Averaging the rank tests}
+
+We can now evaluate the ordinary parameters at a common value $u>0$ and all full-retention probabilities at $f\in(0,1)$. Let
+\begin{align*}
+ h&=\frac{q^2-1}{q^4-1},& d_0&=(1-h)u p_0,& H_*&=1-(1-f)^2(1-h-d_0),\\
+ \epsilon_*&=(1-f)^2(1-h)u\tau,& d_*&=(1-f)^2d_0 .
+\end{align*}
+Before any full switch, the probability of $H_u^0=1$ is $h$. Conditional on the signs at all positions,
+\begin{align*}
+       \E W_v&=H_*+\epsilon_* \sigma_v(P_vx),\\
+       \E\big[(1-F_i)(1-G_i)J_i'\big]&=d_* .
+\end{align*}
+The second mean has no sign bias, since the bridge probability was constant when eligible. Different arms are independent conditional on signs. Thus~\eqref{e:baserank} and~\eqref{e:bridgerank} have constant means independent of all permutations. In particular the $j$ indicator in~\eqref{e:bridgerank} is on a distinct arm and its sign-dependent part has mean zero.
+
+For each probe we give its mean contribution after removing a factor $ku$ and its overall offer coefficient. For a link $v,w$ the answer is
+\begin{equation}\label{e:linkgain}
+    H_*^2-f^2+\epsilon_*^2[P_vx=P_wx]
+       +\begin{cases}d_*H_*^2,&\text{one end is a first arm},\\
+                      0,&\text{otherwise}.
+         \end{cases}
+\end{equation}
+Indeed the two arms share exactly the link sign. The extra term uses the second arm $j$ and the dedicated intermediate arm, which share no sign. For the triangle probe on $i,l$ the answer is
+\begin{equation}\label{e:trigain}
+      H_*^2-f^2+d_*H_*^2+d_*\epsilon_*^2[P_jP_i x=P_l x] .
+\end{equation}
+Here $i,l$ share no sign, while $j,l$ share precisely one. These conclusions hold even when two of their names coincide, since each occurrence has a separate arm.
+
+For a fixed-point monomial on $I$, take two possible probe offers, with probabilities proportional to
+\[
+                       1\pm\prod_{v\in I}\xi_v(x)
+\]
+respectively. Including this factor in the mean gives
+\begin{equation}\label{e:mongain}
+            H_*^{|I|}-f^{|I|}\ \pm\
+                  \epsilon_*^{|I|}\prod_{v\in I}[P_vx=x].
+\end{equation}
+Distinct representative arms have disjoint sign lists. The only way to keep the product of their private signs in the average is to use each sign at that same position in the corresponding $W_v$. These are unconditional contributions weighted by the offer probabilities. In particular the probabilities for~\eqref{e:mongain} can depend on a parameter attached to the \emph{source} $x$ alone. No varying parameter is read along the path in~\eqref{e:trigain}.

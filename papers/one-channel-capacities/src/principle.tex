@@ -1,0 +1,50 @@
+\section{An entropy representation of finite actions}\label{s:principle}
+
+We call a list $P_1,\ldots,P_g$ of permutations of $[n]=\{1,\ldots,n\}$ a finite action on $n$ points. For a word $w$ in the generators and their inverses put
+\[
+    z_w(x)=\ind_{\{w(P)x=x\}}.
+\]
+Composition of permutations is rightmost first. If $\phi$ is a rational polynomial in a fixed finite list of such bits, write
+\[
+    v(\phi)=\sup_{n\ge1,\,P_1,\ldots,P_g\in S_n}
+                   \frac1n\sum_{x=1}^n\phi((z_w(x))_w).
+\]
+Only the values on the Boolean cube matter. This definition therefore includes any rational table on fixed-point queries.
+
+\begin{theorem}[Entropy representation]\label{t:entropy}
+For every $\phi$ as above there is a fixed system of $m_0$ seven-level particles, of Hilbert dimension $d=7^{m_0}$, and a finite rational probability law on masks $s\mapsto S_s$. There are rational $a,\lambda,\alpha$, with $\lambda,\alpha>0$, such that, writing
+\begin{equation}\label{e:h}
+                 h_*=\log d-(a+\lambda v(\phi))\log 7,
+\end{equation}
+we have the following conclusions.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item For every $n$, every density matrix $\rho$ on the $n$ copies and independent flags $s_1,\ldots,s_n$,
+\begin{equation}\label{e:charge}
+  \E_s S\big((\mn_{S_{s_1}}\otimes\cdots\otimes\mn_{S_{s_n}})(\rho)\big)
+                                \ \ge\ n h_*+\alpha S(\rho).
+\end{equation}
+The same bound holds for any predetermined string of modes $\kappa_i\in\F_7^\times$. In mode $\kappa$ replace $\zeta$ in every displacement matrix at that position by $\zeta^\kappa$.
+\item In any one constant mode the infimum of the left side per copy is $h_*$. It is approached by pure inputs consisting of products of Bell pairs. For every finite action the construction gives an input with conditional entropy rate equal to~\eqref{e:h} with the corresponding finite mean in place of $v(\phi)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Uniformity along a line]\label{r:line}
+The theorem also holds for $\phi_y=(1-y)\phi_0+y\phi_1$, $0\le y\le1$, with two fixed rational tables on a common set of words. The systems, mask list, $\lambda$ and $\alpha$ can be held fixed. The probabilities and $a$ are affine in $y$ with rational coefficients. They are therefore rational for rational $y$. The supremum is taken separately at each $y$.
+\end{remark}
+
+Here the field automorphism acts on channel data. It makes no change to coefficients of an arbitrary input state. At a given use it multiplies the alternating form by $\kappa$, preserving orthogonality of subspaces. Thus the annihilator in~\eqref{e:mask} remains the same set of labels.
+
+\subsection{A preview of the construction}
+A use contains $D$ named pairs of slots, one called $A_i$ and one called $B_i$ for each name $i$. We often call the pair an arm. A reference input pairs $A_i(x)$ to $B_i(P_i x)$ over the uses, independently for each arm. All displacements and both signs of the Bell pairs are allowed. On such an input the deficit $f$ is a dimension by~\eqref{e:ideal}. By testing intersections with a few extra directions we arrange that its mean reads the coincidences $P_i x=P_j x$, $P_bP_a x=P_c x$, and simultaneous fixed points. Auxiliary arms and penalties enforce the multiplication of words. This ideal calculation is in Sections~\ref{s:design}--\ref{s:compile}.
+
+The issue is an input with no such description. First use masks for which every reference input has the same rank on every outcome. We call this the calibration experiment. We prove that a small entropy excess $b$ there permits, after independent repetition and with arbitrarily small slack, a list of $\exp(O(b))$ approximate matches with at most $O(b)$ errors per match. It is important that the estimate counts the errors even if their positions are in superposition. We compare all the other mask laws with a single distribution of matches from this list. Supermodularity then lets us pay for the comparison by retaining a large contribution from calibration.
+
+The input-entropy term in~\eqref{e:charge} requires a further choice. Some of the masks contain an entire slot. A second use of supermodularity gives a fixed positive weight to an experiment in which \emph{all} slots across the whole block are retained. This weight is independent of $n$, though the probability of observing the corresponding joint event in the actual channel may be exponentially small.
+
+\subsection{The choice of score}
+Part VI produces a fixed local score with value $\val$ of degree $\Dzero$. It uses a bounded number of colour bits at each position. Encode each bit as the fixed-point indicator of a new permutation. To realize arbitrary bits double the action, let each old generator act on the two copies separately, and swap the copies at precisely the points where a given bit should vanish. Reading a bit at $wx$ uses conjugation by $w$. Conversely any action of the enlarged alphabet gives a legal colouring. Multilinear expansion of the resulting finite table gives a polynomial $\phi$ with
+\begin{equation}\label{e:chosen}
+                         v(\phi)=\val .
+\end{equation}
+In particular no numerical approximation to $\val$ enters any matrix. We use this choice when proving Theorems~\ref{t:main} and~\ref{t:states}.
+

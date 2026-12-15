@@ -1,0 +1,59 @@
+\section{A complementary pair of shifts}\label{s:private}
+
+Add a second control, denoted by $U$, with the same $M$ labels as $K$. Draw the mask, the coordinate and a fair bit $a$ independently, and make the three flags available at both outputs. Use the isometry
+\begin{equation}\label{e:unitp}
+  \ket{u,k}\,v\ \longmapsto\
+               \big(\ket u\otimes W_{s,k_\ell}v\big)_B
+                            \otimes\ket{k+a u}_E .
+\end{equation}
+The two outgoing labels determine both input labels. The operation acts coherently on superpositions. Apply the same selector as in~\eqref{e:galois} to get a real rational channel $N_P$. We claim
+\begin{equation}\label{e:capp}
+                        \prv(N_P)=\log M+\log d-h_* .
+\end{equation}
+
+For the lower bound prescribe mode one. Use as private message a uniform $u$ string and an independent uniform displacement on the pure data from Theorem~\ref{t:entropy}(ii). Set $K$ tracial and independent. Eve's label is uniform for each message and every flag. Bob gets the $u$ string and the masked orbit. As in Section~\ref{s:consequences} their private information approaches~\eqref{e:capp} per use.
+
+\subsection{Controlling coherence}
+For the converse fix any nonzero mode string and any block ensemble with index $X$. Denote by $U,K$ also the classical variables obtained by computational measurement on the input, with conditional data states $\rho_{D|uxk}$. We use these variables for the estimates only. At fixed flags, computational measurement at Eve gives $Z=K+aU$, where multiplication by the bit string is coordinatewise. Measuring Bob's first register gives $U$, and the remaining conditional data state given $u,x$ is
+\[
+  \rho_{D'|ux}=\sum_k p(k|u,x)\,
+                   W_{s,k_\ell}\rho_{D|uxk}W_{s,k_\ell}^\dagger .
+\]
+Indeed distinct $k$ at fixed $u$ give orthogonal labels at Eve. In particular this state does not depend on $a$.
+
+At each choice of flags we have
+\begin{align}
+ S(B)&\le H(U)+n\log d,\nonumber\\
+ S(B|X)&\ge I(U:Z|X)+S(D'|UX),\label{e:coherent}\\
+ I(X:E)&\ge I(X:Z).\nonumber
+\end{align}
+The first line follows by dephasing and the last by data processing. For the middle line let $\Delta$ be dephasing of Bob's first register. The increase $S(\Delta\sigma)-S(\sigma)=D(\sigma\Vert\Delta\sigma)$ is convex by joint convexity of relative entropy. For each $x$ decompose Bob's state by Eve's measurement. The dephasing increase on each resulting state is at most the entropy of the $U$ outcomes, by coherently copying the label and applying the entropy triangle inequality. The increase given $X$ is therefore at most $H(U|ZX)$. Subtract this from $S(\Delta B|X)=H(U|X)+S(D'|UX)$.
+
+\subsection{Paying for the hidden control}
+The flags carry no message information. From~\eqref{e:coherent} the private difference is at most
+\begin{equation}\label{e:privatecost}
+ n(\log M+\log d)-\E_{s,\ell}S(D'|UX)
+     -\big[n\log M-H(U)\big]-\E_a I(UX:K+aU).
+\end{equation}
+The two strings $K+aU$ and $K+(1-a)U$ determine $K,U$, so subadditivity and the identical laws of $a,1-a$ give
+\[
+      2\E_a H(K+aU)\ge H(U,K)\ge H(U)+H(K|UX).
+\]
+Since $H(K+aU|UX)=H(K|UX)$ at each $a$, the last two costs in~\eqref{e:privatecost} sum to at least
+\[
+                  \tfrac12\big[n\log M-H(K|UX)\big].
+\]
+For every $u,x$ separately, Lemma~\ref{t:control} applies to the classical-quantum state on $K,D$ given $u,x$. Thus
+\[
+    \E_{s,\ell} S(D'|UX)
+       \ge nh_*+(\alpha-1/L)S(D|UX)
+                      -L^{-1}\big[n\log M-H(K|UX)\big].
+\]
+We have $L^{-1}\le\min(1/2,\alpha)$. This proves the upper bound in~\eqref{e:capp} by~\eqref{e:pcap} and Lemma~\ref{t:selector}.
+
+\begin{remark}\label{r:shift}
+One may replace the two choices of shift by an independent uniform linear map $F:\calA\to\calA$ over $\F_7$ and apply any additional controlled phase to Eve's computational label, with the choices reported to both recipients. The proof compares $F$ with $F+I$ at each position. Their distribution is the same and the pair of outputs again determines both labels. The dephasing estimate and the honest ensemble are unchanged. If the phases are seventh roots of unity the selector still gives rational entries.
+\end{remark}
+
+We have the three rates separately. The next step is to realize them, up to computable changes of scale, on a single channel.
+

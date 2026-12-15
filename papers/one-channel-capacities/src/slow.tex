@@ -1,0 +1,39 @@
+\section{How slowly the block optima converge}\label{s:slow}
+
+For the finite-attainment question in ordinary quantum capacity see~\cite[Question~2]{BMZ}, \cite[Remark~V.7]{WuWang} and~\cite[Section~6.4]{Iyer}. For delays in qubit families see~\cite[Theorems~3--4]{Mergen} and~\cite[Theorem~3 and Proposition~4]{Bhalerao}. Devetak and Winter~\cite[Section~V]{DW} ask for a bound on the number of copies needed to approximate one-way distillable entanglement. We give an eventual lower bound for a single finite system.
+
+A quantitative property of~\eqref{e:value} passes to the channels and states through the exact affine relations. A sequence is effectively null if one can compute a cutoff for each positive rational tolerance beyond which all its terms have magnitude below that tolerance.
+\begin{lemma}\label{t:slow}
+For any uniformly computable reals $b_N\le\val$ and any effectively null nonnegative $\epsilon_N$ one has $\val-b_N>\epsilon_N$ for all sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+Let $w_i=8^{-\tau_i}/28$. For sufficiently large $j$ the set of machine descriptions of length at most $j$ is nonempty. Put
+\[
+      \Delta_j=\min_{|M|\le j} w_{i(M)}g_M>0 .
+\]
+Choose strictly increasing computable cutoffs $N_j$ such that $\epsilon_N<\Delta_j/8$ for every $N\ge N_j$. This is possible by effective nullity.
+
+For every $N_j\le N<N_{j+1}$, enumerate the nonnegative rational lower sums $s=\sum_iw_i l_i$ from Section~\ref{s:score} until
+\[
+                         s>b_N-\Delta_j/8 .
+\]
+One can dovetail the strict comparisons with increasing precision in $b_N$. This search terminates whether or not $b_N$ is accurate. If $\val-b_N\le\epsilon_N$, then $\val-s<\Delta_j/4$. In that case \emph{every} halting machine $M$ of length at most $j$ passes the test
+\[
+                          l_{i(M)}>a_M-g_M/2,
+\]
+since its individual weighted deficit is at most $\val-s$. For every $N$, accurate or otherwise, only halting machines can pass, by~\eqref{e:externalgap}.
+
+Simulate all machines passing any of these tests over the finite interval of $N$ until all have halted. The maximum running time found, or zero for an empty list, is a total computable function $f(j)$. If even one accurate $N$ exists in the interval, $f(j)$ bounds the running time of every halting machine of length at most $j$. This is impossible for each sufficiently large $j$. Fix a conventional machine encoding in which a hardcoded binary integer $j$ adds $o(j)$ bits to a fixed program. A machine containing $j$ and the fixed code for $f$ therefore has length at most $j$ for all sufficiently large $j$ and can compute $f(j)$, then run for more than $f(j)$ steps and halt. Thus every sufficiently late interval contains no accurate $N$.
+\end{proof}
+
+\subsection{Finite optimizations}
+
+Here are details justifying the effectiveness assertions. Entropy in any fixed finite dimension can be uniformly approximated on density matrices by polynomials with rational coefficients and a computable error. For instance take the trace of a uniform approximation to $-x\log x$ on $[0,1]$. Expanding $-\log x$ in powers of $1-x$ and multiplying by $x$, the tail after degree $k$ in $1-x$ is bounded by $1/(k+1)$, including at zero by continuity. Every extra bit of approximation of a polynomial maximum over a compact semialgebraic set with algebraic data is decidable by real quantifier elimination and bisection. For general computable channel coefficients in an objective one can approximate those coefficients first with explicit uniform error bounds on the compact domain. A channel complement may be taken from the square root of the Choi matrix, of fixed ambient size, using zero columns if necessary. Positive square root is computable, e.g.\ by uniform polynomial approximation on a known bounded interval.
+
+For coherent information the domain is just the set of states. For private information and the Holevo quantity, preserve the average input state and one real coordinate, respectively average coherent information or average output entropy of the letters. Carath\'eodory's theorem bounds the number of letters on a block of input dimension $b$ by $b^2+1$. For entanglement of formation the same argument preserves the state and one average pure entropy, now using the joint state dimension. Its constraint on the mean is algebraic for the fixed rational states considered here. Minimum pure entanglement on a support requires just an algebraic unit sphere in a subspace. For one-way distillation and secret key the bounds in~\cite[Theorems~8 and~13]{DW} give, at blockwise Alice dimension $b$, at most $b^2$ single-Kraus outcomes for distillation and at most $b^4$ measurement outcomes and $b^2$ public messages for key. By polar decomposition the distillation operators can act into a space of dimension $b$. Use differences of joint entropies with the outcome registers included, avoiding division by zero-probability outcomes. These give compact optimizations of the stated kind. The formation and minimum formulas give upper bounds on their regularizations at each block, and the coding, distillation and key formulas give lower bounds, by concatenation.
+
+\subsection{Transferring the lower bound}
+
+For the choice~\eqref{e:chosen} every full-degree rate in Theorems~\ref{t:main} and~\ref{t:states}, as well as the separate examples and minima in Part I, equals a computable strictly monotone function $F(\val)$, with a computably bounded inverse Lipschitz constant on its range. For the affine functions this is immediate. In~\eqref{e:jointc} use the derivative of $\log(c+\exp(u+vx))$ on a known compact interval containing $\val$, with $c>0$ and $v>0$. We may take the interval $[0,1]$. The displayed formula also makes the inverse computable there. The decreasing functions occur for upper approximations and the increasing ones for lower approximations.
+
+If $a_n$ is a normalized finite-block optimum for one of these tasks, equality with the limit is impossible by computability of $a_n$. Suppose a computable function $f(j)\ge1$ is given. For every $j$ take the best of the finitely many real optima through blocklength $f(j)$. Project its value onto the interval $F([0,1])$ and apply $F^{-1}$. The resulting sequence $b_j$ is computable and bounded above by $\val$. Any error at most $2^{-j}$ among the original blocks gives $\val-b_j\le L\,2^{-j}$ for a fixed computable $L$. By Lemma~\ref{t:slow} this is impossible for every sufficiently large $j$. Thus the \emph{first} good blocklength eventually exceeds $f(j)$. The argument does not assert this rate for arbitrary parameters in Theorem~\ref{t:spectrum}.

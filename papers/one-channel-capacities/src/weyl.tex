@@ -1,0 +1,77 @@
+\section{Entropy and displacement operators}\label{s:weyl}
+
+We use finite Hilbert spaces. Write $S$ for von Neumann entropy, $H$ for classical entropy, $D(\cdot\Vert\cdot)$ for relative entropy and $\pi$ for a tracial state. In Parts I--III and VI--VII logarithms are natural unless specified. A rate in nats is divided by $\log 2$ for bits or qubits. In Parts IV--V it will be convenient to measure logarithms in base seven. The field of the underlying displacement operators is always $\F_p$ with $p=7$.
+
+\subsection{Weyl systems}
+For $m$ seven-level systems, the label space $D$ is $2m$-dimensional over $\F_p$, with a nondegenerate alternating form $[\cdot,\cdot]$. Write $W_z$ for a displacement in the label $z$. In symplectic coordinates the shifts $X_a\ket{x}=\ket{x+a}$ and phases $Z_b\ket{x}=\zeta^{b\cdot x}\ket{x}$, with $\zeta=\exp(2\pi i/p)$, can be combined as $\zeta^{a\cdot b/2}X_a Z_b$. Thus, with the sign convention $[(a,b),(a',b')]=b\cdot a'-a\cdot b'$,
+\[
+ W_z W_{z'}=\zeta^{[z,z']/2}W_{z+z'},\qquad W_z^\dagger=W_{-z}.
+\]
+They form an orthonormal basis for the normalized Hilbert--Schmidt inner product $\trn X^\dagger Y$, where $\trn$ denotes trace divided by dimension. We use $\Tr$ for ordinary trace. Linear symplectic changes are implemented by unitaries. Indeed their actions on this basis preserve multiplication and adjoints and every automorphism of a full complex matrix algebra is inner. Such implementing unitaries are called Clifford operators. An orthogonal direct sum of nondegenerate label spaces corresponds to tensor factors.
+
+A \emph{mask} $S\subset D$ is a linear subspace, possibly degenerate. The channel keeping $S$ is
+\begin{equation}\label{e:mask}
+ \mn_S(X)=\frac1{|S^\perp|}\sum_{u\in S^\perp}W_u X W_u^\dagger.
+\end{equation}
+Here $\perp$ uses the alternating form. This channel fixes $W_z$ for $z\in S$ and kills all other basis elements. It is the trace-preserving conditional expectation onto the algebra spanned by the retained operators. In particular
+$\mn_S\mn_T=\mn_{S\cap T}$. A random mask will always be independent of the input. A \emph{flag} is a classical register recording the choices made by the channel. Its values can include more than the mask itself.
+
+For antecedents of these mask identities and the supermodularity argument see~\cite[Supplement, Sections~S1.2 and~S2.2]{WangAdd}. The purity bound uses the radical of the retained space, as in the Pauli mass estimate of~\cite[Appendix~A.4]{WangEC}.
+
+\begin{lemma}[Dimension and supermodularity]\label{t:mask}
+Let the Hilbert dimension be $d$ and put
+\[
+        f_\rho(S)=\log d-S(\mn_S(\rho)).
+\]
+This function is increasing and supermodular,
+\[
+ f_\rho(S)+f_\rho(T)\ \le\ f_\rho(S+T)+f_\rho(S\cap T).
+\]
+For $S\subseteq T$ the difference $f_\rho(T)-f_\rho(S)$ is at most $(\dim T-\dim S)\log p$. If $c=\dim(S\cap S^\perp)$, then
+\[
+                   d\Tr\mn_S(\rho)^2\le p^{(\dim S+c)/2}.
+\]
+\end{lemma}
+\begin{proof}
+For a conditional expectation $\mn$ of the indicated kind,
+\[
+        D(\sigma\Vert\mn(\sigma))=S(\mn(\sigma))-S(\sigma).
+\]
+This follows by tracing against $\log\mn(\sigma)$, fixed by $\mn$, with the logarithm taken on support. Equivalently regularize the logarithm by adding $\delta I$ and let $\delta$ decrease to zero. For $S\subseteq T$ use this identity on $\sigma=\mn_T(\rho)$ and note that the further average needs just $p^{\dim T-\dim S}$ unitaries. For supermodularity apply data processing by $\mn_T$ to the relative entropy between $\mn_{S+T}(\rho)$ and $\mn_S(\rho)$.
+
+The radical $S\cap S^\perp$ is an isotropic subspace. Its $p^c$ character spaces have equal size, since translations by Weyls act transitively on them. In each such sector the remaining symplectic pairs of $S$ generate a full matrix factor of size $p^{(\dim S-c)/2}$. The expectation makes its multiplicity factor tracial. The largest eigenvalue in any sector is therefore at most $d^{-1}p^{(\dim S+c)/2}$, proving the last assertion.
+\end{proof}
+
+\subsection{Stabilizers and signs}
+On an isotropic subspace $L$ (the form vanishes identically on it), the displacements are an ordinary representation of its additive group. For a character $\chi$ their joint eigenspace has projector
+\[
+           P_{L,\chi}=|L|^{-1}\sum_{z\in L}\overline{\chi(z)}W_z.
+\]
+It has rank $d/|L|$. A maximal isotropic subspace, also called a Lagrangian, has dimension $\frac12\dim D$. Its character projectors have rank one. Their unit vectors are stabilizer vectors. On any such vector $\Phi$,
+\begin{equation}\label{e:ideal}
+ \mn_S(\proj{\Phi})
+       =\frac{|L\cap S|}{d}\,P_{L\cap S,\chi|_{L\cap S}},
+ \qquad
+ f_{\Phi}(S)=(\dim(L\cap S))\log p.
+\end{equation}
+For brevity a vector used as a state means its rank-one density matrix. We say that a density matrix is flat of rank $r$ if its positive eigenvalues are all $1/r$.
+
+On two copies of the same space with opposite forms, the graph $z\mapsto \pm z$ is Lagrangian. A character selects a maximally entangled vector called a Bell vector. Choose the Weyls on the second copy to be the complex conjugates of those on the first. In computational bases one can then write the vectors as uniform sums on the affine relations $x_A=\pm x_B+t$, with coefficients given by characters of $x_B$ up to a scalar phase. Indeed the shifts give the character and the phase operators fix the affine relation. Every sign has its own orthonormal Bell basis. Varying the displacement means varying both the shift $t$ and the character. All statements about a chosen sign apply to either basis.
+
+\begin{lemma}[Overlap of sectors]\label{t:comm}
+If $L,L'$ are isotropic subspaces and the pairing between them has rank $j$, then
+\[
+                     \norm{P_{L,\chi}P_{L',\chi'}}_{\op}\le p^{-j/2}.
+\]
+For Lagrangians the squared overlap is zero or $p^{-\dim L+\dim(L\cap L')}$.
+\end{lemma}
+\begin{proof}
+Compress the Weyl sum for $P_{L',\chi'}$ to the first sector. Only terms commuting with $L$ survive, a fraction $p^{-j}$. The bound follows on taking a square root. For rank one, evaluating the trace of the product gives the stated formula by character orthogonality.
+\end{proof}
+
+\subsection{One useful isometry}
+Use the dilation
+\[
+ V_S v=|S^\perp|^{-1/2}\sum_{u\in S^\perp}W_u v\otimes\ket u_{E}
+\]
+with output $Y$ and environment $E$. Each input displacement acts on the image by a product of the same output displacement and a diagonal character on $E$. In addition, for $z\in S^\perp$, $V_S W_z$ is obtained from $V_S$ by a unitary on $E$ alone, by translating the index and inserting a phase. For $z\in S$, the action is on $Y$ alone. This gives two measurements of stabilizer characters. For a reference Lagrangian $L$, $Y$ can read the character on $L\cap S$, and $E$ the character on $L\cap S^\perp$. On each vector of that basis both readings are deterministic. Distinct vectors need not be distinguished at every mask.

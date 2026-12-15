@@ -1,0 +1,47 @@
+\section{Classical capacity and rational channels}\label{s:consequences}
+
+We give the operational conventions. For a channel $N$ with isometric outputs $B,E$, write $\ic(\rho,N)=S(B)-S(E)$. A classical index $X$ refers to an ensemble of input states, with no restriction to product states across uses. The private objective permits mixed letters, and Eve receives the whole complementary output. We use Devetak's regularized coding formulas~\cite[Theorem~5 and Proposition~7]{Devetak} for private messages and quantum transmission, following the coherent-information approach of Lloyd and Shor~\cite{Lloyd,Shor}. Applying the classical coding theorem~\cite{Holevo,SW} with whole blocks as letters gives the last line. In our notation these formulas read
+\begin{align}
+ Q(N)&=\sup_n n^{-1}\max_\rho \ic(\rho,N^{\ten n}),\label{e:qcap}\\
+ \prv(N)&=\sup_n n^{-1}\max_X [I(X:B)-I(X:E)],\label{e:pcap}\\
+ C(N)&=\sup_n n^{-1}\max_X I(X:B),\label{e:ccap}
+\end{align}
+with the last two lines also evaluated on $N^{\ten n}$. We keep a classical flag at both outputs by putting two orthogonal copies into an isometry in superposition, with square roots of the probabilities. Under independent exogenous flags the three displayed objectives are just averages of the conditional objectives. If the flag depends on the input, its two contributions still cancel in~\eqref{e:qcap} and~\eqref{e:pcap} when both outputs have the flag. We do not assume this cancellation in~\eqref{e:ccap}.
+
+\subsection{Real rational entries}
+Wang~\cite[Sections~III.A and~III.C]{WangDelay} uses a Fourier measurement and conjugate phase modes to obtain rational channel data. Here we use a tracial replacement at mode zero. We shall also compare the coherent and private objectives before and after hiding the mode. Suppose a channel $N^{(1)}$ is given by a Choi matrix with entries in $\Q(\zeta)$. For our channels replacing $\zeta$ by $\zeta^\kappa$ for any $\kappa\in\F_7^\times$ gives the Choi matrix of a channel $N^{(\kappa)}$ between the same spaces. This follows from the concrete implementations in each case. Write $N^{(0)}$ for a rational constant-output channel, with the same exogenous flag law and a tracial quantum output. Add a seven-dimensional input register. Measure it in the basis
+\[
+             \ket{\widehat\kappa}=7^{-1/2}\sum_{a=0}^6\zeta^{a\kappa}\ket a ,
+\]
+apply the corresponding channel, and hide the mode from the receiver. Denote the resulting channel by $\widetilde N$. Its Choi matrix is
+\begin{equation}\label{e:galois}
+      J(\widetilde N)=\sum_{\kappa=0}^6
+                 \proj{\widehat\kappa}^{\top}\otimes J(N^{(\kappa)}),
+\end{equation}
+up to a fixed reordering. We use unnormalized Choi matrices, with the reference index first. The nonzero terms are permuted by every element of the Galois group and the zero term is rational. All entries in~\eqref{e:galois} are therefore real rational.
+
+\begin{lemma}\label{t:selector}
+At every length $n$ both the maximum coherent information and maximum private information of $\widetilde N$ are bounded above by the respective maxima over the channels $\bigotimes_{i=1}^n N^{(\kappa_i)}$ with all $\kappa_i\ne0$. Each fixed nonzero mode string gives an achievable lower bound for both objectives.
+\end{lemma}
+\begin{proof}
+First keep the measured mode at both outputs and use mode one in place of zero. The required channel is a postprocessing on Bob's side, replacing the zero-mode output and forgetting the label. Coherent information cannot increase by strong subadditivity, and the private difference cannot increase because Bob loses information and Eve can ignore the additional environment. For the enlarged channel, conditioning on each mode string gives the bounds by the cancellation just described. This remains true when the input entangles the selector and the data. Conversely use the prescribed mode vectors. The channel to Bob on that input subspace is exactly the desired product, whose complementary channel is unique up to an isometry on support.
+\end{proof}
+
+\subsection{The channel for classical messages}
+Take $N^{(1)}$ to report $s$ and apply $\mn_{S_s}$. Its Choi entries and their conjugates are as required, by~\eqref{e:mask}. Set $N_C=\widetilde N$. The flags have a common law independent of the input. At every nonzero mode string the entropy of the data output, averaged over the flags, is at least $nh_*$ by~\eqref{e:charge}. Replacing a site by a tracial state is further averaging over displacements and can only increase entropy. This covers the zero modes too. Concavity preserves the bound on a mixture of mode strings. The mean data output has entropy at most $n\log d$, so
+\begin{equation}\label{e:capc}
+                       C(N_C)\le \log d-h_*.
+\end{equation}
+At mode one take a pure input from Theorem~\ref{t:entropy}(ii) and use its full uniform displacement orbit as the ensemble. Each mask commutes with conjugation by any displacement. All the ensemble members have the same conditional entropy and the mean is tracial. This attains the bound in the limit. In addition, with $s$ now denoting a single flag,
+\[
+       \inf_{n,\rho}\frac1n S(N_C^{\ten n}(\rho))=H(s)+h_*.
+\]
+
+\subsection{An ordinary random displacement channel}
+We can remove the reported flag while keeping the noncomputable term exactly. Work with the original mode one. Encode each possible $s$ injectively by a vector $w_s\in\F_7^b$ and add $b$ seven-level particles at the input and output. Completely dephase those particles in the computational basis, draw $s$, shift their labels by $w_s$ and apply $\mn_{S_s}$ on the old input. This is a random displacement on the joint system with rational probabilities, since dephasing is a uniform phase average. There is no separate output flag.
+
+At every length the input can first be split by the dephasing. Given the original new labels, the shifted labels distinguish all the flags. Each conditional state has entropy at least $n(H(s)+h_*)$, hence so does their mixture. The bound is approached by using fixed new labels and the old minimizing inputs. Covariance and the full displacement orbit now give capacity
+\[
+                    \log d+b\log 7-H(s)-h_* .
+\]
+The assertion about rationality here concerns the probabilities. Formula~\eqref{e:galois} was used for the separate real rational Choi assertion.

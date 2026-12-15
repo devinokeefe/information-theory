@@ -1,0 +1,62 @@
+\section{Expansion and rigidity in the central coordinates}\label{s:generic}
+
+We prove parts (c) and (d) of Proposition~\ref{t:forms} for the initial family, with probability tending to one. All constants here are numerical. We use that the number of $r$-subspaces of an $l$-space is within an absolute factor of $7^{r(l-r)}$, by the ordered basis formula and the positive product $\prod_{i\ge1}(1-7^{-i})$. Matrices of size $l$ and rank at most $u$ number at most $7^{2lu}$ by factoring through dimension $u$.
+
+\subsection{Nearly invariant isotropic subspaces}
+
+Consider an $r$-space $H$ with all three defects of (c) at most $u$. Then $r\le(\ell+u)/2$, since $\dim(H\cap H^{\perp_{\mathsf T}})\ge r-u$. The number of choices for $H$ obeying the form test is at most
+\[
+                          7^{r(\ell-r)-r(r-1)/2+O(\ell(1+u))} .
+\]
+Indeed choose an isotropic $(r-u)$-space inside it if $u<r$, then extend arbitrarily. In choosing an ordered isotropic basis of size $j$ we have $\ell-i$ free coordinates after $i$ choices by nondegeneracy of $\mathsf T$. Divide by the number of bases, within a constant of $7^{j^2}$. An extension uses at most $\ell u$ further scalar entries.
+
+For a fixed $H$, the restriction of $\mathsf K$ to $\mathsf T H$ is uniform on a space of dimension $\ell r-r(r+1)/2$. The probability of leakage at most $u$ under $\mathsf K\mathsf T$ is at most
+\[
+                7^{-\ell r+r(r+1)/2+r^2+O(\ell u)} .
+\]
+Choose $u$ vectors supplementing $H$ and allow the restricted map to land anywhere in the enlarged space. The independent estimate for $\mathsf S$ has $r(r-1)/2$ in place of $r(r+1)/2$. Multiplying both and the subspace count gives exponent at most
+\[
+                       -\ell r+3r^2/2+O(\ell(1+u)).
+\]
+For $r\ge\sqrt\ell$ and $u\le c_1 r$ with a sufficiently small absolute $c_1>0$, this is at most $-c_2\ell r$ for large $\ell$ and some $c_2>0$, using $2r\le\ell+u$. The union bound proves (c). Negating the species changes neither the restricted rank nor the two products.
+
+\subsection{The commutator count within one arm}
+
+For a matrix $C$ write $z$ for the dimension of its matrix centralizer. We allow singular $C$. Suppose the two commutators with $\mathsf K\mathsf T,\mathsf S\mathsf T$ have rank at most $u$. These two independent random matrices are uniform on the complementary spaces of self-adjoint and skew-adjoint maps for $\mathsf T$. The kernels of the two restricted commutator maps have dimensions summing to at most $z$, since their direct sum embeds in the centralizer. Thus for fixed $C$ the joint probability is at most
+\begin{equation}\label{e:comprob}
+                                7^{z-\ell^2+4\ell u}.
+\end{equation}
+
+We count elements in its general linear conjugacy class that in addition satisfy
+\[
+                      \rank(C^\top\mathsf T C-\delta\mathsf T)\le u,
+                                \qquad \delta=1\text{ or }-1 .
+\]
+Indeed for $P^{-1}CP$ the test is equivalent to $\rank(C^\top A C-\delta A)\le u$ where $A=P^{-\top}\mathsf T P^{-1}$.
+
+\anote{Invariant alternating forms}
+The dimension of the solution space to $C^\top A C=\delta A$ on alternating $A$ is at most $z/2+\ell/2$. This dimension can be computed over an algebraic closure since the system is linear. The nilpotent summands pair to zero with everything by iterating. On the invertible part the dimension of all invariant bilinear forms is the intertwiner dimension for $C$ and $\delta C^{-\top}$. For matrices with Jordan column counts $b_{\alpha,j},b'_{\alpha,j}$, meaning numbers of blocks of eigenvalue $\alpha$ of length at least $j$, the intertwiner dimension is
+\[
+                                  \sum_{\alpha,j} b_{\alpha,j} b'_{\alpha,j}.
+\]
+Indeed a pair of Jordan blocks contributes zero for different eigenvalues, and the smaller of their sizes for equal eigenvalues by the possible images of a cyclic generator. For the full matrix we have $z=\sum b_{\alpha,j}^2$. On the invertible part inversion and scaling permute the eigenvalues without changing block lengths, so the bilinear dimension is at most $z$ by Cauchy--Schwarz. In the alternating case each pair of distinct blocks has its two opposite rectangular entries determined by one of them, and the diagonal blocks contribute at most the sum of their lengths. This gives the asserted half bound.
+
+Allowing the rank error $u$ gives at most $7^{z/2+\ell/2+2\ell u}$ alternating matrices by counting errors first. For each nonsingular $A$ there are at most $7^{(\ell^2+\ell)/2}$ choices of $P$ by counting symplectic bases. To pass to distinct conjugates divide by the number of invertible members of the centralizer, at least $7^{z-\ell}$. For that estimate restrict the determinant polynomial to $z$ coordinates of the centralizer and reduce by $x_i^7=x_i$. The resulting polynomial is nonzero at the identity, with total degree at most $\ell$ and each individual degree below seven. It is nonzero on at least $7^{z-\ell}$ inputs. Induct on the variables using the leading nonzero coefficient in the last variable. Wherever this coefficient is nonzero, a leading power $j$ leaves at least $7-j\ge7^{1-j}$ choices there.
+
+Therefore the number of qualifying conjugates for one sign is at most
+\[
+                          7^{(\ell^2-z)/2+2\ell+2\ell u}.
+\]
+There are at most $7^{2\ell}$ conjugacy classes, by counting degree lists and monic polynomials for rational canonical forms. Multiplying by~\eqref{e:comprob} and taking the union shows, with probability tending to one, that all matrices meeting the three rank tests for either sign satisfy
+\begin{equation}\label{e:classrigid}
+                               \ell^2-z\le16\ell(u+1)
+\end{equation}
+simultaneously for $0\le u\le\ell$. Indeed the excluded union for fixed $u,\delta$ is bounded by $7^{-8\ell(u+1)+4\ell+6\ell u}$.
+
+Since $\sum b_{\alpha,j}=\ell$,~\eqref{e:classrigid} implies that a single eigenvalue has geometric multiplicity at least $\ell-16(u+1)$. When $u+1<\ell/40$ it belongs to the ground field by uniqueness and Frobenius invariance. Thus $C$ is within rank $16(u+1)$ of a scalar $\alpha I$. Necessarily $\alpha^2=\delta$ since $32(u+1)+u<\ell$. This excludes opposite species of the same arm, as $-1$ is nonsquare, and gives the asserted sign and error for the same species.
+
+\subsection{Different arms}
+
+For distinct arms the auxiliary matrices are independent. The form comparison forces nullity at most $u$ for $C$. Correct it to an invertible matrix at rank cost at most $u$, increasing each allowed error to $3u$. There are at most $7^{(\ell^2+\ell)/2+6\ell u}$ such invertible matrices satisfying the relaxed form test, by counting its errors and symplectic bases. Condition on the source arm. Each of the two comparisons with the target now fixes its matrix up to rank $3u$, since the multiplying matrices are invertible. The probability for fixed $C$ is at most $7^{-\ell^2+12\ell u}$ using both comparisons. For $u\le\ell/50$ the product of the two bounds is exponentially small in $\ell^2$. The sign choices make no difference to the estimate.
+
+Taking a finite union and decreasing $c_0$ in Proposition~\ref{t:forms} as needed proves (d). Together with the positive probability in Section~\ref{s:forms} and the high probability in Section~\ref{s:pencils} this allows us to \emph{fix} the initial forms from now on.

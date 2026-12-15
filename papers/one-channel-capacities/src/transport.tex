@@ -1,0 +1,66 @@
+\section{Transport along a path of cuts}\label{s:transport}
+
+In this section we use a single scalar of a single product. A path has $B$ labels $V_0,\ldots,V_l$ as in Section~\ref{s:adjacent}, $1\le l\le l_{\max}$ with $l_{\max}$ fixed. The $A$ words are $W_0,\ldots,W_l$. Use subunit rank-one factors at the nodes after the exact changes in Section~\ref{s:repair}. Include the prescribed identifications and Weyl displacements on the complements. Let $D$ be this product, starting at node $0$.
+
+\begin{proposition}\label{t:transport}
+Fix either scale $s_0$. Suppose the subunit input $\phi$ and unit test $y$ satisfy
+\[
+      \rho_B(\phi)\le 7^{-N+o(s_0)}I,\qquad
+                         |\langle y,D\phi\rangle|\ge 7^{-o(s_0)} .
+\]
+There is a set of exceptional $A$ sites of size $o(s_0/m)$ outside which every consecutive pair consists of complementary two-planes. Replace the words at exceptional sites by any sequence of complementary two-planes on consecutive edges. Use nondegenerate adjustments at cost $o(k)$ per site as in Section~\ref{s:repair}, with special pairs as on $B$ left exact. Then there exist symplectic maps, in the comparison convention,
+\[
+              F_i: Z_{V_i}\ \longrightarrow\ Z_{W_i}
+\]
+such that in \emph{both} orders of every adjacent pair $i,j$,
+\begin{equation}\label{e:transport}
+ \begin{split}
+        F_i R_{V_i V_j}&\simi R_{W_i W_j}F_j,\\
+        F_i M_{V_i V_j}&\simi M_{W_i W_j}F_i .
+ \end{split}
+\end{equation}
+Moreover $y$ has projection norm at least $7^{-o(s_0)}$ onto a character space for the isotropic graph
+\begin{equation}\label{e:terminal}
+                \{(F_l x,x):x\in Z_{V_l}\}
+                          \ \subset\ Z_{W_l}\oplus Z_{V_l}.
+\end{equation}
+In particular the extra factors of the test are unrestricted. All tolerances are uniform for given uniform input bounds.
+\end{proposition}
+
+Here the complementary label space $Z_W$ on $A$ has the same meaning as $Z_V$ on $B$. If the adjustments at a node are different for its two incident edges we use a fixed reference for the node and identify the two adjusted complements by symplectic maps agreeing with the identity on a common nondegenerate part. The first equation uses the appropriate edge choices under these identifications. This convention changes ranks by $o(K)$ at most. If a repeated label is special we may always use the given special space at the node as reference.
+
+\begin{proof}
+Write the kept rank-one maps as $|u_i\rangle\langle v_i|$. Initially the vector on the complement, after contracting $\phi$ with $v_0$ and passing to the outgoing complement, is subunit and has density on $Z_{V_0}$ at most
+\begin{equation}\label{e:forward}
+                                7^{-d+o(s_0)} I .
+\end{equation}
+Indeed the density after the bra is bounded by the partial trace over the other factors, since $\proj{v_0}\le I$, and tracing out the kept $B$ factor costs $7^d$. The complementary identification acts separately on $A,B$, as do the Weyls.
+
+\anote{One edge}
+Suppose this bound holds at node $i$, with scalar of modulus at least $7^{-o(s_0)}$ against the remaining product and $y$. The four legs for the edge $i$ to $j=i+1$ are now, in order,
+\begin{enumerate}[leftmargin=*]
+ \item this forward vector on the outgoing complement at $i$,
+ \item $u_i$ on the outgoing kept factor,
+ \item $v_j$ on the incoming kept factor,
+ \item the test obtained backwards from $y$ down to the incoming complement at $j$, including contraction with $u_j$ and the complementary change there.
+\end{enumerate}
+They are subunit. Apply Lemma~\ref{t:spectator} first. There is projection of norm at least $7^{-o(s_0)}$ on the first leg onto an active stabilizer, tensored with the spectator identity. If its Lagrangian $L$ meets $Z_{V_i}$ in dimension $r$, the stabilizer on $B$ is supported on a subspace of rank $7^{d-r}$ by~\eqref{e:leakB}. By~\eqref{e:forward} this forces $r=o(s_0)$. On the other hand
+\[
+                           r\ge (N-\dim D_A)/2
+\]
+by projecting $L$ to the active $A$ labels $D_A$, since $\dim L=(N+\dim D_A)/2$. Thus $N-\dim D_A=o(s_0)$. Each site without complementary two-planes contributes at least $m/2$ to this shortfall. All spectator factors on this edge together therefore have log dimension $o(s_0)$.
+
+Only now expand those factors in bases, and choose one tuple of indices retaining a scalar of modulus at least $7^{-o(s_0)}$. No renormalization is needed. The first slice still satisfies~\eqref{e:forward}. Apply Lemma~\ref{t:compatible} on the active factors. We obtain simultaneous overlaps at least $7^{-o(s_0)}$ on legs $1,4$, and compatible directions $L_1,\ldots,L_4$ as in~\eqref{e:compat}. The new $L_1$ again has intersection dimension $o(s_0)$ on $B$ by~\eqref{e:forward}. The block taking output leg $4$ to input leg $1$ is the projection between their complements. On the active parts it is invertible and acts separately on $A,B$. By~\eqref{e:compat} it sends $L_4$ to $L_1$ up to distance $o(s_0)$, and the analogous assertion holds for the reverse projection. Hence $L_4$ too has intersection dimension $o(s_0)$ on $B$.
+
+Put the fourth stabilizer, tensored with the selected fourth spectator basis vector, in place of the forward vector on the incoming complement at $j$. The remaining scalar is the witnessed fourth overlap in modulus. Pass it through the complementary identification and Weyl there. The new forward vector satisfies~\eqref{e:forward} by the flat stabilizer marginal with $r=o(s_0)$. This completes the induction. All losses are bounded by fixed multiples and sums of the given rank and logarithmic errors and the local adjustment costs, since the path length is bounded.
+
+\anote{Compatibility at a node}
+Ignore the union of the exceptional sites found on all edges, of total label dimension $o(s_0)$ on $A$. Restrict the incident directions by setting those coordinates to zero. This loses at most $o(s_0)$ dimensions. At an internal node the previous fourth stabilizer, after the complementary change, still has the indicated stabilizers on the remaining coordinates. Slicing on the next spectators preserves them, since those spectators are at exceptional sites. The overlap on the next first leg thus shows that the restricted directions have mutual pairing rank $o(s_0)$ by Lemma~\ref{t:comm}. Extend each to a Lagrangian in the common complement. This adds only $o(s_0)$ dimensions and hence increases the pairing rank by at most $o(s_0)$. For two Lagrangians the pairing rank is the codimension of their intersection in either one. This proves agreement up to distance $o(s_0)$ at the node. Symplectic identifications made on the small altered dimensions incur only the rank cost specified before the proof.
+
+\anote{Passing to graphs}
+Complete the words arbitrarily as in the statement. At each node the restricted direction has dimension $N-o(s_0)$ and kernel of projection onto $A$ of dimension $o(s_0)$. The other kernel is small as well. Indeed the projection to $A$ has codimension $o(s_0)$, and every pure $A$ label in the direction is orthogonal to that projection. Take a complement to the sum of both kernels. It is the graph of an isomorphism of large subspaces, preserving forms after reversing the sign on $B$ by isotropy. Remove the radical on one side and correspondingly on the other, at a cost at most the codimension. Extend the isomorphism of nondegenerate parts by a symplectic identification of their remaining orthogonal complements. These are the $F_i$.
+
+On either orientation of an edge the complement projection sends one graph within $o(s_0)$ of the other. Projecting a graph vector on the two sides therefore gives the first equation of~\eqref{e:transport}, since the $B$ projection is invertible. Multiplication of the two equations gives the comparison of $H$ in~\eqref{e:angles}. Since $M=H(I-H)^{-1}$ and $I-H$ is invertible, this proves the second equation.
+
+The last fourth overlap gives a projection of $y$ of norm at least $7^{-o(s_0)}$ on the corresponding character subspace, since the contraction with $u_l$ and a spectator slice has norm at most one. Keep the common subgroup with the final graph, accounting for the final complementary identification and Weyl. It has codimension $o(s_0)$ in the graph. Resolving its character into graph characters uses at most $7^{o(s_0)}$ orthogonal projections. One still has the required norm. This argument uses rank comparisons of directions throughout. It does not require nearby stabilizer vectors in Hilbert space.
+\end{proof}

@@ -1,0 +1,109 @@
+\section{The inverse theorem and its two scales}\label{s:inverse}
+
+We return to the masks in Section~\ref{s:stability}. In Parts IV and V all logarithms are to base seven, including in entropies. The integer $n$ is the total number of pairs. Put
+\[
+        \ell=ak,\qquad m=2\ell,\qquad
+                  N=mn,\qquad K=kn,\qquad d=N/2.
+\]
+The full Hilbert dimension on either the $A$ or the $B$ side is $7^N$. Both label spaces have dimension $2N$. A \emph{column space at one site} will mean the expansion $\F_q^a\otimes W$ of $W\le\F_q^4$. It has prime-field dimension $\ell\dim_q W$. We often denote the expansion by the letter $W$ as well. All dimensions and ranks are over $\Fseven$ unless otherwise indicated.
+
+\begin{theorem}[Inverse for calibration]\label{t:inverse}
+For each fixed number of arms, there are choices of the forms $J_i$ in Section~\ref{s:stability} for every sufficiently large even $a$, with the following property as $a\to\infty$, $k=a^4$. Let $n\ge1$ vary arbitrarily, allowing all allocations as there. If unit input vectors $\psi$ satisfy
+\begin{equation}\label{e:inverse-in}
+                        \E_s S(\rho_s(\psi))\le 3N/2+o(K),
+\end{equation}
+there is a partial assignment $H$ on all but $o(n)$ pairs such that
+\[
+                              \|P_H\psi\|\ge 7^{-o(K)} .
+\]
+\end{theorem}
+
+Equivalently the assignment is a matching with fixed signs and characters except on $o(n)$ free pairs. It may depend on the entire input. The change of logarithm base between Parts III and IV does not affect the little-oh hypotheses.
+
+\subsection{Why two scales enter}
+
+Suppress the conditioning that a random $A$ row mask avoids $Z$. This changes the mean entropy in~\eqref{e:inverse-in} by at most $O(Nq^{2-a/2})=o(K)$, by Lemma~\ref{t:mask} and slotwise coupling. We need only the inverse in this unconditioned model. The argument in Part III giving the \emph{exact} bound still uses the actual conditioned masks.
+
+The proof uses a scale $s_0$ equal to either $N$ or $K$. We call these the coarse and fine scales. At the indicated scale our estimates allow
+\[
+ \begin{array}{ll}
+  \text{dimension or rank error}&o(s_0),\\
+  \text{number of terms and sum of their norms}&7^{o(s_0)},\\
+  \text{error in a vector approximation}&o(1).
+ \end{array}
+\]
+In particular a norm error $o(1)$ can be much larger than the norm of an individual term. Whenever discarding errors we first compare complete vectors or use contractions, unless the error is exponentially small enough to absorb the preceding coefficients. If finitely many quantities are $o(s_0)$, a further positive slack tending to infinity, still $o(s_0)$, can be chosen to dominate their sum by an unbounded factor. The proof will do this in successive order. Bounds on a family indexed by masks or cuts are uniform where indicated. Equivalently one can argue by selecting a worst member on every term of a violating sequence. We use $U\simeq V$ at the stated scale to mean rank difference $o(s_0)$ for matrices, or distance
+\[
+                  \dim U+\dim V-2\dim(U\cap V)=o(s_0)
+\]
+for subspaces. For a map $F$ and subspace $U$, call $\dim(U+FU)-\dim U$ the leakage of $U$ under $F$.
+
+Here is the order of the proof.
+\begin{enumerate}[leftmargin=*]
+ \item Expand a family of operators nearly fixing $\psi$ as sums of operators supported on column spaces. There are $7^{O(K)}$ choices. This is acceptable only at the coarse scale.
+ \item At a transition between two such spaces, use a four-vector inverse for Clifford operators. Its version with extra tensor factors forces the $B$ marginal to be close, in a spectral sense, to tracial at the coarse scale.
+ \item Use this bound twice. It removes the column count from a spectral estimate, and it restricts the surviving paths of column spaces to lists of size $7^{o(K)}$. Repeat the spectral argument at the fine scale.
+ \item On the remaining paths, successive Clifford transitions transport a symplectic map. A family of coordinate cuts forces it to be close in rank to signed permutations of sites. Sparse measurements allow two terminal observations to be combined without paying for the whole dimension of exceptional sites.
+\end{enumerate}
+The proofs use the following properties of the one-site forms. We isolate the construction in Part V.
+
+\subsection{Comparison of two subspaces}
+
+A projection in a label space will always be the projection along the alternating orthogonal complement of a nondegenerate subspace, unless coordinates are specified instead. Given nondegenerate halves $V,U$ of one space, write $Z_V=V^\perp$ and
+\[
+         R_{VU}=P_{Z_V}|_{Z_U},\qquad H_{VU}=R_{VU}R_{UV}.
+\]
+Suppose $V,U$ are complementary and their cross pairing is nondegenerate. In $V\oplus Z_V$, write $U=\{(Lz,z)\}$ with $L$ invertible by the cross pairing. For matrices of the forms in these coordinates, put
+\begin{equation}\label{e:angles}
+  M_{VU}=J_{Z_V}^{-1}L^\top J_V L,\qquad
+       H_{VU}=M_{VU}(I+M_{VU})^{-1}.
+\end{equation}
+Indeed the $Z_V$ block of $P_U$ is $(I+M_{VU})^{-1}$ by the graph formula for its form. All the maps $R_{VU},M_{VU},I+M_{VU}$ are invertible. $R_{UV}$ is the alternating adjoint of $R_{VU}$. These formulas are unchanged on reversing the overall sign of the form. Perturbing nondegenerate halves by rank distance $b$ changes their projections by rank $O(b)$, since the projections agree on the intersections of the images and on those of the kernels. In comparing matrices with different domains one may identify common nondegenerate parts identically and complete the identification on the remaining $O(b)$ dimensions. Indeed a subspace of codimension $b$ in a nondegenerate space has radical of dimension at most $b$.
+
+\subsection{The required forms}
+
+Write $\F_q^4=\F_q^2\oplus\F_q^2$. The doubled lines are the column spaces of the form $\{(x,t x)\}$, $t\in\Fseven$, and $\{(0,x)\}$ at $t=\infty$. Here $x$ ranges over $\F_q^a\otimes\F_q^2$. We denote these expanded spaces by their indices. Put
+\[
+                             c=-1,\qquad \lambda=1,\qquad\mu=2 .
+\]
+The special labels are $c,\infty,0,1$. At a site use the same coordinates for its $A$ and $B$ versions with opposite signs in the actual symplectic form. When comparing the two spaces, identify their forms by changing the overall sign on $B$. Thus a symplectic identification in the comparison convention has isotropic graph in the actual system.
+
+\begin{proposition}[One-site data]\label{t:forms}
+For sufficiently large even $a$, the forms can be chosen with the following properties simultaneously over all species. All constants below may be taken independent of $a$.
+\begin{enumerate}[leftmargin=*,label=(\alph*)]
+\item Every column space has radical of dimension $o(k)$. Any two have pairing of rank at least their smaller dimension minus $o(k)$. With unequal dimensions the kernel on the larger side has radical of dimension $o(k)$ in the restricted form there. These errors are uniform. The special spaces are nondegenerate, with nondegenerate cross pairing between $c$ and each of the other three.
+\item In coordinates $Z_c=X\oplus Z'$ with standard alternating matrix $\left(\begin{smallmatrix}0&I\\-I&0\end{smallmatrix}\right)$ and two halves of dimension $\ell$, there are nonsingular skew matrices $\mathsf T,\mathsf K$ and a symmetric $\mathsf S$ such that
+\begin{align}
+ M_{c,\infty}&=\lambda I+
+          \begin{pmatrix}0&\mathsf K\\0&0\end{pmatrix},&
+ M_{c,0}&=\mu I+
+          \begin{pmatrix}0&0\\-2\mathsf T&0\end{pmatrix},\label{e:nil}\\
+ M_{c,1}X&\subset X,&
+ M_{c,1}|_X&=\tfrac14\big(\mu I+\mathsf K\mathsf T/(2\lambda)
+                                          -\mu\mathsf S\mathsf T\big).
+                                                       \label{e:third}
+\end{align}
+The matrices can depend on species.
+\item For a subspace $H\subset X$ the sum $u$ of the rank of $\mathsf T$ restricted as a form to $H$ and the leakages under $\mathsf K\mathsf T,\mathsf S\mathsf T$ satisfies
+\[
+                             \dim H\le C(\sqrt m+u).
+\]
+\item For two species $i,j$ and an $\ell$ by $\ell$ matrix $C'$, let $u$ be the maximum rank of
+\begin{equation}\label{e:rigid3}
+ (C')^\top\mathsf T_j C'-\mathsf T_i,\quad
+ C'\mathsf K_i\mathsf T_i-\mathsf K_j\mathsf T_j C',\quad
+ C'\mathsf S_i\mathsf T_i-\mathsf S_j\mathsf T_j C'.
+\end{equation}
+If $u\le c_0 m$ for a sufficiently small fixed $c_0>0$, then $i=j$ and $\rank(C'\mp I)\le C(1+u)$ for one sign.
+\item For complementary two-dimensional column choices $V,U$ let $M=M_{VU}$, after adjustments of $o(k)$ dimensions to achieve the hypotheses of~\eqref{e:angles} if necessary. The nullity of $M-wI$ is $o(m)$ for $w=\lambda,\mu$ unless
+\[
+      (\{V,U\},w)=(\{c,\infty\},\lambda)
+                   \quad\text{or}\quad(\{c,0\},\mu).
+\]
+For the indicated pairs the squared differences vanish in either orientation before any adjustment.
+\item At $V=c$ the lower left block of $M_{c,U}$ has rank at least $c_0m$ whenever $U$ is complementary and neither $1$ nor $\infty$. At $V=1$ we have $\rank(M_{1,U}-M_{1,c})\ge c_0m$ for every complementary $U$ other than a doubled line.
+\end{enumerate}
+In (e) and (f), complementary choices mean expansions of complementary planes over $\F_q$ as at the start of this section. The two coordinates use the same change of basis in Section~\ref{s:switching}. The original labels determine the exceptions. Adjustments by $o(k)$ dimensions are harmless in the rank bounds, keeping a special centre fixed in (f).
+\end{proposition}
+
+The construction below needs both large fields and small ones. We sample subspaces in the extension field, so a single disagreement is very likely to be seen. The rigidity and inverse results concern the prime field. In particular the operators in~\eqref{e:nil} have no required linearity over the extension.
