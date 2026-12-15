@@ -1,0 +1,276 @@
+\section{Normalized Choi states and a sharp comparison}\label{sec:choi}
+
+Let $a=\dim C$, $b=\dim B$, $d=\min(a,b)$, and
+$J_{\mathcal N}=\omega_{I/a}$. Thus $J_{\mathcal N}$ has trace one.
+Write $\mathcal C_D=Q_{\tw}$ and $\mathcal C_K=P_{\tw}$.
+A Choi comparison with factor $a^2$ was proposed in the first
+version of Horodecki and Nowakowski \cite[Observations~1--2]{HN1}.
+Those observations were removed in \cite{HN2}.
+Das, B\"auml and Horodecki \cite[Theorem~S2]{DBH} establish
+the zero-rate equivalences for $D$ and $K$ and give a strict
+separation in \cite[Proposition~S15(a)]{DBH}.
+Here the mean-input theorem yields a comparison of the rates.
+
+\begin{theorem}\label{thm:choi}
+For $R=D,K$,
+\[
+ R(J_{\mathcal N})\le\mathcal C_R(\mathcal N)\le a R(J_{\mathcal N}).
+\]
+For each fixed $a\ge2$, the supremum of
+$\mathcal C_R(\mathcal N)/R(J_{\mathcal N})$ over channels with
+positive denominator and output dimension three is $a$.
+No channel with positive denominator attains this ratio.
+\end{theorem}
+\begin{proof}
+The left inequality uses the maximally mixed input.
+On $J_{\mathcal N}$ Alice applies the filter
+$\sqrt{\tau^\intercal/\norm{\tau}_\infty}$. Its success probability
+is $p=1/(a\norm{\tau}_\infty)$ and its conditional output
+is $\omega_\tau$. In $l$ independent trials, any fixed fraction
+below $p$ of successes can be retained with probability tending
+to one. Use the law of large numbers, distill the retained states,
+and output dummies on shortage. The public record is covered by
+security against purification. Hence
+$R(J_{\mathcal N})\ge pR(\omega_\tau)$, and $p\ge 1/a$.
+Take the supremum in Theorem~\ref{thm:main}.
+
+For equality at a positive denominator there would be a sequence
+of inputs $\tau$ with $R(\omega_\tau)$ tending to $aR(J_{\mathcal N})$.
+The filter bound would imply $\norm{\tau}_\infty\to1$.
+But $R(\omega_\tau)\le H(\tau)$ by monotonicity under the
+channel on the second half and the pure-state relative-entropy
+bound recalled below. Hence these rates would tend to zero.
+
+For sharpness take $0<z<1$ and form the channel
+\[
+ \mathcal F_z(\rho)=F\rho F^\dagger\oplus
+             \Tr[(I-F^\dagger F)\rho]\ketbra{e},
+ \qquad F=\ket{0}\bra{0}+\sqrt z\ket{1}\bra{1}: \mathbb C^a\to\mathbb C^2 ,
+\]
+with a one-dimensional erasure flag. This is the generalized erasure
+example of Filippov \cite[Eqs.~(3), (13), (25)]{Filippov} and
+\cite[between Eqs.~(3) and~(4)]{Filippov2} at
+survival probabilities $1,z$, with any extra inputs always erased.
+If $t_0,t_1$ are the first two diagonal entries of $\tau$, the
+nonerasure flag has probability $s=t_0+zt_1$.
+On that branch the probe is pure. Its entanglement entropy is
+at most $s^{-1}$ times
+\begin{equation}\label{eq:flagged}
+               s h_2(zt_1/s),
+\end{equation}
+by dephasing the receiver. Equality holds for diagonal inputs.
+Use zero as the value of \eqref{eq:flagged} when $s=0$.
+
+For clarity, both $D$ and $K$ of this probe equal the success
+probability times the entanglement entropy on success. Bob can
+announce the flag, discard all failures and apply hashing on the
+pure successes. Conversely the failure state is a product.
+Keep the flag probabilities and failure state, replacing the pure
+success by its dephasing in its Schmidt basis. This gives a separable
+comparison at relative entropy equal to the achieved rate. Here we
+use $D\le K\le E_R^\infty\le E_R$, the relative-entropy upper
+bound of \cite[Theorem~9]{HHHO}. The same comparison on pure
+states, followed by convexity of $E_R$, gives $K\le\log d$
+in local dimensions $a,b$.
+
+At $t_0=t_1=1/a$, \eqref{eq:flagged} is
+\[
+       R(J_{\mathcal F_z})=
+       \frac{(1+z)\log(1+z)+z\log(1/z)}{a}.
+\]
+For $L=\log(1/z)>1$ choose $t_0=1/L,\ t_1=1-1/L$.
+Since $s\ge 1/L$, the achieved rate is at least
+$z(1-1/L)(L-\log L)$. The ratio tends to $a$ as $z\downarrow0$.
+\end{proof}
+
+The same calculation evaluates the two optimized rates at every
+$0<z<1$. Both equal the unique $c>0$ with
+$2^{-c}+2^{-c/z}=1$. Indeed, for $s>0$ put
+$p=(t_0,zt_1)/s$ and $q=(2^{-c},2^{-c/z})$. Then
+\[
+ s H(p)=c(t_0+t_1)-sD_{\rm rel}(p\|q)\le c,
+\]
+with equality at the normalized input proportional to
+$(q_0,q_1/z)$. The notation $D_{\rm rel}$ denotes relative entropy
+and distinguishes it from the distillation rate $D$.
+
+\section{Continuity}\label{sec:cont}
+
+For earlier assisted continuity arguments see Leung and Smith
+\cite[Sec.~VI.A]{LS} on the interior and
+\cite[Theorems~S17--S18 and Proposition~S14]{DBH} on quantum
+zeros, certified private zeros and channels with positive definite
+Choi matrix. Throughout, $\delta=\frac12\norm{\mathcal M-\mathcal N}_\diamond$
+for channels with the same input and output spaces. Define
+\[
+       C_d(t)=4\sqrt t\log d+4h_2(\sqrt t).
+\]
+
+\begin{corollary}\label{cor:continuity}
+For $0\le\delta<1/16$,
+\begin{equation}\label{eq:Qcontinuous}
+ |Q_{\tw}(\mathcal M)-Q_{\tw}(\mathcal N)|\le C_d(\delta).
+\end{equation}
+If $Q_{\tw}(\mathcal M)>0$ then
+\begin{equation}\label{eq:Ppositive}
+ P_{\tw}(\mathcal N)\le P_{\tw}(\mathcal M)
+      \left(1+\frac{C_d(\delta)}{Q_{\tw}(\mathcal M)}\right).
+\end{equation}
+In particular the two-way private capacity is continuous at every
+channel of positive two-way quantum capacity.
+\end{corollary}
+\begin{proof}
+The two output probes for each fixed $\tau$ have trace distance
+at most $\delta$. Apply Schmitt and Sutter
+\cite[Theorem~1.2]{SS} to their two-way distillable entanglements.
+The modulus is uniform in the input, so taking suprema gives
+\eqref{eq:Qcontinuous}.
+
+We use the state \emph{conversion} in
+\cite[Lemmas~2.1 and A.4]{SS} to transfer a private protocol.
+For two states at trace distance $t<1/16$, it allows conversion
+by LOCC of $n+o(n)$ copies of the source to $n-o(n)$ copies of the
+target, with vanishing trace distance on the whole block, using
+at most $nC_d(t)+o(n)$ auxiliary ebits. More precisely, their
+Lemma~A.4 bounds the minimum of the cost in Lemma~2.1 and $\log d$.
+For the latter cost discard the source, prepare the target at one
+site and teleport the smaller half. The function $C_d$ is increasing
+on the stated interval.
+
+Fix $0<r<Q_{\tw}(\mathcal M)$. Use $\mathcal M$ to produce the
+source probes at input $\tau$, and at most $n C_d(\delta)/r+o(n)$
+further uses to supply the ebits. Simulate the target probes of
+$\mathcal N$ by the conversion and run key distillation.
+The ebit preparation contributes vanishing error by contraction.
+For security, purify the whole approximate target, including
+any records of the conversion. By Uhlmann's theorem it is within
+vanishing trace distance of a purification of the intended block,
+up to an isometry on the purifying system. The actual adversary is
+a channel on that system. This controls the error of the entire
+key protocol without a dimension-dependent factor.
+Consequently
+\[
+ P_{\tw}(\mathcal M)\ge
+ \frac{K\big((\id\otimes\mathcal N)(\ketbra{\psi_\tau})\big)}
+ {1+C_d(\delta)/r}.
+\]
+Take the supremum over $\tau$ and let $r$ increase to
+$Q_{\tw}(\mathcal M)$. At a channel of positive two-way quantum
+capacity, \eqref{eq:Qcontinuous} bounds the denominator away from
+zero throughout a neighborhood. Apply \eqref{eq:Ppositive} in both
+directions, using $P_{\tw}\le\log d$.
+\end{proof}
+
+\subsection{Private zeros}
+
+Blakaj et al.\ \cite[Theorems~1.1, 6.1--6.2]{Blakaj}
+give a privacy-test bound and a relative-entropy comparison
+for a certified class of states.
+For the unrestricted zero-key test we use Gao
+\cite[Appendix~B, Theorem~5]{Gao}. It is useful here because it
+applies to every zero-key state. Consider two key registers of size
+$M$ and a joint shield. A privacy test is the projection
+\[
+ \Pi=\frac1M\sum_{i,j=1}^M \ket{i,i}\bra{j,j}\otimes U_i U_j^\dagger
+\]
+for arbitrary unitaries on that shield. For $K(\sigma)=0$,
+\begin{equation}\label{eq:gao}
+       \Tr(\Pi\sigma)\le\frac{1+\sqrt M}{2M}\le M^{-1/2}.
+\end{equation}
+Zhang \cite[Appendix~G]{Zhang} also records the application
+to finite protocols on a zero-capacity channel.
+We need only the state version after a trace-preserving LOCC,
+since such processing cannot increase $K$. In particular we do
+not assume that a product of different zero-key states has zero key.
+
+To see the consequence for a pair of states, suppose $K(\sigma)=0$.
+Apply a key protocol on $l$ copies of $\rho$, using the retained
+laboratories in Section~\ref{sec:key}. The same operations on
+$\sigma^{\otimes l}$ give another zero-key state. A privacy test
+on the first output has acceptance $u_l\to1$ for any sequence of
+successful key protocols. Indeed, write its purification before
+readout as $\sum_{i,j}\ket{i,j}\ket{v_{ij}}_{SE}$ with shield $S$
+and adversary $E$. For the ideal key distribution with the same
+adversary marginal, root fidelity after measurement is
+\[
+ \frac1{\sqrt M}\sum_i
+       \left\|\sqrt{\Tr_S\ketbra{v_{ii}}}\sqrt{\rho_E}\right\|_1 .
+\]
+This tends to one by correctness and secrecy. Choose a common
+purification $\ket{w}_{SE}$ of $\rho_E$, enlarging the shield
+locally if necessary. Uhlmann's theorem gives unitaries $U_i$ so
+the inner product with
+$M^{-1/2}\sum_i\ket{i,i}(U_i\otimes I)\ket{w}$
+equals this root fidelity. The latter vector is in the range of
+$\Pi\otimes I$, proving the assertion. By binary relative-entropy
+data processing and \eqref{eq:gao},
+\[
+ lD_{\rm rel}(\rho\|\sigma)\ge
+        \frac{u_l}{2}\log M-h_2(u_l).
+\]
+Taking rates proves
+\begin{equation}\label{eq:krel}
+                   K(\rho)\le 2D_{\rm rel}(\rho\|\sigma).
+\end{equation}
+
+\begin{theorem}\label{thm:zeros}
+If $K(\sigma)=0$ on dimensions $a,b$ and $t=T(\rho,\sigma)$, then
+\[
+ K(\rho)\le2\min\{\log(1+dt),\ \log(1+t)+t\log d\}.
+\]
+If $P_{\tw}(\mathcal N)=0$ then
+\[
+ P_{\tw}(\mathcal M)
+   \le 2\min\{\log(1+d\delta),\ \log(1+\delta)+\delta\log d\}
+   \le 2\delta\log(\mathrm e d).
+\]
+\end{theorem}
+\begin{proof}
+Take $t>0$ and write $\rho-\sigma=t(\gamma_+-\gamma_-)$
+by Jordan decomposition. There is a separable state $\chi$ such
+that $\gamma_+\le d\chi$. Decompose $\gamma_+$ into pure states
+and dephase each in its Schmidt basis. Cauchy--Schwarz with at most
+$d$ Schmidt terms proves the required inequality before averaging.
+Every $z_s=(\sigma+s\chi)/(1+s)$, $s\ge0$, has zero key by
+public random replacement. The order $\rho\le(1+dt)z_{dt}$,
+operator monotonicity of the logarithm and \eqref{eq:krel}
+give the first bound.
+
+For the second let $A=\sigma+t\gamma_+$ and
+$B=\sigma+(t/d)\gamma_+$. Then $\rho\le A$ and
+$B\le\sigma+t\chi$. On the common support of $A,B$ we have
+$\log A-\log B\ge0$. Thus
+\begin{align*}
+ D_{\rm rel}(\rho\|z_t)
+ &\le\log(1+t)+\Tr\rho(\log A-\log B)\\
+ &\le\log(1+t)+\Tr A(\log A-\log B)\\
+ &\le\log(1+t)+t\log d.
+\end{align*}
+The last inequality uses relative-entropy data processing under
+discarding a two-valued flag on
+$\sigma\oplus t\gamma_+$ and $\sigma\oplus(t/d)\gamma_+$.
+For unequal traces normalize each input separately and undo the
+normalizations after applying the inequality. All logarithmic
+comparisons can first be made with a common positive scalar times
+the identity added to each argument, then passed to the support
+limit. Apply \eqref{eq:krel} with $z_t$. The case $t=0$ is immediate.
+
+If $\mathcal N$ has zero private capacity, every one of its probes
+has zero key. The same input for $\mathcal M$ gives a state within
+distance $\delta$. Both state estimates are increasing in $t$.
+Use Theorem~\ref{thm:main} and $\log(1+\delta)\le\delta\log\mathrm e$.
+\end{proof}
+
+The dimension and distance dependence is of the right order.
+Compare an erasure channel with input dimension $d$ that always
+erases to one that transmits with probability $\delta$ and otherwise
+erases. Their half diamond distance is exactly $\delta$, since
+the erasure flag is orthogonal to the transmitted output.
+Announcing the successful Bell probes gives at least
+$\delta\log d$ secret bits per use. The two Choi states give
+the same example for the state bound.
+
+The two results leave open continuity of $P_{\tw}$ at channels with
+$P_{\tw}>0$ and $Q_{\tw}=0$. Theorem~\ref{thm:zeros} is a comparison
+with a fixed zero. It gives no Lipschitz estimate between arbitrary
+nearby positive points.

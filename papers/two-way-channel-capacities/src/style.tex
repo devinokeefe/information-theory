@@ -1,0 +1,53 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{inklink}{RGB}{20,66,107}
+\usepackage[colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  bookmarksnumbered,bookmarksdepth=3,pdflang={en-US}]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{12pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AddToHook{env/theorem/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{4\baselineskip}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\id}{\mathrm{id}}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ketbra}[1]{\lvert #1\rangle\!\langle #1\rvert}
+\newcommand{\tw}{\leftrightarrow}
+\newcommand{\N}{\mathcal N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Out}{\mathsf{out}}
+\newcommand{\Probe}{\mathsf{p}}
+\newcommand{\msim}{\succeq_{\rm m}}

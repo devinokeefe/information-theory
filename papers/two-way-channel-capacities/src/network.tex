@@ -1,0 +1,238 @@
+\section{Networks with a public choice of the next link}\label{sec:network}
+
+We give a version in which the order and identities of the links
+used by the protocol can depend on its public history.
+There are finitely many nodes and links. A link $e$ is a finite-dimensional
+memoryless channel
+\[
+ \mathcal N_e:C_e\longrightarrow\bigotimes_{v\in B_e} H_{ev}
+\]
+with one sender and a specified set $B_e$ of receivers. Distinct
+calls have independent environments. All nodes may use unrestricted
+public LOCC, starting with local resources only. The next link, or
+the decision to stop, is public. A protocol may keep quantum
+memories at every node. The budget $n_e$ is a bound on the number
+of calls to $e$ on \emph{every} branch. A simultaneous set of calls
+can be put in any fixed order while holding its prepared inputs.
+
+The setting of adaptive link use and overlapping requests has
+precedents in \cite{BA,BAKE,Net,Multi}. In a simulation by a resource
+state for each use, fixed link counts lead to a tensor product
+of those resources \cite[Supplementary Note~3, Lemma~4]{Net}.
+Here the resources are themselves available from the given links.
+The argument accommodates arbitrary channels of the form above,
+including ones without a known exact simulation by their Choi states.
+
+Discard links of zero budget. Pad with dummy calls after stopping
+so each link is used exactly $n_e$ times, tracing out the new outputs.
+Write $T_0=\sum_e n_e$, $p_{te}$ for the probability that stage $t$
+uses $e$, and $\tau_{te}$ for its input conditional just on this
+selection. Omit terms of zero probability. Define
+\[
+ \bar\tau_e=\frac1{n_e}\sum_{t=1}^{T_0}p_{te}\tau_{te},
+ \quad \omega_{e,\tau}=(\id\otimes\mathcal N_e)(\ketbra{\psi_\tau}),
+ \quad W_{\mathbf n}(\bar{\boldsymbol\tau})
+       =\bigotimes_e \omega_{e,\bar\tau_e}^{\otimes n_e}.
+\]
+Here $\sum_t p_{te}=n_e$ by the padding. A probe's purifying
+register stays with the sender and each receiver obtains its part
+of the output. Other nodes have trivial systems for that factor.
+
+\begin{theorem}[Reduction of a network protocol]\label{thm:network}
+For the final state $\rho_{\Out}$ of the laboratories in any such
+protocol,
+\[
+ W_{\mathbf n}(\bar{\boldsymbol\tau})\ \msim\ \rho_{\Out}
+\]
+by LOCC among the nodes.
+\end{theorem}
+\begin{proof}
+The port lemma applies to a single link with several receivers.
+Each receiver uses the same publicly announced index to select
+its own part of the output. They discard the same ports and use
+product dummies. No receiver needs a joint operation on the output
+of a link. All other laboratories are reference systems for this step.
+
+Let $\gamma_{t-1}$ be the state just before stage $t$, including
+the selector flag. Put $[e]=\ketbra{e}$ and let $v_0$ be the number
+of nodes. With direct sums or fixed padding for distinct register
+sizes, write
+\[
+ \gamma_{t-1}=\sum_e p_{te}[e]^{\otimes v_0}\otimes\gamma_{te},
+ \qquad
+ \xi_t=\sum_e p_{te}[e]^{\otimes v_0}\otimes\omega_{e,\tau_{te}} .
+\]
+The conditional state $\gamma_{te}$ retains every other memory
+and record. In the product $\gamma_{t-1}\otimes\xi_t$ the two
+flags are independent. We claim
+\begin{equation}\label{eq:flag}
+ \gamma_{t-1}\otimes\xi_t\ \msim\ \gamma_t ,
+\end{equation}
+where the output includes the LOCC up to the next selector or
+the end of the protocol.
+
+Fix $\eta>0$ and take $N=\lceil(1+2\eta)k\rceil$ copies on the
+left of \eqref{eq:flag}. Retain $k$ pre-stage states and all $N$
+resources. Read the selectors and the resource flags. For a given
+positive $p_{te}$, the counts of demands $d_e$ and supplies $s_e$
+have means $kp_{te}$ and $Np_{te}$ and variances $O_\eta(k)$.
+With probability tending to one, simultaneously for all these labels,
+\[
+ d_e\ge kp_{te}/2,\qquad s_e\ge\lceil(1+\eta)d_e\rceil .
+\]
+This follows by the law of large numbers at fixed $\eta$.
+Conditional on the two flag strings, the pre-stage states of type
+$e$ are independent copies of $\gamma_{te}$, and the matching
+resource states are independent probes. Use Lemma~\ref{lem:ports}
+separately for each label. On the indicated count event, the maximum
+marginal error tends to zero uniformly over flag strings because the
+set of positive labels is finite and each count grows at least linearly.
+On its complement output dummies. Compare to the ideal protocol
+under the \emph{same unconditional} strings. The error in each
+group is bounded by the uniform error plus the probability of a
+bad count. This avoids treating the flag law conditioned on successful
+allocation as the original law. Execute the stage's subsequent LOCC
+separately in each group. Let $k\to\infty$ at fixed $\eta$, then
+let $\eta\downarrow0$, proving \eqref{eq:flag}.
+Adjoining spectators and using transitivity now gives
+\[
+ \bigotimes_t\xi_t\ \msim\ \rho_{\Out}.
+\]
+
+It remains to obtain the independent flagged resources. For link $e$
+use the ensemble $\{p_{te}/n_e,\tau_{te}\}_t$ with mean $\bar\tau_e$.
+The steering in Section~\ref{sec:steer}, with $n^{-1/2}$ replaced by
+$\sqrt{p_{te}/n_e}$, realizes the corresponding flagged probes.
+Take $k+\lceil k^{3/4}\rceil$ copies of $W_{\mathbf n}$ and steer
+each probe independently. Generate independent public target labels
+for $k$ copies of each $\xi_t$. These labels are independent even
+between stages, since the correlations of the true histories enter
+through \eqref{eq:flag}. For each positive pair $(t,e)$ the supply
+has expectation $(k+\lceil k^{3/4}\rceil)p_{te}$ and the demand has
+expectation $kp_{te}$. Both variances are $O(k)$ at fixed protocol.
+The probability of any shortage tends to zero. Match distinct probes
+to the target labels, announce the sorting, and discard unused systems.
+For each pair of strings with adequate supply, the sorted states
+are exactly the desired product for that target string. Coupling
+with the same target labels bounds the joint trace distance by the
+shortage probability. This proves
+$W_{\mathbf n}\msim\bigotimes_t\xi_t$ and finishes the proof.
+\end{proof}
+
+\subsection{Simultaneous rates}
+Fix a finite list of terminal pairs, possibly overlapping. Each request
+asks for entanglement or classical secret key. Helpers are trusted.
+The adversary purifies the initial resource, receives all channel
+environments and hears all public communication. After discarding
+trusted workspaces, the target is a product of the requested Bell
+states and independent shared uniform keys, decoupled from the
+adversary. In particular secrecy from an honest helper is not imposed.
+
+Let $\mathcal R(\rho)$ be the closed downward region of simultaneous
+rates from independent copies of a state $\rho$ by public LOCC of the
+nodes. We likewise take the closed downward regions of channel rates.
+For fixed $\lambda_e\ge0$ allow up to $\lfloor n\lambda_e\rfloor$
+calls on link $e$ for a block of length $n$ and normalize rates by $n$.
+
+\begin{corollary}\label{cor:region}
+The adaptive region equals the region obtained using independent
+identical probes on each link and a joint distillation protocol.
+Both regions equal
+\[
+ \overline{\bigcup_{n\ge1}\ \bigcup_{\boldsymbol\tau}
+       \frac1n\mathcal R\big(W_{\lfloor n\boldsymbol\lambda\rfloor}
+                                   (\boldsymbol\tau)\big)} .
+\]
+\end{corollary}
+\begin{proof}
+For achievability fix one block size $n$ and the input on each link.
+Repeat this allocation and distill jointly. In a longer block of
+length $L$, $\lfloor L/n\rfloor\lfloor n\lambda_e\rfloor\le
+\lfloor L\lambda_e\rfloor$, so the hard budgets are respected.
+
+For the converse we detail why the marginal comparison applies to
+a region. Write $\Theta_i$ for the marginals of a state on $l$
+locally disjoint groups. Independent protocols on the groups, each
+ignoring the other groups' messages, give
+\[
+ \mathcal R(\Theta)\supseteq\sum_{i=1}^l\mathcal R(\Theta_i),
+ \qquad \mathcal R(\rho^{\otimes l})=l\,\mathcal R(\rho)
+\]
+with Minkowski addition. For the first inclusion use the replacement
+argument of Lemma~\ref{lem:rates} for the \emph{whole} target of
+each group, giving its adversary the remaining laboratories.
+The second equality follows by grouping and discarding bounded
+remainders.
+
+A fixed protocol on $h$ copies with joint error $u\le1/4$ in trace
+distance and target sizes $M_j$ yields simultaneous rates per input
+copy at least
+\[
+ \frac1h\big[(1-4u)\log M_j-h_2(2u)-g(2u)\big]_+ .
+\]
+For this, repeat the protocol independently. Hash the raw Bell
+registers by \eqref{eq:hash}. A state close to a pure Bell target is
+decoupled from every extension with vanishing error, by projecting
+a purification onto the target and normalizing. For each key request
+give its adversary all other raw key pairs and Bell registers as well
+as the original adversary. The correctness error is at most $u$ and
+the secrecy distance against this enlarged system is at most $2u$
+by comparison with the joint ideal state and its marginal.
+Use \eqref{eq:keyrate} on the actual raw source, allowing the decoder
+to ignore the earlier public transcript. If a displayed rate is
+nonpositive, discard the coordinate. Each postprocessing acts only on
+its own pair with fresh randomness. The other postprocessings and their
+public disclosures are channels on the side information granted above,
+so the replacement maps again give the product target.
+
+Consequently, for each $\mathbf r\in\mathcal R(\rho)$ and $c>0$,
+$(\mathbf r-c\mathbf 1)_+$ belongs to $\mathcal R(\sigma)$
+throughout a neighborhood of $\rho$. Choose a good fixed finite
+block, then use continuity of purifications and the preceding
+rate estimate. It follows that $\rho\msim\sigma$ implies
+$\mathcal R(\rho)\supseteq\mathcal R(\sigma)$ by applying the
+group inclusion to a marginal conversion with sufficiently small
+error, dividing by its input count and using closedness.
+
+In a fixed adaptive protocol retain the trusted local purifications
+as in Section~\ref{sec:key}. For a publicly selected link the
+dilation is controlled by the public history. The adversary thus
+purifies the enlarged laboratories prior to their final readouts.
+Apply the rate estimate with $h=1$ to these laboratories, then
+Theorem~\ref{thm:network} and the region inclusion just proved.
+After division by $n$ and passage to vanishing error this gives
+the stated closure. One may truncate each target to any prescribed
+finite rate below the achieved rate before this limit.
+\end{proof}
+
+\subsection{Expected numbers of calls}
+The same fixed-target region holds if the adaptive protocol need
+only satisfy $\E N_e\le n\lambda_e$ for its random call counts.
+This convention is related to the network budgets in
+\cite[Sec.~V]{BAKE}. We keep the output sizes deterministic.
+
+First take a finite stage bound. Use an idle label after stopping.
+It costs no resource and acts by local preparation or the identity.
+For integer budgets $n_e\ge a_e=\sum_t p_{te}$ with $n_e>0$,
+replace the mean by
+\[
+ \bar\tau_e=\frac{\sum_t p_{te}\tau_{te}+(n_e-a_e)\tau_e^0}{n_e}
+\]
+with arbitrary dummy state $\tau_e^0$. In the steering procedure
+the additional label of probability $1-a_e/n_e$ is discarded.
+Each required label still occurs with probability $p_{te}/n_e$,
+so the same mean and variance bounds apply. This proves the
+marginal comparison even when some histories use a link more than
+$n_e$ times.
+
+Omit zero-rate links. Unless all rates vanish, put
+$c=\lceil 1/\min_{\lambda_e>0}\lambda_e\rceil$ and take
+$n_e=\lfloor(n+c)\lambda_e\rfloor\ge n\lambda_e$.
+Dividing the comparison by $n+c$ in place of $n$ does not affect
+the limit. The parallel scheme observes the hard budgets at length
+$n+c$. The reverse inclusion follows from the budgets themselves.
+For an almost surely terminating protocol with finite-dimensional
+finite-stage truncations, truncate each fixed block late enough
+that the probability of interruption tends to zero and output
+local dummies on interruption. This adds at most that probability
+to the unconditional error and never increases a call count.

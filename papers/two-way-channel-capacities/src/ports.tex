@@ -1,0 +1,228 @@
+\section{A source-dependent port protocol}\label{sec:ports}
+
+Consider a state $\gamma_{XCY}$ with $XC$ at Alice and $Y$ at Bob.
+The register $C$ has density matrix $\tau$. Put
+\[
+ \gamma'_{XBY}=(\id_{XY}\otimes\mathcal N_{C\to B})(\gamma).
+\]
+No communication between the endpoints is needed to specify $\tau$.
+It is part of the design of the protocol.
+The following simulation is one-way. The use of two-way communication
+in the capacity results comes from the class of protocols being simulated
+and from subsequent distillation.
+
+\begin{lemma}[Marginal simulation]\label{lem:ports}
+Fix $\eta>0$. With $k$ input copies of $\gamma$ and
+$N=\lceil(1+\eta)k\rceil$ resource states $\omega_\tau$,
+one-way LOCC produces a state $\Gamma_k$ on $k$ groups $XBY$ satisfying
+\[
+ \max_{1\le j\le k} T\big((\Gamma_k)_j,\gamma'\big)
+        \le C_{\tau,\eta}\, k^{-1/2}.
+\]
+The protocol leaves the $X,Y$ registers untouched. The constant is
+independent of their dimensions and of the channel. It suffices that
+the $k$ input registers together have marginal $\tau^{\otimes k}$,
+in which case the comparison in each group is with the ideal output
+for its own initial marginal.
+\end{lemma}
+
+The last assertion allows a joint extension of the product source.
+The lemma controls individual output groups. It imposes no product
+condition on the output. We first prove it for independent purifications
+of $\tau$ and then explain the extension.
+
+\subsection{One step}
+Work on the support of $\tau$ in an eigenbasis, with
+$\tau=\sum_u t_u\ketbra{u}$, $t_u>0$. This restriction is
+lossless since a positive joint state whose $C$ marginal vanishes on
+a subspace is supported on its orthogonal complement in $C$.
+Call the remaining pairs \emph{ports}. In the analysis we use
+the unprocessed resource vector and its reciprocal vector
+\[
+ \ket{\psi}_{A_jC_j}=\sum_u\sqrt{t_u}\ket{u,u},
+ \qquad
+ \ket{x}_{L A_j}=\sum_u t_u^{-1/2}\ket{u,u},
+\]
+where $L$ is the current input. Alice has all $A_j$. Bob's actual
+halves have already gone through $\mathcal N$. A local isometry on Alice's share puts any chosen purification
+in the displayed form. The resource is independent of all inputs.
+Alice's operations act
+only on $L$ and the $A_j$, and Bob will only select, relabel or discard
+ports. Thus for the calculation we can defer $\mathcal N$ until
+selection and trace out unused halves without applying it.
+
+With $r$ remaining ports set
+\[
+ P_j=\ketbra{\psi}_{A_j C_j},\quad Q_j=I-P_j,\quad
+ X_j=\ketbra{x}_{L A_j},\quad M=\norm{X_j}_\infty=\sum_u t_u^{-1}.
+\]
+Identities on other registers are implicit. The choice of reciprocal
+coefficients gives three identities
+\begin{align}
+ (\bra{x}_{L A_j}\otimes I)(\ket{\xi}_{L}\otimes\ket{\psi}_{A_j C_j})
+    &=\ket{\xi}_{C_j},\label{eq:bra}\\
+ P_j X_j P_j &=P_j,\qquad
+ \Tr_L\big((\tau_L\otimes I) X_j\big)= I_{A_j}.\label{eq:twocancel}
+\end{align}
+The first also holds when $\xi$ has an untouched reference. For the
+second and third, contraction sums over $u$ with factors $t_u/t_u=1$.
+
+Use the operators
+\[
+ S=\frac1r\sum_{j=1}^r X_j,\qquad
+ a=2(I+S)^{-1},\qquad b=a-I=(I-S)(I+S)^{-1}.
+\]
+Alice's success operators are $K_i=r^{-1/2}\bra{x}_{L A_i}a$ for
+$1\le i\le r$. Her failure operator is $K_0=b$. These form an instrument,
+since
+\begin{equation}\label{eq:tp}
+ \sum_{i=1}^r K_i^\dagger K_i+K_0^\dagger K_0=aSa+b^2=I.
+\end{equation}
+Alice announces the label. On success Bob releases the indicated
+output. On failure they discard the input and a prescribed port, and
+Bob supplies a fixed dummy output. Exactly one port is removed at
+each step. Both sides relabel the remaining ports in the same way.
+Here and below we average over all outcomes, including failures.
+
+The tracial version of this instrument can also be obtained by
+the reflection construction of Anshu and Nguyen \cite{AN}.
+Indeed, put $W=r^{-1/2}\bigoplus_i\bra{x}_{L A_i}$ so that $S=W^\dagger W$.
+Reflecting a vector $(v,0)$ in the direct sum of the data and flag
+spaces about the orthogonal complement of the graph
+$\{(u,-Wu)\}$ gives $(-bv,Wav)$.
+The sign of the first component has no effect on this instrument.
+The fallback convention in \cite{AN} keeps the first port. Here we
+supply a dummy and discard the prescribed port.
+Our use of reciprocal coefficients and the estimate below concern
+successive uses of the same pool for a fixed source.
+
+\subsection{How much of the resource remains?}
+
+For any unit vector $v$ purifying the current state, including
+the current input, all remaining ports and any other registers, set
+\[
+ \mathcal D=\sum_{j=1}^r Q_j,\qquad D_r=\langle v,\mathcal D v\rangle,\qquad
+ J=\sum_j Q_j X_j,\qquad Y_+=\sum_j Q_j X_j P_j.
+\]
+We use $D_r$ for the expected number of ports outside their original
+one-dimensional subspace. The estimates that follow first allow an
+arbitrary state of the ports, including correlations with the input.
+Constants denoted by $C_\tau$ can change between occurrences.
+
+The $Q_j$ commute. Each summand in $Y_+$ raises the eigenvalue of
+$\mathcal D$ by one if its output is nonzero. For vectors $v_h,w_{h+1}$
+in the respective eigenspaces of eigenvalues $h,h+1$, we have
+\[
+ |\langle w_{h+1},Y_+ v_h\rangle|
+ \le M\Big(\sum_j\norm{Q_j w_{h+1}}^2\sum_j\norm{P_jv_h}^2\Big)^{1/2}
+ =M\sqrt{(h+1)(r-h)}\,\norm{w_{h+1}}\norm{v_h}.
+\]
+Orthogonality between images of different eigenspaces gives
+$\norm{Y_+v}\le M\sqrt{r(D_r+1)}$. By \eqref{eq:twocancel},
+\[
+ J=Y_++\sum_j Q_j X_j Q_j,\quad
+ J^\dagger=\sum_j X_j Q_j,\quad
+ r(S-I)=Y_++\sum_j(X_j-I)Q_j .
+\]
+Now $\sum_j\norm{Q_jv}\le\sqrt{rD_r}$. Consequently
+\begin{align}
+ \norm{Jv}+\norm{J^\dagger v}+r\norm{(S-I)v}
+      &\le C_\tau\sqrt{r(D_r+1)},\label{eq:sector}\\
+ \norm{bv}&\le C_\tau\sqrt{(D_r+1)/r} .\label{eq:b}
+\end{align}
+The second line uses the commuting contraction $(I+S)^{-1}$.
+These estimates do not require the $X_j$ to commute.
+
+For port $j$, count its $Q_j$ contribution on successes $i\ne j$
+and on every failure, even if $j$ is the discarded failure port.
+Pulling this observable back through the instrument gives
+\begin{align}
+ L_j
+ &=a(S-X_j/r)Q_j a+bQ_j b \notag\\
+ &=Q_j+[Q_j,a]-r^{-1}aX_jQ_j a\notag\\
+ &=Q_j-\frac{1}{2r}a(X_jQ_j+Q_jX_j)a .\label{eq:exactdrift}
+\end{align}
+In the first line the bra for $i\ne j$ commutes past $Q_j$.
+In the second we used $aS=2I-a$ and $b=a-I$.
+The last line is the Hermitian part of the preceding line, since
+$L_j$ is positive. Thus
+\[
+ D_{r-1}\le D_r-r^{-1}\Rea\langle av,Jav\rangle .
+\]
+This calculation applies to the unconditioned state, with any
+classical record retained in the purification. Replacing $av$ by $v$
+in the last inner product costs at most
+\[
+ \norm{bv}\big(\norm{Jv}+\norm{J^\dagger v}\big)
+       +rM\norm{bv}^2
+ \le C_\tau(D_r+1).
+\]
+For a fresh input with joint marginal $\tau\otimes\rho_{\rm ports}$
+the last identity of \eqref{eq:twocancel} gives
+$\langle v,Jv\rangle=D_r$. This is the step that uses the input law.
+The estimate becomes
+\begin{equation}\label{eq:drift}
+ D_{r-1}+1\le (1+C_\tau/r)(D_r+1).
+\end{equation}
+Starting with $D_N=0$, for $r\ge N-k$ the product is bounded by
+$\exp(C_\tau\sum_{j=r+1}^N j^{-1})\le(N/r)^{C_\tau}$. Thus $D_r$
+stays bounded at fixed $\eta>0$ throughout the protocol, uniformly
+in $k$. We do not use a bound uniform as $\eta$ tends to zero.
+
+\subsection{Error on one output}
+Take the $k$ inputs to be independently purified copies of $\tau$.
+The current input and its reference are independent of the surviving
+ports even though those ports can be mutually correlated.
+On the direct sum of the success branches compare
+\[
+ u_i=r^{-1/2}\bra{x}_{L A_i} a v,\qquad
+ w_i=r^{-1/2}\bra{x}_{L A_i} P_i v.
+\]
+Choose $v$ to factor off the current purified input.
+By \eqref{eq:bra}, the comparison vector $w_i$ has exactly that
+purified input on $C_i$ and its reference, tensored with the rest.
+The squared norms sum to $1-D_r/r$. Also
+\[
+ \sum_i\norm{u_i-w_i}^2
+ \le \frac{2M}{r}\sum_i\big(\norm{bv}^2+\norm{Q_i v}^2\big)
+ \le C_\tau(D_r+1)/r .
+\]
+Append a zero vector to the comparison on the failure branch.
+By \eqref{eq:b} this changes the squared error bound by at most
+$C_\tau(D_r+1)/r$. A partial trace after dephasing the branch label
+is contractive. For vectors of norm at most one the trace norm
+of the difference of their outer products is at most twice their
+vector distance, by factoring that difference into two rank-one
+terms. The missing comparison mass is $D_r/r$.
+After routing, applying $\mathcal N$ and discarding the record, the
+trace distance for this group is therefore at most
+\[
+ C_\tau\sqrt{(D_r+1)/r}+D_r/r .
+\]
+Future steps leave this marginal unchanged, because the output
+is set aside and the remaining protocol is trace preserving.
+Since $r>N-k\ge\eta k$ whenever a step is performed, this proves
+the asserted estimate on the purifying pairs.
+
+Any extension of $\tau^{\otimes k}$ is obtained from these purifying
+pairs by a channel on their reference systems. To justify applying a
+\emph{joint} reference channel, keep all the references in the
+one-output comparison. On the comparison branch, references of
+earlier inputs can have been disturbed conditionally on that branch.
+Write $R_-$ for all other references, $\sigma$ for their joint
+pre-step state with the ports and $F=r^{-1}\sum_jP_j$.
+After routing the transported system to a common register and
+tracing the residual ports, the sum of the comparison branches
+on the current reference, transported system and $R_-$ is
+\[
+ \ketbra{\psi}_{R_i C}\otimes\Tr_{\rm ports}\big[(I\otimes F)\sigma\big].
+\]
+This follows by \eqref{eq:bra} on each projected pair. The last
+factor is dominated by $\sigma_{R_-}$ because $0\le F\le I$.
+The missing trace is $D_r/r$. The present input and its reference
+factor off exactly in this comparison. The previously unconditioned
+marginal of the other references is the original one by trace
+preservation. Restoring the missing mass thus costs $D_r/r$ even
+with all the references retained. Apply the joint reference channel
+and trace out unwanted registers. This channel is used for the
+mathematical comparison only, so it need not be local. This proves Lemma~\ref{lem:ports}.

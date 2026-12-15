@@ -1,0 +1,274 @@
+\section{Distilling from correlated groups}\label{sec:rates}
+
+We spell out the facts about state rates that turn marginal accuracy
+into a bound on the output of an adaptive protocol.
+Related arguments appear in
+\cite[p.~3]{WGC}, \cite[Supplement, Proposition~9]{GKS}
+and \cite[Supplement, Eqs.~(55), (57)--(59)]{APS}.
+All logarithms are binary. Write $h_2$ for binary entropy, with
+$0\log 0=0$, and put $g(t)=(1+t)h_2(t/(1+t))$.
+
+\subsection{Output estimates}
+If a state has overlap at least $1-\epsilon$ with the maximally
+entangled state of Schmidt rank $M\ge2$, where $0\le\epsilon\le1/2$,
+bilateral twirling and the hashing inequality
+\cite[Theorem~10]{DW} give
+\begin{equation}\label{eq:hash}
+ D(\rho)\ge (1-2\epsilon)\log M-h_2(\epsilon).
+\end{equation}
+Indeed the twirl preserves the overlap and makes both marginals
+uniform. Its eigenvalue entropy is at most
+$h_2(\epsilon)+\epsilon\log(M^2-1)$.
+
+For key, take a finite public protocol on $h$ copies of a state
+$\rho$. Let $X,Y$ be its classical answers in an alphabet of size
+$M\ge2$. Let $E$ include a purification of the starting state
+as held by the adversary and every public message, with $L$ also
+denoting the public transcript known to Bob. Here $E$ refers to the
+adversary's \emph{output} of the protocol. Assume
+\[
+ \Pr[X\ne Y]\le\epsilon,\qquad
+ T(\rho_{XE},U_M\otimes\rho_E)\le\epsilon
+\]
+for $0\le\epsilon\le1/2$, with $U_M$ the uniform classical state.
+Repeating the protocol on independent blocks and using direct
+reconciliation \cite[Theorem~1]{DW} gives
+\begin{align}
+ h K(\rho)&\ge H(X|E)-H(X|YL)\notag\\
+          &\ge (1-2\epsilon)\log M-h_2(\epsilon)-g(\epsilon).
+ \label{eq:keyrate}
+\end{align}
+For the first inequality one uses the actual public records on both
+sides of the resulting classical--classical--quantum source.
+The last bound on $H(X|YL)$ follows by conditioning on the error event.
+For the bound on $H(X|E)$, let $\alpha,\beta$ be the two
+classical--quantum states being compared at distance $t>0$.
+Write $\alpha-\beta=t(\Delta_+-\Delta_-)$ using its positive and
+negative parts. The $\Delta_\pm$ are states classical on $X$.
+The two mixtures
+\[
+ \frac{\alpha+t\Delta_-}{1+t}=\frac{\beta+t\Delta_+}{1+t}
+\]
+have equal conditional entropy. Adding a flag for the mixture
+components shows that this entropy lies between the corresponding
+average and that average plus $h_2(t/(1+t))$. This uses nonnegativity
+of conditional mutual information and its upper bound by the
+entropy of the classical flag. Since $H(X|E)$ lies in $[0,\log M]$
+on each component, its difference between $\alpha$ and $\beta$ is
+at most $t\log M+g(t)$. The bound at $t=0$ is immediate.
+
+\begin{lemma}\label{lem:rates}
+For $R=D$ or $R=K$, the following statements hold.
+\begin{enumerate}
+\item $R$ is monotone under deterministic LOCC and
+      $R(\rho^{\otimes j})=jR(\rho)$ for positive integers $j$.
+\item $R$ is lower semicontinuous in fixed finite dimensions.
+\item For a state $\Theta$ on $l$ disjoint bipartite groups, with
+      respective marginals $\Theta_i$,
+\begin{equation}\label{eq:marginal}
+ R(\Theta)\ge\sum_{i=1}^l R(\Theta_i).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Preprocessing gives monotonicity, and grouping copies and discarding
+bounded remainders gives the first assertion. In the key case a
+purification of a preprocessed state is enough to simulate any
+extension, including the public transcript. Indeed, any extension
+comes from a channel on a purification by purifying the extension
+and using the isometric freedom of purification.
+
+For lower semicontinuity, fix a finite distillation protocol on a
+fixed block with small error. The output on nearby inputs is close.
+For $K$ use, for example, the continuous canonical purifications
+obtained by vectorizing square roots. This keeps the adversary's
+input close as well. Applying \eqref{eq:hash} or \eqref{eq:keyrate}
+to independent repetitions of this fixed protocol gives rates on
+the nearby states arbitrarily close from below to any achievable rate.
+First choose the fixed block for the intended rate and error, then
+the neighborhood. This argument also converts good blocks along
+a subsequence into all-large-blocklength rates.
+
+For \eqref{eq:marginal} keep $l$ fixed and repeat the whole state
+independently. Run separate protocols on the $l$ groups with a common
+number of copies. Each sees its own exact product marginal. For $D$
+the Bell projectors act on disjoint registers. Failure of the joint
+test is at most the sum of the $l$ marginal errors. The product
+of Bell targets is a Bell target of product rank.
+
+For $K$, consider any one group and give its adversary all the other
+groups as well as the original purification. This is an allowed
+extension. The other protocols operate on disjoint systems and can
+be run without reading any messages from this group. Applying them
+to the extra systems preserves the security estimate by contraction.
+If the group has correctness and secrecy errors each at most $e_i$,
+the joint final state of the key pairs and the adversary, including
+all public transcripts, is within $2e_i$ of its image under replacement
+of that key pair by a fresh ideal pair independent of the rest.
+Indeed, first copy the chosen Alice answer to the corresponding
+Bob register, then replace that shared value by a uniform one.
+The replacement maps for distinct pairs commute. Telescoping them
+and using contraction bounds the total distance by $2\sum_i e_i$.
+Letting the common blocklength grow proves the assertion.
+\end{proof}
+
+\section{The adaptive reduction}\label{sec:adaptive}
+
+\subsection{Conversion of single-group marginals}\label{sec:preorder}
+
+We use marginal asymptotic transformations as in
+\cite{GKS,APS}. For states on a fixed list of parties write
+$\rho\msim\sigma$ if, for every $\epsilon>0$, there is a
+deterministic LOCC taking $l$ copies of $\rho$ to $k$ output groups,
+$(1-\epsilon)l\le k\le l$, such that each group is within trace
+distance $\epsilon$ of $\sigma$. The integers $l,k$ are positive
+and may depend on $\epsilon$. Any such construction can be repeated
+independently, so block sizes can be made arbitrarily large.
+
+This relation contains ordinary LOCC conversion, allows adjoining a
+fixed independent state to both sides, and is transitive. For the
+second assertion pass $k$ of the $l$ extra states through unchanged.
+For transitivity we give the independent-row argument of
+\cite[Supplement, Lemma~3, Eq.~(35)]{APS}.
+Choose first an outer protocol taking $b$ copies
+of $\sigma$ to $c$ groups within $\epsilon/3$ of $\xi$, with
+$c/b\ge1-\epsilon/3$. Choose next an inner conversion from
+$l$ copies of $\rho$ to $k$ marginals within $\epsilon/(3b)$ of
+$\sigma$, at rate at least $1-\epsilon/3$. Run $b$ independent rows
+of the inner conversion. Apply the outer protocol down each of the
+$k$ columns. At a given column the $b$ input states are independent,
+at joint distance at most $\epsilon/3$ from $\sigma^{\otimes b}$
+by telescoping. Operations on the other columns are trace preserving
+and do not change this marginal. The final error in each output
+is at most $2\epsilon/3$ and the output ratio is $kc/(lb)\ge
+1-2\epsilon/3$ for $0<\epsilon<1$.
+
+Lemma~\ref{lem:rates} shows
+\begin{equation}\label{eq:monotone}
+ \rho\msim\sigma\quad\Longrightarrow\quad R(\rho)\ge R(\sigma).
+\end{equation}
+Indeed, at fixed $l,k$, the output $\Theta$ satisfies
+$lR(\rho)\ge R(\Theta)\ge \sum_i R(\Theta_i)$.
+For every $c<R(\sigma)$ all terms are at least $c$ when the marginal
+error is small enough, by lower semicontinuity at $\sigma$.
+Now send the error to zero. This uses no continuity on spaces
+of growing dimension.
+
+\subsection{A transmission with a spectator}
+
+By Lemma~\ref{lem:ports}, for any additional bipartite state $\zeta$,
+\begin{equation}\label{eq:spectator}
+ \gamma\otimes\omega_\tau\otimes\zeta\ \msim\ \gamma'\otimes\zeta .
+\end{equation}
+Take $N=\lceil(1+\eta)k\rceil$ copies on the left and discard
+$N-k$ copies of $\gamma$ and $\zeta$. The port procedure consumes
+the $N$ probe states while the remaining $k$ spectators are kept
+unchanged. At any fixed $\eta>0$ the marginal error tends to zero
+as $k\to\infty$, and the limiting ratio tends to one as $\eta$
+decreases to zero. Together with \eqref{eq:monotone} this gives
+\[
+ R(\gamma'\otimes\zeta)\le R(\gamma\otimes\omega_\tau\otimes\zeta).
+\]
+We keep the spectator inside the rate. In particular we never assume
+that the increase $R(\gamma')-R(\gamma)$ is bounded by $R(\omega_\tau)$.
+This distinction matters for the activation obstruction in
+\cite[Sec.~S9.3]{DBH}.
+
+\subsection{Working back through the calls}
+Fix the entire $n$-use adaptive protocol. Include all retained
+registers and the classical histories that control later operations.
+Write $\gamma_{j-1}$ for the unconditional joint state just before
+call $j$, including its input. Write $\gamma_j$ for the state after
+that call and the LOCC leading to the next call or the final output.
+Let $\tau_j$ denote the reduced state of the transmitted register
+and set $\omega_j=\omega_{\tau_j}$.
+Apply \eqref{eq:spectator} with the later probes as the spectator,
+and include the intervening LOCC. We obtain
+\[
+ \gamma_{j-1}\otimes\bigotimes_{i\ge j}\omega_i
+  \ \msim\ \gamma_j\otimes\bigotimes_{i>j}\omega_i.
+\]
+Iterate from $j=n$ down to $1$. The initial state is locally
+preparable with public communication. Therefore
+\begin{equation}\label{eq:product}
+ \bigotimes_{i=1}^n\omega_i\ \msim\ \gamma_n.
+\end{equation}
+This step compares the actual states of the prescribed protocol.
+Approximate simulations do not feed into the next input.
+The size of an adaptive memory may depend arbitrarily on $n$.
+
+\subsection{Combining different probes}\label{sec:steer}
+For $\bar\tau=n^{-1}\sum_i\tau_i$,
+\begin{equation}\label{eq:mean}
+ \omega_{\bar\tau}^{\otimes n}\ \msim\ \bigotimes_{i=1}^n\omega_i.
+\end{equation}
+Alice can steer a purification of $\bar\tau$ to the desired
+purifications with probabilities $1/n$. In a fixed common basis use
+\[
+ \ket{\psi_\tau}=(I\otimes\sqrt{\tau})\sum_j\ket{j,j},
+ \qquad
+ A_i=n^{-1/2}(\sqrt{\tau_i})^\intercal
+                       ((\sqrt{\bar\tau})^+)^\intercal ,
+\]
+where $+$ denotes the inverse on the support and zero on its
+orthogonal complement. Then
+$\sum_i A_i^\dagger A_i=\Pi_{\bar\tau}^\intercal$ for the support
+projection $\Pi_{\bar\tau}$. Each $\tau_i$ is supported there, so
+$(A_i\otimes I)\ket{\psi_{\bar\tau}}=n^{-1/2}\ket{\psi_{\tau_i}}$.
+Complete the instrument on the unused subspace. It commutes with
+the transmission, so it steers the outputs as well.
+
+Apply it to $ln+\lceil l^{3/4}\rceil$ independent probes with
+the average input. With $n$ fixed, every label occurs at least $l$
+times with probability tending to one. For each label the excess
+in its mean is at least $l^{3/4}/n$ and the variance is $O_n(l)$,
+so this follows from Chebyshev's inequality and a union bound.
+Announce the labels and sort the successful probes into $l$ groups,
+one copy of each $\omega_i$ per group. On shortage output dummy
+groups. The output tends in trace distance to the $l$-fold product
+of the desired group, since the conditional state on success is
+exactly this product. The required probe states fit in
+$l+\lceil l^{3/4}/n\rceil$ copies of $\omega_{\bar\tau}^{\otimes n}$,
+so this proves \eqref{eq:mean}.
+
+\subsection{Public records and capacity}\label{sec:key}
+Transitivity in \eqref{eq:mean} and \eqref{eq:product}, followed
+by \eqref{eq:monotone}, proves the finite bound in Theorem~\ref{thm:main}. For entanglement generation,
+\eqref{eq:hash} on the final Bell registers bounds any
+vanishing-error rate by $\sup_\tau D(\omega_\tau)$.
+
+For an ordinary key protocol it is important to apply the finite
+bound to \emph{retained laboratories}. A perfectly correlated
+classical pair, considered alone, has a purification that records
+the entire key. We use the coherent implementation of a public
+protocol as in \cite[Sec.~IX]{HHHO} and
+\cite[Lemma~12]{Bosonic}.
+Keep local purifications of private randomness and local discarded
+systems. Dilate each private instrument by keeping its environment
+and a separate local copy of the outcome used for subsequent control.
+Public transmission of a label copies that basis value to its
+recipient and to Eve, retaining a copy at the sender. The reduced
+operation on the laboratories is an allowed LOCC operation, since
+tracing Eve dephases the public labels. Give every channel environment
+to Eve. Defer the readout of the final key to the end. No additional
+local copy is used for any subsequent operation except the prescribed
+classical control. Tracing the retained copies reproduces the
+original unconditioned transmitted inputs, including their means.
+Measuring the keys reproduces the same classical joint law and
+adversary states with the full public history.
+
+Before readout the retained laboratories and Eve are in a pure
+state. Thus the actual security estimate is against a purification
+of the laboratory state. Apply \eqref{eq:keyrate} to a single
+such state with key measurement as preprocessing. This gives
+$K(\gamma_n)\ge(1-2\epsilon)\log M-h_2(\epsilon)-g(\epsilon)$.
+The finite bound now gives the private converse as well, with no
+restriction on shield dimensions beyond finiteness for each protocol.
+
+Conversely, Alice prepares independent copies of any fixed probe
+locally and sends one half of each through the channel. Distilling
+the resulting state achieves its defining rate, with the specified
+input on every use. This proves both equalities in
+Theorem~\ref{thm:main}. The same argument restricts the supremum to
+any allowed set of mean inputs, because the finite converse uses the
+actual mean and the direct strategy has this same mean.
