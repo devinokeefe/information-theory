@@ -1,0 +1,606 @@
+\Needspace{10\baselineskip}
+\section{Polynomial systems of tracial equations}\label{eqs:section}
+
+We encode the games of Theorem~\ref{src:rows} using one matrix
+register for the random seed.  Answer bits are fields of projections
+on this register.  We must ensure that each field depends only on
+the question received by its player.  A polynomial list of
+permutations within the fibres of each question map will enforce
+this requirement.
+
+A \emph{format} is a rational noncommutative $*$-polynomial in an
+ordered list of formal operands.  An instance gives variable indices
+for those operands and requires the polynomial to vanish.  Its
+\emph{residual} is the value of the polynomial on the assignment.
+In a finite von Neumann algebra $(M,\tau)$ with faithful normal
+tracial state we write $\norm{D}_2^2=\tau(D^*D)$ and use the operator
+norm for contractivity.  Matrix algebras carry their normalized trace.
+
+\begin{theorem}\label{eqs:system}
+Fix a language $W$ in any row of Theorem~\ref{src:rows}.
+A polynomial-time algorithm on $1^n$ prints a list of contraction
+variables and instances of a fixed finite family of formats, including
+the adjoints of the residuals.  Each format has at most four operands,
+degree at most three and coefficients in $\tfrac12\Z$.  For a string
+$x$ of length $n$ prescribe the first $n$ variables as $x_j1$.
+There is a positive polynomial $q$ such that the following hold.
+\begin{enumerate}
+\item If $x\in W$, the list has an exact model in a matrix algebra
+in the $F^+$ rows and in a finite tracial von Neumann algebra in
+the $C^+$ row.
+\item If $x\notin W$, every assignment with the prescribed bits has
+a residual of $2$-norm at least $1/q(n+1)$.  This holds in every
+matrix algebra in the $F^-$ row and every finite tracial von Neumann
+algebra in the $C^-$ rows.
+\end{enumerate}
+In particular the decidable row gives exact matrix models for
+members and the gap in all finite tracial von Neumann algebras
+for nonmembers.
+\end{theorem}
+
+The companion proves the matrix case for computably enumerable
+languages \cite[Theorem~3.1]{Fin}.  We give the details for the two
+question maps of Theorem~\ref{src:rows} and extend the repairs of
+\cite[Lemmas~3.2--3.4]{Fin} to finite tracial von Neumann algebras.
+The simultaneous repair of commuting bits takes place within the
+given algebra.  For the seed we may pass to a corner of a matrix
+amplification.
+
+These are stability arguments of the type developed by Gowers and
+Hatami \cite[Section 6]{GH} and extended to tracial algebras by
+De Chiffre, Ozawa and Thom \cite[Theorem 5.2]{DCO}. In particular,
+the regular action, averaging of a range projection and spectral
+cutoff below follow the construction of de la Salle
+\cite[Lemma 1.6]{DS2}. See also Corollaries 1.9 and 2.6 there for
+the central sign and Pauli relations. For orthogonalization in the
+original algebra and central comparison see
+\cite[Theorem 1.2 and Lemma 3.2]{DS1}. We include the estimates to
+track the loss for arbitrary approximate generators and for the
+additional answer variables.
+
+\subsection{Comparison and invariant projections}
+
+For projections $p,q\in M$, write $p\sim q$ if some partial isometry
+$v\in M$ has $v^*v=p$ and $vv^*=q$.  We will also use finite
+unnormalized faithful normal traces in this subsection.
+
+\begin{lemma}\label{eqs:comparison}
+Projections $p,q$ are equivalent if and only if
+$\tau(zp)=\tau(zq)$ for every central projection $z$.
+Every partial isometry extends to a unitary in the same algebra.
+In particular each $D\in M$ has a polar decomposition $D=U|D|$
+with $U$ unitary.
+
+Suppose a finite abelian group acts by a unitary representation in
+$M$ and $q$ commutes with the representation.  There exists a
+projection $q'\sim p$ commuting with the representation such that
+\begin{equation}\label{eqs:invariant}
+                \norm{q'-q}_2\le\norm{p-q}_2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Match subprojections of $p$ and $q$ by a partial isometry maximal
+under addition of partial isometries orthogonal at both ends.
+Every chain has an upper bound given by its strong limit.  Indeed the
+initial and final projections increase, and for $v\le w$ in the
+chain the squared norm of $(w-v)\xi$ is
+$\langle(w^*w-v^*v)\xi,\xi\rangle$, with the corresponding formula
+for adjoints.  Hence the chain and its adjoints converge strongly.
+The limit is a partial isometry in $M$ with initial and final
+projections the corresponding increasing limits.  It extends each
+member.  Zorn's lemma gives a maximal match.
+
+Let $e,f$ be its unused projections.  Then $fMe=0$, since polar
+decomposition of a nonzero element of $fMe$ would enlarge the match.
+Realize $M$ as a von Neumann algebra on $\mathcal H$.  The
+projection onto $\overline{Me\mathcal H}$ is central since the
+subspace reduces both $M$ and its commutant.  It is the smallest
+central projection dominating $e$, called its central support.
+It is orthogonal to $f$, so the two unused projections have
+orthogonal central supports.  Equivalent projections have equal
+traces on every central summand by cyclicity.  If $p,q$ have this
+trace equality, so do $e,f$, which therefore vanish by faithfulness.
+This proves the criterion.  It applies to the complements of the
+initial and final projections of any partial isometry, giving a
+unitary extension.
+
+For the invariant assertion, split $q$ by the character projections
+of the representation, which are the simultaneous spectral
+projections of its commuting finite-order unitaries.  Each
+subprojection of one piece commutes with the representation,
+since the action on that piece is scalar.  Match the remainder of
+$p$ successively into these pieces, using a maximal match at each
+step.  Let $R$ be the final remainder of $p$, $S$ the sum of the
+unused target pieces and $z$ the central support of $R$.  Since
+$R$ is under each earlier source remainder, $zS=0$.  The matched
+parts give $p-R\sim q-S$, so
+\[
+ \tau(R)=\tau(z(p-q)),\qquad
+ \tau(S)=\tau((1-z)(q-p)).
+\]
+For projections,
+\[
+ \tau(z(p-q)^2)-\tau(z(p-q))
+     =2\tau(zq(1-p)q)\ge0.
+\]
+Apply this also to $q,p$ on $1-z$ to obtain
+$\tau(R)+\tau(S)\le\norm{p-q}_2^2$.
+
+Match $R$ successively into the character pieces of $1-q$.
+For each central projection $w$,
+\[
+ \tau(wR)=\tau(wz(p-q))\le \tau(wz(1-q))\le\tau(w(1-q)).
+\]
+This inequality persists for the remaining projections after
+subtracting the matched parts.  Any final source remainder has
+central support orthogonal to the unused target, so the inequality
+on that support forces the remainder to vanish.  If $F$ is the sum
+of the images of these last matches, then $q'=q-S+F$ commutes with
+the representation and $q'\sim p$ by summing the partial isometries.
+Since $F\le1-q$, the squared distance to $q$ is
+$\tau(S)+\tau(F)=\tau(S)+\tau(R)$.  This proves \eqref{eqs:invariant}.
+\end{proof}
+
+\subsection{Repairing group relations}
+
+On $M_j(M)$ use $\widehat\tau=\Tr_j\otimes\tau$ with the ordinary
+matrix trace until we explicitly normalize a corner.  For rectangular
+matrices the traces of $D^*D$ and $DD^*$ agree.  In these conventions
+$\norm{ADB}_2\le\norm A\norm D_2\norm B$.
+
+\begin{lemma}\label{eqs:average}
+Let $\Gamma$ be a finite group and $U_g\in M$ unitaries with
+$\norm{U_gU_h-U_{gh}}_2\le\xi$ for all $g,h\in\Gamma$.
+Write $\lambda$ for the left regular representation in
+$M_{|\Gamma|}(M)$.  There are a column $V$ with $V^*V=1$ and
+a projection $Q$ commuting with $\lambda$ such that, for $P=VV^*$,
+\begin{equation}\label{eqs:average-bounds}
+ \norm{\lambda_gV-VU_g}_2\le\xi,\qquad
+ \norm{Q-P}_2\le4\xi,\qquad
+ \abs{\widehat\tau(Q)-1}\le16\xi^2 .
+\end{equation}
+If $c$ is a central involution and $U_{cg}=-U_g$ for all $g$,
+then $\lambda_c Q=-Q$.  If $\Gamma$ is abelian, there is an exact
+unitary representation in $M$ within $33\xi$ of $U_g$ in $2$-norm
+at every $g$.
+\end{lemma}
+
+\begin{proof}
+Set $V_h=|\Gamma|^{-1/2}U_h^*$.  Then $V^*V=1$ and
+$\widehat\tau(P)=1$.  Row $gh$ of $\lambda_gV-VU_g$ is
+$|\Gamma|^{-1/2}((U_gU_h)^*-U_{gh}^*)U_g$.  Sum the squares over
+$h$ for the first bound.  Comparing the range projections of
+$\lambda_gV$ and $VU_g$ gives
+$\norm{\lambda_gP\lambda_g^*-P}_2\le2\xi$.  The positive contraction
+$A=\E_g\lambda_gP\lambda_g^*$ is invariant and within $2\xi$ of $P$.
+Its cutoff $Q=\Id_{[1/2,1]}(A)$ minimizes $2$-norm distance from $A$
+among projections.  Indeed for a projection $B$ the squared distance
+is $\widehat\tau(A^2)+\widehat\tau((1-2A)B)$.  Splitting $1-2A$
+into positive and negative parts and using $0\le B\le1$ gives the
+minimum at $Q$.  Thus $\norm{Q-P}_2\le2\norm{A-P}_2\le4\xi$.
+The trace bound
+follows from $\widehat\tau(PQ)\le\min\{\widehat\tau(P),\widehat\tau(Q)\}$.
+Under the sign hypothesis $\lambda_cV=-V$, so every translate of
+$P$ and hence $Q$ is supported on the negative eigenspace.
+
+For abelian $\Gamma$ apply Lemma~\ref{eqs:comparison} to get an
+invariant $Q'\sim P$ within $4\xi$ of $Q$.  Take a column $J$ with
+$J^*J=1$, $JJ^*=Q'$ by composing the equivalence with $V$.
+Let $U$ be a unitary polar extension for $J^*Q'V$ in $M$ and set
+$W=JU$.  Since $\abs{1-s}\le\abs{1-s^2}$ for $s\ge0$,
+\[
+ \norm{W-Q'V}_2
+ =\norm{1-|J^*Q'V|}_2
+ \le\norm{1-V^*Q'V}_2\le\norm{P-Q'}_2.
+\]
+Also $\norm{Q'V-V}_2\le\norm{P-Q'}_2$, so $\norm{W-V}_2\le16\xi$.
+As $WW^*=Q'$ is invariant, $W^*\lambda_g W$ is a representation.
+Its distance to $U_g$ is at most
+$\norm{\lambda_gW-WU_g}_2\le2\norm{W-V}_2+\xi$.
+\end{proof}
+
+\begin{lemma}\label{eqs:abelian}
+For contractions $D_1,\ldots,D_l\in M$, suppose
+\[
+ D_i-D_i^*,\quad D_i^2-D_i\quad(1\le i\le l),\qquad
+ [D_i,D_j]\quad(1\le i<j\le l)
+\]
+have individual $2$-norms at most $\eta$.  There are commuting
+projections in $M$ within $C(l+1)^2\eta$ of the respective $D_i$
+in $2$-norm, with $C$ absolute.  On finitely many blocks with
+probability weights, if each residual bound holds in root mean
+square over the blocks, the changes can be made within each block
+at root mean square cost at most $C(l+1)^3\eta$ per variable.
+\end{lemma}
+
+\begin{proof}
+For $l>0$, the self-adjoint part $S_i=(D_i+D_i^*)/2$ is within $\eta/2$ of $D_i$
+and satisfies $\norm{S_i^2-S_i}_2\le5\eta/2$ by telescoping.
+The scalar bound $\abs{s-\Id_{[1/2,\infty)}(s)}\le2\abs{s^2-s}$
+gives a projection $F_i$ within $6\eta$ of $D_i$.
+Thus $\norm{[F_i,F_j]}_2\le25\eta$, and the commutators of the
+reflections $1-2F_i$ have $2$-norm at most $100\eta$.
+Represent elements of $\F_2^l$ by the corresponding ordered products
+of these reflections.  Merging two words takes at most $l^2$
+adjacent interchanges and exact cancellations.  Each interchange
+costs at most $100\eta$ as its surrounding factors are unitary.
+Apply Lemma~\ref{eqs:average} with $\xi=100l^2\eta$ and take the
+negative spectral projections of the resulting commuting involutions.
+The cost is at most $6\eta+33\xi/2$.  The empty family needs no repair.
+
+On each block take the maximum of the residual norms.  Its square
+is bounded by the sum of their squares, so its root mean square
+is at most $\sqrt{2l+l(l-1)/2}\,\eta\le(l+1)\eta$.  The pointwise
+result gives the block assertion.
+\end{proof}
+
+\subsection{A uniform seed in a matrix register}
+
+For $r$ pairs $X_i,Z_i$ the Pauli equations require self-adjointness,
+square one and
+\begin{equation}\label{eqs:pauli}
+ [X_i,X_j]=[Z_i,Z_j]=0,\qquad
+ X_iZ_j=(-1)^{\Id_{i=j}}Z_j X_i .
+\end{equation}
+
+\begin{lemma}\label{eqs:register}
+Suppose a list of instances of fixed formats includes the Pauli
+equations, has some other variables prescribed as scalar bits,
+and admits a contractive assignment in $M$ with all residual
+$2$-norms at most $\delta$.  If $64(r+1)^2\delta<1/8$, there is
+a contractive assignment with the same prescribed bits in
+$M_{2^r}(D)$ for a finite tracial von Neumann algebra $D$, with
+the normalized product trace.  For a constant depending only on
+the formats, each residual has $2$-norm at most $C(r+1)^2\delta$.
+The $X_i$ act by $z\mapsto z+e_i$ on the register $\F_2^r$,
+and the $Z_i$ by the signs $(-1)^{z_i}$.  If $M$ is a matrix
+algebra, $D$ is a matrix algebra as well.
+\end{lemma}
+
+\begin{proof}
+Replace each Pauli generator by its self-adjoint part and then
+by its sign, taking sign $+1$ at zero.  The first step costs
+$\delta/2$ or less and leaves square defect at most $2\delta$.
+Since $\abs{|s|-1}\le\abs{s^2-1}$, the total change is at most
+$3\delta$ per generator.  Each signed interchange in
+\eqref{eqs:pauli} now costs at most $13\delta$ by changing the
+four factors in the two products.
+
+Use the group $\Gamma$ on $\F_2^r\times\F_2^r\times\F_2$ with multiplication
+\[
+ (u,v,e)(u',v',e')=(u+u',v+v',e+e'+v\cdot u').
+\]
+Bilinearity gives associativity, the identity is the zero tuple
+and the inverse is $(u,v,e+v\cdot u)$.  With the rounded generators
+use the words $U_{(u,v,e)}=(-1)^e X^u Z^v$, in increasing order
+within each family.  Merging two such words takes at most $4r^2$
+interchanges, with total sign $(-1)^{v\cdot u'}$, followed by
+exact cancellations.  Thus Lemma~\ref{eqs:average} applies with
+$\xi=64(r+1)^2\delta$.  Since $(0,0,1)$ negates each word, the
+corner with unit $Q$ carries exact Pauli generators $\lambda_g Q$.
+By \eqref{eqs:average-bounds}, $3/4\le\widehat\tau(Q)\le5/4$.
+
+Embed the original algebra in the $P$ corner by $B\mapsto VBV^*$.
+This preserves its trace and $2$-norm.  A new ordinary variable
+$QVBV^*Q$ differs from the embedded one by at most
+$2\norm{Q-P}_2$.  Use each prescribed scalar times $Q$, changing
+the unit from $P$ to $Q$.  For a Pauli generator $g$,
+\[
+ \norm{\lambda_g Q-VU_gV^*}_2
+ \le \norm{Q-P}_2+\norm{\lambda_gV-VU_g}_2.
+\]
+Including the initial rounding, every change has $2$-norm at most
+$8\xi+3\delta$, also for adjoints.  A monomial of positive length
+$j$ changes by at most $j$ times this quantity by telescoping
+through contractions.  For a constant use $\norm{Q-P}_2$.
+Summing with absolute coefficients and dividing by
+$\sqrt{\widehat\tau(Q)}$ gives the residual bound in the normalized
+corner.
+
+Write $X_i,Z_i$ now for the exact generators.  In that corner let
+$p_z$ be the joint projection for the signs $((-1)^{z_i})_i$
+of the $Z_i$.  These projections sum to $Q$, and $X_i$ exchanges
+$p_z$ with $p_{z+e_i}$.  Thus $v_z=X^z p_0$ has initial
+projection $p_0$ and final projection $p_z$.  The $p_z$ have equal
+positive trace.  The $v_zv_w^*$ are matrix units, and
+\[
+          (D_{zw})_{z,w}\longmapsto\sum_{z,w}v_z D_{zw}v_w^*
+\]
+identifies matrices over $D=p_0 M_{|\Gamma|}(M)p_0$ with the
+$Q$ corner.  The inverse
+takes $B$ to $(v_z^*Bv_w)_{z,w}$.  By cyclicity the transported
+trace is the normalized matrix trace times the normalized trace
+on $D$.  Since $X_i v_z=v_{z+e_i}$ and $Z_i v_z=(-1)^{z_i}v_z$,
+the actions are as asserted.  A nonzero corner of a full matrix
+algebra is again a full matrix algebra.
+\end{proof}
+
+\subsection{Permutations and equations}
+
+We construct the list in Theorem~\ref{eqs:system}.  Use the two
+question maps in Theorem~\ref{src:rows}, tagging their outputs by
+the player $i\in\{0,1\}$.  Use common polynomial bounds $r,a\ge1$
+at input length $n$ for the seed and answer widths.  Unused seed
+coordinates may be added to the first register with zero output.
+For an alphabet of all strings up to a given length, append a one
+and pad with zeros, allowing one extra bit and decoding unused
+labels as the empty string.  This preserves the guarantees by
+merging outcomes in one direction and adding zero projections in
+the other.  The sampler, decision rule and access to the realized
+registers can be implemented by polynomial-time uniform Boolean
+circuits with $x$ left as input.  Indeed one can write a circuit
+for each successive configuration of the polynomial-time
+algorithms, retaining the output once halted.
+
+Fix $x$ temporarily and call the two maps $s_i$.  At each of the
+seven levels on one side write $I_j=S_j$ and let $L_j$ be the
+restriction of $A_j$ to the coordinates in $I_j$, in the notation of
+Theorem~\ref{src:rows}.  Both are determined by the earlier outputs.  An attained question $u$ determines its entire branch.
+Its restriction to the fixed first set gives the first output,
+which determines the next set and map, and so on.  Conversely
+the conditions
+\[
+                L_j z_{I_j}=u_{I_j}\qquad\text{at every level}
+\]
+force that same branch and output by induction.  Since the sets
+partition the coordinates, the fibre is a coset of the direct sum
+of the kernels on those sets.
+
+Choose a basis of each $\ker L_j$ by binary elimination in coordinate
+order, using the first available pivot and solving with one free
+coordinate set to one at a time.  Extend by zero off $I_j$ and pad
+the list with zero vectors to length $r$.  For $\gamma=(i,j,l)$
+let $w_\gamma(z)$ be its $l$th vector, and write
+$c_{\gamma,h}(z)=(w_\gamma(z))_h$.  These controls have uniform
+polynomial-size circuits in $x,z$.  As in \cite[(3.4)]{Fin}, the maps
+\begin{equation}\label{eqs:fibre}
+                    F_\gamma(z)=z+w_\gamma(z)
+\end{equation}
+for a fixed side are commuting involutions, acting on each fibre
+by translations through a spanning list of constant vectors.
+Applying each independently with probability $1/2$ makes the
+result uniform on that fibre, since the linear map from the
+selection bits to the translation space is onto.
+
+Each map \eqref{eqs:fibre} is the product in successive coordinate
+order of the elementary maps
+$z\mapsto z+c_{\gamma,h}(z)e_h$.  Indeed an active flip is in
+$I_j$ and leaves the earlier outputs unchanged.  It therefore
+preserves $I_j,L_j$ and the whole chosen vector, even if it changes
+the current question.  An inactive flip fixes the seed.  This
+also proves that every elementary map is an involution.
+
+Use the following variables and equations, in the formats of
+\cite[(3.2), (3.5) and (3.6)]{Fin}.
+\begin{enumerate}
+\item Begin with the prescribed input variables.  Use the Pauli
+pairs and their equations, seed wires $B_h=(1-Z_h)/2$, and one
+answer variable $P_{i,l}$ per player and answer bit.
+\item Use a circuit with the prescribed variables, seed wires
+and both answer lists as inputs.  Compute the two questions and
+the decision on these answers, and on a separate part using only
+the prescribed variables and seed wires compute all controls.
+Write $C_{\gamma,h}$ for their output wires.  For a gate with
+output $D$ impose one of
+\[
+        D=0,\quad D=1,\quad D=E,\quad D=1-E,\quad D=EF.
+\]
+Require the decision output to equal one.  All wires, including
+every input and answer bit, have the equations $D=D^*$ and $D^2=D$,
+commute pairwise and commute with every $Z_h$.
+\item For each $\gamma=(i,j,l)$ use contraction variables
+$H_{\gamma,h}$, $0\le h\le r$, with tests
+\begin{equation}\label{eqs:prefix-products}
+\begin{split}
+ H_{\gamma,0}&=1,\\
+ H_{\gamma,h}&=(1-C_{\gamma,h}+X_h C_{\gamma,h})H_{\gamma,h-1}
+                                         \quad(1\le h\le r),\\
+ [H_{\gamma,r},P_{i,b}]&=0\qquad(1\le b\le a).
+\end{split}
+\end{equation}
+The $H_{\gamma,h}$ are separate from the circuit wires.
+\end{enumerate}
+Print each difference and its adjoint as a format index and the
+ordered operand indices.  Only the middle equation of
+\eqref{eqs:prefix-products} and its adjoint need four operands
+or degree three.  All coefficients are half-integers.  The number
+of translations is bounded by twice the number of levels times $r$.
+The circuit and even the full list of wire pairs take polynomial
+time to print, independently of the bits to be prescribed.
+
+If $x\in W$, take the positive witness in Theorem~\ref{src:rows}
+in an algebra $D$ and use $M_{2^r}(D)$ with the exact register of
+Lemma~\ref{eqs:register}.  In block $z$, take as answer bits the
+sums of the outcome projections having a one at the indicated
+position in the measurement for $s_i(z)$.  Within each block the
+two measurements commute by the supported-pair hypothesis.
+Every rejecting joint projection has trace zero since the witness
+is perfect and the seed has positive probability.  Faithfulness
+makes all these projections zero.  Evaluating the circuit on the
+joint projections therefore gives acceptance one.  The controls
+are scalar on each block.  Their factors in
+\eqref{eqs:prefix-products} are the elementary permutation
+unitaries, so the prefix products are contractions.  The final
+permutation preserves the answers on its side because those
+fields are constant on the question fibres.  This proves all
+equations in the required algebra.  In the matrix case direct sums
+give exact models in every positive multiple of this dimension.
+
+\subsection{From approximate equations to a strategy}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{eqs:system}]
+Fix a polynomial $N=N(n+1)\ge2$ bounding the numbers of variables,
+equations and translations, and $r+1,a+1$.  Let $\delta$ be
+the maximum residual norm in an assignment with the prescribed
+bits.  We assume $\delta<1/(512N^2)$, since the opposite inequality
+itself gives an inverse polynomial lower bound.  All implicit
+constants below are independent of the algebra, the input and
+the sizes of the seed and answer spaces.
+
+\smallskip\noindent
+\emph{Joint evaluation of the circuit.}
+By Lemma~\ref{eqs:register} we may use the exact register in
+$M_{2^r}(D)$ with residuals $O(N^2\delta)$.  Replace each wire,
+including each answer bit, by its diagonal part on this register.
+The diagonal map is the product of the commuting contractions
+$B\mapsto(B+Z_h B Z_h)/2$ in both operator and $2$-norm.
+Telescoping the maps against the identity bounds the change by
+$\tfrac12\sum_h\norm{[Z_h,B]}_2=O(N^3\delta)$.  The prescribed
+scalars are fixed.  Keep the Pauli generators and the
+$H_{\gamma,h}$ unchanged.  All variables remain contractions,
+so by telescoping each fixed format all residuals are
+$O(N^3\delta)$.  For a diagonal field,
+\begin{equation}\label{eqs:diagonal}
+              \norm B_2^2=\E_z\norm{B(z)}_{2,D}^2
+\end{equation}
+by the normalized product trace.
+
+Apply Lemma~\ref{eqs:abelian} on the seed blocks to all the wire
+variables except the prescribed scalar bits, which already
+commute with everything.  Each field changes by $O(N^6\delta)$
+in \eqref{eqs:diagonal}.  Keep the same notation for the repaired
+fields.  Now every wire is a projection, all wires commute, and
+every residual has norm $O(N^6\delta)$.
+
+For each seed use the joint spectral projections of the wire
+family in $D$, with probabilities given by their traces.  They are
+products of one of the two outcomes of each wire, and sum to one.
+On each nonzero joint projection, the gate errors, seed input
+errors and acceptance output error are $0$ or $\pm1$, since
+$(1-Z_h)/2$ is scalar on the block.  A union bound on the
+squares of these errors gives
+\begin{equation}\label{eqs:gates}
+       \Pr[\text{some gate, seed or output test fails}]
+                        \le C N^{13}\delta^2
+\end{equation}
+under the uniform seed followed by this trace law.
+When all tests pass, evaluation in circuit order forces the
+correct outputs.  In particular if $C^0_{\gamma,h}$ is the
+true diagonal scalar control, then
+\[
+             \norm{C_{\gamma,h}-C^0_{\gamma,h}}_2=O(N^7\delta).
+\]
+The joint spectral projections of the two repaired answer lists
+give PVMs $A'(z),B'(z)$, one for each player, temporarily allowed
+to depend on the entire seed.  Their tracial joint law is the
+answer marginal of the preceding probability law, so their mean
+rejection probability is at most $CN^{13}\delta^2$ by
+\eqref{eqs:gates}.  This argument sums the gate errors once even
+for circuits of large depth.
+
+\smallskip\noindent
+\emph{Passing to question fibres.}
+Fix $\gamma$ and set
+$U_h=1-C^0_{\gamma,h}+X_h C^0_{\gamma,h}$, $W_0=1$,
+$W_h=U_hW_{h-1}$.  The $U_h$ are the true elementary permutation
+unitaries.  Let $R_h$ be the residual on the middle line of
+\eqref{eqs:prefix-products}.  Then
+\[
+ H_{\gamma,h}-W_h
+  =R_h+(X_h-1)(C_{\gamma,h}-C^0_{\gamma,h})H_{\gamma,h-1}
+       +U_h(H_{\gamma,h-1}-W_{h-1}).
+\]
+The previous error is multiplied by an exact unitary, and the
+control error by factors of norms at most two and one.
+Summing these bounds for $h=1,\ldots,r$ and including
+$\norm{H_{\gamma,0}-1}_2=O(N^6\delta)$ yields
+$\norm{H_{\gamma,r}-W_r}_2=O(N^8\delta)$.
+Write $U_\gamma=W_r$.  The final commutators in
+\eqref{eqs:prefix-products} imply
+$\norm{[U_\gamma,P_{i,b}]}_2=O(N^8\delta)$ for every answer bit
+on the indicated side.
+
+For each side $i$, apply the maps
+$B\mapsto(B+U_\gamma B U_\gamma^*)/2$ for all its $\gamma$
+to each $P_{i,b}$.  By \eqref{eqs:fibre}, this takes the uniform
+average on each fibre, giving a contraction field
+$\overline P_{i,b}(s_i(z))$.  Its distance from $P_{i,b}$ is at
+most half the sum of the commutator bounds by telescoping these
+contractions, hence $O(N^9\delta)$.  Self-adjointness, projection
+and within-side commutation errors are therefore $O(N^9\delta)$.
+
+Apply Lemma~\ref{eqs:abelian} separately on each side with one
+block per attained question $u$, weighted by $\Pr_z[s_i(z)=u]$.
+The input root mean squares are exactly the norms over seeds.
+The resulting commuting projections at each $u$ have joint
+spectral projections forming a PVM $E_{i,u}$ on the answer strings.
+Use any deterministic PVM on unattained questions.
+Writing $E_{i,u}^{(b)}$ for the projection of bit $b$ being one,
+we obtain
+\begin{equation}\label{eqs:bits}
+ \left(\E_z\norm{E_{i,s_i(z)}^{(b)}-P_{i,b}(z)}_{2,D}^2\right)^{1/2}
+                     =O(N^{12}\delta).
+\end{equation}
+This uses the question probabilities as weights throughout,
+without division by the probability of any one question.
+
+\smallskip\noindent
+\emph{Comparing answer laws.}
+We give the tracial calculation corresponding to
+\cite[(3.12)--(3.13)]{Fin}.  Use the normalized trace $\tau_D$
+on $D$ and omit $D$ from its norm subscript.  For two PVMs
+$E,F$ on $a$-bit strings, $\pi(\alpha,\nu)=\tau_D(E_\alpha F_\nu)$
+is a probability distribution, since
+$\tau_D(E_\alpha F_\nu)=\norm{E_\alpha F_\nu}_2^2$ and both
+families sum to one.  Expanding the squares and using the union
+bound on differing bits gives
+\[
+ \sum_\alpha\norm{E_\alpha-F_\alpha}_2^2
+   =2\Pr_\pi[\alpha\ne\nu]
+   \le2\sum_{b=1}^a\Pr_\pi[\alpha_b\ne\nu_b]
+   =2\sum_{b=1}^a\norm{E^{(b)}-F^{(b)}}_2^2 .
+\]
+The two families need not commute with one another.
+
+At seed $z$ use $A=E_{0,s_0(z)}$, $B=E_{1,s_1(z)}$ and
+the previous $A'=A'(z)$, $B'=B'(z)$.  For the set
+$\mathcal L_z$ of losing answer pairs let
+\[
+        f_z(A,B)=\left(\sum_{(\alpha,\nu)\in\mathcal L_z}
+                          \norm{A_\alpha B_\nu}_2^2\right)^{1/2}.
+\]
+The triangle inequality on arrays indexed by the losing pairs gives
+\[
+ f_z(A,B)\le f_z(A',B')
+   +\left(\sum_\alpha\norm{A_\alpha-A'_\alpha}_2^2\right)^{1/2}
+   +\left(\sum_\nu\norm{B_\nu-B'_\nu}_2^2\right)^{1/2}.
+\]
+Indeed, split the product difference as
+$(A_\alpha-A'_\alpha)B_\nu+A'_\alpha(B_\nu-B'_\nu)$ and enlarge
+each squared sum to all pairs.  For any $Y\in D$,
+$\sum_\nu\norm{YB_\nu}_2^2=\sum_\alpha\norm{A'_\alpha Y}_2^2
+=\norm Y_2^2$ by cyclicity and the two resolutions of one.
+Taking root mean squares over $z$, using \eqref{eqs:gates} for
+the first term and \eqref{eqs:bits} with the bit comparison for
+the others, yields
+\[
+         \left(\E_z f_z(A,B)^2\right)^{1/2}
+           \le C\big(N^7+\sqrt a\,N^{12}\big)\delta
+           \le C' N^{13}\delta .
+\]
+
+The mean of $f_z(A,B)^2$ is the rejection probability for a genuine
+strategy.  In the matrix case use a maximally entangled state with
+the second list transposed.  In the general case use left
+multiplication by the first list and right multiplication by the
+second on $L^2(D,\tau_D)$ with vector $1$.  In both cases the
+probabilities are $\tau_D(A_\alpha B_\nu)$.  When $x\notin W$,
+Theorem~\ref{src:rows} bounds rejection below by $1/2$ in the
+required model.  Consequently one may take
+$q(n+1)=C''N(n+1)^{13}$ with $C''$ large enough also to cover the
+initial case $\delta\ge1/(512N^2)$.
+\end{proof}
+
+\begin{remark}\label{eqs:prefix}
+As in \cite[Remark~3.5]{Fin}, for a prescribed prefix of length $h$
+followed by $k+1$ digits of $B$ bits each, run the same algorithm
+at $n=h+B(k+1)$.  The first $h$ slots may be pinned by equations
+$D=0$ or $D=1$.  If any prescribed inputs have only been fixed
+within $2$-norm error $\eta$ each, replacing them by their exact
+scalars changes each residual by at most $C\eta$.  Indeed the sum
+of absolute coefficients times monomial lengths is bounded over
+the fixed formats.  The polynomial degrees in $n+1$ are fixed
+for $W$ before $B$ and the prefix are chosen.
+\end{remark}
+

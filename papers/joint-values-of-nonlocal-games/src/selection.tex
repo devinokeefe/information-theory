@@ -1,0 +1,231 @@
+\section{Simultaneous choice of four values}\label{s:selection}
+
+For a free game a player may try to participate only on favorable
+questions. To combine games with precisely specified values we need
+to bound this effect quantitatively, even when the decisions to
+participate are entangled.
+
+\begin{lemma}[Local abstention]\label{sel:abort}
+Consider a free game $S$ and one of models $i=1,2,3$. Give each player
+an additional answer $\bot$ that always loses. In any strategy of that
+model let $p_A,p_B$ be the marginal probabilities of giving ordinary
+answers and $w$ the unconditional probability of winning. Then
+\[
+                    w^2\le \omega_i(S)p_Ap_B .
+\]
+\end{lemma}
+\begin{proof}
+Write $v=\omega_i(S)$. A deterministic classical strategy satisfies
+$w\le v$ by completion and $w\le p_Ap_B$ by independence. Multiply and
+then use Cauchy--Schwarz on averaging over shared randomness.
+
+For a quantum strategy regard all effects as acting on the joint
+space. Let $A,B$ be the two question-averaged sums of the ordinary
+answer effects. Write $W$ for the question-averaged sum of the
+products of the effects for winning answers. Independence and
+cross-party commutation imply $0\le W\le AB$. Replacing $\bot$ in
+each local measurement by an ordinary answer increases $W$ in
+positive order. Each unit vector on this same representation gives
+an allowed strategy, whence $W\le v\Id$. Thus
+\[
+          W^2\le vW\le vAB,\qquad
+          W\le \sqrt v\, A^{1/2}B^{1/2}.
+\]
+Here one can see monotonicity of the square root by integrating
+$\Id-t(X+t\Id)^{-1}$ against $dt/(\pi\sqrt t)$ on $t>0$. Only $A$
+and $B$ need commute with each other. Applying the vector state and
+Cauchy--Schwarz to $A^{1/2}\psi,B^{1/2}\psi$ gives the result.
+\end{proof}
+
+\subsection{Separating adjacent models}
+For every $\epsilon>0$ and each $i\in\{1,2,3\}$ we construct a symmetric
+free uniform game $S$ with
+\begin{equation}\label{sel:separate}
+            \omega_i(S)\le\epsilon,\qquad \omega_{i+1}(S)=1 .
+\end{equation}
+The diagonal predicate is equality. The perfect strategy is
+synchronous and can be taken tracial and projective when $i+1$ is
+quantum.
+
+\subsubsection*{Classical and finite tensor}
+Use a variant of the synchronous magic square
+\cite[Section 3.1]{MS}. Our parity checks are needed only for a row
+against a column, and we use a different equivalent sign convention.
+Ask the six row and column questions independently and uniformly.
+Answers are triples of signs. On equal questions require equality of
+the triples. On distinct parallel questions accept automatically.
+On a row and a column require agreement at the intersection, product
+$+1$ along the row, and product $+1$ along the column except for the
+last column where the product must be $-1$.
+A perfect deterministic strategy would give one array of signs whose
+entries have both total product $+1$ and total product $-1$.
+
+For a finite tracial strategy take
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\quad Y=\ii XZ,\qquad
+ \begin{pmatrix}
+ X\otimes\Id &\Id\otimes X & X\otimes X\\
+ \Id\otimes Z &Z\otimes\Id & Z\otimes Z\\
+ X\otimes Z &Z\otimes X & Y\otimes Y
+ \end{pmatrix}.
+\]
+In each context the first two entries commute, and their product is
+the last entry except for a minus sign in the last column. These
+identities follow by $XZ=-ZX$. Use the joint spectral projections
+in each context. Opposite signs at a common location put the two
+projections in orthogonal eigenspaces of the same involution.
+Thus all tests pass.
+
+Here is a direct classical repetition argument. In $k$ independent
+copies require all coordinates to win. Let $E$ be the set of winning
+question tuples for a fixed deterministic strategy, with density
+$\delta$. Draw six independent tuples $U_i$ on the left and six $V_j$
+on the right, all uniform. By two applications of Jensen's inequality
+the probability all $36$ pairs belong to $E$ is
+\[
+ \E_{U_1,\ldots,U_6}\left(\E_V\prod_{i=1}^6\Id_E(U_i,V)\right)^6
+ \ge\left(\E_V(\E_U\Id_E(U,V))^6\right)^6\ge\delta^{36}.
+\]
+If in any coordinate the two samples both covered all six questions,
+their answers at that coordinate would give a perfect deterministic
+strategy. Coverage in one coordinate has probability
+$\theta=(6!/6^6)^2$, independently over coordinates. Hence
+$\delta^{36}\le(1-\theta)^k$. This also bounds the maximum over
+randomized strategies. Tensoring the perfect measurements keeps the
+finite value equal to one.
+
+\subsubsection*{Finite tensor and commuting}
+Apply Theorem~\ref{src:rows} to the complement of a complete halting
+set. If on every positive input the finite value exceeded $1/2$, the
+strict lower cut of Section~\ref{ma:necessary} would enumerate this
+language, since negative inputs have commuting value at most $1/2$.
+The finite game table can be computed by exhaustion of the seed.
+Consequently a fixed positive instance has finite value at most
+$1/2$ and perfect tracial commuting play.
+
+Use disjoint tags for its two question sets. On their union of size
+$u$ ask uniform independent questions. At an originally supported
+ordered pair require success on every seed giving that pair. Impose
+the reversed test at the reverse pair, equality on the diagonal,
+and automatic acceptance elsewhere. Take a common answer alphabet
+and reject invalid original answers on the supported tests. A perfect
+tracial witness uses the corresponding list on each tag, padding with
+zero projections. It wins the reversed tests by cyclicity of the trace.
+For any finite strategy restrict the two lists to the original sides
+and replace any invalid answer there by an allowed one. The failure
+probability on the original game is at least $1/2$. It is bounded by
+the sum of the failure probabilities of the new game over all originally
+supported ordered pairs, since each such test is a conjunction and
+each original pair has weight at most one. The new finite value is
+therefore at most $1-1/(2u^2)$. Apply the finite free repetition result
+of Lemma~\ref{src:repeat} to this fixed game. The tensor product of
+the tracial witnesses, with the product trace, wins every copy.
+
+\subsubsection*{Commuting and nonsignalling}
+We give a direct commuting version of a parity expansion as in
+\cite[Section 3]{CSSU}. The single-coordinate example is the AND
+test of \cite[Eq.~(23)]{LPSW}, after adding the product of each
+player's two input bits to that player's answer. See also the
+character bound for linear games \cite[Theorem~2]{RAM}.
+For one coordinate let $x,y$ be independent
+uniform members of $\F_2^2$. Write $[x,y]=x_1y_2+x_2y_1$. Use $k$
+independent coordinates. The answers are bit strings satisfying
+\[
+                    a_i+b_i=[x_i,y_i]\quad(1\le i\le k)
+\]
+for a win. These equations have the required symmetry and diagonal
+rule. Taking $a$ uniform and setting $b$ by the equations gives a
+perfect nonsignalling table, as each marginal is uniform.
+
+Given commuting POVMs, form $A_x^I$ and $B_y^I$ from the effects by
+weighting them by the signs of the answer parities on $I\subseteq[k]$.
+These are self-adjoint contractions. The score expands as
+\[
+  2^{-k}\sum_{I\subseteq[k]}\E_{x,y}
+  (-1)^{\sum_{i\in I}[x_i,y_i]}
+      \langle A_x^I\psi,B_y^I\psi\rangle .
+\]
+For a coordinate in $I$ the four sign rows are orthogonal by
+nondegeneracy of the pairing. The corresponding averaging operator
+on uniform $L^2$ has norm $1/2$. The constant kernel on any other
+coordinate has norm one. Tensor these operators and amplify by the
+identity on the strategy space. Cauchy--Schwarz bounds each expectation
+by $2^{-|I|}$, giving the upper bound $(3/4)^k$. This is sharp even
+classically. The local choices $a_i=x_{i1}x_{i2}$,
+$b_i=y_{i1}y_{i2}$ win exactly when
+$(x_{i1}+y_{i1})(x_{i2}+y_{i2})=0$ for every $i$.
+
+\subsection{The choice of a game}
+We now prove Theorem~\ref{t:four}. The rule of announcing a common
+tag on independent question lists is the disjunction game of
+Man\v{c}inska and Schmidt \cite[Section 4]{MS}. See also the
+perfect-play constructions of Douglas and Mghirbi
+\cite[Sections 14.4--14.5]{Trace}. A player can sometimes gain by
+choosing a tag adaptively. Schmidt, Storgaard, Walter and Zhao
+\cite[Theorem~5.2]{FX} give a disjunction of two games with finite
+tensor values $1/2$ whose finite tensor value is $9/16$.
+To prescribe scores strictly between
+zero and one, we give each available tag an automatic region of a
+carefully ordered size and use~\eqref{sel:separate} on the higher tags.
+
+Group equal adjacent entries of the target quadruple into blocks,
+with distinct values $0<z_1<\dots<z_l\le1$. Let $i_j$ be the last
+model index in block $j$. For each block choose a game $G_j$ with
+value $z_j$ in every model of that block. For rational entries use
+the singleton-answer construction of Section~\ref{s:masking}.
+An irrational block is necessarily $\{2\}$, $\{3\}$ or $\{2,3\}$.
+For the last case the two one-sided cuts make the target computable
+by parallel approximation. Lemma~\ref{ma:block} therefore applies in
+all three cases. By choosing the games sufficiently far along the
+constructions of the preceding section, we have automatic densities $a_j$ and
+possible density bounds $b_j$ in each row and column with
+\[
+                 0<a_1\le b_1<a_2\le b_2<\dots<a_l\le b_l\le1 .
+\]
+For $j<l$ take the separator $S_j$ in~\eqref{sel:separate} at
+$i=i_j$ with $\epsilon=a_1^2$.
+
+Give each player independent questions for all the $G_j$ and $S_j$,
+with the prescribed independent uniform laws. A local answer consists
+of a tag $j$, an answer for $G_j$, and, for $j>1$, an answer for
+$S_{j-1}$. Require identical tags and a win in both indicated games,
+omitting the separator at $j=1$. The common question set is a product
+and the common answer alphabet a disjoint union of products. The
+diagonal test is exactly equality. In model $i$ of block $j$ always
+use tag $j$ and play $G_j$ with a perfect strategy for the preceding
+separator if needed. Tensor products and ignoring unused inputs
+preserve the required witness properties. Thus $z_j$ is attained or
+approached in that model.
+
+For the upper bound let $p_k,t_k$ be the two marginal probabilities
+of tag $k$, and $w_k$ its unconditional contribution to the win.
+Averaging over unused independent question coordinates locally and
+grouping or completing answers preserves each of the four models.
+For nonsignalling, for example, sum over the other answer first.
+The resulting marginal for one player depends only on that player's
+question, so this is still true after the averages.
+
+Replace tags other than $j$ by a fixed valid $G_j$ answer on each
+side, and test $G_j$ alone. This preserves every win through $j$.
+On its specified automatic set we gain at least all the outcomes
+where either side chose a different tag. The probability of Alice
+choosing such a tag and the pair being automatic is $a_j(1-p_j)$.
+Indeed, conditional on her entire question, her marginal is
+independent of Bob's question and the automatic row has mass $a_j$.
+The column calculation gives $a_j(1-t_j)$. Consequently
+\[
+             w_j\le z_j-a_j\max(1-p_j,1-t_j).
+\]
+For $k<j$ the corresponding row and column bounds on possible pairs
+give $w_k\le b_k\min(p_k,t_k)\le a_j(p_k+t_k)/2$. For $k>j$ keep
+the $S_{k-1}$ answer on tag $k$ and otherwise abstain. Since
+$i\le i_{k-1}\le3$, Lemma~\ref{sel:abort} shows
+\[
+ w_k\le\sqrt{\omega_i(S_{k-1})p_k t_k}
+      \le a_1\sqrt{p_k t_k}\le a_j(p_k+t_k)/2 .
+\]
+Summing over $k\ne j$ costs at most
+$a_j(2-p_j-t_j)/2$, covered by the loss in the bound on $w_j$.
+This proves the exact upper bound in every block, including the
+endpoint models, and completes the proof.

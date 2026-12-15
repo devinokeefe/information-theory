@@ -1,0 +1,392 @@
+\section{Two joint ranges for rational squares}\label{sq:section}
+
+We prove Theorem~\ref{t:squares}. Both realizations use the tracial
+witnesses of Theorem~\ref{t:four}. For the tensor norms we represent
+the game by a positive operator. For the trace extrema we first
+associate a square to each winning tuple, then combine all these
+squares into one by adjoining unitary variables.
+
+Write $F_p$ for the free group of rank $p$,
+$A_p=C^*(F_p)$ for its full group algebra and $A=A_2$,
+with $A_0=\C$. A tuple of $p$ unitaries in a unital $C^*$-algebra
+gives a unital $*$-homomorphism out of $A_p$ by universality.
+The maximal tensor product $A\otimes_{\max} A$ is
+$C^*(F_2\times F_2)$, since a unitary representation of a direct
+product is precisely a pair of unitary representations with commuting
+ranges. The minimal norm is the supremum over pairs acting on
+separate Hilbert space tensor factors. We use $\tr_d=\Tr/d$ on
+$M_d(\C)$.
+
+\subsection{Necessary conditions on a pair}
+The first coordinate is at most the second by inclusion of the
+representations or traces tested. We establish the cut conditions
+and the restriction at zero.
+
+For the second coordinate let $\Gamma=F_2\times F_2$ for the maximal
+norm and $\Gamma=F_2$ for the maximum trace. In each case put
+$h=g^*g=\sum_s c_s s\in\mathbb Q[\Gamma]$. The maximal norm of
+$h$ is the supremum of vector expectations over unitary
+representations, by positivity. In the trace case we take tracial
+states on the full algebra. For a rational threshold $q$, take balls
+$B_n$ of word length $n$ or less in the standard generators and
+their inverses, starting with $n$ large enough to contain the support
+of $h$. Test complex numbers $z_s$ for $s\in B_{2n}$ subject to
+\[
+ z_e=1,\qquad |z_s|\le 1,\qquad
+ (z_{s^{-1}t})_{s,t\in B_n}\succeq 0,\qquad
+ \sum_s c_s z_s\ge q.
+\]
+In the trace case also require $z_{st}=z_{ts}$ for $s,t\in B_n$.
+The matrix constraint includes Hermitian symmetry, so the displayed
+sum is real. Products and equality in $\Gamma$ are computable by free
+reduction in each factor. Using real and imaginary parts and testing
+principal minors, we can decide feasibility by real quantifier
+elimination.
+
+For a state $\varphi$ the numbers $z_s=\varphi(s)$ satisfy the matrix
+condition by positivity on squares, and they are bounded by one
+since the $s$ are unitaries. If the supremum is at least $q$, apply
+these facts to a maximizing sequence of vector states or traces as
+appropriate. Compactness of the bounded moment conditions at each
+cutoff gives feasibility, even at equality. Conversely, from
+feasibility at every cutoff take a diagonal subsequential limit on
+all of $\Gamma$.
+The kernel $(z_{s^{-1}t})_{s,t\in\Gamma}$ is positive semidefinite.
+On the Hilbert space formed from formal vectors with this Gram
+matrix by quotient and completion, left translations are unitaries
+by invariance of the kernel. The vector indexed by $e$ gives the
+moments $z_s$ and has expectation at least $q$ on $h$. With the extra
+equalities this vector state is tracial on the group ring by linearity,
+hence on its full completion by continuity. This also proves attainment
+of the tracial supremum by applying the same limit argument to a
+maximizing sequence. Thus finite infeasibility enumerates the strict
+rational upper cut in each case.
+
+For the minimal norm we give the finite word span argument
+\cite[proof of Theorem~12.2]{Fin}. In any unitary representation
+of a free group, let $K_j$ be the span of the images of a finite
+list of vectors by words of length at most $j$. For $d\ge1$ and
+each generator $U$, its restriction maps
+\[
+ K_{d-1}+U^*K_{d-1}\quad\text{unitarily onto}\quad
+ UK_{d-1}+K_{d-1}.
+\]
+Both subspaces lie in $K_d$. Matching their orthogonal complements
+in $K_d$ extends the restriction to a unitary on $K_d$. The extension
+and its adjoint agree with $U$ and $U^*$ respectively on $K_{d-1}$.
+Freeness allows independent extensions for all generators. Induction
+on length preserves the action of every word through length $d$ on
+the initial list.
+
+In a product representation approximate any unit vector by a
+normalized finite sum of simple tensors. Apply the preceding argument
+on each side to the corresponding tensor factors, taking $d$ to bound
+the lengths in both coordinates of every group element in $g$. The
+norm of the image of the finite sum under $g$ is preserved. Hence
+$\norm{g^*g}_{\min}$ is the supremum of the squared image norms
+over finite matrix pairs and unit vectors. For fixed dimensions a
+strict rational lower bound can be tested by real quantifier
+elimination on the unitary matrices and the vector. The same applies
+to the normalized trace of $g^*g$ in a single finite matrix
+representation. Enumerating dimensions gives the strict rational
+lower cuts of both first coordinates.
+
+If $g\ne0$ in the product group ring, the product of the left regular
+representations detects it on the identity basis vector, since distinct
+group elements send that vector to orthogonal vectors. For a nonzero
+$g$ in one free group ring, apply the finite word span argument to the
+left regular representation and the identity basis vector. The resulting
+matrix evaluation of $g$ is nonzero, so the normalized trace of
+$g^*g$ is strictly positive. In either range a zero first
+coordinate forces the zero pair, which is realized by $g=0$.
+
+\subsection{Fixed words in two generators}
+We adapt the sparse cyclic construction in Bartholdi and Erschler
+\cite[Section 2, Lemmas 3.7 and 6.1, Remark 6.5]{BE}. Their discussion
+recalls the two-generator embedding method of B.\,H.\ and H.~Neumann.
+In particular, a sparse collection of translates isolates a commutator
+at one site of a cyclic register. Here we need to control the
+\emph{normalized trace} after substitution. We repeat the recovered
+element at every site, with a separate amplification for the
+approximation of general unitaries.
+
+For a unital $C^*$-algebra $M$ with a tracial state $\tau$, we equip
+each matrix amplification $M_d(M)$ with the normalized product trace
+$\tr_d\otimes\tau$. It evaluates $X^*X$ as
+$d^{-1}\sum_{i,j}\tau(X_{ij}^*X_{ij})$. Thus it preserves faithfulness
+and normality in the finite tracial von Neumann case, and gives
+normalized matrix trace again in the matrix case.
+
+\begin{lemma}\label{sq:words}
+For each $p$ there are words $w_1,\ldots,w_p$ in two free generators
+with the following properties for every tuple of unitaries
+$S_1,\ldots,S_p$ in such an algebra.
+\begin{enumerate}
+\item If each $S_i$ is a reflection ($S_i=S_i^*$), there are unitaries $U,V$
+in a common matrix amplification such that $w_i(U,V)=1\otimes S_i$
+for every $i$.
+\item For each integer $k\ge2$, there are two unitaries $U,V$ in
+a common matrix amplification such that the trace of every word in
+the $w_i(U,V)$ and their inverses differs by at most $2/k$ from the
+trace of the corresponding word in the $S_i$ and their inverses.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $p=0$ take $U=V=1$. Otherwise set $L=2^{2p+1}$. In $\Z/L\Z$
+label the positions $2^j$, $0\le j<2p$, by $a_i,b_i$ for
+$1\le i\le p$. The ordered differences of distinct
+positions are all different. A positive difference $2^r-2^s$ with
+$r>s$ determines $s$ by its exact power of two and then determines
+$r$. The modulus separates positive and negative differences.
+Put $d_i=a_i-b_i$ and use the group commutator
+$[c,d]_{\rm grp}=cdc^{-1}d^{-1}$. Define
+\[
+ t_i=[v,u^{d_i}vu^{-d_i}]_{\rm grp},\qquad
+ w_i=\prod_{j=0}^{L-1}u^j t_i u^{-j}
+\]
+in the indicated order, using integer representatives for the $d_i$.
+
+Take $U$ to be the forward cyclic shift on $L$ blocks, and $V$
+diagonal with unitary entries $A_i$ at $a_i$, $B_i$ at $b_i$,
+and identity elsewhere. The designated positions for $V$ and
+$U^{d_i}VU^{-d_i}$ can overlap only at $a_i$, since overlap requires
+an ordered difference $d_i$. Thus $t_i(U,V)$ is the identity except
+for $[A_i,B_i]_{\rm grp}$ at $a_i$. The shifts in the product give
+\[
+ w_i(U,V)=1_L\otimes [A_i,B_i]_{\rm grp}.
+\]
+Inside each block take
+$A_i=\diag(1,S_i,\ldots,S_i^{k-1})$ and $B_i$ the forward cyclic
+shift on these $k$ coordinates. Their commutator is
+$\diag(S_i^{1-k},S_i,\ldots,S_i)$. For reflections, $k=2$ gives
+exact repetition. For arbitrary unitaries the exceptional coordinate
+is the same for all $i$, so every word agrees with the desired
+evaluation on the other $k-1$ coordinates. The two traces on the
+exceptional coordinate have modulus at most one, proving the bound.
+\end{proof}
+
+\subsection{From tracial games to effects}
+For the universal measurement algebras and the relation between
+POVM and projective models see Junge et al.\
+\cite[Proposition 9 and Remark 10]{JNP} and, independently,
+Fritz \cite[Propositions 3.4 and 3.7]{FZ}. In particular Fritz gives
+both tensor norms for the absolute value of one real Bell functional.
+For a nonnegative payoff one may drop that absolute value.
+Dykema and Paulsen \cite[Propositions 4.2--4.3]{DP} identify
+synchronous values by optimizing traces of an element built from
+products of measurement projections.
+For the standard positive game elements in free products of cyclic
+group algebras, the two tensor norm formulas and the two tracial
+formulas are due to Helton, Mousavi, Nezhadi, Paulsen and Russell
+\cite[Proposition 2.3 and Theorem 2.4]{HMNPR}. For the operator on
+the tensor product see also \cite[Lemma 2.3]{Liu}. Our construction
+must keep rational coefficients and use only two free unitaries per
+algebra. We therefore allow effects in the upper estimates and use
+projective witnesses for equality.
+
+Let $a$ be left-\ce\ and $b$ right-\ce, with $0<a\le b\le1$.
+Theorem~\ref{t:four}, with any positive rational first coordinate
+less than $a$ and last coordinate $1$, gives a free uniform game $G$
+with $\omega_2(G)=a$ and $\omega_3(G)=b$. We use the common lists
+of tracial PVMs in that theorem, approaching $a$ in matrices and
+attaining $b$ in a finite tracial von Neumann algebra. Write $m$
+for the number of questions, $\ell$ for the number of answers, and
+$\mathcal W$ for the set of winning tuples $(x,y,j,k)$.
+
+Use $p=m(\ell-1)$ free unitary generators $u_{x,j}$, one for each
+question $x$ and each $1\le j<\ell$. Suppressing $x$, set
+\[
+ R_j^\pm=(1\pm u_{x,j})/2,\qquad
+ K_0=1,\qquad K_j=R_j^- K_{j-1},\qquad
+ W_j=R_j^+K_{j-1}\quad (1\le j<\ell).
+\]
+Set $W_\ell=K_{\ell-1}$ and $E_{x,j}=W_j^*W_j$ for all answers.
+The $E_{x,j}$ are rational group-ring elements and form a POVM. Indeed
+$(R_j^+)^*R_j^++(R_j^-)^*R_j^-=1$ gives
+$E_{x,j}=K_{j-1}^*K_{j-1}-K_j^*K_j$ for $j<\ell$, so the sum over
+answers is the identity in every evaluation. The case $\ell=1$ gives
+just the identity. For any PVM $(P_{x,j})_j$ assign the reflections
+$u_{x,j}=2P_{x,j}-1$ for $j<\ell$. Orthogonality gives
+$K_j=1-\sum_{i\le j}P_{x,i}$ for $j<\ell$ and hence
+$W_j=E_{x,j}=P_{x,j}$ for every answer.
+
+For a tracial state $\tau$ on a unital $C^*$-algebra, use its
+Hilbert space obtained from $\norm{X}_{2,\tau}^2=\tau(X^*X)$ by
+quotienting out null vectors and completing. Left multiplication
+$L_C$ and right multiplication $R_C$ have norm at most $\norm C$
+by $C^*C,CC^*\le\norm C^2 1$ and cyclicity. Thus they descend to
+the quotient even for a nonfaithful state. The two actions commute
+across sides and $R_C R_D=R_{DC}$. The left action preserves adjoints
+directly, and the right action does so by
+$\tau((XC)^*Y)=\tau(X^*YC^*)$. Both preserve positivity by factoring
+positive elements into squares.
+The vector of the identity gives expectation $\tau(CD)$ on
+$L_C R_D$. In particular, left and right multiplication by the two
+lists of effects give a commuting strategy. In $M_d(\C)$ with
+normalized trace, identifying $\sqrt d\,e_{ij}$ with $e_i\otimes e_j$
+makes $L_C R_D$ act as $C\otimes D^{\mathsf T}$, giving a finite
+tensor strategy.
+
+\subsection{Minimal and maximal tensor norms}
+Substitute the words of Lemma~\ref{sq:words} for all $p$ generators
+in the effects, writing $\widehat E_{x,j}\in\mathbb Q[F_2]$ for the
+result. Form
+\[
+ H=\frac{1}{m^2}\sum_{(x,y,j,k)\in\mathcal W}
+              \widehat E_{x,j}\otimes\widehat E_{y,k}
+       \ \in\ \mathbb Q[F_2\times F_2].
+\]
+Every summand is positive in the maximal tensor product, since the
+effects from different factors commute. Including every answer pair
+for every question pair gives the identity, so $0\le H\le1$. Its
+expectation in any vector state of a commuting pair of representations
+is a commuting score of $G$. In finite product representations it is
+a finite tensor score. Positivity and the finite word span argument
+therefore give $\norm H_{\max}\le b$ and $\norm H_{\min}\le a$.
+
+For either kind of tracial PVM witness, Lemma~\ref{sq:words}
+realizes the reflections simultaneously in an amplification. Let
+$U,V$ be its two unitaries. Represent the first pair of generators
+by $L_U,L_V$ and the second by $R_{U^*},R_{V^*}$. Each word on the
+second side acts by right multiplication by the adjoint of its
+evaluation, since right multiplication reverses products.
+All coefficients of $\widehat E_{y,k}$ are real, so the same
+description holds for this polynomial. Its evaluation is a repeated
+projection, equal to its adjoint. At the identity vector the
+expectation of $H$ is therefore the original tracial score. For
+matrix witnesses the amplification is a matrix algebra and the
+representation is spatial by the preceding identification. Taking
+the approaching scores and the attaining score yields
+\begin{equation}\label{sq:tensor}
+ (\norm H_{\min},\norm H_{\max})=(a,b).
+\end{equation}
+In the commuting realization attaining $b$, the identity vector
+$\xi$ has zero expectation on the positive operator $b\Id-H$. Its
+positive square root therefore annihilates $\xi$, so $H\xi=b\xi$.
+Thus the same vector attains $\norm{H^*H}_{\max}=b^2$. This uses
+the trace on the algebra acting by left and right multiplication.
+No trace condition is imposed on the joint vector state of the
+product group algebra.
+
+\subsection{One square in a single free group}
+We first allow extra generators. The next lemma turns a column
+into a single element while retaining an operator bound on its
+squared modulus.
+
+\begin{lemma}\label{sq:row}
+For any finite column $g_1,\ldots,g_n$ over a rational free group
+ring there is an element $f$ of that ring with finitely many new
+free generators adjoined such that
+\[
+                     f^*f\le\sum_{i=1}^n g_i^*g_i
+\]
+in the full algebra. For each evaluation of the old generators in
+a finite tracial von Neumann algebra one can assign the new unitaries
+in the same algebra to obtain equality.
+\end{lemma}
+
+\begin{proof}
+Use $f=0$ for the empty column and $f=g_1$ for one entry. For
+two entries adjoin three free unitaries $Z,U,T$ and put
+\[
+ r_1=(1+Z)U^*/2,\qquad r_2=(1-Z)T^*/2,\qquad
+ f=r_1g_1+r_2g_2 .
+\]
+Since $r_1r_1^*+r_2r_2^*=1$, the row is a contraction, giving the
+operator inequality.
+
+For an evaluation in $M$ put $D=(g_1^*g_1+g_2^*g_2)^{1/2}$. The
+matrix with first column $(g_1,g_2)^{\mathsf T}$ and zero second
+column has modulus $\diag(D,0)$. By Lemma~\ref{eqs:comparison}
+its polar partial isometry extends to a unitary of $M_2(M)$. Taking
+the first column of that unitary gives $J_1,J_2\in M$ such that
+\[
+ g_1=J_1D,\qquad g_2=J_2D,\qquad J_1^*J_1+J_2^*J_2=1 .
+\]
+Apply the same polar extension in $M$ to write $J_1=UC$, $J_2=VS$
+with $U,V$ unitary and $C,S\ge0$. Then $C^2+S^2=1$ and $C,S$
+commute, since $S=(1-C^2)^{1/2}$. Hence $W=C+\ii S$ is unitary.
+Use this $U$ in the row and set $Z=W^2$, $T=-\ii V$. Then
+\[
+ (1+Z)/2=WC,\qquad (1-Z)/2=-\ii WS,\qquad
+ r_1 J_1+r_2 J_2=W(C^2+S^2)=W .
+\]
+Thus $f=WD$ has $f^*f=D^2$. The complex phases enter only the
+evaluation. The formal coefficients are rational and real.
+
+For longer columns replace the first two entries by this expression
+and repeat with fresh generators. Each replacement decreases the sum
+in the operator order and at any fixed old evaluation the choices
+giving equality can be made successively. Freeness gives the required
+extension at each step.
+\end{proof}
+
+Return to the effects $E_{x,j}$ in $A_p$ before word substitution.
+This time use a single list of generators. Let
+\[
+ g_{xyjk}=m^{-1} E_{y,k}E_{x,j},\qquad
+ h=\sum_{(x,y,j,k)\in\mathcal W} g_{xyjk}^*g_{xyjk}.
+\]
+For fixed questions the full answer sum before normalization satisfies
+\[
+ \sum_j E_{x,j}\Big(\sum_k E_{y,k}^2\Big)E_{x,j}
+ \le \sum_j E_{x,j}^2\le1.
+\]
+Thus $0\le h\le1$. In every tracial state, writing
+$P=E_{x,j}$ and $Q=E_{y,k}$, one has
+\[
+ \tau(PQ^2P)\le\tau(PQP)=\tau(Q^{1/2}P^2Q^{1/2})
+ \le\tau(Q^{1/2}PQ^{1/2})=\tau(PQ).
+\]
+The inequalities follow from $Q^2\le Q$ and $P^2\le P$ and are
+equalities for projections. The right side is a probability for
+the left and right multiplication strategy. Consequently $\tau(h)$
+is at most $b$ for every trace and at most $a$ for every normalized
+matrix trace after a finite-dimensional representation. The PVM
+assignments of the two kinds of witnesses give equality with their
+respective scores.
+
+Apply Lemma~\ref{sq:row} to the winning entries, obtaining $f$ on
+$p'$ generators with $f^*f\le h\le1$. Restriction of a trace to the
+old generators preserves the trace condition, and restriction of a
+matrix representation preserves its dimension and normalized trace.
+Thus both upper bounds persist. Each of our witness assignments
+extends to give equality of $f^*f$ and $h$ in its own algebra, so
+both suprema persist as well.
+
+Finally substitute the fixed words of Lemma~\ref{sq:words} for all
+$p'$ generators, including the row variables, and call the resulting
+element $F\in\mathbb Q[F_2]$. The substitution is a unital
+$*$-homomorphism $A_{p'}\to A$. Hence $F^*F\le1$, and composing
+traces or matrix representations with this map preserves both
+upper bounds. Conversely, for each witness evaluation of $f$, take
+the two unitaries in the second part of Lemma~\ref{sq:words}. Evaluating
+$A$ on these unitaries and applying the amplified trace gives a
+tracial state on $A$, still a matrix trace for matrix witnesses.
+Its value on $F^*F$ differs from the witness value on $f^*f$ by at
+most $2\sum_s |c_s|/k$, where $c_s$ are the coefficients of $f^*f$.
+The polynomial $F$ is independent of $k$. Letting $k$ tend
+to infinity for each witness, and using the attainment proved above,
+gives
+\begin{equation}\label{sq:trace}
+ \left(\sup_{\tau\in T_{\rm fd}(A)}\tau(F^*F),
+       \max_{\tau\in T(A)}\tau(F^*F)\right)=(a,b).
+\end{equation}
+
+\subsection{Scaling}
+For a prescribed nonzero pair $(\alpha,\beta)$ in
+Theorem~\ref{t:squares}, take an integer $K\ge1$ with $K^2\ge\beta$.
+Use \eqref{sq:tensor} with $(a,b)=(\sqrt\alpha/K,\sqrt\beta/K)$.
+Both one-sided cut conditions persist, since square roots of
+nonnegative rationals can be approximated effectively from either
+side and the square root is increasing and continuous. Then $g=KH$
+has the requested pair for $g^*g$ by the $C^*$-identity. For
+\eqref{sq:trace} use $(a,b)=(\alpha/K^2,\beta/K^2)$ and take
+$g=KF$. When $\beta\le1$, $K=1$ gives positive contractions in the
+respective full algebras. This proves Theorem~\ref{t:squares}.
+Since squaring and taking square roots preserve the two cut conditions
+on nonnegative reals, the same pair range holds for the ordinary
+minimal and maximal norms of $g$, and for the suprema of
+$\tau(g^*g)^{1/2}$ over the two classes of traces.
+

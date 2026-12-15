@@ -1,0 +1,648 @@
+\section{Uniform games with perfect tracial witnesses}\label{src:section}
+
+We use the compression machinery of the $\mathrm{MIP}^*=\mathrm{RE}$
+and $\mathrm{MIP}^{\mathrm{co}}=\mathrm{coRE}$ results
+\cite{MIP,LinCo}. The input to our proof is a collection of declarations
+in the Lean formalization \cite{Lean}, at revision
+\path{5926bdff5db621f44682a101007ef2fe3ae8d970}.
+See also the account in \cite[Chs.~6 and 8]{Blueprint}.
+We specify the declarations since both the form of the perfect strategy
+and the cost of obtaining individual questions matter here.
+The choice of the two searches below and the deduction of the three
+rows together are ordinary mathematical arguments in this paper.
+
+For a finite game $J$ write $F^+(J)$ if there exist PVMs
+$(P_{s,a})_a$ and $(Q_{t,b})_b$ in a common $M_d(\C)$, with normalized
+trace $\tau$, such that
+\begin{equation}\label{src:edge}
+ [P_{s,a},Q_{t,b}]=0\quad\text{for every }(s,t)\in\supp\mu
+ \text{ and every }a,b,
+ \qquad p(a,b\mid s,t)=\tau(P_{s,a}Q_{t,b})
+\end{equation}
+and $p$ wins with certainty. Here $\mu$ is the question law. For $C^+(J)$
+allow some finite von Neumann algebra with a faithful normal tracial
+state $\tau$ in place of the matrix algebra. The two lists amount to
+one list on the disjoint union of the question sets. A left question
+and a right question with the same bit string may have different
+measurements. Our upper bounds are denoted by
+\[
+ F^-(J)\ \Longleftrightarrow\ \omega_2(J)\le\tfrac12,
+ \qquad C^-(J)\ \Longleftrightarrow\ \omega_3(J)\le\tfrac12.
+\]
+These concern all strategies of the indicated models. In particular
+$F^+$ implies $C^+$, and $C^-$ implies $F^-$. A $C^+$ table is
+realized by left multiplication by $P_{s,a}$ and right multiplication
+by $Q_{t,b}$ on $L^2(\tau)$ with unit vector $1$. These actions
+commute for all pairs. For an $F^+$ table take the maximally entangled
+vector $\Phi=d^{-1/2}\sum_i e_i\otimes e_i$. Expanding gives
+$\langle\Phi,(P\otimes Q^{\mathsf T})\Phi\rangle=\Tr(PQ)/d$.
+The commutators in \eqref{src:edge} are required in the original
+tracial algebra, before this transpose. We make no inference about
+$[P,Q^{\mathsf T}]$ from $[P,Q]=0$.
+
+\begin{theorem}\label{src:rows}
+Fix a language $W$ of binary strings in any one row below. There is
+a family of finite two-player games $J_x$ with a Boolean predicate
+satisfying the corresponding implications.
+\[
+ \begin{array}{c|cc}
+  & x\in W & x\notin W\\ \hline
+ W\text{ is \ce} & F^+(J_x)& F^-(J_x)\\
+ W\text{ is co-\ce} & C^+(J_x)& C^-(J_x)\\
+ W\text{ is decidable} & F^+(J_x)& C^-(J_x)
+ \end{array}
+\]
+There are polynomial bounds in $m+1$, $m=|x|$, on the common seed
+length $r$, question length $r$ and answer length. The seed $z$ is
+uniform on $\F_2^r$. On each side, separately, start with $v_0=0$
+and for $1\le j\le7$ use
+\[
+ (S_j,A_j)=(S_j(x,v_{j-1}),A_j(x,v_{j-1})),\qquad
+ A_j=\pi_{S_j}A_j\pi_{S_j},\qquad v_j=v_{j-1}+A_jz .
+\]
+Here $\pi_S$ zeros coordinates outside $S$, and $A_j$ is linear
+over $\F_2$. Along every run the $S_j$ partition the $r$ coordinates,
+allowing empty parts. The question is $v_7$.
+
+In polynomial time one can compute the lengths from $x$, both
+questions and all realized subsets and matrices from $(x,z)$, and
+the predicate from $x$, the two questions and the two answers alone.
+The lengths may be fixed at each $m$ by padding, with polynomial-time
+uniform circuits taking $x$ as input. The constants may depend on $W$.
+\end{theorem}
+
+We prove the theorem in steps. All file references in the proof are to
+\cite{Lean}. Unless indicated otherwise they are relative to
+\path{MIPRE/Foundations/}.
+
+\subsection{The compression input}
+A verifier $V$ has a sampler and a decider. At index $n$ write
+$V_n[T]$ for its game with answers all bit strings of
+length at most $T$, including the empty string. A single uniform seed
+in $\F_2^{s(n)}$ gives the two questions in the same space. The
+decider sees $n$, the two questions and the two answers
+(\path{Verifier.lean}, lines 82--104 and 123--183).
+In a \texttt{Verifier 7} the two question functions have seven
+levels. We detail the sampler queries below.
+
+We first identify the models. The predicate
+\path{Verifier.HasPerfectPCC} in
+\path{GapCompression.lean}, lines 61--85, uses the doubled game.
+All weight is on $((0,s),(1,t))$ with the original law of $(s,t)$.
+By \texttt{SyncStrategy} and \texttt{IsPCC}
+(\path{Games.lean}, lines 568--646), the one family on this doubled
+set consists of matrix PVMs, with normalized trace and commutation
+on supported pairs. Here PCC means projective, consistent and
+commuting in the sense of \cite[Definition~2.7 and Remark~2.8]{Blueprint}.
+Indeed for projections $P_a$ summing to $1$ we have
+$\sum_{b\ne a}(P_b P_a)^*(P_b P_a)=P_a(1-P_a)P_a=0$.
+Thus distinct outcomes are orthogonal, giving consistency on each
+copy. The trace probabilities are real and nonnegative since
+$\tau(PQ)=\tau(PQP)$ for projections. Restricting to the two
+copies gives exactly $F^+$, and conversely the two lists define
+the required single family. The original verifier need not reject
+unequal answers to equal bit strings.
+
+The values used by \texttt{Verifier.val} are the ambient
+values $\omega_2,\omega_3$ (\path{VerifierValue.lean}, lines 62--75,
+and \path{ValueModel.lean}, lines 134--161). In
+\path{Games.lean}, lines 345--382, the tensor strategies use finite
+PVMs and a unit vector. For each local POVM $(E_a)_a$ the map
+$\xi\otimes e_0\mapsto\sum_a E_a^{1/2}\xi\otimes e_a$ is an
+isometry on the subspace with blank ancilla. Extend it to a unitary
+and pull back the coordinate projections. Their compressions to
+that subspace are the $E_a$. Using the same initial subspace at
+each question on each side implements all the POVMs on one enlarged
+state. Convexity handles mixed states. In
+\path{CommutingOperator.lean}, lines 43--95, arbitrary POVMs
+commute across the two lists for \emph{all} question pairs and
+the state is a vector on a Hilbert space. A state on the generated
+algebra gives a vector state by GNS. The closed span of the words
+in the finitely many self-adjoint letters applied to this vector
+is separable and reducing, so even restriction to this space
+preserves the table.
+
+Take $G=\texttt{MIPRE.gapCompressionCo}$ from
+\path{MIPRE/MIPCo.lean}, lines 67--126. The constructor
+\path{GapCompression.ofPipeline} composes three stages. Each has
+a completeness field for \texttt{HasPerfectPCC} and a tensor
+soundness field. Here are the level counts, the stages and the
+declarations used for commuting soundness, in order.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+$7\to5$ & \texttt{Introspection.seven}
+ & \texttt{Introspection.seven\_soundIn} \\
+$5\to7$ & \texttt{AnswerReduction.answerReduction}
+ & \texttt{AnswerReduction.answerReduction\_soundIn\_commuting\_fin}\\
+$7\to7$ & \texttt{repetitionCo 7}
+ & \texttt{repetitionCo\_soundIn\_commuting}
+\end{tabular}
+\end{center}
+The composition handles changes of parameters and answer bounds
+between stages (\path{Pipeline/Compress.lean}, lines 634--679).
+The first stage uses projective approximation
+(\path{ValueModel.commuting_projApprox}) and the Pauli test bound
+\path{QLD.approxSoundIn_commuting_of_fin}. Both the Pauli test
+bound and the second stage use approximation by strategies in
+dyadic pairs (\path{Repetition.commutingFinitePairApprox}) and
+soundness of the seeded low-individual-degree test on those pairs.
+The latter hypothesis of \path{gapCompressionCo_sound_of_lidtFin}
+is discharged by \path{LIDT.Simul.soundFin} in the theorem
+\path{MIPRE.gapCompressionCo_sound}. Thus
+\texttt{gapCompressionCo.Sound .commuting} holds unconditionally.
+The repetition constant in this single $G$ works for both upper
+bounds.
+
+Here is the part of these declarations we use, in mathematical
+notation. Write $|d|$ for the size of a data tree and $\ell(M)$
+for the size of the tree encoding a program $M$
+(\texttt{Cost.esize}). By \texttt{Verifier.IsBounded}
+(\path{Verifier.lean}, lines 199--208), $V$ is $\lambda$-bounded
+when each program size is at most $\lambda$ and, for every $n\ge2$,
+$s(n)\le n^\lambda$ and both programs run on every input $(n,d)$
+within cost $n^\lambda(1+|d|)^\lambda$.
+Set
+\[
+ C=\max\{G.C_0,2\},\qquad
+ B_n=b(n+\lambda),\qquad L_n=n^\lambda ,
+\]
+where $b=G.\mathrm{bound}$ is a fixed polynomial with natural
+coefficients. For a pair of input programs and $\lambda$,
+$G.\mathrm{output}$ gives a verifier $H$. Its sampler is
+$G.\mathrm{sampler}(\lambda)$, independent of the two programs.
+The program constructors $G.\mathrm{samplerProg}$ and
+$G.\mathrm{compress}$ for the sampler and the decider run in
+polynomial time on the encoded arguments. At every $n$, the
+dimension of $H$ is at most $B_n$, each program runs on $(n,d)$
+within $B_n(1+|d|)^e$ for a fixed $e=G.\mathrm{deg}$, and the
+decider rejects whenever either answer exceeds length $B_n$.
+
+In particular, take the programs of a $\lambda$-bounded $V$ as
+the input pair. For all $n\ge C$,
+\begin{equation}\label{src:compress}
+ D(V_{2^n}[L_{2^n}])\ \Longrightarrow\ D(H_n[B_n])
+ \qquad (D\in\{F^+,F^-,C^-\}).
+\end{equation}
+The resource guarantees and the first two implications are fields
+of \texttt{GapCompression}. See \path{GapCompression.lean}, lines
+92--136. The third statement is the commuting soundness just
+specified, with \texttt{Sound} as in \path{VerifierValue.lean},
+lines 217--231. In particular we have no need to compress a
+$C^+$ witness.
+
+\subsection{Two terminal tests}
+Fix the universal and clocked universal machines $U,U_T$ of
+\texttt{Cost.selfUniversal} and \texttt{Cost.selfClockedUniversal}
+(\path{Cost/Universal.lean}, lines 1531--1553).
+Choose a one-input well-scoped program $S'$ and put
+$\Lambda_0=\mathrm{Lam0}(G,U,U_T,S')$. Given a machine $M$ to
+be run on the empty input, take
+\begin{equation}\label{src:lam}
+ \lambda=\Lambda_0+4\ell(M),\qquad
+ d=\mathrm{dec}(G,U,U_T,S',M,\lambda),\qquad
+ V=\mathrm{Vhalt}(G,U,U_T,S',M,\lambda).
+\end{equation}
+The threshold theorem \texttt{Lam0\_spec}
+(\path{Halting/Paper/Cost.lean}, lines 500--524) gives
+$\lambda$-boundedness of $V$ and $B_n\le L_n$ at every $n\ge2$.
+The quantifier over $M$ comes \emph{after} the choice of $\Lambda_0$.
+
+The sampler of $V$ is $G.\mathrm{sampler}(\lambda)$. Its decider
+wraps the inner program $d$ with a check of the two question
+lengths. Let $H$ be the compression above of the sampler and
+\emph{wrapped} decider of $V$, and let
+$R=\mathrm{searchP}(S',\lambda,d)$. By \texttt{halts\_searchP\_iff},
+$R$ halts on the empty input exactly when $S'$ halts on the encoded
+string $\mathrm{descOf}(\lambda,d)$. This description uses the
+\emph{inner} program. By \texttt{accepts\_iff}, on legal questions
+at $n\ge C$ the verifier follows these rules in order.
+\begin{enumerate}
+ \item If $M$ halts on empty input within cost
+ $h(n)=1+\lfloor\log_2 n\rfloor$, accept every answer pair.
+ \item Otherwise if $R$ halts on empty input within $h(n)$, reject
+ every answer pair.
+ \item Otherwise use the decision of $H$ at $n$.
+\end{enumerate}
+See \path{Halting/Paper/Decider.lean}, lines 118--200 and 244--271,
+and \texttt{evalWithin\_isSome\_iff} in \path{Cost/Toolkit.lean},
+lines 179--191. In particular the programs used to obtain $H$
+include the tests themselves.
+
+Call $J=V_C[B_C]$ the root game. For $n_0=C$ and
+$n_{i+1}=2^{n_i}$ the budgets $h(n_i)$ tend to infinity. If either
+program halts there is a least $i$ using rule 1 or 2. At $n_i$
+rule 1 gives $F^+$ by a deterministic constant strategy, and rule 2
+gives $C^-$ since every answer loses. Both conclusions hold with
+either bound $B_{n_i}$ or $L_{n_i}$.
+
+At each preceding level $n=n_j$, $V_n[B_n]=H_n[B_n]$ since they
+also have the same sampler. Extending the alphabet in this branch
+from $B_n$ to $L_n$ preserves each conclusion in \eqref{src:compress}.
+For $F^+$ use zero projections on new answers. For either upper
+bound take any strategy with the larger alphabet and merge the
+longer answers into the empty answer on each side. The resulting
+measurements are admissible, including all cross commutators in
+the commuting model. Their success probability can only increase,
+since every affected event was rejected by $H$. Thus a finite
+backward induction using \eqref{src:compress} gives the corresponding
+conclusion at $J$. Only the first terminal level matters, and
+simultaneous clock hits there count as acceptance.
+
+\subsection{A search for failure of the tracial condition}
+Failure of $C^+$ is uniformly \ce\ on finite games with rational law.
+To see this, take the complex unital free $*$-algebra on
+self-adjoint letters for the entries of both lists. Impose the PVM
+relations, the supported commutators in \eqref{src:edge}, and
+\[
+ P_{s,a}Q_{t,b}=0
+ \quad\text{whenever }(s,t)\in\supp\mu
+ \text{ and }(a,b)\text{ loses at }(s,t).
+\]
+Indeed the product in this display is a projection by commutation.
+Perfection forces it to have trace zero, hence to vanish by
+faithfulness. Conversely these relations give perfection in any
+tracial realization by PVMs. Include the adjoints of the relations.
+
+For $k\ge1$ take complex variables $s_w$ for the words of length at
+most $2k$. Interpret $s$ linearly on their span. Impose
+\[
+ \abs{s_w}\le1,\quad s_1=1,\quad
+ s_{w^*}=\overline{s_w},\quad s_{uv}=s_{vu},\quad
+ (s_{u^*v})_{|u|,|v|\le k}\succeq0,
+\]
+with the trace equalities imposed whenever defined. Also require
+$s(ufv)=0$ for each relation $f$ and words $u,v$ whenever the
+terms all have length at most $2k$. A $C^+$ witness supplies these
+moments at every order, since products of projections have norm at
+most one.
+
+Infeasibility at a fixed order can be recognized by a search.
+Use real and imaginary parts and all principal minors of the
+Hermitian matrix, obtaining finitely many rational polynomial
+inequalities $g_i\ge0$ on a compact cube, with equalities encoded in
+both directions. Subdivide the cube into dyadic boxes and discard
+a box if some $g_i$ has a strictly negative upper bound on it.
+For example, use the value at its center plus the box radius in
+sup norm times an upper bound on the sum of absolute partial
+derivatives, obtained from the coefficients on the unit cube
+$[-1,1]^N$. If there is no solution, $\min_i g_i$ has a strictly
+negative maximum by compactness, so eventually every box is discarded.
+Dovetail the searches over $k$.
+
+If no order fails, use the unit disk bounds and a diagonal subsequence
+of solutions at increasing orders. The limiting functional is
+normalized, positive on every $b^*b$, tracial and zero on the
+two-sided $*$-ideal of relations. It therefore descends to the
+quotient. In its GNS construction, left multiplication by each
+generator $p$ is contractive since
+\[
+ s((pb)^*pb)=s(b^*pb)\le s(b^*b)
+\]
+by positivity for $(1-p)b$. Right multiplication is contractive
+by the same inequality applied to $b^*$ and the trace identity.
+Both actions pass to the null-space quotient and extend to the
+completion. The right action commutes with the von Neumann algebra
+generated by the left action. Its orbit of the vector $[1]$ is
+dense, so $[1]$ separates this algebra. The vector state is faithful
+and normal, and is tracial by weak operator density of the left
+polynomials and separate weak operator continuity of the two sides
+of the trace identity. The represented letters now give $C^+$ in
+a finite von Neumann algebra. This proves the assertion about the
+search. Its target is precisely the failure of the witness condition
+including \eqref{src:edge}.
+
+\subsection{Passing the input to both tests}
+By \texttt{Cost.exists\_semidecider} (\path{Cost/Semidecide.lean},
+lines 253--273), every \ce\ predicate on strings is recognized by
+a one-input well-scoped program halting on the encoded string.
+Use $\langle\,\cdot\,\rangle$ for the source's data-tree encoding.
+For such a program $P$, write
+\[
+ T(P,w)=\mathrm{hardcode}(\mathrm{onLeft}(P),\langle w\rangle).
+\]
+This is \texttt{Cost.haltingReduction}, which halts on empty input
+exactly when $P$ halts on $\langle w\rangle$
+(\path{Cost/ManyOne.lean}, lines 29--48).
+Write $(u,v)$ for a tree node, and $\rho$ for the postorder
+serialization sending a leaf to $0$ and $(u,v)$ to the concatenation
+$\rho(u)\rho(v)1$. Put
+\[
+ w(P,x)=\rho((\langle P\rangle,\langle x\rangle)),\qquad
+ M(P,x)=T(P,w(P,x)).
+\]
+The stack parser in \path{Halting/Descriptions.lean}, lines 45--91,
+inverts $\rho$ by pushing a leaf for $0$ and combining the top
+two trees in order for $1$. Canonical inputs can be checked by
+reserialization. In \path{Cost/Encoding.lean}, lines 123--210, program
+constructors have unary tags, naturals are encoded in binary and bit
+strings as lists, with $|\langle x\rangle|\le4|x|+1$. Since $\rho$
+writes one bit per
+node and hardcoding adds the size of the datum plus $35$ nodes
+(\path{Cost/Toolkit.lean}, lines 92--102), $M(P,x)$ has size
+$O_P(1+|x|)$ and is built by linear copying for fixed $P$.
+
+We need a single parser that recovers $x$ in the second test when
+$M=M(P,x)$. In particular it must work before the text of $S'$
+or the value of $\Lambda_0$ has been chosen. By
+\texttt{descDecD\_descOf} (\path{Halting/Instantiation.lean},
+lines 102--119), parsing $\mathrm{descOf}(\lambda,d)$ and taking
+the right child gives $\langle d\rangle$. The literal tree
+identities \texttt{toData\_F\_code}, \texttt{toData\_kleeneProg}
+and \texttt{toData\_kleeneFix} in
+\path{Halting/Paper/Build.lean}, lines 38--65, give
+\[
+ \begin{aligned}
+ f&=\mathrm{fcodeData}(\langle\mathrm{body}\rangle,
+                  \langle M\rangle,\langle\lambda\rangle),\\
+ k&=\mathrm{kleeneData}(\langle U.\mathrm{univ}\rangle,f),
+ &\langle d\rangle&=\mathrm{fixData}(k),
+ \end{aligned}
+\]
+where $\mathrm{body}$ is the fixed program determined by
+$G,U,U_T,S'$. For clarity, reading each path left to right, with
+$\mathtt L,\mathtt R$ denoting the two child projections, the
+successive extractions from these trees are
+\[
+ \begin{array}{c|c|c}
+ \text{start}&\text{path}&\text{result}\\ \hline
+ \langle d\rangle&\mathtt{RR}&k\\
+ k&\mathtt{RRRRRRRRLRR}&f\\
+ f&\mathtt{RLRRRLR}&\langle M\rangle\\
+ \langle M\rangle&\mathtt{RLRLR}&\langle w(P,x)\rangle .
+ \end{array}
+\]
+The first three rows follow by projection in the displayed source
+constructors. For the last, \texttt{toData\_hardcode}
+(\path{Cost/Toolkit.lean}, lines 93--95) gives for datum $a$ and
+program $p$ the tree
+\[
+ (t_4,((t_2,((t_6,a),(\mathrm{nil},\mathrm{nil}))),\langle p\rangle)),
+ \qquad t_i=\mathrm{Data.ofNat}(i).
+\]
+Decoding the last result of the table and applying the postorder
+parser again gives a pair whose right child decodes to $x$.
+These instructions do not inspect the contents of $P$ or $S'$.
+A recognizer can diverge on parsing errors.
+
+\subsection{Choice of the programs}
+For the co-\ce\ row, first choose $S'$ recognizing that the output
+of this parser is outside $W$. Fix $\Lambda_0$ for this $S'$.
+We can now define a \ce\ predicate on strings of the form $w(P,x)$
+with $P$ a well-scoped one-input program. Check the syntax, form
+$M(P,x)$, and compute \eqref{src:lam} for this machine. Tabulate
+the game $V_C[B_C]$ and search for failure of $C^+$ in that game.
+The program accepts by halting when it finds such a failure.
+
+This procedure is effective even if neither test ever halts.
+Indeed all fixed codes, including those for the program constructors,
+are finite data. We can enumerate all seeds for the question law
+and all legal question and answer pairs for the decision table.
+Each call of the wrapped verifier terminates by
+\texttt{Vhalt\_decider\_cost} (\path{Halting/Paper/Cost.lean},
+lines 314--334), which applies to arbitrary $M$. The simulations
+inside it have bounded clocks. The law obtained by counting seeds
+is rational. No time bound is needed on this tabulation.
+
+Take $Q$ to be a well-scoped program recognizing that predicate,
+and use $M_x=M(Q,x)$ in \eqref{src:lam}. Denote the resulting root
+game by $J_x$ and the second test by $R_x$. We have
+\begin{equation}\label{src:searches}
+ \begin{aligned}
+ M_x\text{ halts}&\ \Longleftrightarrow\ \neg C^+(J_x),\\
+ R_x\text{ halts}&\ \Longleftrightarrow\ x\notin W .
+ \end{aligned}
+\end{equation}
+For the first equivalence, the input to $Q$ supplies $Q$ itself
+in the position of $P$. Thus the algorithm computing $M(P,x)$
+builds the very same $M_x$, then the same $\lambda$ and root game.
+The definition of the predicate needs no constant for the code
+of $Q$. For the second equivalence use the parser above.
+
+A first terminal level accepting would imply that $M_x$ halts and,
+by backward induction, that $F^+(J_x)$ holds. This contradicts
+\eqref{src:searches} because $F^+$ implies $C^+$. If $x\in W$,
+$R_x$ never halts, hence $M_x$ cannot halt either. The first
+equivalence yields $C^+(J_x)$. If $x\notin W$, some terminal level
+exists, and the first such level rejects. Backward induction gives
+$C^-(J_x)$. There is no assertion here that $M_x$ cannot halt
+after an earlier rejection.
+
+For decidable $W$ take the same test $S'$ and choose $Q$ recognizing
+$x\in W$ on input $w(P,x)$, ignoring $P$. Exactly one test halts.
+The two conclusions are now $F^+$ and $C^-$.
+
+For the \ce\ row choose $Q$ recognizing membership and use
+$M_x=T(Q,x)$. Apply \texttt{Halting.halting\_paper}
+(\path{Halting/Paper/Main.lean}, lines 41--67) with our $G,U,U_T$.
+Its verifier \texttt{Vpaper} uses \texttt{semL} for $S'$, with
+$\Lambda_0=\texttt{lamThreshold}$ in \eqref{src:lam}. At index $C$
+and answer bound $B_C$ this declaration gives
+\texttt{HasPerfectPCC} if $M_x$ halts and tensor value at most
+$1/2$ otherwise. This is the precise positive conclusion needed
+for the first row.
+
+\subsection{Uniformity and the seven levels}
+It remains to prove the algorithmic assertions of
+Theorem~\ref{src:rows}. Fix $W$ and the row. The choices of
+$G,U,U_T,S',Q$ and the numerical constants are now fixed. Even
+where an existence proof selects a program or a natural number by
+choice, that choice is made once for the whole family. In particular
+a \texttt{PolyTimeFun} provides a single program for all its
+arguments. We require uniformity in $x$ for each fixed $W$.
+
+For precision, a run of tree cost $t$ on program and input of
+combined tree size $D$ has an ordinary deterministic simulation in
+time polynomial in $D+t$. In the rules \texttt{Eval} of
+\path{Cost/Basic.lean}, lines 248--269, every rule contributes at
+least one, including a literal whose cost equals its nonzero size.
+Use a stack for depth-first evaluation and store tree nodes by
+pointers. Extending or updating an environment requires at most two
+new list entries with pointers to old values and tails. A pairing
+step adds one tree node. Thus $O(D+t)$ records of
+$O(\log(D+t+2))$ bits suffice, including the stack. Variable indices
+are unary in program syntax. Even scanning the entire store for
+each pointer operation and following an index one step at a time
+takes polynomial total time. The explicit tree size of any result
+is at most the cost of its evaluation, by induction on the same
+rules, so expanding shared subtrees for output is also polynomial.
+This argument permits the program itself to vary with $x$.
+
+In each row $\ell(M_x),\lambda=O_W(m+1)$. Construct $\lambda,d$
+by \texttt{lamF} and \texttt{decBuild}
+(\path{Halting/Paper/Build.lean}, lines 104--125), the sampler
+program by $G.\mathrm{samplerProg}$, and the wrapped decider by
+\texttt{wrapPoly} (\path{Halting/Paper/Decider.lean}, lines 77--104).
+These constructions are polynomial in the input length. The actual
+game uses fixed $n=C$, so $B_C$ and $s(C)\le B_C$ are polynomial
+in $m+1$. The sampler queries on $(C,u)$ cost at most
+$B_C(1+|u|)^e$. For the decision at the root we need the sharper
+estimate of \texttt{dec\_cost\_spec},
+\texttt{Vhalt\_decider\_cost}, \texttt{polyBounded\_WZ} and
+\texttt{wrapCoreCost\_le\_WZ} (\path{Halting/Paper/Cost.lean},
+lines 294--333 and 382--402). These bound the wrapped cost on
+$(C,u)$ by a fixed polynomial in
+\[
+ \max\{C,\lambda,\ell(M_x),|u|\}.
+\]
+For the encoded tuple of questions and answers $|u|=O(1+B_C)$.
+Comparing the result with the code for true therefore gives a
+polynomial-time decision. The general bound from
+$\lambda$-boundedness would involve $C^\lambda$, which need not be
+polynomial in $m$.
+
+To verify the sampler description, put $r=s(C)$ for the moment.
+In \path{CL/Sampler.lean}, lines 177--246, \texttt{Sampler.dist}
+uses the same uniform seed for both functions.
+By \texttt{CLFun} and \texttt{RegLinear}
+(\path{CL/Basic.lean}, lines 76--103, and \path{CL/Register.lean},
+lines 104--115), the first register map is supported on a set
+$S_1$ on both input and output. The continuation is chosen by its
+output and evaluated on the remaining registers. Recursively each
+later $S_j$ is disjoint from its predecessors, so the current map
+acts on $z$ exactly as on the seed with previous registers erased.
+The field \texttt{cl\_exactlyOn} and
+\texttt{ExactlyOn.biUnion\_factorAt} ensure that the seven sets
+exhaust the coordinates. The identities
+\texttt{SupportedOn.factorOfPrefix\_eval} and
+\texttt{SupportedOn.mapOfPrefix\_eval} identify the set and the
+map with functions of the cumulative preceding output
+(\path{CL/Basic.lean}, lines 436--470). This proves the asserted
+recursion on each side.
+
+By \texttt{runs\_dimension} we can query $r$. By
+\texttt{runs\_marginal} we obtain each cumulative $v_j$ on the
+given seed. At stage $j$, query \texttt{runs\_factor} for the
+indicator of $S_j$ and use \texttt{runs\_linear} on each standard
+basis vector for the columns of $A_j$. The prefix $v_{j-1}$ is
+attained by construction, as required for these two query
+specifications. There are $O(1+r)$ queries of size $O(1+r)$,
+including both sides.
+
+In fact a proposed question $q$ determines its branch if attained.
+Starting at prefix zero with no constraints on $z$, obtain the next
+$S_j,A_j$ and adjoin $A_jz=\pi_{S_j}q$ to the current linear system.
+Stop on inconsistency. Otherwise add $\pi_{S_j}q$ to the prefix and
+continue. Inductively the old solutions are exactly the seeds
+producing the preceding components and hence using this next map.
+The added equation selects those producing the specified new
+component. Disjointness protects the earlier components. Thus each
+query made uses an attainable prefix, and the final system describes
+the full preimage. Stacking the two systems for a pair of questions
+in the same seed variables gives either probability zero or
+$2^{-k}$ for a consistent system of rank $k$. The conditional seed
+is uniform on that affine solution space. Elimination gives the
+support test and conditional sampling in polynomial time, using
+a particular solution and uniform coefficients on a kernel basis.
+
+Finally choose polynomial majorants $R(m)\ge\max\{1,s(C)\}$ and
+$T(m)\ge B_C$ in each row. Use a uniform seed of length $R(m)$.
+Each side puts the extra positions in its first set, extending
+all maps by zero rows and columns and ignoring the new positions
+in the continuation. The resulting questions on the support
+are the old ones padded by zeros. Measurements on unused questions
+can be deterministic. The side tags label the two lists externally,
+so no nonzero constant is added to a linear map. Embed an answer
+at width $T(m)+1$ by appending a one and padding on the right by
+zeros. Decode the part before the last one, assigning the empty
+answer to an all-zero string or an overlong result. This surjection
+preserves both upper bounds by merging effects with the same
+decoding. It preserves the perfect witnesses by using the canonical
+encoding and adding zero projections. Both operations preserve
+the requisite commutations.
+
+For uniform circuits, run each of the fixed deterministic algorithms
+on the common widths. Unroll a polynomial time bound, using a tape
+interval enlarged by that bound on each side. Include the head
+and state in the cell labels, update each cell from its neighborhood
+by the fixed transition rule, and freeze a halted configuration.
+This gives polynomially many gates, listable in polynomial time on
+$1^m$, with the bits of $x$ left as input wires. In particular a
+prefix of $x$ can be fixed while leaving the suffix variable. This
+completes the proof of Theorem~\ref{src:rows}.\hfill$\square$
+
+\subsection{Two further inputs}
+We specify the versions of density and repetition used later.
+File references in this subsection are relative to
+\path{MIPRE/Background/Repetition/} in \cite{Lean}.
+
+\begin{lemma}[Tracial density]\label{src:density}
+For a commuting correlation $p$ on finite nonempty question and
+answer sets and any $\delta>0$, there are a finite von Neumann
+algebra $N$ with faithful normal tracial state $\tau$, an operator
+$T\in N$ with $T\ge0$ and $\tau(T^2)=1$, and two lists of POVMs
+$E,F$ in $N$ such that
+\[
+ \sum_{s,t,a,b}
+ \abs{p(a,b\mid s,t)-\tau(T E_{s,a} T F_{t,b})}<\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Use Lin's tracial density theorem \cite[Theorem~3.2]{LinD} in
+the form \path{MIPRE.Repetition.tracialDensity}
+(\path{TracialDensity.lean}, lines 23--28). We give the translation
+to the displayed formula, with the remaining references in this
+proof relative to \path{CommutingRepetition/Tracial/}. Assume first
+that the alphabets are common to both players.
+The conclusion \texttt{TracialDensityHypothesis}
+(\path{Density.lean}, lines 63--95 and 126--138) approximates
+the entire table in the unweighted sum of absolute errors. Bob's
+effects in the approximant are initially in a commutant.
+The declaration \texttt{TraciallyEmbeddableCorrelation.}%
+\allowbreak\texttt{exists\_tracialStrategy}
+(\path{Reduction.lean}, lines 215--228) realizes exactly that
+approximant as a \texttt{TracialStrategy}
+(\path{Strategy.lean}, lines 34--62). Thus its entries are
+$\Rea\,\tau_0(\sigma^* e_{s,a}\sigma f_{t,b})$ in a common
+tracial $*$-algebra $A$, with positive $\sigma$, two positive
+partitions of unity and $\tau_0(\sigma^*\sigma)=1$.
+
+By \texttt{StdTracialAlgebra} (\path{Interface.lean}, lines
+98--144), there are bounded commuting left and right actions
+$L,R$ of $A,A^{\mathrm{op}}$, respectively, and a dense map $\iota$
+with $\langle\iota(a),\iota(b)\rangle=\tau_0(a^*b)$.
+Put $N=L(A)''$ and $\Omega=\iota(1)$. The vector state $\tau$
+of $\Omega$ is normal, agrees with $\tau_0$ through $L$ and is
+tracial by separate weak operator continuity and weak operator
+density. Since $R(A^{\mathrm{op}})\Omega=\iota(A)$ is dense,
+$\Omega$ separates $N$, giving faithfulness. In particular $N$
+is finite. The algebraic positivity here is by sums of Hermitian
+squares (\path{Interface.lean}, lines 37--45). Hence $T=L(\sigma)$,
+$E=L(e)$ and $F=L(f)$ are positive bounded operators with the
+required normalization and sums. Each $\tau(T E_{s,a} T F_{t,b})$
+is real and nonnegative by moving $F_{t,b}^{1/2}$ to both ends
+of the product. This gives exactly the asserted approximation.
+
+For different alphabets first extend to disjoint unions, using
+deterministic measurements on unused questions and zero effects
+on unused answers. After approximation restrict to the original
+questions and merge all extra answers on each side into a fixed
+legal answer. The POVM sums are preserved and the error sum
+cannot increase by the triangle inequality.
+\end{proof}
+
+\begin{lemma}[Finite tensor repetition]\label{src:repeat}
+Let $J$ be a fixed finite game with $\omega_2(J)<1$. In $J^{\otimes n}$
+sample $n$ independent question pairs and require a win in every
+coordinate. Then $\omega_2(J^{\otimes n})\to0$.
+\end{lemma}
+
+\begin{proof}
+For the free uniform case used below, exponential decay is already
+available from the free-game repetition results \cite{CS,CWY}.
+For a precise bound take
+\path{MIPRE.Repetition.quantumValue_repeat_le}
+(\path{Entangled.lean}, lines 416--439).
+The operation \texttt{Game.repeat} (\path{Direct.lean}, lines
+28--47) uses the stated product law and conjunction of predicates,
+with unrestricted measurements indexed by entire question tuples.
+The identification with $\omega_2$ was checked above.
+For nonempty answer sets $A,B$, $\eps=1-\omega_2(J)>0$ and
+every $n\ge1$ the bound, with a universal $\kappa>0$, is
+\[
+ \omega_2(J^{\otimes n})\le
+ \exp\left(-\kappa n\frac{\eps^{13}}{\eps+\log(|A||B|)}\right).
+\]
+The coefficient of $-n$ is strictly positive, proving the claim.
+\end{proof}

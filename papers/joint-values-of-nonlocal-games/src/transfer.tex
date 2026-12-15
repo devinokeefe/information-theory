@@ -1,0 +1,969 @@
+\Needspace{10\baselineskip}
+\section{A Bell score for each binary section}\label{tr:section}
+
+We transfer the construction of \cite[Sections 4--8]{Fin} to the
+three rows of Theorem~\ref{eqs:system}. The positive side supplies
+witnesses at the admitted words. The negative side bounds the
+score of an arbitrary strategy, using the gap at forbidden words.
+For a binary word $x$ write $f(x)=\sum_{j=1}^{|x|}x_j2^{-j}$.
+
+\begin{theorem}\label{tr:bell}
+Fix a language $W$ in one of the following rows. The last two
+columns specify the model for witnesses and the model for the bound.
+\[
+\begin{array}{c|c|c|c}
+ W&\text{cut}&\text{witnesses}&\text{bound}\\ \hline
+ \text{computably enumerable}&\text{lower}&\text{matrix}&
+       \text{finite tensor}\\
+ \text{co-computably enumerable}&\text{upper}&\text{finite tracial}&
+       \text{commuting}\\
+ \text{decidable}&\text{either}&\text{matrix}&\text{commuting}
+\end{array}
+\]
+Let $u$ be a word of length $h$ and $\beta=\beta_u\in[0,1]$.
+Suppose that for every nonempty binary word $x$ we have
+\[
+ ux\in W\quad\Longleftrightarrow\quad
+ \begin{cases}
+ f(x)=0\ \text{or}\ f(x)<\beta &\text{for a lower cut},\\
+ f(x)\le\beta &\text{for an upper cut}.
+ \end{cases}
+\]
+There is a rational Bell functional $L$ on a common finite question
+set with binary answers, allowing constants and marginals. Write
+\[
+ d(p)=\sum_x\Pr_p[a\ne b\mid x,x].
+\]
+In the indicated model for the bound, every correlation satisfies
+\begin{equation}\label{tr:target}
+                    L(p)\le \beta+C d(p).
+\end{equation}
+There is a sequence of common tracial PVM witnesses in the indicated
+witness model with $d(p)=0$ and $L(p)\to\beta$. One polynomial in
+$h+1$ depending only on the fixed language and row bounds the number
+of questions, a positive integer common denominator $D$, the sum $A$
+of the absolute integer coefficients of $DL$, and $C\ge0$.
+\end{theorem}
+
+We prove the theorem through the rest of the section. In the bound
+for the first row we work in matrix algebras. For the other two
+bounds we work in arbitrary finite von Neumann algebras with faithful
+normal tracial state. We do not require matrix approximation of
+any such algebra.
+
+\subsection{Estimates in a finite algebra}
+In $(M,\tau)$ put $\norm X_2^2=\tau(X^*X)$ and give the algebra a
+bounded positive weight $T$ with $\tau(T^2)\le1$. On a corner
+retain the restricted trace. On a block matrix use the unnormalized
+matrix trace tensored with $\tau$, repeating the weight on diagonal
+copies. For a rectangular map $X$ between such blocks use
+\[
+ u_T(X)=\norm{XT_s}_2,\qquad c_T(X)=\norm{T_tX-XT_s}_2,
+ \qquad q_T(F)=\tau(T^2 F)
+\]
+with source and target weights $T_s,T_t$ and $F$ square in the
+last expression. The two traces of $X^*X$ and $XX^*$ agree.
+For a nonzero corner $EME$ and weight $S$ there, replacing the trace
+by $\tau/\tau(E)$ and $S$ by $\sqrt{\tau(E)}\,S$ preserves all three
+expressions. We use this whenever applying an estimate for a tracial
+state to a corner.
+
+The variables of a finite system are contractions. Its defect is
+\begin{equation}\label{tr:defect}
+ \eps^2=\sum_R u_T(R)^2+\sum_X c_T(X)^2,
+\end{equation}
+over polynomial relations $R=0$ and generators $X$. Block relations
+are read entrywise, and we include all adjoint equations.
+Projection declarations impose self-adjointness and idempotence.
+Write $X\simeq_\eta Y$ for uniformly bounded operators with
+$u_T(X-Y)+c_T(X)+c_T(Y)=O(\eta)$. Constants are independent of
+the algebra and weight. We use the rules of
+\cite[(4.1)--(4.3)]{Fin}, which follow by moving the input weight
+to the left through a product. In particular
+\[
+ u_T(ARB)\le\norm A\big(\norm B u_T(R)+\norm R c_T(B)\big),
+ \qquad u_T(X^*)\le u_T(X)+c_T(X).
+\]
+Commutators satisfy the product rule. Telescoping a product of
+$l$ contractions, with individual errors and commutators bounded
+by $\eta$, costs at most $l^2\eta$ since a suffix of length $j$
+costs at most $(1+2j)\eta$ for that replacement.
+An approximate projection agrees with a true projection at the
+same scale. Symmetrize, then threshold at $1/2$ on its support,
+using $\abs{\Id_{[1/2,\infty)}(t)-t}\le2\abs{t^2-t}$ by squaring
+and applying the positive functional $q_T$. A self-adjoint difference
+$F$ satisfies $c_T(F)\le2u_T(F)$. For involutions on a support use
+the sign there, with sign $+1$ at zero.
+
+We give the scalar estimates since they control the order of the
+error in \eqref{tr:target}. For projections $P,Q$ we have
+\begin{equation}\label{tr:comparison}
+ \abs{q_T(P-Q)}\le\norm{PT-TQ}_2^2
+ \le\big(u_T(P-Q)+c_T(Q)\big)^2.
+\end{equation}
+Indeed the common square $\norm{PTQ}_2^2$ cancels in the difference
+of $\norm{PT}_2^2$ and $\norm{TQ}_2^2$, and the remaining two
+squares sum to $\norm{PT-TQ}_2^2$. This is
+\cite[Lemma 4.1]{Fin}.
+
+Suppose $M_0=E_t M_0 E_s$ is a bounded rectangular map of
+commutator cost $O(\eta)$ with $M_0^*M_0\simeq_\eta E_s$ and
+$M_0M_0^*\simeq_\eta E_t$ for projections $E_s,E_t$.
+Let $P_i\le E_s$ and $Q_i\le E_t$ be projections, with
+$c_T(P_i)=O(\eta)$ and $M_0P_iM_0^*\simeq_\eta Q_i$ individually.
+For $X_s=\sum_i a_iP_i-zE_s$ and $X_t=\sum_i a_iQ_i-zE_t$
+with real coefficients and bounded $\sum_i\abs{a_i}+\abs z$,
+we have
+\begin{equation}\label{tr:center}
+ \begin{aligned}
+ \abs{q_{T_t}(X_t)-q_{T_s}(X_s)}
+      &\le C'\eta u_{T_s}(X_s)+C'\eta^2,\\
+ u_{T_t}(X_t)&\le u_{T_s}(X_s)+C'\eta .
+ \end{aligned}
+\end{equation}
+As in \cite[Lemma 4.2]{Fin}, on target plus source take the sign
+$U$ of
+\[
+        \begin{pmatrix}I-E_t&M_0\\M_0^*&I-E_s\end{pmatrix}.
+\]
+Its square before taking the sign differs from $I$ by the two
+Gram defects, so the sign agrees with the displayed block at scale
+$\eta$. Extending projections by zero, $UP_iU^*\simeq_\eta Q_i$
+and $UE_sU^*\simeq_\eta E_t$. Each replacement costs $O(\eta^2)$
+in weighted trace by \eqref{tr:comparison}. With
+$\mathcal T=T_t\oplus T_s$ and $K=U^*\mathcal T U-\mathcal T$,
+we have $\norm K_2=O(\eta)$. Conjugating $X_s$ as a whole costs
+at most
+\[
+ 2u_{\mathcal T}(X_s)\norm K_2+\norm{X_s}\norm K_2^2
+\]
+in weighted trace by expansion, and at most $\norm{X_s}\norm K_2$
+in weighted norm. This proves \eqref{tr:center}. If only the
+$P_i$ are given, targets may be chosen separately by rounding
+$M_0P_iM_0^*$, whose idempotence defect is
+$M_0P_i(M_0^*M_0-E_s)P_iM_0^*$. The argument needs no equivalence
+of the two support projections.
+
+\subsection{Localizing the graded program}
+Fix $B\ge1$ for now, put $b=2^B$ and write $x(w)$ for the
+concatenation of the $B$-bit strings of the digits of a base-$b$
+word $w$, most significant bit first. At grade $k\ge0$ use the
+list of Theorem~\ref{eqs:system} at
+$n=h+B(k+1)$, with the first $h$ bits prescribed by $u$. We use
+the equations of \cite[Section 5.1 and Sections 6.1--6.7]{Fin}
+with this list printer and its finite set of formats. The four
+operand tracks suffice for all formats, including the unary pins.
+We detail the substitution and verify the estimates needed to apply
+this construction in the present models.
+
+The table has a value row for each digit, with $B$ components,
+then one row for each prescribed bit and for each remaining
+variable. A diagonal mark identifies a row component with its
+column copy. Each relation gets a separate row marked with its
+format, with marks in the operand columns indicating the argument
+numbers and components. Unary rows fix the bits of $u$. All these
+marks can be written by the same deterministic nearest-neighbor
+program of \cite[Section 6.1]{Fin}, initialized with $k+1$ unary
+marks, with $B,u$ in its finite control. It computes $n$, prints
+the list and marks the specified sites, then stays stationary.
+The polynomial time bound for the list, a polynomial number of
+scans of polynomial length to place the marks, and
+$n+1\le(B+1)(h+1)(k+1)$ give side lengths
+\[
+       L_0(k+1)^m,\qquad L_0=c_B(h+1)^m
+\]
+for both coordinates and time, with the program frozen strictly
+before the final time. The exponent $m$ can be chosen before
+$B,h$. The programs printing $u$ use $O(h+1)$ states for fixed $B$.
+The construction uses $6m$ spatial axes, two copies of the
+$m$-tuples for row, column and time. Each axis runs from $0$ to
+$k$. The $L_0$ pages in each logical coordinate are field labels.
+
+For clarity, the physical equations are \cite[(5.1)--(5.4)]{Fin}
+with grade marker $D_g$, spatial markers $D_r$, live projection
+$P$, start and end projections $L_\ell,H_r$, and spatial shifts
+$S_r$. A local field commutes by relation with the markers.
+Write $O=\prod_r L_r$ in fixed spatial order, $Z=OL_g$,
+$O_+=O(I-L_g)$ and $\widehat X=\diag_2(X)$. The origin row
+$V=(V_0,V_1)$ has $V^*V=\widehat O_+$, $VV^*=O$,
+$D_gV_l=2V_lD_g$, with spatial markers unchanged.
+We use \cite[Lemma 5.1]{Fin} with the same exponential base
+$D_{\rm cell}$ depending only on $m$ and the fixed smooth filter.
+Here are the details justifying this use.
+
+For a self-adjoint $A$ and Lipschitz function $g$,
+$c_T(g(A))\le\operatorname{Lip}(g)c_T(A)$. First take a finite
+spectral sum $\sum_i t_i e_i$ for $A$ and use the orthogonal
+$L^2$ blocks $e_iTe_j$ with multipliers $g(t_i)-g(t_j)$.
+Finite spectral step approximations converge in operator norm
+both before and after applying $g$, proving the assertion.
+For the smooth compactly supported filter $\varphi$ of
+\cite[(5.11)--(5.12)]{Fin} set $\varphi_j(s)=\varphi(2^js)$.
+For self-adjoint $A,A'$ of norm at most two and a contraction $F$,
+\[
+ u_T(\varphi_j(A)F-F\varphi_j(A'))
+ \le C'2^j u_T(AF-FA')+C'4^j c_T(A').
+\]
+Indeed, integrate
+$\ii e^{\ii(t-s)A}(AF-FA')e^{\ii sA'}$ from $0$ to $t$.
+Moving the weight through the last exponential costs at most
+$\abs s c_T(A')$ by the same integral identity applied to its
+commutator. Fourier inversion with $t$ scaled by $2^j$ now gives
+the bound, since the first two absolute moments of the Fourier
+transform are finite. The integrals hold in operator norm and
+multiplication by the fixed weight is continuous into $L^2$.
+
+The rest of the proof of that lemma consists of product
+replacements, scalar bounds and supported rounding as above.
+In particular the product filters use at most $6m+1$ factors,
+and each filter exchange at grade $k$ costs $O_m(16^k\eps)$
+by the preceding two bounds. For a product filter $B_e$ at
+$e=(k,\mathbf c)$, the predecessor step \cite[(5.14)]{Fin}
+uses $U=S_r^*$ for a positive spatial coordinate, or $U=V_0$
+at a positive grade origin. It gives
+$UB_e\simeq B_{e'}U$ and $U^*U B_e\simeq B_e$ at this scale,
+where $e'$ decreases the corresponding coordinate by one.
+For the idempotence defect or a marker defect
+$(D_\ell-2^{-e_\ell}I)B_e$, denoted $F_e$, these equations give
+$U^*UF_e\simeq F_e$ and $UF_e\simeq a F_{e'}U$, where $a=1/2$
+for the decreased marker and $1$ otherwise. Hence
+$u_T(F_e)\le u_T(F_{e'})+O_m(16^k\eps)$ by contractivity and
+the suffix estimate. The root bounds follow from the start
+filter argument of \cite[Section 5.2]{Fin}, which uses the
+Lipschitz estimate for a clipped linear function. At most
+$(6m+1)k$ steps reach the root, and the end-marker division by
+$2^{-k}$ takes place only after descent.
+The paths in \cite[(5.15) and Section 5.2]{Fin} use compressed
+contractions, so exchanges and changes along a path have polynomial
+cost in its length on top of the localization scale. This proves
+the same estimates for each field with no dependence on the
+number of fields. In particular there are origin projections
+$E_k$ with $E_0\simeq Z$, $OE_k\simeq E_k\simeq E_k O$ and
+$FE_k\simeq E_k F$ for local fields. At scale
+$D_{\rm cell}^{k+1}\eps$, for $M_k=E_kV\widehat E_{k+1}$ we have
+\begin{equation}\label{tr:gram}
+ E_kV\simeq M_k\simeq V\widehat E_{k+1},\qquad
+ M_k^*M_k\simeq\widehat E_{k+1},\qquad M_kM_k^*\simeq E_k .
+\end{equation}
+These are the block estimates of \cite[(5.9)]{Fin}.
+Every pull to $E_k$ along a spatial path satisfies the product
+and neighbor rules of \cite[(5.5)--(5.8)]{Fin}.
+
+For the following comparisons write $\mathcal P_B(h,k)$ for a
+polynomial in $h+1,k+1$ which may increase a fixed number of times.
+The scale will be
+\[
+             \delta=\mathcal P_B(h,k)D_0^{k+1}\eps
+\]
+with $D_0$ independent of $B,h$. We recall how the table equations
+give this dependence. The reflected order of
+\cite[Section 6.2]{Fin} makes a logical neighbor one physical
+step, a page change or a boundary value. The direction masks
+are obtained from the start, end and parity fields. Thus each
+neighbor in the update equation \cite[(6.4)]{Fin} pulls to the
+required value, and summing its truth table has polynomial cost
+in the alphabet size. For two arbitrary sites, corresponding
+primary and secondary axes with markers $D_r,D_{r'}$ are tested
+by a local projection $J^{=}$ and a contraction $R$ with
+\[
+ J^{=}(D_r-D_{r'})=0,\qquad
+ (I-J^{=})D_rD_{r'}=R(D_r-D_{r'}).
+\]
+The unequal pull values differ by at least $2^{-k}$, and equal
+values have product at least $4^{-k}$. Thus each comparison costs
+at most a multiple of $4^k$ times the cell error. The finitely
+many comparisons are multiplied as masks after this division.
+Identifying copies on the diagonal mask, using constancy on unused
+axes and imposing commutation across copies enforces all pairwise
+symbol commutators and all digit commutators with digits, symbols
+and table fields at arbitrary sites. This costs a single factor
+$4^k$ in the base. No commutation between unrelated data operands
+is required.
+
+More precisely, let $a$ be the first row axis. The position digit
+fields $P_d$ vary only along $a$, the terminal fields $A_d$ are
+constant along all spatial axes and $H_a(A_d-P_d)=0$.
+Both families resolve $P$. The additional strip row $V^\circ$ of
+\cite[Section 6.4]{Fin} has the same marker action as $V$ and
+$V_l=OV_l^\circ O$. It commutes blockwise with $P_d$ and the
+forward shift $S_a$. The strip carries positions $0,\ldots,k$
+from the child to the parent, killing the extra child position.
+This gives the forward commutation also at the upper boundary.
+By \cite[(5.7)--(5.8)]{Fin} one can therefore move the row past
+the $j$ forward steps to position $j\le k$ and back in a pull.
+The compressed row at the origin agrees with $M_k$.
+Repair each pulled digit family on $E_k$ separately. Compress
+each successive symmetrized candidate to the complement of the
+previously chosen projections and round there, using the remaining
+complement for the last outcome. Products with earlier choices
+are small on either side by orthogonality and the previous
+replacements, and the sum equation justifies the last choice.
+This costs a factor depending only on $b$, once per family.
+The resulting PVMs satisfy
+\begin{equation}\label{tr:digits}
+ P^{(k)}_{k,d}\simeq E_k A_d E_k,\qquad
+ P^{(k)}_{j,d}M_k\simeq M_k\widehat P^{(k+1)}_{j,d}
+                 \quad(0\le j\le k),
+\end{equation}
+with the stated commutator bounds. Thus \cite[(6.1)]{Fin} holds
+here with the same two distinct rows.
+
+\subsection{A single word and its spectral cuts}
+Fix $w=d_0\cdots d_k$. As in \cite[Sections 6.6--6.7]{Fin}
+form the ordered product $\prod_{j=0}^k P^{(k)}_{j,d_j}$.
+Reversing it or sorting the factors of its square into adjacent
+pairs takes at most $(2k+2)^2$ interchanges, each of cost
+$O((k+1)\delta)$ by the suffix estimate. Thus it agrees with a
+projection $G\le E_k$ by rounding, enlarging the polynomial in
+$\delta$. The argument also applies to initial subproducts.
+Moving a digit projection next to its own factor gives
+$P^{(k)}_{j,d}G\simeq\Id_{\{d=d_j\}}G$. Moving any pulled
+symbol or table variable $X$ through the product gives
+$u_T([X,G])=O(\delta)$, also for $X^*$.
+
+Compress the entire pulled list to $GMG$ and use $S=GTG$,
+$\rho=\norm S_2$. The list consists of symbol projection,
+resolution, orthogonality, pairwise commutation, initialization
+and update equations, the digit pins now read as scalar bits of
+$x(w)$, and the marked equations of the final table. A mark
+multiplies on the left the difference of row and column copies,
+the difference of an operand and its named column, or the format
+residual on its operand variables. Here the indicator of the mark
+is the sum of symbol projections carrying it. Inserting $G$ between
+letters, using the preceding commutations and the suffix bound,
+preserves all residual estimates with polynomial loss. For a
+supported expression $F$, $\norm{FS}_2\le\norm{FT}_2$, and
+\[
+ \norm{[GXG,S]}_2\le c_T(X)+2c_T(G)
+\]
+by separating the two off-diagonal blocks of $T$. With another
+enlargement of $\mathcal P_B$, all residuals in $u_S$ and all
+individual commutators with $S$ are bounded by $\delta$.
+The number of terms and the coefficient sums are polynomial in
+$h+1,k+1$. This verifies the bound corresponding to
+\cite[(6.5)--(6.6)]{Fin}.
+
+We prove the spectral cut estimates of \cite[(6.7)--(6.9)]{Fin}
+for arbitrary spectral measures. For related spectral cuts in
+the study of almost synchronous correlations see Marrakchi and
+de la Salle \cite[Propositions 1.3--1.4 and Corollary 1.6]{MD}.
+Here we need estimates on all the compressed words and their
+integrated squared errors. Let
+$J_s=\Id_{[s,\infty)}(S^2)$ in $GMG$ for $s>0$. Normality and
+the spectral theorem give
+\[
+ \int_0^\infty\tau(J_s)\,ds=\rho^2,\qquad
+ \int_0^\infty\norm{FJ_s}_2^2\,ds=\norm{FS}_2^2 .
+\]
+Indeed the second integral integrates the spectral measure against
+the normal functional $\tau(F^*F\,\cdot\,)$. For any corner
+contraction $X$,
+\begin{equation}\label{tr:leak}
+ \int_0^\infty\norm{(G-J_s)XJ_s}_2^2\,ds
+ \le\norm{SX-XS}_2\norm{SX+XS}_2
+ \le 2\rho c_S(X).
+\end{equation}
+For a finite spectral sum $S=\sum_i\lambda_i e_i$ the left side is
+$\sum_{i,j}\norm{e_i X e_j}_2^2(\lambda_j^2-\lambda_i^2)_+$.
+Factor each difference of squares and use Cauchy--Schwarz.
+For general $S$ use nonnegative spectral step approximations
+converging in operator norm. Their cuts converge in $L^2$ to
+$J_s$ outside the countable set of atoms of the spectral trace
+measure of $S^2$, by scalar dominated convergence. This proves
+measurability up to a null set for the integrands, also for
+polynomials in the compressed variables. The leakage integrands
+are bounded by $\tau(G)$ on a common bounded interval and vanish
+elsewhere. Dominated convergence proves \eqref{tr:leak}.
+
+Write $d_s=\tau(J_s)$, and let $t_s^2$ be the sum of squared
+unnormalized residuals after cutting every variable to $J_s$
+and using identity $J_s$. For a relation $R$ of degree $e$ and
+absolute coefficient sum $a$, its contribution integrated over
+$s$ is at most
+\begin{equation}\label{tr:slice}
+                  2\delta^2+4e^2 a^2\rho\delta .
+\end{equation}
+In a word start with $J_s R J_s$ and insert intermediate cuts
+from the right. Each difference has a factor $(G-J_s)XJ_s$
+and the other factors are contractions. Minkowski's inequality in
+the integrated $L^2$ norm gives a cost at most $ea\sqrt{2\rho\delta}$
+in addition to the uncut cost $\delta$. This proves
+\eqref{tr:slice}, including words with adjoints.
+
+Suppose $ux(w)\notin W$. On a slice of positive trace use
+$J_s M J_s$ with trace divided by $d_s$, which remains in the
+model for the bound. Apply the simultaneous projection repair
+of Lemma~\ref{eqs:abelian} to all symbol variables, including
+every space-time location. The normalized $2$-norm change per
+symbol is at most $\mathcal P_B(h,k)t_s/\sqrt{d_s}$.
+Substituting in the bounded-degree equations has the same type of
+bound by telescoping. On the joint spectral atoms of the repaired
+commuting projections all symbol resolution, orthogonality,
+initialization and update residuals are integers. Thus the total
+normalized trace of atoms failing any of these tests is at most
+the sum of their squared normalized residuals, bounded by
+$\mathcal P_B(h,k)t_s^2/d_s$. On every other atom the initialized
+deterministic tape gives precisely the prescribed terminal flags.
+Every symbol differs from its prescribed scalar by at most one
+on the failing part. Replacing flags by their correct scalar
+values therefore still costs at most
+$\mathcal P_B(h,k)t_s/\sqrt{d_s}$ per equation, by summing over
+their symbols. This uses no commutation of symbols with the
+operand variables.
+
+Diagonal marks now identify columns with value rows to this
+accuracy. Operand marks then identify each argument with its
+value row, also for repeated arguments. The unary rows for $u$
+and the digit pins for $x(w)$ allow substitution of all input
+scalars as in Remark~\ref{eqs:prefix}. Hence every residual of the
+original list has normalized norm at most
+$\mathcal P_B(h,k)t_s/\sqrt{d_s}$. The negative gap of
+Theorem~\ref{eqs:system} gives
+$d_s\le\mathcal P_B(h,k)t_s^2$. This holds also on zero trace
+slices, where $J_s=0$ by faithfulness. The inequality concerns
+only the original slice residuals, so none of the repairs has to
+be chosen measurably. Integrating and using \eqref{tr:slice} gives
+\[
+               \rho^2\le\mathcal P_B(h,k)(\delta^2+\rho\delta).
+\]
+When $\rho>\delta$ divide by $\rho$, and otherwise use $\rho\le
+\delta$ directly. Since
+$u_T(G)^2=\rho^2+\norm{GT(I-G)}_2^2\le\rho^2+c_T(G)^2$,
+this proves the forbidden-word estimate
+\begin{equation}\label{tr:forbid}
+ ux(w)\notin W\quad\Longrightarrow\quad
+ u_T(G)\le\mathcal P_B(h,k)D_0^{k+1}\eps .
+\end{equation}
+It holds for each particular word with a uniform constant.
+
+The finite system has polynomially many terms in $h+1$ for fixed
+$B$. Only a fixed number of page and symbol labels occur in any
+test and the physical masks have bounded degree. The formats have
+fixed degree and a fixed common denominator, so these bounds hold
+after expanding, with polynomial absolute coefficient sum. All
+losses after localization and the two-site tests were polynomial.
+We also allow the polynomial cost of a bounded number of further
+sorts or telescopings of words of length at most $2k+2$. Collect
+these powers first and use $(k+1)^j\le C_j 2^k$ once. As in
+\cite[(7.3)]{Fin} we obtain a common scale
+\begin{equation}\label{tr:scale}
+       \eta_k=p_B(h+1)\Lambda^{k+1}\eps,\qquad
+       \Lambda\ge2\ \text{independent of } B,h .
+\end{equation}
+We may now fix $B$ with $b\ge8$ and $2\Lambda^2/b<1$.
+All constants below may depend on this choice.
+
+\subsection{Choosing the expansion}
+The next digits enter the proof only. Put $\beta_0=\beta$ and
+$\beta_{k+1}=b\beta_k-a_k$, where
+\[
+ a_k=\begin{cases}
+  \max(0,\lceil b\beta_k\rceil-1)&\text{for a lower cut},\\
+  \min(b-1,\lfloor b\beta_k\rfloor)&\text{for an upper cut}.
+ \end{cases}
+\]
+The tails are in $[0,1]$. The fraction of the first $k+1$ digits
+is $\beta-b^{-k-1}\beta_{k+1}$. In the lower case all tails stay
+positive if $\beta>0$ and the zero clause covers $\beta=0$.
+In the upper case equality is allowed. Thus all these words
+are admitted. Replacing $a_k$ by $d>a_k$ gives the fraction
+\[
+            \beta+b^{-k-1}(d-a_k-\beta_{k+1}).
+\]
+For the lower case this is positive and at least $\beta$.
+For the upper case it is strictly greater than $\beta$, since
+$\beta_{k+1}<1$ whenever an increase is possible. At $\beta=1$
+there is no possible increase. This is the only distinction between
+the two cuts in the score estimate.
+
+\subsection{The weighted score}
+We use the additional equations of \cite[(7.4)--(7.7)]{Fin}.
+Put $\mathcal L(X)=V\widehat X V^*$ using the origin row.
+The following fields through the atom equations are local and
+supported on $O$ on both sides. Take a projection $N$, self-adjoint
+$U_r$ with $U_r^2=O$, and projections $P_{r,+},P_{r,-},D_r^\circ,R_{r,l}$
+for $r=0,1$ and $1\le l<b$. Write
+\begin{align*}
+ B_r&=P_{r,+}+P_{r,-}-D_r^\circ,\qquad
+ Q_r=\sum_{l=1}^{b-1}(R_{r,l}-U_rR_{r,l}U_r),\\
+ H&=N+\tfrac12\sum_{r=0}^1(B_r-U_rB_rU_r)
+       =\sum_{\nu=1}^{13} c_\nu X_\nu ,
+\end{align*}
+keeping each conjugated projection as one term. Require
+\begin{equation}\label{tr:angle}
+ bB_r-\mathcal L(B_r)=Q_r,\qquad
+ \mathcal L(U_r X U_r)=U_r\mathcal L(X)U_r
+       \quad(X=P_{r,+},P_{r,-},D_r^\circ).
+\end{equation}
+For the expressions
+$N, OA_dO, \mathcal L(N), R_{r,l}, U_rR_{r,l}U_r$ take one
+atom per bit pattern satisfying the scalar identities
+\begin{equation}\label{tr:atoms}
+      \sum_d OA_dO=1,\qquad
+      bN-\sum_d d\,OA_dO-\mathcal L(N)+\sum_r Q_r=0 .
+\end{equation}
+The atoms are projection variables resolving $O$ orthogonally.
+Equate each expression to the sum of atoms with that bit set.
+The patterns include the one with digit zero and all nondigit
+bits zero.
+
+Fix $J_0>(6m)!\,2^{6m+1}$ integral as in \cite[Section 5.3]{Fin}.
+Use a row $J$ of $J_0$ contractions and full-space projections
+$Y_\nu$, without locality conditions, and impose
+\begin{equation}\label{tr:full}
+ J^*J=\diag_{J_0}(Z),\qquad JJ^*=I,\qquad
+ Y_\nu=J\diag_{J_0}(ZX_\nu Z)J^* .
+\end{equation}
+Set $Y=\sum_\nu c_\nu Y_\nu$. We claim that, with the $Y_\nu$
+actual projections, every assignment in the algebra for the
+bound satisfies
+\begin{equation}\label{tr:weighted}
+             q_T(Y)\le\beta\,\tau(T^2)+p(h+1)\eps^2
+\end{equation}
+for a fixed polynomial $p$. The added equations have bounded
+size independent of $h$.
+
+Work at scale $\eta_k$ on $E=E_k$. Inserting $E$ between local
+fields costs $O(\eta_k)$ per bounded product by localization.
+Round compressed projections and involutions on $E$, since
+$EOE\simeq E$. Use subscript $k$ for these choices and expressions
+in them. Put $P_{k,d}=P^{(k)}_{k,d}$ and
+$D_k^{\rm dig}=\sum_d dP_{k,d}$. We will use
+\begin{equation}\label{tr:balance}
+ \begin{gathered}
+ b H_k=D_k^{\rm dig}+\wt H+F_k,\qquad
+ \wt H=\sum_\nu c_\nu\wt X_\nu,\qquad
+ \wt X_\nu\simeq M_k\widehat X_{\nu,k+1}M_k^*,\\
+ u_T(F_k)\le C_b\eta_k,\qquad \abs{q_T(F_k)}\le C_b\eta_k^2
+ \end{gathered}
+\end{equation}
+with actual projection targets $\wt X_\nu\le E$.
+To see this, \eqref{tr:gram} allows replacement of $EV,V^*E$
+by $M_k,M_k^*$. Moving the child support through local child
+fields then gives $E\mathcal L(X)\simeq\mathcal L(X)E$ and
+$E\mathcal L(X)E\simeq M_k\widehat X_{k+1}M_k^*$.
+The neighboring scale is just $\Lambda\eta_k$. Choose targets
+for $N,P_{r,\pm},D_r^\circ$ by the rounding after
+\eqref{tr:center}. For conjugated terms use the conjugates of
+the last three targets by $U_{r,k}$, justified by \eqref{tr:angle}.
+This gives all the indicated comparisons with their individual
+commutators. Write $\wt B_r$ for the combination of the three
+unconjugated targets.
+
+Repair the compressed atoms to a resolution of $E$ by the successive
+complement construction used for digits. There are a fixed number
+for this base. The bit projections $N_k,P_{k,d},\wt N,R_{r,l,k}$
+and $U_{r,k}R_{r,l,k}U_{r,k}$ agree with their respective sums of
+these atoms at scale $\eta_k$. By \eqref{tr:comparison} and the exact scalar
+identities on the atoms, the residual
+\[
+ F^{(0)}=bN_k-D_k^{\rm dig}-\wt N+\sum_r Q_{r,k}
+\]
+has weighted norm $O_b(\eta_k)$ and weighted trace $O_b(\eta_k^2)$.
+For $F^{(r+1)}=bB_{r,k}-\wt B_r-Q_{r,k}$ the first equation
+of \eqref{tr:angle} gives weighted norm $O_b(\eta_k)$.
+Extend $U_{r,k}$ by the identity on $I-E$ to a unitary $U$.
+Its commutator cost is $O_b(\eta_k)$, so the conjugation estimate
+in the proof of \eqref{tr:center} gives
+$\abs{q_T(F^{(r+1)}-UF^{(r+1)}U^*)}=O_b(\eta_k^2)$.
+The norm cost is $O_b(\eta_k)$ as well. Adding half of each
+difference to $F^{(0)}$ gives $F_k$ of \eqref{tr:balance}
+since $UQ_{r,k}U^*=-Q_{r,k}$. This verifies the quadratic estimate
+of \cite[(7.8)]{Fin} in the present algebra.
+
+\subsection{Following the true digits}
+Put $R_k^-=\prod_{j<k}P^{(k)}_{j,a_j}$ in increasing order,
+with $R_0^-=E_0$. Round $P_{k,d}R_k^-P_{k,d}$ on $P_{k,d}$
+to a projection $C_{k,d}$. The adjacent interchanges already
+estimated show agreement with the word product $R_k^- P_{k,d}$
+and hence with its rounded projection. Take
+$G_k=\sum_d C_{k,d}\simeq R_k^-$, with $C_{0,d}=P_{0,d}$
+and $G_0=E_0$. By \eqref{tr:forbid} and the digit convention,
+\begin{equation}\label{tr:history}
+ d>a_k\ \Longrightarrow\ u_T(C_{k,d})\le C_b\eta_k,\qquad
+ C_{k,a_k}\simeq_{\eta_k} M_k\widehat G_{k+1}M_k^* .
+\end{equation}
+For the second assertion move $M_k$ to the left through the
+true word product using \eqref{tr:digits}. Every replacement
+has just one row and a suffix with commutator cost at most the
+sum over its factors. The loss is polynomial in $k+1$, already
+allowed in \eqref{tr:scale}. Replace the child product by
+$\widehat G_{k+1}$, multiply by $M_k^*$ and use
+\eqref{tr:gram}. In particular each grade's projection is
+constructed directly from its own digits.
+
+Now set
+\[
+ K_k=E_k-(1-\beta_k)G_k,\quad
+ \wt K=E_k-(1-\beta_{k+1})C_{k,a_k},\quad
+ Z_k=D_k^{\rm dig}+\wt K-bK_k .
+\]
+On $P_{k,d}-C_{k,d}$ the scalar of $Z_k$ is $d+1-b$.
+On $C_{k,d}$ for $d\ne a_k$ it is $d+1-a_k-\beta_{k+1}$,
+and on $C_{k,a_k}$ it is zero. These projections resolve $E_k$.
+For $-b\le z\le0$ we have $z+z^2/b\le0$, and every positive
+entry is at most $b$ on a projection of weighted trace
+$O_b(\eta_k^2)$ by \eqref{tr:history}. Thus
+\[
+               q_T(Z_k)\le -s_k^2/b+C_b\eta_k^2,
+               \qquad s_k=u_T(Z_k).
+\]
+With $X_k=H_k-K_k$, $v_k=u_T(X_k)$ we have
+$bX_k=Z_k+(\wt H-\wt K)+F_k$.
+Apply \eqref{tr:center} to $M_k$ with the thirteen repeated
+child projections and the repeated $G_{k+1}$ of coefficient
+$1-\beta_{k+1}$, subtracting the repeated child support.
+The targets are supplied by \eqref{tr:balance} and \eqref{tr:history}.
+The repeated source has twice the weighted trace and $\sqrt2$
+times the weighted norm. Consequently
+\begin{align*}
+ b q_T(X_k)&\le 2q_T(X_{k+1})-s_k^2/b+
+             C_b\eta_k v_{k+1}+C_b\eta_k^2,\\
+ b^2v_k^2&\le3s_k^2+6v_{k+1}^2+C_b\eta_k^2 .
+\end{align*}
+Add $1/(4b)$ times the second line to the first and bound the
+mixed term by $v_{k+1}^2/4+C'_b\eta_k^2$. Since $b\ge8$, this
+gives the recursion of \cite[(7.12)]{Fin},
+\[
+ \Phi_k=q_T(X_k)+v_k^2/4
+ \ \le\ (2/b)\Phi_{k+1}+C_b''\eta_k^2 .
+\]
+All $\Phi_k$ are uniformly bounded by the projection coefficients
+and $\tau(T^2)\le1$. Iterating in this single assignment gives
+\[
+ \Phi_0\le C_b'' p_B(h+1)^2\Lambda^2\eps^2
+                  \sum_{k\ge0}(2\Lambda^2/b)^k ,
+\]
+since the terminal term tends to zero. The series converges by
+the choice of $B$. Finally $X_0=H_0-\beta E_0$. Apply
+\eqref{tr:center} to $J\diag_{J_0}(E_0)$ with target support $I$.
+Its Gram and termwise estimates follow from $E_0\simeq Z$ and
+\eqref{tr:full}, using the actual $Y_\nu$ as targets. This yields
+\[
+ q_T(Y)-\beta\tau(T^2)\le J_0q_T(X_0)+C'\eta_0v_0+C'\eta_0^2
+                      \le J_0\Phi_0+C''\eta_0^2 ,
+\]
+which proves \eqref{tr:weighted}.
+
+\subsection{Tracial assignments approaching the score}
+Fix a cutoff $K$. For each $0\le k\le K$ obtain an exact
+model $(M_k',\tau_k)$ of the list for $ux(a_0\cdots a_k)$
+from Theorem~\ref{eqs:system}. Use their finite spatial tensor
+product $\mathcal D_K$ with product trace. On the tensor product
+of the tracial GNS spaces the product vector defines a normal
+state, tracial by separate weak continuity from the algebraic
+tensor product. It is separating because the commuting right
+actions have cyclic orbit on it. This gives a faithful normal
+trace. In the matrix witness rows $\mathcal D_K$ is a matrix
+algebra.
+
+Set $h_{K+1}=0$ and $bh_k=a_k+h_{k+1}$ downwards. Choose a
+positive integer $n_0$ so divisible that $n_k=n_0 2^{-k}$ is
+even and $n_k h_k$ integral for every $k\le K$. Use
+$M_{J_0n_0}(\C)\,\overline\otimes\,\mathcal D_K$ with normalized
+product trace and weight $I$. The grade $k$ box has $(k+1)^{6m}$
+cells each of matrix multiplicity $n_k$, leaving room for padding
+by the choice of $J_0$ and
+$\sum_{k\ge0}(k+1)^{6m}2^{-k}\le (6m)!\,2^{6m+1}$.
+Use the shifts, dyadic markers, scalar controls, digits and
+links of \cite[Sections 5.3 and 6.9]{Fin} on this matrix factor.
+Specifically, each origin link identifies the two child copies
+with consecutive halves of the parent. The strip link repeats
+this on the common positions. At a grade $k$ table site use the
+designated data from $M_k'$ in its own tensor factor, constant
+over the cell multiplicity. Identical copies are used wherever
+the table requires them. All list equations hold there and
+every digit and control test is scalar on each cell. The links
+need only transport the consistent digits and the fields described
+below. No identification of the algebras $M_k'$ is required.
+
+For completeness we describe the two matchings of
+\cite[Section 7.7]{Fin} on the grade $k$ origin. In its cyclic
+basis $j=0,\ldots,n_k-1$ put
+\[
+ t_j=\{(j+1)h_k\},\qquad
+ N(j)=\lfloor(j+1)h_k\rfloor-\lfloor jh_k\rfloor ,
+\]
+where braces denote fractional part. Then $N(j)+t_j-t_{j-1}=h_k$
+also at the wrap, since $t_{n_k-1}=0$. Use these bits for the
+diagonal of $N$. Edges $j\to j+1$ of source parity $r$ form a
+matching, with involution $U_r$ swapping endpoints.
+On an edge of flow $t=t_j>0$ use $D_r^\circ=I$ and let
+$P_{r,\pm}$ project onto
+$\sqrt{(1+t)/2}\,\ket j\pm\sqrt{(1-t)/2}\,\ket{j+1}$.
+At zero flow set all three projections to zero. Thus $B_r$
+has block $\diag(t,-t)$ and $H=h_k I$ on the whole origin.
+
+Define $t'_j,N'(j)$ by the same formulas at $h_{k+1}$ in parent
+indices. These are the repeated child data, zero at the cutoff.
+The child size is even when present, so parity agrees. The only
+edges reconnected by the parent permutation are the two child
+wraps of the odd matching. The three projections vanish on their
+endpoints for that matching, proving the conjugation relations
+of \eqref{tr:angle}. Now
+\[
+ q_j=bt_j-t'_j=\lfloor bt_j\rfloor,\qquad
+ bN(j)-a_k-N'(j)+q_j-q_{j-1}=0 .
+\]
+Take $R_{r,l}$ to indicate sources of parity $r$ with $q_j\ge l$.
+This gives $Q_r$ with blocks $\diag(q_j,-q_j)$ and verifies the
+first equation of \eqref{tr:angle}. The second displayed identity
+and the scalar terminal digit give the allowed patterns of
+\eqref{tr:atoms}. Use their level sets as atoms. Extend all
+these local fields by zero away from the origins. Map the $J_0$
+copies of the root unitarily onto the whole matrix factor and use
+\eqref{tr:full} to define actual projections. Then $Y=h_0 I$.
+The only residuals, apart from adjoints, are the two missing
+target projections of the origin and strip rows at grade $K$,
+of total normalized trace $(K+2)2^{-K}/J_0$. Thus $\eps\to0$
+and $q_I(Y)\to\beta$, since $\beta-h_0=b^{-K-1}\beta_{K+1}$.
+
+\subsection{Converting the weighted system to projection tests}
+We verify the extension of \cite[Lemma 8.2]{Fin}. We want binary
+yes projections $P_x$, with $P_{x,1}=P_x$, $P_{x,0}=I-P_x$,
+a reward $R$ linear in the yes projections, affine tests
+$\mathcal F$ and a list $\mathcal S$ of ordered pairs of events
+$i=(x,a),j=(y,b')$. Write $P_i=P_{x,a}$ and put
+\begin{equation}\label{tr:tests}
+ t^2=\sum_x c_T(P_x)^2+\sum_{F\in\mathcal F}u_T(F)^2
+                      +\sum_{(i,j)\in\mathcal S}u_T(P_iP_j)^2 .
+\end{equation}
+Our goal is $q_T(R)\le\beta\tau(T^2)+K't^2$ with an integer
+$K'$ polynomially bounded in $h+1$.
+
+Take a degree bound $e\ge2$ and common denominator $\Delta$ for
+the weighted system and reward. By Lemma~\ref{eqs:comparison}
+each contraction $D$ has $D=U|D|$ with $U$ unitary. It is the
+average of the two unitaries $U(|D|\pm\ii\sqrt{I-|D|^2})$.
+Replace every generator formally by such an average of letters,
+and adjoints by averages of inverses. Expand each relation $G$
+as $\sum_w g_{G,w}w$ with $\sum_w\abs{g_{G,w}}\le\abs G_1$,
+where $\abs{\cdot}_1$ denotes the absolute coefficient sum.
+Use labels for the empty word, all signed letters and all word
+prefixes. List the products of each label with the empty word
+on both sides, each unsigned letter with its inverse on the
+right, and each prefix of length at least two as its predecessor
+times the last signed letter.
+
+A triple consists of three binary yes projections, tested by the
+affine sum equation with right side $I$ and by all ordered
+overlaps of distinct members in $\mathcal S$. Use one coordinate
+triple $A_1,A_2,A_3$. Make three copies of the following tests,
+cyclically permuting these coordinates and sharing only this
+triple. For each label $w$ and $i<j$ use two triples with
+outcomes $+,-,0$, and differences $X=X_{ij}(w)=P_+-P_-$,
+$X'=P'_+-P'_-$. Impose the affine equations of
+\cite[(8.4)--(8.6)]{Fin},
+\begin{align*}
+ P_++P_-&=A_i+A_j=P'_++P'_-,\qquad
+                 5X'=3X+4(A_i-A_j),\\
+ 3P&=I+X_{12}(v)+X_{23}(w)+X_{13}(z)\quad(vw=z),\\
+ 0&=\sum_w g_{G,w}X_{12}(w)\qquad\quad\ \ \text{for each }G ,
+\end{align*}
+with fresh binary $P$ for each listed product. For each $Y_\nu$
+let $\overline X_\nu$ average the two corresponding unsigned
+letter differences on coordinates $1,2$. Use fresh yes projections
+$Q_{\nu,1},Q_{\nu,2},P'_\nu$ and impose
+\[
+ Q_{\nu,i}(I-A_i)=0\quad(i=1,2),\qquad
+ 2P'_\nu=Q_{\nu,1}+Q_{\nu,2}+\overline X_\nu .
+\]
+The first tests in $\mathcal S$ use the actual no outcomes of
+the coordinate questions. The last equation is affine. Use
+$R=\sum_{\text{cyclic orders}}\sum_\nu c_\nu Q_{\nu,1}$.
+
+For an arbitrary assignment of binary projections repair each
+triple by the successive complement method at scale $t$.
+In particular the second member changes by $O(t)$ on compression
+away from the first since both ordered overlaps are tested.
+The remaining complement works by the sum test. Each affine
+residual now costs $O((1+\abs F_1)t)$ and each support residual
+$O(t)$. Use the common repaired coordinate projections in all
+orders and set $T_i=A_iTA_i$, $T^\circ=\sum_i T_i$. Then
+\[
+ \norm{T-T^\circ}_2^2=\tfrac12\sum_i c_T(A_i)^2=O(t^2),
+ \qquad \sum_i\tau(T_i^2)\le\tau(T^2).
+\]
+Changing the weight for a bounded expression costs at most its
+norm times $\norm{T-T^\circ}_2$ in weighted norm and twice this
+in the commutator. Each rectangular block now inherits the bounds
+with its source and target weights. In the decoding below use
+$\simeq_t$ for this block convention.
+
+Write $A=A_i+A_j$, $D=A_i-A_j$. The repaired triples give
+$X^3=X$ and $X^2\simeq_t A\simeq_t (X')^2$, so
+$X(I-A)=X(X^2-A)\simeq_t0$, also on the left. Squaring
+$5X'\simeq_t 3X+4D$ gives $XD+DX\simeq_t0$. Its two diagonal
+blocks are twice the corresponding diagonal blocks of $X$ up
+to signs. Hence $X$ agrees with just its $(i,j)$ block
+$M_{ij}(w)$ and the adjoint block. Squaring gives
+\[
+ M_{ij}(w)M_{ij}(w)^*\simeq_t A_i,\qquad
+ M_{ij}(w)^*M_{ij}(w)\simeq_t A_j .
+\]
+If $D_0'$ is the right side of the product test with left side
+$3P$, the $(1,3)$ block of $(D_0')^2-3D_0'\simeq_t0$ gives
+$M_{12}(v)M_{23}(w)\simeq_t M_{13}(z)$.
+Put $C_0=M_{12}(\varnothing)$, $D_1=M_{23}(\varnothing)$ and
+$Z(w)=M_{12}(w)C_0^*$ in $A_1MA_1$. The two empty products give
+$M_{12}(w)D_1\simeq_t M_{13}(w)\simeq_t C_0 M_{23}(w)$.
+Consequently
+\[
+ Z(v)Z(w)\simeq_t M_{12}(v)M_{23}(w)D_1^*C_0^*
+                \simeq_t M_{13}(z)D_1^*C_0^*\simeq_t Z(z).
+\]
+The Gram estimates imply $Z(\varnothing)\simeq_t A_1$ and
+$Z(v)^* Z(v)\simeq_t A_1$, so the inverse test yields
+$Z(v^{-1})\simeq_t Z(v)^*$.
+
+Decode each generator by averaging its two unsigned $Z$ letters.
+The result is a contraction of commutator cost $O(t)$.
+Taking block $(1,2)$ of the relation test and multiplying on
+the right by $C_0^*$ costs $O((1+\abs G_1)t)$, since moving the
+weight past this factor costs at most $O(\abs G_1t)$. At most
+$e$ prefix products per word replace labels by actual products,
+so the decoded relation has weighted error $O_e((1+\abs G_1)t)$.
+This is the estimate in \cite[(8.11)]{Fin}.
+
+For each $\nu$ the two support tests and their adjoint estimates
+give $Q_{\nu,i}\simeq_t A_iQ_{\nu,i}A_i$. Round these compressions
+to projections $Q_{\nu,i}^\circ\le A_i$. Let $M_\nu$ be block
+$(1,2)$ of $\overline X_\nu$. In the test for $2P'_\nu$ use only
+the rounded projections and the two off-diagonal blocks of
+$\overline X_\nu$. The resulting right side $D_2$ has
+$D_2^2-2D_2\simeq_t0$. Its first diagonal block gives
+$M_\nu M_\nu^*\simeq_t Q_{\nu,1}^\circ$.
+The decoded variable $\overline Y_\nu=M_\nu C_0^*$ thus satisfies
+\[
+ Q_{\nu,1}^\circ\simeq_t
+       \overline Y_\nu\overline Y_\nu^*\simeq_t\overline Y_\nu
+\]
+by the Gram and explicit projection equations. Substitute these
+actual projections for the decoded reward variables. The same
+relation bounds hold by telescoping at most $e$ factors per term.
+
+For $A_1\ne0$ apply \eqref{tr:weighted} in the normalized first
+corner with weight $\sqrt{\tau(A_1)}\,T_1$. Its squared norm there
+is $\tau(T_1^2)\le1$. Returning to the restricted trace gives
+\[
+  \sum_\nu c_\nu q_{T_1}(Q_{\nu,1}^\circ)
+      \le\beta\tau(T_1^2)+p'(h+1)t^2 ,
+\]
+also true on a zero corner. Indeed the multiplier of $t^2$ in
+the decoded squared defect is bounded by a constant depending
+only on $e$ times the number of generators plus a constant of
+the same type times $\sum_G(1+\abs G_1)^2$.
+By \eqref{tr:comparison} the change from $Q_{\nu,1}^\circ$ to
+$Q_{\nu,1}$ costs $O(t^2)$ for $q_T$, since their agreements
+also hold for $T$. Further,
+\[
+ q_T(Q_{\nu,1}^\circ)-q_{T_1}(Q_{\nu,1}^\circ)
+       =\norm{Q_{\nu,1}^\circ T(I-A_1)}_2^2=O(t^2).
+\]
+The errors allow signed coefficients. Summing over the three
+orders and using $\beta\ge0$ proves
+\begin{equation}\label{tr:projection}
+                  q_T(R)\le\beta\tau(T^2)+K't^2
+\end{equation}
+with $K'$ rounded up to a positive integer of polynomial size.
+No equality of the three coordinate traces was used.
+
+For the tracial assignments use $M_3(\C)\,\overline\otimes\,M$
+with normalized trace. Use the exact word unitaries as off-diagonal
+blocks of $X$, with their adjoints in the opposite blocks. This
+$X$ anticommutes with $A_i-A_j$, so $(3X+4(A_i-A_j))/5$ also
+squares to $A_i+A_j$. Use the positive, negative and zero spectral
+projections of each as its triple. For a product with unitaries
+$U,V$ the row $(I,U,UV)$ has row times adjoint $3I$, so its Gram
+matrix divided by three gives the required projection. Use $Y_\nu$
+in the two specified coordinates and the projection with all four
+blocks $Y_\nu/2$ there for $P'_\nu$. The support and overlap
+tests vanish. Each relation test has just the two blocks $G,G^*$,
+so its squared normalized norm is $2\norm G_2^2/3$ per order.
+Hence $t\to0$ and the sum of the three rewards has trace tending
+to $\beta$.
+
+\subsection{Cross terms for general strategies}
+In the commuting rows it suffices by Lemma~\ref{src:density} to
+prove the bound for correlations $\tau(E_i T F_j T)$ given by
+POVMs in a finite tracial algebra with bounded $T\ge0$ and
+$\tau(T^2)=1$. The approximation is in finitely many probabilities
+and the constants will be independent of this representation.
+Dilate every binary yes effect $E$ on either side by the projection
+\[
+ \begin{pmatrix}
+ E&\sqrt{E(I-E)}\\
+ \sqrt{E(I-E)}&I-E
+ \end{pmatrix}
+\]
+in the same normalized twofold matrix amplification, taking the
+complement for no. With weight $\sqrt2\,e_{11}\otimes T$, only
+the first compressions enter the trace, preserving all probabilities.
+The actions by left and right multiplication commute.
+For a finite tensor strategy purify by enlarging one local space,
+use the same binary dilation on each space, pad to equal dimension
+$n$ and take Schmidt bases. With normalized matrix trace use
+$T=\sqrt n\,\diag(\lambda_1,\ldots,\lambda_n)$ for the Schmidt
+coefficients $\lambda_i$ and transpose Bob's projections.
+
+Thus in either case, denoting the projections by $A_i,B_j$ and
+the disagreement at $x$ by $d_x$, we have
+\[
+ p(a,b'\mid x,y)=\tau(A_i T B_j T)=\norm{A_i T B_j}_2^2,
+ \qquad d_x=\norm{A_i T-TB_i}_2^2 .
+\]
+The second formula follows for either outcome by expanding the
+square into the two marginals minus twice the matching probability.
+Also $c_T(A_i)^2+c_T(B_i)^2\le2d_x$. Indeed for finite spectrum of
+$T$ with values $s,t_0$ on two spectral blocks, let $v,w$ be the
+corresponding rectangular blocks of $A_i,B_i$. Then
+\[
+ \norm{t_0v-sw}_2^2+\norm{sv-t_0w}_2^2
+ =(s-t_0)^2(\norm v_2^2+\norm w_2^2)+2st_0\norm{v-w}_2^2 .
+\]
+Sum over ordered blocks, using self-adjointness, and pass to
+operator-norm spectral step approximations of $T$. This proves
+the extension of \cite[(8.13)--(8.14)]{Fin}.
+
+For $F\in\mathcal F$ evaluate on the two yes families and set
+$Z_F=\tau(F_A T F_B T)$, a real Bell term by expansion. Since the
+constant part cancels,
+$\norm{F_A T-T F_B}_2\le\abs F_1\sqrt{d(p)}$. Expanding this
+square yields
+\[
+ u_T(F_A)^2\le2Z_F+\abs F_1^2 d(p).
+\]
+For $(i,j)\in\mathcal S$ put $Z_{ij}=p(a,b'\mid x,y)$.
+The identity $A_i A_j T=A_i T B_j+A_i(A_j T-T B_j)$ gives
+$u_T(A_i A_j)^2\le2Z_{ij}+2d_y$, also when the second event
+is a no outcome. Use Alice's original projections in
+\eqref{tr:tests}. With
+\[
+ Z_{\rm Bell}=\sum_F Z_F+\sum_{(i,j)\in\mathcal S}Z_{ij},\qquad
+ C_1=2+\sum_F\abs F_1^2+2\abs{\mathcal S},
+\]
+we have $t^2\le2Z_{\rm Bell}+C_1 d(p)$. Write $R=\sum_x r_xP_x$
+and take
+\[
+             L(p)=\sum_x r_x\Pr_p[a=1\mid x]-2K' Z_{\rm Bell}.
+\]
+Equation~\eqref{tr:projection} gives \eqref{tr:target} with
+$C=K'C_1$. Continuity gives it for every commuting correlation
+in the two indicated rows. For the tracial assignments use the
+same binary PVMs on the left and right of the trace vector, or
+the maximally entangled state and transposed Bob measurements
+in matrices. Then $d(p)=0$ and $Z_{\rm Bell}=t^2\to0$, so the
+scores tend to $\beta$.
+
+Finally, each monomial yielded at most $2^e$ words and each word
+at most $e$ nonempty prefixes. All question and test counts are
+polynomial in $h+1$. Affine tests and reward have denominator
+dividing $2^e\Delta$ and polynomial absolute coefficient sums.
+We may take $D=(2^e\Delta)^2$, and expansion gives
+\[
+ A\le D\left(\sum_x\abs{r_x}
+       +2K'\left(\sum_F\abs F_1^2+\abs{\mathcal S}\right)\right).
+\]
+This and the bound on $K'C_1$ prove all the size assertions and
+complete the proof of Theorem~\ref{tr:bell}.
+

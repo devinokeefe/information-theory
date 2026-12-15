@@ -1,0 +1,203 @@
+\begin{abstract}
+We characterize the four values of one finite two-player game for
+classical, finite tensor, commuting and nonsignalling strategies. Apart
+from the all-zero case the values are positive and ordered. The two
+outer numbers are rational, the finite tensor value is lower
+semicomputable, and the commuting value is upper semicomputable.
+Every such quadruple occurs with independent uniform questions and a
+symmetric Boolean predicate. Either quantum value alone can be
+prescribed with binary answers. We also characterize the pairs of
+minimal and maximal tensor norms of one rational square over
+$F_2\times F_2$ and the pairs of matrix and unrestricted tracial
+suprema of one rational square over $F_2$. These results use a
+specified compression theorem and an earlier construction for the
+finite tensor value. A quantitative estimate for strategies that
+sometimes abstain lets us prescribe different values in the four
+models.
+\end{abstract}
+\maketitle
+
+\section{The joint ranges}\label{s:results}
+A finite game can admit several distinct optimal scores. Does knowledge
+of its optimal score in one model restrict the others beyond the order
+of the models? We answer this question for four models together. For
+example, a single game can have a rational classical value, two
+noncomputable quantum values of different Turing degrees and
+nonsignalling value one. The result concerns exact suprema, so it
+applies also when there is no optimal finite-dimensional strategy.
+
+A \emph{game} has two finite nonempty question sets, a rational
+probability law on question pairs, two finite nonempty answer sets
+and a Boolean acceptance predicate. Its value in a model is the
+supremum of the acceptance probability over the following strategies.
+\begin{enumerate}
+\item $\omega_1$ is classical. The players give local answers with
+shared randomness.
+\item $\omega_2$ is the finite tensor value. On two finite-dimensional
+Hilbert spaces use a joint unit vector and a local positive
+operator-valued measurement (POVM) for each local question. A POVM
+is a list of positive operators summing to the identity.
+\item $\omega_3$ is the commuting value. Use a unit vector on one
+Hilbert space of unrestricted dimension and POVMs such that every
+first-player effect commutes with every second-player effect. In both
+quantum models the probability for a pair of answers is the vector
+expectation of the product of their effects, extended by identities
+in the tensor case.
+\item $\omega_4$ is nonsignalling. For each question pair take a
+probability distribution on answer pairs. Each marginal may depend
+only on the corresponding local question.
+\end{enumerate}
+A \emph{free uniform} game has independent uniform questions. In a
+symmetric game the two question sets coincide, the two answer sets
+coincide, and the question law and predicate are invariant under
+interchanging players. A \emph{synchronous} strategy always answers
+equal questions identically. The \emph{diagonal rule} requires that for
+equal questions the predicate accept exactly the equal answers.
+
+A real is \emph{lower semicomputable} if it is the limit of an increasing
+computable sequence of rationals, allowing repetitions. Equivalently
+its strict rational lower cut is computably enumerable.
+\emph{Upper semicomputable} reverses the direction. Both properties
+together characterize computable reals. Write
+\[
+ \mathcal R=\{(\alpha,\beta):0<\alpha\le\beta<\infty,\
+     \alpha\text{ lower semicomputable},\
+     \beta\text{ upper semicomputable}\}.
+\]
+
+\begin{theorem}[Four values]\label{t:four}
+The joint range of $(\omega_1,\omega_2,\omega_3,\omega_4)$ is the
+zero quadruple together with
+\[
+ \big\{(r,\alpha,\beta,t):(\alpha,\beta)\in\mathcal R,\
+             r,t\in\mathbb Q,\quad 0<r\le\alpha\le\beta\le t\le1\big\}.
+\]
+Every quadruple occurs in a symmetric free uniform game. For a nonzero
+quadruple the game can obey the diagonal rule and have synchronous
+witnesses in all four models. The finite tensor value is approached
+by matrix tracial PVM strategies and the commuting value is attained
+by a tracial PVM strategy.
+\end{theorem}
+
+Here a PVM is a projection-valued measurement. A tracial PVM strategy
+uses one common list $(P_{x,a})_a$ per question in a finite von Neumann
+algebra with a faithful normal tracial state $\tau$. Its probabilities
+are $\tau(P_{x,a}P_{y,b})$. Left and right multiplication on the trace
+Hilbert space realize these probabilities. In the matrix case use
+normalized matrix trace and the maximally entangled vector, transposing
+the measurements on the second side. The upper bounds in
+Theorem~\ref{t:four} apply to the unrestricted strategies in the
+specified models, including those that do not play synchronously.
+
+\begin{theorem}[Binary answers]\label{t:individual}
+For symmetric free uniform games with two answers per player, the
+individual ranges of $\omega_2$ and $\omega_3$ consist respectively of
+all lower and all upper semicomputable reals in $[0,1]$. Any
+computable real in this interval can be realized as both values of
+the same such game. The diagonal rule can be imposed for positive
+targets.
+\end{theorem}
+
+The simultaneous result uses unrestricted finite answer alphabets.
+In fact, on binary answers uniform independent guessing wins with
+probability at least $1/4$ on each question pair admitting a win,
+so $\omega_1\ge\omega_4/4$. This excludes many of the quadruples in
+Theorem~\ref{t:four}.
+
+Let $F_2$ be the free group on two generators and $A=C^*(F_2)$ its
+full group $C^*$-algebra. Use the minimal and maximal tensor norms
+on $A\odot A$. Write $T(A)$ for the tracial states and $T_{\rm fd}(A)$
+for those obtained by composing a finite-dimensional unital
+representation with normalized matrix trace. A rational square is
+$g^*g$ with $g$ in the indicated rational group ring, using the
+involution that inverts group elements.
+
+\begin{theorem}[Two norms and two trace extrema]\label{t:squares}
+The following two sets of pairs each equal
+$\{(0,0)\}\cup\mathcal R$.
+\begin{align*}
+ &\big\{(\norm{g^*g}_{\min},\norm{g^*g}_{\max}):
+                           g\in\mathbb Q[F_2\times F_2]\big\},\\
+ &\big\{(\sup_{\tau\in T_{\rm fd}(A)}\tau(g^*g),
+       \max_{\tau\in T(A)}\tau(g^*g)):g\in\mathbb Q[F_2]\big\}.
+\end{align*}
+For the part with second coordinate at most one the squares can be
+chosen to be positive contractions in the corresponding full group
+algebras.
+\end{theorem}
+
+To obtain a single noncomputable example, let $H\subseteq\N$ be a
+complete halting set and put $u=\sum_{e\in H}4^{-e-2}$. Its strict
+lower cut is computably enumerable. Knowing $u$ to arbitrary precision
+decides $H$ by successive digit tests since the later terms sum to
+at most a third of the weight of the current digit. The pair
+$(1/4+u,3/4-u)$ is admissible and each coordinate has degree
+$\mathbf 0'$. The same construction takes two different computably
+enumerable sets for the two coordinates. The finite realization in our
+theorems is existential. We do not assert a uniform way of extracting
+a table from arbitrary names of the target reals.
+
+\subsection{Relation to earlier results}
+The finite tensor assertion in Theorem~\ref{t:individual} is already
+in the companion paper \cite{Fin}, as is a realization of individual
+minimal norms. Here we use its weighted equations and binary Bell
+construction. The compression results of Ji, Natarajan, Vidick,
+Wright and Yuen \cite{MIP} and Lin \cite{LinCo} concern decision
+problems across games. For the arguments below the precise
+compression interface is important. Section~\ref{src:section} uses
+the declarations at a pinned revision of \cite{Lean}. The proof of
+the language specialization and the subsequent range theorems is
+ordinary mathematics. The external formalization does not include
+those arguments.
+
+The distinction between a noncomputable function of a game and a
+noncomputable real attached to one game also occurs for norms
+\cite[Section 1]{FNT}. Goldbring and Sinclair
+\cite[Theorem 5.4 and Corollary 5.5]{GS} address the uniform
+maximal-norm question of \cite[Question 4.1]{FNT}. Mehta, Slofstra
+and Zhao \cite{MSZ} prove undecidability results for positivity and
+trace positivity. Related uniform obstructions for tracial theories
+appear in \cite{AM}, and matrix and von Neumann trace optimization
+are compared in \cite[Section 5]{KMV}. Eagle
+\cite[Corollary 5.7 and Theorem 5.8]{Eagle} obtains an individually
+noncomputable maximum trace of a computable projection by constructing
+a simple AF algebra. Douglas and Mghirbi
+\cite[Theorem 14.5]{Price} prescribe trace minima subject to relations
+and an approximation condition. In Theorem~\ref{t:squares} the algebra
+is fixed and the two trace extrema concern a single polynomial with
+no constraints on the two unitaries.
+Failure of a moment hierarchy
+to attain a value at any finite level \cite{Fan} is a different issue
+from computability of its limit. Fanizza et al.\
+\cite[Definition 4.1 and Theorem 4.2]{Fan} also use a linear bound
+for a projection reward in terms of loss in a constraint game.
+Here the corresponding control must hold for every prefix with
+polynomial growth in its length, so an exact infinite digit sum
+survives the conversion to a Boolean predicate.
+
+Crann et al.\ \cite[Corollary 6.6]{CLTT} state norm formulas for
+all four values of games with classical questions and answers.
+Our question here is which numerical quadruples can occur.
+The passage from games to positive elements with the appropriate
+tensor norms and tracial extrema is classical in this area
+\cite[Proposition 2.3 and Theorem 2.4]{HMNPR}. In particular,
+Theorem~\ref{t:four} and those formulas already give simultaneous
+pairs in algebras generated by the measurements of a varying game.
+Section~\ref{sq:section} gives the additional reductions for a
+\emph{single rational square} in the fixed free group algebras.
+
+\subsection{Proof outline}
+One gap compressor supplies three kinds of tests for words. In the
+third, a positive instance has a finite perfect witness and a
+negative one is bounded away from perfection even in the commuting
+model. This lets the two values coincide at a prescribed computable
+target. Sections~\ref{src:section}--\ref{tr:section} pass from such
+tests to a Bell score for every finite prefix of one language.
+A linear bound on the gain from unequal answers to identical
+questions lets us make this score Boolean without changing the target.
+The last conversion in Section~\ref{s:masking} keeps the mass of pairs
+where one can win arbitrarily close to the mass of pairs on which
+\emph{every} answer wins, even conditional on either question.
+Section~\ref{s:selection} uses these bounds to control the gain from
+choosing a game after seeing a question. Section~\ref{sq:section}
+turns the resulting witnesses into the two pairs of extrema.
