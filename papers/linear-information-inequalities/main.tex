@@ -2,12 +2,12 @@
 \newcommand{\DoNotLoadEpstopdf}{} % No external graphics.
 \documentclass[11pt,a4paper,reqno]{amsart}
 \input{style}
-\title[Linear information inequalities and bag containment]{Undecidability of Linear Information Inequalities\\and Bag Containment}
-\date{14 December 2026}
+\title[Arity and witness bounds]{Arity and Witness Bounds for Information Inequalities\\and Bag Containment}
+\date{First posted 14 December 2026. Revised 15 December 2026}
 \keywords{Shannon entropy, information inequalities, undecidability, bag containment}
 \subjclass[2020]{Primary 94A17, Secondary 03D25, 68P15}
 \hypersetup{
-  pdftitle={Undecidability of Linear Information Inequalities and Bag Containment},
+  pdftitle={Arity and Witness Bounds for Information Inequalities and Bag Containment},
   pdfauthor={},
   pdfsubject={Weak validity for Shannon entropy and containment of conjunctive queries},
   pdfkeywords={information inequalities, Shannon entropy, computability, bag semantics, databases}
@@ -16,9 +16,9 @@
 \begin{document}
 \raggedbottom
 \begin{abstract}
-It is undecidable whether a single integer linear inequality in Shannon entropies holds for all finite joint distributions. For every fixed $n\ge6048$ the problem on $n$ variables is co-c.e.-complete. Three fixed nonnegative forms suffice, and every invalid instance in this family has a counterexample given by linear observations of independent fair bits. The proof represents a counter machine by finitely many entropy constraints. Two recurrences bound the accumulated error uniformly in both the input and the running time.
+Franks, Chen, EW and a note posted by Jaakkola report undecidability of weak linear information inequalities and bag containment \cite{Franks,ChenBag,EW,Jaakkola}. Chen also gives a universal linear image theorem \cite{ChenImages}. We give a counter-machine proof with explicit size estimates. For each fixed $n\ge6048$, weak validity is co-c.e.-complete. The three-form test and binary linear witnesses have precedents. For our interpreter we bound the infimum of the ratio of joint entropy to positive violation from both sides, within a factor polynomial in the input mass and the running time.
 
-We translate validity into a counting inequality for one nonnegative array. This gives co-c.e.-completeness of conjunctive query containment under both bag-set and bag-bag semantics, even for pairs of connected Boolean $\alpha$-acyclic queries over a single relation of fixed arity. The running time also gives a lower bound on the database domain size needed for a twofold violation.
+A marginal specialization gives pairs of connected Boolean queries with join trees of depth at most two over one relation of arity $6050$. Earlier binary and ternary results use smaller arities. Our pairs work for sets, bags and nonnegative real weights. We quantify the domain size required for a twofold violation under all three conventions. We claim no priority for either undecidability result.
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -38,7 +38,6 @@ We translate validity into a counting inequality for one nonnegative array. This
 \input{containment}
 
 \let\section\amssection
-\clearpage
 \markboth{}{\textsc{References}}
 \input{references}
 \end{document}

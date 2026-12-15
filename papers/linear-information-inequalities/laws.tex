@@ -33,7 +33,7 @@ For the choice of $U$ in Section~\ref{sec:interpreter}, the construction uses at
 
 Only the coefficients depend on $k$. The recognizer for $W$, the list of variables and the forms $A,B,C$ are constructed once. Each coefficient of $P_k$ is an integer polynomial in $k$ of degree at most two, so its bit length is $O(\log(k+1))$. The running time of the recognizer on $g_k$ enters the size of a witness, as we will see in Proposition~\ref{prop:runtime}.
 
-No sound, computably enumerable proof system can certify every valid rational inequality at those arities. If it could, searching for a proof and for a strict violation in parallel would decide validity. This rules out completeness by finite proofs even when arbitrary finite auxiliary constructions with checkable certificates are permitted. It makes no assertion about the closure of the set of provable inequalities.
+As in Chen \cite{ChenBag}, no sound, computably enumerable proof system can certify every valid rational inequality at those arities. If it could, searching for a proof and for a strict violation in parallel would decide validity. This rules out completeness by finite proofs even when arbitrary finite auxiliary constructions with checkable certificates are permitted. It makes no assertion about the closure of the set of provable inequalities.
 
 \input{interpreter}
 
@@ -82,7 +82,7 @@ for each allowed outcome $x$. On the positive support both products are positive
    p_x\ge0,\qquad \sum_x p_x=1,\qquad
    \lambda>0,\qquad p_x(U_x-\lambda V_x)=0 \quad\text{for every }x .
 \]
-Conversely every such solution has value $\log\lambda$. This includes single-outcome supports. Real quantifier elimination \cite{Tarski} gives the two extreme values of $\lambda$ and algebraic sample points.
+Conversely every such solution has value $\log\lambda$. This includes single-outcome supports. Real quantifier elimination \cite[\S2, Thms.~31 and~37]{Tarski} gives the two extreme values of $\lambda$. With either endpoint fixed, project onto one remaining coordinate at a time, choose an algebraic point in the resulting nonempty semialgebraic set and repeat to recover algebraic probabilities.
 \end{proof}
 
 If every invalid member of \eqref{eq:threeforms} had a violation with alphabet sizes bounded by a computable function of the coefficients, applying Proposition~\ref{prop:finite} to the product of those alphabets would decide validity. Indeed one would only have to test $2^{\max P_k}>1$ by algebraic comparison. This argument allows arbitrary real probabilities.

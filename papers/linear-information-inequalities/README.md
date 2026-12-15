@@ -1,10 +1,47 @@
-# Undecidability of Linear Information Inequalities and Bag Containment
+# Arity and Witness Bounds for Information Inequalities and Bag Containment
 
-Anonymous manuscript and reproducibility supplement, 14 December 2026.
+[Paper](undecidability-of-linear-information-inequalities-and-bag-containment.pdf) · [LaTeX](main.tex) · [Prior work](PRIOR_ART.md) · [Checks and expected output](CHECKS.md)
+
+First posted 14 December 2026. Revised 15 December 2026. The existing PDF filename is retained for links to the original posting.
+
+**Correction of attribution.** The first version omitted [Franks](https://github.com/brofranks/math/blob/038bfc42fad22190f458a4e66233c69429cdc0ef/information-inequalities/paper/main.pdf), [Chen on containment](https://github.com/Crykkkk/math/blob/3075afae29b43fb649e9905bd6183f7265a6246b/preprints/bag-containment/source/main.tex#L53-L67), [Chen on images](https://github.com/Crykkkk/math/blob/3075afae29b43fb649e9905bd6183f7265a6246b/preprints/universal-images/source/main.tex#L372-L389), [EW](https://github.com/EwigeKlarheit/bag-containment/blob/103d74c2b881206bed229d6fa22b588fb63f375d/PAPER.md#L6-L26) and the [note posted by Jaakkola](https://github.com/ReijoJaakkola/ReijoJaakkola.github.io/blob/8fc5b8b906334d809d98173125695b61a042a1ed/cqc-lean/note.pdf). These public postings predate ours. We claim no priority for the two undecidability results, the three-form test or the binary witnesses. The [comparison](PRIOR_ART.md) explains which statements are direct consequences of earlier constructions.
+
+## Abstract
+
+For each fixed number of variables $n\ge6048$ we give a counter-machine proof of co-c.e.-completeness of weak validity for Shannon entropy inequalities. The specific arity and two-sided estimates quantify this implementation. We track its entropy loss through a comparison of marginal sums on one array. Both connected Boolean queries have join trees of depth at most two over a single relation of arity 6,050. They have the same number of atoms and work on sets, bags and nonnegative real weights. The domain bound is for a factor-two violation with a positive second count.
+
+## Main results and scope
+
+For accepted $g_k=(1,k,k^2)$, let $m=1+k+k^2$ and let $T$ include validation and decoding by the interpreter. With $P_k=2kB-k^2A-C$ and $a_k=m6^m2^T/\binom m{g_k}$, Proposition 3.2 gives
+
+$$
+ a_k \le \inf_{P_k>0}\frac{H_{\rm all}}{P_k}\le 6(m+T+3)^{13}a_k.
+$$
+
+The same bounds hold among binary linear laws. In §4.3, a first query count at least twice a positive second count requires a domain of size $d\ge2^{a_k/n}$. Franks and the note posted by Jaakkola use a binary relation, and EW uses a ternary relation and gives a separate binary variant. Our relation has much larger arity. The depth-two realization and the comparison on real weights are short specializations of earlier constructions. EW’s domain lower bound has a stronger violation quantifier for EW’s families.
+
+## Claims and checks
+
+The internal review covered each proof below. A separate reviewer derived the results from a statement packet, including an alternative interpreter of the same size. The timing bounds use the running time of the chosen interpreter. These computations sample finite cases.
+
+| Claim | Checks and dependencies |
+| --- | --- |
+| Theorem 2.1 and Lemma 2.2, simultaneous approximation and finite witnesses | Separate derivation of the horizontal records, transport, budgets, summation and exact witnesses. The machine, negative controls and bounds scripts test the constraints and coefficients. Passing to the closed cone uses the proof. |
+| Theorem 3.1, fixed weak validity | Separate counter construction, three-form selection and reduction. The assembled interpreter test counts 92 nonhalting instructions, 52 tests and 144 transitions. Its prefix comparisons do not decide nontermination. |
+| Proposition 3.2, size of a violation | Separate population and discount derivation. The bounds script exercises four indices. The estimate uses the full recognizer running time. |
+| Proposition 3.3, fixed alphabets | Separate stationary-point derivation, using effective real quantifier elimination. The method is credited to the earlier Agentic Information Theory contribution. |
+| Proposition 4.1, one-array comparison | Separate weighted entropy argument and reverse implication via type classes. Direct counts, entropy identities and uniform ratios were tested. |
+| Corollary 4.2 and §4.3, two queries and domain size | Separate tree and slice constructions. Finite tests use small payloads. The general domain estimate follows by summing the multiplicative bound, including zero slices. |
+
+See [the checks](CHECKS.md) for the commands and [the statement-only replication](replication/CHECKS.md) for the second implementation.
+
+## How the paper was produced
+
+The research was carried out in an AI research session using OpenAI Codex and parallel agents. AI agents developed the mathematical arguments, checked proofs, searched the literature, wrote and ran the scripts, and drafted and revised the text. The separate statement-only review was an AI review with the statements and definitions as input. It was conducted without the draft proofs or their check scripts. These checks are not peer review or machine-checked formal verification. No outside-model check of this manuscript is claimed.
 
 ## Building the paper
 
-Extract all files into one directory. From that directory run the following command three times to produce **main.pdf** and resolve the cross-references.
+From this paper’s folder run the following command three times to produce **main.pdf** and resolve the cross-references.
 
 ~~~text
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
@@ -26,36 +63,6 @@ The bibliography is in **references.tex**. The paper compiles offline without Bi
 | containment.tex | Counting equivalence in Proposition 4.1, query construction in Corollary 4.2 and the database domain bound |
 | references.tex | Bibliography |
 
-## Running the finite checks
-
-Python 3.10 or later suffices. The programs use only the standard library and require no downloads or input datasets. The following command was tested with Python 3.12.10.
-
-~~~text
-python -I -S -B run_checks.py
-~~~
-
-The launcher runs each script in a fresh interpreter with assertions enabled. It stops at the first failure and exits with a nonzero status. A successful run ends with the following message.
-
-~~~text
-All finite checks passed. These checks do not prove the general theorems.
-~~~
-
-To inspect one check separately, substitute its filename for **run_checks.py** in the command above. Keep assertions enabled by omitting the optimization flags **-O** and **-OO**.
-
-## What the programs check
-
-| Script | Scope |
-| --- | --- |
-| check_machine.py | Reconstructs the worked run on (1, 1) in Section 2.5. It checks all five compiler items using exact coordinate maps on the whole grid, with the four orientations identified by renaming. The example has 2,010 nodes, 50,250 bits per carrier and 420 variables. The defect is zero and both readouts are eight bits. |
-| check_controls.py | Checks matches, guards, translations and readouts for seven inputs to a decrement loop, including (1, 1, 1) and (1, 2, 4). Three separate corruptions each raise a designated conditional entropy from zero to one bit, certifying a positive defect. |
-| check_bounds.py | Compares coefficients in entropy identities, checks the row and discount estimates and the quadratic selector, and computes population counts and witness bounds for k = 1, 2, 5, 12. |
-| check_interpreter.py | Assembles the interpreter, checks the instruction and transition counts, exercises all 144 transitions across runs and component tests, and compares 2,940 short programs against direct execution for up to eight decoded fetches each. |
-| check_queries.py | Compares direct assignment counts with the marginal formula for seven query pairs on two set inputs, one integer bag and one rationally weighted input. It checks join trees, exact entropy identities and two examples with uniform marginals on their supports. |
-
 **Interpreter counts.** The assembled program has 92 nonhalting instructions and 52 tests. Counting both branches of each test gives 144 transitions. With the halt and readout letters there are 94 letters and 336 row edges, giving 4,672 variables. Section 3.2 uses the looser bounds of 102 letters and 200 transitions to prove that 6,048 variables suffice. Extra variables can be ignored. The query construction adds two positions to this arity, giving the relation of arity 6,050 in Corollary 4.2.
 
 **Scope.** The small interpreter examples run one counter step at a time. The larger decoded examples start after input validation and use arithmetic shortcuts to load and read the encoded program. A matching prefix leaves subsequent behavior undecided. The query examples use three payload positions to keep direct enumeration feasible. The tests cover selected instances and algebraic identities. The general error estimates, limiting arguments and computability conclusions rely on the proofs in the paper.
-
-## Disclosure
-
-OpenAI Codex and parallel AI agents were used extensively in developing the results and proofs, searching the literature, preparing the manuscript, implementing the checks and conducting critical reviews. These reviews were AI-assisted. Neither external peer review nor formal proof verification is claimed.

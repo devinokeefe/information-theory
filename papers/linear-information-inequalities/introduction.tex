@@ -6,20 +6,31 @@ Given integers $c_J$, one for each nonempty subset of $[n]=\{1,\ldots,n\}$, ask 
 \]
 Here $X_J=(X_j)_{j\in J}$ and the alphabets are finite, with no prescribed bound on their sizes. This is the \emph{weak information inequality problem} \cite{AKKNS,Decision,Dagstuhl}. Equality is allowed. Clearing denominators gives the same problem for rational coefficients.
 
-A strict violation persists under small perturbations of a finite law. Thus one can search for a violation by enumerating rational tables. Is there also a search that terminates precisely on the valid inequalities? Theorem~\ref{thm:weak} gives a negative answer to this decidability question \cite[Problem~(8.1)]{Dagstuhl}. Even with the number of variables fixed at $6048$, there are three fixed integer linear forms $A,B,C$, all nonnegative on entropy vectors, such that validity of
-\[
-                            2kB\le k^2A+C
-\]
-is co-c.e.-complete with the positive integer $k$ as the only input. This means that invalidity is computably enumerable and every set with computably enumerable complement reduces to validity by a computable many-one reduction. The bound on the number of variables comes from an explicit interpreter in Section~\ref{sec:interpreter}. The argument leaves the case of four variables open.
+Franks \cite{Franks}, Chen \cite{ChenBag}, EW \cite{EW} and the note posted by Jaakkola \cite{Jaakkola} all report undecidability of this problem and of conjunctive query containment for both bag conventions. Their postings precede our first public version of 14 December 2026, which omitted these references. We claim no priority for these results. Franks's supplement already treats fixed arity. Chen gives three fixed nonnegative forms and binary linear witnesses. His companion paper \cite{ChenImages} also gives the exact-image argument behind such tests.
 
-Earlier undecidability results concern implications with side conditions \cite{KY,Li} and recognition of points of the closed entropy cone \cite{Yashfe}. The strict-margin problem in the recent draft \cite{Mergen} asks for a positive lower bound proportional to joint entropy. Here a valid inequality can vanish at a law of positive entropy, and no side conditions are imposed.
+\subsection{What the estimates measure}
+A strict violation persists under small perturbations of a finite law, so a search through rational tables can find one. There is no corresponding search for all valid inequalities \cite[Problem~(8.1)]{Dagstuhl}. In Theorem~\ref{thm:weak} we give a concrete sufficient arity for this conclusion. For each $n\ge6048$ we construct integer forms $A,B,C$, nonnegative on entropy vectors, for which deciding
+\[
+                       P_k=2kB-k^2A-C\ \le\ 0
+\]
+is co-c.e.-complete with $k\ge1$ the only input. Equivalently, the invalid cases are computably enumerable and every set with computably enumerable complement reduces to validity by a computable many-one reduction. The arity comes from the interpreter in Section~\ref{sec:interpreter}. We make no claim of minimality. The case of four variables remains open.
+
+Our quantitative question is how much joint entropy is required per unit of violation. For an accepted $g_k=(1,k,k^2)$ put $m=1+k+k^2$ and let $T$ include the time to validate the input and interpret the program. With $a_k=m6^m2^T/\binom{m}{g_k}$ we obtain
+\[
+ a_k\le\inf_{P_k>0} H_{\rm all}/P_k\le 6(m+T+3)^{13}a_k
+ \qquad\text{(Proposition~\ref{prop:runtime}).}
+\]
+Both estimates hold even when the infimum is restricted to linear observations of independent fair bits. Exponentially small margins already occur in Franks \cite[\S8]{Franks} and Chen \cite{ChenBag}. The multinomial factor and the matching estimate concern this counter implementation.
+
+\paragraph{Related decision problems}
+Li \cite[Thm.~3 and Cor.~4 of the preprint]{Li} proved undecidability of conditional independence implication and of a linear implication with one hypothesis. K\"uhne and Yashfe \cite[Cor.~1.6 and Thm.~8.5 of the preprint]{KY} also obtained the conditional independence result through entropic matroid representations. Yashfe \cite[Thm.~1]{Yashfe} considered membership of an integer vector in the closed entropy cone with variable arity. Mergen \cite[Lem.~1 and Cor.~1]{Mergen} studies a positive margin proportional to joint entropy, with a reduction assuming Yashfe's construction. Here equality at positive entropy is permitted. Computing a normalized entropic query bound is a different question \cite[Problem~(7.1)]{Dagstuhl}.
 
 \subsection{From computations to inequalities}
 To see how to select an input, consider the vectors $g_s=(1,s,s^2)$ for the positive integers $s$ accepted by a fixed machine. The functional $\ell_k=(1-k^2,2k,-1)$ is positive on $g_s$ exactly at $s=k$, since
 \[
                        \ell_k\cdot g_s=1-k^2+2ks-s^2=1-(s-k)^2 .
 \]
-If these vectors could be realized up to scaling as the outputs of three entropy forms, with all other outputs in their conic hull, this calculation would test acceptance by the failure of one inequality.
+Franks uses the same polynomial in his fixed-arity construction \cite[supplement, \texttt{IIP/Fixed}]{Franks}. Even the restriction to three forms for all integer $k$ follows from Chen \cite[Thm.~4]{ChenImages}. Apply his exact-image theorem to the vectors $(1,s,s^2-1)$ for the accepted positive integers $s$. The three rows are nonnegative on the source, and on each generator $2kB-k^2A-C=1-(s-k)^2$. The proof supplies finite binary linear representatives of these rays.
 
 Theorem~\ref{thm:machine} achieves a version with an error term. We encode the transitions by a finite list of recoveries and independence conditions. Their total defect is a nonnegative entropy form $\delta$. Every accepted input gives an exact realization with $\delta=0$. For an arbitrary law the output vector is within $D\delta$ in each coordinate of a single finite conic combination of accepted vectors. The constant $D$ depends only on the machine. This allows us to absorb the error into the two forms on the right of the inequality.
 
@@ -28,9 +39,9 @@ The essential point is uniformity. On exact data a bounded nonnegative quantity 
 For an accepted input the same doubling argument controls the size of a violation relative to joint entropy (Proposition~\ref{prop:runtime}). For fixed alphabets an exact algebraic test is available (Proposition~\ref{prop:finite}). Together with undecidability this rules out a computable alphabet bound even for finding an arbitrarily small violation.
 
 \subsection{From inequalities to counting}
-When a query counts assignments, containment asks whether its count is at most that of a second query on every database. We treat both set inputs and inputs with multiplicities. The decidability question goes back to Chaudhuri and Vardi \cite{CV}. The link to information inequalities for set inputs was established in \cite{AKKNS}, and the two input conventions reduce to each other \cite{JKV}.
+When a query counts assignments, containment asks whether its count is at most that of a second query on every database. We treat both set inputs and inputs with multiplicities. The decidability question goes back to Chaudhuri and Vardi \cite{CV}. The link to information inequalities for set inputs was established in \cite{AKKNS}, and the two input conventions reduce to each other \cite[Prop.~7.8 of the report]{CV}, \cite[Thm.~1]{JKV}.
 
-We prove an exact equivalence between a linear information inequality and a counting inequality in the marginals of one array (Proposition~\ref{prop:count}). In one direction we use a probability law obtained by weighting entries by a product of their marginals. For the converse it suffices to use zero-one arrays. Each side of the counting inequality is realized by a query whose atoms admit a join tree of depth at most two. The same pair of queries works for either input convention and even for nonnegative real weights (Corollary~\ref{cor:bags}).
+We specialize the weighted comparison of Chen \cite[Lem.~4]{ChenBag} to the marginals of one array (Proposition~\ref{prop:count}). The general construction in Franks \cite[supplement, \texttt{IIP/Bag}]{Franks} also gives this comparison. In one direction we use a probability law obtained by weighting entries by a product of their marginals. For the converse it suffices to use zero-one arrays. Each side of the counting inequality is realized by a query whose atoms admit a join tree of depth at most two. Corollary~\ref{cor:bags} uses a single relation of arity $6050$ under both conventions and for nonnegative real weights. The shallow trees and real weights follow by a short specialization of the earlier constructions. Franks and the note posted by Jaakkola obtain a single binary relation. EW's ternary construction controls the containing join tree and EW also gives a binary variant. Our larger arity makes both shallow join trees explicit on one relation. In Section~\ref{sec:domain} we keep the loss in the counting comparison to bound the domain needed to beat a positive second count by a factor of two. EW \cite[Thm.~24]{EW} already obtains a bound for every strict violation in a different construction.
 
 \subsection{Conventions}
 All logarithms have base two unless otherwise indicated. Write $H(Y)=-\sum_y p(y)\log p(y)$, with $0\log0=0$, and use juxtaposition for tuples. We use the chain rule and nonnegativity of
