@@ -1,0 +1,49 @@
+
+\section{A possible pair of indefinite factors}\label{sec:terminal}
+
+We give the two-slot argument to specify the precise dependence on the singular values. The next lemma is \cite[Proposition~28, (9.4)]{MSN}, also stated in \cite[\S5, p.~7]{MSF}. We give the balanced-factorization proof from those works and \cite[Lemma~7.1 and (49), (56), (63), (65), (69)--(70)]{FHPV} to show where the trace norm enters.
+
+\begin{lemma}\label{lem:pair}
+If $X$ on $\C^{d_1}\otimes\C^{d_2}$ has rank at most $r$, then
+\begin{equation}\label{e:pair}
+ \norm{\Tr_1 X}_2^2+\norm{\Tr_2 X}_2^2
+ \le \norm X_2^2+(1-1/r)\norm X_1^2+\frac1r\abs{\Tr X}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\Psi(X)=(\Tr_1 X,\Tr_2 X)$ with the Hilbert direct sum norm. For vectors $x,y$ on the two slots,
+\[
+ \norm{\Psi(xy^\dagger)}^2\le\norm x^2\norm y^2+|\ip yx|^2 .
+\]
+In fact the difference between right and left sides is the expectation of $(I-F_1)(I-F_2)$ on $x\otimes y$, where $F_j$ swaps the two copies of slot $j$. These are commuting reflections. We also use the identity
+\[
+ \ip{\Psi(x_i y_i^\dagger)}{\Psi(x_j y_j^\dagger)}
+    =\ip{\Psi(y_j y_i^\dagger)}{\Psi(x_j x_i^\dagger)} .
+\]
+Writing the inner product in indices interchanges the first partial-trace summand on the left with the second on the right, and conversely.
+
+Factor $X=UV^\dagger$ with $r$ columns and $U^\dagger U=V^\dagger V=G$ by splitting the singular values into square roots and padding with zeros. A common right unitary makes the diagonal of $V^\dagger U$ constant, equal to $\tau=\Tr X/r$. Indeed the numerical range contains the mean of the diagonal entries by convexity. Choose a unit vector attaining that value and continue on its orthogonal complement, whose compression has the same normalized trace. Use the resulting columns $x_i,y_i$ of $U,V$, and put $\delta_i=G_{ii}$.
+
+The terms $i=j$ in the expansion of $\norm{\Psi(X)}^2$ are bounded by $\delta_i^2+|\tau|^2$. For $i\ne j$ the inner-product identity, Cauchy--Schwarz and the rank-one estimate bound the modulus by $\delta_i\delta_j+|G_{ij}|^2$. Hence
+\[
+ \norm{\Psi(X)}^2
+ \le(\Tr G)^2+\Tr G^2-\sum_i\delta_i^2+|\Tr X|^2/r.
+\]
+Use $\Tr G=\norm X_1$, $\Tr G^2=\norm X_2^2$ and
+$\sum_i\delta_i^2\ge(\Tr G)^2/r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:hetero}]
+First suppose two slots remain with the same $t\le 1/r$. Since $|\Tr X|\le\norm X_1$, one can replace $1/r$ in both terms on the right of \eqref{e:pair} by $t$. Substitution in \eqref{e:trace} gives
+\begin{align*}
+ &\norm X_2^2-t\big(\norm{\Tr_1X}_2^2+\norm{\Tr_2X}_2^2\big)
+                     +t^2|\Tr X|^2\\
+ &\hspace{4em}\ge (1-t)(\norm X_2^2-t\norm X_1^2)
+     =(1-t)^2\D_{t/(1-t)}(v).
+\end{align*}
+If one factor is instead the identity, the same normalized bound follows from $\norm{\Tr_i X}_2\le\norm{\Tr_i X}_1\le\norm X_1$. The latter inequality follows by duality since tensoring an observable with identity preserves its operator norm. Interpolating affinely in the smaller parameter $h_i$ now proves \eqref{e:hetero} for two slots. The same trace-norm estimate gives the one-slot case.
+
+Reserve the at most two slots with $t_i>1/d_i$. Their product satisfies the lower bound by $\D_H$, since increasing $H$ can only lower $\D_H$. If no such slots remain, use the scalar case. Apply Lemma~\ref{lem:local} successively to the other slots with this same $H$. Each remaining vector has Schmidt rank at most $r$. This proves \eqref{e:hetero}.
+\end{proof}
+
+The hypothesis on the number of indefinite factors enters only in the terminal estimate. A fixed-spectrum estimate for three indefinite slots would pass unchanged through arbitrarily many of the other slots.

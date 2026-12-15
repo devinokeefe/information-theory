@@ -1,0 +1,41 @@
+
+\section{An explicit negative-partial-transpose perturbation}\label{sec:horizon}
+
+The fixed-dimensional example in \cite[Section~S7]{DBH} uses the rank-two minimum from \eqref{e:minimum} as an input. A spectral estimate improves the perturbation size further. We first state the estimate without any channel assumptions.
+
+\begin{proposition}\label{prop:perturb}
+Let $K$ be Hermitian on $\C^d\otimes\C^d$, equal to $-\epsilon$ on $\om_d$ and with all remaining eigenvalues in $[A,B]$, where $0<A\le B$ and $0\le\epsilon\le B$. If $v$ is a unit vector of Schmidt rank at most $r\le d$, then
+\[
+ \ip v{K^{\otimes n}v}\ \ge\
+ A^n m_{n,r}-\epsilon B^{n-1}(1-m_{n,r}),
+ \qquad m_{n,r}=(1-r/d)(1-1/d)^{n-1}.
+\]
+\end{proposition}
+\begin{proof}
+On the range of $P=(I-\Phi_d)^{\otimes n}$ every eigenvalue is at least $A^n$. The complementary space is invariant and every eigenvalue there is at least $-\epsilon B^{n-1}$, because it contains at least one factor $-\epsilon$. Now apply \eqref{e:minimum} to $\ip v{Pv}$.
+\end{proof}
+
+For concreteness take $d=4$ and the normalized Choi state $\xi_p$ of the channel in \cite[eqs.~(S43)--(S47)]{DBH}. In the rotated bases of that paper it satisfies
+\[
+ K=\xi_p^\Gamma
+ =(1-a-p)\sigma+\frac a{15}(I-\Phi_4)
+                       +\frac p{116}(8I-12\Phi_4),\qquad a=1/12000.
+\]
+The matrix $\sigma$ is positive, annihilates $\om_4$, and has operator norm $(\sqrt2-1)/2$. Thus for $0<p\le a$ the preceding proposition applies with
+\[
+ \epsilon=p/29,\qquad A=1/180000,\qquad B=5/24 .
+\]
+Fix a desired finite horizon $N\ge1$. For every
+\begin{equation}\label{e:explicit}
+ 0<p\le \frac{29}{720000}\left(\frac1{50000}\right)^{N-1},
+\end{equation}
+the partially transposed Choi state is indefinite, yet for every $1\le n\le N$ and every unit Schmidt-rank-at-most-two vector $v$,
+\[
+ \ip v{(\xi_p^\Gamma)^{\otimes n}v}
+ \ge \frac12 A^n m_{n,2}>0 .
+\]
+Indeed \eqref{e:explicit} ensures $\epsilon B^{n-1}\le A^n m_{n,2}/2$, since $m_{n,2}=\frac12(3/4)^{n-1}$ and $3A/(4B)=1/50000$.
+
+The choice in \cite[Theorem~S13]{DBH} is $A^N m_{N,2}/(4N)$ with a recursive estimate for the margin. Even after substituting the exact margin there as suggested in \cite{DBH}, the upper endpoint of \eqref{e:explicit} is larger by a factor $58N(24/5)^{N-1}$. The gain comes from bounding the spectrum on the two invariant subspaces separately.
+
+The non-distillation argument of \cite[Theorem~S13]{DBH} applies throughout \eqref{e:explicit}. A product Kraus branch giving a two-qubit state with negative partial transpose would pull a negative vector back, conjugating the second local operator, to a vector of Schmidt rank at most two with negative expectation. A negative sum would have a negative summand. Meanwhile \cite[Proposition~S9]{DBH} gives one-use private information greater than $1/100$ bit for every such $p$. The bound above lets the perturbation decrease exponentially in the requested horizon. It makes no assertion of all-copy undistillability at a fixed positive $p$.

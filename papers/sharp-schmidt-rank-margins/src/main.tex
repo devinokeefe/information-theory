@@ -1,0 +1,127 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\title[Sharp margins for tensor products of projections]{Sharp Schmidt-rank margins for tensor products\\ of traceless projections}
+\date{15 December 2026}
+\keywords{Schmidt rank, tensor products, partial trace inequality, Werner state, entanglement distillation}
+\subjclass[2020]{Primary 15A60, Secondary 81P45, 81P42}
+\hypersetup{pdftitle={Sharp Schmidt-rank margins for tensor products of traceless projections},pdfauthor={},pdfsubject={An all-copy bound with prescribed singular values and its equality cases}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ReTr}{\operatorname{Re}\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ov}[1]{\overline{#1}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathrm F}
+\newcommand{\vecop}{\operatorname{vec}}
+\newcommand{\om}{\Omega}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\hh}{\mathbf h}
+\newcommand{\sfam}{\mathbf t}
+\newcommand{\ph}{\varphi}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+What fraction of the squared Frobenius norm of a rank-$r$ matrix must remain after projecting onto the traceless matrices at every tensor factor? On $n$ copies of the $d$-dimensional space, the sharp answer for $r\le d$ is $(1-r/d)(1-1/d)^{n-1}$. We determine the optimum for each list of singular values and classify the minimizers for $r<d$. At the projection point this establishes the inequality proposed by Mishra and Senthilkumar for ranks up to $d$. At $r=2$ it proves Conjecture S1 of Das, B\"auml and Horodecki. The proof constructs a decomposition of the local projection adapted to the vector being tested. Under the resulting contractions, a difference of squared norms can only increase on weighted average. We allow up to two indefinite factors in a weighted extension. A gap in the ranks of the kernel gives an exact threshold law for a class of zero-error communication problems.
+\end{abstract}
+\maketitle
+\noindent{\small\textit{Research disclosure.} The arguments and text were developed in an AI research session. The accompanying repository describes the checks and their scope.}
+
+\section{The optimum at each Schmidt spectrum}
+Write $M_d$ for the matrices on $\C^d$ and let
+\[
+ T_d(X)=X-\frac{\Tr X}{d}I_d .
+\]
+This is the orthogonal projection onto traceless matrices for the Hilbert--Schmidt inner product. We use unnormalized Schatten norms, with $\norm{\cdot}_2$ the Frobenius norm and $\norm{\cdot}_1$ the trace norm. Consider $T_d^{\otimes n}$ on $M_{d^n}$. Applying a local projection can increase matrix rank, so one cannot iterate the sharp one-site estimate under a fixed rank restriction.
+
+\begin{theorem}[Fixed singular values]\label{th:sharp}
+For $d\ge2$, $n\ge1$ and $X\in M_{d^n}$ of rank $r\le d$,
+\begin{equation}\label{e:sharp}
+ \norm{T_d^{\otimes n}(X)}_2^2
+ \ \ge\ (1-1/d)^{n-1}\left(\norm X_2^2-\frac{\norm X_1^2}{d}\right).
+\end{equation}
+This is sharp for every prescribed list of $r$ positive singular values. If $0<r<d$, equality holds precisely for the following matrices, allowing permutation of the factors and multiplication by a scalar of modulus one,
+\begin{equation}\label{e:equality}
+ X= D\otimes \proj{u_2}\otimes\cdots\otimes\proj{u_n},
+ \qquad D\ge0,\quad \norm{u_j}=1 .
+\end{equation}
+In particular, if $1\le r\le d$, then
+\begin{equation}\label{e:minimum}
+ \min_{\norm X_2=1,\ \rank X\le r}\norm{T_d^{\otimes n}(X)}_2^2
+     =(1-r/d)(1-1/d)^{n-1}.
+\end{equation}
+\end{theorem}
+
+The lower bound in \eqref{e:minimum} follows from $\norm X_1^2\le r\norm X_2^2$ in \eqref{e:sharp}. Direct substitution proves equality in \eqref{e:sharp} for \eqref{e:equality}, even for $r=d$. Taking $D$ to be a rank-$r$ projection divided by $\sqrt r$ gives \eqref{e:minimum}. In particular the least nonzero matrix rank in the kernel is exactly $d$. For $d\ge3$ we also identify the first gap in the possible ranks. Every rank-$d$ kernel element has a single identity factor and a rank-one remainder. For $n\ge2$ the next possible rank is $2d-2$. Sections~\ref{sec:rank} and~\ref{sec:assist} prove this and give an application to classical and quantum zero-error codes with a noiseless auxiliary system.
+
+Identify a matrix $X$ with $v=\vecop X=\sum_{a,b}X_{ab}\ket a\ket b$. The rank of $X$ becomes the Schmidt rank of $v$ across the two laboratories, each containing $n$ slots. Put
+\[
+  \om_d=\sum_{i=1}^d\ket i\ket i,\qquad
+  \Phi_d=\proj{\om_d}/d .
+\]
+Since $I-\Phi_d$ represents $T_d$ and is a projection, the left side of \eqref{e:sharp} equals $\ip v{(I-\Phi_d)^{\otimes n}v}$. For $d\ge3$, formula \eqref{e:minimum} at $r=2$ is Conjecture~S1, the first question in Open Problem~S5 of Das, B\"auml and Horodecki \cite[pp.~24, 39]{DBH}. Their Theorem~S12 gives the matching example for every $n$, proves the first two values and supplies a recursive lower bound. Section~\ref{sec:horizon} applies the exact value to their channel and gives a larger explicit interval of perturbations.
+
+\subsection*{What was known}
+It helps to distinguish the minimum under a rank bound in \eqref{e:minimum} from the estimate at a prescribed spectrum in \eqref{e:sharp}.
+\begin{itemize}
+\item For $n=1$ the formula follows directly from $|\Tr X|\le\norm X_1$. For $r=1$ one can transpose the second laboratory and use $I-F_d/d\ge(1-1/d)I$ on each slot, where $F_d$ is the swap. See \cite[Proposition~8]{SC} and \cite[proof of Theorem~6.3(b)]{Tomar}. For $r=d$ the rank minimum is zero, witnessed by an identity on one slot. The fixed-spectrum estimate need not vanish in that case.
+\item For $n=2$ the trace-norm estimate of Lemma~\ref{lem:pair} is due to Mishra and Senthilkumar \cite[\S5, p.~7]{MSF}, \cite[Proposition~28]{MSN}, following Fraser, Huber, Pozsgay and Vona \cite[\S\S7--8]{FHPV}. At rank two see \cite[Theorem~7.1]{BGH} for the rank minimum and \cite[Appendix~A, (A3)]{MB}, \cite[Lemma~3]{MST} for the singular-value difference.
+\item For $n=3$ and $r=2$, MacCormack and Bao \cite[Theorem~1.2, Proposition~3.1 and Remark~3.2(b)]{MB} obtain the minimum and its interior minimizers in dimensions three and four. Their reduction also applies in every dimension covered by the three-copy endpoint result of Tomar \cite[Theorem~1.2]{T345}, hence in every equal dimension $d\ge3$ at $t=1/d$. This consequence is also explicit in \cite[\S5, pp.~11--12]{MSF}. Related fixed-spectrum estimates on restricted classes appear in \cite[Appendix~B]{MB} and \cite[Remark~4.4]{Tomar}.
+\end{itemize}
+Thus the cases of \eqref{e:minimum} addressed here beyond these results are $n\ge3$, $2\le r<d$, excluding $(n,r)=(3,2)$. Theorem~\ref{th:sharp} treats every singular-value list at once and determines the equality cases for $r<d$. The kernel classification at rank $d$ is a separate result.
+
+The projections here lie at the positive-partial-transpose boundary. To describe exactly how far the proof extends, let $d_i\ge2$ be the dimension of slot $i$ and put
+\[
+ R_i=I-t_i\proj{\om_{d_i}},\qquad 0\le t_i<1,\qquad
+ h_i=\frac{t_i}{1-t_i},\qquad L_i=\frac{R_i}{1-t_i}.
+\]
+Thus $L_i=(1+h_i)I-h_i\proj{\om_{d_i}}$. The partial transpose of $R_i$ is $I-t_i F_{d_i}$ with $F_d$ the swap. This is proportional to a Werner state. For a vector of Schmidt coefficients $s_k$, set
+\begin{equation}\label{e:budget}
+ C(v)=\left(\sum_k s_k\right)^2-\sum_k s_k^2,
+ \qquad \D_H(v)=\norm v^2-H C(v).
+\end{equation}
+Here $\norm v$ is the Euclidean norm. All these quantities are homogeneous of degree two.
+
+\begin{theorem}[Heterogeneous factors]\label{th:hetero}
+Let $v$ have Schmidt rank at most $r$. Suppose $t_i\le1/r$ for every $i$, and that $t_i>1/d_i$ at most twice. With $H=\max_i h_i$,
+\begin{equation}\label{e:hetero}
+ \ip v{\Big(\bigotimes_i L_i\Big)v}\ \ge\ \D_H(v).
+\end{equation}
+The right side is nonnegative. It is attained at every prescribed Schmidt spectrum of length at most $r$ if a slot attaining $H$ has dimension at least $r$.
+\end{theorem}
+
+Indeed $C(v)\le(r-1)\norm v^2$ and $(r-1)H\le1$. Put the spectrum on a matching diagonal in a maximizing slot and use matching product rays elsewhere for equality. At common $t_i=1/d$, multiplication by $(1-1/d)^n$ reduces \eqref{e:hetero} to \eqref{e:sharp}. Equivalently, the unnormalized form on the left of \eqref{e:hetero}, with $R_i$ in place of $L_i$, is the partial-trace form
+\begin{equation}\label{e:trace}
+ \sum_{J\subseteq[n]}(-1)^{|J|}
+     \Big(\prod_{j\in J}t_j\Big)\norm{\Tr_J X}_2^2,
+ \qquad v=\vecop X,
+\end{equation}
+as is seen by contracting each chosen slot with $\bra{\om_{d_j}}$. For common $t_i$ this is the form in the distillability criteria of Costa Rico \cite[Theorem~1]{CR} and Qi et al.\ \cite[Theorem~V.1]{QGWG}.
+
+For $d_i=d$ and $t_i=t$, Mishra and Senthilkumar \cite[\S5, p.~12, \emph{Below the PPT point}]{MSF} proposed the bound
+\[
+ \sum_{J\subseteq[n]}(-t)^{|J|}\norm{\Tr_J X}_2^2
+ \ \ge\ (1-t)^{n-1}\big(\norm X_2^2-t\norm X_1^2\big)
+ \qquad (0\le t\le1/d)
+\]
+without a rank restriction. Their Theorem~1 gives its first-order term at zero. Theorem~\ref{th:hetero} proves this inequality when $t\rank X\le1$, including \eqref{e:sharp} at $t=1/d$. For $t\rank X>1$ the right side can still be positive for a sufficiently uneven spectrum. We leave that part of the proposed bound open. For a prior lower bound $(1-r/d)^n$ at unit norm and rank $r<d$, see \cite[\S8]{MSN}.
+
+Product contractions that preserve the rank bound go back to D\"ur et al.\ \cite[\S III]{DCLB} and DiVincenzo et al.\ \cite[Lemma~4]{DSS}. The latter also use phase averages. The step in Section~\ref{sec:one} is to choose a decomposition for the particular test vector, so that the same nonlinear bound $\D_H$ passes through each slot with $t_i\le1/d_i$. The last step of Theorem~\ref{th:hetero} uses the two-slot estimate of Section~\ref{sec:terminal}. Nonnegativity for two slots follows from \cite{FHPV}, and the rank-two case with two distinct weights is in \cite[Corollary~7]{SC}. For rank two the nonnegativity of mixed products in our parameter range also follows from \cite[Corollary~5 and Remark~6]{MSA}. Theorem~\ref{th:hetero} keeps the dependence on the singular values for general rank. See also \cite{FGP,BGH}.
+
+The theorem allows at most two indefinite factors. It leaves open the general Werner minimum in the second part of Open Problem~S5. The all-copy undistillability claim for selected negative-partial-transpose intervals in \cite{Faisal} addresses a different question.
+
+\input{contraction}
+\input{terminal}
+\input{equality}
+\input{horizon}
+\input{kernel}
+\enlargethispage{2\baselineskip}
+\input{references}
+\end{document}

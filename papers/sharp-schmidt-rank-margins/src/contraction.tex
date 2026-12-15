@@ -1,0 +1,145 @@
+
+\section{A decomposition chosen by the test vector}\label{sec:one}
+
+Write $e_z=\proj z$ for a unit vector $z$. In a selected slot of dimension $d$, use the notation $h=t/(1-t)$ and $L=(1+h)I-h\proj{\om_d}$. The contraction
+\[
+ v_{zw}=(\bra z\otimes\bra{\ov w})v
+\]
+acts on that pair of slots alone. Its Schmidt rank cannot exceed that of $v$. The conjugation is relative to the bases defining $\om_d$.
+
+\begin{lemma}[Local rule]\label{lem:local}
+Suppose $\rank(\vecop^{-1}v)\le r$, $0\le h\le1/(d-1)$ and $H\ge h$ with $(r-1)H\le1$. There is a finite positive decomposition, possibly depending on $v$,
+\begin{equation}\label{e:local}
+ L=\sum_{z,w}\lambda_{zw}e_z\otimes e_{\ov w},\qquad
+ \sum_{z,w}\lambda_{zw}\D_H(v_{zw})\ge\D_H(v).
+\end{equation}
+\end{lemma}
+
+The point of choosing a decomposition is that the second assertion is nonlinear in the contracted vectors. Once \eqref{e:local} holds, any lower bound by $\D_H$ for the remaining slots passes through $L$ by linearity in the first assertion.
+
+\subsection{Two estimates for a product of square roots}
+For $r\times r$ positive semidefinite $A,B$ with traces $a,b$, write
+\[
+ c(A,B)=\norm{\sqrt A\sqrt B}_1^2-\Tr AB.
+\]
+We shall use
+\begin{align}
+ c(A,B)&\le ab-\frac12\left(\norm A_2^2\,\frac ba
+                          +\norm B_2^2\,\frac ab\right),\label{e:ratio}\\
+ c(A,B)&\le(r-1)\Tr AB.\label{e:pole}
+\end{align}
+The right side of \eqref{e:ratio} extends continuously to zero traces since $\norm A_2\le a$ and $\norm B_2\le b$. The estimate before the arithmetic--geometric mean step is the super-fidelity bound \cite[Theorem~1]{MPHUZ}. We give the exterior-square argument of \cite[Lemma~5.1]{WZ}. Take the exterior square. Its singular values are the pairwise products of those of the original operator. Hence
+\[
+\begin{split}
+ c(A,B)&=2\norm{\textstyle\bigwedge^2(\sqrt A\sqrt B)}_1\\
+ &\le 2\norm{\textstyle\bigwedge^2\sqrt A}_2
+         \norm{\textstyle\bigwedge^2\sqrt B}_2
+  =\sqrt{(a^2-\norm A_2^2)(b^2-\norm B_2^2)}.
+\end{split}
+\]
+For $ab>0$ divide by $ab$ and apply the arithmetic--geometric mean inequality. The second estimate \eqref{e:pole} follows by Cauchy--Schwarz on the singular values of $\sqrt A\sqrt B$.
+
+\subsection{A pair of equal marginals}
+By homogeneity assume $v=\sum_{k=1}^r s_k x_k\otimes y_k$ in Schmidt form, with $\sum_k s_k=1$. We may use the actual rank throughout and take $v\ne0$. Form the two vectors
+\[
+ \sum_k\sqrt{s_k}\,x_k\otimes\ket k,\qquad
+ \sum_k\sqrt{s_k}\,\ov{y_k}\otimes\ket k .
+\]
+Keep the selected physical slot and the last register in each, tracing out all other systems in each laboratory. The resulting positive matrices $P,Q$ on $\C^d\otimes\C^r$ have trace one and the same second marginal $S=\operatorname{diag}(s_k)$. In particular
+\begin{equation}\label{e:tracepq}
+ \Tr S^2=\norm v^2,\qquad \Tr(PQ)=\norm{\bra{\om_d}v}^2=:q.
+\end{equation}
+For the second identity, if $x_{k,i}$ denotes the component at physical index $i$ and similarly for $y$, the vector in the norm is $\sum_{i,k}s_k x_{k,i}\otimes y_{k,i}$. The conjugate in the construction of $Q$ makes the squared norm exactly $\Tr(PQ)$.
+
+Write $P(z)=(\bra z\otimes I)P(\ket z\otimes I)$ and likewise for $Q$. Then
+\begin{equation}\label{e:res}
+ \norm{v_{zw}}^2=\Tr(P(z)Q(w)),\qquad C(v_{zw})=c(P(z),Q(w)).
+\end{equation}
+Indeed the coefficient matrix of $v_{zw}$ is $UV^\dagger$ with columns $\sqrt{s_k}\bra z x_k$ in $U$ and $\sqrt{s_k}\bra w\ov{y_k}$ in $V$. Thus $U^\dagger U=P(z)^T$ and $V^\dagger V=Q(w)^T$. The polar decompositions of $U,V$ prove \eqref{e:res}, including the case of deficient rank.
+
+\subsection{The phase distribution}
+In the physical slot choose an orthonormal basis diagonalizing $\Tr_{\C^r}(P+Q)$. Use this basis for the first laboratory and its conjugate for the second. The blocks $P_{ij},Q_{ij}$ then satisfy
+\[
+ p_{ij}:=\Tr P_{ij}=-\Tr Q_{ij}\quad(i\ne j).
+\]
+Write $e_i$ for the basis projectors. Fix an integer $m\ge3$ divisible by $d$. Let $\xi_i$ be independent uniform $m$th roots of unity. Independently choose the list $(\nu_i)$ according to the following rule.
+\begin{itemize}
+\item With probability $(d-1)h$, use a uniformly random permutation of the $d$th roots of unity.
+\item Otherwise, use independent uniform $m$th roots of unity.
+\end{itemize}
+Set $z_i=\xi_i/\sqrt d$ and $w_i=\xi_i\nu_i/\sqrt d$. Since $d$ divides $m$, each $\nu_i$ is an $m$th root in either branch. Conditional on the entire list $\nu$, multiplication by its entries permutes the uniform $m$th roots in each coordinate. Thus $z$ and $w$ have the same law, and each separately is independent of $\nu$. No independence between $z$ and $w$ is assumed. For $i\ne j$ the permutation branch has $\E\ov{\nu_i}\nu_j=-1/(d-1)$ and the independent branch has mean zero, giving $-h$ in the mixture. Taking the partial transpose on the second slot, we have
+\begin{equation}\label{e:phase}
+ L^\Gamma=(1+h)I-hF_d
+       =d^2\E\,e_z\otimes e_w+h\sum_{i\ne j}e_i\otimes e_j .
+\end{equation}
+In the expectation the phases cancel only on diagonal entries and transposed index pairs. Multiplication by $d^2$ gives diagonal entries one and off-diagonal swap entries $-h$. The last sum supplies the missing diagonal mass. Transpose back to define the weights $\lambda_{zw}$ of \eqref{e:local}.
+
+\subsection{The estimate on the phase average}
+For a vector $u$ from this distribution put
+\[
+ A(u)=dP(u),\qquad B(u)=dQ(u),\qquad
+ a(u)=\Tr A(u),\qquad b(u)=\Tr B(u).
+\]
+Thus $a(z)=1+p(z)$ and $b(z)=1-p(z)$, with
+$p(z)=\sum_{i\ne j}\ov{\xi_i}\xi_j p_{ij}$ real. As $m\ge3$, both $\E\xi_i$ and $\E\xi_i^2$ vanish. In particular the second harmonics disappear in $\E p(z)^2$, leaving only reversed index pairs. Conditioning on $z$ or on $w$ uses the separate independence just proved, with $w_i=z_i\nu_i$ or $z_i=w_i\ov{\nu_i}$, respectively. Hence
+\begin{align*}
+ \E[b(w)\mid z]&=h a(z)+1-h,&
+ \E[a(z)\mid w]&=h b(w)+1-h,\\
+ \E[a(z)b(w)]&=1+h\sum_{i\ne j}|p_{ij}|^2 .
+\end{align*}
+For a positive matrix $A$ of trace $a$, set $\norm A_2^2/a=0$ at $a=0$, and likewise for $B$. This is the continuous extension since $\norm A_2^2\le a^2$. If $a(z)=0$ or $b(w)=0$, both products in the subtracted term of \eqref{e:ratio} vanish with this convention. Conditioning first on $z$ gives
+\[
+ \E\left[\frac{\norm{A(z)}_2^2}{a(z)} b(w)\right]
+ =h\,\E\norm{A(z)}_2^2+(1-h)\E\frac{\norm{A(z)}_2^2}{a(z)} .
+\]
+Conditioning on $w$ gives the same formula with $B(w),b(w)$ in place of $A(z),a(z)$. We can now replace $w$ by $z$ in these single-vector expectations because their laws agree. The mean of the subtracted term in \eqref{e:ratio} is therefore
+\begin{equation}\label{e:sub}
+ \frac h2\,\E\big(\norm{A(z)}_2^2+\norm{B(z)}_2^2\big)
+ +\frac{1-h}{2}\,\E\left(
+ \frac{\norm{A(z)}_2^2}{a(z)}+\frac{\norm{B(z)}_2^2}{b(z)}\right).
+\end{equation}
+The use of $z$ in \emph{both} arguments in \eqref{e:sub} is important. With the chosen basis $a(z)+b(z)=2$ for every $z$. Weighted Cauchy--Schwarz in the second term and the parallelogram identity in the first bound \eqref{e:sub} from below by
+\begin{align*}
+ &\E\left(\norm{\frac{A(z)+B(z)}2}_2^2
+              +h\norm{\frac{A(z)-B(z)}2}_2^2\right)\\
+ &\hspace{1em}=\Tr S^2+\sum_{i\ne j}
+     \left(\ReTr(P_{ij}Q_{ji})+\frac{1+h}{4}\norm{P_{ij}-Q_{ij}}_2^2\right).
+\end{align*}
+For this equality, the constant Fourier coefficient of both $A$ and $B$ is $S$, and the characters $\ov{\xi_i}\xi_j$ with $i\ne j$ are distinct and orthogonal.
+
+Define for $i\ne j$
+\[
+ u_{ij}=\ReTr(P_{ij}Q_{ji}),\qquad
+ b_{ij}=\Tr(P_{ii}Q_{jj})\ge0,\qquad
+ \Delta_{ij}=\frac{1+h}{4}\norm{P_{ij}-Q_{ij}}_2^2-h|p_{ij}|^2 .
+\]
+Combining \eqref{e:res} and \eqref{e:ratio} with the phase calculation gives
+\begin{equation}\label{e:flatresult}
+ d^2 \E\, C(v_{zw})\le C(v)-\sum_{i\ne j}(u_{ij}+\Delta_{ij}).
+\end{equation}
+Here $C(v)=1-\Tr S^2$. Put $\beta=(r-1)h\le1$. Since $2p_{ij}=\Tr(P_{ij}-Q_{ij})$, Cauchy--Schwarz gives
+\begin{equation}\label{e:surplus}
+ \Delta_{ij}\ge \frac{1-\beta}{4}\norm{P_{ij}-Q_{ij}}_2^2
+           \ge (1-\beta)\max\{0,-u_{ij}\}.
+\end{equation}
+The last inequality uses $\norm{P_{ij}+Q_{ij}}_2^2\ge0$. In particular, for every $\beta\le\alpha\le1$ we have $u_{ij}+\Delta_{ij}\ge\alpha u_{ij}$.
+
+\subsection{Proof of the local rule}
+The second part of \eqref{e:phase} contributes at most $\beta\sum_{i\ne j} b_{ij}$ to the sum of $C$ by \eqref{e:pole}. Adding to \eqref{e:flatresult} gives, for every $\beta\le\alpha\le1$,
+\begin{equation}\label{e:interpolate}
+ \sum_{z,w}\lambda_{zw} C(v_{zw})
+ \le C(v)+\alpha\sum_{i\ne j}(b_{ij}-u_{ij})
+ = C(v)+\alpha(\norm v^2-q).
+\end{equation}
+The last equality expands $\Tr S^2-\Tr(PQ)$, using both expressions for $S$ as a sum of diagonal blocks. The linear identity in \eqref{e:local} gives
+\begin{equation}\label{e:linear}
+ \sum_{z,w}\lambda_{zw}\norm{v_{zw}}^2=\norm v^2+h(\norm v^2-q).
+\end{equation}
+If $H>0$, set $\alpha=h/H$. The assumptions on $H$ say exactly that this ratio belongs to $[\beta,1]$. Subtract $H$ times \eqref{e:interpolate} from \eqref{e:linear}. The terms with $q$ cancel. If $H=0$, use \eqref{e:linear} alone. Rescale to arbitrary $v$ to finish Lemma~\ref{lem:local}.\hfill$\square$
+
+\begin{corollary}\label{cor:ordinary}
+If $t_i\le\min\{1/r,1/d_i\}$ for all $i$, the conclusions of Theorem~\ref{th:hetero} hold.
+\end{corollary}
+\begin{proof}
+Use the same $H$ in every slot. At each contraction apply Lemma~\ref{lem:local} to its current vector. At the end the remaining vector is a scalar, on which $C$ vanishes. The final weighted sum of squared moduli is the expectation of the product of the $L_i$ since the operator in \eqref{e:local} is independent of the vector used to choose its decomposition.
+\end{proof}

@@ -1,0 +1,19 @@
+
+\section{Where equality forces the Schmidt information to sit}\label{sec:eq}
+
+We finish the proof of Theorem~\ref{th:sharp}. Use the common parameter $h=H=1/(d-1)$, and suppose $0<r<d$. In \eqref{e:interpolate} we took $\alpha=1$, replacing the coefficient $\beta=(r-1)h$ on every $b_{ij}$ by one. Consequently the excess over \eqref{e:hetero} is at least
+\begin{equation}\label{e:mismatch}
+ h(1-\beta)\sum_{i\ne j}\Tr(P_{ii}Q_{jj})
+   =h(1-\beta)\sum_{i\ne j}\norm{v_{ij}}^2
+\end{equation}
+in the physical basis chosen for the first step. Here the reduced matrices are formed from the actual Schmidt coefficients, without rescaling. This estimate holds for \emph{each} slot as we can always process it first.
+
+Suppose there is equality. For each slot fix a basis obtained by treating that slot first, always starting with the original vector $v$. By \eqref{e:mismatch} every off-diagonal contraction $v_{ij}$ in that slot vanishes. In matrix notation this says that the entire $(i,j)$ block of $X$ is zero for $i\ne j$. Changing bases on the remaining slots preserves this property.
+
+Consequently in the tensor product of the chosen bases, an entry of $X$ can be nonzero only if the row and column words agree in every coordinate. Thus $X$ is diagonal in this product basis. Its nonzero diagonal entries have moduli equal to its singular values, so for distinct basis words $w_k$ we have
+\[
+ X=\sum_{k=1}^r s_k e^{\mathrm i\theta_k}\proj{w_k}.
+\]
+The matrix element of $\bigotimes_i L_i$ between the vectorizations of two such word projections is $(-h)^{\Delta(w_k,w_l)}$, where $\Delta$ is Hamming distance. The diagonal contributes $\sum_k s_k^2$. Each unordered pair contributes at least $-2h s_k s_l$.
+
+For $r=1$ the conclusion follows already. Otherwise $d\ge3$, so $0<h<1$. To attain equality every pair must have distance one and equal phases. Fix two distinct words. Each other word must vary from the first in the same slot as the second, or its distance to the second would be at least two. This gives \eqref{e:equality} and completes the proof.\hfill$\square$

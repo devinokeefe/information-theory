@@ -1,0 +1,93 @@
+
+\section{The first two nonzero kernel ranks}\label{sec:rank}
+
+When $r=d$, \eqref{e:minimum} vanishes and the positive coefficient in \eqref{e:mismatch} disappears. In this case we can classify the minimizers by a different argument. For a finite-dimensional space $E$, write $M_E$ for its full matrix algebra. The spectator $E$ below may have any positive dimension.
+
+\begin{theorem}\label{th:gap}
+Let $d\ge3$ and $n\ge1$. Every nonzero element of
+\[
+ \ker\big(T_d^{\otimes n}\otimes\id_{M_E}\big)
+\]
+of rank less than $2d-2$ has the form $I_d\otimes xy^\dagger$ up to a permutation of the $n$ slots. Here $I_d$ acts on one slot and $x,y$ are vectors on all remaining systems. In particular the rank is $d$. For $n\ge2$ the next rank $2d-2$ occurs.
+\end{theorem}
+
+The minimum rank $d$ alone also follows from the transitive-subspace result \cite[Corollary~3.4 and Examples~3.8--3.9]{DMR}. DiVincenzo et al.\ \cite[Theorem~3]{DSS} had already excluded ranks one and two for $d\ge3$ without a spectator. The traceless matrices are spanned by their rank-one elements and have one-dimensional orthogonal complement spanned by $I_d$. The new issues here are the form of all minimum-rank matrices and the gap above the minimum.
+
+\begin{lemma}\label{lem:jordan}
+For nonscalar complex matrices $A,B$ of sizes $a,b$,
+\[
+ \rank(A\otimes I_b-I_a\otimes B)\ge a+b-2 .
+\]
+\end{lemma}
+\begin{proof}
+The nullity is the dimension of the space of $a$-by-$b$ matrices $Y$ with $AY=YB^T$. In Jordan bases, blocks of distinct eigenvalues contribute zero. A pair of blocks of sizes $l,m$ and the same eigenvalue contributes $\min(l,m)$, since the image of the cyclic vector of the second block can be any vector killed by the $m$th power of the nilpotent part of the first. Thus the nullity is the dot product of two lists indexed by $(\lambda,j)$, counting blocks of eigenvalue $\lambda$ and size at least $j$. Their sums are $a,b$ and their maxima are at most $a-1,b-1$ by nonscalarity. For each list the sorted entries are majorized by $(a-1,1,0,\ldots)$ or $(b-1,1,0,\ldots)$, respectively. Rearrangement and partial summation give an upper bound $(a-1)(b-1)+1$ on the dot product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:gap}]
+Use $M_d=\C I_d\oplus M_d^0$, with $M_d^0$ the traceless matrices. Expand $X$ into orthogonal components $X_S$ according to the set $S\subseteq[n]$ of identity positions, with traceless factors in the other positions and unrestricted spectator. The kernel condition is $X_\varnothing=0$.
+
+Take an inclusion-minimal set $S$ with $X_S\ne0$. Contract the spectator against an arbitrary rank-one matrix coefficient, and each slot outside $S$ against a coefficient $\bra u(\cdot)\ket v$ with $u\perp v$. Only $X_S$ can contribute. Suitable choices give a nonzero scalar multiple of the identity on $S$, since these functionals span the dual of the traceless matrices. For example, off-diagonal matrix units and the outer products between the sum and difference of two basis vectors span $M_d^0$. Contraction cannot increase rank, so $d^{|S|}\le\rank X<2d-2$. Thus every minimal set is a singleton.
+
+Suppose there were two, $\{i\}$ and $\{j\}$. Leave just $i,j$ uncontracted. The result has the form
+\[
+ A\otimes I_d+I_d\otimes B
+\]
+with both $A$ and $B$ nonscalar for a common choice of contractions. Indeed each of the two singleton components gives a nonzero traceless part for some choice. Both are nonzero simultaneously on a dense open set. To see this, choose the orthogonal pairs as the first two columns of arbitrary unitary matrices, and use arbitrary unit vectors for the two spectator arguments. Each squared norm is a real analytic function on a connected product of unitary groups and spheres and is not identically zero. Lemma~\ref{lem:jordan} now contradicts the rank restriction.
+
+There is therefore just one minimal singleton. Every term has an identity in that slot, so that $X=I_d\otimes Y$. The rank restriction gives $\rank Y=1$. Finally $P\otimes I_d-I_d\otimes P$ for a rank-one projection $P$ has rank $2d-2$ and is in the kernel. Tensor by any nonzero rank-one matrix on the other factors.
+\end{proof}
+
+The restriction $d\ge3$ matters for the classification. At $d=2$ the last example already has rank two and has no identity factor.
+
+\section{The first threshold for noiseless assistance}\label{sec:assist}
+
+The rank gap controls the use of a noiseless system beside a channel. We give the result in the noncommutative graph language of \cite{DSW}, which also makes it a statement about elementary matrix subspaces.
+
+For a self-adjoint subspace $\mathcal A$ containing the identity, let $\alpha_C(\mathcal A)$ be the largest size of an orthonormal family $(v_i)$ with
+$\ip{v_j}{A v_i}=0$ for $i\ne j$ and every $A\in\mathcal A$. For $\alpha_Q(\mathcal A)$ require in addition that $\ip{v_i}{A v_i}$ is independent of $i$. For the span of the Kraus products $E_a^\dagger E_b$ of a channel, these are respectively the one-use classical and quantum zero-error code sizes. A noiseless $k$-dimensional system contributes the factor $\C I_k$.
+
+Let $J=\C^d$, $d\ge3$. For each slot let $H_i$ be a finite-dimensional Hilbert space and $\mathcal S_i\subseteq M_{H_i}$ a self-adjoint subspace containing the identity. Define
+\begin{align*}
+ \mathcal G_i&= M_d^0\otimes M_{H_i}+\C I_d\otimes\mathcal S_i,\qquad
+ \mathcal G=\bigotimes_{i=1}^n\mathcal G_i,\\
+ \mathcal R_i&=\mathcal S_i\otimes\bigotimes_{j\ne i}\mathcal G_j,\qquad
+ a_\bullet=\max_{1\le i\le n}\alpha_\bullet(\mathcal R_i),\quad \bullet=C,Q .
+\end{align*}
+
+For one slot, $d=2$ and $\mathcal S_1=\C I$, this graph and the Bell-pair encoding below appear in Duan \cite[Theorem~3 and (8)]{Duan}. See also \cite[\S VI]{DSW} and the different shifted construction for classical messages in \cite[Theorems~12 and 15]{PH}. We give matching upper bounds for arbitrary $\mathcal S_i$ and products over the first range of helper dimensions when $d\ge3$.
+
+\begin{theorem}\label{th:helper}
+For $1\le k<d$, both $\alpha_C(\mathcal G\otimes\C I_k)$ and $\alpha_Q(\mathcal G\otimes\C I_k)$ equal $k$. For $d\le k<2d-2$,
+\begin{align}
+ \alpha_C(\mathcal G\otimes\C I_k)&=k-d+\max\{d,a_C\},\label{e:classical}\\
+ \alpha_Q(\mathcal G\otimes\C I_k)&=\max\{k,a_Q\}.\label{e:quantum}
+\end{align}
+If each $\mathcal S_i$ is spanned by operators of rank less than $d$, then $a_\bullet=\max_i\alpha_\bullet(\mathcal S_i)$.
+\end{theorem}
+
+\begin{proof}
+One may always send $k$ dimensions directly. When $k\ge d$, place a fixed maximally entangled vector on $J$ of slot $i$ and a $d$-dimensional part of the noiseless system. Its expectation on the $J$ factor is the normalized trace, so the effective subspace on the rest is exactly $\mathcal R_i$. In the classical case the unused $k-d$ dimensions give that many further messages.
+
+For the upper bounds write the $m$ orthonormal codewords as matrices $U_l$ from the conjugate noiseless space to the remaining physical space. The partial cross matrix
+\[
+ X_{ls}=\Tr_{\C^k}\ket{v_l}\bra{v_s}=U_l U_s^\dagger
+\]
+belongs to $\mathcal G^\perp$ for $l\ne s$. In particular it is in the kernel of Theorem~\ref{th:gap} with the $H_i$ as the spectator. Its rank is at most $k$. If all such cross matrices vanish, then the nonzero spaces $\Ran U_l^\dagger$ are mutually orthogonal, giving $m\le k$. This proves the first assertion.
+
+Now let $d\le k<2d-2$ and $m>k$. Separate the indices of rank at least $d$ from those of smaller rank. Each smaller index has a noiseless support $\Ran U_l^\dagger$ orthogonal to all other supports. There must be at least two large indices, and there are at most $k-d$ small ones. Any two large indices give a nonzero cross since their supports cannot be orthogonal.
+
+For a fixed large index $l$, the ranges of its crosses $U_l U_s^\dagger$ with the other large indices are $d$-dimensional subspaces of $\Ran U_l$. By Theorem~\ref{th:gap} each is $J_i\otimes\C x$ for some slot $i$ and some vector $x$ on the remaining systems. Two distinct such spaces intersect in dimension at most one. For the same slot they have zero intersection. For different slots, any nonzero vector in their intersection determines both variable local rays by taking its one-slot marginals, so the whole intersection is a line. Two distinct ranges would thus span at least $2d-1$ dimensions, impossible. Hence there is a single range $V_l=J_i\otimes\C x_l$, with $\norm{x_l}=1$. The site $i$ is common to all large indices since each cross and its adjoint have their identity on the same site.
+
+Each large cross is therefore a nonzero multiple of $I_d\otimes x_l x_s^\dagger$. Testing against $I_d\otimes\mathcal R_i$ shows that the $x_l$ are a classical code for $\mathcal R_i$. Adding at most $k-d$ small indices proves \eqref{e:classical}.
+
+For a quantum code choose an orthonormal basis in which every $U_l$ has the largest rank $p$ attained by a vector in the code. Such bases have full Haar measure because rank below $p$ is cut out by the vanishing of minors and every individual column is uniform on the sphere. All indices are then large. If $p>d$, choose $y_l\perp V_l$ with $U_l^\dagger y_l\ne0$ for every $l$. These $m$ vectors in the noiseless space are pairwise orthogonal by the range property, contradicting $m>k$. Thus $p=d$ and $\Ran U_l=V_l$. The reduced state $U_l U_l^\dagger$ has form $D_l\otimes x_l x_l^\dagger$, where $\Tr D_l=1$. The equal-diagonal conditions on $I_d\otimes\mathcal R_i$ give the equal-diagonal conditions on the $x_l$ for $\mathcal R_i$. This proves \eqref{e:quantum}.
+
+Finally, suppose $\mathcal S_i$ has the stated spanning property. In a code for $\mathcal R_i$ contract the cross of any two distinct classical words, or any two orthogonal logical vectors in a quantum code, against a spanning operator on $H_i$. The result on the other systems has rank less than $d$ and lies in the corresponding kernel, so is zero. For $n=1$ the conclusion is immediate. Thus the code conditions hold for $\mathcal S_i$ tensored with \emph{all} operators on the other systems, using polarization in the quantum case. Contract the remaining systems with a single generic bra that is nonzero on each codeword. After normalization this gives a code on $H_i$ for $\mathcal S_i$, with the same normalization for every quantum codeword. The reverse inequality follows by fixing a state on the other systems.
+\end{proof}
+
+There is a quantitative version below the threshold. Let $\mathcal P$ denote Hilbert--Schmidt projection onto $\mathcal G$. For arbitrary unit vectors $v_1,\ldots,v_m$ and $k<d$, we have
+\begin{equation}\label{e:welch}
+ \sum_{l\ne s}\norm{\mathcal P(X_{ls})}_2^2
+ \ge (1-k/d)(1-1/d)^{n-1}m\left(\frac m k-1\right).
+\end{equation}
+Indeed, project first onto the smaller space with all $J$ factors traceless. Every matrix block of $X_{ls}$ in spectator coordinates has rank at most $k$. Apply \eqref{e:minimum} to each block and sum. Writing $\rho_l=U_l^\dagger U_l$, the sum of $\norm{X_{ls}}_2^2=\Tr(\rho_l\rho_s)$ over all ordered pairs is $\Tr(\sum_l\rho_l)^2\ge m^2/k$. The diagonal costs at most $m$.

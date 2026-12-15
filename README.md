@@ -20,9 +20,19 @@ The first two papers can be read independently.
 - **Quantum entropy.** Theorem 6.1 realizes the classical entropy cone as an exposed face and an integer linear retract of a larger quantum entropy cone. For the eight-system inequalities and the three-dimensional sections, the end of Section 1 gives a shorter route to Section 7. The [coefficient table](papers/quantum-entropy-inequalities/eight-system-forms.tsv) specifies the three forms used there.
 - **Geometry and optimization.** Section 2 states the inputs from the first two papers. The classical results use the simulation theorem. Their quantum counterparts also use the retraction. Section 4 explains how fixing total quantum entropy or the entropy of one designated classical variable can give noncomputable finite suprema.
 
-### Reproducing the manuscripts
+## Tensor products and Schmidt rank
 
-Each paper has its own directory. From that directory, run the following command three times to resolve the contents and cross-references.
+Dated 15 December 2026.
+
+| Paper | Pages | Materials |
+| --- | ---: | --- |
+| [Sharp Schmidt-Rank Margins for Tensor Products of Traceless Projections](papers/sharp-schmidt-rank-margins/sharp-schmidt-rank-margins.pdf) | 11 | [Source, prior work and checks](papers/sharp-schmidt-rank-margins/) |
+
+Theorem 1.1 gives the sharp minimum of the squared Frobenius norm after projecting a matrix of rank at most $d$ onto traceless matrices at every tensor factor, for each list of singular values. At rank two this is Conjecture S1 of Das, Bäuml and Horodecki. The paper's [README](papers/sharp-schmidt-rank-margins/README.md) lists which cases were already known, what checked each theorem, and how to run the checks.
+
+## Reproducing the entropy manuscripts
+
+Each of the three entropy papers has its own directory. From that directory, run the following command three times to resolve the contents and cross-references.
 
 ```sh
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
