@@ -1,0 +1,162 @@
+\section{Gluing the local observations into one action}\label{s:gluing}
+
+The estimate of Section~\ref{s:diagnosis} applies at the observed clique list. To recover symbol identities we compare its predictions across all possible physical cliques at a single slot. Two dependencies require care. The latent measurements can use every input label and the whole physical clique list. Also the common observations include measurements on the very slot whose clique we want to vary.
+
+\subsection{Leaving one physical slot unmeasured}
+Write $\Lambda=(P,\mathsf H,T)$ for the complete original classical input label. Use $\mathcal D$ including the estimator seed. We require the original logical slots in $\UU_*\setminus I$, so we perform only the diagnostics at $I$ from the outset. Indeed $I$ is sampled externally given the locations. For every original input label the diagnostic at each other logical slot is trace preserving when its results are summed. Hence omitting these diagnostics preserves the marginal law of $(\lambda,\mathcal D)$, while keeping the original quantum systems outside $I$ available. Denote this law by $\mathbb P$. For each of the $n$ physical sites $j$ compare with a separate experiment $\widetilde{\mathbb P}_j$ that agrees with $\mathbb P$ off the event $j\in\vv_*$. On this event leave the two physical qubits at $j$ unmeasured and fill their entries of $W'$ by an independent uniform pair $w$ of six-valued letters. Use the same rules for the estimator and all other observations. Every estimate for this experiment is integrated on the event $j\in\vv_*$ with its original probability. We impose no lower bound on the probability of that event.
+
+\paragraph{First change of law}
+Given $\lambda,D_I,W'_{-j}$ and the independent seed, the true probability of each $w$ is the expectation of a product of two effects in~\eqref{e:weak} on a conditional state. It lies in $[1/144,1/16]$, whereas the dummy probability is $1/36$. All the conditioning data have the same marginal in both experiments, by summing the measurement at $j$. On these classical records, including the fill, we therefore have
+\[
+     \widetilde{\mathbb P}_j\le4\,\mathbb P,
+                 \qquad \mathbb P\le\tfrac94\,\widetilde{\mathbb P}_j .
+\]
+These comparisons apply to nonnegative classical costs. The two experiments have different remaining quantum systems.
+
+At the observed $c_j$ let $i=\widehat P^{-1}(j)$ with the given fill. A nomination is invalid if the estimated edge is marked defective or $i\notin\UU_*\setminus I$. On invalid nominations use overlap zero. Otherwise test the estimated signed projection on this pair after applying the logical vertex signs of the estimated clique with the actual input label. Write $b_j$ for the classical error at that edge from the end of Section~\ref{s:diagnosis}, raised to one on invalid nominations. Under $\mathbb P$, $\E\sum_{j\in\vv_*} b_j=o(n)$, since each logical site in $I$ costs at most one additional edge by bijectivity. Thus
+\[
+          \sum_{j=1}^n\E_{\widetilde{\mathbb P}_j}
+                        [\ind_{\{j\in\vv_*\}} b_j]=o(n).
+\]
+Only the original law in this argument uses one bijection for all $j$.
+
+In the experiment leaving $j$ unmeasured, first fix $\lambda$ and the prefix locations. If the latent mate $i_0=P_\lambda^{-1}(j)$ exists and $i_0\notin I$, the latent projection on $i_0,j$ is fixed. Averaging $D_I,W'_{-j}$ restores the original pair marginal, since all those observations act elsewhere. Hence its conditional infidelity after the observations, counted on these eligible latent pairs only, sums in mean over $j$ to $o(n)$ by Lemma~\ref{l:latent}. The eligibility decision preceded those observations. The estimated infidelity is bounded pointwise by this latent infidelity, taken as zero when ineligible, plus $b_j$. Indeed a wrong or unavailable mate or a wrong clique costs at most one. For coincident mates and cliques the same logical signs act, and the operator norm of the difference of two pure projections equals their trace distance. Thus the mean infidelities against the estimated projections also sum to $o(n)$.
+
+\paragraph{Averaging the latent measurements}
+Move the logical signs from the tested state to the estimated projection. Undo the physical signs and basis change there as well to work in the physical letter basis just after~\eqref{e:kp}. This tested projection, taken to be zero for an invalid nomination, depends only on $\Lambda$ and the filled common observations. Its definition uses neither the latent mate nor the latent measurement outcomes. Thus the preceding mean bound survives integration over those outcomes with their conditional law. Equivalently, at fixed $\Lambda,C$ the observations $D_I,W'_{-j}$ and the final projection for each of their values act away from all slots omitted by the sparse measurements. Sum the Haar effects first for fixed computational prefix record, then the prefix effects. Each sum inserts the identity on its own slots, even if the Haar effects depended on $\Lambda,c$ and on the prefix record. Tracing those slots gives exactly the required joint probabilities and overlaps. The decoder comparisons were never executed on this state.
+
+\paragraph{The context before the physical clique is read}
+For each retained $j$, let $H_j$ consist of $C$ with $c_j$ removed, the physical observations $W'_{-j}$, the logical observations $D_I$ and the estimator seed. In the dummy experiment we can now generate these data before performing~\eqref{e:kp} at $j$. Indeed the external locations are independent of $c$ given the branches. At fixed $\Lambda$ the original anchor observations and $D_I$ use their own logical slots and label controls alone. The remaining physical operations use only their own slots and controls. The flags $J,R^h,T_{J^c}$ are unchanged as $c_j$ varies. The dummy $w$ and the estimator seed are independent external choices. The estimator's posterior sample is a function of the data and the seed and is never used to prepare the state. Thus given $\Lambda,H_j$ there is a single normalized state $\rho$ of the original physical letter slot $j$ and the available logical slots just before the physical instrument at $j$. Its conditional law is the one in this reordered experiment.
+
+For each possible physical edge $e$, put
+\[
+          \rho_e=K_e\rho K_e^\dagger,\qquad q_e=\Tr\rho_e .
+\]
+Identity factors are implicit. By completeness of~\eqref{e:kp}, the $q_e$ sum to one. Given $\Lambda,H_j,w$ in the dummy experiment, $c_j$ has law $(q_e)_e$. Evaluate the same estimator at $(H_j,w)$ with $c_j=e$, using the fixed seed. Write $i_e,p_e,\widehat\Pi_e$ for the nominated logical slot, clique and signed projection when valid. Let $S_e$ apply the logical signs of $p_e$ for this input, $V_e$ the physical signs of $e$, and $B_e$ the basis identification from the physical clique to two qubits in~\eqref{e:quat}. The tested projection on logical and physical letters is
+\[
+       \Pi_e^\Lambda=(S_e^\dagger\otimes V_e^\dagger B_e^\dagger)
+               \widehat\Pi_e(S_e\otimes B_e V_e).
+\]
+Extend the identification by zero off the physical clique. Tensor the projection with the identity on all other logical slots, and set $\Pi_e^\Lambda=0$ on the entire space for an invalid nomination. The corresponding defect is
+\begin{equation}\label{e:defect}
+   \delta_j(\Lambda,H_j,w)
+     =\sum_e\big(q_e-\Tr(\Pi_e^\Lambda\rho_e)\big).
+\end{equation}
+Each term is nonnegative, including zero when $q_e=0$. By conditioning the estimated infidelity bound just proved before the instrument at $j$,
+\[
+      \sum_{j=1}^n\E_{\widetilde{\mathbb P}_j}
+                   [\ind_{\{j\in\vv_*\}}\delta_j(\Lambda,H_j,w)]=o(n).
+\]
+
+\paragraph{Second change of law}
+This defect is a classical function of the displayed data, with the state $\rho$ still taken from the experiment before the instrument. Apply the reverse comparison to this function to obtain
+\[
+          \E_{\mathbb P}\sum_{j\in\vv_*}
+                       \delta_j(\Lambda,H_j,W'_j)=o(n).
+\]
+In particular $\rho$ is never updated with the actual $W'_j$ or $c_j$ in the definition of the defect. The actual fill selects a list of predictions across all $e$. We now have one realization of $\mathcal D$ and one bijection $\widehat P$ at its observed clique list for all $j$. Versions of the conditional states may be fixed arbitrarily on null sets. At each blocklength the sites, input labels, edges and fills form finite sets. Consequently for almost every $\mathcal D$ the conditional descriptions apply at all retained $j$ for every input of positive posterior mass there. Indeed a set of common data of positive measure on which a given label has positive posterior mass gives positive joint mass with that label, by integration.
+
+\subsection{A finite consistency argument}
+Fix $(H_j,w)$ and thus the entire list of estimated edges and projections. We compare different possible inputs $\Lambda$ at this list, each with its own state $\rho$. All constants in this comparison will depend only on the fixed test.
+
+\paragraph{Mass of each edge}
+Put $b_*=\binom N2$ and let $\delta_e=q_e-\Tr(\Pi_e^\Lambda\rho_e)$ be the summands of~\eqref{e:defect}. For any central vertex $v$ of $e$,
+\[
+            \bra v\rho_e\ket v=d_v^{-1}\bra v\rho\ket v .
+\]
+This is an operator on the logical slots, independent of the incident edge. Write $r_v$ for its trace. Each valid target is maximally entangled on its two four-letter cliques and thus gives probability $1/4$ to $v$. For a valid nomination with $q_e>0$ the normalized pair marginal has overlap $1-\delta_e/q_e$ with this target. Its trace distance from the pure target is at most $\sqrt{\delta_e/q_e}$, by projection of a purification. It follows that
+\[
+                   |r_v-q_e/4|\le\sqrt{q_e\delta_e}.
+\]
+The inequality holds also for invalid nominations since then $\delta_e=q_e$, and at $q_e=0$ both sides vanish. Adjacent edges have masses differing by at most $8\sqrt{\delta_j}$. Any two edges are linked by at most two adjacencies, so
+\[
+                 |q_e-1/b_*|\le16\sqrt{\delta_j}.
+\]
+In particular $\delta_j<(32b_*)^{-2}$ forces every edge to have mass greater than $1/(2b_*)$ and every nomination to be valid. These are local probabilities after fixing the context before the physical instrument.
+
+\paragraph{The mate in the exact case}
+Suppose $\delta_j=0$. For each $e$ the normalized state on its nominated pair is pure and factors from all remaining slots, as follows also from~\eqref{e:replace} at zero error. For each $v$ form the tuple $B_v$ of one-site states at the distinct nominated logical slots in $\bra v\rho_e\ket v/r_v$. This tuple is well defined by the common projection above. For $e=vw$ the tuples $B_v,B_w$ differ at exactly one coordinate $i_e$. At that coordinate the two states are orthogonal pure states by maximal entanglement. At every other coordinate the state is unchanged by factorization. If $i_{vw}\ne i_{vx}$, then $B_w,B_x$ would differ at two coordinates, contradicting the comparison on $wx$. Thus the incident nominations agree at each vertex and the common mate is the same on all edges by connectivity.
+
+\paragraph{Central letters give a permutation}
+At this mate the logical line for $v$ lies in the letter span of every predicted clique $C_{p_e}$ for $e$ incident to $v$. All $N$ lines are mutually orthogonal since every pair occurs on an edge. If all edges incident to $v$ had the same predicted clique, every line would lie in that four-dimensional space, impossible for $N\ge5$. Two distinct such clique spans intersect in at most one central line. Their intersection here contains the line for $v$, so it determines a unique letter $\pi(v)$. Orthogonality makes $\pi$ a permutation of the $N$ central letters. In particular $p_{vw}$ has endpoints $\pi(v),\pi(w)$. Both the mate and this permutation are determined by the common list of nominations.
+
+\paragraph{Comparing phases at two inputs}
+Suppose two inputs at the same list have zero defect. For either input purify its state on the common logical mate and the original physical slot, writing the vector as $\ket\Omega$. On applying $K_e$ to the physical slot the resulting vector factors as a vector on the nominated pair times a unit spectator vector, by purity of the pair. For two edges incident to $v$, projection onto the physical letter $v$ yields in both cases
+\[
+            d_v^{-1/2}(I\otimes\bra v\otimes I)\ket\Omega .
+\]
+This is nonzero and has logical line $\ket{\pi(v)}$. Hence the adjacent spectator lines coincide. By connectivity choose one unit spectator $\chi$ for all edges, absorbing phases into the pair vectors. The displayed vector now equals $b_v\ket{\pi(v)}\otimes\chi$ for a nonzero complex $b_v$ independent of the incident edge. The second input has its own purification and coefficients $b'_v$.
+
+Write $a$ for the logical symbol at the common mate and $z,d$ for the physical symbol and declarations at $j$, using primes for the second input. On edge $vw$, applying the logical and physical signs to each pair vector gives the same line, namely the predicted signed line in the physical letter basis via $B_e^\dagger$. Taking the ratio of the two central coefficients cancels the scalar relating the vectors. Within each clique the ratio of two vertex signs equals their product. Thus
+\begin{equation}\label{e:vertex}
+   \frac{b_v/b'_v}{b_w/b'_w}
+      =(-1)^{s^{z,d}_{vw}+s^{z',d'}_{vw}
+               +r^a_{\pi(v)\pi(w)}+r^{a'}_{\pi(v)\pi(w)}} .
+\end{equation}
+Multiplying around a triangle telescopes the left side to one, proving~\eqref{e:coboundary}.
+
+\paragraph{A uniform threshold}
+There is a fixed $\delta_*>0$, smaller than $(32b_*)^{-2}$, with the following consequences for any list. If one input has $\delta_j\le\delta_*$, all its nominations are valid, have the same mate and give the permutation of clique endpoints just described. For every two inputs with defects at most $\delta_*$ the triangle condition holds with this same permutation.
+
+To prove uniformity, suppose a discrete conclusion fails for defects tending to zero. For a single-input failure use one state, and for a comparison failure use two with their common list. At most $b_*$ distinct logical slots are nominated across the variations of $c_j$. Trace out all other logical slots and relabel the remaining ones by order of first occurrence. This keeps every term of~\eqref{e:defect}. The state dimension is at most $D^{1+b_*}$ regardless of the number of uses or the size of the rest of the record. Pass to a subsequence with fixed equality pattern of mates, predicted cliques and relevant input symbols and signs for each state. There are only finitely many such choices. The signed projections belong to a compact family by~\eqref{e:ideal}, since the two unitary groups are compact and the transpose choice is finite. Take a common subsequence along which the states and all the predicted projections converge. The unnormalized formula~\eqref{e:defect} is continuous on these fixed spaces, so every limiting defect vanishes. The exact arguments apply simultaneously and give the required discrete conclusions. Their failure would have persisted along the subsequence, a contradiction. This proves the threshold for all input pairs at once, with no union bound over the input labels.
+
+\subsection{Decoding the declarations and the words}
+We work under the actual law $\mathbb P$. At a realization of $\mathcal D$ denote probability and entropy in the posterior of $\Lambda$ by $\Pr_{\mathcal D}$ and $H_{\mathcal D}$. Let $i_j=\widehat P^{-1}(j)$. For $j\in\vv_*$ call an input good there if it has positive posterior mass and $\delta_j(\Lambda,H_j,W'_j)\le\delta_*$. At omitted $j$ the good set is empty. Write $a_j^*$ for the posterior probability of its complement. By the second change of law and Markov's inequality,
+\[
+    \E\sum_{j=1}^n a_j^*
+       \le \E(n-|\vv_*|)+\delta_*^{-1}
+                \E\sum_{j\in\vv_*}\delta_j(\Lambda,H_j,W'_j)=o(n).
+\]
+Thus the expected number of $j$ with $a_j^*\ge1/12$ is $o(n)$.
+
+Write $\gamma_i$ for the public four-valued tag at logical site $i$. At fixed $\mathcal D$ put $\Delta_{\mathcal D}=hA-H_{\mathcal D}(P)$. By~\eqref{e:common}, $\E\Delta_{\mathcal D}=o(n)$. Since the $i_j$ exhaust the logical sites without repetition,~\eqref{e:publicdef} gives
+\[
+         \sum_j\big(2-H_{\mathcal D}(\gamma_{i_j})\big)
+                               \le\Delta_{\mathcal D}.
+\]
+If any tag value has probability below $1/8$, the $\ell^1$ distance from uniform is at least $1/4$. By Pinsker this costs at least $1/(32\ln 2)$ in the sum. Thus except at $o(n)$ sites in expectation we have $a_j^*<1/12$ and all four tag probabilities at least $1/8$. Each tag then occurs on good inputs with posterior probability at least $1/8-1/12>0$.
+
+At each such $j$ the good inputs share the same list across all $e$. The common mate from the uniform threshold is $i_j$, since the actual clique is one entry on this list. The corresponding triples $(a_{i_j},z_j,d)$ satisfy~\eqref{e:coboundary} for every two good inputs and exhibit at least three distinct logical symbols by the tag bound. Lemma~\ref{l:sign} gives one declaration vector on this good set and $z_j=a_{i_j}$ on all of it.
+
+\paragraph{A common action}
+For each use $x$ choose $\widehat d(x)$ to be a most probable declaration vector at $x$ given $\mathcal D$, resolving ties in a fixed order. At a site passing the last two bounds the vector just identified has mass greater than $11/12$, so is this unique mode. The declarations are replicated at every physical generator slot of the use. Summing the posterior failure probabilities on the passing sites and paying one per exception gives
+\[
+ \E\#\{j:z_j\ne a_{i_j}\}=o(n),\qquad
+ \E\#\{x:d(x)\ne\widehat d(x)\}=o(h).
+\]
+For the second bound it suffices to use the first generator slot of each use, since $g$ is fixed.
+
+The generator name is part of the symbol. Hence only $o(n)$ edges of $\widehat P$ in expectation have the wrong type. Keep all edges of the correct type and complete each partial bijection by pairing unused domain and range points in order within that type. More generally one may delete any further $\mathcal D$-measurable set of expected size $o(n)$ and take any $\mathcal D$-measurable completion preserving the retained edges within their types. In either case the rule never has to inspect which input is good. Denote the resulting permutations by $P_u$ on the $h$ uses, with logical $(x,u)$ paired to physical $(P_u x,u)$. The number
+\[
+      E_{\rm sym}=\#\{(x,u):a_{(x,u)}\ne z_{(P_u x,u)}\}
+\]
+has expectation $o(n)$, since each changed edge costs at most one more failure. The permutations and the prescriptions $\widehat d$ depend only on $\mathcal D$.
+
+\paragraph{Transport to the ends of the words}
+For each occurrence of $+u$, equality of symbols gives~\eqref{e:transport} at the logical point $x$. For $-u$ it gives the same rule at the physical point $P_u x$, since the two report fields are interchanged. Hence at most $E_{\rm sym}$ points fail any given step. Substituting the updates beginning at $l=L_w$ applies $s_1$ first, then $s_2$ and so on. Every partial walk is a permutation, so a failure set of size at most $E_{\rm sym}$ pulls back to at most $E_{\rm sym}$ starting points. Consequently the number
+\[
+       E_{\rm end}=\#\{(w,x):B_{w,L_w}(x)\ne B_{w,0}(w(x))\}
+              \le \sum_w L_w E_{\rm sym}
+\]
+has expectation $o(h)$. The word list and its lengths are fixed. An empty word contributes zero. Count different queries separately even when their words coincide.
+
+\paragraph{Fixation and movement}
+Consider first a pair $(w,x)$ with $\widehat d_w(x)=1$ and $w(x)=x$. Unless $d_w(x)$ differs from the prescription or the terminal report is wrong, the colour equals its initial value, contradicting~\eqref{e:hard}. The expected number of these pairs is thus $o(h)$.
+
+For the other direction form, at fixed $\mathcal D$,
+\[
+      \mathcal F_0=\{(w,x):\widehat d_w(x)=0,\ w(x)\ne x\}.
+\]
+For each member consider the two public bits $b_{w,0}(x),b_{w,0}(w(x))$. These are distinct coordinates. Within one word a coordinate appears at most once as origin and once as image, and different queries have separate probes. Applying~\eqref{e:publicdef} to the posterior at this $\mathcal D$ therefore gives
+\[
+ \sum_{(w,x)\in\mathcal F_0}
+   \big[2-H_{\mathcal D}(b_{w,0}(x),b_{w,0}(w(x)))\big]
+                  \le 2\Delta_{\mathcal D}.
+\]
+For each pair with conditional probability of unequal bits below $1/4$, the total variation distance from independent fair bits is at least $1/4$. Such a pair costs at least $1/(8\ln 2)$ by Pinsker. Their expected count is $o(h)$. For the remaining pairs the count is at most four times the sum of the conditional probabilities of unequal bits. Under the actual law each such inequality in $\mathcal F_0$ forces a declaration error or a terminal report error, by the bit rule in~\eqref{e:hard}. Integrating the conditional probabilities gives an upper bound of
+\[
+            k\,\E\#\{x:d(x)\ne\widehat d(x)\}+\E E_{\rm end}=o(h)
+\]
+on their sum in expectation. Thus $\E|\mathcal F_0|=o(h)$ as well.
+
+It follows that the prescribed vectors and hence also the original declarations differ from the movement vectors of the common action at only $o(h)$ points in expectation. For each $\mathcal D$ the derived permutations give an action on exactly $h$ points. Its mean Boolean score is bounded by $v(\phi)$. Replacing the movement vectors by the true input declarations changes each affected score by at most one. Since $R_x=\phi(d(x))$ and the original input law is preserved, we obtain $\E\sum_x R_x\le h v(\phi)+o(h)$, proving Proposition~\ref{p:recovery}.

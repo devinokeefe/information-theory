@@ -1,0 +1,2 @@
+First nine completion times: 10 24 41 61 84 110 139 171 206
+Decimal-command comparisons: 605

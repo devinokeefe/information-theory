@@ -1,0 +1,233 @@
+\section{A local decoder from one-site tests}\label{s:local}
+
+Assume~\eqref{e:hyp} along an arbitrary sequence as in Proposition~\ref{p:recovery}. For each untested logical slot we will recover one qubit of entanglement by a decoder on the available quantum side. Each decoder is applied in a separate comparison.
+
+\subsection{A common conditional experiment}\label{ss:anchors}
+Call every nondefault use an initial anchor. Run the reduced experiment on all anchors, retaining the classical flags. Leave the logical inputs at default uses unmeasured, and write $\mathcal I$ for the set of these slots. Run the physical instruments everywhere, keeping both halves. Independently of all labels, choices and outcomes, order the $n$ logical slots and one extra symbol $\star$ by a uniform permutation. The ranks are the priorities and $\star$ is the cut. Retain in $\mathsf L$ just the anchor residuals whose slots precede $\star$, tracing the others. In particular
+\[
+   \E(n-|\mathcal I|)=\beta n,\qquad
+   \E\log\dim\mathsf L\le\beta n ,
+\]
+where the dimension is conditional on the choices.
+
+Let $C_0$ contain $c$, all branches, active positions and classical test results, $J,R^h,T_{J^c}$ and the permutation including the cut. The routing $t$ is independent of these data and the state before routing. Put
+\[
+                       K=G_t\mathsf L,\qquad \kappa=(C_0,t).
+\]
+For each positive-probability $\kappa$ and $i\in\mathcal I$ consider the conditional state of $U_i,K$ with its classical mixture of input labels. We may apply test (a) or (b) at $i$ using the prescribed controls, tracing all the other default logical slots in either experiment. The decoder will use $\kappa,i$ and the ensemble law, without revealing any additional input labels.
+
+\paragraph{Two changes of sampling law}
+For a specified $i$ the probability of each specified test there is
+\[
+                      q_\beta=\frac{\beta(1-\beta)}{2g}.
+\]
+Conditional on that event, the other uses have their original law. The same holds conditional on default at the use of $i$, an event of probability $1-\beta$. Relabel the local setting and trace the other slots of that use. Both settings copy $T$ and carry out exactly the same physical operations. Thus adjoining the counterfactual test at a default slot gives the actual test law conditional on that specified test, including its correlations with the other records. This statement compares the full outcome laws before any conditioning on the local test result.
+
+For test (a) the quantum side in the entropy chain rule contains the earlier residuals. Order the actual residuals by a uniform permutation. Conditional on a test at $i$, the preceding residuals have exactly the law of those preceding $\star$ in our comparison. Indeed the induced order of the other residual slots and $i$ is uniform, as is the induced order of those slots and $\star$. Any remaining permutation data are independent of the state given the retained set and the branch choices. All classical outcomes, including the label $f_i$ at $i$, are in the chain's conditioning.
+
+Write $p_{i,f}$ and $\rho_{i,f}$ for the probability of $f$ and the normalized state on $Q_i K$ in the conditional (a) experiment at $(\kappa,i)$. Set $s_{i,f}=S(Q_i|K)_{\rho_{i,f}}$, with arbitrary conventions at zero probability. Expanding the actual chain, then changing from a specified test to a default use, gives the exact identity
+\begin{equation}\label{e:chainres}
+ \E_\kappa\sum_{i\in\mathcal I}\sum_f p_{i,f}s_{i,f}
+        =\frac{1-\beta}{q_\beta} S(Q|G_t,F)\le o(n).
+\end{equation}
+In fact each $i$ contributes its forced-test expectation times $q_\beta$ to the chain and times $1-\beta$ on the left.
+
+\paragraph{Nonnegative errors}
+Write $O_a=(f,Q_i)$ and $O_b=(f,x)+\zeta_i$, and for $j\in\{a,b\}$ and $z\in\{\xi_i,\zeta_i\}$ let
+\[
+    d^j_{i,z}(\kappa)=\log|\mathcal Z_z|-H(z|K,O_j),
+          \qquad d_i(\kappa)=\sum_{j,z}d^j_{i,z}(\kappa),
+\]
+in the indicated conditional experiment, where $\mathcal Z_z$ is the alphabet of $z$. Apply~\eqref{e:publicdef} to these distinct public coordinates with side $G=(G_t,Q,F)$. Restrict each coordinate's deficit to the two disjoint choices of test at its slot, discarding nonnegative terms. Adjoining the independent permutation and tracing later residuals can only decrease the deficit. The first change of law therefore gives
+\[
+            \E_\kappa\sum_{i\in\mathcal I}d_i(\kappa)
+                 \le \frac{1-\beta}{q_\beta}D_P=o(n).
+\]
+In particular this comparison conditions on all of $C_0,t$, without exposing extra classical input fields.
+
+In the conditional (a) experiment measure $X$ on $Q_i$ to get $x$. Lemma~\ref{l:shift} and the two $\zeta_i$ bounds give
+\[
+ \log(2m)-H(f,x|K)\le d_i(\kappa).
+\]
+By dephasing as in~\eqref{e:thinlocal}, $s_{i,f}\ge H(x|K,f_i=f)-1$. Consequently
+\[
+ \sum_f p_{i,f}(-s_{i,f})_+\le d_i(\kappa),\qquad
+ \E_\kappa\sum_{i\in\mathcal I}
+       \left(d_i(\kappa)+\sum_f p_{i,f}|s_{i,f}|\right)=o(n),
+\]
+where the second conclusion uses~\eqref{e:chainres}. This controls the signed entropy terms before averaging over labels or contexts.
+
+\subsection{Tests on one slot}
+Take any sequence of individual $(\kappa,i)$ for which the last parenthesis tends to zero. Suppress $i,\kappa$. All the following comparisons are in trace norm, or Hilbert norm for vectors, in the spaces of the given case. The dimension of $K$ can grow without bound.
+
+Denote the pre-test marginal by $\rho_K$. After the $X$ readout its marginal averaged over $f,x$ is still $\rho_K$, by completeness for each classical control. Pinsker gives
+\[
+    \sum_{f,x}\left\|\rho_K(f,x)-\frac{\rho_K}{2m}\right\|_1=o(1)
+\]
+for the subnormalized blocks. Thus $p_f\to1/m$ for each of the fixed number of labels. In particular eventually every $p_f\ge1/(2m)$. For the normalized conditional state $\rho_f$ we have $S(Q_i|K)_{\rho_f}=o(1)$ and
+\begin{equation}\label{e:skew}
+        \tfrac12(\rho_f+X\rho_f X)
+                 \simeq \tfrac12 I_2\otimes\rho_K .
+\end{equation}
+The $K$ marginal of every $\rho_f$ tends in this sense to $\rho_K$. Also $H(x|K,f_i=f)=1-o(1)$ by the nonnegative conditional deficits above.
+
+The equiprobable ensemble $\rho_f,X\rho_f X$ has Holevo information
+$H(x|K,f_i=f)-S(Q_i|K)_{\rho_f}=1-o(1)$, since dephasing preserves the $K$ marginal. Purify the two states with overlap equal to the root fidelity. For states $A,B$ these purifications can be taken as $\vc\sqrt A$ and $\vc(\sqrt B\,U)$, using the polar decomposition to make $\Tr(\sqrt A\sqrt B\,U)=\|\sqrt A\sqrt B\|_1$. The pure-state Holevo information $h_2((1+\text{overlap})/2)$ bounds the original information from above by data processing. The fidelity tends to zero. The fidelity and trace-distance inequalities~\cite[Proposition~1 and Theorem~1]{FvdG} imply
+\[
+                        \|\rho_f-X\rho_f X\|_1=2-o(1).
+\]
+For positive blocks $A,B$ the projection onto the positive part of $A-B$ minimizes the sum of the two error masses, with value $(\Tr(A+B)-\|A-B\|_1)/2$. We will apply this formula also to unequal masses.
+
+\subsection{Reading the clique}\label{ss:readclique}
+Let $\tau^\gamma$ be the subnormalized pre-test state of $U_iK$ for the full input label $\gamma$ in the mixture. Write $A_l=\sum_\gamma\langle l|\tau^\gamma|l\rangle$ for the diagonal block at letter $l$, so $\sum_l A_l=\rho_K$. For a pattern and its sign list $f$ put
+\[
+        B_f=m p_f\rho_f=m\sum_\gamma T_f(\gamma)\tau^\gamma T_f(\gamma)^\dagger .
+\]
+We suppress identities on $K$. By~\eqref{e:skew}, $\Tr_{Q_i}B_f\simeq\rho_K$ and $\Tr_{Q_i}(X B_f)\simeq0$. Average the first identity uniformly over the sign lists of a given pattern. Equation~\eqref{e:edge} and sign orthogonality give the exact average $4\sum_l a_l A_l$, where $a_l$ are the pattern weights. This operation averages scaled subnormalized outcomes, so it requires no independence of the observed label from the input. Comparing (i) to its one-letter variations, and then to (ii), yields
+\begin{equation}\label{e:diag}
+ A_{p_0}=A_p\simeq A_{p_1},\qquad
+ A_v\simeq\sum_{p\ni v}A_p,\qquad
+                      4\sum_p A_p\simeq \rho_K ,
+\end{equation}
+where $A_p$ denotes $A_{p_0}$.
+
+\paragraph{Cut tests}
+For each $f$ split $B_f=B_{f,0}+B_{f,1}$ by the two values of $\xi_i$. The bound $d^a_{i,\xi_i}\to0$ and Pinsker give $\|B_{f,0}-B_{f,1}\|_1=o(1)$, since each block before scaling is close to half the unsplit block. Fix a cut at $p$ and the same external signs for its two versions $f,f'$. At bit zero $B_{f,0}=B_{f',0}$, and at bit one $B_{f',1}=Z B_{f,1}Z$. Thus $B_{f,1}\simeq Z B_{f,1} Z$, and the off-diagonal blocks of $B_f$ vanish in trace norm. Its first diagonal block is exactly $4A_p$. By its marginal and~\eqref{e:diag} we get
+\[
+                  \rho_f\simeq
+           \diag\left(4A_p,4\sum_{q\ne p} A_q\right).
+\]
+Conjugating by $X$ interchanges the two blocks. Their difference has trace norm $1-o(1)$ by distinguishability, and their traces sum to $1+o(1)$. Thus a projection $H_p$ on $K$ satisfies
+\[
+         \Tr ((I-H_p) A_p)+\sum_{q\ne p}\Tr(H_p A_q)=o(1).
+\]
+
+Order the cliques and test the projections in order until acceptance, with a fixed fallback on failure. Implement each test by coherently recording its outcome, preserving the record, so this operation is an isometry into a larger $K$. Let $P_p$ be its output sector for result $p$. For a subnormalized purification of $A_p$, each earlier rejection and the acceptance at $p$ changes the original vector by $o(1)$ in norm when its corresponding projection is applied. Telescoping the product of these contractions against the identity bounds the change along the whole correct path by their sum. Its squared norm is therefore $\Tr A_p-o(1)$, even if $\Tr A_p$ tends to zero. Hence $A_p\simeq P_p A_p P_p$ after the isometry. Using~\eqref{e:diag} gives
+\begin{equation}\label{e:sectors}
+                    A_l\simeq\sum_{p:\,l\in C_p}P_p A_p P_p .
+\end{equation}
+In particular, with $b_p=\Tr P_p\rho_K$,
+\[
+  \sum_p\sum_{l\notin C_p}\Tr P_p A_l=o(1),\qquad
+       P_p\rho_K P_p\simeq4P_p A_p P_p .
+\]
+This already bounds leakage in the unmeasured logical state. We next check that reading the sector preserves the needed distinguishability of the test outputs.
+
+\paragraph{Cross terms for a target pattern}
+Fix a pattern (iv). Define
+\[
+    C_{ll'}=\sum_\gamma\delta_l(\gamma)\delta_{l'}(\gamma)
+                     \langle l|\tau^\gamma|l'\rangle .
+\]
+These blocks form a positive matrix with $C_{ll}=A_l$ since the signs act by diagonal unitaries for each $\gamma$. On the supported letters
+\[
+ B_f=4\sum_{l,l'}\sigma_l\sigma_{l'}\sqrt{a_l a_{l'}}
+                      \ket{r_l}\bra{r_{l'}}\otimes C_{ll'} .
+\]
+For distinct supported $l,l'$ multiply by $\sigma_l\sigma_{l'}$ and average over sign lists. Apply this operation to $\Tr_{Q_i} B_f\simeq\rho_K$ for letters in the same row and to $\Tr_{Q_i}(X B_f)\simeq0$ for letters in different rows. Pair-product orthogonality isolates in either case $4\sqrt{a_la_{l'}}$ times the same Hermitian sum. Thus
+\begin{equation}\label{e:cross}
+                 C_{ll'}+C_{ll'}^\dagger\simeq0
+                     \qquad (l\ne l'\text{ supported}).
+\end{equation}
+
+Put $E_l=\sum_{p:\,l\in C_p}P_p$. Factoring the positive block matrix as a Gram matrix and using the Hilbert--Schmidt inequality gives, for any projection $P'$,
+\[
+           \|P'C_{ll'}\|_1
+                  \le\sqrt{\Tr(P'A_l)\Tr A_{l'}} .
+\]
+By~\eqref{e:sectors} this implies $C_{ll'}\simeq E_l C_{ll'} E_{l'}$. By~\eqref{e:cross} the two support restrictions can also be interchanged. The projections commute, so both sides can be restricted to $E_l E_{l'}$. At most one sector contains both letters. Together with~\eqref{e:sectors} for the diagonals this proves
+\[
+         \rho_f\simeq\sum_p P_p\rho_f P_p
+\]
+for every target pattern, with the isometry on $K$ implicit. Since it commutes with $X$, writing $\tau_{f,p}=P_p\rho_f P_p$ gives
+\[
+ \sum_p \big(2\Tr\tau_{f,p}-\|\tau_{f,p}-X\tau_{f,p}X\|_1\big)=o(1).
+\]
+Each term is nonnegative and $\Tr\tau_{f,p}=b_p+o(1)$ by the marginal bound.
+
+\paragraph{Two letters within a sector}
+Use the construction below at every finite blocklength in every sector, with a fixed default output if a required normalization has zero denominator. To analyze its error pass if needed to a subsequence on which all the finitely many numbers $b_p$ converge. Sectors with limit zero have total mass $o(1)$. Fix $p$ of positive limiting mass. In the original state conditioned on this sector, project $U_i$ onto $C_p$ and normalize. The trace error, also with the classical labels retained, is $o(1)$ by the leakage bound. Now apply the logical vertex signs $\chi_l(\gamma)$ of $p$ using the actual input on the logical side and forget the label. The resulting four-letter state $\theta$ has blocks
+\[
+  \theta_{ll'}=\alpha_p^{-1}P_p\left(\sum_\gamma
+     \chi_l(\gamma)\chi_{l'}(\gamma)\langle l|\tau^\gamma|l'\rangle
+     \right)P_p,\qquad
+  \alpha_p=\sum_{l\in C_p}\Tr(P_p A_l)=b_p+o(1).
+\]
+Write $\sigma$ for its $K$ marginal. From~\eqref{e:sectors}, $\theta_{ll}\simeq\sigma/4$ for each of the four letters.
+
+For each $l<l'$ in $C_p$ use the pattern targeting it, with all external signs positive. Its only supported letters in $C_p$ are $l,l'$ with weights $1/2$, in rows zero and one. Their relative sign is the product of the prescribed vertex signs for every hidden label. Consequently
+\[
+ \frac{\tau_{f,p}}{\Tr\tau_{f,p}}
+        \simeq 2\begin{pmatrix}
+             \theta_{ll}&\theta_{ll'}\\
+             \theta_{l'l}&\theta_{l'l'}
+             \end{pmatrix}.
+\]
+Indeed sector projection on $K$ commutes with $T_f$, and the map producing $B_f$ has trace norm cost at most $m$ on Hermitian differences. Restricting the input to $C_p$ thus changes $P_pB_fP_p$ by $o(1)$. The restricted output equals $2\alpha_p$ times the displayed two-letter block, since the two signs agree with the vertex signs up to a common scalar. The block itself has trace $1/2+o(1)$. This argument places all six comparisons in the \emph{same} state $\theta$. Its off-diagonal blocks satisfy $\theta_{ll'}+\theta_{l'l}\simeq0$ by~\eqref{e:cross} after compression and normalization.
+
+Write $\nu$ for the normalized two-letter block on the right. It satisfies $\|\nu-X\nu X\|_1=2-o(1)$ by the sector estimate. Its equal diagonals and skew off-diagonal blocks, up to $o(1)$, give $\nu\simeq(\nu+Y\nu Y)/2$. Conjugation by $X$ swaps the two $Y$ outcomes. Thus their subnormalized blocks $\nu_+,\nu_-$ on $K$ have $\|\nu_+-\nu_-\|_1=1-o(1)$. Let $D_Y$ be the sign of this difference, taking $+1$ on its kernel. Then $\Tr((Y\otimes D_Y)\nu)=1-o(1)$. In any purification $\ket0 w_0+\ket1 w_1$ of $\nu$, applying $I-Y\otimes D_Y$ gives a vector of squared norm $o(1)$, whence
+\begin{equation}\label{e:column}
+                       w_1\simeq_2(iD_Y\otimes I)w_0 .
+\end{equation}
+The operator $D_Y$ depends on the pair and the conditional ensemble. Its action requires no knowledge of the label realized in that ensemble.
+
+\subsection{From the six pairs to a qubit}
+Write a purification of $\theta$ as $\sum_{b=0}^3\ket b w_b$ in clique order, now using its four unnormalized columns. Restricting this purification to each pair and normalizing gives a purification of its two-letter block. For the pairs $(0,b)$,~\eqref{e:column} gives skew unitaries $J_b=iD_Y$ on $K$ with
+\begin{equation}\label{e:J}
+ w_b\simeq_2 J_b w_0,\qquad
+ \Tr_{\rm ref}\proj{w_b}\simeq \sigma/4,\qquad
+                  \|[J_b,\sigma]\|_1=o(1).
+\end{equation}
+Here $1\le b\le3$ and identity factors are suppressed. The last assertion follows by comparing $J_b\theta_{00}J_b^\dagger$ with $\theta_{bb}$. For $1\le b<d\le3$, the other three skew conditions give
+\[
+  0\simeq4(\theta_{bd}+\theta_{db})
+     \simeq J_b\sigma J_d^\dagger+J_d\sigma J_b^\dagger
+     \simeq-\{J_b,J_d\}\sigma .
+\]
+All substitutions of vector columns cost $o(1)$ in trace norm by the rank-one norm formula and contraction under partial trace. For $M=\{J_b,J_d\}$ we have
+\[
+   \|M\sqrt{\sigma}\|_2^2\le \|M\|_{\op}\|M\sigma\|_1=o(1).
+\]
+For any bounded-length product $L$ of the $J_b$,~\eqref{e:J} gives $L\sigma L^\dagger\simeq\sigma$. Hence $\|ML\sqrt{\sigma}\|_2^2=\Tr(M^\dagger M L\sigma L^\dagger)=o(1)$ as well. Adjacent factors may therefore be interchanged with a minus sign in words of fixed length acting on $\sqrt\sigma$, with vanishing Hilbert--Schmidt error.
+
+\paragraph{An exact representation}
+Use the group with central involution $z$ and three generators satisfying $g_b^2=z$, $g_b g_d=z g_d g_b$ for $b\ne d$. Its sixteen elements have normal form $z^a g_1^{u_1}g_2^{u_2}g_3^{u_3}$ with binary exponents. Indeed the multiplication on pairs $(a,u)$ adds the bits and adds the further bit $\sum_{b\ge d}u_b v_d$ in the central coordinate when multiplying on the right by $(a',v)$. Bilinearity gives associativity and the relations put every word in this form.
+
+Let $J_g$ be the corresponding ordered product, with $J_z=-I$. Define an isometry and the right regular action by
+\[
+           Dv=\tfrac14\sum_g\ket g J_g v,\qquad
+           \mathcal R(a)\ket g=\ket{ga^{-1}} .
+\]
+Their coefficients give
+\[
+ \|(D J_b-\mathcal R(g_b)D)\sqrt\sigma\|_2^2
+         =\tfrac1{16}\sum_g
+            \|(J_g J_b-J_{g g_b})\sqrt\sigma\|_2^2=o(1)
+\]
+by the word estimate and $J_b^2=-I$. This implies
+$D w_b\simeq_2\mathcal R(g_b)D w_0$ by~\eqref{e:J}, since the squared error on $w_0$ uses its marginal $\theta_{00}\simeq\sigma/4$ and the difference of the two isometries has norm at most two.
+
+The range of $D$ lies in the negative eigenspace of $\mathcal R(z)$ since $J_{gz}=-J_g$. There the generators are exact anticommuting skew unitaries. Their product is a central Hermitian involution. On either of its eigenspaces the third is determined by the first two and the central sign. Diagonalize the first and use the second to carry an orthonormal basis from its $i$ eigenspace to its $-i$ eigenspace. Since the second squares to $-I$, this fixes the first two matrices up to unitary equivalence and multiplicity. The triples $(\bar G_b)_{b=1}^3$ and $(G_b^\dagger)_{b=1}^3$ of~\eqref{e:quat} realize the two cases, with products $I$ and $-I$, respectively.
+
+\paragraph{The orientation}
+Measure the central sign, retaining the two-dimensional factor of this representation as the decoded qubit. Identify the signed logical clique by $\ket b\mapsto\vc G_b/\sqrt2$. In the first orientation the approximating vector on this branch is
+\[
+           \sum_{b=0}^3\frac{\vc G_b}{\sqrt2}\otimes
+                           (\bar G_b\otimes I)v ,
+\]
+where $v$ is the corresponding component of $D w_0$. The completeness relation
+\[
+                 \sum_b(G_b)_{ij}\overline{(G_b)_{kl}}
+                        =2\delta_{ik}\delta_{jl}
+\]
+puts this vector in the Bell subspace of the first logical and decoded qubits. In the other orientation $G_b^\dagger$ interchanges $k,l$, selecting the second logical qubit. The squared norm outside the appropriate Bell subspaces is $o(1)$ on the direct sum of the two branches by the column estimates. This proves small mean infidelity without dividing by an orientation probability.
+
+\begin{lemma}[Local decoding]\label{l:local}
+In the experiment of Section~\ref{ss:anchors}, for every $i\in\mathcal I$ there is a channel on $K$ depending only on $i,C_0,t$ that gives a clique $p_i$, an orientation and a qubit. The total expected probability of a letter outside $C_{p_i}$, summed over these separate experiments, is $o(n)$. Use the actual input controls on the logical side for the vertex signs, identify the clique with two qubits and select the qubit specified by the orientation. The sum of mean infidelities of the selected and decoded qubits to a Bell pair is $o(n)$. One may replace off-clique leakage by a fixed in-clique state before the signs.
+\end{lemma}
+
+\begin{proof}
+All decoder operations on $K$ were chosen using the conditional ensemble at $(\kappa,i)$. The logical projections, signs and identifications commute with the remaining decoder operations once the sector is recorded. Adding the out-of-clique replacement branch costs at most its probability in mean infidelity. The preceding argument applies on every individual sequence with vanishing nonnegative errors from Section~\ref{ss:anchors}. Indeed every subsequence has a further subsequence with convergent sector masses, and the sum of discarded masses then tends to zero. This uses compactness only of the finite probability simplex.
+
+For explicit averaging take a uniform slot among all $n$ and assign zero cost outside $\mathcal I$. The mean nonnegative error tends to zero. If the mean leakage or infidelity stayed positive along a subsequence, boundedness and Markov's inequality would select individual cases with that cost bounded away from zero and with error tending to zero, a contradiction. Zero-probability contexts and degenerate decision spaces may use arbitrary completions. With the decoding maps fixed, leakage and the Bell overlap after the controlled logical operations are linear in the original labelled state. Thus their averages persist upon refining the classical labels or measuring disjoint systems and averaging the results.
+\end{proof}

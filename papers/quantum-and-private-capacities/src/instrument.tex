@@ -1,0 +1,156 @@
+\section{The channel and its entropy bound}\label{s:instrument}
+
+\subsection{The physical slot}
+Use vectorization $\vc M=\sum_{u,v}M_{uv}\ket u\ket v$. Write $X,Y,Z$ for the Pauli matrices in the following list.
+\begin{equation}\label{e:quat}
+              (G_0,G_1,G_2,G_3)=(I,iX,iY,iZ).
+\end{equation}
+The four vectors $\vc G_l/\sqrt2$ are orthonormal. A real unit linear combination of the matrices is unitary. Its vectorization divided by $\sqrt2$ is maximally entangled.
+
+On a physical slot $V$ use the instrument with one Kraus operator per edge,
+\begin{equation}\label{e:kp}
+               K_p=\sum_{l\in C_p}d_l^{-1/2}\proj l .
+\end{equation}
+Indeed $\sum_p K_p^\dagger K_p=I$. Copy $p$ to both outputs. Multiply the four letters by their physical vertex signs, then send them, in the order in $C_p$, to the four vectors in~\eqref{e:quat}. Route one qubit to the environment Eve and the other to the receiver Bob, by an independent fair coin copied to both. Write $c$ for all physical clique labels, $t$ for the independent choices and $G_t,G_{\bar t}$ for the complementary selections of qubits at Eve and Bob.
+
+\subsection{A balanced logical instrument}\label{ss:balance}
+At each logical slot there is a choice of two tests using the same instrument. Its outputs are a classical label $f$ and a qubit $Q$. We need enough labels to examine all six pairs of letters on each clique. We also need the distribution of labels to be the same on \emph{every} tracial clique. We specify the instrument in detail to ensure both properties.
+
+Use a list of signs $\sigma=(\sigma_l)_{l=1}^D$ with zero mean product for each pair of distinct letters. Require also that the pair products for distinct unordered pairs be orthogonal on the list. One construction takes $r$ least with $2^r>D+\binom D3$. Assign distinct vectors $y_l\in\mathbb F_2^r$ so all sums $y_l+y_{l'}$ over different unordered pairs are distinct. Greedily take the first vector avoiding the previous ones and the sums of three distinct previous ones. For each $w\in\mathbb F_2^r$ take $\sigma_l=(-1)^{w\cdot y_l}$, giving $L=2^r$ sign lists with multiplicity. The claims follow by character orthogonality.
+
+A pattern specifies weights $a_l\ge0$, rows $r_l\in\bits$ and signs $\delta_l\in\{-1,1\}$. Every pattern satisfies
+\begin{equation}\label{e:weights}
+                 \sum_{l\in C_p} a_l=1\quad\text{for every }p .
+\end{equation}
+Either each clique has one supported letter of weight one, or each has two supported letters of weight $1/2$. Take an overall phase $\omega$ equal to $1$ in the first case and $(1+i)/\sqrt2$ in the second. By default take row zero and positive signs. Use the following patterns, illustrated in Figure~\ref{f:balanced}. The new public input bit $\xi$ is local to this logical slot.
+
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item Select the first private letter $p_0$ of each clique, all with weight one. Include also every variation changing exactly one $p_0$ to $p_1$.
+\item For each central letter $v$ select $v$, and the first private letter of every clique missing $v$, all with weight one.
+\item For every $p$, select all the first private letters as in (i). Give $p_0$ row zero and all others row one. Include two versions, one with all signs positive and one with $\delta_{p_0}=(-1)^\xi$. Call these the \emph{cuts}.
+\item For each $p$ and each of its six pairs $l<l'$, target these two letters, in rows zero and one respectively. Fill every other clique to two supported letters using its private letters in order, in row zero. Use weight $1/2$ on the support. The signs of the two letters on each clique must multiply to the logical pair sign for that clique. This is possible since at most two central letters occur. Fix their signs first, using a positive sign on the first, then choose any still free private signs in order, taking a positive sign where free.
+\end{enumerate}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.99\linewidth]{balanced.pdf}
+\caption{A pattern targeting two central letters $u<v$. Each clique has its own private letters numbered $0,1$. Their use as fillers makes the label probability the same on every tracial clique.}
+\label{f:balanced}
+\end{figure}
+
+\paragraph{Completing the list}
+Suppose this gives $B_0$ patterns. Take two copies so all total letter weights are integers. For each central $v$ add copies of (ii) until its total weight is $2B_0$. Let $M$ be the least power of two at least $100 NB_0$. Add $2(M/4-2B_0)$ copies of the pattern taking all central letters with weight $1/2$, row zero and positive signs. The total weight at each central letter is now $M/4$. Each private letter has weight at most $2B_0+2NB_0<M/4$. If we have $M'$ patterns so far, the two private deficits from $M/4$ in each clique sum to $M-M'$ by~\eqref{e:weights}. Fill the last $M-M'$ patterns by selecting in each clique its first private letter for as many patterns as its deficit, then its second private letter, with weight one. Thus every letter has mean weight $1/4$.
+
+A label $f$ is a pattern and a sign list, including the copy indices. Put $m=ML$ and use the operators
+\begin{equation}\label{e:edge}
+            T_f=\frac{2\omega}{\sqrt m}\sum_l
+                     \sigma_l\delta_l\sqrt{a_l}\ket{r_l}\bra l .
+\end{equation}
+The factors $\omega\sqrt{a_l}$ are Gaussian dyadic, meaning that both parts are dyadic. Sign orthogonality and the mean weights give $\sum_f T_f^\dagger T_f=I$. A tracial state on any one clique gives a uniform $f$. The two active tests are as follows.
+\begin{enumerate}[leftmargin=*,label=(\alph*)]
+\item Copy $f$ to both outputs and give the qubit $Q$ to Eve.
+\item Measure $Q$ in the Pauli-$X$ basis, with answer $x\in\bits$. Regard the joint outcome $(f,x)$ as a letter of $\mathbb Z_{2m}$. Shift this letter by another public coordinate $\zeta\in\mathbb Z_{2m}$ at this slot before copying. No unshifted copy is retained.
+\end{enumerate}
+The two input coordinates $\xi,\zeta$ are available in every branch. An inactive logical slot uses the rank-one measurement with rows $L^{-1/2}\sum_l\sigma_l\bra l$. It is complete by the same orthogonality.
+
+\subsection{Labels, branches and masks}
+Pad the hidden label $\mathsf H$ made of all hidden fields of Section~\ref{s:action} to the least binary vector space $\mathbb F_2^{d_0}$ large enough to number every tuple before restrictions. Use a fixed lexicographic numbering throughout. The public register $P$ contains the public coordinates so far and a freely selectable mask
+\[
+           Y_0\in\mathcal Z=\mathbb F_2^{d_0}\times(\mathbb Z_L)^g .
+\]
+Write $\mathcal P$ for its full alphabet and $A=\log|\mathcal P|$, an integer. The input space is the span of the admissible computational basis labels $(P,\mathsf H,T)$ tensored with all $2g$ slots. The masks are input data. Arbitrary superpositions and entanglement with the slots and across uses are allowed.
+
+Keep $P,T$ at Bob, use the labels as computational controls and copy $R=\phi(d)$ to both. Draw a fresh branch at each use, independently of the input, with $0\le u\le1/4$.
+\begin{center}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Branch& Probability &Active logical slots &Eve's copy of $T$\\
+\midrule
+Default &$3/4-u$ &None &Yes\\
+Test (a) &$1/8$ &One uniformly chosen slot &Yes\\
+Test (b) &$1/8$ &One uniformly chosen slot &Yes\\
+Reward &$u$ &None &No\\
+\bottomrule
+\end{tabular}
+\end{center}
+Always use the physical instruments. On each inactive logical slot reserve its outcome as a raw mask coordinate, using an independent uniform $L$-valued dummy at an active slot. Finally measure $\mathsf H$ in the Walsh basis, with amplitude $2^{-d_0/2}(-1)^{z\cdot h'}$ at input $h'$ and outcome $z$. Reserve $z$ as the first raw coordinate. All raw coordinates together give $Z_0\in\mathcal Z$.
+
+Draw a fresh independent fair bit $a_i$ for each mask coordinate. Copy to both outputs the bits $a$ and the shifted coordinates
+\[
+                             Z_a=Z_0+aY_0
+\]
+with all operations coordinatewise. Retain no other copy of $Z_0$. In a block, symbols such as $P,Y_0,Z_0$ also denote their entire strings when there is no ambiguity.
+
+\paragraph{An isometry with exactly two outputs}
+Copying an instrument outcome $f$ means implementing $u\mapsto\sum_f\ket f_B\ket f_E K_fu$ with the indicated residual outputs. A fresh coin uses scalar amplitudes equal to positive square roots of its probabilities. Use disjoint flagged spaces or fixed zero padding throughout. The controlled instruments preserve inner products since their controls are kept until the Fourier measurement. With $P,a$ fixed, shifting the raw outcomes before copying is a bijection. Different $P$ remain orthogonal at Bob. This gives an isometry on the stated subspace with no further environment. The copied records are precisely the stated outcomes \emph{after} the indicated shifts. All the external choices, apart from dummy raw outcomes to be shifted, are common flags. Tracing either output removes coherence between different common records.
+
+\paragraph{Real data}
+Use one more independent fair coin copied to both. At one value use the isometry just specified and at the other its entrywise conjugate. Apply a fixed change of basis to the coin at Bob as described in Section~\ref{s:finish}. In the analysis undo that change and read the coin. The conjugate physical vectors are equivalent by local unitaries, since $iY$ is real and $(iY)G_l(iY)^{-1}=\bar G_l$ in~\eqref{e:quat}. Undo these local changes on both halves. On the logical side conjugation changes only scalar phases in~\eqref{e:edge}. In (a) the common label fixes the phase. In (b) it does so after dephasing $\zeta$, a step justified below. We can then ignore the conjugation coin. We denote the resulting channel family, with the additional coin, by $\mn_u$.
+
+For $k$ words of total length $s$ and a fixed number of generators, all symbol alphabets have log size $O(1+k+s)$. The numbers $N,D,M,L$ are polynomial in $1+k+s$. Each input or output thus needs $O(1+k+s)$ qubits to specify a basis element. This does not bound the blocklength required for capacity.
+
+\subsection{The loss in coherent information}\label{ss:loss}
+For $h$ uses put $n=gh$ and let $J$ be the set of reward uses. Let $F$ contain all common classical flags except $a,Z_a$, in particular $t,c$, the branches, the active logical outcomes, and
+\[
+                            J,\quad R^h,\quad T_{J^c}.
+\]
+Here $Q$ denotes the array of residual qubits in (a). Dephase Bob's $P$ and $T$ registers. This only increases his entropy and leaves Eve unchanged. On these marginals it is equivalent to dephasing the two registers at input, since they were retained at Bob as computational controls. We now drop the corrected conjugation coins. We do not yet dephase $\mathsf H$. After this step there is a joint classical-quantum description with all raw outcomes, both physical halves and $Q$ before the final shifts and routing. Its marginals after the shifts and routing are the required ones. Write
+\[
+                     G=(G_t,Q,F),\qquad E=(G,a,Z_a).
+\]
+The coherent information after dephasing is
+\begin{equation}\label{e:loss}
+ \begin{aligned}
+    &hA-\Delta + H(T_J|P,G_{\bar t},F,a,Z_a),\\
+    \Delta={}&hA-H(P)+I(P:E)+S(Q|G_t,F,P,a,Z_a).
+ \end{aligned}
+\end{equation}
+Indeed, first omit $T_J$ from Bob and add it back by the chain rule. Insert $P$ in Eve's conditioning using $I(P:E)$. Common classical entropies cancel, and the physical terms cancel in the average by reversing $t$. All data except the routing flags are generated without using $t$. By weak monotonicity with the two disjoint physical halves, the last summand of $\Delta$ is nonnegative after this same average. Each of the other two is nonnegative as well. Conditioning on the classical declarations of $R$ in $F$ bounds the reward by
+\begin{equation}\label{e:reward}
+        H(T_J|P,G_{\bar t},F,a,Z_a)
+            \le \E\sum_{x\in J}R_x
+            = u\,\E\sum_{x=1}^h R_x .
+\end{equation}
+The last equality uses independence of the branch choice from the input labels. It requires no independence of $R,T$ or of the $h$ inputs.
+
+\begin{lemma}[Removal of the masks]\label{l:mask}
+After forgetting $a,Z_a$ we have
+\begin{equation}\label{e:maskbound}
+  hA-H(P)\le\Delta,\qquad I(P:G)\le\Delta,\qquad
+                      S(Q|G_t,F)\le4\Delta .
+\end{equation}
+In this marginal all classical input fields may be dephased initially and each inactive logical slot simply traced out.
+\end{lemma}
+
+\begin{proof}
+For arbitrary quantum side information $G'$ before masking, $Z_a$ and $Z_{\bar a}$ together recover $(Y_0,Z_0)$ bijectively given $a$. Strong subadditivity and the symmetry of $a$ give
+\[
+ \begin{aligned}
+ H(Y_0|G')+H(Z_0|Y_0,G')
+  &\le2H(Z_a|G',a)\\
+  &=2H(Z_0|Y_0,G')+2I(Y_0:Z_a|G',a).
+ \end{aligned}
+\]
+Use $G'=(G,P\setminus Y_0)$, where the last register comprises the other public coordinates. The chain rule then yields
+\begin{equation}\label{e:raw}
+ h\log|\mathcal Z|-H(Z_0|G,P)
+   \le hA-H(P)+I(P:G)+2I(P:Z_a|G,a)
+   \le2\Delta .
+\end{equation}
+Here $a$ is independent of $(P,G)$. Dropping $Z_a$ in the last term of~\eqref{e:loss} costs at most the left side of~\eqref{e:raw}, since it bounds $I(Q:Z_a|G_t,F,P,a)$. We may now omit $a$, and removing $P$ costs at most $I(P:G)$. This proves~\eqref{e:maskbound}. Summing the unshifted Fourier outcome kills every off-diagonal entry in $\mathsf H$, even across uses. Summing an inactive frame outcome traces its input. The dummy coordinates have no remaining effect.
+\end{proof}
+
+\subsection{The rate of an honest action}
+Fix a finite action on $h$ points. Use independent uniform public symbols, honest hidden fields as described in Section~\ref{s:action}, and independent fair $T_x$ at all points with $R_x=1$. Use a classical mixture on these labels. Between each matched logical and physical slot put the vector
+\begin{equation}\label{e:honest}
+       \frac{1}{\sqrt{4\binom N2}}\sum_l\sqrt{d_l}\ket l_U\ket l_V .
+\end{equation}
+Take the tensor product over the pairs. Conditional on any physical clique $p$, the two slots are maximally entangled on the four corresponding letters before vertex signs and the basis change. The clique law is uniform.
+
+We check the rate. All inactive frame outcomes are uniform and steer the two physical halves to a maximally entangled state by~\eqref{e:quat}. In an active test, $f$ is uniform by~\eqref{e:weights}. On the selected clique let the unnormalized two physical vectors in the two rows of $Q$ be $v_0,v_1$. They are real combinations of the quaternion vectors up to a common phase. Each nonzero combination steers a tracial physical half after normalization. Thus given $f$ the state on $Q$ and both halves is pure with each physical half tracial. The entropy of $Q$ with either half is one. Moreover measuring $X$ gives a fair bit and the physical half is again tracial for either answer, since the two rows have disjoint letter supports. In operator form, the $X$ coefficient on $Q$ against either half vanishes.
+
+These marginals are independent of $P$. For the two-row target patterns the relative logical and physical signs cancel the symbol and leave only the fixed declarations and external signs. A cut selects one letter from the clique. A pattern supported on row zero gives a fixed qubit and a tracial half. The uniform outcomes of (b) are unaffected by the public shift. Walsh outcomes are uniform independent given the definite hidden fields and all other observations, and masking preserves the required independence. The copies of $T_{J^c}$ and $R^h$ reveal nothing about $P$, and~\eqref{e:reward} is attained. Taking suprema gives
+\begin{equation}\label{e:honestbound}
+                A+u v(\phi)\le Q(\mn_u)\le A+u .
+\end{equation}
+At length $h$ the identical lower bound holds with the optimum over actions on $h$ points. In particular every optimizer has $\Delta\le u h$.

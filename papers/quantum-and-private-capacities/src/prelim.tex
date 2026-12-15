@@ -1,0 +1,36 @@
+\section{Conventions and entropy estimates}\label{s:prelim}
+
+We write $\log=\log_2$, $h_2$ for binary entropy, $H$ for classical entropy and $S$ for von Neumann entropy. A classical register can occur in a quantum expression. Conditioning on a classical variable averages over its values. The entropy of a variable with a density on a sphere is measured relative to uniform probability, so uniform entropy is zero. Entropies involving such variables below can equivalently be defined by the corresponding relative entropies. All measured densities on a fixed number $r$ of qubits are bounded by $2^r$.
+
+\paragraph{Dimension dependence}
+For states on $AR$ with trace distance $t=\|\rho-\sigma\|_1/2$ and $d=\dim A$, we use~\cite[Lemma~2]{Winter}
+\begin{equation}\label{e:AF}
+ |S(A|R)_\rho-S(A|R)_\sigma|
+ \le 2t\log d+(1+t)h_2\big(t/(1+t)\big).
+\end{equation}
+This bound is independent of $\dim R$. It follows by comparing the two decompositions of $(\rho+(\rho-\sigma)_-)/(1+t)$ using the positive and negative parts of the difference. Under mixing, the conditional entropy lies between the average and that average plus the mixing entropy. Also $|S(A|R)|\le\log d$. The same proof applies with classical conditioning on an arbitrary standard probability space. We will also use strong subadditivity, its consequence $S(A|B)+S(A|C)\ge0$ for disjoint $B,C$, data processing, and Pinsker's inequality
+\[
+                 \|\rho-\sigma\|_1^2\le2\ln(2)\,D(\rho\|\sigma).
+\]
+
+\paragraph{Replacing many small systems}
+If $P$ is a projection with $\Tr P\rho=1-e$, projecting and renormalizing changes $\rho$ by at most $2\sqrt e$ in trace norm, by applying the projection to a purification. In particular if the marginal on $A$ has overlap $1-e$ with a unit vector $\psi$, then
+\begin{equation}\label{e:replace}
+         \|\rho_{AR}-\proj{\psi}\otimes\rho_R\|_1\le4\sqrt e .
+\end{equation}
+Consider $n$ disjoint systems of bounded dimension, possibly pairs made up of two sites, with mean infidelity $o(1)$ to specified pure states. Replacing one at a time by those states and retaining the other marginal costs $o(n)$ in the entropy of any selection of the systems or their parts, also after local channels to bounded-dimensional registers. Indeed each change affects only a conditional entropy on the replaced system or its outputs. Apply~\eqref{e:AF} and average. Changing a conditional entropy is covered by taking two differences. The statement also applies to an initial classical conditioning variable on which the specifications and pairing can depend. We use this principle for entropy estimates only. The error in trace norm of the entire array need not be small.
+
+\paragraph{Averaging and successive limits}
+All asymptotic assertions about random states, numbers of sites, distances and costs of omitted sets are in expectation unless otherwise stated. We write $o(n)$ for a quantity divided by $n$ tending to zero, and $\simeq$ for trace norm difference tending to zero, including for subnormalized states. For vectors, $\simeq_2$ denotes convergence of the difference in Hilbert norm. The alphabets of a fixed channel construction, however large, are constant. At various steps we first fix a positive sampling density, pass to the large-block limit, then decrease the density. There are finitely many such choices. A diagonal sequence gives simultaneous vanishing mean errors. All choices of locations used to obtain conditional states can be made by external randomness, with density parameters fixed for the ensemble before inspecting any one realization.
+
+All conditioning spaces used here are standard Borel spaces. At fixed blocklength a choice of an approximate optimizer, such as a decoded frame or a nearest Bell state, can be made measurably by taking the first element within the prescribed tolerance in a countable dense family of the finite-dimensional options. Conditional samples can use one independent uniform seed. In comparisons of predictions at varying labels we keep the seed fixed.
+
+For example, if a bounded nonnegative error has total expectation $o(n)$ over $n$ sites, a uniformly random next site at a prefix length uniform up to $\epsilon n$ in a random order has expected error $o(1)/\epsilon$, whenever the sum estimate holds along that order. One can let $\epsilon$ tend to zero sufficiently slowly. Similarly, it suffices to prove a bounded conclusion on \emph{every} sequence of individual cases where a fixed finite list of nonnegative errors tends to zero. When the errors tend to zero in mean, a failure of the mean conclusion would select a contradicting sequence by Markov's inequality. For a fixed finite list of outcomes we may pass to subsequences of convergent probabilities and ignore outcomes with limiting probability zero in probability-weighted estimates.
+
+\paragraph{Classical conditioning}
+For $D=(D_1,\ldots,D_l)$ classical and any side system $E$, write $a_i=\log|\mathcal D_i|$. Then
+\begin{equation}\label{e:publicdef}
+ \sum_{i=1}^l\big[a_i-H(D_i|E)\big]
+ \le\sum_i a_i-H(D)+I(D:E).
+\end{equation}
+Each summand is a divergence from the uniform letter independent of $E$. More generally for any collection of sublists with each coordinate used at most $b$ times, the sum of their conditional entropy deficits is at most $b$ times the right hand side. Expand each sublist in the same order and condition further on all earlier letters. When the sublists are chosen by a classical part of the side information, apply the assertion pointwise in that part and average.

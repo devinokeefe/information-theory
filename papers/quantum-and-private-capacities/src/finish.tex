@@ -1,0 +1,77 @@
+\section{Channel data and computability consequences}\label{s:finish}
+
+\subsection{Real dyadic data}
+In both branch tables the probabilities are affine functions of $u$. Each branch is flagged to both outputs, so the channel is a convex combination with exactly these probabilities. Before conjugate mixing, every endpoint has a Choi matrix with entries in the Gaussian dyadics. Here are the details. Each $d_l^{-1/2}$ in~\eqref{e:kp} is dyadic. All amplitudes within a pattern, up to the common $2/\sqrt m$, are Gaussian dyadic by the choice of $\omega$ in~\eqref{e:edge}. In particular this holds across different underlying $f$ at the same shifted outcome. All the remaining factors, including the quaternion bases, the inactive frames, uniform dummy outcomes, Walsh and Hadamard measurements and external choices, are Gaussian dyadic up to square roots of dyadic numbers common within each joint flag. The numbers of slot, mask and probe choices are powers of two. The common square-root factors enter squared in the channel matrix, since different flags are separated at Eve. This proves the assertion. It is the reason for the scalar phase on two-letter supports.
+
+Write $J_0$ for this preliminary Choi matrix, using the unnormalized convention. On the conjugation flag at Bob apply the unitary
+\[
+        U=2^{-1/2}\mat{1&1\\ i&-i}.
+\]
+With the flag listed first, the new Choi matrix is
+\[
+ (U\otimes I)\,\tfrac12\diag(J_0,\bar J_0)\,(U^\dagger\otimes I)
+            =\tfrac12\mat{\Re J_0&\Im J_0\\ -\Im J_0&\Re J_0}.
+\]
+Its entries are real dyadic at the endpoints. In the proof, before forgetting the conjugation coin, one reads this flag in the original basis. All inputs may still be complex.
+
+The quantum padding argument is also given by Mergen~\cite[Lemma~4]{Mergen}. We can embed the output isometrically into a space of power-of-two dimension. For the input, enlarge to such a space and preprocess by preserving the old subspace and sending its orthogonal complement to a fixed legal basis vector, measuring the decomposition. This leaves both finite-block maxima unchanged. For private information Eve may ignore the preprocessing environment, giving the upper bound by data processing. For coherent information purify the new input on a reference $R$. After preprocessing the joint state on $R$ and the original inputs may be mixed. Decompose it into pure states and use convexity of $-S(R|B^h)$ on their outputs. Each pure component is bounded by the old optimum. The reverse bounds follow by using the old subspace, and the preprocessing preserves real dyadic entries.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the fixed three-generator Boolean test of Corollary~\ref{t:oneboolean} in Appendix~\ref{s:score}, padding by one unused generator. Its value $v$ in~\eqref{e:fixedvalue} has degree $\Dzero$. This fixes both dimensions once and for all. Use $\mn_u$ from Section~\ref{s:instrument} for quantum capacity, and $\mc_u$ from Section~\ref{s:private} for private capacity, writing $\mn_u$ generically as in the theorem. Take $a=A$ or $a=A+1/8$ with the corresponding alphabet size. Let $\xi(u)$ denote the supremum on the second line of~\eqref{e:blocklimit}. Each slope lies between $v_h$ and $v_h+\xi(u)$. Since $u>0$ and $a$ is independent of $h$, taking suprema over $h$ puts the capacity secant between $v=\sup_h v_h$ and $v+\xi(u)$. This proves~\eqref{e:main} since $\xi(u)\to0$. In particular
+\begin{equation}\label{e:inf}
+                v=\inf_{j\ge2} 2^j\big(L(\mn_{2^{-j}})-a\big).
+\end{equation}
+
+With a uniform capacity oracle, enumerate certified upper estimates to the expressions on the right of~\eqref{e:inf}, dovetailing the parameters and precisions. Their running minimum converges from above to $v$. Simultaneously enumerate all finite actions, giving rational lower bounds converging from below. Stop for a requested precision when the bounds meet within that precision. Thus the oracle computes a real of degree $\Dzero$.
+
+For the computability of finite-block coherent information and lower semicomputability of $Q$, compare~\cite[Theorem~2.1]{DM}. Conversely on algebraic channels each supremum in~\eqref{e:qcap} is uniformly lower semicomputable. A complement can be chosen algebraically from the Choi matrix. A dense sequence of states at each length is obtained by normalizing $M M^\dagger$ for nonzero matrices $M$ with complex rational entries. Use finite ensembles with rational probabilities for the private objective. Output entropies are computable by spectral approximation. A halting oracle can decide if any such value per use strictly exceeds a rational level. Bisection in $[0,\log\outputsize]$ gives the approximation. This proves both directions.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:main}]
+For a uniform continuity bound let two channels of the same dimensions have half diamond distance at most $t$. Purify each block input on a reference $R$. Coherent information equals $S(B^h)-S(RB^h)$. Change the channel one use at a time. The two states at each step agree when the changed output is omitted and have trace distance at most $t$. Apply~\eqref{e:AF} to that output in each entropy and divide by $h$. For private information,~\eqref{e:priv-ic} costs a factor of two. Thus for $b_Q=1,b_{\priv}=2$,
+\begin{equation}\label{e:continuity}
+ |L(\mn)-L(\mc)|\le b_L\big[4t\log\outputsize+
+                               2(1+t)h_2\big(t/(1+t)\big)\big].
+\end{equation}
+This holds also for each normalized block optimum. It is the telescoping method of Leung and Smith~\cite{LS}.
+
+On power-of-two output spaces the completely depolarizing channel $\mathcal D$ has positive definite dyadic Choi matrix $I/\outputsize$. Mix any dyadic example with an arbitrarily small dyadic proportion of $\mathcal D$. The half diamond distance is at most the mixing proportion. Hence the restricted oracle suffices. In fact one can restrict to the quadratic curve
+\begin{equation}\label{e:curve}
+  \widetilde\mn_u=(1-4u-u^2)\mn_0+4u\mn_{1/4}+u^2\mathcal D,
+                    \qquad 0<u\le1/8 .
+\end{equation}
+Use dyadic $u$ and add the explicit continuity bound at $t=u^2$ to each capacity upper estimate in~\eqref{e:inf} before scaling. The additional scaled error tends to zero.
+
+Finally $L(\mn^{\otimes k})=kL(\mn)$ since the normalized block optima converge and we can take the subsequence of multiples of $k$. Thus a fixed-error approximation on arbitrary dimensions suffices by tensor powers and division by $k$. This operation preserves strict positivity and real dyadic entries.
+\end{proof}
+
+\begin{remark}
+For uniform noncomputability with variable dimensions one may omit the universal interpreter in Appendix~\ref{s:score}. Already the Boolean reductions at its start and~\eqref{e:inf} would yield uniform approximation of every external subgroup-test value, which is impossible. An effective bound on the sufficient blocklength would likewise give a uniform approximation algorithm by finite nets. At fixed $h$ use nets of purifications and probability vectors, the cardinality bound following~\eqref{e:priv-ic}, and entropy continuity.
+\end{remark}
+
+\subsection{Absence of a computable uniform cutoff}
+For the distinction between convergence and effective convergence of
+normalized superadditive sequences see~\cite[Theorems~21 and~27]{BBD}.
+At a fixed positive tolerance a uniform finite length exists in fixed
+dimensions, as discussed for quantum capacity in~\cite[Proposition~1]{Mergen}.
+Indeed the maxima through length $m$ increase pointwise to capacity, and
+the sets on which their error is strictly below a fixed tolerance are
+open by~\eqref{e:continuity}. They form an increasing cover of the compact
+space of channels in those dimensions.
+
+Here is the consequence for shrinking tolerances. Even along the
+fixed sequence $u_j=2^{-j}$ no total computable $f(j)\ge1$ can guarantee
+capacity error at most $u_j/j$ using the best length through $f(j)$ for
+all sufficiently large $j$. Suppose such an $f$ and a starting index
+$j_0$ existed. For $j\ge j_0$ one could then compute
+\[
+  2^j\left(\max_{1\le h\le f(j)}l_h(u_j)-a\right)+1/j .
+\]
+These would be upper bounds for $v$, converging to $v$ by~\eqref{e:main}.
+A single program may hard-code the finite index $j_0$. Taking decreasing
+upper estimates and enumerating finite actions from below would compute
+$v$, a contradiction. The reasoning also works on~\eqref{e:curve} by
+using the perturbed block optima and adding $2^j$ times the bound in
+\eqref{e:continuity} at $t=u_j^2$. That addition tends to zero.
+Thus each computable cutoff fails for infinitely many indices. The
+argument does not show failure at every sufficiently large index.

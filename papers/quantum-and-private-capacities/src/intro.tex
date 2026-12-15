@@ -1,0 +1,108 @@
+\section{Results and proof strategy}\label{s:intro}
+
+Can one compute the quantum capacity of a memoryless channel from a finite description? The encoder and decoder may act jointly across arbitrarily many uses. There is no initial shared entanglement, side channel or feedback. We ask the same question for sending private classical messages, where the environment must learn asymptotically no information about the message.
+
+Given a channel and a positive integer $k$, an approximation algorithm must halt with absolute error at most $2^{-k}$. There is no limit on its running time. Write $Q$ and $\priv$ for these two ordinary capacities. A dyadic number is an integer divided by a power of two.
+
+\begin{theorem}\label{t:main}
+For each of $L=Q,\priv$ there are two effectively specified finite channels $\mn_0,\mn_{1/4}$ of the same dimensions, with real dyadic Choi matrices, and a rational $a$ with the following properties. Write
+\[
+             \mn_u=(1-4u)\mn_0+4u\mn_{1/4},\qquad 0\le u\le1/4.
+\]
+There is a real $v\in[0,1]$ of Turing degree $\Dzero$, the degree of the halting problem, such that
+\begin{equation}\label{e:main}
+  \begin{aligned}
+    L(\mn_0)&=a,\qquad
+    \frac{L(\mn_u)-a}{u}\ge v \quad(0<u\le1/4),\\
+    L(\mn_u)&=a+uv+o(u)\qquad(u\downarrow0).
+  \end{aligned}
+\end{equation}
+The same $v$ works for both constructions. Uniform approximation of $L$ on the sequence $u=2^{-j}$, $j\ge2$, has degree $\Dzero$.
+\end{theorem}
+
+The secant inequality in~\eqref{e:main} is crucial. It turns an oracle for capacity into upper bounds on a particular lower semicomputable real. A limit without control of its direction would not suffice. The reduction in fact uses only convergence and this inequality.
+
+\begin{corollary}\label{c:main}
+For each capacity, uniform approximation on positive definite real dyadic Choi matrices in fixed dimensions has degree $\Dzero$. A halting oracle suffices on all finite channels given by algebraic matrices. When dimensions may vary, any fixed positive rational error suffices for hardness on positive definite real dyadic Choi matrices.
+\end{corollary}
+
+The specification is a finite algorithm in prose. It includes the Boolean interpreter, the registers, all branch operations and the conversion to real Choi entries. The accompanying programs check selected ingredients. No supplied script constructs the full channels. Their dimensions are finite and very large. They may be taken to be powers of two. An approximation oracle here can return \emph{any} answers within the requested errors. No assertion about the Turing degree of a single value $L(\mn_u)$ at algebraic $u$ is needed or obtained. Separate algorithms for individual channels need not give one algorithm on channel descriptions.
+
+\subsection{Capacity formulas and blocklength}
+For an isometry $V:\HH_{\rm in}\to B\otimes E$, write $\mn$ for the channel with output $B$ and $\mn^c$ for the complementary output $E$. Use $V^{\otimes h}$ on a block of $h$ inputs. Write $I_c(\rho)=S(B^h)-S(E^h)$ for the coherent information of the block state $\rho$. For a finite ensemble $\{p_x,\rho_x\}$ of block states let $\bar\rho$ be its mean and $X$ its classical index. Write
+\begin{equation}\label{e:qcap}
+ \begin{aligned}
+ q_h(\mn)&=\tfrac1h\max_{\rho} I_c(\rho),&
+    Q(\mn)&=\sup_{h\ge1}q_h(\mn),\\
+ p_h(\mn)&=\tfrac1h\max_{\{p_x,\rho_x\}}
+       \big[I(X:B^h)-I(X:E^h)\big],&
+    \priv(\mn)&=\sup_{h\ge1}p_h(\mn).
+ \end{aligned}
+\end{equation}
+Numbered references to results use the linked preprints where available. For these coding formulas we use Devetak~\cite[Sec.~3, Eqs.~(30)--(31), Theorem~5 and Proposition~7]{Devetak}. For the development of the coherent-information formula see also Lloyd~\cite{Lloyd} and Shor~\cite{Shor}. Each sequence converges by superadditivity before normalization. The private objective before division by $h$ equals
+\begin{equation}\label{e:priv-ic}
+                     I_c(\bar\rho)-\sum_x p_x I_c(\rho_x).
+\end{equation}
+Carath\'eodory's theorem on the state together with one real coordinate allows at most $d^{2h}+1$ letters for input dimension $d$. All finite-block maxima exist and are computable on algebraic data.
+
+On each line of Theorem~\ref{t:main}, the right derivative of the
+optimized information per use at a fixed length $h$ is the best score
+of a finite test on exactly $h$ points. Theorem~\ref{t:slopes} gives
+convergence of the secants uniformly over $h$. The estimate is
+qualitative. No convergence rate for the secants is asserted.
+
+\paragraph{Earlier blocklength results}
+Cubitt et al.~\cite{CEMOPS} exhibited arbitrarily long delays in detecting positive quantum capacity. Elkouss and Strelchuk~\cite[Theorem~1]{ES} obtained $p_k<q_{k+1}$ throughout arbitrarily long initial ranges. For each cutoff $k$, Mergen~\cite[Theorem~3, (29)]{Mergen} reports a qubit Pauli channel with $Q-q_h\ge(7/500)2^{-35}/k$ for every $h\le k$. Bhalerao et al.~\cite[Theorem~3, Proposition~4]{Bhalerao} report qubit delays for both quantum detection and private optimization.
+
+Xiao~\cite[Corollary~10]{Xiao} and Wang~\cite[blocklength corollary]{WangNP} already give instances defeating a prescribed computable cutoff. Wang~\cite[Corollary~5 and Theorem~6]{Wang} also gives a reduction in which $q_h=p_h=r$ through such a cutoff, for any fixed rational $r\ge0$. It is undecidable whether the capacities exceed $r$, even when any excess is promised to be small. In our fixed dimensions no computable cutoff serves all prescribed precisions on one fixed dyadic sequence, a consequence of the degree statement explained at the end of Section~\ref{s:finish}. We draw no conclusion about computability on qubits.
+
+A separate reduction supplies the exact rational capacity and asks whether any finite block attains it (Theorem~\ref{t:attain}). This problem is undecidable when dimensions can vary.
+
+\subsection{What is known about the problem}
+Wolf, Cubitt and P\'erez-Garc\'ia~\cite[Sec.~1, footnote~2 and Sec.~3.6]{Wolf} distinguished approximation from deciding exact vanishing and asked about zero quantum capacity and its activation. The catalogues~\cite{Zoo,U4,AIT,C1} also discuss the search for structural formulas on special channel families. For succinct circuits Bhattacharyya, Mehta and Zhao~\cite{BMZ} proved QMA-hardness for quantum capacity. Their undecidability result concerns a restricted assisted zero-error problem. The complete-order and positivity reductions of~\cite{S1,S2} and Wang~\cite{Wang} address exact comparison with zero, which alone is compatible with approximation to any positive error.
+
+\paragraph{Uniform approximation}
+Xiao~\cite[Theorems~1 and~3, Corollary~9]{Xiao} reports fixed-error hardness for quantum capacity even on positive definite rational complex Choi matrices. Wang~\cite[Theorem~1 and corollaries]{WangNP} reports fixed-error hardness for quantum, private and classical capacities on real rational data, including a simultaneous obstruction under an all-length closeness condition on the optimized rates. Both allow growing dimensions. In this regime the refinement in Corollary~\ref{c:main} is the combination of real dyadic entries, positive definiteness and coverage of private capacity. Our main restriction is to one line per capacity in fixed dimensions, with the requested error as input. The positive definite examples in those dimensions lie on a quadratic perturbation of each line. Neither earlier channel approximation result enters the proof.
+
+\paragraph{Channels with memory}
+Elkouss and P\'erez-Garc\'ia~\cite{EP} proved noncomputability for a classical model with memory. Douglas and Mghirbi~\cite[Theorems~A--C]{DMlink} construct a stationary quantum link with fixed local dimensions and unbounded classical memory whose quantum capacity can be a left-computably enumerable Martin-L\"of random real. For one such link every computable call budget eventually fails their joint rate and error targets. Our fixed-dimensional statement concerns ordinary memoryless channels, with the line parameter and requested precision given as inputs.
+
+\subsection{The interface with computation}
+A \emph{subgroup test} in this paper is a Boolean function $\phi$ of the movement bits of a finite list of words in $g$ permutation generators and their inverses. A word moves a point when its endpoint differs from its start. Let
+\[
+ v(\phi)=\sup_{\Omega,P_1,\ldots,P_g}
+ \frac1{|\Omega|}\sum_{x\in\Omega}\phi\big((\ind_{\{w(x)\ne x\}})_w\big),
+\]
+where the actions are permutations of a common nonempty finite set. Our main channel construction works for \emph{every} such test with $v=v(\phi)$ and an affine dependence on $u$. The set $\Omega$ will be the channel uses of a block. The one-use channel description has no access to their indices.
+
+We use the subgroup-test theorems of Bowen, Chapman, Lubotzky and Vidick~\cite{BCLV} and Bowen, Chapman and Vidick~\cite{BCV}. They imply that the values of finite rational tests cannot be uniformly computed. Wang~\cite[Sec.~III, p.~7]{WangNP} derives undecidability from the same subgroup-test results. His reduction compares finite-action optima to minimum output entropies at a scale growing with the channel dimensions. The reduction to Boolean tests and the external statements are given in Appendix~\ref{s:score}. These theorems alone supply the computational input for varying dimensions. For the fixed-dimensional result we give a separate argument packing all the values into one Boolean test on three permutations. This appendix is logically independent of the channel analysis.
+
+\subsection{A rigidity theorem for product measurements}
+One step in the proof concerns qubits with no channel structure. For the Haar qubit measurement, use a uniformly random projective basis and record the basis and the outcome. Equivalently record a point on the Bloch sphere, with density $1+r\cdot x$ at $x$ on a state of Bloch vector $r$, relative to uniform probability. Set
+\[
+                \cH=1-\frac{1}{2\ln2}.
+\]
+For pure input and $x$ uniform on the sphere, $1+r\cdot x$ is uniform on $[0,2]$. The outcome law therefore has relative entropy $\frac12\int_0^2 t\log t\dd t=\cH$ from uniform. This is the subentropy of $I/2$ in bits. As Datta et al.~\cite[Sec.~1]{DDJB} and Wootters~\cite[Secs.~1--2]{Wootters} recount, Jozsa, Robb and Wootters~\cite{JRW} identified subentropy as the sharp lower bound on accessible information for pure-state ensembles of prescribed mean state. For the fixed Haar measurement $\cH$ is also its informational power~\cite[Theorem~1, (3)]{DBO}. Write $\projbell$ for any maximally entangled two-qubit pure state, allowing arbitrary local bases.
+
+\begin{theorem}[Rigidity of product measurements]\label{t:haar}
+Let $A,B$ each consist of $m$ qubits in an arbitrary joint state, with $S(A),S(B)\ge m-o(m)$. Independently measuring every qubit as above gives arrays $X,Y$ with $I(X:Y)\le \cH m$. If $I(X:Y)\ge\cH m-o(m)$, the following conclusion holds. Make those measurements on random sets of $o(m)$ sites on each side, keeping the rest quantum. Conditional on the sampled sites and classical results there is a matching of the remaining sites across the two sides, missing $o(m)$ sites, such that
+\[
+       \sum_{(i,j)\text{ matched}}\min_{\projbell}
+            \big\|\rho_{A_i B_j}-\projbell\big\|_1=o(m).
+\]
+The state in this expression is the conditional state. Losses are in expectation. Sample locations externally as in Section~\ref{s:haar}. The densities may depend on the convergence rates of the hypotheses.
+\end{theorem}
+
+This is a conclusion about local fidelities after sparse measurements. It places no global trace-distance requirement on a state of increasing dimension. The high marginal entropy hypotheses matter. For instance, both parties could hold classical copies of a codeword and measure their computational basis states with the Haar measurement. The induced memoryless binary-input channel has mutual information $\cH$ under a fair input. Classical codes of rates tending to $\cH$ with vanishing error would give the indicated mutual information without any entanglement, at smaller marginal entropy.
+
+\subsection{How the reduction works}
+The same difficulties arise for both capacities. A general entangled block input can correlate all the uses, hide choices coherently and adapt its apparent wiring to the outcomes of many measurements.
+
+\begin{enumerate}[leftmargin=*,label=\arabic*.]
+\item \emph{The channel.} Each use carries classical controls and quantum registers. Each physical slot emits a pair of qubits. A fair coin selects one for each receiver. Equality of the two routing laws exposes an entropy loss at high rates. A Fourier measurement and a random shift let us remove the coherent controls. A balanced measurement on the logical slots then lets us thin the tests to a vanishing density while keeping control of this loss.
+\item \emph{The matching.} A four-letter test forces an approximate Bell pair with a qubit decoded from many physical registers. Entropy bounds for the two complementary routings give the hypotheses of Theorem~\ref{t:haar}. The decoded qubits can then be localized to individual physical slots.
+\item \emph{The action.} The matching may still depend on the whole input. Joint measurement statistics give a common prediction while preserving almost all the entropy of the public inputs. Comparing overlapping four-letter tests on a physical slot makes the prediction respect the input symbols. Independent public bits check the words of the resulting action.
+\item \emph{Private messages.} Mixed letters introduce the second term of~\eqref{e:priv-ic}. Two additional qubits and randomized probes force a coherence block to be small. Conditional mutual information supplies recovery maps, and a polar decomposition makes the maps incompatible with a large coherence. This returns us to the same entropy hypothesis.
+\end{enumerate}
+
+Sections~\ref{s:action}--\ref{s:thin} give the channel construction and reduction to sparse tests. Sections~\ref{s:local}--\ref{s:gluing} recover the action. Section~\ref{s:private} gives the private extension. Sections~\ref{s:slopes}--\ref{s:finish} establish the limits, rational representation and computability consequences. Section~\ref{s:attainment} gives the exact-attainment reduction. Appendix~\ref{s:score} can be read independently.

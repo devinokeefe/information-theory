@@ -1,0 +1,132 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\usepackage{graphicx}
+\title[Uncomputable derivatives of channel capacities]{The quantum and private capacities of finite channels\\have uncomputable directional derivatives}
+\date{15 December 2026}
+\keywords{Quantum capacity, private capacity, computability, subgroup tests, product measurements, quantum Shannon theory}
+\subjclass[2020]{Primary 81P45, 94A24, Secondary 03D25, 81P40}
+\hypersetup{
+ pdftitle={The quantum and private capacities of finite channels have uncomputable directional derivatives},
+ pdfauthor={},pdfsubject={Uniform approximation of ordinary memoryless capacities},
+ pdfkeywords={quantum capacity, private capacity, halting problem, coherent information}
+}
+\newcommand{\priv}{\mathrm P}
+\newcommand{\Dzero}{\mathbf 0'}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\vc}{\operatorname{vec}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\mat}[1]{\begin{pmatrix}#1\end{pmatrix}}
+\newcommand{\spec}{\mathcal P}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\mn}{\mathcal N}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\parens}[1]{\left(#1\right)}
+\newcommand{\cb}{\mathsf B}
+\newcommand{\ce}{\mathsf E}
+\newcommand{\Qone}{Q^{(1)}}
+\newcommand{\unit}{\mathbb I}
+\newcommand{\ph}{\varphi}
+\newcommand{\bn}{\mathbf n}
+\newcommand{\sX}{\mathsf X}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\sZ}{\mathsf Z}
+\newcommand{\rad}{\mathrm{rad}}
+\newcommand{\co}{\mathrm{c}}
+\newcommand{\err}{\mathrm{err}}
+\newcommand{\oavg}{o_{\mathrm{av}}(1)}
+\newcommand{\maxY}{a_0}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\bq}{\mathsf Q}
+\newcommand{\projbell}{\Phi_2}
+\newcommand{\dx}{\,\mathrm dx}
+\newcommand{\ds}{\,\mathrm ds}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\cH}{c_{\rm H}}
+\newcommand{\val}{\mathcal V}
+\newcommand{\bad}{\mathsf{bad}}
+\newcommand{\done}{\mathsf{done}}
+\newcommand{\cs}{C_*}
+\newcommand{\ttstate}[1]{\mathsf{#1}}
+\newcommand{\Ureg}{\mathsf U}
+\newcommand{\Vreg}{\mathsf V}
+\newcommand{\inputsize}{d_{\rm in}}
+\newcommand{\outputsize}{d_{\rm out}}
+\newcommand{\prob}{\mathbb P}
+\newcommand{\dual}{^{\dagger}}
+\newcommand{\cf}{\mathsf F}
+\newcommand{\ct}{\mathsf T}
+\newcommand{\cp}{\mathsf P}
+\newcommand{\cq}{\mathsf Q}
+\newcommand{\cg}{\mathsf G}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\epr}{\mathsf{EPR}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For the ordinary quantum capacity and the private classical capacity of memoryless channels, we construct separate line segments in fixed finite dimensions with real dyadic Choi matrices at both ends. Each capacity has a rational value at the initial endpoint. The right derivatives there coincide and have the Turing degree of the halting problem. Every positive secant from that endpoint bounds the derivative from above.
+
+At each finite blocklength the endpoint slope of the optimized information per use equals a permutation test optimum on exactly that many points. The secants converge to these slopes uniformly in blocklength. We obtain no rate of convergence. Fixed-error hardness was known with growing dimensions. Here uniform approximation with the precision as input has the degree of the halting problem even for positive definite real dyadic Choi matrices in fixed dimensions. In varying dimensions it is undecidable whether a finite block attains capacity even when the exact rational capacity is supplied.
+
+The proof recovers permutations from the way nearly optimal inputs pair quantum registers across uses. It uses a rigidity theorem for product measurements on qubits, an entropy estimate for thinning a collection of tests and a coherence estimate for arbitrary mixed letters in a private code.
+
+\end{abstract}
+\maketitle
+\tableofcontents
+\medskip
+\noindent{\small\textit{Status.} AI-assisted research manuscript for independent review. The proof has not been peer reviewed or formally verified. The approximation results concern a uniform problem across channels.}
+
+\let\amssection\section
+\renewcommand{\leftmark}{\rightmark}
+\renewcommand{\section}[1]{%
+  \amssection{#1}%
+  \edef\currentsection{\thesection}%
+  \expandafter\sectionheading\expandafter{\currentsection}{#1}}
+\newcommand{\sectionheading}[2]{\markboth{}{\textsc{#1.\enspace #2}}}
+
+\input{intro}
+\input{prelim}
+\input{action}
+\input{instrument}
+\input{thinning}
+\input{local}
+\input{entropy}
+\input{haar}
+\input{recovery}
+\input{diagnosis}
+\input{gluing}
+\input{private}
+\input{slopes}
+\input{finish}
+\input{attainment}
+\let\section\amssection
+\appendix
+\markboth{}{\textsc{Appendix A.\enspace One universal subgroup test}}
+\input{score}
+\clearpage
+\markboth{}{\textsc{Appendix B.\enspace Numerical tests}}
+\input{checks}
+\clearpage
+\markboth{}{\textsc{References}}
+\input{references}
+\end{document}

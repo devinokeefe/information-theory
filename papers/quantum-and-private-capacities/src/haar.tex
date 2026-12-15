@@ -1,0 +1,504 @@
+\section{Rigidity for the Haar qubit measurement}\label{s:haar}
+
+Xiao~\cite[Secs.~5--7]{Xiao} varies sampling density and uses a fourth-order comparison to recover permutations from classical correlations. Wang~\cite[Secs.~III--VII]{WangNP} encodes permutations by Bell pairs and extracts matchings from general inputs. Here near saturation of a product Haar measurement with high marginal entropies forces local Bell pairs after sparse observations.
+
+We prove Theorem~\ref{t:haar} in a form that also allows restriction to part of one array. Use $A$ for $m$ logical qubits and $B$ for $\ell$ physical qubits, with $m/2\le\ell\le m$. Write $X,Y$ for the full Haar outcomes. We allow initial classical data $W$. Throughout this section an entropy or information with $W$ suppressed is conditional on $W$. For example, $I(X:Y)$ denotes $I(X:Y|W)$, and $S(A)$ denotes the mean entropy of the conditional state on $A$. All location choices within the given arrays use external randomness independent of the state and $W$. For a random set of locations a displayed expectation averages the entropies for fixed locations. The locations are known to the observer. Measuring any subset uses exactly the corresponding factors of the full product measurement. Thus the law of the observed values is the corresponding marginal of the full law.
+
+\begin{proposition}\label{p:rect}
+Suppose $S(A)\ge m-o(m)$, $S(B)\ge\ell-o(m)$ and
+\begin{equation}\label{e:haarhyp}
+                      I(X:Y)\ge\cH\ell-o(m).
+\end{equation}
+Draw $s,t$ independently uniformly from $[\epsilon,2\epsilon]$. Given $s,t$, include each logical site with probability $s$ and each physical site with probability $t$, all independently. Perform the Haar measurements at the included sites. From $W$, the locations and the results one can choose a matching $\mathcal M$ across the two remaining arrays such that
+\[
+ \lim_{\epsilon\downarrow0}\limsup_{m\to\infty}
+ \frac1m\E\left[\ell-|\mathcal M|+
+   \sum_{(i,j)\in\mathcal M}\min_{\projbell}
+      \|\rho_{A_i B_j}-\projbell\|_1\right]=0 .
+\]
+Here $\rho$ is the conditional state after the observations. One can choose $\epsilon=\epsilon_m\downarrow0$ so that both the expected number measured and the expected loss in brackets are $o(m)$.
+
+For $\ell=m$ even, a sufficient condition in place of~\eqref{e:haarhyp} is
+\begin{equation}\label{e:half}
+                         \E S(B_T|X)=o(m),
+\end{equation}
+where $T$ selects one site independently and fairly from each pair of a fixed pairing of $B$. Moreover~\eqref{e:haarhyp} for $\ell=m$ implies the corresponding hypotheses uniformly on every fixed subset of $B$ of size at least $m/2$.
+\end{proposition}
+
+We first show that the joint outcome divergence on two random subsets is asymptotically bilinear in their densities. The second and fourth moments of the conditional qubit polarizations will then have the same limiting increments. Comparing the increments distinguishes one strong correlation from many weak ones.
+
+\subsection{Single qubits and random subsets}
+For a Bloch vector $r$, the outcome density is $1+r\cdot x$ relative to normalized area $\dd x$ on the unit sphere. Put
+\[
+ w(r)=\int(1+r\cdot x)\log(1+r\cdot x)\dd x,\qquad
+ d(r)=1-h_2((1+|r|)/2).
+\]
+Use the same letters on radii $u\in[0,1]$. We have
+\begin{equation}\label{e:wd}
+      \cH d(u)\ \le\ w(u)\ \le\ \cH,\qquad
+                    w(1)=\cH=1-\frac1{2\ln2}.
+\end{equation}
+Indeed $d(u)$ is the mean of $(1\pm u)\log(1\pm u)$ over the two signs. Expanding for $u<1$ and averaging over the polar coordinate, uniform on $[-1,1]$, gives
+\[
+ d(u)=\sum_{k\ge1} c_k u^{2k},\qquad
+ w(u)=\sum_{k\ge1} \frac{c_k}{2k+1}u^{2k},\qquad
+ c_k=\frac1{2k(2k-1)\ln2}.
+\]
+Both sums converge at one, where integrating $v\log v$ on $[0,2]$ with density $1/2$ gives $w(1)$. Since $2/3<\ln2<3/4$ by the midpoint and trapezoid bounds for $\int_1^2 v^{-1}\dd v$, we have $1/5<\cH<1/3$. In $w-\cH d$ the first coefficient is positive, all subsequent coefficients are negative and the sum is zero. Bounding $u^{2k}$ by $u^4$ in the negative terms gives
+\[
+ w(u)-\cH d(u)\ge c_1(1/3-\cH)u^2(1-u^2).
+\]
+Set $c_0=c_1/3$. The first term in $w$ and the bound $1-u^{2k}\le2k(1-u)$ give
+\[
+ w(u)\ge c_0 u^2,\qquad
+ c_0(1-u^2)\le\cH-w(u)\le C_0(1-u),\qquad
+ C_0=\sum_{k\ge1}2k c_k/(2k+1)<\infty.
+\]
+We also use $1-u\le 1-d(u)\le C\sqrt{1-u^2}$ for an absolute constant $C$. The lower bound follows from $d(u)\le u^2$. For the upper bound take $p=(1-u)/2$, use $-p\ln p\le(2/e)\sqrt p$ and $-(1-p)\ln(1-p)\le p$, and divide by $\ln2$.
+
+Given classical data from other systems, the next outcome has negative entropy equal to the mean $w$ of its conditional Bloch vector. Thus $0\le-H(Y|X)\le\cH\ell$ by the chain rule, and $I(X:Y)\le\cH\ell$ since $H(Y)\le0$. Write
+\[
+       \Delta_A=m-S(A),\qquad \Delta_B=\ell-S(B).
+\]
+These are the mean divergences from the tracial states. Measuring the tracial states gives uniform product laws, so $-H(X)\le\Delta_A$ and $-H(Y)\le\Delta_B$ by data processing. The respective bounds hold for every restriction of either array, for both quantum and outcome divergences.
+
+\paragraph{Differentiating set averages}
+Write $T_t$ for a Bernoulli set of density $t$ in $B$ and $T_t^{-j}$ for the same sampling on all sites except $j$, which is omitted. Multiple superscripts omit all indicated sites. Use $S_s$ on $A$ independently. For fixed classical or quantum side information $Z$, the function $f(t)=\E S(B_{T_t}|Z)$ satisfies
+\begin{equation}\label{e:bernderiv}
+           f'(t)=\sum_j\E S(B_j|Z,B_{T_t^{-j}}).
+\end{equation}
+In fact the expectation of any set function is multilinear in separate inclusion probabilities. Differentiating in one coordinate takes the difference between including and omitting it. On setting all probabilities equal, the chain rule gives the sum of those differences. Applying this twice gives
+\[
+ f''(t)=-\sum_{j\ne k}\E I(B_j:B_k|Z,B_{T_t^{-j,-k}}).
+\]
+The sum is over ordered pairs. Strong subadditivity proves concavity. The same identities hold for outcomes and for one variable at a time in independent arrays. These differentiations are of finite sums. Conditional outcome entropies used below are finite by the one-site bound.
+
+We record the slope estimate used throughout. If a convex or concave differentiable profile $g$ differs from an affine function $l$ by at most $r$ on $[0,1]$, then $|g'(t)-l'(t)|\le2r/\alpha$ on $[\alpha,1-\alpha]$ for $0<\alpha<1/2$. The derivative lies between the two secants of length $\alpha$. This also applies when the affine slope varies with blocklength.
+
+\begin{lemma}[Classical samples as side information]\label{l:tomography}
+Let $Z$ be classical. If $\E S(B_{T_t}|Z)=bt\ell+o(m)$ for every fixed $0<t<1$, then at every such $t$
+\begin{equation}\label{e:tomography}
+              \sum_j \E S(B_j|Z,Y_{T_t^{-j}})=b\ell+o(m).
+\end{equation}
+The conclusion is uniform on compact interior intervals. It holds uniformly over families, allowing $b\in[0,1]$ to vary, if the hypothesis is uniform over the family at each fixed $t$.
+\end{lemma}
+
+\begin{proof}
+Let $U(t)$ be the left side of~\eqref{e:tomography} divided by $\ell$. We have $0\le U\le1$. It is nonincreasing by coupling the sets by inclusion and conditioning on more outcomes. Put
+\[
+       z=\sup_{0\le t\le1}|f(t)/\ell-bt|.
+\]
+The hypothesis implies $0\le b\le1$ for fixed $b$, since $0\le f(t)\le t\ell$. We have $|f'|\le\ell$ by~\eqref{e:bernderiv}. The normalized difference is therefore $2$-Lipschitz and $z=o(1)$ by using finite meshes of interior points of arbitrarily small covering radius. This argument is uniform under the stated family hypothesis.
+
+Measurement on the conditioning systems gives $U(t)\ge f'(t)/\ell$ by data processing. The concave function $f(t)/\ell-bt$ increases up to a maximum and decreases thereafter, allowing an endpoint maximum. Its total variation is at most $4z$, so
+\[
+       \int_0^1(b-U(t))_+\dt\le
+       \int_0^1|f'(t)/\ell-b|\dt\le4z .
+\]
+
+For the reverse comparison choose $0<\gamma<1/2$. First mark a Bernoulli set $R$ of density $\gamma$. For $0\le t\le1-\gamma$ measure each unmarked site independently with probability $t/(1-\gamma)$, giving $T$. The sets are disjoint and their separate laws have densities $\gamma,t$. Put $J(t)=\E I(Y_T:B_R|Z)$. For fixed $R,T$ this information is at most $|R|$, since it is the entropy of $B_R$ given $Z$ minus the nonnegative entropy given $Z,Y_T$. Hence $J(0)=0$ and $J(1-\gamma)\le\gamma\ell$. Differentiating with $R$ fixed and then averaging gives
+\[
+     J'(t)=\sum_j\E^{(-j)} I(Y_j:B_R|Z,Y_T).
+\]
+Here $\E^{(-j)}$ samples the other sites by the same two-stage law and omits $j$ from both sets. The chance $1-\gamma$ that $j$ is unmarked cancels the factor $1/(1-\gamma)$ from differentiation.
+
+For a fixed history $h$ of locations, data and observed values, let $\xi$ be the state of $B_j B_R$ and $\xi^0$ the product of its two marginals. Write $p(x)$ for the operator-valued density on $B_R$ after measuring $B_j$, and $p^0(x)$ for its analogue under $\xi^0$. We have the inverse
+\[
+ \xi-\xi^0=\int\frac{I+3x\cdot\sigma}{2}\otimes(p(x)-p^0(x))\dd x ,
+\]
+where $\sigma$ is the Pauli triple. Indeed $p(x)=\Tr_{B_j}[((I+x\cdot\sigma)\otimes I)\xi]$, and the first and second spherical moments are zero and $I/3$. The inverse kernel has eigenvalues $2,-1$, hence trace norm three. Pinsker's inequality for the classical-quantum output gives
+\[
+  d_h^2:=\tfrac14\|\xi-\xi^0\|_1^2
+     \le \tfrac94\left(\int\|p(x)-p^0(x)\|_1\dd x\right)^2
+     \le \tfrac92\ln(2)\, I(Y_j:B_R)_h .
+\]
+Here the subscript $h$ means information in the conditional state. Average uniformly in $j$ and $t\in[0,1-\gamma]$ and then over the corresponding histories. Integrating $J'$ shows that the mean of $d_h$ is at most
+\[
+ v_\gamma=\min\{1,\sqrt{(9/2)\ln(2)\,\gamma/(1-\gamma)}\}.
+\]
+By~\eqref{e:AF}, $S(B_j)_h-S(B_j|B_R)_h$ is at most $\omega(d_h)$, where $\omega(v)=2v+(1+v)h_2(v/(1+v))$. This function is increasing and concave since $\omega'(v)=2+\log((1+v)/v)$ for $v>0$. The mean cost is at most $\omega(v_\gamma)$.
+
+In this sampling law the first entropy, averaged over $j,h$ at fixed $t$, equals $U(t)$. The second averages to at most $f'(\gamma)/\ell$ by dropping $Y_T$ from the conditioning. Indeed, averaging the measurement results recovers the original marginal on $B_j B_R$, and on the other sites $R$ has Bernoulli density $\gamma$. Concavity and $f(0)=0$ give $f'(\gamma)/\ell\le b+z/\gamma$. Thus
+\[
+ \int_0^1 (U(t)-b)\dt\le z/\gamma+\omega(v_\gamma)+\gamma,\qquad
+ \int_0^1 |U(t)-b|\dt\le 8z+z/\gamma+\omega(v_\gamma)+\gamma .
+\]
+The final interval has length $\gamma$, and the second inequality adds twice the negative part. First let $m\to\infty$ for fixed $\gamma$, then $\gamma\downarrow0$. By monotonicity, at any $t\in[\alpha,1-\alpha]$ the absolute deviation is at most the last integral divided by $\alpha$, using the interval to the left for positive deviation and to the right for negative deviation.
+\end{proof}
+
+\paragraph{The sufficient condition}
+Suppose~\eqref{e:half} holds. Take independent transversals $T,T'$. For each choice, submodularity bounds the sum of the entropies of $B_{T\cap T'}$ and $B_{T\cup T'}$ given $X$ by the sum for $T,T'$. Since $X,W$ are classical, both entropies on the left are nonnegative. Thus $\E S(B_{T\cap T'}|X)\le2\E S(B_T|X)$. Given $T$, this intersection is an independent fair thinning of $T$. Use a third independent transversal to thin $T^c$ in the same way. Given $T$, the two thinnings together include every site independently with probability $1/2$. Subadditivity and the identical laws of $T$ and $T^c$ give
+\[
+ f(1/2)\le4\E S(B_T|X)=o(m),\qquad f(t)=\E S(B_{T_t}|X).
+\]
+For $t\le1/2$ interpolate from $t$ to $1$, and for $t\ge1/2$ from $0$ to $t$. Nonnegative concavity gives $f(t)\le2f(1/2)$ throughout. Lemma~\ref{l:tomography} with $Z=X,b=0$ gives $\int_0^1 U(t)\dt=o(1)$. By the one-qubit inequalities,
+$\cH-w(u)\le C_0(1-d(u))$. The derivative of $-\E H(Y_{T_t}|X)$ is the sum of the next-site mean divergences. Its deficit from $\cH m$ is therefore at most $C_0 m U(t)$. Integrating from zero to one and using $H(Y)\ge-\Delta_B$ proves~\eqref{e:haarhyp}.
+
+\paragraph{Consequences of near maximal information}
+Conversely let $\Delta_H=\cH\ell-I(X:Y)=o(m)$. Define $V(t)$ to be the derivative of $-\E H(Y_{T_t}|X)$ divided by $\ell$. Then $0\le V\le\cH$, $V$ is nondecreasing by the second derivative formula, and
+\[
+ \int_0^1(\cH-V(t))\dt
+       =\cH+H(Y|X)/\ell\le\Delta_H/\ell .
+\]
+At $0<p<1$ this gives $\cH-V(p)\le\Delta_H/(p\ell)$. For the mean next-site qubit entropy $U(p)$ with $Z=X$, the bounds on $1-d$ and $\cH-w$ and Cauchy--Schwarz give
+\[
+          U(p)\le C\sqrt{(\cH-V(p))/c_0}.
+\]
+This controls even the supremum over subsets $D\subseteq\{1,\dots,\ell\}$ in
+\begin{equation}\label{e:everyset}
+                              S(B_D|X)=o(m).
+\end{equation}
+Indeed for a Bernoulli set $P$ of density $p$, the triangle inequality for entropies bounds $S(B_D|X)$ by $S(B_{D\cup P}|X)+|P|$ for each $P$. Expanding the latter entropy starting with $B_P$, dropping earlier sites outside $P$ and measuring $B_P$ in the conditioning gives
+\[
+ \begin{aligned}
+ S(B_D|X)&\le 2\E|P|+\E\sum_{j\in D\setminus P} S(B_j|X,Y_P)\\
+ &\le 2p\ell+(1-p)\ell U(p).
+ \end{aligned}
+\]
+The summands are nonnegative and, given $j\notin P$, the other sites have the omitted-$j$ law. Divide by $m$, let $m\to\infty$ at fixed $p$, then let $p\downarrow0$.
+
+For the restriction of the information hypothesis, use
+\[
+ -H(Y|X)\le-H(Y_D|X)+\cH(\ell-|D|),\qquad
+ H(Y_D)\ge-\Delta_B .
+\]
+Since $-H(Y|X)\ge I(X:Y)$, this gives
+$\cH|D|-I(X:Y_D)\le\Delta_H+\Delta_B$. Also $|D|-S(B_D)\le\Delta_B$. The bounds hold for every fixed $D$ and hence for a fresh independent choice of $D$ recorded as initial data. In particular the restricted hypotheses hold with the same normalization by $m$ whenever $|D|\ge m/2$.
+
+\subsection{The information in two random subsets}
+Our first goal is the profile
+\begin{equation}\label{e:eraseprofile}
+          \E I(X_{S_s}:B_{T_t})=st\ell+o(m)
+\end{equation}
+uniformly over $0\le s,t\le1$. The key comparison, for one qubit $Q$ with Haar outcome $X_0$ and side information $K$, is
+\begin{equation}\label{e:erasure}
+                I(K:X_0)\le \tfrac12(1-S(Q|K)).
+\end{equation}
+For completeness, consider the uncertainty relation with quantum memory~\cite[Eq.~(2)]{Berta} for two mutually unbiased projective bases $M,M'$. Let $\xi$ be the state on $QK$, and $\xi_M$ its dephasing in $M$. Since $\log\xi_M$ is block diagonal on its support, $\Tr\xi\log\xi_M=\Tr\xi_M\log\xi_M$. The support of $\xi$ is contained in that of $\xi_M$, as a vector in the kernel of $\xi_M$ has every basis component in the kernel of $\xi$ by positivity. Thus
+\[
+ D(\xi\|\xi_M)=S(\xi_M)-S(\xi)=H(M|K)-S(Q|K).
+\]
+Measuring both states in $M'$ sends $\xi_M$ to a fair bit independent of $K$. Data processing bounds this divergence below by $1-H(M'|K)$. The argument can be applied at fixed values of classical data and averaged.
+
+Rotate the pair of bases by a common uniform rotation. Both bases have the same marginal law, so the mean conditional entropy of the outcome bit given the chosen basis and $K$ is at least $(1+S(Q|K))/2$. The corresponding entropy given just the basis is at most one, and the basis choice is independent of $K$. Recording the Bloch vector of the observed projector is a function of the basis and bit. It implements the Haar measurement, since for a uniform axis $x$ the two effects are $(I\pm x\cdot\sigma)/2$ with recorded vectors $\pm x$. Data processing gives~\eqref{e:erasure}. Using $KD$ as memory, subtracting $I(X_0:D)\ge0$ and expanding $S(Q|KD)$ gives
+\begin{equation}\label{e:eraserel}
+       I(X_0:K|D)\le \tfrac12 I(Q:K|D)+\tfrac12(1-S(Q|D)).
+\end{equation}
+
+\paragraph{Replacing designated observations}
+For $a,b\ge0$, $a+b\le1$, put
+\[
+            F(a,b;t)=\E I(X_S A_R:B_{T_t}),
+\]
+where each logical site independently is measured with probability $a$, retained as a qubit with probability $b$ and otherwise omitted. The physical sampling is independent. For any $p\ge0$ with $a+b+p\le1$, we claim
+\[
+ F(a+p,b;t)\le F(a,b+p/2;t)+2\lambda m+\frac{\Delta_A}{2\lambda},
+                       \qquad 0<\lambda<1 .
+\]
+Distinguish the observations of probability $p$ as designated sites. Thin the initial available sites independently, deleting each with probability $\lambda$. The mean loss on the left is at most $2\lambda m$. Indeed a deleted qubit contributes at most two bits of conditional information by the dimension bound, and its measured outcome contributes at most as much by data processing. This holds in a chain rule in any order.
+
+For fixed choices of locations, replace each surviving designated observation in turn by retaining the qubit with probability $1/2$ and discarding it otherwise. Average the information for the two choices with the choice known. In a replacement at $i$ let $K=B_{T_t}$ and let $D$ consist of all other currently retained outcomes and qubits. The term $I(D:K)$ is unchanged. The remaining old term is $I(X_i:K|D)$, while the new mean term is $\tfrac12 I(A_i:K|D)$. By~\eqref{e:eraserel} the excess is at most $\tfrac12(1-S(A_i|D))$. The other initially available survivors $P^{-i}$ on the logical side produce $D$ by a local channel, including any previous replacements. Thus the same bound holds with $D$ replaced by $A_{P^{-i}}$.
+
+Conditionally on $i$ being designated and surviving, $P^{-i}$ is Bernoulli of density $u=(1-\lambda)(a+b+p)$ on the other sites. The last deficits are nonnegative, so summing them over all $i$ bounds the cost even after dropping the probability that $i$ requires replacement. With $g(u)=\E S(A_{S_u})$, the derivative formula and concavity give
+\[
+ \sum_i\E[1-S(A_i|A_{P^{-i}})]=m-g'(u)
+ \le m-\frac{g(1)-g(u)}{1-u}\le\frac{\Delta_A}{\lambda}.
+\]
+We used $g(1)=m-\Delta_A$, $g(u)\le um$ and $1-u\ge\lambda$. The final thinned distribution is obtained by deleting sites from the law of $F(a,b+p/2;t)$, so the unthinned quantity bounds it above. This proves the claim, including at $a+b+p=1$. For example, $\lambda=\min\{1/2,\sqrt{(\Delta_A+1)/m}\}$ gives a common $o(m)$ error under our hypotheses.
+
+Taking all observations as designated yields
+\begin{equation}\label{e:Fbound}
+              F(a,b;t)\le F(0,b+a/2;t)+o(m)
+                             \le (2b+a)t\ell+o(m).
+\end{equation}
+Indeed for a Bernoulli set $R$ of density $u$, concavity from zero to one gives $\E S(A_R|B_{T_t})\ge u\,\E S(A|B_{T_t})$. Since $\E S(A_R)\le um$, we get
+\[
+       F(0,u;t)\le u\big(\Delta_A+\E I(A:B_{T_t})\big)
+                    \le u(\Delta_A+2t\ell).
+\]
+
+On the other hand $F(1,0;t)\ge t\ell-\Delta_B-\sup_D S(B_D|X)=t\ell-o(m)$ by~\eqref{e:everyset}. Designate only a fraction $1-a$ of the observations. We obtain
+\begin{equation}\label{e:convex}
+ t\ell-o(m)\le F(a,(1-a)/2;t)+o(m)
+ \le \tfrac12\big(F(a,0;t)+F(a,1-a;t)\big)+o(m).
+\end{equation}
+For the second inequality fix the measured set $S$ and physical set $T_t$, and put $P=S^c$. In addition to $I(X_S:B_{T_t})$, the information for $R\subseteq P$ contains
+\[
+          S(A_R|X_S)-S(A_R|X_S,B_{T_t}).
+\]
+For a fair thinning $R$ of $P$, the mean first term is at most $|P|/2\le(S(A_P|X_S)+\Delta_A)/2$, because $S(A_P|X_S)\ge S(A_P|A_S)\ge |P|-\Delta_A$. The mean subtracted entropy is at least half its value at $P$ by concavity. Averaging proves the asserted inequality. By~\eqref{e:Fbound}, $F(a,1-a;t)\le(2-a)t\ell+o(m)$. Substitution in~\eqref{e:convex} gives $F(a,0;t)\ge at\ell-o(m)$, matching the upper bound in~\eqref{e:Fbound}. All errors were uniform in the parameters, proving~\eqref{e:eraseprofile}.
+
+\paragraph{The classical profile and the moments}
+Put $L(s,t)=-\E H(X_{S_s},Y_{T_t})$. We claim, uniformly on the closed unit square,
+\begin{equation}\label{e:bothprofile}
+                         L(s,t)=\cH st\ell+o(m).
+\end{equation}
+The marginal deficit bound and~\eqref{e:eraseprofile} give
+\[
+       \E S(B_{T_t}|X_{S_s})=(1-s)t\ell+o(m).
+\]
+Apply Lemma~\ref{l:tomography} with the measured set and its values included in $Z$, and $b=1-s$. Let $U_s(t)$ be the corresponding normalized mean entropy of the next physical qubit. The lemma gives $\sup_s\int_0^1|U_s(t)-(1-s)|\dt=o(1)$. Since $\partial_t L/\ell$ is the mean $w$ of this qubit,~\eqref{e:wd} gives $\partial_t L/\ell\ge\cH(1-U_s(t))$. Integrate from zero to $t$, using $L(s,0)\ge0$, for the uniform lower bound. For the upper bound $L$ is separately convex. Its corner values at $(0,0),(1,0),(0,1),(1,1)$ are bounded above by $0,\Delta_A,\Delta_B,\Delta_A+\cH\ell$ respectively. Interpolating first in $s$ and then in $t$ proves~\eqref{e:bothprofile}.
+
+For each $j$ let $b_j$ be the Bloch vector of $B_j$ conditional on $W$, the sets $S_s,T_t^{-j}$ and their observed values. In this paragraph take means over these histories and a uniform $j$. Uniformly on each fixed compact interior rectangle, the slope estimate gives mean $w(b_j)=\cH s+o(1)$, and the lemma gives mean $d(b_j)=1-U_s(t)=s+o(1)$. Hence the mean of $|b_j|^2(1-|b_j|^2)$ is $o(1)$ by the polynomial lower bound for $w-\cH d$. For $\nu=2,4$ we have
+\[
+       |d(u)-u^\nu|\le C\sqrt{u^2(1-u^2)}\qquad(0\le u\le1).
+\]
+For $u\le1/2$ use $0\le d(u),u^\nu\le u^2$. For $u\ge1/2$ use the bound for $1-d(u)$ and $1-u^\nu\le2(1-u^2)$. Cauchy--Schwarz therefore gives
+\begin{equation}\label{e:moments}
+       M_\nu(s,t):=\sum_j\E |b_j|^\nu=s\ell+o(m),
+                                      \qquad \nu\in\{2,4\}.
+\end{equation}
+The error is uniform on the same rectangles. We will only need these moment profiles on the physical side.
+
+\subsection{Moment increments and the same-side correlations}
+Fix an interior rectangle $\mathcal R=[s_0,s_1]\times[t_0,t_1]\subset(0,1)^2$ with positive area. For fixed $s,t$, let $\E_{s,t}$ average the sampled sets and the history, including $W$ and the results. Write $\E_{s,t}^{(-i,-j)}$ when the targets indicated by the indices are omitted from the sampling on their respective sides and all other locations keep their original laws. We specify the sides in each sum. An overline on such an expectation will also average $s,t$ with normalized area on $\mathcal R$.
+
+Given a history with $A_i,B_j$ unmeasured, write $a,b$ for their conditional Bloch vectors. Write $C=C_{ij}$ for their $3\times3$ real matrix of connected correlations,
+\[
+      C_{uv}=\Tr\rho(\sigma_u\otimes\sigma_v)-a_u b_v ,
+\]
+where $\rho$ in this formula is the conditional two-qubit marginal. For real unit vectors $v,w$, the covariance of $v\cdot\sigma$ and $w\cdot\sigma$ has absolute value at most the product of their standard deviations, each at most one. Hence $\|C\|_{\op}\le1$. Observing $X_i=x$ gives
+\begin{equation}\label{e:update}
+ b'=b+\frac{C^{\mathsf T}x}{1+a\cdot x},\qquad
+              L_\nu=\E_x |b'|^\nu-|b|^\nu .
+\end{equation}
+Indeed the density is $1+a\cdot x$, and the unnormalized Bloch vector is $b+(C+ab^{\mathsf T})^{\mathsf T}x$. Values at zero density have no effect. As $\E_x b'=b$, convexity gives $L_\nu\ge0$ and $L_2=\E_x|b'-b|^2$. The Hessian of $|b|^4$ is $4|b|^2I+8bb^{\mathsf T}$, bounded by $12I$ on the unit ball. Taylor's formula and the zero mean of $b'-b$ give $L_4\le6L_2$.
+
+Let $I_{ij}$ denote the mutual information of the two Haar outcomes in this conditional state. The $L^1$ distance of the densities for $b'$ and $b$ is $\int |(b'-b)\cdot y|\dd y=|b'-b|/2$. Pinsker's inequality followed by averaging over $x$ gives
+\[
+                  L_2\le8\ln(2)\,I_{ij},\qquad
+                  L_4\le48\ln(2)\,I_{ij}.
+\]
+Here the mean divergence of the new density from the old one is exactly $I_{ij}$ by the chain rule.
+
+Differentiating $M_\nu$ in $s$ takes the difference between including and omitting each $i$, so
+\[
+      \partial_s M_\nu(s,t)=
+         \sum_{i,j}\E_{s,t}^{(-i,-j)} L_\nu .
+\]
+The conditional mean when $i$ is included uses the density in~\eqref{e:update}, since measuring $i$ and forgetting the result leaves the history law unchanged. Integrate first in $s$, then in $t$. The endpoint difference in~\eqref{e:moments} is $(s_1-s_0)\ell+o(m)$ uniformly for $t_0\le t\le t_1$. Thus
+\begin{equation}\label{e:mixedd}
+        \int_{\mathcal R}\sum_{i,j}\E_{s,t}^{(-i,-j)} L_\nu\,\ds\dt
+                            =|\mathcal R|\ell+o(m)
+                               \qquad(\nu=2,4).
+\end{equation}
+
+\paragraph{Pairs on the same side}
+For distinct $i,k$ on $A$ let $I_{ik}$ denote the corresponding information of their outcomes given the other samples, and use the same convention on $B$. The second derivative formula gives
+\[
+ \begin{aligned}
+ \int_{\mathcal R}\sum_{i\ne k}\E_{s,t}^{(-i,-k)} I_{ik}\,\ds\dt
+       &=\int_{t_0}^{t_1}\big(\partial_s L(s_1,t)-\partial_s L(s_0,t)\big)\dt
+          =o(m).
+ \end{aligned}
+\]
+Both derivatives are $\cH t\ell+o(m)$ uniformly by~\eqref{e:bothprofile} and the slope estimate. For ordered distinct physical targets the same integral equals the integral in $s$ of $\partial_t L(s,t_1)-\partial_t L(s,t_0)$, again $o(m)$ since both derivatives are $\cH s\ell+o(m)$. In each conditional state let $p(x,y)$ be the two-outcome density and let $p^0$ be the product of its marginals. The connected matrix for these two targets is
+\[
+ C_{ik}=9\int xy^{\mathsf T}(p(x,y)-p^0(x,y))\dd x\dd y .
+\]
+Indeed $p-p^0=x^{\mathsf T} C_{ik}y$ and each second spherical moment is $I/3$. As $\|xy^{\mathsf T}\|_F=1$, we get $\|C_{ik}\|_F^2\le162\ln(2)\,I_{ik}$. Thus each same-side integrated sum of squared Frobenius norms is $o(m)$.
+
+\paragraph{From omitted targets to one realized state}
+At fixed $s,t$, conditioning on prescribed sites being absent gives exactly the corresponding omitted law. For any nonnegative history-dependent function $h_{ij}$ defined when $A_i,B_j$ are unmeasured,
+\[
+ \E_{s,t}\sum_{i\notin S_s,\,j\notin T_t}h_{ij}
+       =(1-s)(1-t)\sum_{i,j}\E_{s,t}^{(-i,-j)}h_{ij}.
+\]
+For ordered distinct targets on one side the factors are $(1-s)^2$ and $(1-t)^2$ respectively. For one target the factors are $1-s$ and $1-t$. This identity puts all the correlations of a given realization in the same conditional state.
+
+For that state $\rho$ on all remaining qubits, consider the real Gram matrix of centered Pauli operators $H$ with inner product $\operatorname{Re}\Tr\rho H^\dagger K$. Equivalently, take the real coordinate vectors of $H\sqrt\rho$ in the Hilbert--Schmidt space with its real inner product. Collect them as columns of $D_A,D_B$, three per remaining site. On one qubit the real part of $\Tr\rho\,\sigma_u\sigma_v$ is $\delta_{uv}$. On distinct qubits the entries are the connected correlations. Consequently
+\begin{equation}\label{e:gram}
+ \mathcal G_A=D_A^{\mathsf T}D_A=
+     \operatorname{diag}_i(I-a_i a_i^{\mathsf T})+R_A,\qquad
+                   \overline{\E}\|R_A\|_F^2=o(m),
+\end{equation}
+where $a_i$ are the current Bloch vectors. The residual has zero diagonal blocks, and its bound follows from the preceding same-side estimate and the absence factors. Here and below $\overline{\E}$ denotes the normalized rectangle average of $\E_{s,t}$. The analogous identity holds for $B$, and the cross block $\mathbf C=D_A^{\mathsf T}D_B$ has blocks $C_{ij}$.
+
+\paragraph{Mass on selected rows and columns}
+Truncate the singular values of $D_A,D_B$ at one, obtaining $\widehat D_A,\widehat D_B$. Write $\|D\|_{S_4}^4=\Tr((D^{\mathsf T}D)^2)$. If $v$ is a unit eigenvector of $\mathcal G_A$ with eigenvalue $\mu$, the diagonal part of~\eqref{e:gram} is bounded by $I$, so $(\mu-1)_+\le|v^{\mathsf T}R_A v|$. Summing over an orthonormal eigenbasis gives
+\[
+ \|D_A-\widehat D_A\|_{S_4}^4
+    =\sum_\mu(\sqrt\mu-1)_+^4
+    \le\sum_\mu(\mu-1)_+^2\le\|R_A\|_F^2 .
+\]
+Also $\|D_A\|_{S_4}^4=\|\mathcal G_A\|_F^2\le3m+\|R_A\|_F^2$ by disjoint block supports, and truncation only decreases this norm. The same bounds hold on $B$.
+
+For real matrices with common row dimension,
+\[
+ \|P^{\mathsf T}Q\|_F^2=\Tr(PP^{\mathsf T}QQ^{\mathsf T})
+                  \le\|P\|_{S_4}^2\|Q\|_{S_4}^2 .
+\]
+By Cauchy--Schwarz on the outer average this gives $\overline{\E}\|\mathbf C\|_F^2\le3m+o(m)$. Put $\widehat{\mathbf C}=\widehat D_A^{\mathsf T}\widehat D_B$. Apply the same inequalities to $(D_A-\widehat D_A)^{\mathsf T}D_B$ and $\widehat D_A^{\mathsf T}(D_B-\widehat D_B)$. Each has expected squared norm bounded by $\sqrt{o(m)O(m)}$, and their sum gives
+\begin{equation}\label{e:trunc}
+     \overline{\E}\|\mathbf C-\widehat{\mathbf C}\|_F^2=o(m).
+\end{equation}
+Since $\widehat{\mathbf C}$ is a contraction, each scalar row or column has squared norm at most one. In any realization select arbitrary sets $I_A,I_B$ of remaining sites, possibly using the state. Restricting both matrices to the entries incident with these sites and using $(x+y)^2\le2x^2+2y^2$ gives
+\[
+ \overline{\E}\sum_{i\in I_A\ \mathrm{or}\ j\in I_B}\|C_{ij}\|_F^2
+      \le 6\,\overline{\E}(|I_A|+|I_B|)
+                     +2\,\overline{\E}\|\mathbf C-\widehat{\mathbf C}\|_F^2 .
+\]
+The factor six accounts for three scalar coordinates per site. The error is uniform over these choices.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{polarization.pdf}
+\caption{Two equality tests. On the left the solid curve is $w(u)-\cH d(u)$ and the dashed curve is its lower bound $c_1(1/3-\cH)u^2(1-u^2)$. On the right $q=\|C\|_F^2/3$. The solid curve $q(1-q)$ gives the gap~\eqref{e:gap} for $CC^{\mathsf T}=qI$. The dashed curve $3q(1-q)/5$ is a lower bound for every contraction. Both tests distinguish the two endpoints from the interior.}
+\label{f:polar}
+\end{figure}
+
+\subsection{Recovering the Bell pairs}
+Take $\mathcal R=[\epsilon,2\epsilon]^2$ for $0<\epsilon<1/4$. For a nonnegative function $h$ of a cross pair and its history write
+\[
+    \mathcal A_\epsilon(h)=\sum_{i,j}\overline{\E}^{(-i,-j)}h_{ij}
+       =\overline{\E}\sum_{i\notin S_s,\,j\notin T_t}
+                    \frac{h_{ij}}{(1-s)(1-t)} .
+\]
+In particular $\mathcal A_\epsilon(L_\nu)=\ell+o_\epsilon(m)$ by~\eqref{e:mixedd}, and $\mathcal A_\epsilon(\|C\|_F^2)\le12m+o_\epsilon(m)$ since the inverse factors are at most four. For each fixed $\epsilon$ the subscript in $o_\epsilon(m)$ means that division by $m$ gives a quantity tending to zero as $m\to\infty$. Constants in the following upper bounds are absolute unless a dependence is indicated.
+
+\paragraph{Nearly pure targets}
+Fix $0<\delta<1/2$. We claim
+\begin{equation}\label{e:stop}
+ \mathcal A_\epsilon\big(L_\nu\ind_{\{\max(|a|,|b|)\ge1-\delta\}}\big)
+             \le C m\,\frac{\cH-w(1-\delta)}{\epsilon}
+              \qquad(\nu=2,4).
+\end{equation}
+First fix $s,i$ and sample the logical sites omitting $i$. Given this history, reveal the physical observations in a uniform independent random order. After $k$ revelations let $\mathcal F_k$ contain the history, including the ordered prefix of locations $P_k$ and their results. The unrevealed order is still uniform. Write $a_k$ for the predictive Bloch vector of $A_i$ and $Z_k=w(a_k)$. For $0\le k<\ell$ the drift is
+\[
+ d_k=\E[Z_{k+1}-Z_k\mid\mathcal F_k]
+        =\frac1{\ell-k}\sum_{j\notin P_k} I_{ij}(\mathcal F_k)\ge0 .
+\]
+Indeed, for each possible next $j$ the mean increase in the negative entropy of $X_i$ is exactly the information gained from $Y_j$. Put $\tau=\min\{k:|a_k|\ge1-\delta\}$, with $\tau=\ell$ if there is no earlier hit. The event $\{\tau\le k\}$ is known at time $k$. Thus
+\[
+ \begin{aligned}
+ \sum_{k=0}^{\ell-1}\E[\ind_{\{|a_k|\ge1-\delta\}}d_k]
+ &\le\sum_{k=0}^{\ell-1}\E[\ind_{\{\tau\le k\}}(Z_{k+1}-Z_k)]\\
+ &=\E[\ind_{\{\tau<\ell\}}(Z_\ell-Z_\tau)]
+       \le\cH-w(1-\delta).
+ \end{aligned}
+\]
+This includes the drift immediately after the first hit. It also permits the radius to fall below the threshold later.
+
+After averaging the initial logical history, the left side is exactly
+\[
+        \int_0^1\sum_j\E_{s,t}^{(-i,-j)}
+                      [\ind_{\{|a|\ge1-\delta\}}I_{ij}]\dt .
+\]
+For a given preceding set $P$ of size $k$ omitting $j$, the probability of $P_k=P$ and $j$ next is $k!(\ell-1-k)!/\ell!$. This equals $\int_0^1 t^k(1-t)^{\ell-1-k}\dt$, the integrated omitted-$j$ sampling weight. The history law and conditional state for the preceding set are independent of the order of its measurements, since all measurements are on distinct sites. Nonnegativity lets us restrict $t$ to $[\epsilon,2\epsilon]$. Dividing by $\epsilon$, summing over $i$ and averaging $s$ bounds the contribution for $a$ by $m(\cH-w(1-\delta))/\epsilon$ in information units. For $b$ fix $t,j$, sample the physical side omitting $j$, and reveal the $m$ logical observations in random order. The same drift identity for $w(b_k)$ uses the same information $I_{ij}$ and gives $\ell(\cH-w(1-\delta))/\epsilon$. The bounds of $L_\nu$ by $I_{ij}$ prove~\eqref{e:stop}.
+
+\paragraph{Intermediate targets}
+For $|a|<1-\delta$ put $u=|a|$. From~\eqref{e:update},
+\[
+ \begin{aligned}
+ L_2&=\int\frac{|C^{\mathsf T}x|^2}{1+a\cdot x}\dd x
+       \le \|C\|_F^2\,\frac12\int_{-1}^1\frac{\dd v}{1+uv}\\
+ &\le C'(1+|\ln\delta|)\|C\|_F^2 .
+ \end{aligned}
+\]
+For $u\le1/2$ the integrand is at most two. For larger $u$ the half-integral is $\ln((1+u)/(1-u))/(2u)\le\ln(2/\delta)$. Also $L_4\le6L_2$.
+
+Take $0<\eta<1/2$. In each realized sample select the remaining sites with radius exceeding $\eta$ on either side, giving $I_A,I_B$. By $w(u)\ge c_0 u^2$ and the one-target absence identities,
+\[
+ c_0\eta^2\,\E_{s,t}(|I_A|+|I_B|)
+ \le (1-s)\partial_s L(s,t)+(1-t)\partial_t L(s,t).
+\]
+The two derivatives are $\cH t\ell+o_\epsilon(m)$ and $\cH s\ell+o_\epsilon(m)$ uniformly on $\mathcal R$. Use the bound for selected rows and columns after~\eqref{e:trunc}, and multiply by at most four to return to omitted targets. We get
+\[
+ \frac1m\mathcal A_\epsilon
+    \big(L_\nu\ind_{\{\eta<\max(|a|,|b|)<1-\delta\}}\big)
+ \le C'(1+|\ln\delta|)\frac{\epsilon}{\eta^2}
+                                  +o_{\epsilon,\delta,\eta}(1)
+\]
+for an absolute $C'$, increasing it if necessary. This controls the contribution of all intermediate pairs even when the selected sites depend on the entire history.
+
+\paragraph{Small targets}
+Use the event $E=\{\max(|a|,|b|)\le\eta\}$. On this event we have
+\begin{equation}\label{e:small}
+        L_\nu=\int |C^{\mathsf T}x|^\nu\dd x
+                                 +O(\eta)\|C\|_F^2,\qquad \nu=2,4 .
+\end{equation}
+Indeed write $D=1+a\cdot x$, $v=C^{\mathsf T}x$ and $z=v/D$. Then $D\ge1/2$, $|v|\le1$, $|z|\le2$, and $|D^{-1}-1|\le2\eta$. This proves the second-moment estimate and gives $L_2\le2\int|v|^2\dd x$. For the fourth moment, $\E_x z=0$, so
+\[
+ L_4=\E_x\big[2|b|^2|z|^2+4(b\cdot z)^2+
+                         4(b\cdot z)|z|^2+|z|^4\big] .
+\]
+The first three terms together have absolute mean at most $(6\eta^2+8\eta)L_2$. The last is $\int |v|^4D^{-3}\dd x$. The derivative of $D^{-3}$ on $[1/2,3/2]$ has magnitude at most $48$, so replacing $D^{-3}$ by one costs at most $48\eta\int |v|^2\dd x$. This proves~\eqref{e:small}.
+
+Choose $\delta=\epsilon^3$ and $\eta=\epsilon^{1/4}$ for sufficiently small $\epsilon$, and set
+\[
+      r_\epsilon=\epsilon^2+\sqrt\epsilon(1+|\ln\epsilon|)
+                                    +\epsilon^{1/4}.
+\]
+The normalized losses from~\eqref{e:stop}, the intermediate pairs and~\eqref{e:small} are bounded respectively by constants times $\delta/\epsilon$, $(1+|\ln\delta|)\epsilon/\eta^2$ and $\eta$, up to $o_\epsilon(1)$. Here we used $\cH-w(1-\delta)\le C_0\delta$ and the total squared mass bound for $\mathcal A_\epsilon$. Put $H=CC^{\mathsf T}$ and $q=\Tr H/3=\int|C^{\mathsf T}x|^2\dd x$. Define the gap
+\begin{equation}\label{e:gap}
+     G(C)=\int |C^{\mathsf T}x|^2
+                       \big(1-|C^{\mathsf T}x|^2\big)\dd x .
+\end{equation}
+The contraction bound gives $0\le H\le I$, $0\le q\le1$ and $G(C)\ge0$. By~\eqref{e:mixedd} each of $\mathcal A_\epsilon(\ind_E q)$ and $\mathcal A_\epsilon(\ind_E(q-G(C)))$ differs from $\ell$ by at most $C' m r_\epsilon+o_\epsilon(m)$. Subtracting the two estimates gives, after increasing $C'$,
+\[
+ \left|\mathcal A_\epsilon(\ind_E q)-\ell\right|
+       +\mathcal A_\epsilon(\ind_E G(C))
+            \le C' m r_\epsilon+o_\epsilon(m).
+\]
+
+\paragraph{From the gap to a Bell state}
+Diagonalize $H$ by a real orthogonal transformation, which preserves the spherical law. For $k\ne l$ we have $\int x_k^4\dd x=1/5$ by the polar coordinate and $\int x_k^2 x_l^2\dd x=1/15$ by expanding $(\sum_k x_k^2)^2=1$. Expanding $(x^{\mathsf T}Hx)(x^{\mathsf T}(I-H)x)$ in this basis gives
+\[
+ G(C)=\frac{\Tr H\,\Tr(I-H)+2\Tr(H(I-H))}{15}
+                         \ge\frac35 q(1-q).
+\]
+Set $\theta=\sqrt{r_\epsilon}$ and call a pair good if $E$ holds and $q\ge1-\theta$. The omitted mass $\mathcal A_\epsilon(\ind_E\ind_{\{q<1-\theta\}}q)$ is at most $5\mathcal A_\epsilon(\ind_E G(C))/(3\theta)$. Hence for every sufficiently small fixed $\epsilon$,
+\[
+             \mathcal A_\epsilon(\ind_{\mathrm{good}} q)
+                     \ge \ell-C' m\sqrt{r_\epsilon}-o_\epsilon(m).
+\]
+The division by $\theta$ was at fixed $\epsilon$.
+
+For a good pair, its full Pauli correlation matrix is $C+ab^{\mathsf T}$. Orthogonality of the Pauli basis in the trace inner product gives
+\[
+ \begin{aligned}
+ 4\Tr\rho^2
+   &=1+|a|^2+|b|^2+\|C+ab^{\mathsf T}\|_F^2\\
+   &\ge 1+\|C\|_F^2+(|a|-|b|)^2\ge4-3\theta .
+ \end{aligned}
+\]
+The first inequality uses $a^{\mathsf T}C b\ge-|a||b|$. The largest eigenvalue $\lambda$ is at least $\Tr\rho^2$, since the eigenvalues sum to one. For a corresponding unit vector $\psi$,
+\[
+    \|\rho-\proj{\psi}\|_1=2(1-\lambda)\le3\theta/2.
+\]
+By partial trace, the logical marginal of $\psi$ has Bloch radius $u\le\eta+3\theta/2$, since its trace norm distance to $I/2$ equals its radius. Its squared Schmidt coefficients are $(1\pm u)/2$. The Bell vector with the same Schmidt bases and equal coefficients therefore has squared overlap $(1+\sqrt{1-u^2})/2$ with $\psi$. The trace norm distance of their projectors is $\sqrt{2(1-\sqrt{1-u^2})}\le\sqrt2\,u$. Thus every good pair satisfies
+\[
+        \min_{\projbell}\|\rho-\projbell\|_1
+          \le d_\epsilon:=3\theta/2+\sqrt2(\eta+3\theta/2)
+                           \longrightarrow 0 .
+\]
+
+\paragraph{Matching and choice of densities}
+In any realized conditional state take all good pairs among the unmeasured sites. A good pair has overlap at least $1-d_\epsilon/2$ with a Bell state, since the probability of any projection changes by at most half the trace norm distance. By~\eqref{e:replace} the whole state is within $4\sqrt{d_\epsilon/2}$ in trace norm of that Bell state times the remaining marginal. In the latter state any pair sharing exactly one of its sites has form $(I/2)\otimes\xi$ up to reordering, with overlap $1/4$ with any Bell state. In the original state this overlap is at most $1/4+2\sqrt{d_\epsilon/2}$, strictly less than $1-d_\epsilon/2$ for sufficiently small $\epsilon$. Hence the good pairs form a matching $\mathcal M$ in this range. Take the empty matching for larger $\epsilon$.
+
+The tests defining the matching are measurable functions of the conditional marginals. The Bell projectors form the continuous image of the compact group $U(2)\times U(2)$ acting on one such projector, so each minimum exists. Its value is also the infimum over a fixed countable dense list and is measurable. If Bell targets are needed, one may select the first in the list with trace error at most $d_\epsilon+\epsilon$.
+
+Because $q\le1$, restoring the probability that both targets are absent gives
+\[
+ \overline{\E}|\mathcal M|
+   \ge(1-2\epsilon)^2\mathcal A_\epsilon(\ind_{\mathrm{good}}q)
+   \ge(1-2\epsilon)^2\big(\ell-C'm\sqrt{r_\epsilon}-o_\epsilon(m)\big).
+\]
+The sum of the minimum trace errors is at most $m d_\epsilon$ in each realization. The expected total number measured is at most $4\epsilon m$. In particular the expected sum of the number measured and the loss in Proposition~\ref{p:rect}, divided by $m$, is at most
+\[
+     B(\epsilon)+o_\epsilon(1),\qquad
+     B(\epsilon)=8\epsilon+C'\sqrt{r_\epsilon}+d_\epsilon
+                             \longrightarrow0 .
+\]
+
+For clarity, fix any deterministic envelope $z_m\downarrow0$ for the normalized hypothesis errors. At blocklength $m$ take the supremum $R_m(\epsilon)$ of the last normalized expected cost over all allowed $\ell$, initial ensembles and states satisfying
+\[
+ \Delta_A+\Delta_B+\Delta_H\le m z_m
+ \quad\text{or, in the transversal case,}\quad
+ \Delta_A+\Delta_B+\E S(B_T|X)\le m z_m .
+\]
+The supremum is outside the expectation. The bounds above give $\limsup_{m\to\infty}R_m(\epsilon)\le B(\epsilon)$ for each sufficiently small fixed $\epsilon$. Indeed the estimates used only the averaged deficits and fixed sampling parameters. Alternatively, any strict violation along a subsequence would select one ensemble at each such $m$ violating the bound by a fixed positive amount. Passing to a further subsequence with the same choice of hypothesis contradicts the preceding proof on that sequence.
+
+Choose $\alpha_k\downarrow0$ with $B(\alpha_k)\le2^{-k}$ in the range where the good pairs form a matching. Choose strictly increasing integers $m_k$ so that $R_m(\alpha_k)\le2^{1-k}$ for all $m\ge m_k$. Use $\epsilon_m=\alpha_k$ for $m_k\le m<m_{k+1}$ and $\epsilon_m=\alpha_1$ with empty matching for $m<m_1$. A vanishing envelope for any given sequence of deficits is obtained by taking the supremum of their normalized sums over the tail. One can take the maximum of the envelopes for several experiments, including the restricted arrays above. This gives the claimed external sampling rule and proves Proposition~\ref{p:rect}. For $\ell=m$ the loss in cardinality is the same on each side, giving Theorem~\ref{t:haar}.
+
+Finally suppose we also measure an externally sampled set of further sites and retain the earlier records. Delete each matched pair touched by these extra measurements, losing at most one pair per added site. Conditional on the first history and the extra locations, averaging the new outcomes restores the previous marginal of each untouched pair. Its mean overlap with the previously chosen target is therefore unchanged. For a pure target of overlap $1-e$ the trace error is at most $2\sqrt e$ by purification. Thus a summed mean infidelity $o(m)$ still gives summed mean trace error $o(m)$ by Cauchy--Schwarz. This also applies to the union of two external samples, recording one outcome at each common site.

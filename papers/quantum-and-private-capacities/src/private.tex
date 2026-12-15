@@ -1,0 +1,522 @@
+\section{Private classical capacity}\label{s:private}
+
+A private code may use mixed letters on the full block. In~\eqref{e:priv-ic} their coherent informations may be negative, so an upper bound on coherent information alone does not suffice. We add two input qubits $\mathsf K,\mathsf J$ to each use, and one freely selectable public input bit $\theta$ to $P$. In this section $A$ includes this extra bit. The first bit $H$ of $\zeta$ at a selected logical slot will serve as a control. We may use its binary encoding since $2m$ is a power of two. Write $X$ for the private ensemble index and $W$ for the qubit bit flip.
+
+\subsection{Two additional branches}
+Keep all the physical instruments, masks and label rules, and the conjugation coin of Section~\ref{s:instrument}. For $0\le u\le1/4$ use the following branch table. A probe or a paid use starts by applying the instrument~\eqref{e:edge} on a uniformly chosen slot as in (a). Its further operation is specified below. Only a reward omits Eve's copy of $T$.
+\begin{center}
+\begin{tabular}{@{}lclll@{}}
+\toprule
+Branch & Probability & Logical operation & $\mathsf K$ basis & Destination of $Q$\\
+\midrule
+Default &$1/2-u$ &Inactive &Computational &---\\
+Ordinary (a) &$1/8$ &Test (a) &Computational &Eve\\
+Ordinary (b) &$1/8$ &Test (b) &Computational &---\\
+Probe &$1/8$ &Controlled probe &Hadamard &Eve\\
+Paid &$1/8$ &Controlled flip &Hadamard &Bob\\
+Reward &$u$ &Inactive &Computational &---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Always give $\mathsf J$ to Eve. On a probe choose a bit $b$, a Pauli $V$ on $\mathsf J$ including the identity, and a fourth root of unity $z$, independently and uniformly. Apply $zV$ to $\mathsf J$ on the subspace $\mathsf K=1$, $H=b$, and the identity elsewhere. On a paid use apply $W$ to $Q$ controlled by $\mathsf K=1$. Measure $\mathsf K$ in the indicated basis after any such operation. Write $k'$ for its answer, coding the Hadamard sign $s$ by $s=(-1)^{k'}$. On \emph{every} use choose an independent fair bit $\ell$. Copy only the reported answer
+\[
+                         y=k'\oplus\ell\theta
+\]
+to both outputs. All choices, including $\ell$, are common flags. For fixed public controls this last shift is a bijection of measurement answers, so the isometry argument of Section~\ref{s:instrument} applies. Conjugation of a probe permutes $(V,z)$ after absorbing a possible minus sign into $z$. Use these corrected settings as labels in the analysis.
+
+Call the resulting channel $\mc_u$. Write $v_h$ for the best score of an action on $h$ points. We will prove $p_h(\mc_0)=A+1/8$ and
+\begin{equation}\label{e:priv}
+          v_h\le \frac{p_h(\mc_u)-A-1/8}{u}\le 1
+                     \qquad(0<u\le1/4).
+\end{equation}
+The main task is to reduce any optimizing private ensemble to the sparse experiment of Section~\ref{ss:sparse}. Section~\ref{s:slopes} will then give
+\[
+              \lim_{u\downarrow0}
+              \frac{\priv(\mc_u)-\priv(\mc_0)}{u}=v(\phi).
+\]
+
+\subsection{Three losses}
+Take an arbitrary finite ensemble on $h$ uses. Undo the change of basis on Bob's conjugation coin. Dephase the records copied to both parties, which leaves both output marginals with $X$ unchanged by orthogonality of the other copy. Throughout the next comparisons these are the actual shifted records. Keep $P$ quantum. Let $C$ contain all common data except routing $t$, including the masks as reported, $R^h$, the indicated copies of $T$, the reported key answers $y^h$ and all other choice and outcome flags. Apply the local physical basis corrections of Section~\ref{s:instrument}, retaining the conjugation coins.
+
+Apart from the physical halves and these records, Bob has $B_*$, comprising $P$, the $T$ on rewards and the paid qubits. Eve has $E_*$, comprising all $\mathsf J$ and the ordinary (a) and probe qubits. Arrays of varying length are padded by fixed pure states using the classical flags. Write $D=(G_t,C,t)$. The private information of the block is
+\begin{equation}\label{e:ploss}
+        S(B_*|D)-S(B_*|D,X)-I(X:E_*|D).
+\end{equation}
+Indeed $I(X:C,t)$ cancels. Before routing there is a joint state of $X,C,B_*,E_*$ and both physical halves independent of $t$. Exchanging $t$ and $\bar t$ in Bob's term replaces $G_{\bar t}$ by $G_t$ in the average. Expanding both terms first on $G_t$ cancels $I(X:G_t|C,t)$ and gives~\eqref{e:ploss}.
+
+Write $N_{\rm paid}$ for the number of paid uses and $J$ for the set of rewards. Given the records, the log dimension available to $B_*$ is at most $hA+N_{\rm paid}+\sum_{i\in J} R_i$, since $T_i=0$ for $R_i=0$. Thus
+\begin{equation}\label{e:pdim}
+ S(B_*|D)\le hA+\E N_{\rm paid}+\E\sum_{i\in J}R_i
+           =h(A+1/8)+u\,\E\sum_{i=1}^h R_i .
+\end{equation}
+The last equality uses only the independent choices of branches. The law of $R^h$ is that of the computational declarations in the average input followed by $\phi$ at each use. These functions are copied while the labels are still controls. Summing later instrument outcomes preserves their probabilities.
+
+Let $L_0$ be the rightmost side of~\eqref{e:pdim} minus $S(B_*|D)$, $L_1=S(B_*|D,X)$ and $L_2=I(X:E_*|D)$. All are nonnegative. For $L_1$ use weak monotonicity at fixed $C,t,X$ and average, giving
+\[
+     2L_1=S(B_*|G_t,C,t,X)+S(B_*|G_{\bar t},C,t,X)\ge0 .
+\]
+The same argument works for any subarray specified by $C$ and with any further classical records formed before the independent routing. It also works separately for each fixed branch pattern. Strong subadditivity gives $L_2\ge0$. Since $0\le R_i\le1$, this proves the upper bound in~\eqref{e:priv} and its endpoint counterpart.
+
+\paragraph{An ensemble attaining the action score}
+Use the honest construction of Section~\ref{s:instrument} on a fixed action. Let $X$ index all definite labels, including independent fair $\theta_i$ and independent fair computational key bits $\mathsf K_i$. Take independent tracial states for the $\mathsf J_i$, with no purification or decomposition index in $X$. For fixed $X$ the probe unitaries preserve these states. The Hadamard answers on probes and paid uses are fair even given $X$ and the other observations before these measurements. At a computational measurement the reported bit is a fair independent key shifted by $\ell_i\theta_i$ when we average over that key. Thus the reports leave $P$ uniform and the free reward bits fair and independent given the records. Here we also use the honest calculation in Section~\ref{s:instrument} for the physical and pattern outcomes, shifted (b) outcomes and masks.
+
+Given $X$ and the records, all observations on the logical and physical slots act on the disjoint matched pairs in~\eqref{e:honest}. A paid qubit has zero conditional entropy against either physical half of its pair, also after the known flip. The rest of $B_*$ is definite apart from the other paid qubits. Additivity over the pairs gives $L_1=0$. The ordinary (a) and probe residuals together with their routed halves depend only on the common records and fixed action, by the cancellation of signs in Section~\ref{s:instrument}. The other routed halves are tracial, as are the $\mathsf J_i$. Thus $G_t E_*$ has the same state for every $X$ compatible with the records and $L_2=0$.
+
+A paid key remains fair even given the records and all the other input labels. For the unflipped joint state $\rho$ of $Q$ and its routed half, the vanishing Pauli-$X$ coefficient proved in Section~\ref{s:instrument} gives
+\[
+         \tfrac12\big(\rho+(W\otimes I)\rho(W\otimes I)\big)
+                     =(I_Q/2)\otimes\Tr_Q\rho .
+\]
+Averaging the independent paid keys therefore makes the paid qubits tracial and independent of the routed halves and other labels. This gives $L_0=0$. Choosing a maximizing action proves the lower bound in~\eqref{e:priv} and equality at $u=0$.
+
+\paragraph{Consequences for any optimizer}
+For every $h$ and every optimizing ensemble the exact balance is
+\[
+ \begin{aligned}
+ h p_h(\mc_u)&=h(A+1/8)+u\,\E\sum_i R_i-(L_0+L_1+L_2),\\
+ 0\le L_0+L_1+L_2&\le u\Big(\E\sum_i R_i-hv_h\Big)\le uh .
+ \end{aligned}
+\]
+For $u>0$ the normalized secant at an optimizer is therefore at most $h^{-1}\E\sum_i R_i$. We will need two further bounds, uniform in $h$,
+\begin{equation}\label{e:px}
+             I(XB_*:E_*|D)\le 2uh,\qquad
+             d:=hA-S(P|D,E_*)\le 2uh .
+\end{equation}
+For the first, weak monotonicity with disjoint $G_t E_*$ and $G_{\bar t}$ gives
+\[
+ \begin{aligned}
+ I(B_*:E_*|D,X)
+ &= L_1-S(B_*|D,X,E_*)\\
+ &\le L_1+S(B_*|G_{\bar t},C,t,X)=2L_1 .
+ \end{aligned}
+\]
+Adding $L_2$ proves the bound. For the second, the chain rule and the same conditional dimension count as in~\eqref{e:pdim} give
+\[
+ \begin{aligned}
+ d &\le h(A+1/8)+u\,\E\sum_i R_i-S(B_*|D,E_*)\\
+   &= L_0+I(B_*:E_*|D)\le L_0+2L_1+L_2\le 2uh .
+ \end{aligned}
+\]
+All these estimates allow mixed letters entangled across the entire block.
+
+\subsection{A coherence estimate from recovery}\label{ss:coherence}
+We give the estimate needed for the probes. All trace errors are in trace norm. Put
+\[
+    w_d(t)=2t\log d+(1+t)h_2\big(t/(1+t)\big),\qquad 0\le t\le1 .
+\]
+This is the increasing continuity bound in~\eqref{e:AF}, with $w_d(0)=0$. The auxiliary systems below may have arbitrary finite dimensions.
+
+\begin{lemma}\label{l:coherence}
+Let a state on $\mathsf K ZG O$ have blocks $A_0,A_1$ on the diagonal of the qubit $\mathsf K$, and upper right block $M$. Here $Z$ contains a qubit $H$, and $O$ contains a qubit $\mathsf J$. For each $b,V,z$ as in a probe, put $P_b=\proj b_H$ and
+\[
+                  V_z=(I-P_b)+P_b\,zV
+\]
+with identity factors implicit. Apply $V_z$ controlled on $\mathsf K=1$ and measure $\mathsf K$ in the Hadamard basis, retaining the sign $s=\pm1$. Write $\Gamma_{b,V,z}$ for the resulting normalized state on $sZGO$. Suppose in every such state
+\[
+         I(Z:O|G,s)\le e,\qquad
+  \big\|\Gamma_{HGO s}-(I_H/2)\otimes\Gamma_{GO s}\big\|_1\le e .
+\]
+Then $\|M\|_1\le\eta(e)$ for a nondecreasing function $\eta$ independent of the dimensions of $Z,G,O$ and satisfying $\lim_{e\downarrow0}\eta(e)=0$.
+\end{lemma}
+
+\begin{proof}
+Fix $b$. The subnormalized sign blocks are
+\begin{equation}\label{e:signblock}
+     T_{s,V,z}=\tfrac12\big(A_0+V_z A_1 V_z^\dagger+
+                                      s M V_z^\dagger+s V_z M^\dagger\big).
+\end{equation}
+Let $B$ denote the $H=1-b$ diagonal block after tracing $Z\setminus H$, with the sign retained. It is the same for every $(V,z)$ by~\eqref{e:signblock}. Projecting the trace estimate in the hypothesis to this block gives
+\[
+                 \|\Gamma_{GO s}-2B\|_1\le2e
+\]
+at each setting. Hence $\Gamma_{GO s}$ is within $4e$ of the average of these marginals. In the uniform mixture recording $D_0=(V,z)$, the state on $D_0 GO s$ is within $4e$ of the product of its marginals on $D_0$ and $GO s$. Since $|D_0|=16$, the chain rule and~\eqref{e:AF} give
+\[
+ \begin{aligned}
+ I(D_0 Z:O|G,s)
+   &\le I(D_0:OG s)+I(Z:O|G,s,D_0)\\
+   &\le w_{16}(\min\{1,2e\})+e=:\lambda .
+ \end{aligned}
+\]
+
+For each sign of positive probability $p_s$, let $I_s$ be $I(D_0Z:O|G)$ in the normalized state conditioned on that sign. By Fawzi and Renner~\cite[Theorem~5.1]{FR}, a channel $\mathcal R_s:G\to GO$ acting trivially on $D_0 Z$ recovers this state from its $D_0ZG$ marginal with root fidelity at least $2^{-I_s/2}$. The trace-norm error is at most $2\sqrt{1-2^{-I_s}}\le 2\sqrt{(\ln 2)I_s}$ by~\cite[Theorem~1]{FvdG}. For a zero-probability sign take an arbitrary channel. Put $\Phi=\Tr_O$, with identity on $Z$ implicit in both maps. The direct sum over settings and signs and Cauchy--Schwarz give
+\[
+ \frac1{16}\sum_{s,V,z}
+     \|\mathcal R_s\Phi T_{s,V,z}-T_{s,V,z}\|_1
+     \le 2\sqrt{(\ln 2)\sum_{s:p_s>0}p_s I_s}
+     \le 2\sqrt{(\ln 2)\lambda}.
+\]
+The blocks $T_{s,V,z}$ already include the sign probabilities. This bound requires no lower estimate on $p_s$.
+
+For fixed $s,V$ take the coefficient of $\bar z$ in twice~\eqref{e:signblock}, by averaging $2zT_{s,V,z}$ over the four phases. The map $\mathcal R_s$ works simultaneously for all settings at this $b$. We obtain
+\begin{equation}\label{e:fourrec}
+ \|\mathcal R_s\Phi(D_s V^\dagger)-D_s V^\dagger\|_1\le\delta,\qquad
+                      D_s=\big((I-P_b)A_1+s M\big)P_b ,
+\end{equation}
+where $\delta=16\sqrt{(\ln 2)\lambda}$. Indeed the error is at most half the sum of the four block errors, bounded by half the sum over all $s,V,z$. The term $(I-P_b)A_1P_b$ comes from the controlled action on $A_1$ and must be kept since $H$ may be coherent.
+
+
+\paragraph{The polar argument}
+Let $\mathcal T$ be a trace-preserving completely positive map with Stinespring isometry $T$. It contracts the trace norm of every matrix by isometric embedding and partial trace, the latter by duality with the operator norm. For a square matrix $D'$ take polar unitaries $U,U'$ of $D',\mathcal T D'$ respectively, extending the partial isometries on the kernels. Write $a=\|D'\|_1-\|\mathcal T D'\|_1\ge0$. Expanding the Hilbert--Schmidt norm gives
+\[
+ \begin{aligned}
+ \big\|(TU-(U'\otimes I)T)\sqrt{|D'|}\big\|_2^2
+   &=2\|D'\|_1-2\Re\Tr (U')^\dagger\mathcal T D'=2a .
+ \end{aligned}
+\]
+Multiply on the right by $\sqrt{|D'|}T^\dagger$ and use Schatten Cauchy--Schwarz. The resulting bound, and then its partial trace followed by left multiplication by $(U')^\dagger$, give
+\[
+ \begin{aligned}
+ \|TD'T^\dagger-(U'\otimes I)T|D'|T^\dagger\|_1
+                    &\le\sqrt{2a\|D'\|_1},\\
+ \|\mathcal T|D'|-|\mathcal T D'|\|_1
+                    &\le\sqrt{2a\|D'\|_1}.
+ \end{aligned}
+\]
+We also need continuity of the modulus. If $\|D_1-D_2\|_1\le\delta$ and $U_1,U_2$ are polar unitaries, then
+\[
+   \|(U_1-U_2)\sqrt{|D_2|}\|_2^2
+        =2\|D_2\|_1-2\Re\Tr U_1^\dagger D_2\le4\delta .
+\]
+Here $\Re\Tr U_1^\dagger D_2\ge\|D_1\|_1-\delta\ge\|D_2\|_1-2\delta$. Write the difference of moduli as $U_1^\dagger(D_1-D_2)+U_1^\dagger(U_2-U_1)|D_2|$ to obtain
+\[
+             \||D_1|-|D_2|\|_1
+                \le\delta+2\sqrt{\delta\|D_2\|_1}.
+\]
+
+Fix $s$, put $D'=D_s$ and let $\mathcal T=\mathcal R_s\Phi$. Factoring the original positive block matrix as a matrix times its adjoint shows by Schatten Cauchy--Schwarz that $\|M\|_1\le\sqrt{\Tr A_0\Tr A_1}\le1/2$. Thus $\|D'\|_1\le2$. For $D'V^\dagger$ the norm loss under $\mathcal T$ is at most $\delta$ by~\eqref{e:fourrec}. Combining the second polar bound with continuity of the modulus before and after $\mathcal T$ yields
+\[
+      \|V|D'|V^\dagger-\mathcal T|D'|\|_1
+        \le 2\sqrt\delta+\delta+2\sqrt{2\delta}=:\gamma .
+\]
+Indeed $|D'V^\dagger|=V|D'|V^\dagger$ and $\Phi$ traces out the qubit on which $V$ acts. The second term inside the norm is therefore the same for all four $V$. Compare $V=I$ with the average over the Pauli matrices, which kills every traceless Pauli coefficient on $\mathsf J$. This gives
+\[
+            \big\||D'|-(I_{\mathsf J}/2)\otimes\Tr_{\mathsf J}|D'|\big\|_1
+                     \le 2\gamma .
+\]
+For $D'$ the norm loss under $\Phi$ alone is also at most $\delta$ by contractivity of $\mathcal R_s$. For this partial trace the dilation is the identity up to ordering of tensor factors. The first polar bound, with $U'$ now the polar unitary of $\Phi D'$ on $ZG$, gives
+\[
+          \|D'-(U'\otimes I_O)|D'|\|_1\le2\sqrt\delta .
+\]
+Replacing $|D'|$ here by the Pauli average costs at most $2\gamma$. After right multiplication by any traceless Pauli $V^\dagger$ on $\mathsf J$ the replacement has zero partial trace over $O$. Hence
+\[
+       \|\Phi(D'V^\dagger)\|_1\le2\sqrt\delta+2\gamma,\qquad
+       \|D_s\|_1\le\delta+2\sqrt\delta+2\gamma
+\]
+by~\eqref{e:fourrec} and contractivity. Subtract the two signs to obtain $MP_b=(D_+-D_-)/2$, then sum over $b$. We may take
+\[
+         \eta(e)=\min\{1/2,\,2(\delta+2\sqrt\delta+2\gamma)\}.
+\]
+As $e\downarrow0$, first $\lambda$, then $\delta$ and $\gamma$, and hence $\eta(e)$ tend to zero, uniformly in all auxiliary dimensions.
+\end{proof}
+
+\subsection{Comparing the paid qubit to an ordinary residual}\label{ss:prefixprivate}
+Fix $0<u\le1/4$, an arbitrary $h\ge1$ and an optimizing ensemble. Among ordinary (a), probe and paid uses call precisely those with $\ell=0$ \emph{selected}. Each of these three selected kinds has probability $p=1/16$. Write $Q_o$ for the array of selected ordinary residuals. We will show
+\begin{equation}\label{e:qord}
+                  0\le S(Q_o|D)\le h\varepsilon(u),\qquad
+                  \lim_{u\downarrow0}\varepsilon(u)=0 ,
+\end{equation}
+with a single function valid for every $h$. The lower bound follows by averaging weak monotonicity over the complementary routings, since the selection uses only $C$. We keep the shifted masks, all key reports and the quantum public register throughout this comparison.
+
+\paragraph{Sampling an ordered list}
+Set $\nu=\sqrt u$. Independently of the input and channel draw a uniform permutation $\pi$ of \emph{all} $h$ uses and independent Bernoulli marks $m_i$ of mean $\nu$. Denote this randomness by $\Lambda$. Traverse the permutation and include the following factors of $E_*$ in an ordered array $L_{\rm all}$.
+\begin{itemize}[leftmargin=*]
+\item At every selected ordinary use include $Q_i$.
+\item At every selected probe with $m_i=1$ include $\mathsf J_i Q_i$.
+\end{itemize}
+All other uses contribute nothing. For any use $i$ let $L$ consist of the entries strictly preceding the position of $i$ in $\pi$, whether or not $i$ contributes an entry. The mark $m_i$ plays no role in $L$. Conditional on the other retained uses, the position of $i$ relative to them is a uniform cut in their random order. This follows by restricting a uniform permutation to those uses and $i$. It includes the cases of an empty list and $h=1$ (Figure~\ref{f:prefix}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.99\linewidth]{prefix.pdf}
+\caption{The random prefix for one selected use $i$. An O denotes an ordinary (a) site. A P denotes a probe, crossed out if deleted from the order. The three experiments share the same state of earlier systems before the local operation at $i$. The boxes show the three continuations.}
+\label{f:prefix}
+\end{figure}
+
+\paragraph{One state for the three local operations}
+Draw $i$ uniformly from $1,\ldots,h$, independently of the ensemble. Draw $\pi$ and the marks other than $m_i$ as above and run all other uses with their original independent choices. At $i$ fix $\ell_i=0$, copy $T_i$, choose a uniform slot $j$ and perform the common part of the three selected branches, including~\eqref{e:edge} with output $f,Q$. Form the actual shifted masks, with a dummy at the active slot. Keep the physical instruments and routing unchanged. Let $C^\circ$ contain the common records at the other uses and the common records just produced at $i$, including $j,f$, the reported masks, the physical labels, $R^h$, the indicated $T$ copies and the conjugation flags. As in $C$, keep the routing separate. There is as yet no choice of the three kinds, probe setting or key report at $i$.
+
+Keep $\mathsf K_i$ and the following registers. Trace all remaining systems.
+\[
+ \begin{array}{ll}
+ G & (G_t,L,C^\circ,t,i,\pi,(m_l)_{l\ne i}),\\
+ Z & X,\ P,\ \text{the reward bits and the paid qubits at other uses},\\
+ O & \mathsf J_i Q .
+ \end{array}
+\]
+Here $Z$ includes the full public register. In each classical block $(i,j)$ of $G$, reorder the factors of $Z$ so that the first bit $H$ of $\zeta_{ij}$ occupies a fixed qubit. This relabelling is unitary on $Z$ in each block and leaves the conditional entropies and informations involving the whole $Z$ unchanged.
+
+The resulting state on $\mathsf K_i ZGO$ is common to all three continuations. Indeed the branch and setting coins are independent of the input. The three branches have the same slot, pattern, mask and $T$ rules up to this point. The later operations at $i$ use only $\mathsf K_i,H,\mathsf J_i,Q$. They commute with operations at the other uses and with the common operations after~\eqref{e:edge} since the shared label controls are diagonal in the same basis. Thus the construction is valid for an entangled input even with $H$ coherent. A choice of continuation gives the following marginals.
+\begin{itemize}[leftmargin=*]
+\item In the ordinary experiment measure $\mathsf K_i$ in the computational basis with answer $k$ and trace $\mathsf J_i$. Keep $G,Z,Q,k$.
+\item In the probe experiment at setting $w=(b,V,z)$ perform the operation of Lemma~\ref{l:coherence} and keep $G,Z,O,s$. The set $\Omega$ of corrected settings has size $r=32$ and the prior on it is uniform, also given the conjugation coin.
+\item In the paid experiment apply the controlled flip, calling the output $Q'$, measure $\mathsf K_i$ in the Hadamard basis and trace $\mathsf J_i$. Keep $G,Z,Q',s$.
+\end{itemize}
+The actual reported answer at $i$ is $k$ or the bit encoding $s$, because $\ell_i=0$. Each continuation at a fixed $i$ has the law of the actual run conditioned on the corresponding local branch and coin choices, with the stated auxiliary sampling and traces. All outcomes, including $f$, have their instrument probabilities in this description. In particular the three experiments start from the same state before the local operation. Their conditional laws after observing a key answer can differ.
+
+\paragraph{The information chain}
+At fixed values of the classical flags and $\Lambda$ the list is a selection and reordering of factors of $E_*$. Data processing, independence of $\Lambda$ and~\eqref{e:px} imply
+\[
+        I(XB_*:L_{\rm all}|D,\Lambda)\le I(XB_*:E_*|D)\le2uh .
+\]
+Expand the left side in list order. Each entry conditions on its own earlier list $L$ in addition to $D,\Lambda$. For any actual site $i$ the ordinary term occurs with probability $p$ and the probe term at a specified $w$ with probability $p\nu/r$. Conditional on that event the distribution of $\pi$ and all marks away from $i$ is unchanged. At an ordinary entry $m_i$ is independent and at a probe entry it is fixed to one, so it can be left out of the conditioning in both cases. For either entry $XB_*$ is precisely $Z$ up to the indicated relabelling. Summing over $i$ gives
+\[
+ \begin{aligned}
+ I(XB_*:L_{\rm all}|D,\Lambda)
+   ={}& ph\,I(Z:Q|G,k)_{\rm ord}\\
+      &+\frac{p\nu h}{r}
+              \sum_{w\in\Omega} I(Z:O|G,s)_{{\rm pr}(w)} .
+ \end{aligned}
+\]
+All other classical records and all quantum conditioning systems are included here. The equality uses the uniform $i$ in the comparison, with no division by a realized list size. Nonnegativity of each information gives
+\begin{equation}\label{e:pchain}
+ I(Z:Q|G,k)_{\rm ord}\le 2u/p,\qquad
+ I(Z:O|G,s)_{{\rm pr}(w)}\le 2ru/(p\nu)
+                       \quad(w\in\Omega).
+\end{equation}
+
+\paragraph{The control qubit}
+For a value $c$ of $C$, let $\mathcal I_{\rm pr}(c)$ be the selected probes, regardless of their marks, and $H_i$ the chosen control at each of them. Use a subscript $c,t$ for the state conditioned on those classical values. The $H_i$ are disjoint factors of $P$. By conditional subadditivity and the log dimension of the other factors,
+\[
+ \E_{C,t}\sum_{i\in\mathcal I_{\rm pr}(C)}
+        \big[1-S(H_i|G_t,E_*)_{C,t}\big]\le hA-S(P|D,E_*)=d .
+\]
+Indeed at fixed $c,t$, $S(P|G_t,E_*)_{c,t}$ is at most the sum of the indicated single-qubit entropies plus $hA-|\mathcal I_{\rm pr}(c)|$. We may add independent sampling flags and then discard all of $E_*$ except $L$ and the local $O$ in each term. Strong subadditivity can only decrease the deficits. As $G,s$ retain the relevant classical records in the probe experiment at fixed $w$, the same averaging over $i$ gives
+\[
+      \frac{ph}{r}\sum_{w\in\Omega}
+        [1-S(H|G,O,s)_{{\rm pr}(w)}]\le d\le2uh .
+\]
+There is no thinning factor in this sum. Each deficit is the relative entropy from $(I_H/2)\otimes\Gamma_{GO s}$ of the corresponding marginal $\Gamma_{HGO s}$, hence is nonnegative. Pinsker gives
+\[
+ \big\|\Gamma_{HGO s}-(I_H/2)\otimes\Gamma_{GO s}\big\|_1
+           \le \sqrt{4(\ln 2)ru/p}
+\]
+separately at every $w$. With $\nu=\sqrt u$ we may therefore use Lemma~\ref{l:coherence} at
+\[
+       e(u)=\max\{2ru/(p\nu),\,\sqrt{4(\ln 2)ru/p}\}
+              \ \longrightarrow\ 0\qquad (u\downarrow0) .
+\]
+The lemma applies once to the common state including the random index and sampling flags. It bounds the norm of its $\mathsf K_i$ off-diagonal block by $\eta(e(u))$, independently of $h$.
+
+\paragraph{Dephasing in the paid experiment}
+Dephasing $\mathsf K_i$ in the computational basis before the paid operation changes this common state by trace norm $2\|M\|_1$, since the off-diagonal Hermitian difference has eigenvalues equal to the signed singular values of $M$. Contractivity gives trace distance at most $\eta(e(u))$ on $G,Z,Q',s$ at the end of that operation. Write
+\[
+                 \tau(u)=w_2(\eta(e(u)))\ \longrightarrow\ 0 .
+\]
+For this paragraph alone, extend the dephased paid experiment by recording the computational value $k$. Its $G,Z,Q,k$ marginal before the flip, tracing $\mathsf J_i$, is the ordinary experiment. Given $k$, the paid operation conjugates $Q$ by $W^k$ and produces an independent fair sign $s$. Explicitly, if $\sigma_k$ are the subnormalized ordinary blocks on $G,Z,Q$, the extended output has blocks
+\[
+             \widetilde\rho_{k,s}
+                =\tfrac12 (I_{GZ}\otimes W^k)\sigma_k
+                                 (I_{GZ}\otimes W^k)^\dagger .
+\]
+By~\eqref{e:AF} on the one-qubit output, then strong subadditivity and this block identity,
+\begin{equation}\label{e:pay}
+ \begin{aligned}
+ S(Q'|G,Z,s)_{\rm pay}
+   &\ge S(Q'|G,Z,s)_{\widetilde\rho}-\tau(u)\\
+   &\ge S(Q'|G,Z,s,k)_{\widetilde\rho}-\tau(u)\\
+   &= S(Q|G,Z,k)_{\rm ord}-\tau(u)\\
+   &\ge S(Q|G,k)_{\rm ord}-2u/p-\tau(u) .
+ \end{aligned}
+\end{equation}
+The last line subtracts $I(Z:Q|G,k)_{\rm ord}$ using~\eqref{e:pchain}. We have introduced $k$ only in the dephased comparison.
+
+\paragraph{The aggregate paid bound}
+Write $G^-=G\setminus L$, where the set difference omits the stated tensor factors. Strong subadditivity gives
+\[
+        S(Q'|G,Z,s)_{\rm pay}\le S(Q'|G^-,Z,s)_{\rm pay}.
+\]
+Let $\mathcal I(c)$ be the selected paid uses. At fixed $i$, once $L$ is omitted, $\pi$ and the marks in $G^-$ are independent of the remaining state. Each selected paid event has probability $p$ and its local report is precisely the sign encoded as a bit. Thus
+\[
+ \begin{aligned}
+ ph\,S(Q'|G^-,Z,s)_{\rm pay}
+    &=\E_{C,t}\sum_{i\in\mathcal I(C)}
+        S(Q'_i|G_t,X,B_*\setminus Q'_i)_{C,t}\\
+    &\le S(B_*|D,X)-S(B_*\setminus Q'_{\mathcal I(C)}|D,X)\\
+    &\le L_1\le uh .
+ \end{aligned}
+\]
+For the first inequality, expand $B_*$ starting with the complement of $Q'_{\mathcal I(c)}$, then the selected paid qubits in any order. In each chain term conditioning also on all later qubits can only decrease the entropy. For the second inequality the complement is specified by $C$ independently of routing, so its conditional entropy is nonnegative on averaging the two complementary routings. Consequently~\eqref{e:pay} yields
+\[
+                     S(Q|G,k)_{\rm ord}\le 3u/p+\tau(u).
+\]
+
+\paragraph{Recovering the whole ordinary array}
+The entropy chain in list order uses the same probabilities and earlier lists as the information chain. Since each included probe contributes at most two bits,
+\[
+ \begin{aligned}
+ S(L_{\rm all}|D,\Lambda)
+    &=ph\,S(Q|G,k)_{\rm ord}
+       +\frac{p\nu h}{r}\sum_{w\in\Omega}
+                         S(O|G,s)_{{\rm pr}(w)}\\
+    &\le 3uh+ph\,\tau(u)+2p\nu h .
+ \end{aligned}
+\]
+Let $L_{\rm pr}$ be the probe subarray. Its expected number of pairs of qubits is $p\nu h$. The list can be reordered as $(Q_o,L_{\rm pr})$ given $C,\Lambda$, and $\Lambda$ is independent of $(Q_o,D)$. Therefore
+\[
+ \begin{aligned}
+ S(Q_o|D)
+   &=S(L_{\rm all}|D,\Lambda)-S(L_{\rm pr}|D,\Lambda,Q_o)\\
+   &\le 3uh+ph\,\tau(u)+4p\nu h ,
+ \end{aligned}
+\]
+using the lower log-dimension bound on the subtracted entropy at each fixed list. This proves~\eqref{e:qord} with
+\[
+             \varepsilon(u)=3u+p\tau(u)+4p\sqrt u .
+\]
+The error tends to zero before any limit in blocklength is taken.
+
+\subsection{Returning to the sparse experiment}
+\paragraph{Two marginals after removing the masks}
+Return to the actual run and discard $X$, thus using the average input. Dephase Bob's $P,T$ in the computational basis. The marginal on $D,E_*$, including $Q_o$, is unchanged. Dephasing $P$ is a mixture of unitaries on $P$, so it can only increase its conditional entropy given $D,E_*$. Since the controls are retained, the same state is obtained by dephasing $P,T$ initially as in Section~\ref{ss:loss}. In particular, with $d$ as in~\eqref{e:px} before dephasing,
+\[
+                 hA-H(P|D)\le hA-H(P|D,E_*)\le d .
+\]
+For the first marginal keep $Q_o$. Form $\Delta$ of~\eqref{e:loss} with $E=(D,Q_o)$ and all current common data, giving
+\[
+ \begin{aligned}
+ \Delta_o
+   &=hA-H(P)+I(P:D,Q_o)+S(Q_o|D,P)\\
+   &=hA-H(P|D)+S(Q_o|D)\le d+h\varepsilon(u).
+ \end{aligned}
+\]
+The second equality follows by expanding $I(P:Q_o|D)$ on $Q_o$. The final entropy in the first line is nonnegative on the routing average by weak monotonicity conditional on the classical $P$ and the records. The mask coins $a$ act only in the shift of $Z_0$, and after dephasing $P$ the raw outcomes have a joint description with all other records and both halves. Thus Lemma~\ref{l:mask} applies including the key reports in its side information. Forget $a,Z_a$. Summing the Walsh outcome dephases the hidden labels, summing the inactive measurements traces their slots, and the dummy coordinates disappear. With all label controls now classical the conjugate patterns have only a common phase for fixed underlying outcome. After the physical corrections and probe relabelling the conjugation coins are independent of the remaining state and may be forgotten.
+
+Write $D^0$ for $D$ after these omissions, retaining every reported key bit and every active logical outcome. Let $Q_{\rm a}$ consist of \emph{all} ordinary (a) qubits, including those at $\ell=1$. Our two bounds are
+\[
+       S(Q_o|D^0)\le4(d+h\varepsilon(u)),\qquad
+       hA-H(P|D^0,Q_{\rm a})\le d .
+\]
+The first is~\eqref{e:maskbound}. For the second, pass directly from $(D,E_*)$ to $(D^0,Q_{\rm a})$ by discarding records and quantum systems, which can only increase the conditional entropy of $P$. Both bounds describe marginals of the same experiment. In particular the second bound uses no estimate of $S(Q_{\rm a}|D^0)$.
+
+\paragraph{Removing the reported key bits}
+Set $D^1=D^0\setminus y^h$. It still contains the entire coin string $\ell^h$. For each $i$ use the side
+\[
+                  B_i=(D^0\setminus(\ell_i,y_i),Q_{\rm a}).
+\]
+This includes every other key report, all branch, slot and measurement choices apart from $\ell_i$, all pattern records, the physical data $G_t$ and its flags, $R^h$ and the indicated copies of $T$. The local ordinary qubit, when present, belongs to $B_i$ at both values of $\ell_i$.
+
+With the label controls classical we can measure the prescribed basis first, obtaining $k'_i$, then draw $\ell_i$ independently to report $y_i=k'_i\oplus\ell_i\theta_i$. This gives one joint state of $(\theta_i,k'_i,B_i)$ before the shift. It can depend on the local branch and on all the other observations. The law for each fixed $\ell_i=b$ is exactly its image under the indicated shift, because no further operation uses $\ell_i$ and the array $Q_{\rm a}$ is the same in both cases. The choice of $Q_{\rm a}$ matters here since membership in $Q_o$ depends on $\ell_i$.
+
+For $b=0,1$ put
+\[
+       d_{i,b}=1-H(\theta_i|B_i,k'_i\oplus b\theta_i).
+\]
+The fair coin and~\eqref{e:publicdef} applied to the distinct public coordinates $\theta_i$ give
+\[
+ \frac12\sum_i(d_{i,0}+d_{i,1})
+       =\sum_i[1-H(\theta_i|D^0,Q_{\rm a})]\le d .
+\]
+Apply Lemma~\ref{l:shift} to $k'_i,\theta_i$ with side $B_i$. The two report deficits at $\ell_i=0,1$ are at most $d_{i,0}+d_{i,1}$ and $d_{i,0}$ respectively. Averaging and summing gives
+\[
+   \sum_i[1-H(y_i|B_i,\ell_i)]
+       \le\sum_i(d_{i,0}+\tfrac12 d_{i,1})\le2d .
+\]
+We use the actual measurement answer in its specified basis throughout. In particular $k'_i$ at a probe or paid use encodes its Hadamard sign.
+
+The reports can now be dropped together. Since $D^1$ specifies $Q_o$ as a subarray of $Q_{\rm a}$, we have
+\[
+ \begin{aligned}
+ S(Q_o|D^1)-S(Q_o|D^0)
+   &=I(Q_o:y^h|D^1)\\
+   &\le h-H(y^h|D^1,Q_o)\\
+   &\le h-H(y^h|D^1,Q_{\rm a})\\
+   &\le\sum_i[1-H(y_i|B_i,\ell_i)]\le2d .
+ \end{aligned}
+\]
+The last inequality conditions each report in the chain rule also on all the later reports. Processing the conditioning data for $P$ gives
+\[
+             hA-H(P|D^1,Q_o)\le d .
+\]
+
+\paragraph{The logical records that remain}
+Consider the marginal $(P,D^1,Q_o)$. For fixed classical controls the key measurement with its result forgotten is trace preserving. At a probe or paid use the secondary unitary acts on systems that are traced out, with $H$ already classical. For any fixed label block a trace-preserving map on discarded systems leaves the retained marginal unchanged, even for entangled inputs. Thus we can trace $\mathsf J,\mathsf K$ initially. At a probe, a paid use or an ordinary (a) use with $\ell=1$ we are left with the effect of~\eqref{e:edge} followed by tracing the local $Q$, retaining only $f$ from that test.
+
+Keep the original choice flags for now. There are three relevant kinds of active records, with total probabilities per use
+\[
+ \begin{array}{lll}
+ {\rm a} & \text{selected ordinary (a), with $f,Q$} & p_a=1/16,\\
+ {\rm b} & \text{ordinary (b), with the shifted pair} & p_b=1/8,\\
+ {\rm e} & \text{the three cases retaining only $f$ above} & p_e=5/16 .
+ \end{array}
+\]
+Here (b) and the probe and paid branches include both values of $\ell$. At every kind the slot is uniform among $g$ choices. Let $\mathcal I_e$ be the sites of kind $\mathrm e$. Their labels $f$ must still be removed before these sites can be treated as defaults.
+
+\paragraph{A common experiment for the three record laws}
+Fix a use $i$ and a slot $j$ there. Draw all other choices as usual and perform the common active operation at $(i,j)$, obtaining $f,Q$ by~\eqref{e:edge} and copying $T_i$. Let $B_{ij}$ contain $G_t$, the routing and physical labels, $R^h$, the indicated $T$ copies and every other use's records in $D^1$ and qubits in $Q_o$. The slot $j$ is fixed. Exclude the local branch, $\ell_i$, the local probe setting, logical outcome and residual qubit. At fixed kind the finer choices such as $\ell_i$ and the probe setting no longer affect the retained state. All three kinds have the same $T$ rule and trace the same inactive slots.
+
+On this common state measure $Q$ in the Pauli-$X$ basis with answer $x$. Let $Y=(f,x)$, using the prescribed bijection with $\mathbb Z_{2m}$, and let $\zeta_{ij}$ be the public shift at this slot. The resulting joint state of $(B_{ij},\zeta_{ij},Y)$ gives the following identities of laws, including the quantum side.
+\begin{itemize}[leftmargin=*]
+\item In kind $\mathrm a$ it is obtained by measuring the retained $Q_i$. This measurement is used only for a bound on the public deficit.
+\item In kind $\mathrm b$ report $Y+\zeta_{ij}$ instead of $Y$ and forget $Y$. This is the original shifted test at $(i,j)$.
+\item In kind $\mathrm e$ forget $x$ and keep $f$. Summing this local measurement and tracing its qubit has exactly the effect of tracing the qubit immediately after~\eqref{e:edge}.
+\end{itemize}
+The equalities follow block by block in the dephased labels and hence also after mixing over them. No assumption of independence of $\zeta_{ij}$ from the logical input or $B_{ij}$ enters.
+
+Put
+\[
+ \begin{aligned}
+ a_{ij}&=\log(2m)-H(\zeta_{ij}|B_{ij},Y),\\
+ b_{ij}&=\log(2m)-H(\zeta_{ij}|B_{ij},Y+\zeta_{ij}) .
+ \end{aligned}
+\]
+At fixed choice flags, apply~\eqref{e:publicdef} to the $\zeta_{ij}$ selected by kinds $\mathrm a,\mathrm b$, with side $(D^1,Q_o)$. They are disjoint coordinates of $P$. At an $\mathrm a$ entry measuring its own qubit can only increase the conditional entropy of $\zeta_{ij}$. At a $\mathrm b$ entry the shifted record already occurs in $D^1$. Averaging over all flags and using the specified probabilities gives
+\[
+          \sum_{i=1}^h\sum_{j=1}^g
+             \left(\frac{p_a}{g}a_{ij}+\frac{p_b}{g}b_{ij}\right)
+          \le hA-H(P|D^1,Q_o)\le d .
+\]
+The comparisons measure a single qubit at a time and retain all other selected qubits in the side.
+
+By Lemma~\ref{l:shift} and the entropy chain rule,
+\[
+    \log m-H(f|B_{ij})
+       \le\log(2m)-H(Y|B_{ij})\le a_{ij}+b_{ij},
+\]
+where the first inequality uses $H(x|B_{ij},f)\le1$. This bounds the label deficit at an $\mathrm e$ entry with every other label and all of $Q_o$ retained. Its weighted sum is at most
+\[
+      \frac{p_e}{g}\sum_{i,j}[\log m-H(f|B_{ij})]
+            \le\frac{p_e}{\min\{p_a,p_b\}}d=5d .
+\]
+
+Let $D^2=D^1\setminus f_{\mathcal I_e}$. The choice flags in $D^2$ determine $\mathcal I_e$. Expanding at fixed flags, then averaging, gives
+\[
+ \begin{aligned}
+ S(Q_o|D^2)-S(Q_o|D^1)
+    &= I(Q_o:f_{\mathcal I_e}|D^2)\\
+    &\le (\E|\mathcal I_e|)\log m-H(f_{\mathcal I_e}|D^2,Q_o)\\
+    &\le \frac{p_e}{g}\sum_{i,j}[\log m-H(f|B_{ij})]\le5d .
+ \end{aligned}
+\]
+Indeed, lower bound the joint conditional entropy in the second line by the sum of the individual entropies with every other deleted label also given. For a site of kind $\mathrm e$ with slot $j$ this enlarged conditioning is $B_{ij}$ up to the fixed local choices, whose remaining randomness is irrelevant. Its probability is $p_e/g$. This accounts for the whole array without requiring independent labels.
+
+\paragraph{The reduced law and its losses}
+After summing $f$ and tracing $Q$ at an $\mathrm e$ site the active slot is simply traced, by completeness of~\eqref{e:edge}. The $T$ copy agrees with the default rule. Change these sites to defaults and discard their old choices, as well as unused external coins everywhere. Given the new settings, every refinement by such choices induces the same operation on the retained registers for each input. They are therefore conditionally independent of the retained state and their omission has zero entropy cost. The resulting law is exactly the reduced experiment of~\eqref{e:deficits} on the dephased average input with $\mathsf K,\mathsf J$ traced out. Its independent choices have probabilities
+\[
+  p_a=1/16,\qquad p_b=1/8,\qquad
+  p_{\rm reward}=u,\qquad p_{\rm default}=13/16-u .
+\]
+The remaining $Q$ is $Q_o$. By data processing for the public deficit, and by the three bounds for the ordinary entropy,
+\[
+ \begin{aligned}
+ 0\le D_P&\le d\le 2uh,\\
+ 0\le D_Q&\le 4(d+h\varepsilon(u))+2d+5d
+                 \le h(22u+4\varepsilon(u)).
+ \end{aligned}
+\]
+The lower bound for $D_Q$ uses complementary routing. The unused public coordinate $\theta^h$ can also be traced out. Reducing $hA$ by $h$ then cannot increase $D_P$ since $H(\theta^h|P\setminus\theta^h,G_t,Q,F)\le h$, and $D_Q$ is unchanged. Thus the original public alphabet of Section~\ref{s:instrument} suffices.
+
+\paragraph{Passing to sparse tests}
+Set $\beta=\sqrt{22u+4\varepsilon(u)}$. Then $\beta\downarrow0$ as $u\downarrow0$ and $\beta^2\ge u$. For all sufficiently small $u>0$, $q=\beta(1-\beta)/2$ lies in $(0,\min\{p_a,p_b\}]$. Apply Lemma~\ref{l:thin}, retaining each test of kind $a$ with probability $q/p_a$ and of kind $b$ with probability $q/p_b$. The new default probability is $1-2q-u$. Independently convert each such default to a reward with probability
+\[
+                         \frac{\beta^2-u}{1-2q-u}.
+\]
+This belongs to $[0,1]$ since $1-2q-\beta^2=1-\beta\ge0$. Remove the corresponding $T$ copies from the records. Their expected number is $h(\beta^2-u)$, and each discarded classical bit costs at most one bit in the conditional entropy of $Q$. As in Section~\ref{ss:sparse}, the choice refinements may then be omitted. This gives exactly~\eqref{e:sparse}, and, with $C$ the constant of Lemma~\ref{l:thin},
+\[
+ \begin{aligned}
+   D_P^{\rm sparse}&\le 2uh\le 2\beta^2h,\\
+   D_Q^{\rm sparse}&\le \beta^2h+2Cuh+h(\beta^2-u)
+                              \le(2+2C)\beta^2h .
+ \end{aligned}
+\]
+The choices of rates depend only on $u$. With $n=gh$, division by $\beta n$ makes both upper bounds tend to zero uniformly in $h$. Thus along every sequence $u\downarrow0$, $h\to\infty$ the hypotheses~\eqref{e:hyp} hold. The distribution of $R^h$ is still the original one of~\eqref{e:pdim}, since dephasing preserves the computational probabilities and every subsequent operation keeps the declarations' recorded values. In particular the bound by $h^{-1}\E\sum_iR_i$ for the private secant uses exactly the mean to which Proposition~\ref{p:recovery} applies. We use this reduction in Section~\ref{s:slopes}.

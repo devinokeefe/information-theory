@@ -1,0 +1,3 @@
+Universal source: 63 names + 38 colours + 2 cycle names -> 3
+Cycle queries, outer steps, final movement queries: 487900 500675600 51570074803
+Small end-to-end compression and cycle witnesses passed.

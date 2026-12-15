@@ -1,0 +1,210 @@
+\section{A common estimate of the matching}\label{s:diagnosis}
+
+The observations used to define a common estimate must have two properties. They must leave almost all the entropy of the public input $P$, and they must make sense with different physical clique labels at a single site. We arrange the second property by separating the locations of all sparse observations from their outcomes.
+
+Let $C$ consist of $C_0$ and the external choices of locations for the computational prefix and the unrestricted Haar samples, including their orders, lengths or sampling parameters as applicable. In particular $C$ includes the initial test outcomes, the physical clique list $c$, the branches, priorities, cut and $J,R^h,T_{J^c}$. It excludes the later measurement outcomes and the routing. The input registers $P,\mathsf H,T$ are not added to $C$, even though some of their functions or coordinates already occur among the flags. All choices added to $C_0$ use independent randomness and the branch choices alone. Both $\UU_*,\vv_*$ are determined without consulting any outcomes or $c$. We have $C\subseteq\lambda$ in the sense of available data. Dropping systems from the conditioning of $D_P$ in~\eqref{e:deficits}, then adding the independent choices, gives
+\begin{equation}\label{e:publicC}
+                         H(P|C)\ge hA-o(n)
+\end{equation}
+by~\eqref{e:hyp}. We draw a fresh routing $t$ independently of all records. Keep \emph{every} slot in $\UU_*,\vv_*$, including those missed by $P_\lambda$.
+
+\subsection{Sublinear information from simultaneous tests}
+Return to $m=ML$, the number of labels in~\eqref{e:edge}. At each $i\in\UU_*$ perform test (a) on the original logical slot, with its actual input-dependent signs. Write $F'_i$ for the reported index $f$, including copies, and $Q'_i$ for the residual. The full strings are $F',Q'$. This experiment is used only in the proof.
+
+For an upper bound first use the state before the computational prefix and the Haar measurements, keeping their locations. Retain all of $G_t$ and $\mathsf L$. Given the original labels, tracing the outputs of all other logical tests just traces their inputs. Averaging the labels given $C,t$ therefore gives the marginal of $(Q'_i,F'_i,G_t,\mathsf L)$ from the one-site comparison in~\eqref{e:chainres}. The external choices only select indices from that comparison. A lost term costs at most one in absolute value by the qubit dimension, including when it is negative. The expected number of lost terms is $o(n)$. Expanding $Q'$ in any order and dropping conditioning systems by strong subadditivity gives
+\begin{equation}\label{e:jointQ}
+ \begin{aligned}
+ S(Q'|G_t,\mathsf L,F',C,t)
+  &\le \E_{C,t}\sum_{i\in\UU_*}
+                  S(Q'_i|G_t,\mathsf L,F'_i)_{\rho_{\mid C,t}}
+   \le o(n).
+ \end{aligned}
+\end{equation}
+Here the final inequality averages over $C,t$ before applying~\eqref{e:chainres}.
+
+Let $G_t^*$ contain the selected qubits in $\vv_*$. Dropping $\mathsf L$ and $G_t\setminus G_t^*$ from the whole-array conditioning costs at most
+\[
+          2\E\big(\log\dim\mathsf L+n-|\vv_*|\big)=o(n).
+\]
+The resulting state of $Q',F',G_t^*$ given $C,t$ is also the one obtained from the experiment of Lemma~\ref{l:latent} after averaging out $\lambda$ given $C,t$. To see this, fix the original labels and $C$. Summing the subsequent sparse observations, including those with record-dependent bases, traces only omitted slots. One first sums the Haar outcomes at fixed prefix record and then sums the computational prefix. The simultaneous tests on $\UU_*$ use only the original labels and act on disjoint slots. The chain rule and the log dimensions of $F',G_t^*$ now give
+\[
+ S(Q' G_t^* F'|C,t)\le
+       \E\big(|\UU_*|\log m+|\vv_*|\big)+o(n).
+\]
+
+\paragraph{The lower bound with the record revealed}
+Condition instead on $\lambda,t$, including all original labels. On a matched pair use~\eqref{e:ideal}, undoing the logical signs before the test. The unnormalized vector at label $f$ is
+\[
+ \frac{\omega}{\sqrt m}\sum_{l\in C_p}
+       \sigma_l\delta_l S_i(l)\sqrt{a_l}\,\ket{r_l}
+                    \otimes\frac{\vc M_l}{\sqrt2},
+\]
+where $S_i(l)$ is the sign at letter $l$. Its squared norm is $1/m$ by orthogonality and~\eqref{e:weights}. In each nonzero row the physical vector is maximally entangled after normalization. Indeed the coefficients after removal of the common phase are real, so~\eqref{e:quat} applies, also after common unitaries and a transpose. This includes the case of two letters in row zero. Tracing the residual therefore gives a tracial marginal on each physical qubit. The joint state of the residual and both physical qubits given $f$ is pure. Thus the entropy of $Q'_i$ with the selected qubit given $f$ is one for either routing.
+
+For clarity, at fixed $\lambda,t$ replace each matched pair successively by its ideal state times the other marginal, then apply the local tests and selection. If the infidelity of one pair is $e$,~\eqref{e:replace} bounds the trace distance change of the output by $\min(1,2\sqrt e)$. The outputs outside this pair have identical marginals in the two successive states. The cost in joint entropy is therefore bounded by~\eqref{e:AF} on a register of dimension at most $4m$. The same bound works for the label entropy. The other pair marginals are unchanged up to their own replacement. The lemma implies $\E\sum e=o(n)$, so the summed costs are $o(n)$ by boundedness and continuity at zero. Explicitly, for fixed $0<a<1/4$ the expected count with $e>a$ is at most $(\E\sum e)/a$, and on the rest the modulus is bounded by its value at $2\sqrt a$. Take the sequence limit before $a\downarrow0$.
+
+After all replacements the matched outputs are independent given $\lambda,t$ and factor from the remaining outputs. Those remaining registers number $o(n)$ in expectation and have fixed local dimensions. Subtracting the label entropy for the conditional statement gives
+\[
+ \begin{aligned}
+ H(F'|C,\lambda,t)&\ge n\log m-o(n),\\
+ S(Q'G_t^*|F',C,\lambda,t)&\ge n-o(n).
+ \end{aligned}
+\]
+Subtracting the resulting joint lower bound from the preceding upper bound proves
+\begin{equation}\label{e:diagnostics}
+                        I(\lambda:Q'G_t^*F'|C,t)=o(n).
+\end{equation}
+
+\subsection{A joint classical experiment}
+On each physical qubit in $\vv_*$ use the six-outcome measurement
+\begin{equation}\label{e:weak}
+      E_{a,s}=(I+s\sigma_a/2)/6,\qquad a\in\{1,2,3\},\quad s=\pm1.
+\end{equation}
+Here $(\sigma_1,\sigma_2,\sigma_3)=(X,Y,Z)$. The effects have eigenvalues $1/12,1/4$ and the uniform state gives probability $1/6$ to each. Write $W'$ for the full array of outcomes and $W'_t$ for the routed subarray. At each logical site measure $Y$ on $Q'_i$, giving a sign $y$. Write $D_i=(F'_i,y)$ and $D_{\rm all}=(D_i)_{i\in\UU_*}$. The index $F'_i$ reports the pattern and external sign list. The signs $\delta_l$ controlled by the input have already acted and are absent from the reported index. The joint experiment generates both physical halves and all $D_i$ before the routing is consulted. On the marginal involving just one half, data processing of~\eqref{e:diagnostics} gives
+\begin{equation}\label{e:onehalf}
+               I(\lambda:D_{\rm all},W'_t|C,t)=o(n).
+\end{equation}
+
+Let $\mu_C$ be independent uniform letters on the $2|\vv_*|$ physical coordinates. Also
+\begin{equation}\label{e:W}
+      \E_{C,\lambda} D\big(\law(W'|C,\lambda)\,\big\|\,\mu_C\big)=o(n).
+\end{equation}
+Indeed the marginal on all these qubits given $\lambda$ has entropy at least $2n-o(n)$ on average. The same replacement argument applies with two physical qubits per matched pair, whose ideal state is tracial. The divergence from the tracial state is the log dimension minus the entropy, and measurement sends that reference state to $\mu_C$. This bound concerns the marginal with all logical outcomes summed out.
+
+\paragraph{A short logical prefix}
+Write $C_\circ$ for the current $C$. Given the retained locations, take an independent uniform order $\pi$ of the $N_*=|\UU_*|$ logical sites. Fix $0<\eta<1$. For $N_*>0$ let $r=\lceil\eta N_*\rceil$ and choose an independent length uniformly in $\{0,\ldots,r-1\}$. Let $I$ be the resulting prefix. For $N_*=0$ take $I$ empty. Adjoin the order and length to $C$ and $\lambda$. This preserves~\eqref{e:publicC}, \eqref{e:onehalf} and~\eqref{e:W} by conditional independence.
+
+For a realized $C_\circ$ with $N_*>0$ and fixed $\pi$, put
+\[
+ d_a(\pi)=I(\lambda:D_{\pi(a+1)}\mid t,W'_t,D_{\pi(1)},\ldots,D_{\pi(a)})
+                      _{\mid C_\circ,\pi},
+                      \qquad 0\le a<N_* .
+\]
+The added length is independent of the observations. The chain rule gives
+$\sum_a d_a(\pi)=I(\lambda:D_{\rm all}|t,W'_t)_{\mid C_\circ}$
+where on the right we can use the original $\lambda$. At length $a$ the next site is uniform among the $N_*-a$ remaining sites, with the unused order independent of all tests. Thus the sum of the remaining one-site mutual informations, averaged over the order and length at this $C_\circ$, is
+\[
+ \frac1r\sum_{a=0}^{r-1}(N_*-a)\E_\pi d_a(\pi)
+    \le \eta^{-1} I(\lambda:D_{\rm all}|t,W'_t)_{\mid C_\circ}.
+\]
+Average first over $C_\circ$. The right side is $o(n)/\eta$ by~\eqref{e:onehalf}. For example, if $a_n$ denotes the information in~\eqref{e:onehalf} divided by $n$, take $\eta=\min\{1/2,\sqrt{a_n+1/n}\}$. This deterministic choice tends to zero and $a_n/\eta\to0$. We have $\E|I|\le\eta n=o(n)$ and
+\begin{equation}\label{e:prefixD}
+   \E_C\sum_{i\in\UU_*\setminus I}
+       I(\lambda:D_i|t,W'_t,D_I)_{\mid C}=o(n).
+\end{equation}
+At fixed $C$ the mutual information in each summand includes the average over $t,W'_t,D_I$.
+
+Let $\mathcal D=(C,W',D_I)$. By~\eqref{e:W}, the information of $\lambda$ in $W'$ given $C$ is $o(n)$, since the divergence there is this information plus the mean divergence given $C$ alone. Also $H(D_I|C)\le\E|I|\log(2m)=o(n)$. Since $P$ is included in $\lambda$,~\eqref{e:publicC} gives
+\begin{equation}\label{e:common}
+        I(\lambda:W',D_I|C)=o(n),\qquad H(P|\mathcal D)\ge hA-o(n).
+\end{equation}
+
+\subsection{Comparison of two conditional draws}
+For $i$ matched to $j=P_\lambda(i)$, define the probability kernel
+\[
+ k_i^{\lambda,\tau}(w)=
+   \law\big(D_i\mid W'_{j,\tau}=w\big)_{\text{ideal pair}},
+                         \qquad \tau\in\{1,2\}.
+\]
+The experiment on the ideal pair uses the original input labels from $\lambda$, undoing the logical signs of~\eqref{e:ideal} before applying~\eqref{e:edge}. The denominator is $1/6$. For $i\in\UU_*\setminus I$ use the common predictor
+\[
+             q_i=\law(D_i\mid C,t,W'_t,D_I).
+\]
+On a matched such site the true prediction with $\lambda$ added is close to $k_i^{\lambda,t_j}(W'_{j,t_j})$, in the sense of $o(n)$ total expected $\ell^1$ error. Indeed, given $\lambda,t$, replace just that pair by its ideal pure state times the other marginal. The sum of the trace norm costs of these separate comparisons is $o(n)$ by Lemma~\ref{l:latent},~\eqref{e:replace} and Cauchy--Schwarz. All of $D_I$ and the other selected physical outcomes act on the rest. In the replacement the prediction is exactly the kernel. For any two joint laws $p,p'$ on $(D,B)$, with arbitrary conditional versions on null events,
+\[
+ \sum_b p(b)\|p(D|b)-p'(D|b)\|_1
+       \le\|p-p'\|_1+\|p_B-p'_B\|_1 .
+\]
+This follows by inserting $p'(b)p'(D|b)$ in the difference. Applying it with $B=(W'_t,D_I)$ proves the claimed bound under the original law.
+
+By Pinsker and~\eqref{e:prefixD}, the sum of mean squared $\ell^1$ distances of the true predictions given $\lambda$ from $q_i$ is $o(n)$ over \emph{all} sites outside $I$ in $\UU_*$. We may restrict this nonnegative bound to matched sites even though membership depends on $\lambda$. Cauchy--Schwarz and the preceding comparison give $o(n)$ total mean distance from the kernels to $q_i$.
+
+Given $\mathcal D$ draw $\lambda,\lambda'$ independently from the posterior $\law(\lambda|\mathcal D)$, and choose $t$ independently. Denote the intersection of their matched domains outside $I$ by $\mathcal B$. Each draw separately has the original joint law with $\mathcal D,t$. The predictor $q_i$ uses just the specified part of those data. We need no approximation for a predictor given both physical halves. By the triangle inequality through $q_i$,
+\begin{equation}\label{e:kern}
+ \E\sum_{i\in \mathcal B}
+ \left\| k_i^{\lambda,t_j}(W'_{j,t_j})-
+       k_i^{\lambda',t_{j'}}(W'_{j',t_{j'}})\right\|_1=o(n),
+\end{equation}
+where $j=P_\lambda(i)$ and $j'=P_{\lambda'}(i)$.
+
+\paragraph{Removing the dependence of the arguments on the draws}
+The posterior draws need not be independent given $C$. With $B=(W',D_I)$, conditional independence given $C,B$ does imply
+\[
+ \begin{aligned}
+ I(B:\lambda,\lambda'|C)
+ &\le I(B:\lambda|C)+ I(B,\lambda:\lambda'|C)\\
+ &=2 I(B:\lambda|C)=o(n).
+ \end{aligned}
+\]
+Consequently, by the divergence chain rule,
+\[
+ \begin{aligned}
+ \E D\big(\law(W'|C,\lambda,\lambda')\big\|\mu_C\big)
+  &=\E D\big(\law(W'|C)\big\|\mu_C\big)
+                    + I(W':\lambda,\lambda'|C)\\
+  &=o(n)
+ \end{aligned}
+\]
+using~\eqref{e:W} and~\eqref{e:common}. Here $D_I$ has been marginalized. The set $\mathcal B$ and both kernels as functions of their arguments are fixed by $C,\lambda,\lambda',t$. None requires the values $D_I$ in addition.
+
+Condition on these four variables. Let $f$ be the sum in~\eqref{e:kern} as a function of $W'$, and let $\nu$ be its argument law. Changing one coordinate affects at most two terms by injectivity of the matchings, each taking values in $[0,2]$. Thus the change is bounded by $c_*=4$. We recall the bounded differences argument of~\cite[Sec.~3]{McD} to compare expectations. Under $\mu_C$, expose the $r_*=2|\vv_*|$ coordinates successively. The increments $Z_b$ of the conditional mean of $f$ have conditional mean zero and absolute value at most $c_*$, by averaging over the same future coordinates. The chord bound for the exponential on $[-c_*,c_*]$ gives
+\[
+ \E_{\mu_C}(e^{u Z_b}\mid\text{past})\le\cosh(uc_*)\le e^{u^2c_*^2/2}.
+\]
+Iteration gives $\ln \E_{\mu_C} e^{\pm u(f-\E_{\mu_C}f)}\le r_*u^2 c_*^2/2$. For either sign, nonnegativity of the divergence from the probability law proportional to $e^{\pm u f}\mu_C$ gives
+\[
+ \pm u(\E_\nu f-\E_{\mu_C}f)
+  \le (\ln 2)d+\ln \E_{\mu_C} e^{\pm u(f-\E_{\mu_C}f)},
+                          \qquad d=D(\nu\|\mu_C)
+\]
+in the convention that $d$ is measured in bits. Thus
+\[
+ |\E_\nu f-\E_{\mu_C}f|\le r_*u c_*^2/2+(\ln 2)d/u
+                                    \qquad (u>0).
+\]
+The optimized bound is $O(\sqrt{nd})$, also valid at $d=0$ or $r_*=0$. The independent $t$ does not change the divergence just estimated. Averaging by Cauchy--Schwarz costs $o(n)$. Hence~\eqref{e:kern} remains valid when the two posterior draws are kept and the common argument array is replaced by a new sample from $\mu_C$, independent of the draws and routing given $C$. We do not recompute the posterior.
+
+\subsection{Identifying the ideal pair}
+Fix two draws and one $i\in \mathcal B$. Use the fresh arguments just obtained. For the first draw, take any of the six target patterns on its clique $p$, with the all-positive external sign list and one fixed copy. Denote that label by $f$ and its targeted letters by $l<l'$. The relative input sign applied by the pattern cancels the relative logical sign undone before the test. Given $f$, up to a global phase the normalized vector is
+\[
+         \tfrac12\big(\ket0\otimes\vc M_l+
+                              \ket1\otimes\vc M_{l'}\big).
+\]
+Against physical half $\tau=1$ or $2$, respectively, the upper right block in the residual basis is $J/4$ with
+\[
+ J=M_l M_{l'}^\dagger\quad\hbox{or}\quad J=M_l^{\mathsf T}\bar M_{l'} .
+\]
+Both diagonal blocks are $I_2/4$. The quaternion basis and the common unitaries in~\eqref{e:ideal} make $J$ traceless, skew-Hermitian and unitary. Thus $J=i\,v\cdot\sigma$ for a real unit vector $v$. The joint density is $(I\otimes I-Y\otimes v\cdot\sigma)/4$. Using the label probability $1/m$ and physical probability $1/6$ gives the kernel entry for the indicated label and $Y$ sign,
+\[
+        k_i^{\lambda,\tau}(a,s)(f,y)
+                    =\frac{1-sy\,v_a/2}{2m}.
+\]
+This computation uses the entire reported index, so even a single copy with the specified sign list has the fixed positive weight.
+
+If $j\ne j'$, the argument for the other kernel is independent. Condition on it and on the routings. Averaging over $s$ for a fixed $a$ gives an absolute difference of at least $|v_a|/(4m)$ for each $y$, since the two possible first entries are equally far on opposite sides of $1/(2m)$. Summing over $y$ and averaging over $a$ gives at least $\|v\|_1/(6m)\ge1/(6m)$. If $j=j'$ but the cliques differ, use the pattern targeting the two private letters of $p$. On the other clique both supported letters lie in row zero, so $y$ is fair independently of the physical outcome and that entry is $1/(2m)$. This gives the same lower bound. By~\eqref{e:kern}, unequal mates or cliques occur at only $o(n)$ sites in expectation.
+
+\paragraph{Determining the signed projection}
+For equal mates and cliques let $d_i$ be the mean $\ell^1$ distance of the two kernels over the common uniform argument and the fair routing at that mate. For one fixed copy of each targeted pair, the contribution for a specified half, including its routing probability, is $\|v-v'\|_1/(12m)$. In particular each of the two products $J$ above changes by at most $12m d_i$ in operator norm. We may reverse the order of a pair by taking adjoints. Label the clique in its order by $0,\ldots,3$ and put
+\[
+ J_l=M_lM_0^\dagger,\qquad \widetilde J_l=M_l^{\mathsf T}\bar M_0,
+ \qquad M_l=J_lM_0=M_0\widetilde J_l^{\mathsf T}.
+\]
+With $U=M'_0 M_0^\dagger$ these intertwining equations give
+\[
+ \|[J_l,U]\|_{\op}
+ \le \|J_l-J'_l\|_{\op}
+       +\|\widetilde J_l-\widetilde J'_l\|_{\op}\le24m d_i .
+\]
+Indeed insert $J'_l M'_0=M'_0(\widetilde J'_l)^{\mathsf T}$ and
+$M_0^\dagger J_l=\widetilde J_l^{\mathsf T}M_0^\dagger$.
+The four $J_l$ are the identity and three Pauli axes times $i$, up to a common conjugation and signs. Therefore
+\[
+ \tfrac14\sum_{l=0}^3 J_l U J_l^\dagger
+                   =\tfrac12(\Tr U)I_2 .
+\]
+This follows by expanding in those four matrices, since for each nonidentity axis two of the conjugations change its sign. Thus $U$ is within $24m d_i$ of a scalar matrix. Its unitarity puts it within $48m d_i$ of a scalar phase $zI_2$, by rounding the scalar radially, with any phase at zero. Hence $\|M'_l-zM_l\|_{\op}\le60m d_i$ for every $l$. For $2\times2$ matrices $\|\vc A/\sqrt2\|_2\le\|A\|_{\op}$. Orthogonality of the four logical letters and~\eqref{e:ideal} give the same bound on the vector distance up to phase, hence on the trace distance of the signed projections. The sum of expected projection errors on equal mates and cliques is $o(n)$ by the uniform-argument version of~\eqref{e:kern}.
+
+\paragraph{A single estimate}
+Use the actual latent record as the first draw. For the second fix a measurable function $F_{\rm est}(\mathcal D,U_{\rm est})$ with the required conditional law using a fresh uniform seed $U_{\rm est}$ independent of the entire experiment. Such a function exists by the standard Borel convention of Section~\ref{s:prelim}. The two records are then conditionally independent given $\mathcal D$, as required above. Include the seed in $\mathcal D$ from now on. It preserves the entropy bound~\eqref{e:common}. Use the second draw as an estimate and complete its partial matching by pairing unused slots in increasing order. Write $\widehat P$ for the resulting bijection on the two arrays of $n$ slots. Mark the added edges as defective. Each other edge carries an estimated clique and signed target projection. Evaluate the same function with the same seed whenever varying part of the data. On impossible observations one may use the empty estimated matching before completion.
+
+In detail, at each logical slot count error one if either matching is missing there, the estimated edge is defective, the mates differ or their cliques differ. Otherwise use the trace distance of the signed projections. The expected sum is $o(n)$, since each draw has the loss bound of Lemma~\ref{l:latent} and the prefix costs at most $\E|I|=o(n)$. We may equally sum by the estimated physical endpoints, by bijectivity. The estimate is a function solely of the common data and seed. Assessing its error can use the latent record.

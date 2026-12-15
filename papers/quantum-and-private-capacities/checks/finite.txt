@@ -1,0 +1,15 @@
+Universal source: 63 names + 38 colours + 2 cycle names -> 3
+Cycle queries, outer steps, final movement queries: 487900 500675600 51570074803
+Small end-to-end compression and cycle witnesses passed.
+Physical resolution and weighted Schmidt coefficients passed.
+Exact balance at N=5: 65,536 patterns x 4,096 signs = 268,435,456 labels.
+All 60 target supports x 1024 cochains and N=17 completion passed.
+Two Hadamard outcomes, first Fourier coefficients and real flags passed.
+150 shifted-record inequalities with quantum side information passed.
+Finite-attainment reset rules for periods 1 through 100 passed.
+Quaternion steering, all six pairs, two routings, signed Y tomography passed.
+120 unordered symbol pairs and 257-vertex switched star tests passed.
+Haar cap 0.278652479556, polarizations and fourth moment passed.
+12 coherent mask models: isometry, both routed entropies,
+Fourier dephasing and conditional mask inequality passed.
+All finite checks passed.

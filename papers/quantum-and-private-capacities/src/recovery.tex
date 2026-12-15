@@ -1,0 +1,76 @@
+\section{Recovering a matching of whole slots}\label{s:match}
+
+Fix any sequence in Proposition~\ref{p:recovery}. Throughout the next three sections $n=gh$, the test is fixed and we use the reduced experiment. First choose the computational prefix as in Section~\ref{s:entropy}, including its record in $W_1$. Let $\UU_0$ be the logical slots left by that prefix and the initial anchors. The local channels of Section~\ref{s:entropy} give two qubits at each such slot. With the padding, $U'$ and $V$ have $m=2n$ qubits each. Their joint state with $\mathsf L$ given $W_1$ is independent of the routing. At each $i\in\UU_0$ use, for a comparison only, the decoder on $K=G_t\mathsf L$ from Lemma~\ref{l:local}. With its output orientation selecting one of the two qubits at $i$, the sum of mean Bell infidelities is $o(n)$. The decoder uses $i,C_0,t$. We retain its rule even when conditioning on further observations.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=.98\linewidth]{groups.pdf}
+\caption{Each logical qubit has a physical partner up to a small mean error. The filled circles are the physical qubits selected by a fresh routing. In the split case on the right, one quarter of routings miss both partners. An auxiliary matching on the unselected half lets us test this event while preserving the decoder input.}
+\label{f:pairing}
+\end{figure}
+
+\subsection{Respecting the pairs}
+Use Proposition~\ref{p:rect} on $A=U',B=V$ given $W_1$, by~\eqref{e:qubits} and~\eqref{e:transversal}. Call the resulting matching $\mc$. Independently draw a fresh fair routing $t$, one bit per physical slot. Use the proposition a second time on $A=U',B=G_{\bar t}$ with $(W_1,t)$ as initial classical data. Indeed the information hypothesis follows by restriction for each fixed $t$ after averaging over $W_1$, uniformly in $t$. The marginal entropy bound for the restriction follows by subtracting at most $n$ bits from $S(V|W_1)$. Call this matching $\mc^-$.
+
+For each application take two independent uniform densities in $[\epsilon,2\epsilon]$ and independent Bernoulli samples at those densities on the available arrays. All four densities and the coins for the locations are external. First take the limit along the sequence at fixed $\epsilon$, then $\epsilon\downarrow0$, as in Proposition~\ref{p:rect}. Choose a single deterministic sequence $\epsilon\downarrow0$ slowly enough that in both applications the expected numbers measured, the expected numbers missed on the respective $B$ sides and the sums of mean Bell infidelities are $o(n)$. Indeed take the maximum of the two deterministic deficit envelopes in the proof of Proposition~\ref{p:rect}. Its cutoff sequence works for both experiments. The unrestricted choices, outcomes, matching and target Bell projections use no routing information.
+
+\paragraph{The decoder in the restricted experiment}
+Here no measurement touches $K$. For $i\in\UU_0$ let $A_i$ be the event that both qubits at $i$ have partners under $\mc^-$. On this event denote the two conditional Bell infidelities by $e_{i1},e_{i2}$, given the restricted record including $W_1,t$. Replacing the two disjoint pairs successively by~\eqref{e:replace} gives
+\[
+ \left\|\rho_{U'_i K}-\tfrac14 I_4\otimes\rho_K\right\|_1
+                 \le 4(\sqrt{e_{i1}}+\sqrt{e_{i2}}).
+\]
+The second pair marginal is unchanged by the first replacement. On the product state the selected qubit is tracial and independent of the decoded qubit even given the orientation, so the overlap is $1/4$.
+
+Assign loss one to a logical slot touched in the restricted experiment and otherwise use the conditional infidelity of its original decoder. These losses sum to $o(n)$ in expectation. In fact, given $W_1,t$ and the locations avoiding that slot, averaging the measurement outcomes leaves its marginal with $K$ unchanged. The measured slots themselves cost $o(n)$. On $A_i$ the assigned loss is at least $3/4-4(\sqrt{e_{i1}}+\sqrt{e_{i2}})$ by the preceding estimate. For instance, for $a=1,2$,
+\[
+  \E\sum_{i\in\UU_0}\ind_{A_i}\sqrt{e_{ia}}
+    \le \sqrt{n\,\E\sum_{i\in\UU_0}\ind_{A_i}e_{ia}}=o(n)
+\]
+by the restricted matching bound, taking $e_{ia}=0$ off $A_i$. Thus
+\[
+                      \E\sum_{i\in\UU_0}\ind_{A_i}=o(n).
+\]
+This uses linearity before restricting the loss to $A_i$, which may itself depend on all the outcomes.
+
+\paragraph{Coupling the experiments}
+Given $W_1,t$ and the two independent choices of sample locations, perform the Haar measurements on their union, recording just one outcome per common site. Restricting the record to either sample gives its stipulated law. Compute each matching from that sample alone. In either matching delete pairs incident to additional measured sites, costing at most one pair per additional site. On surviving pairs the original target projections have the same mean overlap after refining the record. Indeed, conditional on the original record and the extra locations, summing the extra outcomes preserves the pair marginal. The assertion concerns expectation over the refinement at the original, fixed pair.
+
+In the joint record discard any remaining pair of either matching with conditional infidelity above $1/100$. This discards $o(n)$ pairs in expectation. No two surviving pairs can share just one qubit. By~\eqref{e:replace} one Bell pair would force overlap at most $1/4+4/10$ for the other. Both matchings cover $G_{\bar t}$ except for $o(n)$ qubits in expectation, since the unrestricted matching has equal array sizes. They therefore agree there up to that cost, also counting every deletion. If both unrestricted partners of a slot in $\UU_0$ are in $G_{\bar t}$, either $A_i$ occurs or at least one of those partners belongs to the exceptional physical qubits. Each such qubit accounts for at most one unrestricted link. The expected number of slots in $\UU_0$ with both unrestricted partners in $G_{\bar t}$ is therefore $o(n)$.
+
+For each $i\in\UU_0$ whose two partners in $\mc$ belong to distinct physical slots, the conditional probability of this last event given the unrestricted record is $1/4$. This uses the original $\mc$ before any deletions using the auxiliary sample. Thus the expected number of split slots is $o(n)$. We now forget the restricted experiment and the fresh routing.
+
+\subsection{What is known conditionally}
+Let $\UU_*\subseteq\UU_0$ and $\vv_*\subseteq[n]$ consist of the logical and physical slots, respectively, untouched by the unrestricted Haar measurements. The complements in the full arrays have expected sizes $o(n)$. Keep a logical slot in $\UU_*$ as matched if its two links go to one slot in $\vv_*$. The rule gives an injection. Missing qubits, split slots and links into omitted physical slots cost $o(n)$ slots in expectation. Hence the injection misses $o(n)$ slots on each side. We keep the sets $\UU_*,\vv_*$ separate from its domain and range. Their membership depends only on external choices.
+
+Let $\lambda$ contain $W_1$, the unrestricted sampling choices and outcomes, and any independent seed used to select the matching or the Bell targets. We will use a version of the state given $\lambda$ that retains the original logical inputs on $\UU_*$. For every logical slot in $\UU_0$ touched by a Haar sample pull its Haar effects back through its local channel by the adjoint, using the identity on any unmeasured qubit of that slot. Trace the whole slot after the observation. Measurements on padding can be simulated on the padding alone. The effects sum to the identity for each fixed $W_1$. The resulting experiment has the same record law, and applying the local channels afterwards on $\UU_*$ gives the same remaining processed state. This follows by evaluating a product of record effects and any observable on the surviving systems. On $\vv_*$ we retain the two physical qubits in the channel basis after the physical signs.
+
+Write $p_i^*$ for the predicted logical clique from $W_1$ and $\Pi_i$ for its letter projection. Put $e_i=\Tr((I-\Pi_i)\rho_{U_i\mid\lambda})$ on $\UU_*$. Summing the Haar outcomes for fixed locations restores the earlier marginal there. Therefore $\E\sum_{i\in\UU_*}e_i=o(n)$ by Section~\ref{s:entropy}. Write $S_i$ for the diagonal logical signs of $p_i^*$ given the actual input, extended by the identity on other letters.
+
+\begin{lemma}\label{l:latent}
+Given $\lambda$, there is a partial matching $P_\lambda$ of logical to physical slots missing $o(n)$ on each side in expectation. For each pair $i,j$ it gives a logical clique $p=p_i^*$ and a signed target
+\begin{equation}\label{e:ideal}
+           \ket{\Psi_{ij}}=\frac12\sum_{l\in C_p}
+                      \ket l\otimes\frac{\vc M_l}{\sqrt2} .
+\end{equation}
+In clique order $b=0,\ldots,3$ the matrices $M_l$ are $L G_b R$ or $L G_b^{\mathsf T} R$, with common two-dimensional unitaries $L,R$ and one transpose choice per pair. Viewing $P_\lambda$ also as its graph and suppressing identity factors,
+\[
+ \E\sum_{(i,j)\in P_\lambda}
+   \left\|S_i\rho_{U_i V_j\mid\lambda}S_i^\dagger-
+                                    \proj{\Psi_{ij}}\right\|_1=o(n).
+\]
+\end{lemma}
+
+\begin{proof}
+Use the injection just constructed. On a processed pair, replacing the two links by their Bell targets costs at most four times the sum of the two square roots of the link infidelities in trace norm, by~\eqref{e:replace}. These costs sum to $o(n)$ in expectation. Lift the logical qubits into the clique by the inverse of $\ket l\mapsto\vc G_b/\sqrt2$, keeping the logical signs in place. On the actual marginal this lifting recovers the signed clique compression plus a positive term of trace $e_i$ from the leakage channel. Its distance in trace norm to the signed original marginal is at most $2\sqrt{e_i}+e_i$. Indeed compression of a purification changes the vector by $\sqrt{e_i}$, and the two vectors have norms at most one. Cauchy--Schwarz again bounds the total expected cost by $o(n)$.
+
+Each Bell link can be written with the basis change entirely on its physical qubit. Thus in the two-qubit computational basis the product vector has the form
+\[
+ \tfrac12\sum_{a,b=0}^1\ket{ab}\otimes
+                   (L_0\otimes R_0)\,\mathsf{Swap}^{\,\chi}\ket{ab},
+                   \qquad \chi\in\{0,1\}.
+\]
+Changing the logical basis to $\vc G_b/\sqrt2$ puts the conjugate basis on the physical side. The swap transposes its matrices and the unitaries act by left multiplication by $L_0$ and right multiplication by $R_0^{\mathsf T}$. Since $\bar G_b=Y G_b Y$, conjugation is absorbed into the two common unitaries also in the transpose case. This gives~\eqref{e:ideal}.
+\end{proof}
+
+A computational letter on the logical side thus steers the ideal physical qubits to a Bell state even when the logical signs are undone. For any two letters of the clique the pattern targeting those letters in~\eqref{e:edge} with every $\sigma_l=1$ applies exactly the relative logical sign in~\eqref{e:ideal}. Both the matching and its signed targets can still depend on the entire record $\lambda$, including the public input $P$. We next estimate them using observations that leave almost all the public entropy available.

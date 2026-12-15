@@ -1,0 +1,50 @@
+\section{Undecidable finite attainment at a supplied value}\label{s:attainment}
+
+The individual attainment question appears in~\cite[Question~2]{BMZ}, \cite[Remark~V.7]{WuWang}, \cite[Sec.~6.4]{Iyer} and~\cite[Sec.~V.B, item~2]{Mergen}. Iyer et al.~\cite[Proposition~6.11]{Iyer} give an unassisted example using a countably infinite direct sum.
+
+For a different regularization, Xu and Fang~\cite[Theorems~3.1, 6.4, 7.4 and 7.7]{XuFang} study the relative entropy of a pair of channels in discrimination. With finite divergence, attainment at any finite length implies one-copy attainment. Almost every pair in nontrivial dimensions misses its regularized value at every finite length. When the second Choi matrix is positive definite, they give a sufficient blocklength and, for rational data in fixed dimensions, a polynomial-time approximation in the input size and inverse tolerance.
+
+For communication over one channel, Wang~\cite[Theorem~6]{Wang} gives an undecidable test of strict improvement over a supplied rational plateau $r$. In one case $Q=\priv=r$. In the other $r<Q\le\priv$ and the plateau is only an initial value. Here the supplied rational is the \emph{limiting capacity in both cases}. The decision concerns equality at some finite length. The reduction uses elementary tests and needs neither the subgroup-test hardness theorems nor the interpreter of Appendix~\ref{s:score}.
+
+\begin{theorem}\label{t:attain}
+For either $Q$ or $\priv$, there is no algorithm that, given a finite channel with real dyadic Choi matrix and the correct rational capacity, decides whether any finite block in~\eqref{e:qcap} attains that capacity. There is a computable reduction from the halting problem. The channel dimensions here may vary.
+\end{theorem}
+
+\begin{proof}
+First take any test $\phi$ with $v(\phi)=1$. At $u=1/8$ the capacity reaches its elementary upper bound $A+u$ or $A+1/8+u$, by~\eqref{e:honestbound} or the honest private lower bound and~\eqref{e:pdim}. At length $h$ this bound is attained exactly when $v_h=1$.
+
+Indeed, sufficiency follows from the honest code. Conversely, attainment forces $\E\sum_i R_i=h$ and equality in all the losses in~\eqref{e:loss}--\eqref{e:reward} after dephasing, or in~\eqref{e:ploss}--\eqref{e:pdim} for a private ensemble. These deficits can be averaged over the branch pattern with nonnegative contributions. For~\eqref{e:loss} use the equivalent expression $\Delta=hA-H(P|G_t,F,a,Z_a)+S(Q|G_t,F,a,Z_a)$ and average the complementary routings for the second term. The private losses likewise have this property by the routing argument. Changing $u$ changes only the probabilities of the branch patterns, and every one has positive probability at $1/8$. Thus the same dephased input or the same ensemble saturates the elementary bound at every smaller positive $u$. Let $u\downarrow0$ in~\eqref{e:blocklimit}. This gives $v_h=1$.
+
+It remains to construct a test of supremum one with a perfect finite action exactly when a given deterministic Turing machine halts on a blank two-sided tape. We give details so that the distinction between approximation and attainment is explicit.
+
+\paragraph{Finite colours and four directions}
+Use four permutations $S,T,U,V$. Test their pairwise commutators at each point, so a perfect model has commuting directions. We describe local constraints on colours, each taking values in a finite alphabet. To express them as a subgroup test, encode each bit by whether an additional permutation moves the point. Read a bit at an offset by conjugation. A coloured model lifts to an uncoloured one by taking two copies, acting within each copy in the four directions and interchanging the copies pointwise where the indicated bit is one. Reject invalid colour encodings. All the checks below together give a single Boolean function.
+
+Use $S$ for space and $T$ for time. A symbol is a tape letter possibly carrying a head and machine state, a left or right boundary symbol, or a dormant symbol. There is also a row bit, constant in direction $S$, indicating continuation or stopping. A running head requires continuation and a halted head requires stopping. A stopped row permits arbitrary next symbols. In a continuing row impose the following local implications.
+\begin{itemize}[leftmargin=*]
+\item A left boundary forces a left boundary one cell to its left at the next time. A right boundary forces a right boundary one cell to its right. At its old position each boundary forces a blank without a head.
+\item A tape cell whose two neighbours are tape or boundary symbols updates by the machine rule on that triple, treating a boundary as blank. The letter is overwritten only by a head at the cell. The next head comes from the current head in the triple whose instruction ends at that cell. Triples with several heads may be forbidden in this rule.
+\end{itemize}
+Impose all the implications simultaneously. No other update is needed. The initial pattern consists of five successive cells, a left boundary, a blank, a blank with the initial head, another blank and a right boundary.
+
+If this pattern occurs with centre $x$ in a perfect computation, then at every time $j$ before or at halting there are the two boundaries at offsets $\pm(j+2)$ from this centre and the actual tape and head in between. Induct on $j$. The head has distance at most $j$ from the centre and forces continuation whenever it is running. The two expansion rules need no knowledge of anything outside the interval. In the induction one may pull all the colours back along $(i,j)\mapsto S^iT^j x$ on $\mathbb Z^2$, so no prior assumption about the periods is needed. A nonhalting computation is impossible on a finite orbit. For large $j$ a spatial period would identify the boundary with an interior symbol.
+
+\paragraph{Forcing an initial pattern}
+Add bits $a,b$, requiring $a$ invariant under $S,U,V$ and $b$ under $T,U,V$. Require the initial pattern centred at every point with $a=b=1$. The following rule forces every $T$ cycle to meet $a=1$. Use a digit $d\in\{1,\ldots,6\}$, a multiplier $(p,q)\in\{(2,1),(1,3)\}$ constant along $U$, and a carry $c\in\{-4,\ldots,4\}$. At each point with $a=0$ require
+\begin{equation}\label{e:carry}
+                q d(Tx)-p d(x)=c(Ux)-c(x).
+\end{equation}
+On averaging around a $U$ cycle its positive mean digit is multiplied by $2$ or $1/3$ on passage to the next such cycle under $T$. No nonempty product of these factors is one. The claim follows. Use an independent copy of this rule with $S,V,b$ in place of $T,U,a$. From a point with $a=1$ walk along $S$ to one with $b=1$, preserving $a$. Thus a perfect finite action forces halting.
+
+For the converse the rule~\eqref{e:carry} permits any prescribed $T$ period $r$ with a single reset slice $a=1$, using an independent $U$ direction of suitable size. Starting just after the reset, put $x_0=1$ and take $r-1$ steps $x_{j+1}=2x_j$ if $x_j<3$ and $x_{j+1}=x_j/3$ otherwise. The numbers stay in $[1,6]$. Choose a common multiple of the denominators as the length of the $U$ cycle. At position $k$ in this cycle set
+\[
+ \begin{aligned}
+ d_j(k)&=\lfloor(k+1)x_j\rfloor-\lfloor kx_j\rfloor,\\
+ c_j(k)&=q\lfloor kx_{j+1}\rfloor-p\lfloor kx_j\rfloor
+                    \qquad\text{off the reset slice}.
+ \end{aligned}
+\]
+These are periodic, the carries are bounded by four, and the equality follows by subtraction. On the reset slice itself choose the unused multiplier and carry freely. Use the same construction for the other rule in the independent $V$ direction.
+
+If the machine halts at time $t$, use a periodic rectangle of height $t+1$ in time and circumference greater than $2(t+2)+3$ in space. Use the actual computation between the expanding boundaries, dormant elsewhere, stopping at time $t$. Put the reset row at time zero and the reset column at the initial centre. Take the product with the two extra cycles just constructed. This is a perfect action. Finally, for \emph{any} machine take arbitrarily large space and time periods, make all symbols dormant with the continuation bit set, and use the same reset rules. Only the intersection of the two reset slices can fail. Its fraction tends to zero, giving $v(\phi)=1$ in every instance. This completes the reduction.
+\end{proof}

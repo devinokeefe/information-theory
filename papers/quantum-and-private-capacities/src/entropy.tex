@@ -1,0 +1,187 @@
+\section{Saturation of the two physical halves}\label{s:entropy}
+
+Continue under~\eqref{e:hyp} and refine the classical data to
+\[
+                     W=(C_0,P,\mathsf H,T).
+\]
+Write $U=(U_i)_{i\in\mathcal I}$ for the unmeasured logical slots, $N_0=|\mathcal I|$ and $V$ for the $2n$ physical qubits after the physical instruments, signs and basis changes. Given $W$, the state of $UV\mathsf L$ is independent of the routing $t$. The decoders of Lemma~\ref{l:local} are kept fixed under this refinement. Whenever a sum runs over the available slots we average it over the classical data determining that set. Thus a constant two per slot contributes $2\E N_0=2(1-\beta)n$. A sum with a decoder output $p_i$ uses a separate experiment for each summand.
+
+\subsection{The entropy budget}
+At a fixed $i$, condition for now on $i\in\mathcal I$. Write $(p_i,o_i,Z_i)$ for the decoder's clique, orientation and output qubit. For any extension by a system $B'$ disjoint from $U_i,K$, preserving their state with $W,t$, we have
+\begin{equation}\label{e:spend}
+ I(U_i:K|W,t,B')
+       \ \ge\ 2+I(U_i:p_i|W,t,B')-\epsilon_i ,
+                       \qquad \sum_i\epsilon_i=o(n).
+\end{equation}
+Indeed data processing on $K$ and the chain rule give the clique term, a nonnegative orientation term, and
+$I(U_i:Z_i|W,t,B',p_i,o_i)$. Given the classical flags, the logical signs, clique processing and selection are a channel on $U_i$. For its selected qubit $A_i$ the last information is bounded below by
+\[
+      S(A_i|W,t,B',p_i,o_i)-S(A_i|Z_i,W,t,B',p_i,o_i).
+\]
+The ideal Bell pair times the remaining marginal gives $1-(-1)=2$. On each classical branch~\eqref{e:replace} bounds the trace error by four times the square root of the Bell infidelity, for every extension. Apply~\eqref{e:AF} twice with dimension two. The resulting losses $\epsilon_i$ are independent of $B'$ and sum to $o(n)$ by Lemma~\ref{l:local}, since conditioning on availability divides the mean errors by $1-\beta$.
+
+For a clique $p$, let $\Pi_p$ be its logical projection and let $\mathcal E_p$ retain the in-clique block and replace the complementary block by a fixed letter in $C_p$, discarding cross terms. This local channel changes any joint state by at most $2\sqrt e+e$ in trace norm for leakage $e=\Tr((I-\Pi_p)\rho_{U_i})$. Indeed projecting a purification without normalizing costs at most $2\sqrt e$ and the replacement adds mass $e$. The new conditional entropy of $U_i$ is at most two. Thus by~\eqref{e:AF} with dimension $D$,
+\begin{equation}\label{e:spendsupport}
+               S(U_i|p_i,W,t,B')\le 2+\epsilon_i',
+                       \qquad \sum_i\epsilon_i'=o(n).
+\end{equation}
+Here and below, bounded continuity errors vanishing at zero sum to $o(n)$ when their nonnegative arguments do so, by splitting at a fixed small threshold and then decreasing it.
+
+Choose any order of $\mathcal I$ determined by $W$ or independent extra randomness, adjoining that randomness to the conditioning. Take $B'=U_{<i}$, the preceding slots. Multiply the one-site inequalities by the availability probabilities before summing. The left side of~\eqref{e:spend} then sums to
+\[
+                 I(U:K|W,t)\le 2n+2\E\log\dim\mathsf L .
+\]
+As $\E\log\dim\mathsf L=o(n)$ and $\E N_0=n-o(n)$, we obtain
+\[
+    I(U:K|W,t)\ge 2n-o(n),\qquad
+    \sum_{i\in\mathcal I} I(U_i:p_i|W,t,U_{<i})=o(n).
+\]
+The bounds are uniform over such orders. Adding the clique information back to~\eqref{e:spendsupport} gives $S(U|W)=S(U|W,t)\le2n+o(n)$ by the chain rule.
+
+Take also $B'=(G_{\bar t},U_{<i})$ in~\eqref{e:spend}. In either chain, dropping $\mathsf L$ after summation costs at most $2\E\log\dim\mathsf L$. The new chain and the original chain with routing reversed give
+\[
+ I(U:G_t|G_{\bar t},W,t)\ge2n-o(n),\qquad
+ I(U:G_{\bar t}|W,t)\ge2n-o(n).
+\]
+Their sum is $I(U:V|W)$ by independence of the routing. Since $S(V|W)\le 2n$ and $I(U:V|W)\le2\min\{S(U|W),S(V|W)\}$, it follows that
+\begin{equation}\label{e:saturation}
+ \begin{gathered}
+   I(U:V|W)=4n-o(n),\qquad
+   S(U|W)=2n+o(n),\\
+   S(V|W)=2n-o(n),\qquad S(UV|W)=o(n).
+ \end{gathered}
+\end{equation}
+
+\subsection{Predicting cliques without the quantum decoder}
+Let $X_i$ be the computational letter of $U_i$, and $X$ the array if all available slots are measured. For every order as above, the chain rule and the total clique information estimate imply
+\begin{equation}\label{e:prefixentropy}
+       \sum_{i\in\mathcal I}\big[2-S(U_i|p_i,W,t,U_{<i})\big]=o(n).
+\end{equation}
+Indeed this sum is $2\E N_0-S(U|W)$ plus the sum of the clique information terms. Apply $\mathcal E_{p_i}$ at the next site, separately in each summand. The total change of the entropies is $o(n)$ by the leakage estimate. For the changed state $\widetilde\rho$ in each conditional branch, the deficit is now nonnegative and equals
+\[
+    2-S(U_i|U_{<i})_{\widetilde\rho}
+       =D\left(\widetilde\rho_{U_i U_{<i}}\,
+              \middle\|\,\frac{\Pi_{p_i}}4\otimes\rho_{U_{<i}}\right)
+\]
+since the prefix marginal is unchanged. Pinsker, Cauchy--Schwarz and the trace error of the replacement thus give
+\begin{equation}\label{e:prefixclose}
+  \E\sum_{i\in\mathcal I}\left\|
+         \rho_{U_i U_{<i}\mid p_i,W,t}-
+          \frac{\Pi_{p_i}}{4}\otimes\rho_{U_{<i}\mid p_i,W,t}
+          \right\|_1=o(n).
+\end{equation}
+The expectation over $p_i$ is inside its own summand. Forgetting that output leaves the original logical marginal unchanged.
+
+\paragraph{Dephasing on a large subset}
+We claim
+\begin{equation}\label{e:xentropy}
+                            H(X|W)=2n+o(n).
+\end{equation}
+Fix $W=w$ and put $r=N_0(w)$. For $i\notin B$, with $i$ and the set $B$ taken from the available slots, put
+\[
+       d_{i,B}(w)=
+       \|\rho_{U_i U_B\mid w}-\Delta_i(\rho_{U_i U_B\mid w})\|_1 ,
+\]
+where $\Delta_i$ dephases slot $i$ in the letter basis. This quantity can only decrease when $B$ is shortened. For $0\le k<r$ let $\bar d_k(w)$ be its mean for a uniform $k$-set $B$ and a uniform next $i$ in its complement. This is the prefix and next-site law of a uniform order. The comparison state in~\eqref{e:prefixclose} is invariant under $\Delta_i$. Averaging out $p_i,t$ and using contractivity bounds $d_{i,B}$ by twice the corresponding mean distance there. Hence
+\[
+                      \E_W\sum_{k=0}^{r-1}\bar d_k(W)=o(n).
+\]
+All such sums are empty for $r=0$.
+
+Fix $0<\eta<1$ and independently choose a uniform subset $S$ of the available slots of size $l=\lfloor(1-\eta)r\rfloor$. For $l\ge1$,
+\[
+  \E_{S\mid w}\sum_{i\in S} d_{i,S\setminus\{i\}}(w)
+       = l\,\bar d_{l-1}(w)
+       \le\frac{l}{r-l+1}\sum_{k=l-1}^{r-1}\bar d_k(w)
+       \le\frac1\eta\sum_{k=0}^{r-1}\bar d_k(w).
+\]
+Indeed one can first choose a uniform $i$ and then a nested sequence of uniform subsets avoiding it. This proves monotonicity of $\bar d_k(w)$. For $l=0$ use zero on the left. Thus for fixed $\eta$ the sum of trace errors is $o(n)$ in expectation. Dephase $S$ one slot at a time. Earlier dephasings contract the next trace error, and each entropy change is a conditional entropy change on dimension $D$ since the other marginal is fixed. By~\eqref{e:AF} the total mean entropy change is $o(n)$.
+
+The omitted $r-l\le\eta n+1$ slots change either full entropy by at most $(\eta n+1)\log D$, by the conditional entropy dimension bound. The subset positions were sampled independently given $W$. Consequently the limit superior of $|H(X|W)-S(U|W)|/n$ is at most $2\eta\log D$ for every fixed $\eta$. Letting $\eta$ decrease and using~\eqref{e:saturation} proves~\eqref{e:xentropy}.
+
+\paragraph{A short prefix and a common prediction}
+Use a fresh uniform order. Measuring the prefix and the next slot in~\eqref{e:prefixclose} gives, writing $u_p$ for the uniform law on $C_p$,
+\[
+ \E\sum_{i\in\mathcal I}\left\|
+        \law(X_i|W,t,p_i,X_{<i})-u_{p_i}\right\|_1=o(n).
+\]
+This is an average of conditional distances since the comparison uses the same prefix marginal. By continuity on the fixed letter alphabet, the corresponding sum of conditional entropies is $2\E N_0+o(n)$. The sum without conditioning on $p_i$ equals $H(X|W)$ by the chain rule, because ignoring the decoder leaves the same joint law of $X$ for every $t$. By~\eqref{e:xentropy},
+\[
+               \sum_{i\in\mathcal I} I(X_i:p_i|W,t,X_{<i})=o(n).
+\]
+Pinsker for these conditional mutual informations and the triangle inequality therefore give
+\[
+   \E\sum_{i\in\mathcal I}\|
+       \law(X_i|W,X_{<i})-u_{p_i}\|_1=o(n).
+\]
+Here the law given $W$ and the measured prefix is independent of $t$.
+
+For a set $B$ of prefix positions and a result $X_B$, predict $p_i^*$ for each $i\notin B$ by minimizing the distance of $\law(X_i|W,X_B)$ to $u_p$, with a fixed tie rule. Use arbitrary predictions on null records. Distinct clique laws have $\ell^1$ separation at least $3/2$, since their supports intersect in at most one letter. A wrong prediction for $p_i$ therefore costs at least $3/4$ in the last distance.
+
+At $W=w$ let $a_{i,B}(w)$ be this prediction's error probability in the separate experiment measuring $B$ and decoding $i$. Average over $t$, the prefix outcomes and the decoder results. Define $\bar a_k(w)$ with the same uniform prefix and next-site law as $\bar d_k(w)$. We just proved
+\[
+                        e_n=\frac1n\E_W\sum_{k=0}^{r-1}\bar a_k(W)
+                                  \longrightarrow 0 .
+\]
+Choose the density from the ensemble before drawing any records. For example, set
+\[
+       \eta_n=\min\{1/2,\sqrt{e_n+1/n}\},\qquad
+                    \eta_n\to0,\qquad e_n/\eta_n\to0 .
+\]
+Draw a uniform order and, independently given $r$, a length $k$ uniform in $\{0,\ldots,L\}$, $L=\lfloor\eta_n r\rfloor$. Use its first $k$ positions as $\mathcal B_0$. For $r>0$,
+\[
+ \E_{\mathcal B_0\mid w}\sum_{i\in\mathcal I\setminus\mathcal B_0}
+             a_{i,\mathcal B_0}(w)
+    =\frac1{L+1}\sum_{k=0}^L(r-k)\bar a_k(w)
+    \le\frac1{\eta_n}\sum_{k=0}^{r-1}\bar a_k(w).
+\]
+For $r=0$ the sum is zero. Thus one measured prefix gives predictions at all remaining sites with total expected error $o(n)$. The positions depend only on the exogenous branch choices and independent randomness. This argument requires no simultaneous execution of the decoders.
+
+\subsection{Converting the logical slots into qubits}
+Let $W_1$ include $W$, the sampled order and length, and the actual computational results $X_{\mathcal B_0}$. Put $\UU_0=\mathcal I\setminus\mathcal B_0$. At each $i\in\UU_0$ use $\mathcal E_{p_i^*}$, apply the logical signs for the predicted clique using the input labels and identify its letters with two qubits by~\eqref{e:quat}. Use fixed pure qubit pairs at the other $n-|\UU_0|$ slots, of expected number at most $(\beta+\eta_n)n$. Call the resulting $2n$ qubits $U'$. These operations and all predictions are independent of the routing given $W_1$.
+
+\paragraph{The two errors after prediction}
+Write $\rho^{W_1}$ for the conditional state immediately before the replacements. For $i\in\UU_0$, let $b_i(W_1,t)$ be the Bell infidelity after the predicted embedding and the original decoder on $K$, using its orientation to select one of the two logical qubits and averaging its outcomes. Then
+\[
+ \E\sum_{i\in\UU_0}
+        \Tr\big((I-\Pi_{p_i^*})\rho^{W_1}_{U_i}\big)=o(n),
+             \qquad
+ \E\sum_{i\in\UU_0} b_i(W_1,t)=o(n).
+\]
+To see this, first use the decoder's clique at $i$. Prefix measurements on other slots leave the required marginal unchanged upon averaging their outcomes, and omitting measured slots drops nonnegative losses. Lemma~\ref{l:local} therefore still bounds both totals. On agreement of the two cliques the channels at $i$ coincide. Disagreement costs at most its probability in each estimate, and the decoder on $K$ commutes with the logical operations for fixed $W_1$. Processing other logical slots has no effect on this marginal. The decoder continues to use only $i,C_0,t$ and $K$.
+
+\paragraph{Entropy after the logical changes}
+We have
+\begin{equation}\label{e:qubits}
+ S(U'|W_1), S(V|W_1)\ge2n-o(n),\qquad S(U'V|W_1)=o(n).
+\end{equation}
+Indeed adjoining the random positions and length costs nothing given $W$. Removing the measured logical slots changes the entropy of any of the three arrays in~\eqref{e:saturation} by at most $\E|\mathcal B_0|\log D$ when the results are forgotten. Conditioning on the results then reduces each remaining entropy by at most a further $\E|\mathcal B_0|\log D$. For the clique replacements telescope one slot at a time before the isometries. Each step leaves the remaining marginal unchanged, and its trace error is bounded using that slot's original leakage since previous steps were local at fixed $W_1$. By the first error estimate and~\eqref{e:AF} with dimension $D$, the total entropy cost is $o(n)$. The signs, clique isometries and pure padding preserve these entropies.
+
+\paragraph{Haar outcomes and a routed half}
+On every logical qubit measure the rank-one Haar POVM with density $2\proj{\psi}$ relative to uniform measure on pure qubit states. Write $M$ for all outcomes and $M_i$ for the two outcomes at slot $i$. Data processing from the tracial reference gives
+\[
+       0\le -H(M|W_1)\le 2n-S(U'|W_1)=o(n).
+\]
+In a separate experiment at each $i\in\UU_0$ apply the original decoder. By data processing and the chain rule,
+\[
+ I(M_i:K|W_1,t)\ge I(M_i:Z_i|W_1,t,p_i,o_i)
+                 \ge I(M_{i,o_i}:Z_i|W_1,t,p_i,o_i),
+\]
+where $M_{i,o_i}$ is the outcome selected by the orientation. These inequalities hold on the event of availability, determined by $W_1$. For a Bell pair the selected outcome leaves the decoded partner in the conjugate pure state and its average is tracial, giving one bit of information. In each branch the trace error from the Bell pair is at most twice the square root of the infidelity, and measurement contracts it. Apply~\eqref{e:AF} to the entropy of $Z_i$ before and conditional on this outcome. The summed loss is $o(n)$ by the second error estimate, even when a branch has small probability. Including padded slots by nonnegativity gives
+\[
+                       \sum_{i=1}^n I(M_i:K|W_1,t)\ge n-o(n).
+\]
+
+All these mutual information terms use marginals of a single state of $M,K$ before any decoder is run. Conditional subadditivity and $H(M_i|W_1)\le0$ give
+\[
+ \begin{aligned}
+ I(M:K|W_1,t)
+ &\ge \sum_{i=1}^n I(M_i:K|W_1,t)+H(M|W_1)-\sum_{i=1}^n H(M_i|W_1)\\
+ &\ge n-o(n).
+ \end{aligned}
+\]
+Here the full law of $M$ given $W_1$ is independent of $t$. The conditional subadditivity step follows also by expanding the difference into the sum of $I(M_i:M_{<i}|K,W_1,t)$. The classical densities are bounded at each finite blocklength and the quantum side is finite, so the information identities apply with the relative-entropy convention of Section~\ref{s:prelim}. Dropping $\mathsf L$ costs at most $2\E\log\dim\mathsf L=o(n)$ once. Since $S(G_t|W_1,t)\le n$ and the conditioning on $M,W_1,t$ is classical, we obtain
+\begin{equation}\label{e:transversal}
+                             S(G_t|M,W_1,t)=o(n).
+\end{equation}
+The choice of one qubit in each physical slot is still independent and fair. This is the hypothesis on complementary halves used in the next section.

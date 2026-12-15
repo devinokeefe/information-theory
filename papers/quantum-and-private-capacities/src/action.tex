@@ -1,0 +1,59 @@
+\section{A finite test of the wiring}\label{s:action}
+
+Fix a Boolean subgroup test $\phi$ with $g\ge1$ generators and $k\ge1$ queried words. By adjoining unused generators we take $g$ to be a power of two. One channel use will represent one point of a proposed action. It has $g$ \emph{logical} slots $U$ and $g$ \emph{physical} slots $V$, one of each for each generator. The quantum input on these slots will be unrestricted. We first describe the labels on a computational basis of the other input registers. They are local to a single use.
+
+\subsection{Words as transport rules}
+For each query $w$ choose a public input bit $b_{w,0}$ and a hidden colour $f_{w,0}$ from a three-element set. Store a sequence of pairs $(b_{w,l},f_{w,l})$, $1\le l\le |w|$, as hidden reports. There is one hidden declaration $d_w$ claiming that $w$ moves this point. We impose the following local restrictions on allowed basis labels, using $L_w=|w|$:
+\begin{equation}\label{e:hard}
+ \begin{aligned}
+ d_w=0 &\ \Longrightarrow\ b_{w,L_w}=b_{w,0},\\
+ d_w=1 &\ \Longrightarrow\ f_{w,L_w}\ne f_{w,0}.
+ \end{aligned}
+\end{equation}
+For an empty word these rules force $d_w=0$.
+
+Write the word in walking order as steps $s_1,\ldots,s_{L_w}$. Our updates use the steps in reverse order. On an action with generator permutations $P_u$, the intended relation for the pair $B_{w,l}=(b_{w,l},f_{w,l})$ is
+\begin{equation}\label{e:transport}
+                  B_{w,l}(x)=B_{w,l-1}(s_{L_w-l+1}x),
+\end{equation}
+where a step acts as $P_u$ or $P_u^{-1}$. Thus $B_{w,L_w}(x)=B_{w,0}(w(x))$. A matching from logical slot $(x,u)$ to physical slot $(P_ux,u)$ can enforce~\eqref{e:transport} by equality of two symbols. For step $+u$ put $B_{w,l}$ on the logical side and $B_{w,l-1}$ on the physical side. For $-u$ interchange the two. Include these fields for every occurrence, in a common fixed order.
+
+The logical symbol $a$ consists of its generator name, a public four-valued tag and all the indicated logical fields. The physical symbol $z$ consists of the generator name, a hidden tag report and the corresponding physical fields. Use the same finite alphabet $\Acal$ for $a,z$, with generator names distinguishing the types. All the initial probe bits and logical tags have freely selectable public values. On the physical side include the entire vector $d=(d_w)_w$ separately, at every generator. Let $R=\phi(d)$, and allow an additional input bit $T$, required to be zero for $R=0$.
+
+Every action admits honest choices for all public inputs. Use true declarations, take the true reports, and properly colour the nontrivial cycles of each $w$ using the three colours for that word. A physical tag is the logical tag at its match. The point of using both colours and bits is that an inequality can witness movement on a cycle, whereas equality of a freely supplied bit with its transported value can test fixation.
+
+\subsection{Overlapping sets of four letters}
+Use a complete graph on $N\ge5$ central vertices. Each edge $p=\{v,w\}$ has private letters $p_0,p_1$, and determines a four-letter set
+\[
+                         C_p=\{v,w,p_0,p_1\}.
+\]
+We call $C_p$ a clique. Different cliques intersect in at most one letter. The letter alphabet has size $D=N^2$. Each central letter belongs to $d_l=N-1$ cliques and each private letter to $d_l=1$. Both $U$ and $V$ have this alphabet as orthonormal basis. Order the central letters first, and use the order by endpoints, then private index, on the private letters.
+
+We will use signs on the two endpoints of each edge. Their product is written $(-1)^{r_p}$, so the edge bits $r$ form a cochain with values in $\mathbb F_2$. Add a vertex coboundary by adding $t_v+t_w$ on every edge $vw$. The parity of each triangle is unchanged by such addition.
+
+Let $x(a)$ be the binary index of the symbol $a$ padded to $b=\lceil\log|\Acal|\rceil$ bits. Use the encoding
+\[
+       c(x)=\big((x_i)_{i=1}^b,(x_ix_j)_{1\le i<j\le b}\big).
+\]
+Use the bit string $(c(x(a)),0^k)$ on a logical slot and $(c(x(z)),d)$ on a physical one. Denote their common length by $q$. On the central graph reserve vertex-disjoint stars with $j$ leaves for $j=1,\ldots,q$, taking $N=1+4^{b_0}$ with the least positive exponent $b_0$ such that $N>2\sum_{j=1}^q(j+1)$ and using consecutive groups of vertices with first vertex the centre. Thus more than half the vertices are unused. A string determines the cochain consisting of precisely the stars at its one bits. Denote the resulting logical and physical cochains by $r^a$ and $s^{z,d}$.
+
+The logical sign on a pair of letters in a clique is the product of two vertex signs on that clique. Take the smaller central endpoint and both private letters positive, and use $(-1)^{r^a_p}$ at the larger endpoint. On the physical clique use $s^{z,d}_p$ in the same way. We need no pair sign outside the cliques.
+
+\begin{lemma}[Sign comparison]\label{l:sign}
+Fix a permutation $\pi$ of the central vertices. Suppose a set of triples $(a,z,d)$ satisfies, for every two of its members, that
+\begin{equation}\label{e:coboundary}
+        s^{z,d}+s^{z',d'}+\pi^*(r^a+r^{a'})
+              \quad\text{has zero parity on every triangle}.
+\end{equation}
+Then all declarations agree. If the set contains at least three distinct logical symbols, each member satisfies $z=a$.
+\end{lemma}
+
+\begin{proof}
+The two cochains $s^{z,d}+s^{z',d'}$ and $\pi^*(r^a+r^{a'})$ each have more than half their vertices isolated, so some vertex is isolated in both. On any edge not containing that vertex, its bit is the parity of the triangle it forms with the vertex. Thus the two cochains agree edge by edge. Comparing their nontrivial connected components, the star sizes identify all bits of the two strings of differences. This gives $d=d'$ and
+\[
+               c(x(z))+c(x(z'))=c(x(a))+c(x(a')).
+\]
+A zero difference forces equality of the two symbols on each side. A nonzero difference determines their unordered pair. Indeed choose a differing first-order bit $i$ and call the string with $x_i=1$ the first string. The differences of $x_ix_j$ give all its other bits, and the first-order differences give the second string. Finally compare one member to two others with three distinct logical symbols to fix the order.
+\end{proof}
+
+The channel will use one physical clique at a time, without ever learning a matching directly. Section~\ref{s:gluing} explains how the common vertex in two incident cliques fixes the relative signs of different experiments.

@@ -1,0 +1,31 @@
+\section{Finite implementations and checks}\label{s:checks}
+
+The accompanying source package includes nine Python modules for verification. The modules check finite formulas and conventions. None estimates a regularized capacity.
+
+\paragraph{One universal test}
+The program \texttt{observable.py} implements the local table of Appendix~\ref{s:score}. It lists $352$ nonlocal colour-bit reads and $84$ nonempty fixed-point queries after free cancellation and removal of repeats. The module \texttt{fixed\_test.py} implements the two remaining reductions. There are $38+352+84=474$ data queries before cycle marking. At each of the $1025$ positions check one return along the cycle, the marker and the data. This gives $487900$ queries in $103$ names, of total length $500675600$ in the walking convention used there. For three generators also check eligibility at the start and after each individual simulated letter, before any free cancellation. With repeated queries left in, the final list has
+\[
+             487900+103(1+500675600)=51570074803
+\]
+entries. Its definition is a finite query generator, so the table need not be stored. The sample tests exercise the local table, count the words symbolically and run the entire reduction on small cycle and slice examples. They do not expand the last list. The program \texttt{interpreter.py} compares the counter transitions to a direct reading of decimal commands for $121$ integers on five points and checks the first nine completion times.
+
+\paragraph{Local quantum calculations}
+The modules \texttt{checks.py} and \texttt{balanced.py} fix the random seeds and use the following small instances. The size of a local check is chosen independently of the universal test.
+\begin{itemize}[leftmargin=*]
+\item For $N=5$, the $25$-letter space has ten cliques. We check the physical resolution of identity, the conditional Schmidt weights of~\eqref{e:honest}, and the $65536$ patterns with $4096$ signs each. Integer weight totals and character orthogonality check the full resolution without storing $268435456$ matrices. We test all $60$ target supports against all $1024$ cochains and the pattern completion also at $N=17$.
+\item For both physical orientations, all four-letter sign choices and the six pairs, we check the conditional entropy of a residual, the tracial marginals under a real readout, and reconstruction of the skew blocks by the six-outcome measurement.
+\item With four bits of symbol and three declaration bits, we check all $120$ unordered pairs of different symbols. Independently we permute and switch star supports on $257$ vertices and test recovery through an isolated vertex.
+\item Spherical quadrature checks the constant $\cH\simeq0.27865248$ and the degree-four moment formula used in Section~\ref{s:haar}.
+\item A separate coherent model uses four values of each of the public mask and hidden register. The hidden controls prepare arbitrary three-qubit states. For twelve mixed inputs with coherence between the basis labels we check the isometry, dephasing on Bob's side, entropy cancellation under the two routings and the masking inequality~\eqref{e:raw}.
+\item Twelve coherent inputs test both Hadamard outcomes in~\eqref{e:signblock}, including the additional term from $A_1$ in~\eqref{e:fourrec}, and the real change of basis of the conjugation flag. We test the shifted-record inequalities on $150$ states with quantum side information.
+\item Exact arithmetic checks the reset construction~\eqref{e:carry} at sampled positions for periods from $1$ to $100$.
+\end{itemize}
+
+\paragraph{Further tests of the proofs}
+Four additional programs exercise the steps in
+Sections~\ref{s:thin}--\ref{s:private}. They test the sampling and
+decoder identities, the Haar profile and pair estimates, the matching and
+word comparisons, and the private prefix and record-removal steps. The
+check guide gives the individual commands, instances and expected outputs.
+
+These finite checks are intended to make normalization errors, basis conventions and incorrect use of the Fourier outcome easier to detect. The matching and consistency statements for unbounded blocklength use the analytical proof.

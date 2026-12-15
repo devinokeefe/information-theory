@@ -1,0 +1,88 @@
+\section{Removing tests at bounded entropy cost}\label{s:thin}
+
+The channel tests a fixed positive fraction of the uses. We will recover an action using a fraction tending to zero. Discarded outcomes might help predict many remaining qubits, so this reduction needs an entropy estimate.
+
+Work after Lemma~\ref{l:mask}. In the \emph{reduced experiment} the input labels are classical, the inactive logical slots are traced out and the masks are unobserved. Put
+\begin{equation}\label{e:deficits}
+       D_P=hA-H(P|G_t,Q,F),\qquad D_Q=S(Q|G_t,F).
+\end{equation}
+Allow fixed positive probabilities $p_a,p_b$ of tests (a),(b), with uniform choice of slot, reward probability $u$ and the remaining mass assigned to default. The branches are independent across uses and independent of the input. As in~\eqref{e:loss}, averaging over complementary routings gives $D_Q\ge0$ by weak monotonicity. Individual conditional contributions can have either sign.
+
+\begin{lemma}[A shifted record]\label{l:shift}
+Let $Y,\zeta$ be classical letters of the same finite abelian group of size $s$, with arbitrary quantum side $B$. Set $d_i=\log s-H(\zeta|B,Y+i\zeta)$ for $i=0,1$. Then
+\[
+ \log s-H(Y|B)\le d_0+d_1,\qquad
+ \log s-H(Y+\zeta|B)\le d_0 .
+\]
+\end{lemma}
+\begin{proof}
+Conditioning also on $Y$ shows $H(Y+\zeta|B)\ge H(\zeta|B,Y)$. On the other hand
+\[
+ H(Y+\zeta|B)=H(Y|B,\zeta)+I(\zeta:Y+\zeta|B)
+                 \le H(Y|B)+d_1 .
+\]
+\end{proof}
+
+\begin{lemma}[Thinning]\label{l:thin}
+Delete any prescribed proportions of the two kinds of active tests by independently changing them to default. Keep the reward probability $u$ unchanged. In the new reduced experiment,
+\[
+                  D'_P\le D_P,\qquad
+                  D'_Q\le D_Q+C D_P ,
+\]
+where $C$ depends only on $p_a,p_b$. The bound holds uniformly in the retention probabilities and the block input.
+\end{lemma}
+\begin{proof}
+Index a slot by $i=(x,j)$, with $x$ its use. Force test (a) or (b) at $i$, drawing all other uses as usual. In either choice $x\notin J$ and $T_x$ is copied. Put in $B_i$ the system $G_t$, the routing and physical flags, $J,R^h,T_{J^c}$, and all branch data, outcomes and residuals of the other uses. We suppress the fixed choice at $x$. In (a) an additional $X$ measurement gives $Y_i=(f_i,x_i)$, where $x_i$ denotes its binary result. In (b) the observation is $Y_i+\zeta_i$. The pre-shift law, including $B_i$ and $\zeta_i$, is identical in the two experiments.
+
+Write $d_{i,0},d_{i,1}$ for the deficits of Lemma~\ref{l:shift} in this comparison. For each slot, the actual deficit of $\zeta_i$ given $G=(G_t,Q,F)$ is an average over branch choices of nonnegative deficits. Retain the two choices just described, of probabilities $p_a/g,p_b/g$. Measuring $Q_i$ in (a) can only reduce the deficit. Since the $\zeta_i$ are distinct coordinates of $P$,~\eqref{e:publicdef} gives
+\[
+                 \sum_i \frac{p_a d_{i,0}+p_b d_{i,1}}{g}
+                       \le D_P .
+\]
+In (a) put $a_i^f=\log m-H(f_i|B_i)$ and $a_i^x=1-H(x_i|B_i,f_i)$. The shift estimate and dephasing in the $X$ basis give
+\begin{equation}\label{e:thinlocal}
+       a_i^f+a_i^x\le d_{i,0}+d_{i,1},\qquad
+       S(Q_i|B_i,f_i)\ge -a_i^x .
+\end{equation}
+Indeed the dephasing mixes the state equally with its $X$ conjugate, increasing the conditional entropy by at most one bit. In (b) the deficit of the reported outcome given $B_i$ is at most $d_{i,0}$.
+
+\paragraph{Deleting the quantum systems}
+Keep the old settings and the independent deletion coins. Denote the deleted and retained residuals by $Q_d,Q_r$. Conditional on the original flags and coins the change in the residual entropy is
+\[
+                  -S(Q_d|G_t,F,\text{coins},Q_r).
+\]
+Expand by the chain rule. Conditioning each deleted qubit on every other residual gives an upper bound on the change by strong subadditivity. Each such conditional entropy has lower bound $H(x_i|B_i,f_i)-1$ in its (a) comparison, also pointwise in the classical data. Since deletions are independent given the settings, averaging and bounding their probabilities by one costs at most $\sum_i(p_a/g)a_i^x$.
+
+\paragraph{Deleting the classical records}
+Let $Z_d$ collect the deleted test outcomes, and $F_r$ the remaining flags including all settings and coins. The increase is $I(Q_r:Z_d|G_t,F_r)$. Upper bound the first entropy of $Z_d$ by its conditional log alphabet size. In the second entropy, condition each outcome on all the other outcomes and all residuals at other uses, restoring deleted residuals there in the original joint state. This lowers the entropy by strong subadditivity. The resulting upper bound on the increase is
+\[
+                    \sum_i (p_a a_i^f+p_b d_{i,0})/g .
+\]
+Both deletions together thus cost at most $C D_P$ with
+$C=\max\{(p_a+p_b)/p_a,p_a/p_b\}$. All changes so far process only the conditioning side of $H(P|G_t,Q,F)$.
+
+Summing a deleted instrument and tracing its output simply traces the logical input there, for every value of the classical controls. Its copy of $T_x$ agrees with default. Thus conditional on the new settings, each compatible old setting and coin record gives the same remaining state, including $P$. Forgetting these old data costs nothing and yields the asserted reduced experiment.
+\end{proof}
+
+\subsection{The sparse experiment}\label{ss:sparse}
+For $0<\beta<1$ use the probabilities
+\begin{equation}\label{e:sparse}
+   \Pr(\text{default})=1-\beta,\qquad
+   \Pr(\text{a})=\Pr(\text{b})=\tfrac12\beta(1-\beta),\qquad
+   \Pr(\text{reward})=\beta^2 .
+\end{equation}
+For fixed $p_a,p_b$ take $\beta$ sufficiently small that both desired test rates are available and suppose $0\le u\le\beta^2$. Thin the tests to these rates. Convert each resulting default to reward independently with probability
+\[
+                    \frac{\beta^2-u}{1-\beta(1-\beta)-u}.
+\]
+In the reduced experiment this removes the corresponding copies of $T$ at Eve. Given the old settings and coins, the increase of $D_Q$ is at most the entropy of the removed classical bits, hence at most $(\beta^2-u)h$ on average. The public deficit cannot increase. For a new reward the old setting no longer affects the state, so the old data can again be forgotten. This gives~\eqref{e:sparse} with the same input law and the same mean of $\sum_x R_x$.
+
+\begin{proposition}[Recovery of an action]\label{p:recovery}
+Fix the test $\phi$. In~\eqref{e:sparse} let $\beta\downarrow0$, $h\to\infty$, $n=gh$, with arbitrary block inputs. Suppose
+\begin{equation}\label{e:hyp}
+                   D_P=o(\beta n),\qquad D_Q\le o(\beta n).
+\end{equation}
+Then $\E\sum_{x=1}^h R_x\le h v(\phi)+o(h)$.
+\end{proposition}
+
+The assertion is along every such sequence, with no lower bound on $\beta n$. Sections~\ref{s:local}--\ref{s:gluing} prove it. For quantum capacity take $\beta=\sqrt u$ for $u>0$. By~\eqref{e:maskbound}, $\Delta\le uh$ at a block optimizer bounds both initial deficits by $O(uh)$. The preceding operations preserve this order. For any sequence $u\downarrow0$ and blocklengths, repeat the reduced block independently as many times as needed to make the total length tend to infinity. Both deficits add and the normalized mean reward is unchanged. Hence the proposition bounds that mean by $v(\phi)+o(1)$ uniformly over the original lengths. Equations~\eqref{e:loss},~\eqref{e:reward} and~\eqref{e:honestbound} then give the right derivative $v(\phi)$. The private construction can take a larger $\beta$. Throughout the sparse comparisons we keep the flags $J,R^h,T_{J^c}$ even when their entropy is linear.

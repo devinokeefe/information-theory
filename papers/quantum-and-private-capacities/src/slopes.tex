@@ -1,0 +1,150 @@
+\section{The limiting slopes at finite blocklength}\label{s:slopes}
+
+For the fixed subgroup test put
+\[
+ v_h=\max_{P_1,\ldots,P_g\ \mathrm{on}\ [h]}
+       \frac{1}{h}\sum_{x=1}^h
+       \phi\big((\ind_{\{w(x)\ne x\}})_w\big).
+\]
+This number is computable by a finite search. The set has exactly $h$ points.
+Write $a=A$ in the quantum construction and $a=A+1/8$ in the private
+construction, using the full public alphabet of the corresponding channel.
+Let $l_h(u)$ stand respectively for $q_h(\mn_u)$ and $p_h(\mc_u)$.
+
+\begin{theorem}\label{t:slopes}
+For either construction, $l_h(0)=a$ at every length. For a fixed test,
+\begin{equation}\label{e:blocklimit}
+ \begin{aligned}
+  &v_h\le\frac{l_h(u)-a}{u}\le1
+           &&(h\ge1,\ 0<u\le1/4),\\
+  &\lim_{u\downarrow0}\ \sup_{h\ge1}
+    \left(\frac{l_h(u)-a}{u}-v_h\right)=0 .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+The limit holds also along lengths varying with $u$. We give no modulus
+of convergence. Compare the entropy estimates in~\cite[Eqs.~(19)--(21)]{WangNP}
+and the channel comparison in~\cite[Proposition~4]{Xiao}, where the
+dimensions grow. Here one choice of the test fixes the dimensions.
+
+\begin{proof}
+The honest codes and the elementary upper bounds of
+Sections~\ref{s:instrument} and~\ref{s:private} give the endpoint and
+the first line. For an optimizer at positive $u$, let
+$\Gamma=h^{-1}\E\sum_{x=1}^h R_x$ denote its mean reward declaration.
+Equations~\eqref{e:loss}--\eqref{e:reward} or
+\eqref{e:ploss}--\eqref{e:pdim} give $(l_h(u)-a)/u\le\Gamma$.
+In the quantum case we may perform the indicated dephasing before
+using this estimate. The dephasing preserves the law of the declarations.
+
+\paragraph{An arbitrary sequence of optimizers}
+Choose any sequence $u_j\downarrow0$, positive integers $h_j$ and
+optimizers of length $h_j$, writing $\Gamma_j$ for their declarations.
+Take $r_j$ independent copies of each optimizer, using independent
+letters for the private ensemble. We can take $r_j\to\infty$ arbitrarily
+fast. Put $b_j=r_j h_j$ and $n_j=g b_j$. The repeated input need not be
+optimal at length $b_j$. Its information per use and $\Gamma_j$ are
+unchanged, since entropies add on product states and the private mean
+state is a product as well. In particular the summed nonnegative losses
+remain bounded by $u_j b_j$. All the reduction estimates apply to this
+input, or equivalently can be applied in each of the identical blocks.
+
+For clarity on the choice of scales, in the ordinary reduced experiment
+before thinning, let $\delta_j$ bound $D_P/b_j$ and $D_Q/b_j$ from above,
+with $\delta_j\ge u_j$. In the quantum case we can take $\delta_j=4u_j$
+by~\eqref{e:maskbound} and the chain rule. In the private case use
+$\delta_j=22u_j+4\varepsilon(u_j)$ from Section~\ref{s:private}. Thus $\delta_j\to0$ independently of
+the number of repetitions. Put $\beta_j=\sqrt{\delta_j}$.
+For large $j$ the probabilities of the two retained tests in
+\eqref{e:sparse} are below their original fixed positive probabilities.
+Lemma~\ref{l:thin} and the deletion of copies of $T$ in
+Section~\ref{ss:sparse} give
+\[
+ D'_P\le \delta_j b_j,\qquad
+ D'_Q\le (2+C)\delta_j b_j .
+\]
+The primed experiment satisfies~\eqref{e:hyp}, since
+$\delta_j b_j/(\beta_j n_j)=\beta_j/g\to0$. If needed choose the
+repetitions so that $\beta_j b_j\to\infty$. The mean reward declaration
+is still $\Gamma_j$. In the rest of this proof all little-oh terms are
+along this same sequence. In particular none require a specified relation
+between $h_j$ and $u_j$.
+
+\paragraph{Why interblock edges are rare}
+We need a refinement of Proposition~\ref{p:recovery} since its upper bound
+$v(\phi)$ allows all lengths. Partition the $b_j$ uses into the $r_j$
+specified blocks, with the same partition on the logical and physical
+sides. Consider the actual latent matching of Lemma~\ref{l:latent}
+\emph{before} the posterior prediction. Given the complete classical
+record used to form its state, the remaining systems are a product
+across these blocks. To verify this, start in the reduced experiment
+with independent inputs, including the classical labels. The branch
+choices, the restrictions to physical cliques and the initial logical
+observations act on single uses. Conditioning first on all their choices
+and outcomes and on the input labels preserves the product property.
+No joint decomposition of the repeated input is required. Subsequent
+prefix observations, local clique changes and sparse measurements use
+only individual slots. For a fixed history a local outcome applies a
+trace-nonincreasing map to one factor and leaves all the other factors
+unchanged. Normalizing divides just that factor by its trace. The
+argument iterates even if the choice at the next site depends on other
+blocks' earlier data. For continuous outcomes it applies to the
+conditional densities almost everywhere. Random seeds for choices can
+be included in the history. The quantum decoders on large sets in
+Section~\ref{s:local} enter only entropy and overlap estimates and
+are never applied to this state.
+
+Equivalently, one may refine any coarser record used for the matching
+by the full history just described. The matching and each target already
+chosen from the coarser record remain fixed upon refinement.
+The pair marginal across distinct blocks is then a mixture of products,
+so it is separable even on returning to the coarser record.
+The target in~\eqref{e:ideal} has four equal Schmidt coefficients
+$1/2$. The squared overlap with a pure product is at most $1/4$ by
+Cauchy--Schwarz, and convexity gives the same bound for a separable
+state. The target projector therefore distinguishes it from the target
+with probability difference at least $3/4$. The summed expected trace
+errors in Lemma~\ref{l:latent} are $o(n_j)$, so the expected number
+of interblock matches is $o(n_j)$.
+
+\paragraph{Completion using only the observed data}
+In Section~\ref{s:diagnosis} the estimated bijection $\widehat P$
+differs from the latent matching on $o(n_j)$ slots in expectation,
+including missing pairs. It too has only $o(n_j)$ interblock images
+in expectation. Discard from $\widehat P$ all interblock images and all
+images of the wrong generator type, the latter also numbering $o(n_j)$
+in expectation by Section~\ref{s:gluing}. For each block and each
+generator the retained edges are a partial injection between two
+sets of size $h_j$. Complete it by pairing unused indices in increasing
+order. These decisions use only the common data $\mathcal D$ and the
+fixed partition. In particular we never select edges by comparing with
+the latent matching or with any undisclosed probe bit.
+
+The modified permutations change only $o(n_j)$ images in expectation.
+Their inverses have the same bound on changed images. For a word of
+length $k$, a disagreement in the terminal point requires a first
+step on a changed edge. Each preceding path is a permutation, so the
+number of starts affected is at most the sum of these $k$ edge counts.
+There are only finitely many fixed words. Consequently the expected
+change in the sum of their Boolean scores is $o(b_j)$. The last step
+of Section~\ref{s:gluing} compared the declarations with the actual
+word bits of the originally completed permutations with $o(b_j)$
+expected errors. The same comparison thus holds here. Every new
+permutation preserves each block, so on \emph{each} block the sum of
+scores is at most $h_j v_{h_j}$, pointwise in the observations. Hence
+\[
+ b_j\Gamma_j\le r_j h_j v_{h_j}+o(b_j).
+\]
+This proves that the nonnegative secant excess tends to zero along
+the arbitrary sequence. If the supremum in~\eqref{e:blocklimit} did
+not tend to zero, one could choose a sequence of parameters decreasing
+to zero and lengths with excess bounded below by a fixed positive
+constant. The preceding conclusion rules this out.
+\end{proof}
+
+For either construction and any test $\phi$, the supremum of the
+secants over $h$ is the capacity secant because the baseline $a$ is
+independent of $h$. It lies between $v(\phi)=\sup_h v_h$ and that same
+number plus the supremum in~\eqref{e:blocklimit}. In particular both
+right derivatives equal $v(\phi)$.
