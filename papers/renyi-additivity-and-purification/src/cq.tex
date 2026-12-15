@@ -1,0 +1,67 @@
+\section{Additivity by stationarity}\label{s:cq}
+
+The counterexamples use quantum degrees of freedom on both sides. In the fully classical problem Tomamichel and Hayashi \cite[Appendix~A-C]{TH} used product stationarity for independent copies, and Lapidoth and Pfister \cite[Lemma~12]{LP} proved additivity for arbitrary independent pairs. We first consider a single classical register and then give a short proof of the positive side of the quantum threshold up to order one. Both arguments use the fact that the stationarity equations respect tensor products. Compare the fixed-point method of Cheng and Gao \cite[Proposition~23]{CG} at orders above one.
+
+\subsection{A classical register}
+
+\begin{proposition}\label{p:cq}
+For $1/2\le\alpha<1$, $I_\alpha$ is additive on products of pairs of classical--quantum states with the classical registers on the same side.
+\end{proposition}
+
+At $\alpha=1/2$ this is already a consequence of Kochanowski \cite[Corollary~2.6, Lemma~4.2 and Remark~4.3]{Multi}. Indeed for a classical--quantum ensemble $(p_i,\rho_i)$ take the completely positive map
+\[
+   X\longmapsto \bigoplus_i p_i\sqrt{\rho_i}X\sqrt{\rho_i}.
+\]
+Its output $(1,1/2)$ quasi-norm on a density matrix is $J(X)$ below at $\alpha=1/2$. The cited result gives multiplicativity of the induced $1\to(1,1/2)$ norm. In the interior the corresponding input index $\alpha/(1-\alpha)$ exceeds one.
+
+\begin{proof}
+Write $\rho=\sum_i p_i\proj i\ot\rho_i$, omitting null letters. Pinch the first test by phase invariance and separate concavity. Maximizing its resulting probabilities by scalar H\"older's inequality gives
+\[
+     F_\alpha(\rho)^{1/\alpha}
+       =\max_{B\ge0,\ \Tr B=1} J(B^\beta),\quad
+     J(X)=\sum_i p_i
+        \left(\Tr(\sqrt{\rho_i}X\sqrt{\rho_i})^\alpha\right)^{1/\alpha}.
+\]
+The positive Schatten $\alpha$ anti-norm is concave and increasing. For concavity use homogeneity and normalize two positive summands by their respective anti-norms, then apply concavity of the trace power. Thus $J$ is concave and increasing, and so is $B\mapsto J(B^\beta)$.
+
+First assume the $\rho_i$ are invertible. Any maximizing $B$ is then invertible. If $B$ is singular, replacing it by $(1-\varepsilon)B+\varepsilon I/d$ increases all zero eigenvalues of $\sqrt{\rho_i} B^\beta\sqrt{\rho_i}$ to at least $c\varepsilon^\beta$. The other eigenvalues stay at least $(1-\varepsilon)^\beta$ times their former values. Since $\alpha\beta<1$, this improves the objective.
+
+Let $W$ be the gradient of $J$ at $B^\beta$. Stationarity gives
+\[
+       D(B^\beta)[W]=cI
+          \quad\Longleftrightarrow\quad
+       W=(c/\beta) B^{1-\beta},
+\]
+where $D(B^\beta)$ denotes the derivative of the power map at $B$. In an eigenbasis this derivative is entrywise multiplication by the strictly positive symmetric divided differences, so it is self-adjoint and invertible. For a single summand, putting $Y_i=\sqrt{\rho_i} B^\beta\sqrt{\rho_i}$ gives its gradient, before weighting, as
+\[
+     (\Tr Y_i^\alpha)^{1/\alpha-1}\sqrt{\rho_i}Y_i^{\alpha-1}\sqrt{\rho_i}.
+\]
+These matrices tensorize for product tests and product letters. Thus the full gradient at a product of optimizers is the product of their gradients, satisfying the same stationarity equation. Concavity makes the product optimal. Taking limits of invertible letter states proves the result in full generality.
+\end{proof}
+
+\subsection{The positive side of the threshold}
+
+For completeness we give an argument for the part $2/3\le\alpha<1$ of Burri's additivity result \cite[Theorem~3(d)]{Burri}, including the endpoint. No optimizer on a dual system is needed. Here $0<\beta\le1/2$, so $A^\beta\ot B^\beta$ is jointly concave in the positive order, as in Section~\ref{s:dec}. Consequently the full objective in \eqref{e:objective} is jointly concave.
+
+First let $\rho$ be positive definite. Every maximizing pair $A,B$ is positive definite. Otherwise replace each density $D$ by $(1-\varepsilon)D+\varepsilon I/\dim D$. The matrix
+\[
+        Y=\sqrt\rho(A^\beta\ot B^\beta)\sqrt\rho
+\]
+then has all eigenvalues bounded below by $c\varepsilon^{2\beta}$, and each ordered eigenvalue remains at least $(1-\varepsilon)^{2\beta}$ times its former value by operator monotonicity. A zero eigenvalue gives a gain of at least $c^\alpha\varepsilon^{2(1-\alpha)}$ in the trace power, exceeding the $O(\varepsilon)$ loss elsewhere.
+
+At an interior optimizer put
+\[
+     W_A=\Tr_B\!\left[(I\ot B^\beta)\sqrt\rho\,Y^{\alpha-1}\sqrt\rho\right],
+     \qquad
+     W_B=\Tr_A\!\left[(A^\beta\ot I)\sqrt\rho\,Y^{\alpha-1}\sqrt\rho\right].
+\]
+The two partial gradients are $\alpha D(A^\beta)[W_A]$ and $\alpha D(B^\beta)[W_B]$. As in the preceding proof, they are scalar precisely when $W_A$ is proportional to $A^{1-\beta}$ and $W_B$ to $B^{1-\beta}$. At a product of two such pairs for two states, the matrices $Y,W_A,W_B$ all factor. The two scalar-gradient conditions therefore persist, and joint concavity makes the product a global maximizer. This proves multiplicativity of $F_\alpha$ and hence additivity of $I_\alpha$ for full-rank states. Continuity in \eqref{e:objective} removes the rank restriction. At order one the conclusion follows from ordinary entropy additivity.
+
+For $1<\alpha<\infty$ use \cite[Proposition~23(3)]{CG}. To see directly that this includes infinity by passage to a limit, put $C=A\ot B$ and $s=(\alpha-1)/\alpha$. On $\supp\rho\subseteq\supp C$ we have
+\[
+  \widetilde D_\alpha(\rho\Vert C)
+   =s^{-1}\log\norm{\sqrt\rho\,C^{-s}\sqrt\rho}_\alpha
+       \longrightarrow \log\norm{\sqrt\rho\, C^{-1}\sqrt\rho}_\infty
+       =\widetilde D_\infty(\rho\Vert C).
+\]
+Inverses are on the support and all these divergences are infinite if support inclusion fails. Testing any fixed admissible $C$ gives the upper limit for the minimized quantity. For the lower limit take a convergent subsequence of nearly minimizing products $C_\alpha\to C$ along orders realizing the lower limit. For $\delta>0$ replace $C_\alpha^{-s}$ by $(C_\alpha+\delta I)^{-s}$ to obtain a lower bound by operator monotonicity, and bound the Schatten norm below by the operator norm. The resulting limit is $\log\norm{\sqrt\rho(C+\delta I)^{-1}\sqrt\rho}_\infty$. As $\delta$ decreases to zero this tends to $\widetilde D_\infty(\rho\Vert C)$, including divergence if the support condition fails. Hence the minimized values converge, and additivity passes to infinity.

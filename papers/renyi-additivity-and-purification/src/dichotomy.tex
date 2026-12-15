@@ -1,0 +1,179 @@
+\section{Finite attainment and the size of the error}\label{s:dichotomy}
+
+Assume $1/2<\alpha<2/3$. Use the optimal $R,T$ from \eqref{e:T} and set
+\begin{equation}\label{e:tilt}
+  v_x=T^{-1/2}R^{(\gamma-1)/2}k_x,\qquad
+  \omega=R^\gamma/T,\qquad
+  D=\{x:\norm{v_x}=1,\ v_x\text{ is an eigenvector of }R\}.
+\end{equation}
+Thus $\norm{v_x}\le1$ and $\omega=\sum_x q_x[v_x]$. Any expression of $\omega$ as a convex combination of the $[v_x]$ gives an optimal $q$, by undoing the invertible transformation. Throughout, $\asymp$ means upper and lower bounds by positive constants independent of $n$. Constants can depend on the state and on $\alpha$.
+
+\begin{theorem}[Finite lengths]\label{t:finite}
+In the notation of \eqref{e:tilt},
+\begin{equation}\label{e:dichotomy}
+ \frac{F_\alpha(\rho^{\ot n})}{T^{n\alpha/\gamma}}\asymp
+ \begin{cases}
+  1,&\omega\in\conv\{[v_x]:x\in D\},\\
+  n^{-\alpha/2},&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Equality in $F_\alpha(\rho^{\ot n})\le T^{n\alpha/\gamma}$ at length $n$ holds precisely when the vectors
+$v_{x_1}\ot\cdots\ot v_{x_n}$ with $x_i\in D$ contain an orthonormal basis of $(\C^r)^{\ot n}$.
+\end{theorem}
+
+Taking logarithms gives bounded excess in the first case and
+\[
+  I_\alpha(\rho^{\ot n})-nI_\alpha^\infty(\rho)
+       =\frac{\alpha}{2(1-\alpha)}\log n+O(1)
+\]
+in the second. The exact criterion is a zero-error coding question. Form the simple graph $G$ on $D$ with an edge between distinct letters having nonorthogonal vectors. The strong power $G^{\boxtimes n}$ joins distinct words when each pair of corresponding letters is equal or adjacent. The criterion is precisely an independent set of size $r^n$ in this graph, since two product vectors are orthogonal exactly when some pair of their factors is orthogonal. We use $\conv\varnothing=\varnothing$.
+
+\subsection{Equality}
+It suffices to prove the basis criterion at $n=1$. The optimal matrix, $T$, and the vectors in \eqref{e:tilt} tensorize. A product of unit vectors is an eigenvector of $R_n$ exactly when each factor is an eigenvector of $R$, since the logarithm of its spectral measurement is a sum of independent variables and their variances add. The product norm is one only if every factor has norm one.
+
+Suppose a test pair $A,B$ gives equality in \eqref{e:interp}. Both boundary estimates must be equalities because $0<t<1$. Equality at the right endpoint forces
+\begin{equation}\label{e:inside}
+       K V^\dagger(\sqrt A\ot\sqrt B)V K^\dagger=R.
+\end{equation}
+Indeed the pair $\diag(q),\diag(q)$ gives $R$ and attains the maximum. If the inside matrices differed, the midpoint of the input pairs would strictly improve the value by joint concavity in the positive order, invertibility of $S$, and strict concavity of the trace power. This contradicts \eqref{e:right}.
+
+Write $\xi_{xy}=\ip{v_x}{v_y}$. Testing \eqref{e:inside} against $R^{\gamma-1}/T$ gives
+\[
+    1=\sum_{xy}\xi_{yx}(\sqrt A)_{xy}(\sqrt B)_{xy}
+       \le\sum_{xy}\abs{(\sqrt A)_{xy}}\abs{(\sqrt B)_{xy}}\le1 .
+\]
+The first expression is real. Equality in Cauchy implies that the two absolute entry arrays agree. Their nonzero entries are confined to pairs of collinear unit vectors $v_x,v_y$. Consequently $A_{xx}=B_{xx}=s_x$, say, and both square roots, and hence $A,B$, are block diagonal according to these lines on the occupied letters.
+
+For $s_x>0$ put $a_x=\sqrt A\ket x/\sqrt{s_x}$ and $b_x=\sqrt B\ket x/\sqrt{s_x}$. At the left endpoint the rank-one summands in \eqref{e:left} are
+\[
+       \sqrt T\,s_x\ket{v_x}\bra{a_x\ot b_x}.
+\]
+A common norming contraction $C$ for the sum must send every $a_x\ot b_x$ to $v_x$, after choosing the phase of the trace pairing positive. Indeed every inner product in the weighted sum must equal one. The positive defect $I-C^\dagger C$ vanishes on each such vector, so their Gram matrices agree. Vectors $a_x\ot b_x$ from distinct occupied lines have disjoint coordinate supports. Hence those lines are orthogonal. Multiplying \eqref{e:inside} on both sides by $T^{-1/2}R^{(\gamma-1)/2}$ now gives
+\[
+     \omega=\sum_{xy} (\sqrt A)_{xy}(\sqrt B)_{xy}
+                     \ket{v_x}\bra{v_y}.
+\]
+Every nonzero term is supported on just one occupied line. Thus $\omega$ is diagonal in these lines, and since $\omega>0$ the lines span and diagonalize $R$.
+
+Conversely choose an orthonormal basis of $v_x$ from $D$ and let $\lambda_x$ denote the corresponding eigenvalues of $R$. Give these letters weights $s_x=\lambda_x^\gamma/T$, all others zero. Since $\norm{k_x}^2=T\lambda_x^{1-\gamma}$ on these letters, direct substitution in \eqref{e:L} gives $\Tr L(s)^\alpha=T^{\alpha/\gamma}$. This proves the criterion. In particular finite attainment implies the first case of \eqref{e:dichotomy}, also by subadditivity along multiples once the estimates are proved.
+
+\subsection{The bounded case}
+Suppose the convex hull condition holds. Choose an optimizer $q$ supported in $D$. Partition the law $q^{\ot n}$ by the ordered sequence of eigenvalues attached to its letters. Each such sequence specifies a tensor product of individual eigenspaces, with dimension $l$ and eigenvalue product $\lambda$. Different sectors are orthogonal, even if products coincide. Their probabilities are $\pi=l\lambda^\gamma/T^n$ by \eqref{e:tilt}. Within a sector, $k_{\xx}$ has fixed squared norm $l\lambda/\pi$ and conditional second moment $(\lambda/\pi)I$ there. Apply Lemma~\ref{l:sample} with $m=32l$ in each sector. Mix the resulting empirical laws with the true weights $\pi$. By \eqref{e:L} and the multiplicity bound after it, each sector contributes at least a constant times
+\[
+    l\big(\pi^{2\beta}l^{1-2\beta}\lambda/\pi\big)^\alpha
+         =(l\lambda^\gamma)^{3\alpha-1}\pi^{2-3\alpha}
+         =\pi T^{n\alpha/\gamma}
+\]
+to the trace. Summing, and using Theorem~\ref{t:reg}, proves the first case.
+
+\subsection{Spectral estimates in the logarithmic case}
+For the remainder of the proof assume that the convex hull condition fails. Measuring $-\log R$ in $\omega$ gives a bounded random variable with mean $\mu$ and positive variance. Otherwise $R$ would be scalar and all the letters with positive $q$-weight would belong to $D$. Group the spectrum of $R_n$ into intervals of unit logarithmic width, and define a reference dimension $L_j$ for each band by
+\begin{equation}\label{e:bands}
+  P_j=\ind_{[j,j+1)}(-\log R_n),\qquad
+  \lambda_j=e^{-j},\qquad
+  L_j=\frac{T^n\lambda_j^{-\gamma}}{\sqrt n},\qquad j\in\Z .
+\end{equation}
+
+\begin{lemma}\label{l:bands}
+There are constants $c,C>0$ and a projection $Q$ commuting with $R_n$ for each $n$ such that
+\begin{align}
+ \rank P_j &\le C L_j\exp\big(-c(j-n\mu)^2/n\big),\label{e:bandrank}\\
+ \Tr\omega^{\ot n}(I-Q)&\le C e^{-cn},\label{e:rare}\\
+ \max_{\xx}\norm{P_j Q k_{\xx}}^2 &\le C\lambda_j L_j.\label{e:bandmax}
+\end{align}
+\end{lemma}
+\begin{proof}
+Any nonconstant finitely supported real random variable has interval probabilities at most $C/\sqrt n$ on intervals of length one for a sum of $n$ independent copies. Indeed choose two distinct atoms, condition on the positions occupied by this pair and on the remaining values, and use the maximal binomial mass bound from Stirling's formula. The number of positions is below half its mean only with exponentially small probability. The number of binomial outcomes possible in the interval is bounded in terms of the separation of the two atoms.
+
+Now $\Tr\omega^{\ot n}P_j\asymp(\rank P_j)/(\sqrt n L_j)$. Split the independent observations into two groups of nearly equal sizes. If their sum is in the $j$th interval, one of the two groups deviates from its mean by at least $(\abs{j-n\mu}-1)/2$. Bound that tail by Hoeffding's inequality, and, conditional on these values, use the interval estimate for the other group. This proves \eqref{e:bandrank}, absorbing small deviations and small $n$ in the constants.
+
+If $D$ is empty take $Q=I$. Otherwise strictly separate the convex hull from $\omega$ by a Hermitian $J$ with
+\[
+          \Tr J\omega>\max_{x\in D}\ip{v_x}{Jv_x}.
+\]
+Pinching $J$ in the eigenspaces of $R$ preserves all these expectations, so take $J$ commuting with $R$. Let $Q$ project onto outcomes where the empirical mean of $J$ exceeds the midpoint of this strict gap. This proves \eqref{e:rare} by bounded-variable concentration.
+
+Write $v_{\xx}=v_{x_1}\ot\cdots\ot v_{x_n}$. If all but at most $\delta n$ letters lie in $D$, for sufficiently small fixed $\delta>0$, the squared projection of $v_{\xx}$ onto $Q$ is exponentially small. Apply the same concentration bound to the normalized nonzero factors, whose individual means are uniformly bounded, with the zero-vector case immediate. If more than $\delta n$ letters lie outside $D$, then either at least $\delta n/2$ letters have norm strictly less than one or some unit letter outside $D$ occurs at least $\delta n/(2d)$ times. In the former case the product norm is exponentially small. In the latter, the spectral law of $-\log R$ on that letter has positive variance. Conditioning on all other positions and using the interval estimate yields $\norm{P_jv_{\xx}}^2\le C/\sqrt n$. Since $Q$ commutes with the spectral projections, these estimates and
+\[
+                 k_{\xx}=T^{n/2} R_n^{(1-\gamma)/2}v_{\xx}
+\]
+prove \eqref{e:bandmax}.
+\end{proof}
+
+\subsection{An upper bound for all local tests}
+For brevity write $K_n=K^{\ot n}$. Pinch the positive matrix
+\[
+    K_n V_n^\dagger(A^\beta\ot B^\beta)V_n K_n^\dagger
+\]
+in the blocks $P_jQ,P_j(I-Q)$. By concavity this can only increase the trace of its $\alpha$ power. For one such projection $E$ of rank $l$ let $a=\max_{\xx}\norm{E k_{\xx}}^2$. For input projections $P,S$ of respective positive ranks $b,d'$ put
+\[
+       M=E K_n V_n^\dagger(P\ot S),\qquad
+       w=\sqrt{bd'},\qquad z=\min(b,d')/w .
+\]
+Expanding over columns as in \eqref{e:left} gives $\norm M_1\le\sqrt a\,w$. Also
+\[
+    \norm M_2^2=\Tr K_n^\dagger E K_n(P\circ S)\le a\min(b,d')=awz ,
+\]
+where $\circ$ is the Hadamard product. Indeed for $C=K_n^\dagger E K_n$, the positive Schur multiplier $X\mapsto C^\top\circ X$ sends $I$ to a matrix bounded by $aI$, so that $\Tr P^\top(C^\top\circ S)\le ab$, and one may interchange the projections. The rank bound and interpolation between norms $1$ and $2$ give two estimates,
+\begin{equation}\label{e:twobounds}
+ w^{-2(1-\alpha)}\norm M_{2\alpha}^{2\alpha}
+ \le a^\alpha\min\{l^{1-\alpha}w^{3\alpha-2}z^\alpha,
+                         w^{2\alpha-1}z^{2\alpha-1}\}.
+\end{equation}
+The signs $3\alpha-2<0$ and $2\alpha-1>0$ are both essential.
+
+For $E=P_jQ$, insert \eqref{e:bandrank} and \eqref{e:bandmax}. Remove the common factor $\lambda_j^\alpha L_j^{3\alpha-1}=(T^n/\sqrt n)^{3\alpha-1}$. With $x=\log(w/L_j)$ and $y=-\log z$, the remaining minimum is bounded by a constant times
+\[
+  \min\left\{
+   e^{-c(1-\alpha)(j-n\mu)^2/n+(3\alpha-2)x-\alpha y},
+   e^{(2\alpha-1)(x-y)}\right\}.
+\]
+For $x\ge0$ use the first estimate. For $x\le0$ take a small positive power of the first times the complementary power of the second, keeping the coefficient of $x$ positive. The resulting bound is
+\[
+    C\exp\big(-c'((j-n\mu)^2/n+\abs x+y)\big).
+\]
+For $E=P_j(I-Q)$ use $a\le\sqrt n\,\lambda_j L_j$ by \eqref{e:tilt} and $l\le C\sqrt n\,L_j e^{-cn}$ by \eqref{e:rare}. This gives $C\exp(-c'(n+\abs x+y))$ after removal of the same common factor, absorbing polynomial losses by decreasing $c'$. In both estimates
+\[
+    \abs{\log(b/L_j)}+\abs{\log(d'/L_j)}=2\max\{\abs x,y\}.
+\]
+
+To pass to arbitrary densities, list the eigenvalues of $A$ in decreasing order as $\nu_i$, starting at index one. For $2^i\le d^n$ set $a_i=2^i\nu_{2^i}$. Use a projection $P_i'$ of rank $2^i$ containing the eigenvectors with indices from $2^i$ through $\min(2^{i+1}-1,d^n)$. Then
+\[
+      A^\beta\le\sum_i(a_i/2^i)^\beta P_i',\qquad \sum_i a_i\le3 .
+\]
+For $i\ge1$ charge $a_i$ to twice the mass in the preceding half-interval. Use $b_h$ for the analogous coefficients of $B$. Apply these majorants inside each pinched block and use subadditivity of the trace power on positive sums \cite[Theorem~1.1]{Rot}. A pair of projections of ranks $2^i,2^h$ contributes at most
+\[
+     a_i^{1-\alpha} b_h^{1-\alpha}\,
+             (2^{(i+h)/2})^{-2(1-\alpha)}\norm M_{2\alpha}^{2\alpha},
+\]
+because $\alpha\beta=1-\alpha$. Consequently \eqref{e:twobounds} bounds the tested trace by
+\begin{equation}\label{e:Holder}
+ C\left(\frac{T^n}{\sqrt n}\right)^{3\alpha-1}
+ \sum_j \left(e^{-c'(j-n\mu)^2/n}+e^{-c'n}\right)
+            (W a^{1-\alpha})_j(W b^{1-\alpha})_j ,
+\end{equation}
+where $W_{ji}=\exp(-c'\abs{i\log2-\log L_j})$ after decreasing $c'$, powers on the coefficient arrays are entrywise, and only $O(n)$ possible $j$ occur. The row and column sums of $W$ are bounded uniformly since $\log L_j$ has step $\gamma$. Thus $W$ is bounded on every $\ell^p$ with $1\le p\le\infty$ by scalar Jensen or interpolation. Apply H\"older with exponents $1/(2\alpha-1)$ and twice $1/(1-\alpha)$. The last two norms are bounded, and the norm of the first factor is $O((\sqrt n)^{2\alpha-1})$. Expression \eqref{e:Holder} is therefore $O(n^{-\alpha/2}T^{n\alpha/\gamma})$.
+
+\subsection{A matching lower bound}
+By bounded variance and Chebyshev's inequality, a range $\abs{j-n\mu}\le C_0\sqrt n$ carries at least three quarters of the probability for sufficiently large $C_0$. By \eqref{e:bandrank} and \eqref{e:rare}, at least $c_0\sqrt n$ indices in this range satisfy
+\[
+            \Tr\omega^{\ot n}P_j Q\ge c_0/\sqrt n.
+\]
+Indeed all individual masses are at most $C/\sqrt n$ and there are at most $2C_0\sqrt n+2$ terms. The ranks $l_j$ of $E_j=P_jQ$ on these indices are comparable to $L_j$. They grow exponentially with $n$ since $\log T+\gamma\mu=-\Tr\omega\log\omega>0$. Select a subset $\mathcal J$ of size $\asymp\sqrt n$ by spacing the indices at least a fixed number apart so successive ranks grow by a factor of at least four. This is possible since $L_j$ grows geometrically in $j$.
+
+Under the optimizing product law $q^{\ot n}$, the projection $u=E_j k_{\xx}$ has $\E(uu^\dagger)=E_j R_n$ with eigenvalues in $[\lambda_j/e,\lambda_j]$ on its range. Also $\norm u^2\le C\lambda_j l_j$ by \eqref{e:bandmax}. For each $j\in\mathcal J$ separately use Lemma~\ref{l:sample} to find $m_j\asymp l_j$ samples with at least half of the empirical eigenvalues at least $\lambda_j/(2e)$. Let $a$ be the equally weighted mixture of their empirical word laws. Each compression $E_j L(a) E_j$ dominates the corresponding empirical second moment times $\abs{\mathcal J}^{-2\beta}m_j^{1-2\beta}$ by $2\beta\ge1$. This remains true for repeated words and overlapping samples.
+
+Pinching increases the trace power, so we use interlacing on the \emph{same} $L(a)$ for each compression. At least $l_j/2$ of its eigenvalues reach the corresponding threshold. In the list ordered from largest to smallest use indices $\lceil l_j/4\rceil$ through $\lfloor l_j/2\rfloor$. These intervals are disjoint. It follows that
+\begin{align*}
+     \Tr L(a)^\alpha
+       &\ge c\abs{\mathcal J}^{-2(1-\alpha)}
+                  \sum_{j\in\mathcal J}l_j^{3\alpha-1}\lambda_j^\alpha\\
+       &\asymp (\sqrt n)^{2\alpha-1}
+                        (T^n/\sqrt n)^{3\alpha-1}
+        = n^{-\alpha/2}T^{n\alpha/\gamma}.
+\end{align*}
+Small $n$ can be included by adjusting constants. This proves Theorem~\ref{t:finite}.
+
+\begin{example}[Bounded excess without attainment]\label{ex:trine}
+Let $d=3$ and $K^\dagger K=(I-\ind\ind^\top/3)/2$. For uniform $q$, $R=I_2/6$ and \eqref{e:kkt} certifies optimality. The three unit vectors $v_x$ have pairwise inner products $-1/2$. They all belong to $D$ and meet the convex hull condition. No two product words are orthogonal at any length. Hence the excess is bounded and strictly positive at every finite length.
+\end{example}

@@ -1,0 +1,119 @@
+\section{An exact formula for maximally correlated states}\label{s:limit}
+
+Let $V:\C^d\to\C^d\ot\C^d$ send $\ket x$ to $\ket{x,x}$. We call a state \emph{maximally correlated} if it has the form
+\[
+             \rho=V K^\dagger K V^\dagger,
+    \qquad K:\C^d\longrightarrow\C^r,\qquad \Tr K^\dagger K=1 .
+\]
+We take $K$ onto by restricting its range. Write $k_x=K\ket x$ and let $\Delta_d$ be the probability simplex. For $1/2\le\alpha\le2/3$ put
+\begin{equation}\label{e:T}
+   R(q)=\sum_x q_x[k_x],\qquad
+   T=\max_{q\in\Delta_d}\Tr R(q)^\gamma,\qquad
+   \gamma=\frac{\alpha}{3\alpha-1}.
+\end{equation}
+
+\begin{theorem}[Regularization]\label{t:reg}
+For every such state and order,
+\begin{equation}\label{e:Tbound}
+ F_\alpha(\rho^{\ot n})\le T^{n\alpha/\gamma},\qquad
+ I_\alpha^\infty(\rho)=-\frac{\alpha}{(1-\alpha)\gamma}\log T .
+\end{equation}
+In particular the regularized quantity is additive on products of maximally correlated states. At the two endpoints $1/2,2/3$ equality holds in the finite-length bound for all $n$.
+\end{theorem}
+
+\subsection{The optimal matrix}
+We may replace $\sqrt\rho$ in the norm in \eqref{e:objective} by $KV^\dagger$ since their Grams coincide. At $\alpha=1/2$, $\gamma=1$ and $T=\max_x\norm{k_x}^2$. For local test densities $A,B$ the triangle inequality gives
+\[
+  \norm{KV^\dagger(\sqrt A\ot\sqrt B)}_1
+    \le \sum_x \norm{k_x}\sqrt{A_{xx}B_{xx}}\le\sqrt T.
+\]
+Concentrating both tests on a maximizing letter attains the bound. The maximum squared column norm is multiplicative, proving the endpoint assertion on all products.
+
+Henceforth $\gamma<1$. Strict concavity of $X\mapsto\Tr X^\gamma$ gives a unique maximizing matrix $R=R(q)$, although the distribution $q$ may vary. To recall strictness, diagonalize a nontrivial convex combination of two positive matrices. Apply the scalar Jensen inequality first to the diagonal entries and then to the spectral decompositions of each matrix. Equality forces every basis vector to be a common eigenvector with equal eigenvalues. Also $R>0$. Mixing a singular $R$ with the full-rank $R(\ind/d)$ at weight $\varepsilon$ gains at least a constant times $\varepsilon^\gamma$ on the zero eigenvalues, and loses at most $O(\varepsilon)$ on the others by eigenvalue monotonicity. Here $\ind$ is the all-ones vector.
+
+For any nonnegative vector $s$ of total mass at most one, use the same linear definition of $R(s)$. Differentiating along the segment from $R$ to $[k_x]$ gives
+\begin{equation}\label{e:kkt}
+ k_x^\dagger R^{\gamma-1}k_x\le T,\qquad
+ \Tr R^{\gamma-1}R(s)\le T\sum_x s_x .
+\end{equation}
+The first inequality is an equality for every $x$ of positive $q$-weight, by averaging. Conversely these conditions certify optimality by concavity. They also certify that products of optimizing distributions optimize the corresponding product problem, because the individual column inequalities multiply. In particular $R_n=R^{\ot n}$ and $T^n$ are the optimizing matrix and value on $n$ copies.
+
+This multiplicativity of the auxiliary maximum also follows from Rubboli and Tomamichel \cite[Theorem~6]{RT}. Indeed, for $\gamma<1$ put $H=K^\dagger K$, $Z=\Tr H^{\gamma/(1-\gamma)}$ and $\eta=H^{\gamma/(1-\gamma)}/Z$. In their notation, with natural logarithms,
+\[
+ \log T=(1-\gamma)\log Z-\gamma\min_{\delta\ \mathrm{diagonal\ state}}
+ D_{1-\gamma,\gamma}(\eta\Vert\delta).
+\]
+In their Eq.~(1) the two powers of $\eta$ give factors proportional to $\sqrt H$ and the middle power of $\delta$ is one. For $\delta=\diag(q)$ the nonzero spectrum of $\sqrt H\delta\sqrt H$ equals that of $R(q)$. Their theorem makes the minimum additive. The identification of $T$ with the regularized product optimization in \eqref{e:Tbound} requires the estimates below.
+
+\subsection{The interpolation estimate}
+Fix arbitrary densities $A,B$ as the test pair. On the closed strip $0\le\Real z\le1$ use
+\[
+  U(z)=R^{\gamma(1/2+z/4)-1/2} K V^\dagger
+                  (A^{1/2-z/4}\ot B^{1/2-z/4}).
+\]
+The function is analytic in the interior, continuous and bounded on the strip. In imaginary powers we may use unitaries on supports, so boundary norms are independent of the imaginary part. At $z=0$ expand in columns. From \eqref{e:kkt},
+\begin{equation}\label{e:left}
+  \norm{U(0)}_1
+     \le\sum_x \norm{R^{(\gamma-1)/2}k_x}
+                              \sqrt{A_{xx}B_{xx}}\le\sqrt T .
+\end{equation}
+At $z=1$ we claim that
+\begin{equation}\label{e:right}
+                         \norm{U(1)}_{4/3}^{4/3}\le T.
+\end{equation}
+Indeed put $S=R^{3\gamma/4-1/2}$. The expression on the left is
+\[
+  \Tr\left(S K V^\dagger(\sqrt A\ot\sqrt B)V K^\dagger S\right)^{2/3}.
+\]
+The inner matrix is jointly concave in the positive order by Lieb's concavity theorem \cite{Lieb}. Testing $\sqrt A\ot\sqrt B$ on a vector amounts to evaluating $\Tr L^\dagger \sqrt A L\sqrt{B^\top}$ for a fixed $L$. See also \cite[Corollary~23]{WWY}. The trace power is increasing and concave. Conjugating $A,B$ by a diagonal unitary and its complex conjugate leaves the expression unchanged. Averaging thus reduces the upper bound to diagonal inputs. In that case the inner matrix is $S R(s) S$ for $s_x=\sqrt{A_{xx}B_{xx}}$ with $\sum s_x\le1$. The tangent inequality at $S R S=R^{3\gamma/2}$ gives
+\begin{equation}\label{e:tangent}
+  \Tr(S R(s) S)^{2/3}
+       \le T+\tfrac23\Tr R^{\gamma-1}(R(s)-R)\le T.
+\end{equation}
+The tests $A=B=\diag(q)$ attain this right endpoint.
+
+Now $t=2(1-\beta)$ satisfies
+\[
+ \gamma(1/2+t/4)=1/2,\quad 1/2-t/4=\beta/2,\quad
+ 1/(2\alpha)=1-t+3t/4 .
+\]
+Schatten interpolation yields
+\begin{equation}\label{e:interp}
+   \norm{U(t)}_{2\alpha}\le
+   \norm{U(0)}_1^{1-t}\norm{U(1)}_{4/3}^{t}\le T^{1/(2\gamma)}.
+\end{equation}
+For clarity, if $0<t<1$, take a dual norming matrix $Y$ for $U(t)$ with $\norm Y_{p'}=1$ where $1/p'=t/4$. In $Y^\dagger$ replace each positive singular value $s$ by $s^{p'z/4}$ and keep its singular vectors fixed, obtaining $Y_z^\dagger$ as an analytic function of $z$. Apply the scalar three-lines theorem to $\Tr Y_z^\dagger U(z)$. The boundary dual norms are at most one. This proves \eqref{e:interp}, including the zero case by inspection.
+
+Taking the $2\alpha$ power and using tensorization proves the upper bound in \eqref{e:Tbound}. At $\alpha=2/3$ the diagonal test above attains it.
+
+\subsection{Attaining the exponent by sampling columns}\label{s:sampling}
+We give a short proof of the limit before deriving finer estimates in Section~\ref{s:dichotomy}. Here and below $k_{\xx}$ is a product of columns, and $V_n=V^{\ot n}$. The following elementary estimate will serve both arguments.
+
+\begin{lemma}\label{l:sample}
+Let a random vector $u$ in an $l$-dimensional space satisfy
+\[
+          c\lambda I\le \E(uu^\dagger)\le \lambda I,
+          \qquad \norm u^2\le B l\lambda
+\]
+for $0<c\le1$, $\lambda>0$, $B\ge1$. For $m\ge 16 B l/c^2$ independent draws, some empirical average of $[u]$ has at least $\lceil l/2\rceil$ eigenvalues at least $c\lambda/2$.
+\end{lemma}
+\begin{proof}
+The expected squared Hilbert--Schmidt error is at most $\E\norm u^4/m\le Bl^2\lambda^2/m$. In a sample attaining this bound or better, each eigenvector with eigenvalue below $c\lambda/2$ costs at least $c^2\lambda^2/4$ in the squared error, by testing the difference on the vector. This suffices.
+\end{proof}
+
+Choose a spectral projection $P$ of $R_n$ of rank $l$ and eigenvalue $\lambda$ with $l\lambda^\gamma\ge T^n/(n+1)^r$, possible by counting eigenvalue types. Under the product law $q^{\ot n}$ the vector $u=P k_{\xx}$ has covariance $\E(uu^\dagger)=\lambda P$, and
+\[
+       \norm u^2\le\lambda^{1-\gamma} T^n
+                    \le (n+1)^r l\lambda
+\]
+by \eqref{e:kkt}. Apply Lemma~\ref{l:sample} with $m=\lceil16(n+1)^r l\rceil$. Let $a$ be the empirical distribution of the sampled words. At $A=B=\diag(a)$ the matrix before taking the trace power is
+\begin{equation}\label{e:L}
+   L(a)=\sum_{\xx}a_{\xx}^{2\beta}[k_{\xx}].
+\end{equation}
+Since $2\beta\ge1$, a word of multiplicity $b$ contributes weight $(b/m)^{2\beta}\ge b/m^{2\beta}$. The compression to $P$ dominates $m^{1-2\beta}$ times the empirical covariance. By eigenvalue interlacing,
+\[
+ F_\alpha(\rho^{\ot n})\ge \tfrac l2
+             (m^{1-2\beta}\lambda/2)^\alpha
+             \ge (n+1)^{-O(1)} T^{n\alpha/\gamma}.
+\]
+Here $1+\alpha-2\alpha\beta=3\alpha-1=\alpha/\gamma$. Taking logarithms and dividing by $n$ gives the limit. Multiplicativity of $T$ gives additivity of the regularized quantity, proving Theorem~\ref{t:reg}.

@@ -1,0 +1,140 @@
+\subsection{A two-qubit violation without extra registers}\label{s:small}
+\begin{bellwitness}
+Let $\Phi_\pm=[(\ket{00}\pm\ket{11})/\sqrt2]$ and define
+\[
+ \rho=\tfrac{9}{10}\Phi_++\tfrac{1}{10}\Phi_-,\qquad
+ F_j=F_{3/5}(\rho^{\ot j}).
+\]
+Then $F_1^2<0.47266<0.47367<F_2$. Thus
+$I_{3/5}(\rho^{\ot2})<2 I_{3/5}(\rho)$,
+and the gap in the objective $F_2-F_1^2$ exceeds $1/1000$.
+\end{bellwitness}
+\begin{proof}
+All terminating decimals in this proof denote exact rational numbers.
+\paragraph{One copy.}
+Write arbitrary local tests in the form
+\[
+\begin{gathered}
+ A^{2/3}=\frac{M}{h(m)^{2/3}},\quad
+ M=\begin{pmatrix}1+a&c\\\overline c&1-a\end{pmatrix},\\
+ m^2=a^2+|c|^2,\qquad
+ h(m)=(1+m)^{3/2}+(1-m)^{3/2}.
+\end{gathered}
+\]
+Indeed, rescaling \(A^{2/3}\) to trace two gives \(M\) with eigenvalues
+\(1\pm m\), \(0\le m\le1\), and the scale follows from
+\(\operatorname{Tr} A=1\). Use \(N,b,d,n\) for the corresponding
+objects for \(B\). Set \(z=|ab|\), \(s=z+|cd|\), so
+\(0\le z\le s\le mn\le1\).
+
+On the support \(|00\rangle,|11\rangle\), the state has diagonal
+\(1/2,1/2\) and off-diagonal \(2/5\). The compression of \(M\otimes N\)
+is the entrywise product of \(M,N\). The unnormalized sandwich
+\(\sqrt\rho(M\otimes N)\sqrt\rho\) therefore has trace and
+two-dimensional determinant satisfying
+\[
+\begin{aligned}
+ T &=1+ab+\tfrac45\operatorname{Re}(cd)
+       \ \le\ 1+0.8s+0.2z,\\
+ D &=0.09\big[(1-a^2)(1-b^2)-|cd|^2\big]
+       \ \le\ 0.09(1-s)(1+s-2z).
+\end{aligned}
+\]
+The last step uses \((1-a^2)(1-b^2)\le(1-|ab|)^2\).
+
+The normalizing denominator satisfies
+\[
+ [h(m)h(n)]^{2/5}\ge 2^{4/5}(1+0.3s).
+\]
+Indeed, with \(x=m^2\in[0,1]\),
+\[
+ \frac{h(m)^2}{4}=\frac{1+3x+(1-x)^{3/2}}{2}
+ \ge 1+\frac{3x}{4}+\frac{3x^2}{16}
+ \ge (1+0.3x)^{5/2}.
+\]
+The first inequality follows by Taylor expansion of \((1-x)^{3/2}\)
+through degree two with nonnegative remainder, including the endpoint
+by continuity. For the second, square both sides and expand. After
+factoring out \(x^2\), the difference is
+\(0.0375+0.01125x-0.00534375x^2-0.00243x^3\ge0\).
+Use the same bound for \(n\) and
+\((1+0.3m^2)(1+0.3n^2)\ge(1+0.3mn)^2\).
+
+For eigenvalues \(\lambda,\mu\ge0\), let
+\(f(T,D)=\lambda^{3/5}+\mu^{3/5}\), where
+\(T=\lambda+\mu\), \(D=\lambda\mu\).
+This function has a concave extension to \(T,D\ge0\). In fact
+\[
+ f(T,D)=C\int_0^\infty
+       t^{-2/5}\log(1+T/t+D/t^2)\,dt
+\]
+for a positive constant \(C\). Factor the logarithm's argument as
+\((1+\lambda/t)(1+\mu/t)\) and scale each convergent integral to see
+the identity. Concavity follows from concavity of the logarithm.
+At eigenvalues \(p^5,q^5\), \(p>q>0\), the tangent upper bound
+\(f(T,D)\le A_0+B_0T+C_0D\) has coefficients
+\[
+\begin{gathered}
+ B_0=\frac{3(p^3-q^3)}{5(p^5-q^5)},\qquad
+ C_0=\frac{3(q^{-2}-p^{-2})}{5(p^5-q^5)},\\
+ A_0=p^3+q^3-B_0(p^5+q^5)-C_0p^5q^5.
+\end{gathered}
+\]
+These follow by differentiating with respect to the two eigenvalues.
+Use the following rational upper roundings, verified by substitution.
+\[
+\begin{array}{c|cc|ccc}
+ s & p&q & A_0\le & B_0\le & C_0\le\\ \hline
+ {[0,3/5]}&1&3/5&0.5764&0.5101&1.1567\\
+ {[3/5,1]}&11/10&2/5&0.5916&0.4751&2.0335
+\end{array}
+\]
+Substitute the upper bounds on \(T,D\) into these rounded planes.
+The difference between \(1.197(1+0.3s)\) and the resulting bound,
+multiplied by \(10^6\), is affine in \(z\) with endpoint values
+\[
+\begin{array}{c|rr}
+ s & z=0 & z=s\\ \hline
+ {[0,3/5]}&6397-48980s+104103s^2&6397+57206s-104103s^2\\
+ {[3/5,1]}&-52715-20980s+183015s^2&-52715+250030s-183015s^2 .
+\end{array}
+\]
+All four are positive on the stated intervals. In the column for \(z=0\)
+the first quadratic has negative discriminant and the second is
+increasing from a positive value. For \(z=s\) both are concave
+with positive endpoint values. Dividing by the lower bound on the
+normalizing denominator proves
+\[
+           F_1\le\frac{1.197}{2^{4/5}},\qquad
+           F_1^2\le\frac{1.197^2}{2^{8/5}}<0.47266 .
+\]
+
+\paragraph{Two copies.}
+Use the same local test on both sides, in the order \(00,01,10,11\),
+\[
+                P=\frac1{56}\operatorname{diag}(27,1,1,27).
+\]
+On the support, \(P^{2/3}\otimes P^{2/3}\) compresses to \(56^{-4/3}\operatorname{diag}(81,1,1,81)\).
+In the product Bell basis indexed by the two signs, the latter
+diagonal matrix becomes \(41I+40X\otimes X\), where \(X\) flips a
+sign. Sandwich it by the square root of the diagonal state with
+weights \(0.81,0.09,0.09,0.01\). Omitting \(56^{-4/3}\), the
+mixed-sign block has eigenvalues \(7.29,0.09\). The equal-sign
+block has trace \(33.62\) and determinant \(0.6561\). Its larger
+eigenvalue exceeds \(33.6\) by substitution in the characteristic
+polynomial, and the smaller exceeds \(0.6561/33.62>0.0195\).
+
+Taking fifth powers verifies the four strict lower bounds
+\[
+ (33.6)^{3/5}>8.237,\;
+ (0.0195)^{3/5}>0.094,\;
+ (7.29)^{3/5}>3.293,\;
+ (0.09)^{3/5}>0.235
+\]
+and \(56^{4/5}<25.036\). Consequently
+\[
+ F_2>\frac{8.237+0.094+3.293+0.235}{25.036}
+      =\frac{11859}{25036}>0.47367 ,
+\]
+as required.
+\end{proof}

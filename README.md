@@ -32,6 +32,7 @@ Dated 15 December 2026.
 | [Almost Maximal Quantum Zero-Error Capacity after an Arbitrary Delay](papers/delayed-zero-error-capacity/delayed-zero-error-capacity.pdf) | 23 | [Source, prior work and checks](papers/delayed-zero-error-capacity/) |
 | [The Arithmetic of Shannon Capacity and the Powers That Attain It](papers/arithmetic-of-shannon-capacity/arithmetic-of-shannon-capacity.pdf) | 14 | [Source, prior work and checks](papers/arithmetic-of-shannon-capacity/) |
 | [A Two-User Interference Channel with Noncomputable Capacity](papers/interference-channel/interference-channel.pdf) | 22 | [Source, prior work and checks](papers/interference-channel/) |
+| [Additivity of Doubly Minimized Sandwiched Rényi Mutual Information and Rényi Entanglement of Purification](papers/renyi-additivity-and-purification/renyi-additivity-and-purification.pdf) | 33 | [Source, prior work and checks](papers/renyi-additivity-and-purification/) |
 
 Theorem 1.1 of the Schmidt-rank paper gives the sharp minimum of the squared Frobenius norm after projecting a matrix of rank at most $d$ onto traceless matrices at every tensor factor, for each list of singular values. At rank two this is Conjecture S1 of Das, Bäuml and Horodecki. The paper's [README](papers/sharp-schmidt-rank-margins/README.md) lists which cases were already known, what checked each theorem, and how to run the checks.
 
@@ -44,6 +45,8 @@ The zero-error paper shows that a channel whose first $h$ uses cannot send one c
 The Shannon capacity paper characterizes the sets of powers at which a graph attains its Shannon capacity as exactly the subsets of the positive integers closed under addition, and realizes every sufficiently late term $na+b$, for real algebraic $a>0$ and $b$, as the capacity of a finite connected graph.
 
 The interference-channel paper gives one fixed pair of maps between finite alphabets for which the sum capacity and the largest equal rate of the two-user interference channel have the Turing degree of the halting problem, with the same values for zero error, vanishing maximal error and vanishing average error. No finite grouping of channel uses makes the Han–Kobayashi region exact for this channel. Noncomputability of quantum channel capacities when the channel is part of the input is due to Xiao and to Wang; the paper's [prior-work comparison](papers/interference-channel/PRIOR_ART.md) gives the details.
+
+The Rényi paper shows that the doubly minimized sandwiched Rényi mutual information fails to be additive on two copies at every order $1/2\le\alpha<2/3$, with an explicit two-qubit example at order $3/5$. With Burri's additivity theorem from $2/3$ upwards this gives the sharp threshold and answers a conjecture of Li and Yao in the negative below $2/3$. For each $p_0>1$ it also gives a state on which Rényi entanglement of purification is not additive on two copies for every order $p\ge p_0$; that statement is an existence result. A version covering all orders at once is conditional on two named results from the literature.
 
 ## Reproducing the entropy manuscripts
 

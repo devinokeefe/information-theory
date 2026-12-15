@@ -1,0 +1,254 @@
+\section{The one-copy optimum of a Bell mixture}\label{s:axial}
+
+For the state $\rho_p$ of Theorem~\ref{t:binary}, both marginals are
+maximally mixed. Whether the two marginals attain the minimum defining
+$I_\alpha$ depends on the bias and the order. We first reduce the
+optimization over two arbitrary qubit densities to a single scalar.
+
+\begin{theorem}\label{t:axial}
+Let $p_0>p_1>0$, $p_0+p_1=1$, $1/2<\alpha<2/3$, and
+$s=1/\beta=\alpha/(1-\alpha)$. For $u\ge0$ write
+\[
+ E=\frac{1}{\cosh(2u)},\qquad
+ h(E)=\frac{\cosh(2u)}{(2\cosh(su))^{2/s}},\qquad
+ k(E)=\frac{\sinh((2-s)u)}{\sinh(su)},
+\]
+where $k(1)=(2-s)/s$ by continuity. The tracial pair is optimal if
+and only if
+\begin{equation}\label{e:axialcriterion}
+       (p_1/p_0)^\alpha\ge\frac{2-3\alpha}{\alpha}.
+\end{equation}
+In this case take $E=1$. Otherwise take the unique $E\in(0,1)$ solving
+\begin{equation}\label{e:axialroot}
+       k(E)=(p_1/p_0)^\alpha E^{\alpha-1}.
+\end{equation}
+Then
+\begin{equation}\label{e:axialvalue}
+ F_\alpha(\rho_p)=h(E)^\alpha
+       \bigl(p_0^\alpha+(p_1 E)^\alpha\bigr).
+\end{equation}
+An optimal pair in \eqref{e:objective} is given by
+\[
+ \sigma^\beta=\tau^\beta=
+ \frac{I+(\tanh u)X}{\norm{I+(\tanh u)X}_s},\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Reduction to a triangle.}
+Put $P=\sigma^\beta$, $Q=\tau^\beta$, so that $P,Q\ge0$ and
+$\norm{P}_s=\norm{Q}_s=1$. Write $\circ$ for entrywise multiplication.
+With
+\[
+ K=\frac1{\sqrt2}
+ \begin{pmatrix}\sqrt{p_0}&\sqrt{p_0}\\
+                 \sqrt{p_1}&-\sqrt{p_1}\end{pmatrix},
+\]
+the objective is $\Tr(K(P\circ Q)K^\dagger)^\alpha$.
+Indeed the compression of $P\ot Q$ to the basis
+$\ket{00},\ket{11}$ is $P\circ Q$, and that of $\rho_p$ is
+$K^\dagger K$. Interchanging the two Gram matrices gives the formula.
+
+Replacing the off-diagonal entries of $P,Q$ by their moduli preserves
+positivity and their norms. It leaves the determinant of $K(P\circ Q)K^\dagger$
+unchanged and increases its trace weakly, since $p_0>p_1$.
+For fixed determinant the trace power increases with the trace. At
+distinct eigenvalues $\lambda_+>\lambda_-\ge0$ its derivative is
+$\alpha(\lambda_+^\alpha-\lambda_-^\alpha)/(\lambda_+-\lambda_-)$,
+and continuity covers the remaining case.
+
+Take $R$ with the diagonal of $(P+Q)/2$ and off-diagonal entry
+$\sqrt{P_{01}Q_{01}}$. By the arithmetic-geometric mean inequality
+it is a convex combination of $(P+Q)/2$ and its conjugate by
+$\diag(1,-1)$. Thus $R\ge0$ and $\norm{R}_s\le1$.
+Also $R\circ R-P\circ Q$ is diagonal and positive semidefinite.
+Replacing both matrices by $R/\norm{R}_s$ can only increase the
+objective, by eigenvalue monotonicity.
+
+We can therefore take
+\[
+ P=Q=x\begin{pmatrix}1+z&v\\v&1-z\end{pmatrix},\qquad
+ r^2=z^2+v^2\le1,\quad v\ge0,
+\]
+where $x=((1+r)^s+(1-r)^s)^{-1/s}$.
+Set $r=\tanh u$, allowing $u=\infty$ by continuity, and put
+\[
+ E=\frac{1-r^2}{1+r^2},\qquad J=\frac{1-r^2+2v^2}{1+r^2}.
+\]
+The domain is the triangle $0\le E\le J\le1$ and $h(E)=x^2(1+r^2)$.
+The normalized matrix $K(P\circ P)K^\dagger/h(E)$ has trace $T$ and
+determinant $D$ given by
+\begin{equation}\label{e:axialtriangle}
+       T=1+p_1(E-J),\qquad D=p_0p_1 EJ .
+\end{equation}
+Its first diagonal entry is $p_0$, hence its eigenvalues satisfy
+$\lambda_+\ge p_0>p_1\ge\lambda_-$. Write
+$G(T,D)=\lambda_+^\alpha+\lambda_-^\alpha$. Our objective is
+$h(E)^\alpha G(T,D)$. We show that every maximizer in the triangle
+lies on $J=1$, which means $z=0$.
+
+\emph{Interior points.}
+For $0<E<1$, differentiation gives
+\begin{equation}\label{e:axialder}
+ -\frac{h'(E)}{h(E)}
+ =\frac{1-\tanh(su)/\tanh(2u)}{E}
+ =\frac{k(E)}{1+Ek(E)}.
+\end{equation}
+The function $k$ is strictly increasing in $E$, since $t\coth t$
+increases for $t>0$. When $D>0$, write
+\[
+ \lambda_\pm=\sqrt D\, e^{\pm(s+1)y},\qquad
+ w=\frac{\sinh(sy)}{\sinh y},\quad y>0.
+\]
+Differentiation of the two roots of the characteristic polynomial
+and homogeneity give $G_T,G_D>0$ and
+\begin{equation}\label{e:axialpartials}
+ TG_T+2DG_D=\alpha G,\qquad
+ \frac{G_T}{G_D}
+ =\frac{\lambda_+^\alpha-\lambda_-^\alpha}
+        {\lambda_-^{\alpha-1}-\lambda_+^{\alpha-1}}
+ =\sqrt D\,w .
+\end{equation}
+
+Suppose $0<E<1$ and $\partial_J G=0$, including a possible stationary
+point on $J=E$. By \eqref{e:axialtriangle} and \eqref{e:axialpartials},
+\[
+ p_0E=\sqrt D\,w,\qquad p_1J=p_0E/w^2,\qquad
+ \frac{\partial_E G}{\alpha G}
+ =\frac{p_1+p_0/w^2}{1+E(p_1+p_0/w^2)} .
+\]
+We claim that
+\begin{equation}\label{e:axialstrict}
+              k(E)<p_1+p_0/w^2.
+\end{equation}
+By \eqref{e:axialder} this gives a strictly positive derivative of
+the objective in $E$ at fixed $J$, excluding an interior maximum.
+
+To prove the claim, the trace equation gives
+\[
+ 1+1/E
+ =p_0\left(1+\frac{2\cosh((s+1)y)}{w}+\frac{1}{w^2}\right)
+ =p_0\frac{\sinh^2((s+1)y)}{\sinh^2(sy)}.
+\]
+With $C(t)=\sinh((s+1)t)/\sinh((s-1)t)$ it follows that
+\[
+ p_1+p_0/w^2=1-\frac{1+\cosh(2u)}{C(y)}.
+\]
+Thus \eqref{e:axialstrict} is equivalent to
+\[
+ C(y)>\frac{1+\cosh(2u)}{1-k(E)}=\frac{1+C(u)}2 .
+\]
+For $y\ge u$ this follows from the increase of $C$ and $C(u)>1$.
+For $y<u$ use $\lambda_+\ge p_0$ and $\sqrt D=p_0E/w$ to get
+\[
+  \cosh(2u)\le\frac{e^{(s+1)y}}{w}
+   =e^{2y}\frac{1-e^{-2y}}{1-e^{-2sy}}<2\cosh(2y).
+\]
+The function
+\[
+  \phi(t)=\frac{1+C(t)}{1+\cosh(2t)}
+         =1+\frac{\tanh t}{\tanh((s-1)t)}
+\]
+is greater than two and decreasing. Indeed, the logarithmic derivative
+of the last ratio is $2/\sinh(2t)-2(s-1)/\sinh(2(s-1)t)<0$.
+Consequently
+\[
+ \frac{1+C(u)}2<\frac{1+2\cosh(2y)}2\phi(y)
+             =1+C(y)-\tfrac12\phi(y)<C(y).
+\]
+This proves \eqref{e:axialstrict}.
+
+\emph{The edges $J=E$ and $E=0$.}
+At a maximum with $0<E=J<1$ the right derivative in $J$ is nonpositive,
+so \eqref{e:axialpartials} gives $w\ge\sqrt{p_0/p_1}$. Along $J=E$ put
+$c=2\sqrt{p_0p_1}$. Then $T=1$ and
+\[
+ \cosh(2u)=c\cosh((s+1)y),\qquad
+ \frac1{\alpha G}\frac{d}{dE}G(1,p_0p_1E^2)
+       =\frac{c/w}{1+Ec/w}.
+\]
+We show $k(E)<c/w$, which by \eqref{e:axialder} permits an improvement
+by increasing both $E$ and $J$ along this edge.
+
+Keep $y$ fixed and define an auxiliary law and parameter by
+\[
+ p'_0=\frac{w^2}{1+w^2},\qquad p'_1=1-p'_0,\qquad
+ c'=\frac{2w}{1+w^2},\qquad E'=\frac1{c'\cosh((s+1)y)}.
+\]
+Then $p'_0\ge p_0$, so $c'\le c$ and $E'\ge E$.
+If $E'<1$, the point $E'=J'$ for the auxiliary law has the same
+spectral parameter $y$, since $T'=1$ and
+$D'=1/(4\cosh^2((s+1)y))$. Here $\sqrt{D'}\,w=p'_0 E'$, which gives
+stationarity in $J'$. Applying \eqref{e:axialstrict} at this point yields
+\[
+ k(E)\le k(E')<p'_1+p'_0/w^2=c'/w\le c/w.
+\]
+If $E'\ge1$, then $\cosh((s+1)y)\le(w+1/w)/2$, so $e^{(s+1)y}\le w$
+because $w>1$. By convexity of $t^s$,
+\[
+    w=e^{(s-1)y}\frac{1-e^{-2sy}}{1-e^{-2y}}\le s e^{(s-1)y}.
+\]
+Hence $e^{2y}\le s$ and $w^2\le s^{s+1}\le s^3$. This gives
+\[
+ k(E)\le\frac{2-s}{s}<\frac{2}{1+s^3}\le\frac{2}{1+w^2}
+     =c'/w\le c/w,
+\]
+where the strict inequality follows from
+$s^4-2s^3+3s-2=(s-1)(1+(s-1)^2(s+1))>0$.
+
+On $E=0$ the objective is $2^{-\alpha}(1-p_1J)^\alpha$, largest
+at $J=0$. As $E\downarrow0$ along $J=E$ we have
+\[
+ h(E)=\tfrac12+O(E^s),\qquad
+ G(1,p_0p_1 E^2)=1+(p_0p_1)^\alpha E^{2\alpha}+O(E^2).
+\]
+For the first expansion use $t=e^{-2u}$, so that
+$E=2t/(1+t^2)$ and $h(E)=(1+t^2)/(2(1+t^s)^{2/s})$.
+Since $s>2\alpha$, these nearby values improve on the vertex.
+
+\emph{The edge $J=1$.}
+The normalized matrix here is $\diag(p_0,p_1 E)$, giving
+\eqref{e:axialvalue}. By \eqref{e:axialder}, the logarithmic derivative of
+the objective divided by $\alpha$ equals
+\[
+ \frac{(p_1/p_0)^\alpha E^{\alpha-1}}{1+E(p_1/p_0)^\alpha E^{\alpha-1}}
+   -\frac{k(E)}{1+E k(E)}.
+\]
+Its sign is that of $(p_1/p_0)^\alpha E^{\alpha-1}-k(E)$, which
+strictly decreases with $E$ and is positive near zero. This proves
+\eqref{e:axialcriterion} and \eqref{e:axialroot}, and completes the proof.
+\end{proof}
+
+\paragraph{The law $(3/4,1/4)$.}
+In the open range of Theorem~\ref{t:axial}, the tracial pair is optimal
+exactly for $\alpha\ge\alpha_c$, where $\alpha_c$ is the unique root of
+\[
+   3^{-\alpha_c}=(2-3\alpha_c)/\alpha_c,\qquad
+   0.565<\alpha_c<0.566 .
+\]
+The difference of the two sides has positive derivative
+$2/\alpha^2-(\log 3)3^{-\alpha}$. The displayed bracket follows by
+raising each positive side to the denominator of the test order.
+At $\alpha=3/5$, for example, $F_{3/5}(\rho_p)=(1+3^{3/5})/4$.
+
+\paragraph{The law $(9/10,1/10)$ at order $3/5$.}
+Here $s=3/2$ and the tracial criterion fails since $9^{-3/5}<1/3$.
+Put $t=2\cosh u$, so $E=2/(t^2-2)$ and $k(E)=1/(1+t)$.
+Equation~\eqref{e:axialroot} becomes
+\begin{equation}\label{e:axialpoly}
+      (t^2-2)^2(1+t)^5=2916,\qquad t>2 .
+\end{equation}
+Using $(p_0/E)^\alpha=p_1^\alpha(1+t)/E$ from stationarity and
+$(2\cosh(3u/2))^2=(t-1)^2(t+2)$ in \eqref{e:axialvalue} gives
+\begin{equation}\label{e:axialfifth}
+        F_{3/5}(\rho_p)^5=\frac{t^5(t-1)(t+2)^3}{32000}.
+\end{equation}
+The left side of \eqref{e:axialpoly} and the right side of
+\eqref{e:axialfifth} increase strictly for $t>2$. Substitution of
+rational endpoints gives $2.21611290<t<2.21611291$ and
+\begin{equation}\label{e:axialbound}
+  0.68628420<F_{3/5}(\rho_p)<0.68628422,\qquad
+  F_{3/5}(\rho_p)^2<0.47098604.
+\end{equation}
+

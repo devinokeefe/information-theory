@@ -1,0 +1,93 @@
+\section{Two qubits and the decoupling exponent}\label{s:dec}
+
+\subsection{Proof of Theorem~\ref{t:binary}}
+Let $U$ be the normalized Hadamard matrix of order two and take $K=\diag(\sqrt{p_0},\sqrt{p_1})U$. Then $\rho_p=V K^\dagger K V^\dagger$, and uniform $q$ gives
+\[
+     R=\tfrac12\diag(p_0,p_1),\qquad
+     T=2^{-\gamma}(p_0^\gamma+p_1^\gamma).
+\]
+Both letter inequalities \eqref{e:kkt} are equalities, proving optimality. Theorem~\ref{t:reg} yields \eqref{e:bellvalue}. Both tilted columns have components of nonzero magnitude in both eigenspaces. Thus $D$ is empty, giving the strict inequality and \eqref{e:bellgap} by Theorem~\ref{t:finite}. The constants there may be taken uniform for $\alpha$ in any compact subinterval of $(1/2,2/3)$. Indeed $Q=I$, both tilted spectral laws coincide with $(p_i^\gamma/\sum p_j^\gamma)_i$, and the atom separation $\abs{\log(p_0/p_1)}$ is fixed. The probabilities and variance stay bounded away from zero, and both strict exponent inequalities in \eqref{e:twobounds} stay uniform.
+
+At $\alpha=1/2$, Theorem~\ref{t:reg} gives $F_{1/2}(\rho_p^{\ot n})=2^{-n/2}$ and hence best squared product fidelity $1/2$ for one copy. This agrees with the rank-two Bell-diagonal Bures distance formula reported in \cite[Eqs.~(36), (38) and (55)]{BB}, where a general form of the optimizing product state was supported numerically.
+
+\subsection{Identifying the Li--Yao exponent}
+We use the following result of Li and Yao \cite[Theorem~8, p.~13, Eq.~(54)]{LY}, in their notation.
+\begin{quote}
+\textit{Theorem 8}\quad Let $\rho_{RA}\in\mathcal S(RA)$ and $r\ge0$. We have
+\[
+ E_{\rm sc}^{\rm dec}(\rho_{RA},r)=
+ \sup_{1/2\le\alpha\le1}\frac{1-\alpha}{\alpha}
+       \big\{ I_\alpha^{*,\rm reg}(R:A)_\rho-2r\big\}.
+\]
+\end{quote}
+The second paragraph after (54) considers the identity
+\[
+ I_\alpha^*(R_1R_2:A_1A_2)_{\rho\ot\sigma}
+      =I_\alpha^*(R_1:A_1)_\rho+I_\alpha^*(R_2:A_2)_\sigma
+\]
+and states, \textquotedblleft We conjecture that it holds as well for $\alpha\in[1/2,1)$.\textquotedblright\ We specify each convention because the fixed-reference problem has a different optimization.
+
+\begin{enumerate}[leftmargin=*,label=(\roman*)]
+\item In \cite[(17), (21)]{LY}, $D_\alpha^*$ is the sandwiched divergence, and $I_\alpha^*$ minimizes it over \emph{both} factors $\omega_R\ot\omega_A$. Thus the one-copy quantity in natural units is precisely our $I_\alpha$. Their barred version (23) prescribes the first marginal.
+\item Their (25) groups all $R$ systems together and all $A$ systems together, optimizes anew at each length and divides by that length. The limit is \eqref{e:reg}, in the corresponding units.
+\item In (50)--(51) attach an independent state $\sigma_{A'}$ and apply a unitary $U:AA'\to\bar A\widetilde A$. If $\nu$ is the $R\bar A$ state after discarding $\widetilde A$, the success score is
+\[
+ P=\max_{\omega_R,\omega_{\bar A}}
+       \norm{\sqrt\nu\sqrt{\omega_R\ot\omega_{\bar A}}}_1^2
+   =F_{1/2}(\nu)^2.
+\]
+Both factors are free even though the operation leaves the physical marginal on $R$ unchanged. Their fidelity in (8) is the root fidelity. The square is part of (51).
+\item In (53) minimize the asymptotic decay exponent, with the usual infimum over sequences of schemes. In nats this reads
+\[
+ E_{\rm dec}(r)=\inf\left\{\limsup_{n\to\infty}\frac{-\log P_n}{n}
+       \ \middle|\ \limsup_{n\to\infty}
+           \frac{\log\dim\widetilde A_n}{n}\le r\right\}
+\]
+for inputs $\rho_{RA}^{\ot n}$. Standard decoupling restricts the ancilla to be pure. Catalytic decoupling permits a mixed ancilla. The paragraph following (54) applies the formula to both, since standard schemes attain the bound and the converse permits catalysts.
+\item For rates counted in qubits, $r=(\ln 2)r_{\rm bits}$, and the same factor converts both information and exponent from bits to nats. Thus the factor $2$ multiplying the rate remains. Put $\beta=(1-\alpha)/\alpha$, so $\alpha=1/(1+\beta)$. The interval runs from $\beta=1$ to $0$. We obtain
+\end{enumerate}
+\begin{equation}\label{e:LY}
+     E_{\rm dec}(r)=\sup_{0\le\beta\le1}
+                  \left\{\beta I_{1/(1+\beta)}^\infty(\rho)-2\beta r\right\}.
+\end{equation}
+Denote by $E_{\le n}(r)$ the result of replacing the infimum in \eqref{e:reg} by a minimum over $1\le m\le n$ in this formula. This truncates the variational expression. It does not constrain the physical decoupling protocol.
+
+For the binary law of Theorem~\ref{t:binary}, let $p_{(s)}$ be the law proportional to $(p_0^s,p_1^s)$ and let $L(t)=t\log\sum_i p_i^{1/t}$ for $t>0$. Use $D(q\Vert p)$ for classical relative entropy.
+
+\begin{theorem}[A strict cutoff error]\label{t:dec}
+For $\rho_p$ from Theorem~\ref{t:binary}, the first term inside the braces in \eqref{e:LY} is
+\begin{equation}\label{e:B}
+ B(\beta)=\begin{cases}
+  2\beta\log2-L(1+\beta),&0\le\beta\le1/2,\\
+  \log2-L(2-\beta),&1/2\le\beta\le1 .
+ \end{cases}
+\end{equation}
+If $H(p)<2r<H(p_{(2/3)})$, there is a unique $q=p_{(s)}$ with $2/3<s<1$ and $H(q)=2r$. At such rates,
+\begin{align}
+ E_{\rm dec}(r)&=\log2-2r+D(q\Vert p),\label{e:dec}\\
+ E_{\le n}(r)-E_{\rm dec}(r)&=\frac{\log n}{2n}+O(1/n).\label{e:cutoff}
+\end{align}
+The difference is strictly positive at every finite $n$.
+\end{theorem}
+
+\begin{proof}
+For $0<\beta\le1/2$ the inside map $(A,B)\mapsto A^\beta\ot B^\beta$ is jointly concave in the positive order. Apply the operator-monotone concave power $2\beta$ to the half-power map in Section~\ref{s:limit}. Average over opposite diagonal phases, then over simultaneous bit flips. These transformations preserve $\rho_p$ and the objective, so the tracial pair is optimal. The argument applies on all powers by using arbitrary opposite diagonal phases and coordinate flips. Substitution gives the first line of \eqref{e:B}, with the value at zero by continuity. The second follows from \eqref{e:bellvalue} and the endpoint formula of Theorem~\ref{t:reg}.
+
+We have $L'(t)=H(p_{(1/t)})$ and $L''(t)=t^{-3}\Var_{p_{(1/t)}}(\log p_i)>0$. At $\beta=1/2$ the left slope of $B$ is $2\log2-H(p_{(2/3)})$, at least the right slope $H(p_{(2/3)})$. Hence $B$ is concave, and in the stated rate interval the maximum in \eqref{e:LY} is unique at $\beta_*=2-1/s\in(1/2,1)$. Substitution of $H(q)=2r$ gives \eqref{e:dec}. At this same $\beta_*$ any finite list of blocks strictly overestimates the limiting value by Theorem~\ref{t:binary}.
+
+For the size of the error, the functions
+\[
+     B_n(\beta)=\min_{1\le m\le n}
+                  \frac{\beta}{m} I_{1/(1+\beta)}(\rho_p^{\ot m})
+\]
+are continuous on the compact interval, by the finite optimization and the explicit formula near zero. They decrease pointwise to the continuous $B$, hence uniformly by Dini's theorem. For all large $n$ every maximizing $\beta$ for the truncated exponent lies in a fixed compact subinterval of $(1/2,1)$ containing $\beta_*$. There \eqref{e:bellgap} gives
+\[
+       \frac{\beta}{m}I_{1/(1+\beta)}(\rho_p^{\ot m})
+         =B(\beta)+\frac{\log m}{2m}+O(1/m)
+\]
+uniformly. An upper bound for $B_n-B$ follows by using $m=n$. For the lower bound, $(\tfrac12\log m-C)/m$ decreases for sufficiently large $m$ and each of the finitely many smaller $m$ has a uniformly positive gap on the compact interval by strictness. Taking maxima after subtracting $2\beta r$ proves \eqref{e:cutoff}.
+\end{proof}
+
+The logarithmic corrections in \eqref{e:bellgap} and \eqref{e:cutoff} rest on the analytical estimates. Finite searches and one-sided trial bounds do not test those asymptotic coefficients.
+
+The same calculation gives the entire curve outside this open interval by maximizing \eqref{e:B} on its two smooth pieces and testing the junction. The special feature of \eqref{e:cutoff} is that the leading coefficient is independent of the rate and of the bias.

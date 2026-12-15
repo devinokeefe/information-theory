@@ -1,0 +1,45 @@
+\section{Generation and transmission at high rate}\label{s:generation}
+
+Let $\cN$ be a channel from an $a$-dimensional input to an output $B$. In transmission, one half of the normalized maximally entangled state $\Phi_M$ is processed by a channel encoder and then sent through $\cN$. A channel decoder maps $B$ back to dimension $M$. In generation the sender can instead choose any joint input of an $M$-dimensional reference and the channel input. Denote the respective optimal squared fidelities with $\Phi_M$ after decoding by $P_{\trans}(\cN,M)$ and $P_{\gen}(\cN,M)$. Both tasks are unassisted. The squared fidelity with a pure target is its expectation in the resulting state.
+
+Cheng and Tomamichel \cite[Appendix~D]{CT} already observed different exponents for a replacer channel, whose generation and transmission fidelities are $1/M$ and $1/M^2$. We ask whether the exponents can differ when the one-use fidelities \emph{agree} at the full input dimension. The following reduction uses the conditional min-entropy semidefinite program and product-fidelity duality of K\"onig, Renner and Schaffner \cite[Lemma~4 and Theorems~2--3]{KRS}. We spell it out to keep track of the two optimization domains. The transmission identity also follows from Bergh and Parentin \cite[Proposition~IV.4, (193), (198) and Lemma~B.1(6)]{PIO}. In their notation one obtains $(a/M)^2 F_D(\cN)$ for $M\ge a$ because each recovery factors through the logical space. Compare Li and Jiang \cite[(24)]{HRE} for the reverse order of composition. Our application uses equality of the one-use optima followed by strict separation.
+
+\begin{proposition}\label{p:code}
+Let $\omega=(\id\ot\cN^c)(\Phi_a)$ be the normalized Choi state of a complementary channel. Then
+\begin{equation}\label{e:gen}
+               P_{\gen}(\cN,a)=g(\omega),\qquad
+               P_{\trans}(\cN^{\ot n},a^n)=P_{\trans}(\cN,a)^n.
+\end{equation}
+If a maximizing product for $g(\omega)$ has tracial first factor, the two one-use quantities at $M=a$ coincide.
+\end{proposition}
+
+\begin{proof}
+Let $V$ be an isometry for $\cN$ with environment $E$ and put $\ket v=a^{-1/2}\sum_i\ket i V\ket i$. A pure input suffices for generation by linearity at any fixed decoder. Its output before decoding, with the environment included, can be written $\sqrt a(X\ot I)\ket v$ for $\Tr X^\dagger X=1$. Choose a decoding isometry $W:B\to A'\ot D$ with $\dim A'=a$, varying $D$ freely. Writing $\ket{\varphi_a}$ for the normalized maximally entangled vector, the optimal squared fidelity is
+\[
+   \max_{X,W,\norm\xi=1} a\,
+    \left|(\bra{\varphi_a}_{AA'}\ot\bra\xi_{DE})
+                 (X_A\ot W_B\ot I_E)\ket v\right|^2 .
+\]
+The vector $\sqrt a(X^\dagger\ot I)\ket{\varphi_a}$ ranges over all unit vectors on $AA'$. Tensoring with $\xi$ gives purifications of arbitrary product states on $AE$. Varying $W$ supplies the isometry in Uhlmann's theorem \cite{Uhl}. This proves the first equality. If the first marginal of an optimal product is tracial, choose $X=I/\sqrt a$ by fixing its purification to be $\ket{\varphi_a}$. This gives the same fidelity by transmission with no encoding.
+
+For the second equality, let $\tr_{\hs}$ be the trace of a linear map on a matrix space. The squared entanglement fidelity of a channel on $M$ dimensions is $M^{-2}$ times this trace, by expanding on matrix units. For encoder $\cE$ and decoder $\cD$, cyclicity gives
+\[
+        \tr_{\hs}(\cD\cN\cE)=\tr_{\hs}((\cE\cD)\cN).
+\]
+When $M\ge a$ every channel $T:B\to\C^a$ factors as $\cE\cD$, by embedding its output and completing the compression to a channel. Thus $P_{\trans}(\cN,M)=\mu(\cN)/M^2$ in this range, where for the unnormalized Choi matrix $J= a(\id\ot\cN)(\Phi_a)$,
+\[
+   \mu(\cN)=\max_{Q\ge0,\ \Tr_A Q=I_B}\Tr JQ
+      =\min_{S:\ I_A\ot S\ge J}\Tr S .
+\]
+The primal variable is the Choi matrix of $T^\dagger$ and the objective equals $\tr_{\hs}(T\cN)$ by expansion on the matrix units. Strict feasibility gives finite semidefinite duality. Products of primal optimizers are feasible on the product channel. The same holds for dual optimizers since each $S$ is positive and tensor products preserve the two positive inequalities. Thus $\mu$ is multiplicative, proving the second equality.
+\end{proof}
+
+For the matrix $Z$ of Section~\ref{s:half} take $a=18$ and use an output basis indexed by the columns of $Z$. An isometry with complementary Choi state $\rho$ is
+\[
+     \ket i\longmapsto a_2^{-1/2}\sum_{j,k}Z_{ij,k}\ket k_B\ket j_E .
+\]
+The normalization follows from the partial traces of $Z^2$, and both channel Choi matrices are real rational. At $M=18$ both one-use fidelities are $g_0$. At $M=18^2$ the two-use generation fidelity is strictly greater than the two-use transmission fidelity $g_0^2$. Indeed the first equality of \eqref{e:gen} applied to $\cN^{\ot n}$ gives $g(\rho^{\ot n})$ for generation at $M=18^n$. Therefore at this sequence of target dimensions, of rate $\log18$, the optimal exponential decay rates of the squared fidelities are
+\[
+      I_{1/2}^\infty(\rho)< I_{1/2}(\rho)=-\log g_0
+\]
+for generation and transmission respectively. Thus agreement at the input dimension in one use cannot predict equality of the two exponents.

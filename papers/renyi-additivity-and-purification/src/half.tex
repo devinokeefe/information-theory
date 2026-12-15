@@ -1,0 +1,144 @@
+\section{The endpoint at one half}\label{s:half}
+Here let
+\[
+   g(\rho)=F_{1/2}(\rho)^2
+      =\max_{A,B}\norm{\sqrt\rho(\sqrt A\ot\sqrt B)}_1^2
+      =\exp(-I_{1/2}(\rho)).
+\]
+This is the maximum squared fidelity with a product state. We construct a state whose one-copy optimum is the tracial product but whose two-copy optimum is strictly better. The diagonal test of Section~\ref{s:two} is replaced by a coherent perturbation of two local qubits.
+
+\subsection{The state}
+Both laboratories have a register in $\Z_3^2$ and one qubit. Write their labels as $(r,i)$ and $(s,j)$, respectively. All label arithmetic below is modulo three. Set
+\[
+    z=19/25,\qquad b=7/25,\qquad L=10^9,\qquad
+    d_0=d_1=0,\quad d_2=1.
+\]
+Define $Z\ge0$ block diagonally in these labels, with qubit blocks as follows.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Label $s$ & Condition & $Z_{ri,sj}$\\
+\midrule
+$s=r$   & $i\ne j$ & $\Phi_+ +z\proj{10}$\\
+$s=r$   & $i=j$ & $b\Phi_-$\\
+$s=r+1$ & $j-i=d_r$ & $L\proj{00}$\\
+$s=r+1$ & $j-i\ne d_r$ & $z\proj{01}$\\
+$s=r+2$ & $j-i=0$ & $L\proj{01}$\\
+$s=r+2$ & $j-i=1$ & $L\proj{10}$\\
+$s=r+2$ & $j-i=2$ & $L\proj{11}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each row and column the first and fourth types occur twice, the others once. The two summands in the first type are orthogonal. Consequently both partial traces of $Z$ equal $a_1 I_{18}$ and both partial traces of $Z^2$ equal $a_2 I_{18}$, with
+\[
+               a_h=1+b^h/2+2z^h+2L^h\qquad(h=1,2).
+\]
+The state $\rho=Z^2/(18a_2)$ is real rational. The tracial test gives squared fidelity $g_0=a_1^2/(18a_2)$. For any positive $W,P,Q$ in compatible sizes put
+\[
+ E_W(P,Q)=\Tr\sqrt{W(P\ot Q)W}
+             -\tfrac12\Tr W(P\ot I+I\ot Q).
+\]
+For $P,Q$ of trace 18 the second term at $W=Z$ is $18a_1$ and the first term at $P=Q=I$ equals that constant. The test densities are $P/18,Q/18$. Thus $E_Z\le0$ proves $g(\rho)=g_0$. A positive value of $E_{Z^{\ot2}}$ at trace-$18^2$ inputs then gives $g(\rho^{\ot2})>g_0^2$.
+
+\subsection{Local estimates}
+Pinching $P,Q$ in their respective register bases increases or preserves $E_Z$ by separate concavity and phase invariance. On block diagonal inputs $E_Z$ adds over all pairs of labels. For a local pair of positive two-by-two matrices write
+\[
+ \sqrt{P_{aa}}=u_a,\quad \sqrt{Q_{aa}}=w_a,\quad
+ P_{01}=u_0u_1 x,\qquad Q_{10}=w_0w_1 y .
+\]
+Both complex numbers have modulus at most one, using zero if the denominator vanishes. Define
+\[
+  s_0=\Real(x\bar y),\qquad v=(|x|^2+|y|^2)/2,\qquad
+  D=\sum_{a=0,1}\big((u_a-1)^2+(w_a-1)^2\big).
+\]
+We claim the following inequalities (suppressing the two arguments),
+\begin{equation}\label{e:local}
+\begin{aligned}
+ E_{\Phi_++z\proj{10}}&\le\frac{s_0-zv}{2(1+z)}+10^{-3}v+20000D,\\
+ E_{\Phi_-}&\le-s_0/2+10^{-3}v+20000D,\qquad
+ E_{\proj{ab}}=-\tfrac12(u_a-w_b)^2 .
+\end{aligned}
+\end{equation}
+
+For the first block put $f=u_0w_0,\ h=u_1w_1,\ l=u_1w_0$. In the basis of the plus Bell vector and $\ket{10}$ the compression of $P\ot Q$ has diagonal $(f^2+h^2)/2+fh s_0,l^2$ and upper off-diagonal $l(fx+hy)/\sqrt2$. Multiply on both sides by $\diag(1,z)$. Taking the trace plus twice the square root of the determinant, we get the square of the first trace root,
+\[
+ (f^2+h^2)/2+fh s_0+z^2l^2+
+         2zl\sqrt{\big(f^2(1-|x|^2)+h^2(1-|y|^2)\big)/2}.
+\]
+For the minus block the squared quantity is $(f^2+h^2)/2-fh s_0$. Use $2l\sqrt t\le l^2+t$ in the first formula and the outer square-root tangents at $(1+z)^2$ and $1$ respectively. Subtracting the linear terms gives, for $T_0=\frac14\sum_a(u_a^2-1)(w_a^2-1)$,
+\begin{align}\label{e:tangents}
+ E_{\Phi_++z\proj{10}}&\le T_0+\frac z2(u_1^2-1)(w_0^2-1)
+        +\frac{fh s_0-\frac z2(f^2|x|^2+h^2|y|^2)}{2(1+z)},\notag\\
+ E_{\Phi_-}&\le T_0-fh s_0/2 .
+\end{align}
+These tangent bounds hold for any $z\ge0$.
+For $D\le1$ the terms free of $x,y$ cost at most $6D$ by $\abs{u_a^2-1}\le3\abs{u_a-1}$ and its counterpart. Each of $fh,f^2,h^2$ differs from one by at most $15\sqrt D$ by telescoping four factors bounded by two. Replacing them by one in the coherence terms costs at most $8\sqrt D\,v\le10^{-3}v+16000D$ by $|s_0|\le v\le1$. For $D\ge1$ either trace root is at most
+\[
+     (1+z)(\Tr P+\Tr Q)/2\le 2(D+4)\le10D
+\]
+by Schatten H\"older. The pure product identity follows by direct substitution. This proves \eqref{e:local}.
+
+\subsection{The global bound}
+For a fixed $r$ let $x,y$ be the length-three vectors of the local coherences in the group $s=r$, and $v_r=(\norm x^2+\norm y^2)/2$. The signed terms from \eqref{e:local} in this group combine with matrix
+\[
+  T_0'=\ind\ind^\top-I-b(1+z)I,\qquad
+  \norm{T_0'}_\infty=\max\{2-b(1+z),1+b(1+z)\}=\frac{942}{625}.
+\]
+The exact spectral margin is $2z-\norm{T_0'}_\infty=(950-942)/625=8/625$. The signed terms therefore sum to at most $\norm{T_0'}_\infty v_r/(2(1+z))$. The off-diagonal $v$ terms sum to $2v_r$, and the errors in $v$ to at most $3\cdot10^{-3}v_r$. The net coefficient of $v_r$ is at most
+\[
+     \frac{\norm{T_0'}_\infty-2z}{2(1+z)}+3\cdot10^{-3}
+                    =-\frac7{11000}<0 .
+\]
+
+By simultaneous scaling of $P,Q$ take the mean of all 36 diagonal square roots to be one, ignoring the all-zero case. Let $\Delta$ be the sum of their squared deviations from one. The errors in $D$ over $s=r$ cost at most $60000\Delta$. The blocks $z\proj{01}$ are nonpositive in $E_Z$. The four types with weight $L$ contribute $-L/2$ times the sum of squared differences along a connected graph on the 36 entries. Indeed starting at $A(r,i,0)$ a walk using types $00,10,11,01$ in order visits
+\begin{align*}
+     B(r+1,i+d_r,0),&\quad A(r-1,i+d_r-1,1),\\
+     B(r+1,i+d_r+1,1),&\quad A(r-1,i+d_r+1,0).
+\end{align*}
+Three repetitions shift $i$ by $\sum_r d_r+3=1\bmod3$. This visits all nine starting vertices and the three other classes of vertices along these walks. For any 36 numbers $t_i$ in a connected graph, the sum of squared deviations from their mean is $(2\cdot36)^{-1}\sum_{i,j}|t_i-t_j|^2$. By Cauchy along simple paths it is at most $36^2/2=648$ times the sum of squared edge differences. At the stated $L=10^9$, the diagonal margin after absorbing all errors is at least
+\[
+  \left(\frac{10^9}{1296}-60000\right)\Delta=\frac{57640000}{81}\Delta.
+\] We have proved $E_Z\le0$ everywhere.
+
+\subsection{A two-copy coherent perturbation}\label{s:perturb}
+On each side take $P=Q=I+tH$, where $H$ acts on the two local qubits as $\ket{11}\bra{00}+\ket{00}\bra{11}$ independently of the two registers. These tests are positive for $|t|<1$ and have trace $18^2$. With the natural extensions $H_A,H_B$ to both laboratories put $K=H_A+H_B$, $U=H_AH_B$. Then $P\ot Q=I+tK+t^2U$. The linear subtraction in $E_{Z^{\ot2}}$ is constant. We calculate the gain in the trace root exactly, in a form we will also use in Section~\ref{s:pur}.
+
+Write $Z_+=\Phi_++z\proj{10}$, $Z_-=b\Phi_-$. If either of two blocks is a multiple of a computational-basis projector, compressing $K$ and $U$ to the joint support gives zero. For the remaining pairs write $\ket{\phi_\pm}=(\ket{00}\pm\ket{11})/\sqrt2$. On the support of $Z_\sigma\ot Z_\tau$ the compression of $U$ is
+\[
+   \frac{\sigma\tau}{2}[\phi_\sigma\ot\phi_\tau],
+              \qquad \sigma,\tau\in\{+1,-1\}.
+\]
+Indeed $U$ interchanges the words $00,00$ and $11,11$ in copy order and also interchanges $10,10$ and $01,01$. The latter pair has zero compression. A single ladder $\ket1\bra0$ compressed to one block vanishes except for $Z_+$, where it is $\ket{10}\bra{\phi_+}/\sqrt2$ on Alice's side and its adjoint on Bob's side. Hence the only nonzero compression of $K$ occurs for $++$, with two entries of magnitude one connecting $\phi_+\ot\phi_+$ and $\ket{10}\ot\ket{10}$.
+
+Set
+\[
+ u_t=\sqrt{1-t^2/2},\qquad w_t=\sqrt{1+t^2/2},\qquad
+ a_t(z)=\sqrt{1+t^2/2+z^4+2z^2u_t}.
+\]
+On the two coupled vectors in the $++$ case, sandwiching by $Z_+\ot Z_+$ gives the matrix
+\[
+    \begin{pmatrix}1+t^2/2 & tz^2\\ tz^2 & z^4\end{pmatrix}.
+\]
+The trace of its square root is $a_t(z)$, by the trace and determinant formula. All other entries in the $++$ block are unchanged. For either mixed pair the change in the trace root is $b(u_t-1)$, and for $--$ it is $b^2(w_t-1)$. Thus with $m_+$ plus blocks and $m_-$ minus blocks the total change is
+\begin{equation}\label{e:gain}
+\begin{aligned}
+ \Delta_t(m_+,m_-;z,b)
+  &=m_+^2(a_t(z)-1-z^2)\\
+  &\quad+2m_+m_-b(u_t-1)+m_-^2 b^2(w_t-1).
+\end{aligned}
+\end{equation}
+The coefficient of $t^2$ is
+\begin{equation}\label{e:second}
+  \frac14\left((m_+-m_-b)^2-\frac{2m_+^2 z^2}{1+z^2}\right).
+\end{equation}
+Here $(m_+,m_-)=(18,9)$ gives $9^2\cdot9057/1232500>0$. One can take $t=1/10$ explicitly. Squaring the rational lower bounds in order gives
+\[
+      10^5 u_t\ge99749,\qquad 10^5 w_t\ge100249,
+      \qquad 10^5 a_t(19/25)\ge157826.
+\]
+Substitution in \eqref{e:gain} yields
+\[
+ E_{Z^{\ot2}}(P,Q)=\Delta_{1/10}(18,9;19/25,7/25)
+                \ge \frac{121581}{62500000}>0 .
+\]
+This proves $g(\rho^{\ot2})>g_0^2$, completing Theorem~\ref{t:sharp}.

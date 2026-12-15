@@ -1,0 +1,65 @@
+\section{The additivity problem}\label{s:intro}
+
+For density matrices $\rho$ on $A\otimes B$ write
+\[
+ I_\alpha(\rho)=\tI_\alpha(A:B)_\rho
+   =\min_{\sigma,\tau}\widetilde D_\alpha(\rho\Vert\sigma\ot\tau).
+\]
+Here $\sigma,\tau$ range independently over all local density matrices and $\widetilde D_\alpha$ is the sandwiched divergence \cite{MLDS,WWY}. Dimensions are finite unless specified otherwise, logarithms are natural, and Schatten norms are unnormalized. We write $[v]=vv^\dagger$ for any column $v$. For $1/2\le\alpha<1$, put $\beta=(1-\alpha)/\alpha$. Then
+\begin{equation}\label{e:objective}
+\begin{aligned}
+ F_\alpha(\rho)&=\exp\{-(1-\alpha)I_\alpha(\rho)\}\\
+ &=\max_{\sigma,\tau}\Tr\Big(\sqrt\rho\,(\sigma^\beta\ot\tau^\beta)\sqrt\rho\Big)^\alpha\\
+ &=\max_{\sigma,\tau}\norm{\sqrt\rho\,(\sigma^{\beta/2}\ot\tau^{\beta/2})}_{2\alpha}^{2\alpha}.
+\end{aligned}
+\end{equation}
+A power immediately outside a parenthesis under $\Tr$ acts on the matrix. The second line follows by interchanging the two Gram matrices $X^\dagger X$ and $XX^\dagger$ of the operator on the third line. Zero overlap corresponds to divergence $+\infty$. At $\alpha=1$ we use ordinary mutual information. Define
+\begin{equation}\label{e:reg}
+ I_\alpha^\infty(\rho)=\lim_{n\to\infty}\frac{I_\alpha(\rho^{\ot n})}{n}
+            =\inf_{n\ge1}\frac{I_\alpha(\rho^{\ot n})}{n}.
+\end{equation}
+Here the two laboratories group all their copies. Taking products of optimizers proves subadditivity and hence the limit. Within either laboratory the optimizing density at length $n$ is completely unrestricted. This is the source of the question. Can correlations between copies in each laboratory improve a product approximation across laboratories?
+
+\Needspace{6\baselineskip}
+Li and Yao \cite[second paragraph after Eq.~(54)]{LY} conjectured additivity of $I_\alpha$ on arbitrary products throughout $[1/2,1)$ in connection with quantum information decoupling. Their $I_\alpha^*$ in Eq.~(21) optimizes both factors as in \eqref{e:objective}. Their Eq.~(23) separately defines the version with a prescribed first marginal. Cheng and Gao \cite[Proposition~23(3)]{CG} established additivity for $1<\alpha<\infty$. Burri \cite[Theorem~3(d), Eq.~(3.31)]{Burri} gave the range $[2/3,\infty]$. We settle the remaining interval.
+
+Misra et al.\ \cite[(7), (24), (27), (46) and Fig.~4]{QCS} studied the same Bell mixtures numerically under the name R\'enyi total correlation. On full-rank comparison states their objective agrees with ours in bits. By approximation the infimum below one is unchanged. Their single-copy study reports a formula from $2/3$ upwards and plots a related discord down to $1/2$. We consider arbitrary grouped tensor powers.
+
+This paper uses two different Bell mixtures. We first give a two-copy example with weights $9/10,1/10$ and no extra registers. The weights $3/4,1/4$ illustrate a separate result about the limit over all lengths. Appendix~\ref{s:axial} determines the one-copy optimum for both examples and for every intermediate bias. The short two-copy certificate below is independent of that analysis.
+
+\input{small}
+\subsection{Sharp threshold and regularization}
+\begin{theorem}[Sharp threshold]\label{t:sharp}
+For every $1/2\le\alpha<2/3$ there is a finite state $\rho$ with real rational entries and both marginals maximally mixed such that
+\[
+               I_\alpha(\rho^{\ot2})<2I_\alpha(\rho).
+\]
+At $\alpha=1/2$ one may take local dimensions $18$ and $18$. For each fixed $\alpha$ the strict inequality can also be realized with $\rho$ positive definite.
+\end{theorem}
+
+The last statement follows throughout by continuity, mixing in a sufficiently small rational fraction of the maximally mixed state. Indeed \eqref{e:objective} is a continuous maximization over a fixed compact set in each dimension. The construction in Section~\ref{s:two} uses a two-qubit optimization with a parity perturbation and extra local classical registers. At $\alpha=1/2$ this perturbation loses its force. Section~\ref{s:half} gives a different construction based on local coherences. Section~\ref{s:generation} gives its coding consequence. For comparison, Section~\ref{s:cq} proves additivity in the same interval for pairs of classical--quantum states with the classical register on the same side.
+
+For the regularized question there is a single witness with no auxiliary registers. Let $H_s(p)=(1-s)^{-1}\log\sum_i p_i^s$ denote the ordinary R\'enyi entropy of a probability vector, with $H=H_1$ defined by continuity.
+
+\begin{theorem}[Two qubits at all lengths]\label{t:binary}
+Let $\rho_p=p_0\Phi_++p_1\Phi_-$ for $0<p_1<p_0$ and $p_0+p_1=1$. At every $1/2<\alpha<2/3$, set
+\[
+ \gamma=\frac{1}{2-\beta}=\frac{\alpha}{3\alpha-1}.
+\]
+Then
+\begin{align}
+ I_\alpha^\infty(\rho_p)
+ &=\frac{\alpha\log 2-(2\alpha-1)H_\gamma(p)}{1-\alpha},
+ \label{e:bellvalue}\\
+ I_\alpha(\rho_p^{\ot n})
+ &=nI_\alpha^\infty(\rho_p)+\frac{\alpha}{2(1-\alpha)}\log n+O(1).
+ \label{e:bellgap}
+\end{align}
+The excess over $nI_\alpha^\infty$ is strictly positive for \emph{every} finite $n$. The remainder is uniform on compact subintervals of orders with $p$ fixed. In particular $p=(3/4,1/4)$ works throughout the open interval.
+\end{theorem}
+
+This strictness compares a finite length to the \emph{limit}. It implies $I_\alpha(\rho_p^{\otimes m})<m I_\alpha(\rho_p)$ for some finite $m$, since the first normalized value exceeds the infimum. The argument does not identify the first such $m$. For the weights $3/4,1/4$ we leave open whether two copies already improve on one. At $\alpha=1/2$ all these Bell mixtures have $F_{1/2}(\rho_p^{\ot n})=2^{-n/2}$.
+
+Sections~\ref{s:limit} and \ref{s:dichotomy} prove an exact limit and classify the excess for maximally correlated states in arbitrary local dimension. Section~\ref{s:dec} specializes to the Bell mixture and computes the leading error made by truncating \eqref{e:reg} in the Li--Yao exponent.
+
+There is a second additivity problem at the endpoint. The best squared fidelity with a product state equals the largest Schmidt probability attainable by purifying the state with auxiliary registers assigned to the two laboratories. Thus $I_{1/2}$ is also the order-infinity entanglement of purification. Section~\ref{s:pur} extends the coherent test to a construction that works simultaneously at all purification orders $p\ge p_0$ for any fixed $p_0>1$. Section~\ref{s:all} gives a conditional extension to one simultaneous counterexample for $0\le p\le\infty$, assuming two lower-order results from \cite{BKN,NBK}. This last construction gives existence without an explicit dimension bound.

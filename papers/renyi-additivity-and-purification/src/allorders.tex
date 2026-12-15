@@ -1,0 +1,103 @@
+\section{A conditional extension from zero to infinity}\label{s:all}
+
+Two recent preprints supply the lower-order inputs for this section. Negari and Baghali Khanian \cite[Theorem~2]{NBK} report two-copy violations for classical two-qubit states at $0\le p<1$. Their Theorem~3 proves additivity for the product of a classical two-qubit state with any finite-dimensional classical bipartite state at $2\le p\le\infty$. The blocks in Section~\ref{s:pur} retain quantum coherences. At order one, Baghali Khanian and Negari \cite[Propositions~III.1 and IV.3]{BKN} report a strict regularization gap for a range of Werner states.
+
+\begin{corollary}[Conditional simultaneous strict subadditivity]\label{t:all}
+Assume the result of Negari and Baghali Khanian \cite[Theorem~2]{NBK} for $0<p<1$ and the results of Baghali Khanian and Negari \cite[Propositions~III.1 and IV.3]{BKN} at singlet weight $1/64$. Then there exists one finite bipartite state $\rho$ with real rational entries satisfying
+\[
+                   E_{P,p}(\rho^{\ot2})<2E_{P,p}(\rho)
+                        \qquad\text{for every }0\le p\le\infty .
+\]
+\end{corollary}
+
+The corollary is independent of the proposed proof in Krohn-Grimberghe \cite{KG}. Baghali Khanian and Negari \cite[Proposition~D.1]{BKN} give a counterexample to Lemma~2 of that preprint. Theorem~\ref{t:pur} uses none of these three preprints as an input. We first explain the compactness and direct-sum properties that make the quantifier over orders simultaneous.
+
+\subsection{A common bound on ancillary dimensions}
+
+For a fixed state of rank $d$, dimensions $\dim A'=d^2$, $\dim B'=d$ suffice at every order. The channel argument goes back to \cite[Lemma~1]{THLD} at order one. See also \cite[Definition~5, Lemma~6 and Corollary~7]{KH}. We give the details to include the endpoints.
+
+Fix a purification on $ABR$ with $\dim R=d$. Every other purification is obtained by an isometry from $R$ to $A'B'$. Tracing out $B'$ gives a channel $R\to A'$, and conversely any such channel can be dilated with a large enough $B'$. For fixed $A'$ the resulting marginal on $AA'$ depends affinely on the channel. Each entropy is quasi-concave on states. For $0<p<1$ use concavity of the trace power, for $p>1$ its convexity and the negative factor $1/(1-p)$, and at one use entropy concavity. At zero use inclusion of supports under positive mixing, and at infinity use convexity of the largest eigenvalue. Thus in a convex decomposition into extreme channels at least one extremal component does as well as the original channel.
+
+A minimal Kraus family $K_1,\dots,K_m$ of an extreme channel has $m\le d$. Otherwise the real linear map
+\[
+        H\longmapsto\sum_{i,j}H_{ij}K_i^\dagger K_j
+\]
+from Hermitian $m$-by-$m$ matrices to Hermitian $d$-by-$d$ matrices has a nonzero kernel element. The positive coefficient matrices $I\pm\delta H$ for small $\delta>0$ then give distinct trace-preserving maps
+\[
+         X\longmapsto\sum_{i,j}(I\pm\delta H)_{ij}K_j X K_i^\dagger
+\]
+averaging to the original. Distinctness follows from linear independence of a minimal Kraus family by vectorizing the Choi matrices. This contradicts extremality. The output is supported on the span of the ranges of at most $d$ Kraus operators, of dimension at most $d^2$. A dilation needs at most $d$ dimensions for $B'$. Compressing that output into $A'$ and padding by unused dimensions proves the common bound.
+
+In this compact isometry space the minimum exists, including at zero by lower semicontinuity of rank. For $p>0$ the entropy is jointly continuous in the order and the finite spectrum, including the Shannon limit. At infinity one can use $H_\infty\le H_p\le pH_\infty/(p-1)$ for $p>1$. Hence $p\mapsto E_{P,p}$ is continuous at every positive order. At zero a fixed rank-minimizing purification gives the required upper limit. Conversely take a convergent subsequence of minimizing isometries along any sequence of orders decreasing to zero that realizes the lower limit. Each eigenvalue with positive limit contributes a power tending to one, so the lower limit is at least the log rank of the limiting marginal and hence at least $E_{P,0}$. This proves continuity on the full order interval for a fixed state.
+
+For positive fixed $p$, the minimum also varies continuously with the state in fixed dimensions. Use the canonical purification with coefficient matrix $\sqrt\rho$ and $\dim R=\dim(AB)$. An isometry on the support extends to this larger reference after zero padding, so the same bounds with $d=\dim(AB)$ suffice uniformly. The objective is now continuous on a fixed compact domain.
+
+\subsection{Locally distinguishable summands}
+
+Take finitely many states $\rho_i$ and positive probabilities $t_i$. Attach label $i$ locally to both laboratories and form
+\[
+                 \Omega=\sum_i t_i\proj i\ot\proj i\ot\rho_i .
+\]
+Different local dimensions may be padded by zeros. For any purification of $\Omega$, projecting on the two labels gives a purification of the corresponding $\rho_i$ after normalization. Tracing out Bob's systems eliminates all cross terms and leaves orthogonal label sectors on Alice's side. Thus the spectrum on $AA'$ is the union of the conditional spectra scaled by $t_i$. Conversely arbitrary conditional purifications may be combined coherently with amplitudes $\sqrt{t_i}$, with an extra copy of the label on Alice's ancillary side to remove all cross terms upon tracing out the purifiers. It follows that
+\begin{equation}\label{e:sum}
+ e^{(1-p)E_{P,p}(\Omega)}
+      =\sum_i t_i^p e^{(1-p)E_{P,p}(\rho_i)}
+               \qquad (0\le p<\infty,\ p\ne1).
+\end{equation}
+The two remaining formulas are
+\begin{align*}
+ E_{P,1}(\Omega)&=H(t)+\sum_i t_i E_{P,1}(\rho_i),\\
+ e^{-E_{P,\infty}(\Omega)}&=\max_i t_i e^{-E_{P,\infty}(\rho_i)}.
+\end{align*}
+
+Apply the same formulas to the ordered pairs of labels of $\Omega^{\ot2}$. At finite orders every cross term satisfies subadditivity by product purifications. In \eqref{e:sum} each term is therefore at most its product value for $p<1$ and at least its product value for $p>1$. A strict two-copy inequality for any one summand makes the total inequality strict. At one this follows by averaging with the positive weights $t_i t_j$ and using $H(t\ot t)=2H(t)$. At infinity it suffices that a summand exhibiting strictness attains the one-copy maximum.
+
+\subsection{Rational witnesses at and below one}
+
+For $0<p<1$, the family in \cite[Eq.~(15) and proof of Theorem~2]{NBK} is classical with probability table proportional to
+$\left(\begin{smallmatrix}r^2&1\\1&1\end{smallmatrix}\right)$.
+For each fixed such $p$ the violation holds for all sufficiently small positive $r$, so we may take $r$ rational. Alternatively, existence of any strict classical example at that order suffices by continuity in the state and rational approximation of its probability table.
+
+At zero we use a rescaling of the phase construction in \cite[Lemma~10, Theorem~11 and Example~15]{PSD}. Take the classical table
+\[
+          P=\frac1{13}\begin{pmatrix}1&4\\4&4\end{pmatrix}.
+\]
+The state is nonproduct, so the minimum Schmidt rank of a purification is at least two. It is two by using amplitudes $\sqrt{P_{ij}}$ and copying the row and column labels into the local purifiers. The same construction for $P\ot P$ works with the complex amplitude matrix
+\[
+ \frac1{26}
+ \begin{pmatrix}
+    2 & 3+\mathrm i\sqrt7 & 3-\mathrm i\sqrt7 & -8\\
+    4 & -4 & 8 & -8\\
+    4 & 8 & -4 & -8\\
+    8 & -8 & -8 & 8
+ \end{pmatrix}.
+\]
+Its entrywise squared moduli are $P\ot P$, and every row sums to zero. Thus the two-copy Schmidt rank is at most three, giving $\log3<2\log2$.
+
+The order-one argument uses the ensemble approach of Chen and Winter \cite[Theorem~3 and Corollary~4]{CW} through the Werner-state results in \cite{BKN}. The dyadic deduction below and the equally weighted two-branch flag formula at order one already appear in the Open Problem Zoo \cite[Comment and (6)]{Zoo}. For $p=1$ use the rational Werner state
+\[
+    W(f)=f\Psi_-+\frac{1-f}{3}(I-\Psi_-),\qquad
+    \Psi_-=[(\ket{01}-\ket{10})/\sqrt2],\qquad f=1/64 .
+\]
+The second hypothesis of Corollary~\ref{t:all} supplies
+\begin{equation}\label{e:werner}
+ \lim_{n\to\infty}\frac1n E_{P,1}(W(f)^{\ot n})<E_{P,1}(W(f)).
+\end{equation}
+For clarity, the endpoint $1/64$ falls in their strict interval without using a rounded numerical threshold. In their Eq.~(10) the binary entropy argument is $x=(1-1/\sqrt{21})/4>25/128$. For binary entropy $h(x)=H(x,1-x)$ in nats,
+\[
+   2h(x)>2h(25/128)>\log(8/3),
+\]
+where the second inequality is the integer comparison
+$3^{64}128^{128}>8^{64}25^{25}103^{103}$.
+This gives the required negative derivative. Their single-copy optimality result includes $1/64$.
+
+By subadditivity the normalized costs converge to the infimum, hence so does the dyadic subsequence. By \eqref{e:werner} at some step from $2^k$ to $2^{k+1}$ the normalized cost strictly decreases. Consequently $W(f)^{\ot 2^k}$ is a rational two-copy witness. This does not specify $k$ or assert that $k=0$.
+
+\subsection{Putting the intervals together}
+
+For every $p\in[0,2]$ the preceding constructions and Theorem~\ref{t:pur} supply a rational witness at that order. Its strict inequality persists in a relative neighborhood by continuity for the state and its square. Choose a finite subcover of $[0,2]$ and include a witness $\rho_*$ from Theorem~\ref{t:pur} for $p_0=2$ to cover $[2,\infty]$. Assign positive rational weights with $t_*$ sufficiently close to one that
+\[
+    t_* e^{-E_{P,\infty}(\rho_*)}>
+        \max_{i\ne *}t_i e^{-E_{P,\infty}(\rho_i)} .
+\]
+This is possible since the factor multiplying $t_*$ is positive. The locally labeled state $\Omega$ is real rational, and the strictness argument after \eqref{e:sum} now applies at every order. This proves Corollary~\ref{t:all} under the stated hypotheses. The construction gives existence without a numerical bound on the final local dimensions.

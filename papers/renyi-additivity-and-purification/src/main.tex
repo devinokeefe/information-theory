@@ -1,0 +1,35 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\title[R\'enyi mutual information and entanglement of purification]{Additivity of doubly minimized\\
+sandwiched R\'enyi mutual information\\
+and R\'enyi entanglement of purification}
+\date{15 December 2026}
+\thanks{This preprint was developed in an AI research session. It has not been peer reviewed.}
+\keywords{R\'enyi mutual information, entanglement of purification, additivity, decoupling, regularization, Schatten norms, zero-error coding}
+\subjclass[2020]{Primary 81P45, 94A24. Secondary 47A30, 81P40}
+\hypersetup{pdftitle={Additivity of doubly minimized sandwiched Renyi mutual information and Renyi entanglement of purification},pdfauthor={},pdfsubject={Sharp threshold, exact regularization, logarithmic corrections and two-copy counterexamples}}
+\input{macros}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+At order $3/5$ the state $(9\Phi_++\Phi_-)/10$, a mixture of two Bell states, violates additivity of doubly minimized sandwiched R\'enyi mutual information on two copies. A rational certificate covers all complex one-copy inputs. We also solve the one-copy optimization for every biased Bell mixture of this form. Two-copy violations exist at every $1/2\le\alpha<2/3$. We use classical flags for the general interior construction and a state of local dimension 18 at order $1/2$. Together with Burri's theorem this gives the sharp threshold and answers a conjecture of Li and Yao.
+For maximally correlated states we compute the regularization and characterize finite attainment. The mixture $(3\Phi_++\Phi_-)/4$ is additive at $1/2$. Throughout the open interval its excess over the limiting linear term is strictly positive at every finite length and grows as $\alpha\log n/(2(1-\alpha))+O(1)$. This gives a cutoff error of $(\log n)/(2n)+O(1/n)$ in the decoupling exponent on a rate interval.
+The dimension-18 example also separates generation from transmission in two uses. For each $p_0>1$ there exists a finite rational state violating additivity of R\'enyi entanglement of purification on two copies for every $p\ge p_0$, including infinity. A simultaneous result for all orders is conditional on two lower-order results.
+\end{abstract}
+\maketitle
+\input{intro}
+\input{limit}
+\input{dichotomy}
+\input{decoupling}
+\input{twocopy}
+\input{half}
+\input{generation}
+\input{cq}
+\input{purification}
+\input{allorders}
+\appendix
+\input{axial}
+\input{references}
+\end{document}

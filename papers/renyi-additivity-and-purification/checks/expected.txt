@@ -1,0 +1,13 @@
+Bell example: tilted law (8/9, 1/9), powers 1..5, cutoff identity
+Trine example: rank 2, pairwise inner product -1/2
+Parity test: 128 intervals, scaled diagonal maximum < 5, two-copy test > 631/25
+Register labels: Fourier orthogonality for N=16 and N=49
+Endpoint: 81 blocks, both partial traces for Z and Z^2, 36-cycle, net -7/11000
+Coherent test: all K and U entries for 49 ordered block types
+At t=1/10: unnormalized gain >= 121581/62500000, seven-label mean gain >= 9/50176000 * eps^2
+Classical-quantum example: scalar gradients for 4 letters and 16 pairs
+Purification constants: p=2 gives L=15, p=3/2 gives L=28
+Label replacement: complex row Gram identity, 16 entries
+Order zero: correct squared amplitudes, zero row sums, rank 3
+Order one: strict entropy comparison at singlet weight 1/64
+PASS: 12 finite checks

@@ -1,0 +1,350 @@
+\section{R\'enyi entanglement of purification above order one}\label{s:pur}
+
+For a state $\rho$ on $AB$, let
+\begin{equation}\label{e:epdef}
+  E_{P,p}(\rho)=\inf_\psi H_p\big(\spec\psi_{AA'}\big),
+  \qquad \Tr_{A'B'}[\psi]=\rho ,
+\end{equation}
+where $\psi_{AA'}=\Tr_{BB'}[\psi]$. The infimum ranges over all purifications on $AA'BB'$ with arbitrary finite ancillary dimensions. We include $H_0=\log\abs{\supp}$, the Shannon entropy at $p=1$, and $H_\infty=-\log\max_i p_i$ for a distribution $(p_i)$. The quantity at one is the entanglement of purification of Terhal, Horodecki, Leung and DiVincenzo \cite{THLD}. For the R\'enyi version see \cite{KH,NBK}. Product purifications give subadditivity at every order. A different optimization based on the Petz divergence at order $1/2$ gives min-reflected entropy \cite[Theorems~3 and 13]{Min}. The corresponding ancillary marginal in that result is fixed to the conjugate of the given state. Here the purifying registers have no prescribed joint state.
+
+\begin{theorem}[A single state for all sufficiently high orders]\label{t:pur}
+For each finite $p_0>1$ there is a finite bipartite state $\rho$ with real rational entries such that
+\begin{equation}\label{e:pur}
+               E_{P,p}(\rho^{\ot2})<2E_{P,p}(\rho)
+                    \qquad (p_0\le p\le\infty).
+\end{equation}
+The same witness works if countably infinite ancillary dimensions are allowed.
+\end{theorem}
+
+Faraji and Baghali Khanian \cite[Eqs.~(11)--(12), Theorem~32 and Corollary~34]{RA} formulated this problem in terms of a constrained output norm and obtained additivity results at order two for several channel families. Faraji \cite[Theorem~10 and Corollary~11]{R2W} proved order-two additivity for products of symmetric Werner states. For ordinary minimum output entropy, compare the counterexamples in \cite{LL} and the simultaneous ones in \cite{ZZ}. In the constrained formulation of \cite{RA} the joint marginal on the two channel inputs must be the tracial product. The maximally entangled input of \cite{ZZ} does not meet this condition.
+
+We will use a dual norm on purifications. At $p=\infty$ the quantity in \eqref{e:epdef} is $I_{1/2}$, as we show below. The construction in Section~\ref{s:half} therefore already works at infinity. To reach an interval of finite orders we scale the blocks carrying the coherent perturbation by a small parameter $\varepsilon$. The two-copy test gains a positive multiple of $\varepsilon^2$. For one copy the cost of allowing a more general dual test at order $p_0$ will be $O(\varepsilon^{2p_0})$. The strict inequality $2p_0>2$ permits the comparison.
+
+\subsection{Two ways to arrange the coefficients}
+
+For a vector $T$ on $AA'BB'$ let $M_T$ and $N_T$ be its coefficient matrices across $AA':BB'$ and $AB:A'B'$, respectively. Their Hilbert--Schmidt norms both equal the vector norm $\norm T$. For $Z\ge0$ nonzero on $AB$, set
+\[
+       \rho_Z=Z^2/\Tr Z^2,\qquad
+       h_p(Z)=\norm Z_2\sup_{\psi:\,\Tr_{A'B'}[\psi]=\rho_Z}\norm{M_\psi}_{2p}.
+\]
+For $1<p\le\infty$, $h_p$ is nonincreasing in $p$ and
+\begin{equation}\label{e:epnorm}
+       E_{P,p}(\rho_Z)=-\frac{2p}{p-1}\log\frac{h_p(Z)}{\norm Z_2},
+\end{equation}
+using the coefficient $2$ at infinity. In fact the Schmidt probabilities are the squared singular values of $M_\psi$.
+
+Let $q=2p/(2p-1)$, with $q=1$ at infinity. Schatten duality gives
+\begin{equation}\label{e:dual}
+              h_p(Z)=\sup_{\norm{M_T}_q\le1}\norm{Z N_T}_1 .
+\end{equation}
+Here again both ancillary spaces can vary. Indeed the dual test for $\norm{M_\psi}_{2p}$ evaluates $\abs{\ip T\psi}$. In the other arrangement $N_\psi=ZV/\norm Z_2$, where $VV^\dagger$ is the support projection of $Z$. Maximizing $\abs{\Tr V^\dagger ZN_T}$ gives $\norm{ZN_T}_1$ by polar decomposition. For this maximization we may enlarge the ancillas by unused dimensions and pad $T$ by zeros to complete the partial isometry.
+
+At $q=1$ a rank-one $M_T$ suffices by its singular value decomposition and the triangle inequality. Such a normalized $T$ is a product across $AA':BB'$, so $N_TN_T^\dagger=A\ot B$ for local densities $A,B$. Every pair occurs by local purification. Hence
+\begin{equation}\label{e:epinf}
+  h_\infty(Z)=\max_{A,B}\Tr\sqrt{Z(A\ot B)Z},
+  \qquad
+  E_{P,\infty}(\rho_Z)=-\log g(\rho_Z)=I_{1/2}(\rho_Z).
+\end{equation}
+This is also the product-overlap argument of Uhlmann's theorem \cite{Uhl}. Compare \cite[Appendix~C.1]{BKN}.
+
+\subsection{A uniform estimate for seven qubit blocks}
+
+Use a uniform label $s$ on seven symbols. Four labels give $Z_{ab}=\proj{ab}$ for $a,b\in\{0,1\}$. The remaining three give
+\[
+ Z_+=\varepsilon(\Phi_++z\proj{10}),\qquad
+ Z_-=\varepsilon b_0\Phi_-,\qquad
+ Z_c=\varepsilon z\proj{01},\qquad
+ z=\tfrac14,\quad b_0=\tfrac58 .
+\]
+The constants here are different from those in Section~\ref{s:half}. Write
+\[
+ c_\varepsilon=\tfrac12\E_s\Tr Z_s
+           =\frac{4+\varepsilon(1+2z+b_0)}{14},\qquad
+ \Gamma_\varepsilon(T)=\E_s\norm{Z_sN_T}_1.
+\]
+
+\begin{lemma}\label{l:ensemble}
+Fix $1<p<\infty$, let $q=2p/(2p-1)$, and set
+\begin{equation}\label{e:pc}
+    \kappa_q=(2-2^{q/2-1})^{1/q}-1,\qquad
+    C_p=\frac{1}{4p}\left(\frac{7}{4q\kappa_q}\right)^{2p-1}.
+\end{equation}
+For $0<\varepsilon\le1$ and every $T$ on the two qubits and their ancillas,
+\begin{equation}\label{e:ensemble}
+      \Gamma_\varepsilon(T)\le
+          (c_\varepsilon+C_p\varepsilon^{2p})\norm{M_T}_q .
+\end{equation}
+The constants are independent of the ancillary dimensions.
+\end{lemma}
+
+\begin{proof}
+By homogeneity take $\norm T=1$. Let $r_{ab}(T)$ be the norms of the four rows of $N_T$ and define
+\[
+    d(T)=\sum_{ab}\big(r_{ab}(T)-1/2\big)^2 .
+\]
+The four computational-basis labels contribute $S(T)=\sum_{ab} r_{ab}(T)=2-d(T)$ to $7\Gamma_\varepsilon(T)$. Write $A(T)$ for the sum over the three remaining labels divided by $\varepsilon$, so that $7\Gamma_\varepsilon(T)=S(T)+\varepsilon A(T)$.
+
+Separate the leading Schmidt term of $T$ across $AA':BB'$ by writing
+\[
+    T=a_* U+s_* V,\qquad a_*=\norm{M_T}_\infty,\qquad
+    s_*=\sqrt{1-a_*^2}.
+\]
+Here $U$ is a unit product vector, and $V$ is a unit vector if $s_*>0$. For unit vectors $V$ we have $S(V)\le2$ by Cauchy--Schwarz. Also $A(V)\le\sqrt{17}/4+7/8<2$ by $\norm{Z_sN_V}_1\le\norm{Z_s}_2\norm{V}$. Applying the triangle inequality separately to $S$ and $A$ gives
+\begin{equation}\label{e:nearprod}
+          d(U)\le d(T)+2s_*,\qquad A(T)\le A(U)+2s_* .
+\end{equation}
+
+To estimate $A(U)$, write $N_U N_U^\dagger=(P/2)\ot(Q/2)$ with $\Tr P=\Tr Q=2$. Use the roots $u_i,w_i$ and variables $x,y,s_0,f,h$ of Section~\ref{s:half}. In particular $f=u_0w_0$, $h=u_1w_1$ and $r_{ij}(U)=u_i w_j/2$. Both partial traces of $(Z_++Z_-+Z_c)/\varepsilon$ equal $(1+2z+b_0)I/2$. Hence the sum of the linear terms subtracted in the three unscaled $E$ expressions is $1+2z+b_0=17/8$.
+
+Apply the tangent bounds \eqref{e:tangents} to the first two expressions and use $E_{\proj{01}}\le0$. Keeping the weights $f,h$, their joint coherence term is bounded above by
+\[
+   \frac12\left(\frac7{40}fh s_0-\frac15
+                      \frac{f^2|x|^2+h^2|y|^2}{2}\right)
+       \le-\frac{f^2|x|^2+h^2|y|^2}{160}.
+\]
+Indeed $(1+z)^{-1}-b_0=7/40$, and $2fh s_0\le f^2|x|^2+h^2|y|^2$. Write $\delta_P=u_0^2-1=1-u_1^2$ and $\delta_Q=w_0^2-1=1-w_1^2$. Then $T_0=\delta_P\delta_Q/2$ in \eqref{e:tangents}. The remaining diagonal terms total at most $(1+b_0-z)\delta_P\delta_Q/2$. Dividing the trace roots by two to account for the normalization of $P,Q$ now gives
+\[
+        A(U)\le\frac{17}{16}+\frac{11}{32}\delta_P\delta_Q .
+\]
+Set $u=(u_0+u_1)/2$, $w=(w_0+w_1)/2$. Both lie in $[0,1]$. Since $S(U)=2uw$,
+\begin{align*}
+       \abs{\delta_P\delta_Q}
+       &=4uw\sqrt{(1-u^2)(1-w^2)}\\
+       &\le4(1-uw)=2d(U).
+\end{align*}
+The inequality follows by squaring $\sqrt{(1-u^2)(1-w^2)}\le1-uw$. Substitution into \eqref{e:nearprod} yields
+\[
+  7\Gamma_\varepsilon(T)
+       \le 7c_\varepsilon-(1-11\varepsilon/16)d(T)
+                                     +(27/8)\varepsilon s_* .
+\]
+In particular $\Gamma_\varepsilon(T)\le c_\varepsilon+\varepsilon s_*/2$.
+
+Write $\sigma_i$ for the decreasing singular values of $M_T$. For $i\ge2$, $\sigma_i\le1/\sqrt2$, so
+\[
+ \norm{M_T}_q^q\ge1+(1-2^{q/2-1})\sum_{i\ge2}\sigma_i^q
+             \ge1+(1-2^{q/2-1})s_*^q .
+\]
+The first inequality subtracts $\sum_i\sigma_i^2=1$ and discards the nonnegative leading difference. The second uses $\sum_{i\ge2}\sigma_i^2=s_*^2$. The chord of $x\mapsto(1+(1-2^{q/2-1})x)^{1/q}$ on $[0,1]$ gives $\norm{M_T}_q\ge1+\kappa_q s_*^q$. Thus, using $c_\varepsilon\ge2/7$,
+\[
+ \Gamma_\varepsilon(T)-c_\varepsilon\norm{M_T}_q
+ \le\sup_{s\ge0}\left(\frac{\varepsilon s}{2}-\frac{2\kappa_q s^q}{7}\right)
+ = C_p\varepsilon^{2p}.
+\]
+The maximum occurs at $s=(7\varepsilon/(4q\kappa_q))^{1/(q-1)}$. Since $\norm{M_T}_q\ge1$ this proves \eqref{e:ensemble} for normalized $T$, and homogeneity gives the result.
+\end{proof}
+
+\subsection{A test on two independent labels}
+For independent uniform labels $s,s'$ put $W=Z_s\ot Z_{s'}$, grouping the laboratories. Use $P=Q=I+tH$ on each side's two qubits from Section~\ref{s:perturb}, with $t=1/10$. At $t=0$ the expected trace root divided by four is $c_\varepsilon^2$. Only the four ordered pairs from $\{+,-\}^2$ change this value. Each carries the factor $\varepsilon^2$. By \eqref{e:gain},
+\begin{equation}\label{e:pairgain}
+  \tfrac14\E_{s,s'}\Tr\sqrt{W(P\ot Q)W}
+   =c_\varepsilon^2+\frac{\varepsilon^2}{196}
+                         \Delta_{1/10}(1,1;1/4,5/8).
+\end{equation}
+Indeed $196=4\cdot7^2$. The bounds for $u_t,w_t$ in Section~\ref{s:perturb} give $10^5 a_t(1/4)\ge106470$ by squaring. Consequently $\Delta_{1/10}(1,1;1/4,5/8)\ge9/256000>0$. The quadratic coefficient in \eqref{e:second} for these parameters is also positive, equal to $25/4352$.
+
+\subsection{From the label average to a finite bipartite state}\label{s:flag}
+
+The uniform label in Lemma~\ref{l:ensemble} is an averaging device. We now encode the label as a joint function of two local registers. A dual test can depend coherently on all registers and can use ancillas of arbitrary dimension. The next estimate is uniform over those tests.
+
+Identify the seven labels with $\ff_7$ in the order $00,01,10,11,+,-,c$, starting at zero. For $N=7^m$, $m\ge1$, append a register indexed by $\ff_7^m$ to each qubit. At register pair $(i,j)$ use the label $s_{ij}=i\cdot j$ in $\ff_7$. Write $U_{ij}$ for the isometry from the qubit pair to that register sector. Define
+\begin{equation}\label{e:state}
+   Z_N=\sum_{ij}U_{ij} Z_{s_{ij}}U_{ij}^\dagger,\qquad
+   \rho_N=\frac{Z_N^2}{\Tr Z_N^2},\qquad
+   \Tr Z_N^2=\sum_{ij}\Tr Z_{s_{ij}}^2 .
+\end{equation}
+The local dimensions are $2N$. In the state $\rho_N$ the probability of a given pair $(i,j)$ is proportional to $\Tr Z_{s_{ij}}^2$. The \emph{counting} law of labels for a uniformly sampled pair, by contrast, is
+\begin{equation}\label{e:labels}
+       \nu_N=(1-1/N)\nu+(1/N)\delta_{00},
+\end{equation}
+where $\nu$ is the uniform law on all seven labels. Indeed the zero row is constant and every other row is balanced. It is counting that enters the estimates for the unnormalized root $Z_N$. We will cancel the common state normalization at the end.
+
+Each centered indicator matrix $(D_s)_{ij}=\ind_{\{s_{ij}=s\}}-1/7$ satisfies
+\begin{equation}\label{e:character}
+      (D_s)_{ij}=\frac17\sum_{a=1}^6
+          e^{2\pi\mathrm i a(i\cdot j-s)/7},\qquad
+      \norm{D_s}_\infty\le 6\sqrt N/7 .
+\end{equation}
+This follows from character orthogonality, since every matrix in the sum has orthogonal rows of squared norm $N$.
+
+For any vector $T$ on the enlarged system and its ancillas, write $T_{ij}$ for its component at register pair $(i,j)$. The matrix $M_{T_{ij}}$ is the corresponding row and column block of $M_T$. In the other arrangement we have
+\[
+   Z_N N_T=\sum_{ij}U_{ij} Z_{s_{ij}}N_{T_{ij}},\qquad
+   \sum_{ij}\norm{T_{ij}}^2=\norm T^2 .
+\]
+By \eqref{e:dual}, invariance of trace norm under left isometries, and the triangle inequality,
+\begin{equation}\label{e:flagtri}
+  \frac{h_p(Z_N)}N\le
+     \sup_{\norm{M_T}_q\le1}
+           \frac1N\sum_{ij}\norm{Z_{s_{ij}}N_{T_{ij}}}_1 .
+\end{equation}
+In particular, no independence or orthogonality is imposed on the ancillary parts of the $T_{ij}$.
+
+\begin{lemma}[Uniform label replacement]\label{l:flag}
+For $1<p<\infty$, $q=2p/(2p-1)$ and $0<\varepsilon\le1$, put
+\begin{equation}\label{e:flagreplace}
+   \mathcal E_{N,q}=\sup_{\norm{M_T}_q\le1}
+    \left|\frac1N\sum_{ij}\left(\norm{Z_{s_{ij}}N_{T_{ij}}}_1
+                            -\Gamma_\varepsilon(T_{ij})\right)\right|.
+\end{equation}
+For every integer $R\ge1$ and $0<\delta<1$,
+\begin{equation}\label{e:net}
+   \mathcal E_{N,q}\le
+          3R^{-(p-1)/(2p)}+8R\big(\sqrt\delta+\sqrt{K/N}\big),
+        \qquad K=(1+2/\delta)^{4R^2}.
+\end{equation}
+In particular $\mathcal E_{N,q}\to0$ as $m\to\infty$. The supremum includes all finite ancillary dimensions.
+\end{lemma}
+\begin{proof}
+\emph{Truncation.}
+Replacing $T$ by $T'$ changes either normalized sum in \eqref{e:flagreplace} by at most
+\[
+   \frac{\max_s\norm{Z_s}_2}{N}\sum_{ij}\norm{T_{ij}-T'_{ij}}
+       \le\frac{\sqrt{17}}4\norm{T-T'}.
+\]
+This follows from Schatten H\"older and Cauchy--Schwarz over the $N^2$ register pairs. Truncate the Schmidt expansion across $AA':BB'$ at $R$ terms. The Hilbert norm of the discarded part is at most $R^{1/2-1/q}$, since each omitted singular value is at most $R^{-1/q}$ and their $q$th powers sum to at most one. The error in the difference is therefore at most the first term of \eqref{e:net}.
+
+\emph{Fixed-size Gram matrices.}
+Write the truncated vector as $X=\sum_{\ell=1}^R d_\ell u_\ell\ot v_\ell$, padding by zeros if needed. Let $u_{\ell,i},v_{\ell,j}$ denote the register restrictions and set
+\[
+    a_i^2=\sum_\ell\norm{u_{\ell,i}}^2,\qquad
+    b_j^2=\sum_\ell\norm{v_{\ell,j}}^2 .
+\]
+Both $\sum_i a_i^2$ and $\sum_j b_j^2$ are at most $R$. Omit zero rows and columns. Resolve $u_{\ell,i}/a_i$ in the qubit basis. Stack its ancillary coefficient rows, indexed by qubit and $\ell$, in a matrix $L_i$. Thus $G_i=L_i L_i^\dagger$ is positive of trace one and size $2R$. Define $H_j$ similarly using $v_{\ell,j}/b_j$. Let
+\[
+ V_d\ket{x,y}=\sum_\ell d_\ell\ket{x,\ell}\ot\ket{y,\ell}.
+\]
+This map is a contraction since $\sum_\ell d_\ell^2\le1$. Multiplying the coefficient rows gives
+\[
+ C_{ij}=\frac{N_{X_{ij}}N_{X_{ij}}^\dagger}{a_i^2 b_j^2}
+          =V_d^\dagger(G_i\ot H_j)V_d,\qquad 0\le C_{ij}\le I.
+\]
+In fact each entry is a sum over $\ell,k$ of $d_\ell d_k$ times one entry of $G_i$ and one of $H_j$. Define
+\[
+ f_s(G,H)=\Tr\sqrt{Z_s V_d^\dagger(G\ot H)V_d Z_s}.
+\]
+Then $\norm{Z_sN_{X_{ij}}}_1=a_i b_j f_s(G_i,H_j)$ and $0\le f_s\le\Tr Z_s\le5/4$.
+
+\emph{Replacing one family of Grams.}
+Cover the positive trace-one $2R$-by-$2R$ matrices by Hilbert--Schmidt balls of radius $\delta$ centered on that set. At most $K$ centers suffice. Indeed for a maximal $\delta$-separated set the balls of radius $\delta/2$ have disjoint interiors and lie in the ball of radius $1+\delta/2$ in a real space of dimension $4R^2$. Assign each row $i$ to one cell $B$ with center $G_B$. Replacing $G_i$ by $G_B$ while retaining $H_j$ changes the matrix inside the square root by at most $\delta$ in operator norm. This uses $\norm{Z_s}_\infty,\norm{H_j}_\infty,\norm{V_d}_\infty\le1$. Its four ordered eigenvalues therefore change by at most $\delta$ each. Hence the change of each trace root is at most $4\sqrt\delta$. Since $N^{-1}\sum_{ij}a_i b_j\le R$, the cost of both replacements is at most $8R\sqrt\delta$.
+
+\emph{The remaining signed sum.}
+Let $a^B_i=a_i\ind_{\{i\in B\}}$ and $b^{B,s}_j=b_j f_s(G_B,H_j)$. After replacement the difference before taking the absolute value in \eqref{e:flagreplace} is
+\[
+        \frac1N\sum_{s,B}(a^B)^\top D_s b^{B,s}.
+\]
+Now $\sum_B\norm{a^B}\le\sqrt K\norm a$ and $\norm{b^{B,s}}\le(5/4)\norm b$. The operator bound in \eqref{e:character} gives an absolute value at most
+\[
+       \frac7N\cdot\frac{6\sqrt N}{7}\cdot
+                 \sqrt K\norm a\,\frac54\norm b
+             \le\frac{15}{2}R\sqrt{K/N}.
+\]
+This proves \eqref{e:net}. Choosing $R$ large, then $\delta$ small and finally $N$ large proves the limit.
+\end{proof}
+
+For the averaged sum use the block inequality
+\begin{equation}\label{e:qblocks}
+  \frac1N\sum_{ij}\norm{M_{T_{ij}}}_q
+     \le\left(\sum_{ij}\norm{M_{T_{ij}}}_q^2\right)^{1/2}
+     \le\norm{M_T}_q.
+\end{equation}
+The first step is Cauchy--Schwarz. For the second split $M_T$ into column blocks $C_j$. Then $M_TM_T^\dagger=\sum_j C_j C_j^\dagger$. The function $Y\mapsto(\Tr Y^{q/2})^{2/q}$ is superadditive on positive matrices by the normalization and concavity argument of Section~\ref{s:cq}. Thus $\norm{M_T}_q^2\ge\sum_j\norm{C_j}_q^2$. Apply the same argument to $C_j^\dagger C_j$, splitting $C_j$ by rows. It follows from \eqref{e:flagtri}, \eqref{e:flagreplace}, Lemma~\ref{l:ensemble}, and \eqref{e:qblocks} in turn that
+\begin{equation}\label{e:purup}
+\begin{aligned}
+ \frac{h_p(Z_N)}{N}
+    &\le\sup_{\norm{M_T}_q\le1}\frac1N
+                 \sum_{ij}\Gamma_\varepsilon(T_{ij})+\mathcal E_{N,q}\\
+    &\le(c_\varepsilon+C_p\varepsilon^{2p})
+       \sup_{\norm{M_T}_q\le1}\frac1N\sum_{ij}\norm{M_{T_{ij}}}_q+\mathcal E_{N,q}\\
+    &\le c_\varepsilon+C_p\varepsilon^{2p}+\mathcal E_{N,q}.
+\end{aligned}
+\end{equation}
+
+\subsection{A sufficient parameter choice}\label{s:parameters}
+
+Use the local two-copy densities $(I_{N^2}/N^2)\ot(P/4)$ and $(I_{N^2}/N^2)\ot(Q/4)$ from \eqref{e:pairgain}. The trace root in \eqref{e:epinf} adds over all $N^4$ combinations of the registers with factor $1/(4N^2)$ per combination. For a pair of labels $s,s'$ write
+\[
+   F_{ss'}=\tfrac14\Tr\sqrt{W(P\ot Q)W},\qquad W=Z_s\ot Z_{s'} .
+\]
+Dividing the test value by $N^2$ gives
+\[
+ \frac{h_\infty(Z_N^{\ot2})}{N^2}\ge
+    \frac1{N^4}\sum_{i,j,i',j'} F_{s_{ij},s_{i'j'}}
+      =\E_{\nu_N\ot\nu_N} F_{ss'} .
+\]
+The two pairs of indices run independently through the same deterministic array. By \eqref{e:labels} the tracial baseline in this expectation is $c_{\varepsilon,N}^2$, with
+\[
+   c_{\varepsilon,N}=\tfrac12\E_{\nu_N}\Tr Z_s
+              =c_\varepsilon+(1/2-c_\varepsilon)/N\ge c_\varepsilon ,
+\]
+since $c_\varepsilon\le7/16$. Only the four pairs from $\{+,-\}^2$ give a change from that baseline. Their frequencies are multiplied by $(1-1/N)^2$ compared with \eqref{e:pairgain}. We obtain the finite bound
+\begin{equation}\label{e:purlow}
+       \frac{h_\infty(Z_N^{\ot2})}{N^2}
+          \ge c_{\varepsilon,N}^2+(1-1/N)^2 g_*\varepsilon^2,
+       \qquad g_*=\frac{9}{50176000}.
+\end{equation}
+
+Fix $p=p_0$ and take $C_p$ from \eqref{e:pc}. A sufficient dyadic choice is
+\begin{equation}\label{e:epsilon}
+     L=\max\left\{0,\left\lceil
+       \frac{\log_2(2C_p/g_*)}{2p-2}\right\rceil\right\},\qquad
+     \varepsilon=2^{-L}.
+\end{equation}
+This gives $0<\varepsilon\le1$ and $C_p\varepsilon^{2p}\le g_*\varepsilon^2/2$. Put $\eta=g_*\varepsilon^2/8$ and choose
+\begin{equation}\label{e:size}
+\begin{aligned}
+  R&=\left\lceil (9/\eta)^{2p/(p-1)}\right\rceil,
+       &\delta&=(\eta/(24R))^2,\\
+  K&=(1+2/\delta)^{4R^2},
+       &N&=7^m\ge K/\delta,\quad m\ge1.
+\end{aligned}
+\end{equation}
+Every term of \eqref{e:net} is then at most $\eta/3$. With $y=g_*\varepsilon^2$ we have $2c_\varepsilon+5y/8<1$, so \eqref{e:purup} and \eqref{e:purlow} give
+\[
+   \left(\frac{h_{p_0}(Z_N)}N\right)^2
+    \le(c_\varepsilon+5y/8)^2
+     < c_\varepsilon^2+5y/8
+     < c_\varepsilon^2+36y/49
+     \le\frac{h_\infty(Z_N^{\ot2})}{N^2}.
+\]
+For every $p\ge p_0$ it follows that
+\[
+   h_p(Z_N^{\ot2})\ge h_\infty(Z_N^{\ot2})
+                  > h_{p_0}(Z_N)^2\ge h_p(Z_N)^2 .
+\]
+The Hilbert--Schmidt normalization cancels in \eqref{e:epnorm}. All blocks have real rational entries, so $\rho_N$ in \eqref{e:state} gives the existence assertion of Theorem~\ref{t:pur}.
+
+For separable infinite-dimensional ancillas, it suffices to keep the upper bound \eqref{e:purup}. The two-copy test already uses finite dimensions. The dual contraction bound in \eqref{e:dual} applies because the $AB$ row space is finite. In detail, pair a purification with a Schatten-$q$ dual test and truncate the latter in finite local ancillary bases. The truncated matrix has $q$-norm at most the original one by the ideal property, and the vectors converge in Hilbert norm. The trace-norm pairings are continuous under this convergence by Schatten H\"older. Hence each pairing obeys the same upper bound, proving the extension.
+
+At $p=\infty$, \eqref{e:epinf} turns the strict inequality into
+\[
+ g(\rho_N^{\ot2})>g(\rho_N)^2,\qquad
+ I_{1/2}(\rho_N^{\ot2})<2I_{1/2}(\rho_N).
+\]
+The state here and the local-dimension-18 state of Section~\ref{s:half} thus give two distinct counterexamples to the order-$1/2$ instance of the conjecture in \cite[second paragraph after Eq.~(54)]{LY}. The conjecture concerns arbitrary states. Within the maximally correlated class Theorem~\ref{t:reg} instead gives $g(\rho^{\ot n})=(\max_x\norm{k_x}^2)^n$. In particular $g(\rho_p^{\ot n})=2^{-n}$ for the biased Bell mixture of Theorem~\ref{t:binary}, whose logarithmic excess occurs only in the open interval. Burri's universal additivity range starts at $2/3$ \cite[Theorem~3(d)]{Burri}.
+
+\subsection{Numerical scale and the role of the labels}
+
+For two independent uniform labels, write
+\[
+  \kappa(t)=\Delta_t(1,1;1/4,5/8)/196,\qquad
+  D(t)=c_\varepsilon^2+\kappa(t)\varepsilon^2
+                  -(c_\varepsilon+C_p\varepsilon^{2p})^2 .
+\]
+This compares the two-copy trial with the square of the analytical upper bound in Lemma~\ref{l:ensemble}. These are unnormalized quantities before taking logarithms. The accompanying script \texttt{check\_ep\_precision.py} evaluates all 49 ordered pairs by matrix compression and checks the radical formula for $\kappa(t)$ with rational interval arithmetic. For $t=1/10$ it gives $\kappa(t)\simeq2.54296638\cdot10^{-7}>g_*$. Using \eqref{e:epsilon} yields the following rounded comparisons.
+\begin{center}
+\begin{tabular}{@{}rrrc@{}}
+\toprule
+$p$ & $L$ & $C_p$ & $D(1/10)$\\
+\midrule
+$3/2$     & $28$   & $21.20202$ & $2.90272\cdot10^{-24}$\\
+$5/4$     & $55$   & $13.25928$ & $1.65152\cdot10^{-40}$\\
+$11/10$   & $137$  & $14.31240$ & $6.85628\cdot10^{-90}$\\
+$21/20$   & $278$  & $20.26951$ & $8.67977\cdot10^{-175}$\\
+$101/100$ & $1479$ & $71.59664$ & $7.26857\cdot10^{-898}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at $p=3/2$ and $\varepsilon=2^{-28}$, replacing $\kappa(1/10)$ by $g_*$ still gives a gap of about $1.86289\cdot10^{-24}$. The signs in this table also follow analytically from \eqref{e:epsilon}. At a larger scale, $p=3/2$, $\varepsilon=4\cdot10^{-4}$ and $t=39/200$, the trial beats the square of one \emph{feasible} one-copy value by about $5.291\cdot10^{-15}$, but $D(t)<0$. That comparison leaves the optimum unresolved. Details of the feasible test and interval calculations are in \texttt{checks/precision.md}.
+
+For a finite register the trial uses $c_{\varepsilon,N}$ and $(1-1/N)^2\kappa(t)$, and the one-copy estimate must include $\mathcal E_{N,q}$. The calculation above supplies no numerical value of $N$. The sufficient size \eqref{e:size} is very loose. An outside reviewer of the seven-label construction estimated the finite-$N$ one-copy excess at about $0.8/N$. The corresponding illustrative local dimensions were of order $10^6$ at $p=\infty$, $10^9$ at $p=2$, and $10^{13}$ at $p=3/2$. The outside report did not specify the array used. These heuristic extrapolations give neither sufficient nor necessary bounds for the deterministic arrays in \eqref{e:state}. They play no role in the proof.

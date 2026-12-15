@@ -1,0 +1,92 @@
+\section{Two identical copies at any interior order}\label{s:two}
+
+Theorem~\ref{t:binary} rules out finite attainment but gives no uniform length for the first improvement. We next prove Theorem~\ref{t:sharp} on the open interval. Unlike the example in Section~\ref{s:small}, the following argument gives existence. The transition parameter $\lambda_*$ is implicit, and we do not evaluate a sufficient register size $N$. Fix $1/2<\alpha<2/3$ and put $\ell=1/\alpha$. Write
+\[
+  \cF_\rho(A,B)=\Tr\left(\sqrt\rho\,(A^\beta\ot B^\beta)\sqrt\rho\right)^\alpha .
+\]
+
+\subsection{A transition in the diagonal problem}
+Take
+\[
+ \rho_+=u\Phi_++v\Phi_-,\quad \rho_-=v\Phi_++u\Phi_-,
+ \quad u+v=1,\quad u\ge v>0,\quad
+ \lambda=\frac{u^\alpha}{u^\alpha+v^\alpha}.
+\]
+For diagonal $A,B$ the two objectives agree. Replacing the pair by two copies of its mean cannot decrease either value, since both products $A_{ii}B_{ii}$ weakly increase. Thus by bit symmetry it suffices in the diagonal problem to take $A=B=\diag(1+t,1-t)/2$, $0\le t\le1$. With $U$ the normalized real Hadamard matrix let
+\begin{align*}
+ C_t&=U\diag((1+t)^{2\beta},(1-t)^{2\beta})U^\dagger,\\
+ f_t(\lambda)&=\Tr\left(C_t^{1/2}\diag(\lambda^\ell,(1-\lambda)^\ell)
+                                    C_t^{1/2}\right)^{1/\ell},\\
+ G&=2^{-2(1-\alpha)}(u^\alpha+v^\alpha).
+\end{align*}
+In the Bell basis, exchanging the two Gram matrices of the same operator gives $\cF_{\rho_\pm}(A,A)=G f_t(\lambda)$. In particular $f_0=1$.
+
+\begin{lemma}\label{l:conv}
+For $t>0$ let $h_t(\lambda)=(f_t(\lambda)-1)/t^2$, using the limiting value at $t=0$. These functions are jointly continuous on $[0,1]\times(0,1)$ and strictly convex in $\lambda$ for each $t$. For some $\lambda_*\in(1/2,1)$,
+\begin{equation}\label{e:transition}
+                    \max_{0\le t\le1} h_t(\lambda_*)=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any fixed $C$, $X\mapsto\Tr(C^\dagger X^\ell C)^{1/\ell}$ is convex for $1<\ell<2$. Indeed by the tangent inequality for the trace power,
+\[
+ \Tr Y^{1/\ell}=\inf_{Z>0}\left\{
+    \ell^{-1}\Tr Y Z^{1-\ell}+(1-\ell^{-1})\Tr Z\right\}
+\]
+with equality in the limit $Z\to Y^{1/\ell}$. The function $(X,Z)\mapsto\Tr(C^\dagger X^\ell C Z^{1-\ell})$ is jointly convex. To see this directly let $L_X,R_Z$ denote left and right multiplication on Hilbert--Schmidt space. They commute, and the scalar integral formula for $s^\ell$ as a positive constant times $\int_0^\infty t^{\ell-2}s^2/(s+t)\,dt$ expresses $L_X^\ell R_Z^{1-\ell}$ as the integral with integrand
+\[
+               t^{\ell-2} L_X (L_X+t R_Z)^{-1}L_X .
+\]
+This is jointly convex by the Schur complement. Test against $C$ and take the partial infimum. This proves the claimed convexity, hence convexity of each $f_t$.
+
+Near $t=0$ the trace power is real analytic and even in $t$ since changing the sign conjugates $C_t$ by $\diag(1,-1)$. Thus the limit $h_0$ exists and is convex as a pointwise limit, with joint continuity as stated. For every fixed $t$, $h_t$ is analytic in $\lambda$ on $(0,1)$, using the rank-one formula for $C_1$ at $t=1$. For $t>0$,
+\begin{align*}
+ f_t(1/2)&=\tfrac12\big((1+t)^{2(1-\alpha)}+(1-t)^{2(1-\alpha)}\big)<1,\\
+ f_t(1)&=\left(\tfrac12((1+t)^{2\beta}+(1-t)^{2\beta})\right)^\alpha>1 .
+\end{align*}
+For $h_0$ we have $h_0(1/2)=(1-\alpha)(1-2\alpha)<0$. For $\lambda>1/2$ set $a=\lambda^\ell,b=(1-\lambda)^\ell$. Then
+\[
+ h_0(\lambda)=\alpha\beta(2\beta-1)
+       +4\alpha\beta^2 ab\,\frac{a^{\alpha-1}-b^{\alpha-1}}{a-b}.
+\]
+Indeed one can use $\diag(\sqrt a,\sqrt b)C_t\diag(\sqrt a,\sqrt b)$ in the trace. Its diagonal entries are $a,b$ multiplied by $1+\beta(2\beta-1)t^2+O(t^4)$, and the off-diagonal is $2\beta\sqrt{ab}\,t+O(t^3)$. Expanding its two eigenvalues gives the formula. The second term tends to zero as $\lambda\uparrow1$.
+
+Consequently no $h_t$ is affine on any nontrivial interval. Otherwise analyticity and the symmetry $\lambda\leftrightarrow1-\lambda$ would force constancy, contradicting the sign tests. This proves strict convexity. The maximum in \eqref{e:transition} varies continuously on the interior, is strictly negative at $1/2$ by compactness, and is positive near one by taking $t=1$. This proves the lemma.
+\end{proof}
+
+\subsection{The parity test}
+Choose $u,v$ giving $\lambda_*$, so the one-copy diagonal optimum is $G$. On two copies take the local densities $A=B=(I+tZ\ot Z)/4$ with $Z=\diag(1,-1)$. In the Bell basis the simultaneous flip of the two labels pairs $++$ with $--$ and $+-$ with $-+$. The two blocks have the same multiplier $C_t$ after the tracial scalar is removed. Replacing $u,v$ by $u^2,v^2$ and by $uv,uv$ in the respective one-copy formulas gives
+\begin{equation}\label{e:parity}
+ \frac{\cF_{\rho_+^{\ot2}}(A,B)}{G^2}
+       =w f_t(\lambda_1)+(1-w) f_t(1/2),\qquad
+ w=\lambda_*^2+(1-\lambda_*)^2,\quad \lambda_1=\lambda_*^2/w.
+\end{equation}
+Here $w\lambda_1+(1-w)/2=\lambda_*$. For a maximizing $t_*$ in \eqref{e:transition}, strict Jensen gives
+\[
+       w h_{t_*}(\lambda_1)+(1-w)h_{t_*}(1/2)>0 .
+\]
+Thus \eqref{e:parity} is strictly greater than one at $t=t_*$ if $t_*>0$, and at any sufficiently small positive $t$ otherwise. Call this ratio $1+\eta$. Interchanging the two Bell weights in either copy is a local diagonal sign change, which commutes with both tests. Hence the same $\eta>0$ works for each of the four choices of signs.
+
+\subsection{Enforcing the diagonal optimum in the limit}
+Let $N=2^m$ and index each party's extra classical register by $\ff_2^m$. Form the state
+\[
+   \Omega_N=N^{-2}\sum_{i,j}\proj i\ot\proj j\ot\rho_{S_{ij}},
+                      \qquad S_{ij}=(-1)^{i\cdot j},
+\]
+grouping the registers with their respective qubits. Both marginals are tracial. The parity test with tracial register factors gives
+$F_\alpha(\Omega_N^{\ot2})\ge G^2(1+\eta)$.
+
+We prove $F_\alpha(\Omega_N)=G+o(1)$. Separate concavity of $\cF_\rho$ in its two inputs follows from operator concavity of $X^\beta$ and monotonicity and concavity of the outer trace power. The objective is invariant under individual register phases. Thus we may pinch the inputs in the register bases. Write the blocks as $a_i A_i/N,b_j B_j/N$, respectively, with $a_i,b_j$ nonnegative of mean one and $A_i,B_j$ qubit densities. The resulting objective is
+\[
+         \E_{ij} a_i^{1-\alpha}b_j^{1-\alpha}
+                          \cF_{\rho_{S_{ij}}}(A_i,B_j).
+\]
+For any fixed pair, the arithmetic mean of the two sign objectives is at most $G$. Indeed the sign interchange can be effected by $Z$ on the first laboratory. Separate concavity bounds the mean by the value for a diagonal first input. With this input the objective is invariant under $Z$ on the second laboratory as well, so one may pinch it too. Now use the diagonal optimum. Jensen's inequality bounds the contribution of these arithmetic means in the last display by $G$.
+
+The remaining term is a weighted signed average of the continuous function $(\cF_{\rho_+}-\cF_{\rho_-})/2$. Uniformly approximate this function to within $\delta$ by a finite sum of products $f(A)g(B)$ of bounded functions, using partitions into sets of small diameter. The total weighted error is at most $\delta$. For each product, $\norm S_\infty=\sqrt N$ as a matrix operator, so its weighted signed mean has modulus at most
+\[
+  \frac{\sup\abs f\sup\abs g}{\sqrt N}
+       \left(\E_i a_i^{2(1-\alpha)}\E_j b_j^{2(1-\alpha)}\right)^{1/2}
+     \le\frac{\sup\abs f\sup\abs g}{\sqrt N}.
+\]
+Taking $N\to\infty$ then $\delta\downarrow0$ proves the upper estimate uniformly. The tracial test gives $G$. For large finite $N$ we therefore obtain $F_\alpha(\Omega_N^{\ot2})> F_\alpha(\Omega_N)^2$. Continuous dependence on $u$ at this fixed dimension permits a rational choice arbitrarily close to the original one. This proves Theorem~\ref{t:sharp} for interior orders.
