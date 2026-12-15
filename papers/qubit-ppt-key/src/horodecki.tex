@@ -1,0 +1,147 @@
+\section{The family displayed by P.~Horodecki}
+\label{sec:ph}
+
+\subsection{A purification in polynomial coordinates}
+For $0<b<1$, let
+\[
+ r=\sqrt{\frac{1-b}{1+b}},\qquad c=\frac{1}{1-r^2}=\frac{1+b}{2b}.
+\]
+Choose orthonormal vectors $f,e_0,e_1,e_2,e_3$ for Eve.
+The coefficient vectors in the purification, by Alice row, are
+the columns of
+\begin{equation}\label{eq:pur}
+ V_0=(e_0,e_1,e_2,e_3),\qquad
+ V_1=(\sqrt c\, f,e_0,e_1,e_2+r\sqrt c\,f).
+\end{equation}
+Thus $\sigma_b$ is the Gram matrix of $(V_0,V_1)$ times
+$b/(7b+1)$. The diagonal blocks before scaling are $I_4$ and
+$\diag(c,1,1,c)$ with the two outer corners $rc$ added to the
+second. The upper right block is the shift with ones on its
+first superdiagonal. This specifies the displayed matrix of
+\cite{PH97,AGKL} and fixes the corner convention. Reversal of
+Bob's coordinates implements partial transposition on Alice,
+so the state is PPT.
+
+Use $P$ to exchange the two Alice coordinates, and put
+$L=I_4-r\ket0\bra3$ on Bob. The ordered columns of $V_1 L$
+are the first four vectors of
+\[
+ (\sqrt c\, f, e_0,e_1,e_2,e_3-r e_0).
+\]
+Those of $V_0 L$ are the last four. In these coordinates the
+two maps are multiplication by $1$ and $x$ on polynomials of
+degree at most three, in increasing coefficient order. The Gram
+matrix for the five output vectors is
+\[
+ H=\diag(c,1,1,1,1+r^2)-r(\ket1\bra4+\ket4\bra1).
+\]
+We use zero-based indices throughout.
+
+\subsection{Cancellation by commuting two shifts}
+For a real symmetric $2$ by $2$ matrix $T$ and any real
+symmetric $k$ by $k$ matrix $K$ write
+\[
+ \Phi_T(K)=\sum_{i,j=0}^1 T_{ij} J_i K J_j^\top ,
+ \qquad J_i x^\ell=x^{\ell+i}\quad(0\le\ell<k),
+\]
+where the two inclusions have codomain of dimension $k+1$.
+The maps commute in the sense
+$\Phi_T(\Phi_U(K))=\Phi_U(\Phi_T(K))$ by addition of exponents.
+For $k=3$, local effects $PTP^\top$ and $L\Phi_U(K)L^\top$
+give Eve, up to the initial normalizer, the operator
+\begin{equation}\label{eq:symm}
+     W\Phi_T(\Phi_U(K))W^\top ,
+\end{equation}
+where $W$ has the five output columns above in a real orthonormal
+basis. Indeed the coefficient map for Alice coordinate $i$ in
+the exchanged basis and Bob coordinates $L$ is $WJ_i$. This
+also proves \eqref{eq:symm} as a bilinear identity for signed
+matrices. In particular $W^\top W=H$.
+
+Choose matrices $S,D,K$ as specified below. Define
+\[
+ \delta=1/256,\qquad \varepsilon=1/32768,\qquad K'=K+\delta I_3 .
+\]
+For signs $+$ and $-$, representing $0$ and $1$, respectively,
+use the effects
+\begin{equation}\label{eq:effects}
+ X_\pm=P(S\pm\varepsilon D)P^\top/4,\qquad
+ Y_\pm=L\Phi_{S\mp\varepsilon D}(K')L^\top/128 .
+\end{equation}
+Reject on the remaining effect. The two correct events give the
+same Eve operator by \eqref{eq:symm}. Agreement weight minus
+disagreement weight is, up to the common positive normalization,
+\[
+   -4\varepsilon^2\Tr H\Phi_D(\Phi_D(K')) .
+\]
+Strict positivity suffices. In fact $p_{00}=p_{11}$ and
+$2p_{00}>p_{01}+p_{10}$ imply the determinant condition in
+Lemma~\ref{le:balanced}.
+
+\subsection{Two certificates}
+Write $D=\left(\begin{smallmatrix}d_0&d_1\\d_1&d_2\end{smallmatrix}\right)$,
+$w=d_0+d_2$ and $v=w^2+2d_1^2$. Moving both shifts in the
+trace onto $H$ gives $\Tr H\Phi_D(\Phi_D(K'))=\Tr FK'$, where
+\begin{equation}\label{eq:signed}
+ F=\begin{pmatrix}
+ v+(c-1)d_0^2&2d_1w&d_1^2-2rd_1d_2\\
+ 2d_1w&v&2d_1w-rd_1^2\\
+ d_1^2-2rd_1d_2&2d_1w-rd_1^2&v+r^2d_2^2
+ \end{pmatrix}.
+\end{equation}
+For example, entry $(i,j)$ is the sum of
+$D_{\alpha\beta}D_{\gamma\zeta}H_{i+\alpha+\gamma,j+\beta+\zeta}$
+over four binary indices. For the identity part of $H$ this
+gives $v,2d_1w,d_1^2$ at distances $0,1,2$.
+
+For $0<r<3/5$ take
+\[
+ S=I_2,\qquad(d_0,d_1,d_2)=(1,2r/3,-1),\qquad
+ K=\begin{pmatrix}1&0&-2\\0&3&0\\-2&0&1\end{pmatrix}.
+\]
+Then $\Tr FK=r^2(c-5/3)\le-5r^2/48$ and
+$\Tr F\le251r^2/48$. The matrix $\Phi_S(K)$ is the sum of the
+outer squares of $(1,0,-2,0)^\top$ and $(0,-2,0,1)^\top$.
+
+For $3/5\le r<1$ take $(d_0,d_1,d_2)=(-(1-r^2)/3,1/2,1)$ and
+\[
+ S=\begin{pmatrix}1&-1/2\\-1/2&25/36\end{pmatrix},\qquad
+ K=\begin{pmatrix}
+ 1&-7/6&17/27\\-7/6&361/324&-79/162\\17/27&-79/162&26/81
+ \end{pmatrix}.
+\]
+Now $\Tr F\le6$ since $v\le3/2$ and $(c-1)d_0^2\le1/36$. Also
+\[
+ \Tr FK=\frac{265}{648}-\frac{329}{324}r+
+                \frac{100}{243}r^2+\frac{155}{972}r^4 .
+\]
+This polynomial is convex on $[3/5,1]$ and its endpoint values
+are $-2551/81000$ and $-23/648$. It is everywhere below $-3/100$.
+Here $\Phi_S(K)$ is the sum of the outer squares of
+\[
+  (1,-5/3,131/108,-17/54)^\top,\qquad
+  (0,4/9,-1/3,19/54)^\top.
+\]
+In both cases $\Tr FK'=\Tr FK+\delta\Tr F<0$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:ph}]
+It remains to verify that \eqref{eq:effects} are physical.
+In both cases $I_2/4\le S\le2 I_2$ by the two principal
+diagonals and determinant tests. The row sums of absolute
+values give $\|D\|\le 2$ and $\|K'\|\le4$. By the triangle inequality
+$\|L\|\le1+r\le2$.
+The map uses the row operator $[J_0\ J_1]$ on $T\otimes K'$,
+of squared row-operator norm two. Hence
+$\|\Phi_T(K')\|\le2\|T\|\|K'\|$. Also
+$\Phi_S(I_3)\ge(J_0J_0^\top+J_1J_1^\top)/4\ge I_4/4$.
+The outer-square decompositions now give
+\[
+ \Phi_{S\mp\varepsilon D}(K')
+ \ \ge\ (\delta/4-16\varepsilon)I_4>0 .
+\]
+The Alice matrices are positive as well. Their effect sum is at
+most $I_2$, and the Bob sum has norm at most $2\cdot4\cdot16/128=1$.
+The strict agreement test and Lemma~\ref{le:balanced} finish
+the proof.
+\end{proof}
+

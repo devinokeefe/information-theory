@@ -45,6 +45,7 @@ Dated 15 December 2026.
 | [Joint Values of Nonlocal Games and Pairs of Norms in Free Group Algebras](papers/joint-values-of-nonlocal-games/joint-values-of-nonlocal-games.pdf) | 38 | [Source, prior work and checks](papers/joint-values-of-nonlocal-games/) |
 | [One Classical Bit Can Halve Distillable Key](papers/locking-distillable-key/locking-distillable-key.pdf) | 10 | [Source, prior work and checks](papers/locking-distillable-key/) |
 | [One Classical Bit Can Halve Two-Way Distillable Entanglement](papers/locking-distillable-entanglement/locking-distillable-entanglement.pdf) | 16 | [Source, prior work and checks](papers/locking-distillable-entanglement/) |
+| [Distilling a Secret Key from a Qubit and a Ququart with Positive Partial Transpose](papers/qubit-ppt-key/qubit-ppt-key.pdf) | 9 | [Source, prior work and checks](papers/qubit-ppt-key/) |
 
 Theorem 1.1 of the Schmidt-rank paper gives the sharp minimum of the squared Frobenius norm after projecting a matrix of rank at most $d$ onto traceless matrices at every tensor factor, for each list of singular values. At rank two this is Conjecture S1 of Das, Bäuml and Horodecki. The paper's [README](papers/sharp-schmidt-rank-margins/README.md) lists which cases were already known, what checked each theorem, and how to run the checks.
 
@@ -83,6 +84,8 @@ The entanglement-locking paper constructs bipartite states for which Alice and B
 The capacity-values paper determines which numbers occur as capacities of one finite memoryless quantum channel with rational Choi matrix: for each of the quantum, private and classical capacities, exactly the nonnegative reals that are limits of nondecreasing computable sequences of rationals. The private and classical capacities can equal one prescribed such number while the quantum capacity is below any positive tolerance. For rational bipartite states, one-way distillable entanglement and one-way key have the same range, and entanglement cost has the range of limits of nonincreasing computable sequences. The classical range is already attained by random Weyl displacements on seven-level systems. The proofs use estimates from the one-channel paper and the verifier of the game-values paper; that every capacity is such a limit was shown earlier by Douglas and Mghirbi for the quantum capacity.
 
 The squashed-entanglement paper computes the squashed entanglement of a single excitation shared between two sites with vacuum noise, against every quantum extension, and finds the least conditioning dimension that attains it. Applied to the qubit amplitude-damping channel, it shows that the balanced squashing upper bound of Pirandola, Laurenza, Ottaviani and Banchi is the exact squashed entanglement of the channel.
+
+The qubit PPT key paper gives a qubit–ququart state with positive partial transpose and positive two-way distillable key, the smallest possible product of local dimensions; earlier examples were two qutrits or larger. It proves positive two-way key and zero one-way key in both directions throughout the family of Augusiak, Grabowski, Kuś and Lewenstein and throughout P. Horodecki's 1997 qubit–ququart family. The question whether such states exist in 2⊗4 was asked by Augusiak and P. Horodecki.
 
 ## Reproducing the entropy manuscripts
 

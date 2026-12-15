@@ -1,0 +1,55 @@
+\section{A directly checkable rate}
+\label{sec:rate}
+
+For \eqref{eq:main} no filtering is needed. Take the
+zero-outcome effects
+\[
+ X_0=\diag(3,4)/7,\qquad Y_0=\diag(0,4,3,7)/7
+\]
+and their complements. The bit table and the contributions of
+the four blocks to either correct event, on a common scale, are
+\[
+ 6860(p_{ij})=\begin{pmatrix}1716&1714\\1714&1716\end{pmatrix},
+ \qquad 6860\,(\text{block weights})=(384,864,384,84).
+\]
+On blocks $0,2,3$ these weights suffice for Eve equality by
+collinearity. On block $1$ each of its two basis entries has
+the same measurement coefficient $12/49$ for $00$ and $11$.
+This proves $E_{00}=E_{11}$ as an operator identity.
+
+In \eqref{eq:yield}, $p-q=1/1715$ and $t=857/858$.
+At $n=2048$ the number $u=t^n$ is less than $92/1000$ by
+integer comparison. To bound the entropy cost, use $\ln 2>2/3$
+and $\ln(1+x)\le x$ for $x\ge0$. These give
+\begin{align}
+ (1+u)h_2\left(\frac{u}{1+u}\right)
+ &=\frac{(1+u)\ln(1+u)+u\ln(1/u)}{\ln 2}\notag\\
+ &\le \frac32 u\bigl(1+u+n(1-t)/t\bigr) < \frac12 .
+ \label{eq:cost}
+\end{align}
+Substitution gives a rate strictly above $1/(2\cdot1715\cdot2048)$,
+as asserted in Theorem~\ref{th:state}. This is an asymptotic
+secret-bit rate after eleven rounds of pairing and a final
+one-way stage.
+
+\begin{example}\label{ex:rate}
+The same argument gives a larger rate for another rational
+instance. Use $R(A,B,c)/522$ with
+\[
+ A=(45,100,80,36),\qquad B=(36,80,100,45),\qquad
+ c=(60,80,60,36)
+\]
+and the two zero-outcome effects
+$\diag(7,16)/23$ and $\diag(0,16,7,23)/23$.
+The block determinants are $(0,3600,0,0)$ and $(0,0,0,729)$
+before normalization. The two diagonal entries of the bit
+table are $69156/276138$ and the two errors are $68913/276138$.
+The numerator contributions for either match are
+$(20480,22400,20480,5796)$, with identical coefficients
+$112/529$ on both entries of block $1$. Thus $p-q=27/15341$,
+$t=68913/69156$, and $t^{1024}<28/1000$. The right hand
+estimate in \eqref{eq:cost} with $n=1024$ is less than $1/5$.
+Consequently the rate exceeds
+$108/(5\cdot15341\cdot1024)>1.37\cdot10^{-6}$ bits per copy.
+The symmetric extensions below concern \eqref{eq:main}.
+\end{example}

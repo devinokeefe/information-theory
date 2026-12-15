@@ -1,0 +1,132 @@
+\begin{abstract}
+A qubit and a four-level system can share a state with positive
+partial transpose and strictly positive two-way distillable secret
+key. Eight is the smallest possible product of local dimensions.
+We prove positive key for the entire open parameter interval
+of P.~Horodecki's 1997 qubit--ququart family and for a family of
+Augusiak, Grabowski, Ku\'s and Lewenstein throughout $0<a<1$,
+$|t|\le a$. After local operations, the eavesdropper's
+subnormalized states for the outcomes $00$ and $11$ coincide exactly.
+Both families have zero one-way key in either direction.
+For one rational example the two-way rate exceeds
+$1/7{,}024{,}640$ bits per copy. Its qubit-input channel is antidegradable, has
+zero two-way quantum capacity and has positive two-way private capacity.
+\end{abstract}
+\maketitle
+\noindent{\small This manuscript was developed in an AI research session.
+It has not undergone journal peer review or formal verification.}
+
+
+\section{How small can a source of bound-entangled key be?}
+
+A state can supply a secret key even when no entangled pairs can
+be distilled from it \cite{HHHO}. One way to certify the latter
+property is positivity under partial transpose (PPT) \cite{HHH98}.
+Horodecki and Augusiak \cite[p.~9]{HA} singled out two small
+dimensions, $3\otimes3$ and $2\otimes4$, in which a bound-entangled
+source of key was missing. Examples include the $4\otimes4$
+construction of \cite{HPHH} and the $3\otimes3$ example of Ozols,
+Smith and Smolin \cite[Table~II and Fig.~2]{OSS}.
+Pauwels, Gisin and Renner \cite[Corollary~3]{PGR} give a
+protocol throughout the bound-entangled range of a different
+$3\otimes3$ family. We address the qubit case. In particular, we minimize the product
+of the two local dimensions. The qutrit example already minimizes
+their maximum.
+
+We use the ordinary asymptotic secret-key model. Alice and Bob
+receive independent copies. Local operations, trusted private
+randomness and authenticated public discussion are allowed.
+Eve holds a purification and the entire public transcript.
+The key must approach a perfectly shared uniform key independent
+of Eve in trace distance. Write $K_{\leftrightarrow}$ for the
+supremum of achievable rates in bits per copy, and
+$K_{\to},K_{\leftarrow}$ when messages are restricted to one
+direction. A separable state supplies no key. Eve can learn a
+product decomposition label by measuring her purification.
+Given all such labels and the transcript, the parties' private
+laboratories remain independent, by induction over the messages.
+Eve can therefore sample Bob's conditional output and agree with
+Alice as often as Bob does.
+
+Use Bob indices modulo four. Write $R(A,B,c)$ for the Hermitian
+matrix that is a direct sum on the pairs
+$\ket{0,i},\ket{1,i+1}$ of the blocks
+\begin{equation}\label{eq:blocks}
+ R_i=\begin{pmatrix} A_i&c_i\\\overline c_i&B_{i+1}\end{pmatrix}
+ \qquad(0\le i\le 3).
+\end{equation}
+The partial transpose on Alice has the corresponding pairs
+$\ket{0,i+1},\ket{1,i}$ with diagonals $A_{i+1},B_i$
+and the same off-diagonal moduli.
+
+\begin{theorem}\label{th:state}
+Let $\rho=R(A,B,c)/140$, where
+\begin{equation}\label{eq:main}
+ A=(6,36,24,4),\qquad B=(4,24,36,6),\qquad c=(12,24,12,4).
+\end{equation}
+Both $\rho$ and its partial transpose are positive of rank five.
+The key rates satisfy
+\[
+   K_{\leftrightarrow}(\rho)>\frac1{7{,}024{,}640},
+   \qquad K_{\to}(\rho)=K_{\leftarrow}(\rho)=0 .
+\]
+Consequently $8$ is the least product of local dimensions of
+a PPT state with positive key.
+\end{theorem}
+
+Indeed the two lists of block determinants before division are
+$(0,720,0,0)$ and $(0,0,0,20)$. For a smaller product, one side
+is trivial or the dimensions are $2\otimes2$ or $2\otimes3$
+up to exchange. In all such dimensions PPT implies separability
+\cite{HHH96}. The key assertions are proved in
+Sections~\ref{sec:rate} and~\ref{sec:extension}.
+
+The source matrices come from earlier work on the geometry of PPT
+states. We use the following version of
+\cite[Eq.~(6)]{AGKL}, allowing also a complex corner with its
+conjugate in the transposed position. Define
+\begin{align}
+ R_{a,t}&=R\big((a,1,a^{-1},1),(1,a^{-1},1,a),(-1,-1,-1,t)\big),
+ \label{eq:agkl}\\
+ \rho_{a,t}&=R_{a,t}/D_a,\qquad D_a=2(2+a+a^{-1}).\notag
+\end{align}
+
+\begin{theorem}\label{th:all}
+For every $0<a<1$ and $|t|\le a$, $\rho_{a,t}$ is PPT and
+$K_{\leftrightarrow}(\rho_{a,t})>0$. The same local protocol works
+for every allowed $t$ at a given $a$.
+\end{theorem}
+
+The first three blocks of $R_{a,t}$ have rank one, and the last
+has eigenvalues $1\pm |t|$. The partial transpose has pairs of
+eigenvalues $(2,0)$, $(1/a+1,1/a-1)$, $(2,0)$, $(a+|t|,a-|t|)$.
+This checks PPT directly from the matrix. To obtain
+\eqref{eq:main}, take $a=2/3$, $t=-2/3$, rotate Bob's labels
+by two, change the sign of Alice's second basis vector, and filter
+Bob with $\diag(2,6,6,2)$ up to a common scalar. Normalizing the
+successful branch gives $\rho$. The rate bound in
+Theorem~\ref{th:state} is for copies of this filtered state.
+
+The same conclusion holds for an earlier, different family.
+It requires nondiagonal operations in our construction.
+\begin{theorem}\label{th:ph}
+For the qubit--ququart state $\sigma_b$ displayed in
+\cite[p.~11]{PH97} and \cite[Eq.~(4)]{AGKL}, one has
+$K_{\leftrightarrow}(\sigma_b)>0$ for every $0<b<1$.
+\end{theorem}
+Section~\ref{sec:ph} specifies the matrix and gives two
+certificates covering this interval. We make no inference about
+every other entangled state of these dimensions.
+
+Our contribution concerns the secret key of these states.
+Qubit--ququart PPT entanglement was already exhibited by
+P.~Horodecki \cite{PH97}, and \eqref{eq:agkl} is the later
+family studied in \cite{AGKL}. One feature of \cite{OSS},
+invariance under partial transposition, cannot simply be imposed
+on the qubit. Invariance under transposing the qubit implies
+separability \cite[Theorem~2]{KCKL}. We instead arrange equality
+of two conditional states on Eve's system. This equality need
+only hold after the parties' local randomized readout.
+
+
+

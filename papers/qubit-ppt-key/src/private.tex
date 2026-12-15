@@ -1,0 +1,136 @@
+\section{Equal conditional states on the two correct events}
+\label{sec:protocol}
+
+For an initial purification $\ket\psi_{ABE}$ and local effects $X_i,Y_j$
+write
+\[
+ E_{ij}=\Tr_{AB}\!\left[(X_i\otimes Y_j\otimes\one_E)
+                                    \proj{\psi}\right],
+ \qquad p_{ij}=\Tr E_{ij}.
+\]
+We require $X_0+X_1\le\one$, $Y_0+Y_1\le\one$. Each party
+announces whether its outcome was conclusive, revealing no further
+information at this stage. The unannounced local registers stay
+in the parties' laboratories. A common positive rescaling of
+each party's two effects is harmless for proving a positive rate.
+
+\begin{lemma}\label{le:balanced}
+Suppose $E_{00}=E_{11}$ and $p_{00}p_{11}>p_{01}p_{10}$.
+Then $K_{\leftrightarrow}>0$. More precisely, suppose in addition the
+outcomes are conclusive with probability one and
+\begin{equation}\label{eq:table}
+ (p_{ij})=\frac12\begin{pmatrix}p&q\\q&p\end{pmatrix},
+ \qquad p>q>0,\qquad p+q=1 .
+\end{equation}
+For every $n=2^j$, $j\ge0$, write $t=q/p$, $u=t^n$,
+$e=u/(1+u)$. With $h_2$ the binary entropy in bits,
+\begin{equation}\label{eq:yield}
+ K_{\leftrightarrow}\ \ge\
+ \frac{p-q}{n}\,\frac{1+u}{1-u}\,[\,1-e-h_2(e)\,].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First balance the off-diagonal weights if necessary.
+For $p_{01}p_{10}>0$, take $z=\sqrt{p_{10}/p_{01}}$ and
+multiply Alice's two effects by $z,1$ and Bob's by $1,z$,
+then scale to fit the effect constraints. Both correct events
+receive the same factor. The errors have the common weight
+$z\sqrt{p_{01}p_{10}}$ before the final scaling. If an
+off-diagonal weight vanishes, choose a finite positive $z$
+making $zp_{01}+p_{10}/z<2p_{00}$. In that case also apply
+a common public fair bit flip. On agreement the conditional
+Eve states still agree, including the flip, because both original
+correct events had identical subnormalized states. In all cases
+there is a positive per-input probability of producing a pair of
+the form \eqref{eq:table}, or a perfect secret bit when $q=0$.
+
+Apply classical advantage distillation \cite{Maurer} in the
+pairing form of the B step \cite[Protocol~2]{GL}. On two
+independent pairs, Alice announces her parity and Bob announces
+whether his parity agrees. Keep the first pair only on a match.
+Write $D$ for Alice's bit XOR Bob's bit. A parity match says
+$D_1=D_2$, and the surviving error flag is $D_1$.
+For an input with correct and error probabilities $p',q'$,
+the success probability is $s'=(p')^2+(q')^2$ and the new
+probabilities are $(p')^2/s',(q')^2/s'$. The error flag is
+independent of Alice's bit. Conditional on a correct survivor
+both inputs were correct. Their Alice bits were independent and
+uniform, and the joint state held by Eve, including earlier
+transcripts, was independent of these two bits. Revealing their
+parity leaves the first bit uniform and independent of Eve.
+This proves the invariant for the next round.
+
+Re-pair the survivors after every round. For any fixed number
+of rounds the yield per original conclusive pair approaches the
+product of the factors $s'/2$. To see this with a fixed output
+length, condition on the success pattern in each round. The
+survivors are independent with the same conditional state,
+and the discarded systems factor off. Truncate the list in
+each round at a deterministic number slightly below its mean,
+aborting on a shortfall. The probability of abort vanishes by
+the law of large numbers, and the relative losses may be taken
+arbitrarily small. The same argument applies to the initial
+filter. The difference $p'-q'$ changes to $(p'-q')/s'$.
+Thus after $j$ rounds the ratio of errors to correct pairs is
+$u$ and the product
+of success factors divided by $2^j$ is
+$(p-q)(1+u)/(n(1-u))$.
+
+Even with the final error flag given to Eve, the conditional
+entropy of Alice's bit is at least $1-e$ by the invariant and
+nonnegativity for a classical bit. Bob's conditional entropy
+cost is at most $h_2(e)$ by keeping just his bit.
+One-way error correction and privacy amplification
+\cite[Theorem~1]{DW} give \eqref{eq:yield}.
+For fixed $t<1$ its bracket becomes positive after finitely
+many rounds.
+\end{proof}
+
+\subsection{A diagonal readout for the whole family}
+\begin{proof}[Proof of Theorem~\ref{th:all}]
+Use successful diagonal filters with squared diagonal entries
+\[
+ (1,a)\quad\text{and}\quad (a^3,a^6,a^5,1).
+\]
+Conditional on success, the parties measure their computational
+bases and use local coins. A bias $x$ means probability $(1+x)/2$
+of output zero. The two lists of biases are
+\[
+  (u,-u),\qquad(u,-1,1,-u),\qquad u=\frac{a^2}{2-a^2}.
+\]
+Omitting the factor $1/D_a$, the weights of the eight basis
+entries after filtering, listed by Alice row, are
+\begin{equation}\label{eq:diag}
+  W=\begin{pmatrix}a^4&a^6&a^4&1\\a^4&a^6&a^6&a^2\end{pmatrix}.
+\end{equation}
+Write a purification as a sum over the basis entries with
+coefficient vectors on Eve. Their squared norms are the indicated
+weights. For a rank-one block they are collinear. On an entry
+with biases $x,y$ the difference between the two correct-event
+probabilities is $(x+y)/2$. The first three blocks therefore
+contribute zero to $E_{00}-E_{11}$, since twice their respective
+trace differences before normalization are
+\[
+  2ua^4-(1+u)a^6,\qquad (u-1)a^6+(1-u)a^6,\qquad
+  (1+u)a^4-2ua^2 .
+\]
+The last block has $x+y=0$ on each entry separately. This is
+why the argument does not depend on $t$.
+
+Let $M$ and $L$ be the two stochastic matrices whose columns
+give the respective bit probabilities for each local basis
+outcome. The bit table before normalization is $MWL^\top$.
+With $h=1/(2-a^2)$, the first rows of $M,L$ are $(h,1-h)$
+and $(h,0,1,1-h)$. Multiplication gives
+\[
+ \det M=u,\qquad
+ \det(WL^\top)=\frac{a^{10}(1-a^2)^2}{2-a^2},\qquad
+ \det(MWL^\top)=\frac{a^{12}(1-a^2)^2}{(2-a^2)^2}>0 .
+\]
+This proves the claim by Lemma~\ref{le:balanced}. The determinant
+is used before balancing. A favorable raw agreement probability
+is unnecessary.
+\end{proof}
+
+
