@@ -52,7 +52,7 @@ python -B -W error checks/verify_sharing.py
 
 [CHECKS.md](CHECKS.md) gives the exact output, tolerances and optional figure regeneration. All three commands should exit with code 0.
 
-The [21-page PDF](undecidable-capacity-gaps.pdf) can be rebuilt with pdfLaTeX. The [vector figure](src/list.pdf) and [bibliography](src/references.tex) are included. From the repository root run
+The [21-page PDF](undecidable-capacity-gaps.pdf) can be rebuilt with pdfLaTeX. The [vector figure](src/list.pdf) and [bibliography](src/references.tex) are included. From this directory run
 
 ```sh
 cd src
