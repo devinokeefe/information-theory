@@ -100,11 +100,30 @@ For earlier assisted continuity arguments see Leung and Smith
 \cite[Sec.~VI.A]{LS} on the interior and
 \cite[Theorems~S17--S18 and Proposition~S14]{DBH} on quantum
 zeros, certified private zeros and channels with positive definite
-Choi matrix. Throughout, $\delta=\frac12\norm{\mathcal M-\mathcal N}_\diamond$
+Choi matrix. The mutual simulation in
+\cite[Eqs.~(49)--(50)]{LS} uses mixtures in both directions,
+with a small weight on an auxiliary channel. If $\mathcal N$
+has singular Choi matrix and a nearby $\mathcal M$ has full
+Choi rank, then
+$\mathcal N=(1-p)\mathcal M+p\mathcal M_2$ is impossible for
+$p<1$. Indeed any nonzero vector in the kernel of the first
+Choi matrix has strictly positive expectation on the right.
+Full-rank perturbations exist by mixing in a depolarizing
+channel. Thus this argument does not cover a positive-capacity
+point with rank-deficient Choi matrix.
+
+Throughout, $\delta=\frac12\norm{\mathcal M-\mathcal N}_\diamond$
 for channels with the same input and output spaces. Define
 \[
        C_d(t)=4\sqrt t\log d+4h_2(\sqrt t).
 \]
+
+\paragraph{External conditions for Corollary~\ref{cor:continuity}.}
+The quantum bound is conditional on the state continuity theorem
+of Schmitt and Sutter \cite[Theorem~1.2]{SS}. The private estimate
+uses their state conversion and its cost bound
+\cite[Lemmas~2.1 and A.4]{SS}. The conclusion about continuity
+of private capacity at positive quantum capacity uses both inputs.
 
 \begin{corollary}\label{cor:continuity}
 For $0\le\delta<1/16$,
@@ -166,9 +185,12 @@ directions, using $P_{\tw}\le\log d$.
 Blakaj et al.\ \cite[Theorems~1.1, 6.1--6.2]{Blakaj}
 give a privacy-test bound and a relative-entropy comparison
 for a certified class of states.
-For the unrestricted zero-key test we use Gao
-\cite[Appendix~B, Theorem~5]{Gao}. It is useful here because it
-applies to every zero-key state. Consider two key registers of size
+For the unrestricted zero-key test we use the last assertion of
+Gao \cite[Appendix~B, Theorem~5, pp.~9--10]{Gao}, the finite-block
+filter criterion in the manuscript included in the archive.
+Its scope is every finite-dimensional state of zero two-way
+distillable key, including after separable processing of any
+finite number of copies. Consider two key registers of size
 $M$ and a joint shield. A privacy test is the projection
 \[
  \Pi=\frac1M\sum_{i,j=1}^M \ket{i,i}\bra{j,j}\otimes U_i U_j^\dagger
@@ -212,6 +234,12 @@ Taking rates proves
 \begin{equation}\label{eq:krel}
                    K(\rho)\le 2D_{\rm rel}(\rho\|\sigma).
 \end{equation}
+
+\paragraph{External condition for Theorem~\ref{thm:zeros}.}
+Both bounds below are conditional on Gao's privacy-test
+inequality \eqref{eq:gao} for all zero-key states. In particular,
+the comparison with private zeros makes no use of the
+Schmitt--Sutter continuity theorem.
 
 \begin{theorem}\label{thm:zeros}
 If $K(\sigma)=0$ on dimensions $a,b$ and $t=T(\rho,\sigma)$, then
@@ -274,3 +302,4 @@ The two results leave open continuity of $P_{\tw}$ at channels with
 $P_{\tw}>0$ and $Q_{\tw}=0$. Theorem~\ref{thm:zeros} is a comparison
 with a fixed zero. It gives no Lipschitz estimate between arbitrary
 nearby positive points.
+

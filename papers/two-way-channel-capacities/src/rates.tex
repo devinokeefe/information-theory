@@ -5,6 +5,9 @@ into a bound on the output of an adaptive protocol.
 Related arguments appear in
 \cite[p.~3]{WGC}, \cite[Supplement, Proposition~9]{GKS}
 and \cite[Supplement, Eqs.~(55), (57)--(59)]{APS}.
+Ao, Philip and Streltsov's channel statement \cite[Eq.~(9)]{APS}
+concerns the two-way private-state generation capacity in the
+presence of a returned, possibly correlated catalyst.
 All logarithms are binary. Write $h_2$ for binary entropy, with
 $0\log 0=0$, and put $g(t)=(1+t)h_2(t/(1+t))$.
 
@@ -171,8 +174,16 @@ decreases to zero. Together with \eqref{eq:monotone} this gives
 \]
 We keep the spectator inside the rate. In particular we never assume
 that the increase $R(\gamma')-R(\gamma)$ is bounded by $R(\omega_\tau)$.
-This distinction matters for the activation obstruction in
-\cite[Sec.~S9.3]{DBH}.
+Indeed Das, B\"auml and Horodecki
+\cite[Proposition~S15(b)]{DBH} exhibit a zero-$Q_{\tw}$ channel
+with a positive gain in $D$ on a suitable shared input. An
+upper bound on the gain by the two-way capacity would already
+fail there. In \eqref{eq:spectator} the pre-existing shared
+state and the probe are on the \emph{same} side of a state
+conversion. Their joint distillable entanglement could exceed
+the sum of their separate rates. The iteration below eliminates
+all intermediate states before taking any rate, so it never
+subtracts the rate of the pre-existing state.
 
 \subsection{Working back through the calls}
 Fix the entire $n$-use adaptive protocol. Include all retained
@@ -272,3 +283,4 @@ input on every use. This proves both equalities in
 Theorem~\ref{thm:main}. The same argument restricts the supremum to
 any allowed set of mean inputs, because the finite converse uses the
 actual mean and the direct strategy has this same mean.
+

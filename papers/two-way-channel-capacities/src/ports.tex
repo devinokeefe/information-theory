@@ -26,6 +26,16 @@ in which case the comparison in each group is with the ideal output
 for its own initial marginal.
 \end{lemma}
 
+This is a purely asymptotic simulation bound. For
+$M=\Tr\big[(\tau|_{\supp\tau})^{-1}\big]$, with the inverse taken on the
+support, one possible choice is
+\begin{equation}\label{eq:portconstant}
+ C_{\tau,\eta}=5 M^{3/2}\left(\frac{1+\eta}{\eta}\right)^{6M^3}.
+\end{equation}
+Thus even the exponent of the overhead ratio grows cubically in
+the sum of the reciprocal nonzero eigenvalues. This is a sufficient
+constant, with no claim of optimality.
+
 The last assertion allows a joint extension of the product source.
 The lemma controls individual output groups. It imposes no product
 condition on the output. We first prove it for independent purifications
@@ -145,7 +155,7 @@ Pulling this observable back through the instrument gives
 In the first line the bra for $i\ne j$ commutes past $Q_j$.
 In the second we used $aS=2I-a$ and $b=a-I$.
 The last line is the Hermitian part of the preceding line, since
-$L_j$ is positive. Thus
+$L_j$ is Hermitian. Thus
 \[
  D_{r-1}\le D_r-r^{-1}\Rea\langle av,Jav\rangle .
 \]
@@ -167,7 +177,14 @@ The estimate becomes
 Starting with $D_N=0$, for $r\ge N-k$ the product is bounded by
 $\exp(C_\tau\sum_{j=r+1}^N j^{-1})\le(N/r)^{C_\tau}$. Thus $D_r$
 stays bounded at fixed $\eta>0$ throughout the protocol, uniformly
-in $k$. We do not use a bound uniform as $\eta$ tends to zero.
+in $k$. To track the constant, put $H=\sqrt{r(D_r+1)}$.
+The estimates leading to \eqref{eq:sector} give
+$\norm{Jv}\le2MH$, $\norm{J^\dagger v}\le MH$ and
+$r\norm{(S-I)v}\le2MH$ since $\norm{X_j-I}_\infty\le M$.
+Hence $\norm{bv}\le 2MH/r$. The replacement cost above is at most
+$(6M^2+4M^3)(D_r+1)$, so \eqref{eq:drift} holds with
+$C_\tau=10M^3$. We take the large-copy limit first at fixed
+$\eta>0$.
 
 \subsection{Error on one output}
 Take the $k$ inputs to be independently purified copies of $\tau$.
@@ -202,7 +219,14 @@ trace distance for this group is therefore at most
 Future steps leave this marginal unchanged, because the output
 is set aside and the remaining protocol is trace preserving.
 Since $r>N-k\ge\eta k$ whenever a step is performed, this proves
-the asserted estimate on the purifying pairs.
+the asserted estimate on the purifying pairs. In detail, the
+squared vector error, including failure, is at most
+$(8M^3+2M+4M^2)(D_r+1)/r$. Since $D_r\le r$ and $M\ge1$,
+adding the missing mass gives distance at most
+$5M^{3/2}\sqrt{(D_r+1)/r}$. Now
+$N/r\le N/(N-k)\le(1+\eta)/\eta$ and
+$r^{-1/2}\le(\eta k)^{-1/2}$. Substitution gives
+\eqref{eq:portconstant}.
 
 Any extension of $\tau^{\otimes k}$ is obtained from these purifying
 pairs by a channel on their reference systems. To justify applying a
@@ -223,6 +247,13 @@ The missing trace is $D_r/r$. The present input and its reference
 factor off exactly in this comparison. The previously unconditioned
 marginal of the other references is the original one by trace
 preservation. Restoring the missing mass thus costs $D_r/r$ even
-with all the references retained. Apply the joint reference channel
-and trace out unwanted registers. This channel is used for the
+with all the references retained. After step $i$, later steps act
+only on later inputs, remaining ports and their control records.
+They act on neither the selected output nor any reference. On
+averaging over all later outcomes their action is trace preserving,
+so the entire marginal of $(R_i,\text{output }i,R_-)$ is unchanged,
+even when these systems are correlated with the surviving ports.
+We may therefore apply the same joint reference channel at the
+end of the protocol and trace out unwanted registers. This channel is used for the
 mathematical comparison only, so it need not be local. This proves Lemma~\ref{lem:ports}.
+

@@ -19,14 +19,20 @@ pure probes, transmit one half of each and distill jointly.
 The quantum and private capacities are the suprema of the
 distillable entanglement and distillable key of a single output probe.
 The result preserves the mean input of each adaptive protocol.
-The proof recycles ports matched to the input state and controls the
-error of each output marginal. We obtain a sharp comparison with
-the normalized Choi state, continuity of two-way quantum capacity
-and a linear bound near every zero of two-way private capacity.
-We also give a simultaneous rate formula for networks with public
-link selection and trusted helpers.
+This closes the gap between the parallel-input formula displayed
+by Devetak and Winter and the adaptive definition of two-way quantum
+capacity, and strengthens the formula to product inputs.
+The proof recycles ports matched to the input state and controls
+each output marginal. We obtain a sharp comparison with the
+normalized Choi state and a simultaneous rate formula for networks
+with public link selection and trusted helpers.
+Using the state results of Schmitt and Sutter, we derive continuity
+of two-way quantum capacity in fixed dimensions. Using Gao's
+privacy-test bound for zero-key states, we obtain a linear bound
+near every zero of two-way private capacity.
 \end{abstract}
 \maketitle
+
 \section{The mean input of an adaptive protocol}\label{sec:main}
 
 Let $\mathcal N:C\to B$ be a quantum channel between nonzero
@@ -53,21 +59,35 @@ adversary receives a purification of any initial shared state,
 the channel environments and all public messages.
 Private local workspaces are trusted.
 
-Rates are the suprema of asymptotic numbers of ebits or secret bits
-per copy or use with error tending to zero. For a target of size
-$M$ we count $\log M$. The Bell target is a maximally entangled
-state of Schmidt rank $M$. The key target is a shared uniform
-classical variable independent of the adversary. We measure error
-by unconditional trace distance to the target, using the actual
-adversary marginal for key. Every block has finite registers and
-a finite protocol, with no common bound across blocks.
-Taking the closure of the already admissible finite protocols in
-the full output error criterion at each fixed block gives the same
-rates by approximation. Teleportation and the one-time pad
-identify the two channel rates with quantum and private classical
-communication, respectively. Conversely one can transmit halves
-of Bell pairs or independent random messages. For the adaptive
-model see also \cite[Fig.~1 and Eq.~(1)]{PLOB}.
+More precisely, a block of length $n$ uses $n$ independent copies
+of the state or exactly $n$ calls to the channel. Its LOCC protocol
+has finitely many rounds and finite registers, with no common
+bound across blocks. Public messages may control later local
+instruments. The sizes $M_n\ge1$ of the output alphabets are
+fixed before the block, including on failure. Let
+\[
+ \Phi_M=\frac1M\sum_{i,j=1}^M\ket{i,i}\bra{j,j},\qquad
+ \kappa_M=\frac1M\sum_{i=1}^M\ketbra{i,i}.
+\]
+For entanglement generation the error is
+$T(\rho_{A'B'},\Phi_{M_n})$ on the designated registers.
+For key generation it is
+$T(\rho_{XYE},\kappa_{M_n}\otimes\rho_E)$, with classical $X,Y$
+and the actual adversary marginal $\rho_E$. Both distances
+are unconditional. A nonnegative rate $r$ is achievable if
+there are such protocols for every sufficiently large $n$ with
+errors tending to zero and
+$\liminf_{n\to\infty} n^{-1}\log M_n\ge r$.
+Each of $D,K,Q_{\tw},P_{\tw}$ is the supremum of the corresponding
+achievable rates.
+
+Teleportation converts Bell generation to quantum communication
+and a one-time pad converts key to private classical communication.
+The same errors suffice by trace-distance contraction on the
+resource and the independent message, including a reference in
+the quantum task. Conversely one can transmit halves of Bell
+pairs or independent uniform messages. For the adaptive channel
+model see \cite[Fig.~1 and Eq.~(1)]{PLOB}.
 
 \begin{theorem}\label{thm:main}
 In an adaptive protocol with $n\ge1$ uses, let $\tau_j$ be the
@@ -101,9 +121,27 @@ corresponding state rate uses the same input at every call.
 \subsection{Relation to earlier reductions}
 Horodecki, Horodecki and Horodecki \cite[Eqs.~(6), (8), (19), (22)--(23)]{HHH}
 optimize coherent information over assisted protocols.
-Devetak and Winter \cite[Theorem~14]{DW} already display a
-regularized two-way quantum formula involving a joint input to
-parallel uses followed by LOCC. For channels simulated exactly
+Devetak and Winter \cite[Theorem~14, pp.~9--10]{DW} refer to
+that work and display a regularized formula for $Q_{\tw}$ with a
+joint pure input to $n$ parallel uses, followed by two-way LOCC
+and evaluation of coherent information. Their display does not
+explain how to eliminate interleaved choices of the transmitted
+systems. Theorem~\ref{thm:main} supplies this step from the
+adaptive definition. It further restricts the joint input to
+identical pure factors. Indeed the hashing inequality makes the
+coherent information after any final LOCC an achievable rate on
+repeated blocks, while the converse comparison and distillation
+supply the product inputs. The regularized parallel expression
+itself is prior work.
+
+Gour and Scandolo \cite[Fig.~4 and pp.~5--6]{GS} distinguish
+parallel and adaptive distillation for general bipartite channels.
+Here each call has a single sender. Fang \cite[Theorem~1]{Fang}
+establishes equality of sequential and parallel entanglement
+\emph{costs} for qubit-to-qubit channels, where the task is to simulate
+a channel from shared entanglement.
+
+For channels simulated exactly
 by LOCC with a resource state, teleportation stretching reduces an
 adaptive protocol to a joint operation on copies of that resource
 \cite[Lemma~3]{PLOB}. This gives a particularly direct rate formula
@@ -113,7 +151,13 @@ A close special case is Pirandola's amplitude-damping formula
 \cite[Sec.~VI, Eq.~(46) and Appendix~I]{AD}. It gives the two-way
 quantum rate by optimizing the distillable entanglement of
 one output probe over the population of the input, under a mean
-population constraint. Related sector arguments bound entanglement
+population constraint. In particular, the 13 December 2026
+revision \cite[Appendix~I]{AD} runs many replicas of a fixed
+adaptive protocol and recovers a rate from accurate marginals
+of potentially correlated replicas. That proof corrects a common
+phase introduced by a sector measurement. We use the same order
+of limits, with a port construction that needs no sector symmetry.
+Related sector arguments bound entanglement
 gain for phase-covariant qubit channels \cite{PH}.
 Our reduction uses the actual mean input, works for arbitrary
 finite channels and covers key as well. The comparison is made
@@ -124,7 +168,18 @@ one probe in isolation.
 \subsection{Why marginal simulation suffices}
 Port-based teleportation \cite{IH,IH2} lets the receiver select an
 output by a classical index. It is therefore possible to apply the
-channel to every candidate output in advance. Recycling the
+channel to every candidate output in advance.
+Pirandola, Laurenza, Lupo and Pereira \cite[Lemmas~1--2 and
+Supplementary Sec.~V.B, Eqs.~(183), (190)]{PLLP}
+already use this idea inside arbitrary adaptive protocols. Their
+$M$-port simulation spends $M$ Choi states per call and propagates
+a diamond-norm bound to the joint output. It yields converse
+bounds with an overhead that grows as the simulation is refined.
+For conditional simulation of channel mixtures see also
+\cite{PLB}. The present rate comparison needs only separate
+marginals and uses asymptotically one source-matched probe per call.
+
+Recycling the
 unselected ports was proposed in \cite{SHO} and analyzed further
 in \cite{SMK,KG}. Simultaneous multiport protocols also transport
 many inputs \cite{KM}. Section~\ref{sec:ports} adapts the reflection
@@ -139,9 +194,13 @@ distillation, including key with a purifying adversary.
 Section~\ref{sec:adaptive} composes the comparisons at a fixed
 protocol length before taking a capacity limit.
 Sections~\ref{sec:choi} and~\ref{sec:cont} apply the reduction.
-In particular, the quantum estimate answers the quantum part of
-Open Problem~S7 of Das, B\"auml and Horodecki \cite{DBH}, using
-the state continuity theorem of Schmitt and Sutter \cite{SS}.
+Using Schmitt and Sutter's state continuity theorem \cite{SS},
+the quantum estimate completes the two-way quantum part of
+IQOQI Open Quantum Problem~11 \cite{IQOQI} and answers the
+first question in Open Problem~S7 of Das, B\"auml and Horodecki
+\cite{DBH}. The private-zero estimate uses Gao's zero-key
+privacy-test bound \cite{Gao}. Neither input is used for
+Theorem~\ref{thm:main}.
 The private part remains open at positive private capacity with
 zero quantum capacity. Section~\ref{sec:network} treats networks.
 \input{ports}
@@ -150,3 +209,5 @@ zero quantum capacity. Section~\ref{sec:network} treats networks.
 \input{network}
 \input{references}
 \end{document}
+
+

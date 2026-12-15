@@ -128,11 +128,27 @@ trusted workspaces, the target is a product of the requested Bell
 states and independent shared uniform keys, decoupled from the
 adversary. In particular secrecy from an honest helper is not imposed.
 
-Let $\mathcal R(\rho)$ be the closed downward region of simultaneous
-rates from independent copies of a state $\rho$ by public LOCC of the
-nodes. We likewise take the closed downward regions of channel rates.
-For fixed $\lambda_e\ge0$ allow up to $\lfloor n\lambda_e\rfloor$
-calls on link $e$ for a block of length $n$ and normalize rates by $n$.
+Let $\mathcal R(\rho)$ be the simultaneous rate region from
+independent copies of $\rho$ by public LOCC of the nodes.
+For states the block length $n$ counts copies. For channels it
+allows up to $\lfloor n\lambda_e\rfloor$ calls on each link $e$,
+where $\lambda_e\ge0$ is fixed. In either case a vector
+$\mathbf r\ge0$ belongs to the region if protocols at all
+sufficiently large lengths have joint trace-distance error
+tending to zero and
+$\liminf_{n\to\infty}n^{-1}\log M_{j,n}\ge r_j$ for each
+request $j$. The ideal product target includes the actual
+adversary marginal.
+
+These regions are downward closed by the rate convention.
+They are closed as well. If achievable vectors $\mathbf r^{(q)}$
+tend to $\mathbf r$, choose strictly increasing integers $n_q$
+such that at every $n\ge n_q$ the $q$th sequence has error at
+most $1/q$ and all rates at least $r^{(q)}_j-1/q$.
+On $[n_q,n_{q+1})$ use that sequence. The errors vanish and
+the coordinatewise lower limits are at least $\mathbf r$.
+For the parallel restriction the construction still uses
+identical probes on each link within each block.
 
 \begin{corollary}\label{cor:region}
 The adaptive region equals the region obtained using independent
@@ -161,8 +177,15 @@ ignoring the other groups' messages, give
 with Minkowski addition. For the first inclusion use the replacement
 argument of Lemma~\ref{lem:rates} for the \emph{whole} target of
 each group, giving its adversary the remaining laboratories.
-The second equality follows by grouping and discarding bounded
-remainders.
+Indeed, all groups can use the same number of copies, and their
+protocols use disjoint registers. Every other protocol acts by
+a channel on systems granted to that group's adversary. Replacing
+the whole target of each group by its ideal state incurs at most
+the sum of the errors by telescoping. Tensor products for the same
+request multiply target sizes by local relabeling.
+For the second equality take lengths divisible by $l$ in one
+direction. In the other, group $\lfloor n/l\rfloor$ batches
+of $l$ and discard fewer than $l$ copies.
 
 A fixed protocol on $h$ copies with joint error $u\le1/4$ in trace
 distance and target sizes $M_j$ yields simultaneous rates per input
@@ -185,14 +208,31 @@ its own pair with fresh randomness. The other postprocessings and their
 public disclosures are channels on the side information granted above,
 so the replacement maps again give the product target.
 
-Consequently, for each $\mathbf r\in\mathcal R(\rho)$ and $c>0$,
-$(\mathbf r-c\mathbf 1)_+$ belongs to $\mathcal R(\sigma)$
-throughout a neighborhood of $\rho$. Choose a good fixed finite
-block, then use continuity of purifications and the preceding
-rate estimate. It follows that $\rho\msim\sigma$ implies
-$\mathcal R(\rho)\supseteq\mathcal R(\sigma)$ by applying the
-group inclusion to a marginal conversion with sufficiently small
-error, dividing by its input count and using closedness.
+Fix $\mathbf r\in\mathcal R(\rho)$ and $c>0$. Choose a small
+$u>0$ such that $4u\max_j r_j+h_2(2u)+g(2u)<c/2$ and $u<1/4$.
+Choose one finite block of length $h$ with rates at least
+$r_j-c/2$ and joint error below $u/2$. The joint error of the
+same protocol is below $u$ throughout a neighborhood of $\rho$,
+by continuity of the canonical purification, of the fixed block
+protocol and of the ideal target with its actual adversary
+marginal. The preceding bound and downward closure give
+$(\mathbf r-c\mathbf 1)_+\in\mathcal R(\sigma)$ throughout
+that neighborhood, with the positive part taken coordinatewise.
+
+Now let $\rho\msim\sigma$ and fix $\mathbf r\in\mathcal R(\sigma)$.
+Take $0<c<1$. A marginal conversion of $l$ copies of $\rho$
+to $k$ groups may be chosen with $k/l\ge1-c$ and every marginal
+in the neighborhood just found around $\sigma$. Independent
+repetition of this conversion is allowed preprocessing. Its public
+records and the original adversary form part of an extension
+obtainable from a purification of its output. The two region
+relations above give
+\[
+ l\,\mathcal R(\rho)\ \supseteq\ \mathcal R(\Theta)\
+ \ni\ k(\mathbf r-c\mathbf 1)_+ .
+\]
+Divide by $l$, use downward closure and let $c\downarrow0$.
+Closedness gives $\mathbf r\in\mathcal R(\rho)$.
 
 In a fixed adaptive protocol retain the trusted local purifications
 as in Section~\ref{sec:key}. For a publicly selected link the
@@ -200,9 +240,21 @@ dilation is controlled by the public history. The adversary thus
 purifies the enlarged laboratories prior to their final readouts.
 Apply the rate estimate with $h=1$ to these laboratories, then
 Theorem~\ref{thm:network} and the region inclusion just proved.
-After division by $n$ and passage to vanishing error this gives
-the stated closure. One may truncate each target to any prescribed
-finite rate below the achieved rate before this limit.
+In detail, let $u_n\to0$ be the joint errors and
+$\mathbf r$ a finite achievable vector. Put
+$b_{j,n}=\min\{r_j,n^{-1}\log M_{j,n}\}$. Then
+$b_{j,n}\to r_j$ and for all sufficiently large $n$ the region
+inside the union for this $n$ and these mean probes contains
+the vector with coordinates
+\[
+ \left[(1-4u_n)b_{j,n}
+           -\frac{h_2(2u_n)+g(2u_n)}{n}\right]_+ .
+\]
+Here we truncated only the numerical rate lower bound by
+downward closure. No operation on raw targets or assumption
+on the growth of their dimensions is needed. The vector tends to
+$\mathbf r$, giving the converse. Closedness of the parallel
+region proved above takes care of the closure in the direct part.
 \end{proof}
 
 \subsection{Expected numbers of calls}
@@ -236,3 +288,4 @@ finite-stage truncations, truncate each fixed block late enough
 that the probability of interruption tends to zero and output
 local dummies on interruption. This adds at most that probability
 to the unconditional error and never increases a call count.
+

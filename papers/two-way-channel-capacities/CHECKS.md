@@ -55,4 +55,4 @@ The result is `src/main.pdf`. The last pass should have no unresolved references
 
 ## Limits of the evidence
 
-No script tests a limiting rate. In particular the uniform-in-reference proof, the composition of marginal protocols, security against a purifying adversary, continuity, the network rate region and the quoted external results require mathematical arguments. Finite checks can detect implementation and algebra errors in the tested setting. The arguments and code were developed in an AI research session without formal verification or journal peer review.
+No script tests a limiting rate. In particular the uniform-in-reference proof, the composition of marginal protocols, security against a purifying adversary, continuity, the network rate region and the quoted external results require mathematical arguments. Finite checks can detect implementation and algebra errors in the tested setting.
