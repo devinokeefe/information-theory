@@ -1,0 +1,147 @@
+\section{What the parties can recover}\label{s:lower}
+
+With all bits present Alice measures $\R$ in the basis $W_c$
+and sends her outcome $k$ to Bob. He applies $V_k^*$ and discards
+$\J$. The shared state becomes
+$(1-\theta)\Phi_d+\theta\iota_{\A\B_0}$. Its coherent information
+is at least $(1-2\theta)r-h_2(\theta)$, by bounding the entropy of
+a mixture by the component entropies plus the mixing entropy.
+The forward hashing inequality \cite[Theorem~10]{DW} achieves this
+rate. The loss from $r$ is $O(r^{-3})$.
+
+After $j$ bits are erased, guess them uniformly and carry out the
+same protocol. The Bell overlap $f$ is at least $(1-\theta)2^{-j}$,
+the probability of a correct guess on an active trial. Twirling
+by $U\otimes\bar U$ now gives the isotropic state
+\begin{equation}\label{e:isotropic}
+                 \xi_f=f\Phi_d+(1-f)(I-\Phi_d)/(d^2-1).
+\end{equation}
+The twirl formula was proved in Section~\ref{s:rates}. It can be
+implemented by finite public randomness, since the convex hull of
+the compact set of these local unitary channels is compact in
+finite dimension and contains its Haar average. We give two
+lower bounds applicable in different regimes.
+
+\subsection{A relative bound, including rare correct guesses}
+We use local projection followed by hashing, as in
+\cite[Section~VI]{VWiso} and \cite[Lemma~10]{MPS}.
+Set $m=(b+6)\log r<r$. Measure the first $m$ qubits on both
+sides of \eqref{e:isotropic} in the computational basis, compare
+the strings and keep the remaining qubits only on agreement.
+On $\Phi_d$ this always succeeds and leaves $\Phi_{d/2^m}$.
+The acceptance projection has rank $d^2/2^m$ and contains the
+Bell vector. Hence the success probability $s$ satisfies
+\[
+ s=f+(1-f)\frac{d^2/2^m-1}{d^2-1},\qquad
+ f\le s\le f+2^{-m},\qquad
+ v=\frac{s-f}{s}\le \frac{2^{-m}}{f}\le 2r^{-6}.
+\]
+The accepted state has Bell overlap at least $1-v$.
+Twirling again gives coherent information at least
+$(1-2v)(r-m)-h_2(v)$ by diagonalizing the isotropic state.
+
+At fixed $r$, repeat on $n$ independent copies. For any $0<\delta<s$,
+take the first $\lfloor n(s-\delta)\rfloor$ successes with a fixed
+fallback output on shortage. This fallback has probability tending
+to zero. Conditional on any sufficiently long pattern of successes
+and failures, the selected copies after forgetting the finer
+records are independent copies of the accepted state. Hash them
+and let $\delta\downarrow0$. The bracket below is positive for
+all sufficiently large $r$, uniformly in the erased positions.
+We have proved
+\begin{equation}\label{e:relative}
+ \Dt(\omega)\ge \Dt(\xi_f)
+   \ge (1-\theta)2^{-j}
+       \big[(1-4r^{-6})(r-m)-h_2(2r^{-6})\big].
+\end{equation}
+In particular $\Dt(\xi_f)>0$ even when $j=\log L$.
+
+\subsection{A constant loss at a fixed number of erasures}
+We apply the partial parity checks of Vollbrecht and Verstraete
+\cite[Sections~III--IV]{VV}, called partial breeding in
+\cite[Section~III]{HDM}. See also the staged syndrome measurements
+of \cite{BB}. We stop testing an input as soon as its first
+nonzero Bell label bit has been located.
+
+\begin{lemma}\label{l:breeding}
+If $\Dt(\xi_f)>0$ and $d=2^r$, then
+\[
+         \Dt(\xi_f)\ge fr-h_2(f)-2(1-f)\ge fr-\log 5 .
+\]
+\end{lemma}
+
+\begin{proof}
+For $f=1$ the state is already maximally entangled, so assume
+$f<1$. In the tensor Bell basis an input is a mixture of vectors obtained
+by applying $X^{a_1}Z^{a_2}$ at Bob's side of $\Phi_d$, with
+$a_1,a_2\in\{0,1\}^r$ and tensor Pauli notation. The all-zero
+label has mass $f$ and the other $2^{2r}-1$ labels are equiprobable.
+Let $J$ be the first nonzero position of the concatenated label,
+with $J=0$ if no such position exists. Conditional on $J>0$ its
+law at $\ell=1,\ldots,2r$ is $2^{-\ell}/(1-2^{-2r})$. This is a
+geometric variable conditioned to be at most $2r$, so its mean
+is at most two. Its entropy is that mean plus $\log(1-2^{-2r})$.
+Consequently
+\begin{equation}\label{e:stop}
+       H(J)\le h_2(f)+2(1-f)\le \log 5 .
+\end{equation}
+The last bound follows by considering a distribution with one
+atom of mass $f$ and four equal remaining masses.
+
+Each bit of a Bell label is the sign bit of $Z\otimes Z$ or
+$X\otimes X$ on the corresponding pair. A parity of such bits
+at a given position on any subset of copies can be read using
+one auxiliary ebit, leaving the tested Bell vectors unchanged.
+Each party uses its half of $\Phi_2$ as a control for the
+corresponding local Pauli product. On a Bell basis string with
+parity $v$, the auxiliary vector becomes
+$(\ket{00}+(-1)^v\ket{11})/\sqrt2$ and factors from the string.
+Measuring it in the $X$ basis and comparing the two outcomes
+recovers the parity.
+
+For $n$ inputs let $B_\ell^n$ record which copies have $J=\ell$.
+At stage $\ell$, given correct earlier indicators, omit the
+already marked copies from each parity test. Then any linear
+syndrome of $B_\ell^n$ costs one auxiliary ebit per row. For
+fixed $\epsilon>0$ use a uniformly random binary matrix with
+$\lceil n(H(B_\ell|B_1,\ldots,B_{\ell-1})+2\epsilon)\rceil$
+rows. Given a preceding sequence, the list of possible strings
+whose conditional probability is at least
+$2^{-n(H(B_\ell|B_1,\ldots,B_{\ell-1})+\epsilon)}$
+has at most the reciprocal of this threshold many members.
+The true string is on the list with probability tending to one
+by the law of large numbers for conditional surprisal. Each
+different listed string has the same syndrome as the truth with
+probability $2^{-m_\ell}$ where $m_\ell$ is the number of rows. Thus the mean error tends to
+zero. This argument uses the ideal earlier indicators, without
+conditioning on previous successful decodes. A first actual
+error is an error in one of these ideal stages. The union bound
+over the fixed $2r$ stages and the entropy chain rule therefore
+give all indicators at vanishing error for any auxiliary rate
+$c>H(J)$.
+
+Discard marked inputs. For $f>0$ the number of untouched correct
+pairs is at least $n(f-\delta)$ with probability tending to one
+for any fixed $0<\delta<f$. They give $r$ ebits apiece.
+To account for the auxiliaries, set $D_*=\Dt(\xi_f)>0$. For
+$0<a_0<D_*$ use $\lceil nc/a_0\rceil$ additional independent
+copies to produce the auxiliary ebits, choosing the syndrome
+rates with slack below $c$. The error on the entire supply tends
+to zero and cannot grow under the remaining protocol. Counting
+all copies gives
+\[
+                 D_*\ge\frac{r(f-\delta)}{1+c/a_0}.
+\]
+For arbitrary large block lengths take the largest such $n$ that
+fits and discard the unused inputs. Let $a_0\uparrow D_*$,
+$\delta\downarrow0$ and $c\downarrow H(J)$. This is the usual
+accounting for borrowed ebits, cf.~\cite[Lemma~2.2]{SS}.
+It gives $D_*+H(J)\ge fr$. For $f=0$ the conclusion is trivial.
+Combine with \eqref{e:stop}.
+\end{proof}
+
+For our states, \eqref{e:relative} supplies the premise and hence
+\begin{equation}\label{e:absolute}
+                 \Dt(\omega)\ge r2^{-j}-\log 5-r^{-3}.
+\end{equation}
+No preshared entanglement is assumed in either protocol.

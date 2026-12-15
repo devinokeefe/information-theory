@@ -1,0 +1,135 @@
+\section{A bound uniform in the number of test sites}\label{s:compression}
+
+A terminal outcome in a long distillation protocol can give a
+highly correlated test on all the tracial sites. It has a useful
+restriction on its \emph{total} Schmidt rank. There need be no
+useful support restriction at any one site. We exploit the total
+rank by bounding products of centered tests before compressing
+them to the support.
+
+\begin{lemma}\label{l:test}
+Let $\ket{v}$ be any unit vector on
+$(\flag\A)^{\otimes s}:\B^{\otimes s}$ of Schmidt rank at most
+$2^{sq}$, $s\ge1$. For each $i\le s$ put
+\[
+  x_i(k)=\bra v(E_k\otimes d^2P_k)_i\ket v .
+\]
+Identities on all other sites are understood. With
+$h=2^{-j}+\nu$, we have
+\begin{equation}\label{e:test}
+ \frac1s\sum_{i=1}^s\sum_{k=1}^M
+              \min\{x_i(k),\Lambda/M\}\ \ge\ 1-h-1/p .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\mC\subseteq\B^{\otimes s}$ be Bob's support of dimension
+$R\le 2^{sq}$. It is fixed throughout this argument. Measure all
+flags by \eqref{e:art} in order, recording $K=(K_1,\ldots,K_s)$.
+At a positive-probability history let $w_i(k)$ be the conditional
+law of the next outcome. Retain the site with conditional
+probability $\min\{1,\Lambda/(Mw_i(k))\}$ on seeing $k$ of positive
+probability, using a new independent coin. These coins have no
+effect on later measurements. Write $T$ for the retained set.
+By Lemma~\ref{l:mask} the total weight of the labels with
+$w_i(k)>\Lambda/M$ is at most $h$ at every such history. Hence
+\begin{equation}\label{e:retain}
+ \E|T|\ge s(1-h),\qquad
+ \Pr\{I\subseteq T,\ K_I=u_I\}\le(\Lambda/M)^{|I|}
+\end{equation}
+for every subset $I$ and every specified string on it. Indeed
+at each specified site the conditional probability of that outcome
+and retention is at most $\Lambda/M$. Condition successively,
+starting at the last specified site. No independence of the
+retained labels is required.
+
+Let $\sigma_K$ be the normalized state on $\A^{\otimes s}\B^{\otimes s}$
+conditional on the full flag string. It is supported on
+$\A^{\otimes s}\otimes\mC$. Put
+$u_i=\Tr\sigma_K (P_{K_i})_i$. Summing out the other outcomes,
+\[
+ x_i(k)=\E\big[\Id_{\{K_i=k\}} u_i/a\big].
+\]
+By \eqref{e:retain}, the quantity
+$\E[\Id_{\{i\in T,\,K_i=k\}}\min\{u_i/a,1\}]$ is bounded both
+by $x_i(k)$ and by $\Lambda/M$. It suffices to prove
+\begin{equation}\label{e:def}
+ \E \sum_{i\in T}(1-u_i/a)_+ \le s/p .
+\end{equation}
+This argument allows the state tested at a retained coordinate
+to depend on the full string, including all discarded labels.
+
+\subsection*{Simultaneous binary tests}
+At fixed $K,T$ perform the commuting binary tests
+$\{P_{K_i},I-P_{K_i}\}$ for $i\in T$ on $\sigma_K$. Call their
+joint law $w$ and compare it with
+$\mu=\operatorname{Bernoulli}(a)^{\otimes T}$. For $I\subseteq T$
+let $H_I(K)=\prod_{i\in I}(H_{K_i})_i$ and denote its compression to
+$\A^{\otimes s}\otimes\mC$ by $\widetilde H_I(K)$. In
+$L^2(\mu)$ the products of the centered functions
+$(y_i-a)/\sqrt{a(1-a)}$ form an orthonormal basis. Applying
+Parseval to $w/\mu$ gives
+\begin{equation}\label{e:parseval}
+ 2^{\KL(w\Vert\mu)}
+  \le \sum_y\frac{w(y)^2}{\mu(y)}
+   =\sum_{I\subseteq T}\abs{\Tr\sigma_K H_I(K)}^2
+   \le\sum_{I\subseteq T}\norm{\widetilde H_I(K)}_\infty^2 .
+\end{equation}
+The first step is Jensen's inequality under $w$. This is a
+pointwise bound for any state on the specified support. Only the
+original tests must commute. We compress their products, which
+need not equal products of their compressions.
+
+\subsection*{Cost of the support}
+For a fixed $I$ of size $\ell$, first draw independent uniform
+indices on $I$. Ignore the identity on the unused Alice systems
+in the compression. Each entry of the resulting matrix of size
+$d^\ell R$ is a pairing of a tensor product of $\ell$ blocks
+$H_{k_i,u_i'v_i'}$ with a matrix on $\B_I$. Up to taking an
+adjoint the latter is
+$\Tr_{\B_{I^c}}\ket{c_j}\!\bra{c_l}$ for two vectors of an
+orthonormal basis of $\mC$. Its trace norm is at most one, by
+testing against contractions tensored with identity. Its
+Hilbert--Schmidt norm is therefore at most one. The covariance
+bound \eqref{e:cov} tensors for independent labels, since it is
+a positive operator bound on Hilbert--Schmidt space. The mean
+squared entry is thus at most $(4/(dD))^\ell$. Summing entries
+bounds the expected squared operator norm by $R^2(4d/D)^\ell$.
+
+Under the actual joint law, \eqref{e:retain} costs a factor of
+at most $\Lambda^\ell$ in this last estimate. Also, pointwise
+$\norm{H_k}_\infty^2=d^2-1$. Interpolating the two bounds yields
+\begin{align}
+ \E\big[\Id_{\{I\subseteq T\}}\norm{\widetilde H_I(K)}_\infty^2\big]
+ &\le\min\{(d^2-1)^\ell,\ R^2(4\Lambda d/D)^\ell\}\notag\\
+ &\le R^{2\lambda} B^\ell,\qquad
+ B=(d^2-1)^{1-\lambda}(4\Lambda d/D)^\lambda .
+ \label{e:interpolate}
+\end{align}
+The same inequality holds for the empty product. The rank cost
+is paid once for a whole subset. By \eqref{e:dimension},
+$B\le a/(64p^2)$. Sum over all subsets of $[s]$ in
+\eqref{e:parseval}, take logarithms with Jensen's inequality, and
+use $\log R\le sq$. We get
+\begin{equation}\label{e:entropy}
+  \frac1s\E\KL(w\Vert\mu)
+      \le 2\lambda q+\log(1+B)\le\frac{a}{4p^2}.
+\end{equation}
+
+\subsection*{From relative entropy to a one-sided estimate}
+By entropy subadditivity $\KL(w\Vert\mu)$ dominates the sum of the
+binary divergences at the sites of $T$. For $0\le u\le a$, the
+divergence of $\operatorname{Bernoulli}(u)$ from
+$\operatorname{Bernoulli}(a)$ is at least
+$(a-u)^2/(2a\ln2)$. Indeed its value and slope vanish at $a$ and
+its second derivative on $(0,a]$ is
+$1/(u(1-u)\ln2)\ge1/(a\ln2)$. For $u>a$ the desired positive
+part is zero. Thus Cauchy--Schwarz, $|T|\le s$ and
+\eqref{e:entropy} give
+\[
+ \frac1s\E\sum_{i\in T}(1-u_i/a)_+
+       \le\sqrt{\frac{2\ln2}{as}\E\KL(w\Vert\mu)}
+       \le\frac1p .
+\]
+This proves \eqref{e:def} and hence \eqref{e:test}.
+\end{proof}

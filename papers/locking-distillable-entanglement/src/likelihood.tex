@@ -1,0 +1,108 @@
+\section{Joint labels and likelihood ratios}\label{s:comparison}
+
+We first give a finite counting inequality. It lets us average a
+high moment over a subset of coordinates while paying for the other
+coordinates only once.
+
+\begin{lemma}\label{l:subset}
+Let $\xi$ be a probability law on $[M]^g$. For each $i$ let
+$b_i(k_{-i})\ge0$ be an arbitrary array and put
+\[
+   \delta_i=\sum_k(\xi(k)-\Lambda b_i(k_{-i})/M)_+ .
+\]
+Suppose $W(k)\ge0$ obeys
+$\E_{k_J\ \mathrm{uniform}}W(k)\le(2d^{1-p})^{|J|}$ for each
+$J\subseteq[g]$ and each fixing of its complement. If
+$2^{p f(k)}\le d^{pg} W(k)$ on the support of $\xi$, then
+\begin{equation}\label{e:subset}
+ \E_\xi f\ \le\
+  r\sum_{i=1}^g\left(\delta_i+
+                  \frac{\Lambda}{C}\sum_{k_{-i}}b_i(k_{-i})\right)
+                +\frac{g}{p}(\log C+r+2) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\xi_B$ for the marginal on a subset $B\subseteq[g]$.
+After drawing $k$ from $\xi$, choose a random subset $B$ with
+conditional probabilities proportional to
+\[
+               \xi_B(k_B)(M/C)^{|B|}.
+\]
+The empty term is one, so this defines a rule even at strings of
+zero probability. The full-set term in the denominator gives
+\begin{equation}\label{e:full}
+    \Pr\{k,B\}\le \xi_B(k_B)(C/M)^{g-|B|}.
+\end{equation}
+For fixed $k_{-i}$ keep only terms omitting $i$ in the denominator
+of $\Pr\{i\in B\mid k\}$. The resulting denominator is independent
+of $k_i$. Summing the numerator over $k_i$ replaces each
+$\xi_{B'\cup\{i\}}$ by $\xi_{B'}$ for $i\notin B'$, with an
+extra factor $M/C$. Hence
+\[
+         \sum_{k_i}\Pr\{i\in B\mid k\}\le M/C .
+\]
+In $\sum_k\xi(k)\Pr\{i\in B\mid k\}$, bound the part of $\xi$
+above the cap by its whole mass $\delta_i$, and multiply the
+remainder by this last estimate for each $k_{-i}$. This gives
+$\Pr\{i\in B\}\le\delta_i+(\Lambda/C)\sum b_i$.
+
+By \eqref{e:full}, for each fixed $B$ the contribution to the
+expectation of $2^{p(f(k)-r|B|)}$ is bounded by
+\[
+  \sum_{k_B}\xi_B(k_B)(C d^p)^{g-|B|}
+                 \E_{k_{B^c}\ \mathrm{uniform}}W(k)
+         \le (2Cd)^{g-|B|}.
+\]
+Summing over $B$ gives $(1+2Cd)^g\le(4Cd)^g$. Take logarithms
+and apply Jensen and the bound on $\E|B|$.
+\end{proof}
+
+\subsection{Comparison with a product input}
+For a nonzero $b_z$ let $\sigma_{z,S}$ be the reduction of
+$\projket{b_z}/\norm{b_z}^2$ to Bob's $g$ active sites. Define
+\[
+   \eta(k)=\left(\bigotimes_{i\in G}\Omega_{k_i}\right)(\sigma_{z,S}),
+   \qquad f(k)=\log\big(d^g\norm{\eta(k)}_\infty\big)
+\]
+at this fixed $S,z$. When $g=0$ use $\eta=1$, $f=0$. We claim
+\begin{equation}\label{e:likelihood}
+       P_S(k,z)\le 2^{f(k)}Q_S(k,z).
+\end{equation}
+Contract Bob's factor first. Its scalar weight is
+$\norm{b_z}^2/D^n$ in both experiments, even with labels fixed.
+In experiment $P$ the normalized state left on the active
+$\A$ systems is $\eta(k)^{\mathsf T}$. Indeed contraction of a
+Bell projector against an effect $X$ on its second factor gives
+$X^{\mathsf T}/d$ on the first. Undoing $V_{k_i}$ on the effect
+and contracting the tracial junk gives $\Omega_{k_i}$ and the
+extra factor $1/e$. This identity on tensor products extends to
+Bob's joint effect by linearity. The transpose here is on the
+whole active output. In experiment $Q$ the normalized active
+state is $I/d^g$. All flags and inactive Alice systems are
+identical independent factors at fixed labels. Since
+$\eta(k)^{\mathsf T}\le\norm{\eta(k)}_\infty I$, testing with
+Alice's effect proves \eqref{e:likelihood} and absolute continuity.
+
+\begin{proof}[Proof of \eqref{e:central}]
+Fix $S$ and any $z$ with $P_S(z)>0$. Relabel $G$ as $[g]$ and use
+Lemma~\ref{l:subset} with
+\[
+  \xi(k)=\frac{P_S(k,z)}{P_S(z)},\qquad
+  b_i(k_{-i})=\frac{P_{S\cup\{i\}}(k_{-i},z)}{P_S(z)},\qquad
+  W(k)=\Tr(\eta(k)^p).
+\]
+The moment assumption is precisely \eqref{e:pmom}, and
+$\norm{\eta}_\infty^p\le\Tr\eta^p$. On averaging over $z$,
+the sum of the normalized excesses for coordinate $i$ is
+$\Delta_{S,i}$ and the mean total mass of $b_i$ is at most one.
+Outcomes with $P_S(z)=0$ contribute no positive excess. Taking
+logarithms in \eqref{e:likelihood} on the support gives
+\[
+ \KL(P_S\Vert Q_S)
+   \le r\sum_{i\in G}\Delta_{S,i}
+          +g\left(\frac{r\Lambda}{C}
+                         +\frac{\log C+r+2}{p}\right).
+\]
+Use Lemma~\ref{l:switch} and $\E g=(1-\theta)n$.
+\end{proof}

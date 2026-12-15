@@ -1,0 +1,170 @@
+\section{Finite lists of unitaries}\label{s:design}
+
+Set
+\begin{equation}\label{e:dimension}
+ a=d^{-2},\qquad \lambda=\frac{a}{16qp^2},\qquad
+ D=\text{the least power of two at least }
+       4\Lambda d(64d^4p^2)^{1/\lambda}.
+\end{equation}
+Then $\log D=O_b(4^r r^{12+2b})$ and $\log M=4p\log D$.
+In particular $e=D/d\ge8p!\,d^{p-1}$ for large $r$.
+The exponent in \eqref{e:dimension} is used in
+Section~\ref{s:compression}.
+
+\subsection{Two moments of the payload}
+
+Define $H_k=(P_k-aI)/\sqrt{a(1-a)}$. For $u,v\in[d]$, write
+$H_{k,uv}$ for its $(u,v)$ block on $\B$. Below $\norm{\cdot}_2$
+denotes Hilbert--Schmidt norm and the expectation over $k$ is uniform.
+
+\begin{lemma}\label{l:design}
+There is an equally weighted list of $M$ unitaries $V_k$ with
+$\E_k P_k=aI$ such that
+\begin{equation}\label{e:cov}
+  \E_k\abs{\Tr Y^* H_{k,uv}}^2\le\frac{4}{dD}\norm{Y}_2^2
+  \quad\text{for every matrix }Y\text{ on }\B,\quad u,v\in[d].
+\end{equation}
+For that same list, take any $g\ge0$, any density matrix $\sigma$
+on $\B^{\otimes g}$ and any $J\subseteq[g]$. For each fixing of the
+indices outside $J$, independently averaging the others gives
+\begin{equation}\label{e:pmom}
+ \E_{k_J}\Tr\!\left(\left[\left(\bigotimes_{i=1}^g
+                 \Omega_{k_i}\right)(\sigma)\right]^p\right)
+       \le (2d^{1-p})^{|J|}.
+\end{equation}
+The trace is taken after raising the output matrix to the power $p$.
+\end{lemma}
+
+\begin{proof}
+First use Haar $V$ in place of $V_k$. The indicated block of $H$ is
+$VT_{uv}V^*$ with
+\[
+ T_{uv}=\frac{(\ket{u}\!\bra{v}-\delta_{uv}I_d/d)
+                   \otimes I_\J}{\sqrt{1-d^{-2}}}.
+\]
+It is traceless, and $\norm{T_{uv}}_2^2\le e/(1-d^{-2})$.
+On matrix space the mean of the rank-one operators with vectors
+$VT_{uv}V^*$ is zero on scalars and scalar on traceless matrices.
+Indeed it commutes with conjugations, and every nonzero invariant
+complex subspace of traceless matrices contains an off-diagonal
+matrix unit. To see this, conjugate by a two-coordinate rotation
+if the starting matrix is diagonal, and extract a nonzero off-diagonal
+entry by integration against diagonal phases. Permutations give all
+such units and rotations give all diagonal differences. Thus the
+positive mean has only one eigenspace on the traceless subspace.
+Taking its trace gives its norm as
+$\norm{T_{uv}}_2^2/(D^2-1)\le2/(dD)$.
+
+For the higher moment we use the cyclic permutation formula for
+output purity as in \cite[Sections~II--III and Appendix~A]{GLR}.
+Let $U_\pi^{(D)}$ be the permutation matrix on $p$ tensor factors
+that sends the factor at $i$ to position $\pi(i)$. With $\gamma_p$
+a $p$-cycle set
+\[
+  T=U_{\gamma_p}^{(d)}\otimes I_{\J^{\otimes p}},\qquad
+  T(V)=V^{\otimes p}T\,(V^*)^{\otimes p}.
+\]
+We group the factors of like dimension in this notation.
+The Haar mean of $T(V)$ belongs to the span of the $U_\pi^{(D)}$.
+Here is the elementary commutant argument. The mean commutes with
+every unitary tensor power, hence with all diagonal tensor powers
+by the weight decomposition under diagonal phases. Singular value
+decomposition now gives commutation with $X^{\otimes p}$ for every
+matrix $X$. The mean maps the tensor of the first $p$ distinct basis
+vectors into the span of its permutations by the same weight
+decomposition. Subtract the corresponding linear combination of
+permutations. Applying $X^{\otimes p}$ shows that the remainder
+vanishes on every product tensor, since $D\ge p$.
+
+The normalized trace inner products of this mean with permutations
+are unchanged by averaging. Thus its coefficient vector $x$ satisfies
+$Gx=f$, where $|\pi|=p-\cyc(\pi)$ counts the minimum number of
+transpositions and fixed points count as cycles. Explicitly,
+\[
+ G_{\sigma\pi}=D^{-|\sigma^{-1}\pi|},\qquad
+ f_\sigma=d^{-|\sigma^{-1}\gamma_p|} e^{-|\sigma|}.
+\]
+This follows by tracing a permutation on each set of factors,
+with a free index for each cycle. Now
+$\norm{G-I}_{1\to1}\le p!/D\le1/8$ and
+$\norm{f}_1\le d^{1-p}+p!/e\le (9/8)d^{1-p}$.
+Consequently $\norm{\E T(V)}_\infty\le\norm{x}_1\le(9/7)d^{1-p}$.
+
+For a finite list draw $N=M/d^2$ independent Haar unitaries.
+For each draw $V$ include all $V(U\otimes I_\J)$ as $U$ runs over
+the $d^2$ products of a cyclic shift and a modulation on $\C^d$,
+one for each ordered pair of exponents modulo $d$. Averaging the
+modulations kills off-diagonal matrix units and averaging shifts
+makes the diagonal constant. Thus the corresponding projections
+have mean $aI$ within each group. Each of the other quantities has
+the same expectation as under Haar measure. The independent samples
+are the group averages.
+
+For each covariance operator its single-group Hilbert--Schmidt norm
+is at most $2D$, by the bound on $\norm{T_{uv}}_2^2$. For the cycle
+mean this norm is at most $D^{p/2}$. The mean squared
+Hilbert--Schmidt deviation of an empirical mean is at most the
+squared bound divided by $N$, by independence. The probability
+of any covariance error over $2/(dD)$ or cycle error over
+$d^{1-p}/2$ in operator norm is at most
+\[
+ \frac{d^4 D^4+4D^p d^{2p-2}}{N}<1
+\]
+for large $r$, by Markov's inequality and the union bound.
+Fix a successful list.
+
+Finally, the trace of the $p$th power of an output is the trace of
+$\sigma^{\otimes p}$ against the tensor product of $T(V_{k_i})$,
+after reordering wires. In indices the cycle identifies the column
+index of each output copy with the row index of the next, which
+performs the matrix multiplication and trace. Averaging over $J$
+places the mean in those slots, with norm at most $2d^{1-p}$.
+Every remaining factor has norm one. This proves \eqref{e:pmom}
+also for inputs entangled among the slots.
+\end{proof}
+
+\subsection{What one flag can reveal}
+The following elementary form of a metric uncertainty estimate
+controls the posterior mass of small sets. For background see
+\cite{FHS} and the Haar submatrix and concatenated basis estimates
+in \cite[Theorem~7 and Lemma~17]{AL}. We need it simultaneously for every subset of the list
+of bases.
+
+\begin{lemma}\label{l:mask}
+With probability tending to one for independent Haar $W_c$, for
+all $t,j$ and retained positions in \eqref{e:flag}, every density
+matrix $\zeta$ on $\flag$, and every $H\subseteq[M]$ of size
+at most $M/\Lambda$,
+\begin{equation}\label{e:small}
+       \sum_{k\in H}\Tr\zeta E_k\le 2^{-j}+\nu .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $s_0=\lfloor M/\Lambda\rfloor$. For each coordinate projection
+$\Pi_H$ of rank $s_0$ and pair $c\ne c'$ consider
+$\Pi_H W_c^*W_{c'}\Pi_H$. A $1/4$-net on each of its domain and
+range unit spheres uses at most $9^{2s_0}$ points per sphere, by
+packing disjoint balls of radius $1/8$. If its norm exceeds $\nu$,
+some net coefficient has modulus above $\nu/2$ by approximation of
+a maximizing pair. For a fixed pair the squared coefficient has
+the law of the first squared coordinate of a Haar unit vector in
+$\C^M$. Normalizing independent complex Gaussians gives tail
+$(1-x)^{M-1}$ at $x$ by conditioning on the other $M-1$ exponential
+squared moduli. The probability of any such failure is at most
+\[
+   L^2\binom M{s_0}9^{4s_0}\exp(-(M-1)\nu^2/4)=o(1).
+\]
+Indeed its natural logarithm is at most
+$2\ln L+(M/\Lambda)(1+\ln\Lambda+4\ln9)
+   -16(M-1)\ln\Lambda/\Lambda$. Smaller sets follow by inclusion.
+
+For any fixed $y$ the block row of isometries
+$W_c|_{\C^H}$ with $c\in J_y$ has Gram matrix with diagonal $I$
+and off-diagonal blocks of norm at most $\nu$. Its quadratic form
+on $(x_c)$ is at most
+$(1+(2^j-1)\nu)\sum_c\norm{x_c}^2$, by Cauchy--Schwarz.
+The same norm bound holds for $\sum_{c\in J_y}W_c\Pi_HW_c^*$.
+Divide by $2^j$ and use \eqref{e:art} on each diagonal block of
+$\flag$. Off-diagonal blocks of $\zeta$ do not contribute.
+\end{proof}

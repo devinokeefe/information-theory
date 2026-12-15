@@ -1,0 +1,230 @@
+\section{Distillation under completely PPT-preserving maps}\label{s:ppt}
+
+Write $\Gamma$ for partial transpose on Bob's side. A channel
+$\mathcal N$ is completely PPT-preserving if
+$\Gamma_{\rm out}\mathcal N\Gamma_{\rm in}$ is completely positive.
+We now make the final choice of Alice's bases. The same family
+works simultaneously for \eqref{e:central} and the following bound.
+\begin{proposition}\label{p:ppt}
+For every erasure pattern in Theorem~\ref{t:main},
+\begin{equation}\label{e:ppt}
+      r-j/2-O(1)\ \le\ \Dp(\omega)\
+              \le\ r-j/2+o(1).
+\end{equation}
+\end{proposition}
+
+\subsection{An overlap estimate}
+Let $h_0=dD$ and put
+\[
+ Q_0=\sum_{k=1}^M\projket{k}\otimes P_k,\qquad
+ Q_c=(W_c\otimes I_{h_0})Q_0(W_c^*\otimes I_{h_0})
+                 \quad(1\le c\le L).
+\]
+The flag space in these operators is just $\R$.
+\begin{lemma}\label{l:overlap}
+With probability tending to one the independent Haar bases obey
+$\norm{Q_c Q_{c'}}_\infty\le d^{-1/4}$ for every $c\ne c'$.
+\end{lemma}
+\begin{proof}
+We first prove a bound on projection products, using only
+$\E_k P_k=a I$. For any word $w$ on $v$ distinct symbols, draw
+one uniform and independent label $k_x$ per symbol $x$. Then
+\begin{equation}\label{e:word}
+       \norm{\E P_{k_{w_1}}\cdots P_{k_{w_l}}}_\infty\le a^v .
+\end{equation}
+To represent this mean use an auxiliary register for each symbol
+prepared and contracted against the unit vector
+$u=M^{-1/2}\sum_i\ket i$. Each occurrence applies $Q_0$ controlled
+by that symbol's register. Reading from right to left, introduce
+each register just before its first use and contract it just
+after its last use, since operations on other registers commute
+with the introduction and contraction maps. The first use with
+introduction has norm $\sqrt a$ because
+$(\bra u\otimes I)Q_0^*Q_0(\ket u\otimes I)=aI$.
+The final use with contraction is its adjoint. Intermediate uses
+have norm at most one. A symbol used once costs $a$ directly.
+Multiplication of these bounds proves \eqref{e:word}, even when
+the occurrences interleave.
+
+Let $G_M$ have independent circular complex Gaussian entries
+of variance $1/M$ and set $X(A)=Q_0(A\otimes I)Q_0$.
+Write $N=aM$, an integer, and use the analogous Gaussian $G_N$.
+For any positive integer $l$ the ordinary unnormalized trace obeys
+\begin{equation}\label{e:wick}
+ \E\Tr[(X(G_M)^*X(G_M))^l]
+        \le h_0(N/M)^l\,\E\Tr[(G_N^*G_N)^l] .
+\end{equation}
+Indeed $X(G_M)_{ij}=(G_M)_{ij}P_iP_j$. Write $Z=\sqrt M G_M$.
+Expansion with $j_{l+1}=j_1$ gives summands
+\[
+   M^{-l}\left(\prod_{t=1}^l\overline Z_{i_t j_t} Z_{i_t j_{t+1}}\right)
+       \Tr(P_{j_1}P_{i_1}\cdots P_{j_l}P_{i_l}).
+\]
+The Gaussian mean of the product counts permutations $\sigma$
+pairing conjugated and unconjugated entries, subject to
+$i_t=i_{\sigma(t)}$ and $j_t=j_{\sigma(t)+1}$. This follows by
+independence, since a scalar standard complex Gaussian has mixed
+moment $\E z^m\bar z^n$ zero unless $m=n$, and then $m!$, by
+polar integration. For each pairing let $v$ be the number of
+free index classes. The sum over their $M^v$ choices allows
+coincident values. It is thus $M^v$ times an independent average.
+By \eqref{e:word} the pairing contributes in absolute value at most
+$h_0 M^{-l}(aM)^v$. The scalar trace on the right of \eqref{e:wick}
+has contribution $N^{v-l}$ from the same pairing, proving the claim.
+
+For $1\le l\le N$, $\E\norm{G_N}_\infty^{2l}\le89^l$.
+In fact the two $1/4$-nets used in Lemma~\ref{l:mask} give
+$\Pr\{\norm{G_N}_\infty>x\}\le9^{4N}\exp(-Nx^2/4)
+\le\exp(-Nx^2/8)$ for $x\ge9$. Integrating the tail bounds the
+moment by $81^l+l!(8/N)^l\le89^l$.
+
+In the polar decomposition $G_M=U|G_M|$, left invariance makes
+$U$ Haar independent of $|G_M|$, and right invariance gives
+$\E |G_M|=cI$. The matrix is nonsingular almost surely by
+absolute continuity. For a uniformly selected singular value
+$Z_0$ the second and fourth moments are $1$ and $2$ by the
+one and two scalar pairings above. Thus
+$1\le(\E Z_0)^{2/3}(\E Z_0^4)^{1/3}$ gives $c\ge1/\sqrt2$.
+Conditional Jensen using $\E[G_M|U]=cU$, followed by
+\eqref{e:wick}, gives
+\[
+   \E\norm{X(U)}_\infty^{2l}
+        \le 2^l \E\Tr[(X(G_M)^*X(G_M))^l]
+        \le h_0 N(178a)^l .
+\]
+Take $l=\lceil\ln(Mh_0)\rceil\le N$. Each relative unitary
+$W_c^*W_{c'}$ is Haar and the desired norm equals
+$\norm{X(W_c^*W_{c'})}_\infty$. The union bound on the failure
+probability is $\binom L2 h_0N(178d^{-3/2})^l=o(1)$ since
+$h_0N\le\exp(l)$.
+\end{proof}
+
+\subsection{The centered partial transposes}
+The triangle inequality on the partial transposes would give a
+loss of $j$ bits in a lower bound on the PPT rate. Centering and
+averaging the blocks reduces the loss to $j/2$ up to a constant.
+
+\begin{lemma}\label{l:center}
+With probability tending to one, simultaneously for all nonempty
+$J\subseteq[L]$,
+\[
+          \norm{\sum_{c\in J}Q_c^\Gamma}_\infty
+                  \le 4096 \sqrt{|J|}/d.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $A_k=P_k^\Gamma-I/d^2$ and
+$A=\sum_k\projket k\otimes A_k$. Then $\sum_k A_k=0$ and
+$H:=\norm{A}_\infty\le 1/d+1/d^2$, since the partial transpose of
+a Bell projector is swap divided by $d$ and Bob's unitaries
+become their conjugates. Suppress identity factors on the payload.
+
+Use independent Gaussian matrices $G_c=W_cR_c$ as in the preceding
+proof. The map $\Theta(X)=\E R_c X R_c$ on the flag satisfies
+$\Theta(I)=I$ and
+\[
+ \Theta(\projket{k})=\alpha\projket{k}+\beta(I-\projket{k}),
+ \qquad \alpha+(M-1)\beta=1 .
+\]
+Indeed $R_c$ is invariant in law under conjugation. Use unitaries
+fixing $\ket{k}$, then permutations. By the same polar estimate,
+$\alpha=\E(R_c)_{kk}^2\ge(\E(R_c)_{kk})^2\ge1/2$. Thus
+$\alpha-\beta\ge1/4$ for $M\ge3$. Since the blocks sum to zero,
+\[
+ \E\left[\sum_{c\in J}G_c A G_c^*\,\middle|\,(W_c)_{c\in J}\right]
+     =(\alpha-\beta)\sum_{c\in J}W_c A W_c^*.
+\]
+Put $Z=\sum_{c\in J}G_c A G_c^*$, $u=|J|$ and
+$l=\lceil\ln(Mh_0)\rceil+L$, so $2l\le M$ for large $r$.
+
+We bound the unnormalized mean trace of $Z^{2l}$ by the same
+Gaussian matching rule as in \eqref{e:wick}. Its summands have
+the form
+\[
+ \left(\prod_{t=1}^{2l}(G_{c_t})_{i_t k_t}
+       \overline{(G_{c_t})_{i_{t+1} k_t}}\right)
+                    \Tr(A_{k_1}\cdots A_{k_{2l}}),
+ \qquad i_{2l+1}=i_1 .
+\]
+A permutation $\sigma$ matching each unbarred occurrence to a
+barred occurrence imposes $i_t=i_{\sigma(t)+1}$ and makes both
+$k_t$ and $c_t$ constant on each cycle of $\sigma$. A singleton
+cycle contributes zero after summing its free $k_t$, since
+$\sum_k A_k=0$. Every surviving pairing therefore has at most $l$
+cycles and at most $u^l$ choices of the labels $c_t$. Bound the
+payload trace in absolute value by $h_0 H^{2l}$. The sums over
+row and column indices with the factor $M^{-2l}$ are now bounded
+by the full scalar Gaussian trace moment, since each scalar
+pairing has a nonnegative contribution. Thus
+\[
+       \E\Tr Z^{2l}\le
+       h_0 H^{2l}u^l\,\E\Tr[(G_M G_M^*)^{2l}]
+                      \le h_0 M(89H\sqrt u)^{2l}.
+\]
+Because $Z$ is Hermitian, the trace dominates $\norm Z_\infty^{2l}$.
+Conditional Jensen bounds the $2l$th moment of
+$\norm{\sum_{c\in J} W_c A W_c^*}_\infty$ by
+$h_0 M (356 H\sqrt u)^{2l}$. Markov and a union bound at
+$2048\sqrt u/d$ give failure probability at most
+$2^L h_0 M (712/2048)^{2l}=o(1)$. Finally add the mean
+$uI/d^2$. Since $\sqrt L\le d$ for large $r$, the claimed bound
+follows.
+\end{proof}
+
+\subsection{The two bounds}
+Choose a list of bases satisfying Lemmas~\ref{l:mask},
+\ref{l:overlap} and~\ref{l:center}. Given the retained index $y$, the active
+state is
+$\gamma_y=(uMe)^{-1}\sum_{c\in J_y}Q_c$ where $u=2^j$.
+The block Gram bound of Lemma~\ref{l:mask}, applied to isometries
+onto the ranges of $Q_c$, gives
+$\norm{\sum_{c\in J_y}Q_c}_\infty\le1+(u-1)d^{-1/4}=:c_u$.
+Therefore
+\[
+        T=\sum_y\projket y\otimes
+                        \frac{1}{c_u}\sum_{c\in J_y} Q_c
+\]
+is an effect. Its expectation on $\omega$ is at least
+$(1-\theta)/c_u$. By Lemma~\ref{l:center}
+on each diagonal block of $y$,
+$\norm{T^\Gamma}_\infty\le4096\sqrt u/d$.
+Set $m$ to the largest power of two at most $d/(4096\sqrt u)$,
+so $\log m\ge r-j/2-13$. We use the isotropic output test of Rains
+\cite[Theorem~3.1]{RA}, also used in \cite{EV,Lami},
+\[
+        X\longmapsto (\Tr TX)\Phi_m+
+                 (\Tr (I-T)X)\frac{I-\Phi_m}{m^2-1}.
+\]
+For clarity, its partial-transpose conjugate sends $X$ to
+\[
+     \Tr[(I+mT^\Gamma)X]\frac{\Pi_+}{m(m+1)}
+       +\Tr[(I-mT^\Gamma)X]\frac{\Pi_-}{m(m-1)},
+\]
+where $\Pi_\pm$ are the symmetric and antisymmetric projections.
+Both coefficient operators are positive, hence the conjugated
+map is completely positive. The output Bell infidelity is at most
+$\eta=\theta+(u-1)d^{-1/4}$. Hashing these output states at fixed
+$r$ gives at least $\log m-h_2(\eta)-2\eta\log m$ ebits per input.
+Indeed the hashing protocol is LOCC, hence completely
+PPT-preserving by conjugating Bob's operators in each product
+Kraus representation. The rate proves the first inequality in
+\eqref{e:ppt}.
+
+For the other direction use logarithmic negativity
+\cite{VN,RA}. If a completely PPT-preserving channel produces a
+target of local dimension $m'$ on $n$ copies, its Bell overlap
+is at most $\norm{\omega^\Gamma}_1^n/m'$ by transposing the
+target effect and using trace-norm contraction of the conjugated
+channel on Hermitian inputs. Now
+$\Tr\gamma_y^2\le\norm{\gamma_y}_\infty\le c_u/(uMe)$.
+Partial transpose preserves Hilbert--Schmidt norm, so
+\[
+     \norm{\gamma_y^\Gamma}_1
+         \le\sqrt{M dD\,\Tr\gamma_y^2}
+         \le d\sqrt{c_u/u}.
+\]
+Average over $y$ and use convexity for the tracial branch.
+As $u\le r^b$, this gives
+$\log\norm{\omega^\Gamma}_1\le r-j/2+o(1)$ uniformly. This
+finishes the proof of Proposition~\ref{p:ppt}.

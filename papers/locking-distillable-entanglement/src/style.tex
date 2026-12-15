@@ -1,0 +1,77 @@
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,needspace}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{inklink}{RGB}{20,66,107}
+\usepackage[colorlinks,linkcolor=inklink,citecolor=inklink,urlcolor=inklink,
+  bookmarksnumbered,bookmarksdepth=3,pdflang={en-US}]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\emergencystretch}{12pt}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AddToHook{env/theorem/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/corollary/before}{\Needspace{4\baselineskip}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\id}{\mathrm{id}}
+\theoremstyle{plain}
+\newtheorem{claim}[theorem]{Claim}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\projket}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\Kf}{K_{\to}}
+\newcommand{\Kd}{K_D}
+\newcommand{\Kp}{K_{\rm pub}}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\diag}{diag}
+
+\newcommand{\Dt}{D_{\leftrightarrow}}
+\newcommand{\Dn}{D_{\mathrm{DNE}}}
+\newcommand{\Dp}{D_{\mathrm{PPT}}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Cdim}{\mathfrak f}
+\newcommand{\test}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\U}{\mathsf U}
+\newcommand{\mr}{\mathrm}
+\newcommand{\KLm}{\mathcal M}
+\newcommand{\B}{\mathsf B}
+\newcommand{\A}{\mathsf A}
+\newcommand{\flag}{\mathsf F}
+\newcommand{\J}{\mathsf J}
+\newcommand{\G}{\mathsf G}
+\newcommand{\R}{\mathsf R}
+\newcommand{\mC}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\cyc}{cyc}

@@ -1,0 +1,76 @@
+\section{Changing one hidden switch}\label{s:switch}
+
+For $i\notin S$ write $k_{-i}$ for the active string without $k_i$.
+Define the excess
+\begin{equation}\label{e:excess}
+ \Delta_{S,i}=\sum_{k,z}
+ \left(P_S(k,z)-\frac{\Lambda}{M}P_{S\cup\{i\}}(k_{-i},z)\right)_+ .
+\end{equation}
+The reference in this formula changes one site of the input.
+It need not be the marginal law under $P_S$.
+
+\begin{lemma}\label{l:switch}
+With $h=2^{-j}+\nu$ the excesses obey
+\begin{equation}\label{e:switch}
+      \E_S\sum_{i\notin S}\Delta_{S,i}
+         \le (1-\theta)n(h+1/p)+o(n)
+\end{equation}
+uniformly over the product measurement.
+\end{lemma}
+
+\begin{proof}
+Fix a tracial set $R_0$ of size $s\ge\theta n/2$. Fix the active
+labels outside $R_0$. Refine the active preparations there into
+pure states, using the pure terms of \eqref{e:flag} and a basis
+decomposition of the maximally mixed $\J$ in \eqref{e:proj}.
+Each resulting vector $\psi$ on the complement has Schmidt rank
+at most $d^{n-s}$. In this proof the refinement has the same law
+for all $i\in R_0$.
+
+For outcome $z$ contract against this vector on the active sites,
+\[
+   w_z=(I_{R_0}\otimes\bra\psi)\ket{a_z b_z},\qquad
+   t_z=\norm{w_z}^2/(\Cdim dD)^s .
+\]
+The tracial experiment on $R_0$ gives outcome weights $t_z$
+summing to one by completeness. Expanding $\psi$ in Schmidt
+terms shows that $w_z$ is a sum of at most $d^{n-s}$ product
+vectors across the remaining laboratories. For $t_z>0$ put
+$v_z=w_z/\norm{w_z}$. Its log Schmidt rank is at most
+$(n-s)r\le sq$. Zero contractions have zero weight also after
+any change on $R_0$.
+
+Now replace the tracial state of one $i\in R_0$ by the active
+state with a new uniform label $k_i$. The joint probability of
+$k_i,z$, conditional on our fixed data, becomes
+\begin{align*}
+ \frac{t_z}{M}\,\Cdim dD
+       \bra{v_z}(\rho_{k_i}\otimes\tau_{k_i})_i\ket{v_z}
+     &=t_z\bra{v_z}(E_{k_i}\otimes d^2P_{k_i})_i\ket{v_z}
+       =t_z x_i(k_i).
+\end{align*}
+Here $dD/e=d^2$, and the contraction used an ordinary bra on the
+complement. The comparison weight with the cap is
+$t_z\Lambda/M$. For each $i$, the sum of the first weights over
+$k_i,z$ equals one. Thus the positive excess summed over $i,k_i,z$
+is exactly
+\[
+ s-\sum_{z:t_z>0}t_z\sum_{i\in R_0}\sum_{k_i}
+                    \min\{x_i(k_i),\Lambda/M\}
+       \le s(h+1/p)
+\]
+by Lemma~\ref{l:test}, applied once per $z$ to all $s$ sites
+together. This step needs the common $t_z$ for every $i$.
+Average over the refinement, using convexity of the positive
+part, and then restore the outside labels with their probabilities.
+We obtain
+$\sum_{i\in R_0}\Delta_{R_0\setminus\{i\},i}\le s(h+1/p)$.
+
+For smaller $s$ the trivial upper bound is $s$. Under the
+Bernoulli law on the switches, the weight of
+$R_0\setminus\{i\}$ is $(1-\theta)/\theta$ times the weight of
+$R_0$ whenever $i\in R_0$. Change variables
+$R_0=S\cup\{i\}$ and use $\E|R_0|=\theta n$. The extra error
+is at most $n(1-\theta)\Pr\{|R_0|<\theta n/2\}/\theta=o(n)$ at
+fixed $r$. This bound is independent of the measurement.
+\end{proof}

@@ -1,0 +1,185 @@
+\begin{abstract}
+Discarding a fair classical bit at Alice can reduce two-way
+distillable entanglement from $r+o(1)$ to $r/2+O(1)$ ebits per
+copy. The two conditional mixed states differ by a local unitary.
+Thus their loss on mixing is unbounded even though the entropy
+increase is at most one bit. More generally, losing any $j$ of a
+logarithmic number of basis bits leaves a rate asymptotic to
+$r2^{-j}$. The same estimate holds for distillable key, for
+shared randomness secret only from the public transcript, and
+for distillation by dually non-entangling operations. Completely
+PPT-preserving operations still yield $r-j/2+O(1)$ ebits.
+Our converse bounds a separable measurement on any number of
+copies. It compares preparations that differ in one hidden
+random choice, using a rank bound on the joint test and a
+higher moment estimate for its likelihood ratio. The construction
+is existential and uses large finite local dimensions.
+\end{abstract}
+\maketitle
+\noindent{\small This work was produced in an AI research session.
+The arguments and accompanying programs have not undergone
+journal peer review or formal proof verification.}
+
+\section{How many ebits can one classical bit unlock?}
+
+Alice holds a bit specifying which basis to use to read a
+classical label stored in a quantum system. Reading the label
+lets Bob find $r$ nearly perfect Bell pairs in a larger system.
+If the bit disappears, how many pairs can the two parties still
+recover per copy? They may operate on arbitrarily long blocks,
+keeping a quantum memory at each end and sending as many
+classical messages in either direction as they wish.
+
+The question of an unbounded loss under erasure of a local qubit
+is the distillable-entanglement part of Problem~25 in the
+collection of Kr\"uger and Werner \cite{KW,IQ}. It also appears
+in \cite{HH, CW, QR, E20}. We obtain an unbounded loss with a
+classical bit. Even the best collective two-way protocol has,
+to leading order, the rate of guessing that bit and extracting
+the pairs on the correct guesses.
+
+\subsection{Conventions}
+All input and output systems are finite dimensional. Rates are per independent
+input copy, with the block length tending to infinity at fixed
+input state and the error tending to zero. We use trace distance
+$\norm{\rho-\sigma}_1/2$. Write $\Dt$ for the Bell pair rate
+under local operations and classical communication (LOCC) in
+both directions. The only free shared resource is public randomness. We write $\Kd$ for the distillable secret key
+rate with an adversary holding a purification of the state
+being distilled. Both final strings must approach an identical
+uniform string independent of the adversary and all public
+messages. Define $\Kp$ by the same requirement with only the
+public transcript available to the adversary. In particular
+$\Kp$ tests privacy from the transcript even when the adversary
+has no initial side information.
+
+Write $\Dn$ and $\Dp$ for Bell distillation under dually
+non-entangling channels and completely PPT-preserving channels,
+respectively. Sections~\ref{s:rates} and~\ref{s:ppt} give the
+definitions. We impose no relation between the two classes.
+All error estimates in the theorem apply after taking the
+block length limit.
+
+\Needspace{17\baselineskip}
+\begin{theorem}\label{t:main}
+Fix a positive integer $b$. For every sufficiently large power
+of two $r$ and every $0\le t\le b\log_2 r$, there are bipartite
+states with $t$ independent uniform classical bits at Alice.
+Let $\omega$ denote the state after any specified $j$ of the
+bits are erased, $0\le j\le t$. For each
+$R\in\{\Dt,\Kd,\Kp,\Dn\}$ we have
+\begin{align}
+ R(\omega)&=r2^{-j}\left(1+O_b\left(\frac{\log r}{r}\right)\right),
+          \label{e:profile}\\
+ r2^{-j}-\log_2 5-r^{-3}
+  &\le R(\omega)\le r2^{-j}
+                  +O_b\left(\frac{\sqrt{\log r}}{r^{2+b}}\right).
+          \label{e:profile2}
+\end{align}
+Before any erasure $R=r+o(1)$. On the same states
+\[
+                    \Dp(\omega)=r-j/2+O(1).
+\]
+The choices of matrices work simultaneously for all $t$ and all
+erased positions. The local dimensions can be taken to be powers
+of two with at most $O_b(4^r r^{15+3b})$ qubits per laboratory.
+\end{theorem}
+
+Here and below an erased bit is traced out. For $t=j=1$ the
+loss for each rate in \eqref{e:profile} is $r/2+O(1)$.
+For $b>1$ and $t=j=b\log_2 r$ the rates in that display tend
+to zero, while $\Dp$ tends to infinity. The inputs after loss
+remain distillable by LOCC at every sufficiently large finite
+$r$. The dimension bound is large. The parameter $r$ counts
+payload qubits, and we claim no optimal scaling in the total
+number of local qubits.
+
+\begin{corollary}\label{c:mix}
+There are pairs of mixed states $\sigma_0,\sigma_1$ related by
+a unitary at Alice, with average $\bar\sigma$, such that
+\[
+ \frac{\Dt(\sigma_0)+\Dt(\sigma_1)}2-\Dt(\bar\sigma)
+                      =r/2+O(1),\qquad
+ S(\bar\sigma)-\tfrac12 S(\sigma_0)-\tfrac12 S(\sigma_1)\le 1 .
+\]
+The normalized entanglement unlocked by the mixed source in
+the sense of Gour~\cite{GO} is unbounded.
+\end{corollary}
+\begin{proof}
+Take the conditional states for $t=1$. The two choices in
+\eqref{e:flag} before erasure differ by a basis change on one
+of Alice's registers. A controlled local unitary thus replaces
+the flagged state by one fixed branch and an independent local
+bit, reversibly. Such a bit can be discarded or supplied locally.
+The entropy inequality is the entropy bound for a binary mixture.
+In Gour's normalization each length-$n$ string of branches is
+locally equivalent to $\sigma_0^{\otimes n}$. Its distillable
+entanglement is $n\Dt(\sigma_0)$ by grouping and padding copies
+in the definition of the rate. The entropy of the source label
+is one. No convexity or general flags identity for distillable
+entanglement is needed.
+\end{proof}
+
+\subsection{Prior results and the scope of the answer}
+Eisert et al.~\cite{EI} studied loss of classical information
+about entangled pairs. The mixed-ensemble entropy-gain inequality
+stated in \cite[Eq.~(25)]{H3} and \cite[Eq.~(22)]{PR}
+would bound the loss in Corollary~\ref{c:mix} by the entropy
+increase. Devetak and Winter \cite[Theorem~15 and discussion]{DW}
+give the pure-ensemble case and distinguish the mixed-state
+question. Gour \cite{GO} asks it in a source formulation.
+Corollary~\ref{c:mix} contradicts the mixed-ensemble inequality.
+The displayed conjecture in the version of \cite{EI} cited here
+uses the entropy of the mixture itself, which agrees with
+the entropy increase for pure branches. Our mixed states do
+not give a contradiction to that literal expression.
+
+The journal version of Horodecki et al.~\cite[p.~200501-4]{HH}
+already gives a classical-bit example for one-way distillation
+and leaves two-way distillation open. The maximally correlated
+case is constrained by \cite[Theorem~3]{HSKSY}, stated there for
+key. The same argument bounds the entanglement loss by hashing
+after erasure and using the pre-erasure coherent information.
+Standard flower states have just one distillable ebit
+\cite[Appendix~J]{CF}, with a one-shot protocol in \cite{SL}.
+The dimension-dependent continuity theorem of \cite{SS}
+is compatible with the growing dimensions here.
+
+There are several precedents for the construction. A short
+basis label can unlock classical correlations \cite{DHLST}.
+In the retrocorrectable channel of Bennett et al.\
+\cite[Figs.~1--3]{BD}, a basis choice also lets one party learn
+which unitary to undo on a remote system. The companion manuscript
+\emph{One classical bit can halve distillable key} uses random
+bases in a different construction with positive partial
+transpose. That family has zero distillable entanglement.
+None of its results are assumed below. Our payload is a mixed
+state with a hidden Bell subsystem. A bound on the success of
+identifying its label would give no converse for a protocol
+which never tries to identify it. See \cite{HC} for the role
+of identification requirements in earlier information bounds.
+
+The qualitative distinction between PPT and LOCC distillation
+already follows from the NPT bound-entanglement claim in
+\cite{FA} and PPT distillability \cite{EV}, as observed in
+\cite[p.~4]{Lami}. The NPT zero-key construction claimed in
+\cite{BL} also bears on this comparison. We use none of those
+existence claims. The comparison here gives simultaneous
+estimates, including $\Dn$ and transcript-only privacy, for
+the same family throughout the loss of the basis bits.
+
+\subsection{Proof outline}
+We compare the state to a product input by testing with arbitrary
+separable measurements. A small independent probability of
+replacing a whole pair of local inputs by noise creates many
+sites on which the test is constrained by its total Schmidt rank.
+Sections~\ref{s:compression} and~\ref{s:switch} use those sites
+to bound the total excess of the conditional label probabilities
+over a prescribed cap. Section~\ref{s:comparison} converts this
+one-sided bound into a relative entropy estimate without assuming
+that the labels remain independent. This proves the operational
+upper bounds of Section~\ref{s:rates}. The protocols of
+Section~\ref{s:lower} give the lower bounds. Section~\ref{s:ppt}
+chooses bases satisfying one further condition and proves
+the estimate for completely PPT-preserving distillation,
+completing the proof.

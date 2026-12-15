@@ -1,0 +1,100 @@
+\section{The state and two experiments}\label{s:model}
+
+All logarithms are binary except $\ln$. The normalized identity on a
+space $H$ is $\iota_H$. Write $\Phi_a$ for the rank-one projection
+onto $a^{-1/2}\sum_{u=1}^a\ket{u}\ket{u}$ and $\norm{\cdot}_\infty$
+for operator norm. We use the following parameters, with $b\ge1$
+a fixed integer and $r$ a sufficiently large power of two.
+\begin{equation}\label{e:params}
+\begin{gathered}
+ d=2^r,\qquad L=r^b,\qquad \theta=r^{-4},\qquad q=2r/\theta,\\
+ p=r^3L,\qquad \Lambda=p^2,\qquad C=p^3,\qquad
+ \nu=8\sqrt{\ln\Lambda}/p .
+\end{gathered}
+\end{equation}
+Choose a power of two $D=de$ as specified in Section~\ref{s:design}
+and put $M=D^{4p}$. All of these numbers and the matrices below
+are fixed before the block length $n$ tends to infinity.
+
+\subsection{Preparation}
+Alice has a system $\A$ of dimension $d$ and a register $\R$ of
+dimension $M$. Bob has $\B=\B_0\J$ of dimension $D$, with
+$\dim\B_0=d$ and $\dim\J=e$. For a list $V_1,\ldots,V_M$ of
+unitaries on $\B$ define
+\begin{equation}\label{e:proj}
+ P_k=(I\otimes V_k)(\Phi_d^{\A\B_0}\otimes I_\J)(I\otimes V_k^*),
+ \quad \tau_k=P_k/e,\quad
+ \Omega_k(X)=\Tr_\J V_k^* X V_k .
+\end{equation}
+In particular $\Tr_\A\tau_k=\iota_\B$. We will choose the list
+so that a uniform $k$ gives mean $P_k=I/d^2$ and so that two
+higher moment estimates hold. Repeated entries are allowed.
+
+Fix $0\le t\le\log L$. Alice also receives $t$ independent fair
+classical bits $c$, interpreted in order as an index in $[2^t]$.
+Take the first $2^t$ members of a list $W_1,\ldots,W_L$ of
+unitaries on $\R$. On an active trial generate an independent
+uniform $k\in[M]$, put $W_c\ket{k}$ into $\R$ and prepare
+$\tau_k$ on $\A\B$. With probability $\theta$ replace the whole
+trial on $\R\A\B$ by the product normalized identity. The
+classical bits have the same law on both branches. No record of
+the branch or of $k$ is supplied to either party.
+
+Erase $j$ specified bits of $c$. Write $y$ for the retained bits,
+$J_y$ for the $2^j$ compatible indices, and $\flag$ for the joint
+system of $y$ and $\R$. Its dimension is $\Cdim=2^{t-j}M$.
+The active state of the flag at label $k$ and the full state are
+\begin{align}
+ \rho_k&=2^{-t}\sum_y\projket{y}\otimes
+           \sum_{c\in J_y}W_c\projket{k}W_c^*,\label{e:flag}\\
+ \gamma&=M^{-1}\sum_k\rho_k\otimes\tau_k,\qquad
+ \pi=\iota_\flag\otimes\iota_\A\otimes\iota_\B,\qquad
+ \omega=(1-\theta)\gamma+\theta\pi .\label{e:state}
+\end{align}
+The registers at the two laboratories are $\flag\A:\B$.
+We suppress $t$ and the erased positions in $\omega$. In particular
+$M^{-1}\sum_k\rho_k=\iota_\flag$. The associated measurement
+\begin{equation}\label{e:art}
+             E_k=(\Cdim/M)\rho_k,\qquad \sum_k E_k=I_\flag
+\end{equation}
+will be used only to analyze a conditional vector in the proof.
+
+\subsection{What the upper bound must control}
+For each $n$ fix any complete rank-one product measurement with
+effects $\projket{a_z b_z}$ on $(\flag\A)^{\otimes n}:\B^{\otimes n}$.
+The vectors can be unnormalized and can entangle all coordinates
+within a laboratory. For a tracial set $S\subseteq[n]$, distributed
+by independent inclusions of probability $\theta$, write
+$G=[n]\setminus S$ and $g=|G|$. In both experiments the $g$
+active labels $k=(k_i)_{i\in G}$ are drawn independently and
+uniformly. Use $\pi$ at sites of $S$. At sites of $G$ use
+\[
+ \rho_{k_i}\otimes\tau_{k_i}\ \text{ in experiment }P,\qquad
+ \rho_{k_i}\otimes\iota_\A\otimes\iota_\B\ \text{ in experiment }Q .
+\]
+Let $P_S(k,z),Q_S(k,z)$ be the resulting joint laws conditional on
+$S$. The observed states, averaging also over $S,k$, are
+$\omega^{\otimes n}$ and $\pi^{\otimes n}$. Under $Q$ the average
+over $k$ already gives $\pi^{\otimes n}$ for each $S$.
+
+The central estimate of the paper is
+\begin{equation}\label{e:central}
+  \E_S\KL(P_S\Vert Q_S)
+  \ \le\ (1-\theta)n
+   \left[r\left(2^{-j}+\nu+\frac1p+\frac{\Lambda}{C}\right)
+                     +\frac{\log C+r+2}{p}\right]+o(n).
+\end{equation}
+Here $\KL$ is classical relative entropy in bits. The remainder
+divided by $n$ tends to zero for each fixed input, uniformly in
+the measurement. The right side per copy, after this limit,
+is at most $r2^{-j}+O_b(\sqrt{\log r}/(r^2L))$. We use $\log C=O_b(\log r)$
+and $\nu=O_b(\sqrt{\log r}/p)$ here.
+
+There are two different problems in \eqref{e:central}. A product
+effect can bias an active label strongly, even when that label
+is uniform before measurement. We will compare the law with site
+$i$ active to the law with just that site switched off. This
+gives a sum of one-sided excesses above a cap, averaged over the
+switches. A separate estimate uses higher moments of $\Omega_k$
+to bound the evidence supplied by any labels below the cap.
+It must allow arbitrary dependence between the labels given $z$.

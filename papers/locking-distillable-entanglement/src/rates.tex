@@ -1,0 +1,136 @@
+\section{Operational consequences of the measurement bound}\label{s:rates}
+
+A separable measurement has an effect in the separable positive
+cone for each outcome. For a state $\zeta$ on the same space
+as $\pi$, write
+\[
+ \mathcal J_n(\zeta)=
+   \sup_{\mathcal M\ {\mathrm{separable}}}
+        \KL\big(\mathcal M(\zeta^{\otimes n})\Vert
+                         \mathcal M(\pi^{\otimes n})\big).
+\]
+The reference is fixed here. Minimizing over separable reference
+states is allowed in the measured relative entropy of entanglement
+of Piani~\cite{PI}. An upper bound with our particular reference
+suffices.
+
+Every finite separable measurement refines to rank-one product
+effects by a positive product decomposition and local spectral
+decompositions. After refinement, averaging the laws of the two
+experiments over the same switches and forgetting the preparation
+labels gives the two required outcome laws. Relative entropy
+decreases on forgetting this information and on undoing the
+refinement. Thus \eqref{e:central} implies
+\begin{equation}\label{e:J}
+ \limsup_{n\to\infty}\frac{\mathcal J_n(\omega)}n
+ \le (1-\theta)
+     \left[r\left(2^{-j}+\nu+\frac{1}{p}+\frac{\Lambda}{C}\right)
+              +\frac{\log C+r+2}{p}\right]=:U_j .
+\end{equation}
+For general outcome spaces apply the same argument to every
+finite measurable partition. The cone of separable positive
+operators is closed in the finite input dimension, so the
+integrated effects are separable. Classical relative entropy is
+the supremum over finite partitions. In this application the
+likelihood ratio is bounded at fixed $n$ because the reference
+input is full rank. Partitioning its range into intervals of
+vanishing mesh gives the assertion by continuity of $x\log x$
+at zero.
+
+\subsection{Public discussion}
+Let the full public transcript be $T$, including any public
+randomness, and let the parties' final classical outputs be
+$X,Y\in[2^u]$. Denote their laws together with $T$ under the two
+inputs by $P,Q$, respectively. A public protocol produces a
+separable measurement on the initial state. For a fixed public
+history the local operations on the two laboratories compose
+separately. Summing over private internal outcomes leaves one
+local instrument on each side at that history. Local ancillas
+may be included in those instruments. For a product input this
+also proves by induction that the two private states remain
+independent conditional on the entire public history. A message
+conditions just the sending laboratory's state, and the update
+at the receiver is local for each message value. In particular
+$Q_{XY|T}=Q_{X|T}Q_{Y|T}$ almost surely. These arguments apply
+to countable histories by truncation, or to measurable instruments
+by conditional integration at each round. For a terminating
+protocol, truncating at a finite round and using a fixed fallback
+changes its true classical law only on the tail. The error of
+that replacement can be taken to zero at each block length.
+
+The chain rule, dropping the divergence of the transcript and the
+two conditional marginal divergences, gives
+\begin{equation}\label{e:public}
+             I_P(X:Y\mid T)\le \KL(P\Vert Q)
+                      \le \mathcal J_n(\omega).
+\end{equation}
+Suppose the true joint law is within total variation $\delta$ of
+identical uniform outputs independent of $T$, with the same
+transcript marginal. If a different independent marginal was
+used in the target, replacing it by the actual one costs at most
+another $\delta$ by marginalization. With the same marginal,
+$H_P(X|T)\ge (1-\delta)u-h_2(\delta)$ by coupling to a uniform
+variable at fixed $T$ and averaging. Also
+$H_P(X|Y,T)\le\delta u+h_2(\delta)$ by the agreement test, for
+$\delta\le1/2$. Here $h_2$ denotes binary entropy. Thus even if
+the output lengths have no a priori rate bound,
+\[
+           (1-2\delta)u-2h_2(\delta)\le \mathcal J_n(\omega).
+\]
+This proves $\Kp(\omega)\le U_j$. Ignoring any adversary register
+shows $\Kd\le\Kp$.
+
+For completeness, measuring a successfully distilled Bell pair
+in the common basis gives a key secure against a purifying
+adversary including the public transcript. If the Bell overlap
+is $1-\epsilon$, projecting the target systems onto the Bell
+vector and normalizing gives a product of that pure state and
+some state of the environment. On a purification the trace
+distance to the projected vector is $\sqrt{\epsilon}$. Trace
+out the extra systems and replace the ideal environment marginal
+by the actual one at cost at most another $\sqrt{\epsilon}$.
+Measurement and partial trace cannot enlarge the distance.
+Hence $\Dt\le\Kd$.
+
+\subsection{Dually non-entangling operations}
+A dually non-entangling (DNE) channel maps separable states to
+separable states and its adjoint maps separable positive operators
+to separable positive operators. Write $\Dn$ for the corresponding
+Bell distillation rate. These operations include channels with
+product Kraus operators. Lami and Regula~\cite{DNE} identify
+$\Dn$ with a regularized separably measured relative entropy of
+entanglement. We give the needed direction directly, using their
+test from Proposition~S9.
+
+On an $m$-by-$m$ target use the effect
+\[
+                     A_m=\frac{I+m\Phi_m}{m+1}.
+\]
+Both $A_m$ and $I-A_m$ are separable. In fact the
+$U\otimes\bar U$ twirls of the product projections onto
+$\ket1\ket1$ and $\ket1\ket2$ give their respective normalized
+versions for $m\ge2$. To see this, partial transpose turns this
+twirl into the $U\otimes U$ twirl of the partially transposed
+input. The two-copy commutant computation in
+Lemma~\ref{l:design} leaves only identity and swap. Transposing
+back leaves identity and $\Phi_m$, with coefficients determined
+by trace and Bell overlap. A product state has overlap at most
+$1/m$ with $\Phi_m$ by Cauchy--Schwarz, and the same holds on the
+separable convex hull. The corresponding acceptance probability
+is at most $2/(m+1)$.
+
+After a DNE distillation channel the true acceptance probability
+is at least the output Bell overlap $1-\epsilon$, and acceptance
+on the reference is at most $2/(m+1)$. Pulling the two effects
+back gives a separable measurement of the input. Binary relative
+entropy then yields
+\[
+           \mathcal J_n(\omega)\ge
+          (1-\epsilon)\log((m+1)/2)-1 .
+\]
+Together with \eqref{e:J} this gives $\Dn(\omega)\le U_j$.
+This holds with block-dependent vanishing errors, and also if
+one takes the asymptotic rate at fixed error before sending the
+error to zero. We used the DNE condition on the entire block
+channel each time. No tensor closure assumption for DNE channels
+is needed.
