@@ -1,0 +1,41 @@
+\section{The two other block optimizations}\label{s:qp}
+
+For the quantum baseline, the effect of adding the mode can also be evaluated at every length for coherent and private information. The classical calculation involves a random subvector. The other two optimizations reduce to a maximum over the number of uses assigned to each mode.
+
+\begin{lemma}\label{l:qpmode}
+In case (a) of Section~\ref{s:exact}, for either $a_j=q_j$ or $a_j=p_j$ we have
+\begin{equation}\label{e:qp}
+            n a_n(\kk)
+                =\max_{0\le j\le n}\br{j a_j(\hh)+(n-j)r},
+\end{equation}
+with zero as the first term for $j=0$. In particular
+\[
+        Q(\kk)=\max\{Q(\hh),r\},\qquad
+        \prv(\kk)=\max\{\prv(\hh),r\}.
+\]
+\end{lemma}
+\begin{proof}
+The identity factors are special cases of Hadamard-channel additivity~\cite[Propositions~14 and~21]{WY}. We include the argument. Tensoring any channel $\mn$ with the identity on dimension $d_1$ increases each one-use optimum by exactly $\log d_1$. The product lower bounds are immediate. For any joint input $\sigma$ with marginal $\sigma_0$ at $\mn$, subadditivity gives
+\[
+       I_c(\sigma,\mn\ten\id)
+                 \le I_c(\sigma_0,\mn)+\log d_1 .
+\]
+For private information we also need a lower bound on the terms we subtract. Purify $\sigma$ on $R'$ and let $E$ be the environment of $\mn$. Rank-one measurement of the identity wire gives a decomposition $\sigma_0=\sum_k t_k\rho_k$. Conditional entropy concavity gives
+\[
+    I_c(\sigma,\mn\ten\id)=S(R'|E)
+        \ge\sum_k t_k S(R'|E)_{k}
+        =\sum_k t_k I_c(\rho_k,\mn),
+\]
+because $R'$ purifies each $\rho_k$ before transmission. Use this on the subtracted terms and the preceding upper bound on the mean. The result is at most the private information of the refined ensemble on $\mn$ plus $\log d_1$.
+
+We use the switch argument of~\cite[Lemma~1]{ES}. Give the receiver the measured mode choices and shift controls. This can only increase each optimization. Discarding these labels is output processing, which cannot improve coherent information, and for private information it can only reduce the receiver's information while giving the discarded system to the environment. A dilation of the enlarged channel copies these classical labels to the environment as well, so both output marginals have the same flag and all input coherences between choices disappear. Coherent information is a weighted average over the choices. For private information the flag information cancels between receiver and environment, leaving the weighted average for the corresponding conditional ensembles. At fixed choices the channel is equivalent by output processing in both directions to the corresponding product of $\hh$ and identities. Indeed the padding and shift flags can be generated locally or removed. The upper bound in~\eqref{e:qp} follows. Fixing the positions in advance and setting all shifts to zero attains each term on the original channel.
+\end{proof}
+
+\begin{corollary}\label{c:boundedall}
+In Theorem~\ref{t:exact} choose \emph{one} of $F=Q,\prv,C$ and fix $r<A<B$ with $A,B$ rational. In case (ii) replace $Q\ge A$ by $A<F<B$. The degree remains $\Dzero$. All exact block promises and strict Holevo comparisons in that theorem are retained.
+\end{corollary}
+\begin{proof}
+For $Q$ or $\prv$ use the same high interval for $\hh$ by Lemma~\ref{l:qpmode}. For $C$ choose $c_*<u<v$ with $A<G(u)<G(v)<B$ by Corollary~\ref{c:exact}. In each case apply the mesh argument of Lemma~\ref{l:bounded} with conditional tracial means and a low threshold below $c_*$. Before asking a question on $\kk$, check $c_j(\hh)$ through $f(\kk)$ with the slack in the proof of Theorem~\ref{t:exact}. The mesh search for a low certificate fails on any failed finite check. All checks pass on a sufficiently small low source, while a high source has some mesh point in the required high interval. At each such point $C(\hh)>c_*$. This proves the assertion by Proposition~\ref{p:strict}.
+\end{proof}
+
+The high intervals for different choices of $F$ are separate assertions. The argument does not bound $C$ above by a prescribed $B$ at the same time as forcing $Q>A$.

@@ -1,0 +1,65 @@
+% !TeX program = pdflatex
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper,reqno]{amsart}
+\input{style}
+\usepackage{graphicx}
+\title[Undecidable capacity gaps]{Undecidable gaps between negligible classical\\and large quantum communication rates}
+\date{15 December 2026}
+\keywords{Quantum capacity, private capacity, classical capacity, computability, minimum output entropy, regularization}
+\subjclass[2020]{Primary 81P45, 94A24, Secondary 03D25, 81P40}
+\hypersetup{
+ pdftitle={Undecidable gaps between negligible classical and large quantum communication rates},
+ pdfauthor={},pdfsubject={Ordinary communication over memoryless channels},
+ pdfkeywords={regularization, threshold, halting problem, Holevo information}
+}
+\newcommand{\prv}{\mathrm P}
+\newcommand{\Dzero}{\mathbf 0'}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mn}{\mathcal N}
+\newcommand{\mc}{\mathcal M}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\randG}{\mathcal G}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\uu}{\mathcal U}
+\newcommand{\one}{\mathbb I}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ten}{\otimes}
+\newcommand{\ls}{\mathrm{L}}
+\newcommand{\hs}{\mathrm{H}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\br}[1]{\left[#1\right]}
+\newcommand{\paren}[1]{\left(#1\right)}
+\newcommand{\fct}{\operatorname{flag}}
+\newcommand{\defi}{\operatorname{def}}
+\newcommand{\bits}{\{0,1\}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Consider a memoryless quantum channel specified by a real rational Choi matrix. Can one distinguish classical capacity at most $0.001$ bit per use from quantum capacity at least $100$ qubits per use, given that one holds? We derive undecidability for any fixed rational thresholds $0<a<A$, even on positive definite Choi matrices of varying dimensions. The reductions use adaptive queries and tolerate arbitrary answers outside the promise.
+
+Any computable rule may inspect the entire channel description and choose a block length. The result persists when every optimized Holevo rate through that length is promised to be arbitrarily small. In another version the coherent, private and Holevo rates all equal one through that length. Either all three capacities are one, or the quantum capacity is at least $100$ and no finite Holevo rate attains classical capacity.
+
+One fixed rational channel from our companion work supplies the hard entropy value. The only external hardness input is the tailored-game theorem of Bowen, Chapman and Vidick. We prove the needed sharing estimate using Wang's construction and give a direct projection argument for the entropy limit. A public list of unitaries with a hidden index separates the two rates. A hidden input mode yields the exact initial values.
+\end{abstract}
+\maketitle
+\noindent{\small\textit{Research disclosure.} The arguments, manuscript and checks were developed in an AI research session. Section~\ref{s:input} specifies the dependence on the companion paper. The repository describes the checks. The manuscript has not undergone journal peer review.}
+
+\input{intro}
+\input{background}
+\input{transform}
+\input{application}
+\input{bounds}
+\input{exact}
+\input{classical}
+\input{qp}
+\input{noisy}
+\input{checks}
+\clearpage
+\input{references}
+\end{document}

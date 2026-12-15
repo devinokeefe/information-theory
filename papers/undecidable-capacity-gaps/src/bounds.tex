@@ -1,0 +1,33 @@
+\section{Confining the unknown capacity to bounded intervals}\label{s:interval}
+
+A high quantum capacity in Theorem~\ref{t:separate} need not be bounded above. We first prove the bounded version for a single chosen rate. We will also need a variant for which the conditional data still admit an exact tracial average.
+
+\subsection{Effective paths}
+For a channel $\hh$ with output dimension $d_0$, let $\hh_\lambda$ apply $\hh$ with probability $\lambda$ and replace the output by the tracial state otherwise. No extra flag is disclosed. For $0\le\lambda\le1$ every capacity is nondecreasing in $\lambda$ by output processing. Each is continuous with a computable uniform modulus along this segment.
+
+For specificity put $\delta=|\lambda-\lambda'|$. In a block, change one use at a time. Each pair of states has trace distance (half the trace norm of the difference) at most $\delta$ and agrees on the other outputs and any reference. The entropy change therefore equals a conditional entropy change bounded by
+\[
+       u(\delta)=2\delta\log d_0+
+          (1+\delta)h_2\big(\delta/(1+\delta)\big)
+\]
+by~\cite[Lemma~2]{Winter}. Write coherent information as the difference of two output entropies, one including a reference. The normalized rates $q_n,p_n,c_n$ thus change by at most $2u(\delta),4u(\delta),2u(\delta)$ respectively, uniformly in length. Taking suprema proves the assertion.
+
+When the independent flag in~\eqref{e:twirl} is to be preserved, replace only the data by the tracial state and leave the flag intact. The same bound holds with $d_0$ still counting the entire output. At $\lambda=0$ the channel is still a replacer because the flag is independent of the input. For the source channels the displacement controls commute with this postprocessing and ensure~\eqref{e:twirl} at every point. In fact, with flag weights restricted to their positive support this path also has positive definite Choi matrix at every $\lambda<1$. Its replacement part is the product of a full-support flag state and tracial data, independently of the input. In both variants the construction is rational for rational $\lambda$.
+
+\begin{lemma}\label{l:bounded}
+Fix $0<a<A<B$ rational. For $F=Q,\prv$ or $C$, distinguishing $F\le a$ from $A<F<B$ has degree $\Dzero$ with any finite-block promise of Theorem~\ref{t:separate}. One may require positive definite Choi data and retain the tracial averaging property of the unperturbed source.
+\end{lemma}
+\begin{proof}
+Use the two searches in Section~\ref{s:app} with a low source threshold $a'<\min(a,\gamma/3)$ and a high source threshold $B+1$. To obtain a low certificate for a given source channel $\hh$, test its path at successively increasing positive rational mesh points. Choose an integer $N\ge2$ with $4u(1/N)<\min\{a,B-A,1\}$ by increasing $N$ and the precision of the computation. Use $\lambda=i/N$ for $1\le i<N$. Adjacent capacity changes, including from zero and to the endpoint, obey this strict bound. Use data replacement to retain the conditional tracial means as well as positive definiteness.
+
+At each mesh point $M$, make the finite check through $f(M)$ with tolerance $\gamma/6$ used in the proof of Theorem~\ref{t:separate}. If any estimate exceeds $2\gamma/3$, this path gives no low certificate. Otherwise ask the bounded-interval question. A low certificate requires low replies at \emph{all} mesh points.
+
+When $C(\hh)\le a'$, every mesh point has small classical capacity. Every finite check passes and every query is a promised low instance. When $Q(\hh)\ge B+1$, the last point has $F>B$. For $F=C$, one can start from Remark~\ref{r:onlyh} with $C(\hh)\ge B+1$ and get the same conclusion. The first mesh point at which $F>A$ has $F<B$ by the mesh spacing. Thus the path cannot give a low certificate. Run all paths in parallel with the finite-witness search as before. A nonterminating computation in the intermediate range does not interfere. This proves the lemma and the first assertion of Theorem~\ref{t:interval}.
+\end{proof}
+
+\begin{corollary}
+For every fixed $0<\epsilon<1$ and $K>1$, there is no algorithm that approximates $C$ on all positive definite real rational Choi matrices, even under the promise $0<C<1$, either to relative error $\epsilon$ or within a multiplicative factor $K$. For $F=Q$ or $\prv$ the same holds under $0\le F<1$ with exact output zero at zero.
+\end{corollary}
+\begin{proof}
+Fix rational $0<A<B<1$. Choose a rational $a>0$ so small that $(1+\epsilon)a<(1-\epsilon)A$ and $Ka<A/K$. A rational separator between the allowed estimates now distinguishes the cases. For the classical statement, zero can be recognized by linear algebra and handled separately. Apply Lemma~\ref{l:bounded}.
+\end{proof}

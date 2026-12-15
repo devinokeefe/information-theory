@@ -1,0 +1,81 @@
+\section{An exact first stretch of block rates}\label{s:exact}
+
+We give a single calculation for Theorem~\ref{t:exact} and the classical assertion of Theorem~\ref{t:interval}. The hidden selection of a branch with prescribed output entropy in~\cite[pp.~4--5]{WangD} is a precedent. Here a randomly visible digit will determine how much of the choice the receiver can infer.
+
+Both constructions start with a channel $\hh$ with data dimension $d$ and independent flag $F$. At each length assume~\eqref{e:twirl}, with $d$ in place of $D$, and an optimizing ensemble with tracial mean data conditional on every flag string. Section~\ref{s:transform} gives both properties.
+
+We will use either of the following choices of parameters. A digit has alphabet $\mathcal A=\{1,\ldots,m\}$ and $R$ is an independent binary flag of bias $p=\Pr(R=1)$.
+\begin{enumerate}[label=(\alph*),leftmargin=*]
+\item \emph{Quantum baseline.} Choose $m\ge2$, $r=\log m$ and $p=1/2$. The baseline transmits an $m$-dimensional identity channel including its leading digit, in both flag outcomes. A sender-controlled classical shift, measured at the input, can add any element modulo $m$ to this digit when $R=0$. The shift may always be set to zero.
+\item \emph{Classical baseline.} Choose any positive rational $r$, $m=2$, an integer $l>\max\{1,r\}$ and $p=r/l$. The baseline measures a string of $l$ bits at its input and transmits it when $R=1$. For $R=0$ the data output is tracial. The first bit is the leading digit.
+\end{enumerate}
+In either case define
+\[
+                    c_* = r-p\log m >0 .
+\]
+Choose a data dimension $D$ divisible by $md$ and by the baseline data dimension ($m$ or $2^l$). All padding in the following construction is by a tensor factor in the tracial state.
+
+The input of $\kk$ is a direct sum of the two mode spaces. It measures the summand without disclosing the result. In both modes it outputs $F,R$ with the same independent laws. In baseline mode use the rule just given and pad to $D$. In the other mode transmit $\hh$. If $R=1$, set the leading digit to the basis vector $1$ and use the remaining $D/m$ dimensions for the data of $\hh$ with padding. If $R=0$, use the whole $D$ dimensions with padding. All operations preserve real rationality. The receiver can recover the original $\hh$ output whenever this mode was agreed in advance. Thus
+\[
+                  Q(\kk)\ge Q(\hh).
+\]
+In case (a), also $q_n(\kk)\ge r$ at every length. Use the perfect branch with zero shift and tracial inputs. The other output factors are independent.
+
+\begin{lemma}\label{l:exact}
+For a string $s\in\mathcal A^n$ let $w(s)$ count its occurrences of digit $1$. Let $J$ be a Bernoulli-$p$ subset of $[n]$, independent of a random string $S^n$ with arbitrary law. Write $\E_J H(S_J)$ for the mean Shannon entropy of the indicated subvector at fixed $J$. Then
+\begin{equation}\label{e:finite}
+ \chi_n(\kk)=
+ \max_{\mathcal L(S^n)}
+ \left\{\E_J H(S_J)+
+ \E_{S^n}\max_{0\le k\le w(S^n)}
+                [\chi_k(\hh)+(n-k)c_*]\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In an arbitrary ensemble refine every signal by the measured modes and controls, including the classical baseline symbols in case (b). This cannot decrease Holevo information. Let $T$ be the set of $\hh$ positions for a refined signal and $k=|T|$. Put $J=\{i:R_i=1\}$. The data entropy of the signal, averaged over the public flags, is at least
+\begin{equation}\label{e:letter}
+            k(\log D-p\log m)-\chi_k(\hh)
+                    +(n-k)(\log D-r).
+\end{equation}
+In case (b) the baseline contribution comes directly from the mean padding entropy. In case (a) even an entangled input on the noiseless and other positions obeys this bound. For a pure joint input the entropy of the $\hh$ data together with the noiseless output, before adding tracial factors, is the entropy of the complement of the $k$ conditional $\hh$ maps on the marginal input to those maps. Averaged over the flags this is a concave function of that marginal. Its minimum is attained on a pure input, where it equals the conditional data entropy. Thus the noiseless wires cannot reduce the minimum in~\eqref{e:twirl}. Mixed signals follow by concavity. The shifts are known unitaries for each refined signal at fixed flags. Adding the padding entropies gives~\eqref{e:letter}.
+
+For the mean state alone, pinch the leading digits at positions in $J$ in the computational basis. This can only increase entropy. The resulting digits have the law of a subvector $S_J$ of a common random string $S^n$. To define it, draw the refined signal, set ones on $T$, and use the baseline digits elsewhere, hypothetically measuring all the noiseless leading digits before any shifts in case (a). This law is independent of $J$ and the flags of $\hh$, since the ignored operations on the other outputs preserve trace at each fixed flag. This assertion only concerns the outcome distribution of the pinching on $J$.
+
+The resulting mean data entropy is bounded above by
+\[
+                \E_J H(S_J)+n(\log D-p\log m),
+\]
+since at fixed digits the remaining dimension is $D^n/m^{|J|}$. Subtract~\eqref{e:letter} and average over the refined signals. As $T$ lies inside the positions carrying digit $1$ in $S^n$, the upper bound in~\eqref{e:finite} follows.
+
+Conversely, sample $s$ from any proposed law. Choose $k$ attaining the inner maximum and put $\hh$ on $k$ of the positions with digit $1$. Use its optimizing ensemble with tracial conditional means. On the other positions transmit the specified digit, with independent uniform shifts in case (a) or independent uniform remaining bits in case (b). Include these choices in the signal label. For each string and flag pattern the mean data are tracial on the specified leading-digit sector on $J$ and tracial everywhere else. The letter entropy bound is also tight on average by the product choice between modes. This attains~\eqref{e:finite}.
+\end{proof}
+
+\begin{corollary}\label{c:exact}
+Write $c=\max\{c_*,C(\hh)\}$. Then
+\[
+                C(\kk)=G(c),\qquad
+                G(c)=c_*+p\log\left(m-1+2^{(c-c_*)/p}\right).
+\]
+If $C(\hh)>c_*\ge\chi_1(\hh)$, no finite block attains $C(\kk)$.
+If $c_j(\hh)\le c_*$ for $1\le j\le n$, then $c_j(\kk)=r$ throughout this range. In case (a), $q_j(\kk)=p_j(\kk)=r$ as well.
+\end{corollary}
+\begin{proof}
+The inner maximum in~\eqref{e:finite} is at most $nc_*+w(S^n)(c-c_*)$, and $\E_J H(S_J)\le p\sum_i H(S_i)$. The single-digit maximum of
+\[
+                 pH(S_i)+(c-c_*)\Pr(S_i=1)
+\]
+is $p\log(m-1+2^{(c-c_*)/p})$, at a unique full-support distribution with weights proportional to $(2^{(c-c_*)/p},1,\ldots,1)$. Take independent digits with this law for the matching lower bound. If $C(\hh)>c_*$, use $k=w(S^n)$ and $\E\chi_k(\hh)=C(\hh)\E k+o(n)$, which follows by splitting off finitely many small weights in the converging rates. Otherwise use zero.
+
+Finite equality forces the optimizing digit law to have the prescribed distribution in each coordinate and independent coordinates, since $J=[n]$ has positive probability and the entropy bound must be tight. The event $w(S^n)=1$ then has positive probability. When $C(\hh)>c_*\ge\chi_1(\hh)$ the inner maximum at that weight is $nc_*$, strictly below its bound. This proves nonattainment. Finally if all the indicated short rates are at most $c_*$, taking $k=0$ is optimal there. Independent uniform digits give $\chi_j(\kk)=j(c_*+p\log m)=jr$. In case (a) the identity lower bound on $q_j$ proves the rest.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:exact}]
+Use case (a). Take the source of Lemma~\ref{l:source} with a rational $a<c_*$ and high threshold $A$. For each source channel $\hh$ construct the entire $\kk$ first. Approximate the rates $c_j(\hh)$ for $1\le j\le f(\kk)$ and discard any candidate for which these may not all be below $c_*$. More precisely choose rationals $a<u<v<c_*$, estimate to within $(v-u)/3$ and discard when any estimate exceeds $(u+v)/2$. This cannot discard a low source. At every retained source the tested rates are below $c_*$.
+
+Ask the exact-agreement question on $\kk$ for each remaining candidate. For a low source all the rates of $\hh$ are at most $a$, so $\kk$ is a low instance. For a high source, $Q(\kk)\ge Q(\hh)\ge A>r$ and $C(\hh)>c_*$. By Corollary~\ref{c:exact} the finite classical optima of $\kk$ never attain capacity, while all three rates through $f(\kk)$ are exactly $r$. Thus the two searches in Section~\ref{s:app} apply.
+\end{proof}
+
+\begin{remark}[All possible positive baselines]\label{r:baseline}
+If $q_1=c_1>0$ for any channel, their common value is necessarily $\log m$ for some integer $m\ge2$. Indeed, let $\rho$ maximize coherent information. Every pure decomposition of $\rho$ has zero complementary Holevo information, since its main Holevo information minus the complementary one is $q_1$. Every pure state on the support occurs with positive weight in some such decomposition, so the complement is constant on that support. By linearity it acts there as a replacer, also on inputs with a reference. The coherent information of every state supported there thus equals its entropy. The maximum on the support is $\log\rank\rho$ and must be the global maximum since $\rho$ attains it. In particular the exact promise of Theorem~\ref{t:exact} covers every possible positive one-use equality.
+\end{remark}

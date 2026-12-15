@@ -1,0 +1,65 @@
+\section{The decision problems}
+
+A sender and a receiver are given a finite-dimensional quantum channel with no memory. They may use arbitrarily long block codes with error tending to zero, without prior entanglement, shared key, feedback or auxiliary communication. In the private criterion the quantum mutual information leaked to the full environment must tend to zero. Write $Q$ for its ordinary quantum capacity, $\prv$ for its private classical capacity against the full environment, and $C$ for its ordinary classical capacity. Their normalized block optimizations are $q_n,p_n,c_n$. The input to each problem is a finite description $M$ giving both dimensions and the unnormalized Choi matrix with real rational entries. For a channel $\mn$ the matrix is $\sum_{ij}|i\rangle\langle j|\otimes\mn(|i\rangle\langle j|)$. Its partial trace over the output is the input identity. States and codes may be complex. Logarithms are to base two unless denoted $\ln$.
+
+\begin{theorem}[Two widely separated rates]\label{t:separate}
+For any rational $0<a<A$, the following promise problem has Turing degree $\Dzero$, the degree of the halting problem. The two alternatives are
+\[
+                   C(M)\le a \qquad\text{or}\qquad Q(M)\ge A.
+\]
+For any total computable function $f$ from channel descriptions to positive integers and any rational $\gamma>0$, the result still holds with the additional promise
+\[
+                   c_j(M)\le\gamma \quad (1\le j\le f(M)).
+\]
+The Choi matrix may be required to be positive definite.
+\end{theorem}
+
+For example, one may choose $a=10^{-3}$, $A=100$ and $\gamma=10^{-12}$. The extra promise concerns normalized block optima. The value $f(M)$ may depend on every entry of the matrix. The dimension is finite for each instance and varies between instances.
+
+\begin{theorem}[Exact agreement through an arbitrary cutoff]\label{t:exact}
+Fix any integer $m\ge2$, put $r=\log m$, and choose any rational $A>r$ and any $f$ as above. Even with $q_j(M)=p_j(M)=c_j(M)=r$ for $1\le j\le f(M)$, distinguishing the following cases has degree $\Dzero$.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $Q(M)=\prv(M)=C(M)=r$.
+\item $Q(M)\ge A$ and $c_j(M)<C(M)$ for every finite $j$.
+\end{enumerate}
+\end{theorem}
+
+In particular, the second case occurs for each choice of $f$. In the first case a single use attains all three block optimizations per use. In the second case no finite block attains classical capacity. In fact let $t$ be the first length at which $c_t>r$. In case (ii) one can promise
+\[
+         \chi_{i+j}>\chi_i+\chi_j\qquad(i,j\ge1,\ i+j\ge t),
+         \qquad \chi_j=jc_j .
+\]
+We give no conclusion about finite attainment of $Q$ or $\prv$ in that case. Remark~\ref{r:baseline} shows that $\log m$ exhausts the possible positive common one-use values.
+
+\begin{theorem}[Bounded intervals]\label{t:interval}
+Fix rational numbers $0<a<A<B$. For any one of $F=Q,\prv,C$ the promise problem
+\[
+                     F(M)\le a \qquad\text{or}\qquad A<F(M)<B
+\]
+has degree $\Dzero$, even with the extra finite-block promise of Theorem~\ref{t:separate} and positive definite Choi matrix. In a separate version for $F=C$ we may replace the two cases by
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item $C(M)=a$,
+\item $A<C(M)<B$ with $c_j(M)<C(M)$ for all $j$,
+\end{enumerate}
+and instead impose the exact promise $c_j(M)=a$ for $1\le j\le f(M)$. This too allows a positive definite Choi matrix.
+\end{theorem}
+
+Theorem~\ref{t:noisy} also permits replacing $A<C<B$ by $Q\ge A$ in the last assertion. Corollary~\ref{c:boundedall} gives a bounded-interval variant of Theorem~\ref{t:exact} for any one of the three capacities.
+
+Consequently $C>r$ has degree $\Dzero$ for each fixed rational $r>0$. Indeed, $C>r$ separates the cases of Theorem~\ref{t:separate} with $a=r$. At $r=0$, strict entropy concavity gives $C>0$ as soon as two outputs differ. Constancy is decidable by linear algebra. For positive $r$ even a wide fixed gap gives no algorithm. Equality of the one-use Holevo information and the capacity is undecidable, as is existence of any finite attaining block.
+
+Here degree $\Dzero$ means that a halting oracle can answer the promise problem and that every total binary oracle correct on the promise computes the halting problem. We allow adaptive queries outside the promise, with arbitrary answers there. The proofs also rule out a partial algorithm required to halt correctly only on promised instances. We do not claim many-one hardness or a reduction using only promised queries. For fixed real thresholds in inequalities, the same conclusions follow wherever one can tighten the bounds to rationals while preserving strict separation. This is nonuniform in those constants. The exact baselines retain the stated restrictions.
+
+For example, Theorem~\ref{t:separate} implies this degree for $Q\le1/4$ versus $Q\ge3/4$ in the above sense. Any oracle for that question works on our smaller promise, since $Q\le C$. These are the numbers in Bhattacharyya, Mehta and Zhao's Conjecture~1.5~\cite{BMZ}. Their question asks for RE-completeness. Here we use explicit Choi matrices and the Turing degree convention just defined. Our argument neither supplies a many-one reduction nor settles that conjecture. See Xiao's discussion before Corollary~10~\cite{Xiao} and the 15 December listing of the fixed-threshold question at Open Quantum Problems U4~\cite{U4}. Douglas and Mghirbi~\cite[p.~2]{DM} require valid queries even in Turing reductions. Their $\Pi^0_2$ upper bound for the separate closed threshold~\cite[Corollary~2.2]{DM} corrects the conjectured $\Pi^0_3$ hardness in~\cite[Conjecture~1.4]{BMZ}.
+
+\subsection{Position relative to existing results}
+Wolf, Cubitt and P\'erez-Garc\'ia~\cite[p.~2, n.~2, and Section~3.6]{WCP} distinguished deciding whether a capacity vanishes from approximating its value. Memory changes the question. Elkouss and P\'erez-Garc\'ia~\cite{EP} give uniform fixed-error hardness for classical channels with finite memory. Douglas and Mghirbi~\cite[Theorems~A--C]{DMmem} give one stationary quantum link with unbounded classical memory whose capacity is algorithmically random. Our decision problems use tensor powers of memoryless channels.
+
+
+Cubitt et al.~\cite{CEMOPS} constructed, for each prescribed $N$, a channel with $q_N=0<Q$. The same vanishing holds through $N$ by padding with pure inputs. Recent work reports qubit examples for this delay, and separately for delayed private gains~\cite[Theorem~3 and Proposition~4]{Bhalerao}. Mergen~\cite[Theorems~3--4]{Mergen} reports a qubit family with a shortfall of order at least $1/N$ through $N$. These examples vary with the specified length.
+
+Positivity of $Q$ and $\prv$ is reported undecidable in~\cite{Sandhu,WangP}. The order result~\cite[Theorem~2.3]{S1} accompanying~\cite{Sandhu} treats fixed-error estimation of a divergence defect allowing a reference. For capacities, Xiao~\cite[Theorems~1 and~3, \S10]{Xiao} gives fixed-error hardness for $Q$ even with positive definite Choi matrices over $\mathbb Q(i)$, using threshold pairs that vary with the instance. Wang~\cite[Theorem~1 and corollaries, pp.~2--3]{Wang} obtains fixed-error hardness for each of $Q,\prv,C$ on real rational data. The three rates may agree within any tolerance at every length yet have $Q-\max_{j\le f(M)}c_j$ arbitrarily large. Such a shortfall alone places no small absolute upper bound on the short rates or on $C$ in a low alternative.
+
+Two earlier results give exact initial rates. Wang~\cite[Theorem~6]{WangP} already fixes $q_j=p_j=r$ through a channel-dependent computable cutoff for any rational $r\ge0$. Distinguishing $Q=\prv=r$ from $r<Q\le\prv\le r+\epsilon$ there is complete for computably enumerable sets under many-one reductions. The gain can be arbitrarily small and the Holevo rates are unconstrained. Wang~\cite[Theorem~1]{WangD} also constructs a channel with $c_j=R$ up to any prescribed $N$ and a large gain at all lengths from $N+\Delta$ onward. Taking $\Delta=1$ fixes the first violation. In Theorem~\ref{t:exact} all three rates agree at a prescribed $\log m$ through a cutoff computed on the finished channel. Our high case forces a large quantum rate and excludes finite attainment for $C$. We leave the location of the first violation unspecified. Theorems~\ref{t:exact} and~\ref{t:interval} extend the threshold phenomena of~\cite[Theorem~6]{WangP} by imposing a fixed positive separation and by including the classical capacity. Our reductions are weaker in the sense explained above.
+
+Our starting point is a single entropy value of degree $\Dzero$, obtained in Lemma~\ref{i:value} from the fixed-scale representation and score of our companion paper~\cite{One}. The only external hardness input in that chain is the tailored-game theorem~\cite{BCV}. We give full proofs of the sharing bound using Wang's method~\cite{Wang} and of the projection limit near order one. None of the channel hardness conclusions of Wang or Xiao is assumed. A public list of unitaries suppresses the entire classical capacity below a prescribed positive threshold in one case while preserving a prescribed quantum rate in the other. A hidden choice of input mode then gives exact initial rates and strict inequalities at every split reaching the first classical gain. The decision results concern varying dimensions. The source entropy in the reduction is fixed.

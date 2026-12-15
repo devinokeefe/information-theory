@@ -1,0 +1,101 @@
+\section{Randomizing an output with a public list}\label{s:transform}
+
+A sender-controlled output twirl to turn minimum output entropy into Holevo information is a standard construction~\cite[\S2.3]{WangHolevo}, also used in~\cite[Eq.~(22)]{Wang}. Both Wang~\cite[Theorem~1.1 and Corollary~1.3]{WangHolevo} and Cheng, Lovitz and Wu~\cite[Theorem~1]{CLW} give channels with $c_1\to0$ and $c_2\to\infty$. A close precedent for the following step is the randomizing postprocessor before the controlled Weyl operations in~\cite[supplement, after Eq.~(68)]{CLW}. Its accompanying construction uses a fixed Pauli average and a Hilbert--Schmidt contraction on traceless inputs. Here we disclose independent lists, retain only the index as hidden randomness, and interpolate centered maps on tensor powers to control every block length.
+
+Take any channel $\mn$ of output dimension $d\ge 2$ and integers $b,L\ge1$. The following experiment defines a new memoryless channel $\hh=\hh(\mn,b,L)$. Use $\mn^{\ten b}$ once, calling this a group. On its $D=d^b$ dimensional output, sample $L$ independent unitaries from a finite uniform ensemble with tracial average,
+\[
+                  \E_U UXU^\dagger=\rr(X):=(\Tr X)I/D.
+\]
+Independent uniform signs on the diagonal followed by a uniform cyclic shift suffice in every dimension. The list $F=(U_1,\ldots,U_L)$ becomes a classical output of the channel. The data register is the output of
+\[
+                   \randG_F(X)=L^{-1}\sum_{\ell=1}^L
+                                      U_\ell XU_\ell^\dagger.
+\]
+Thus the selected index is concealed. The choices in different groups are independent. The encoder has no access to the list. Lastly, a sender-controlled classical input allows a signed cyclic displacement \emph{after} the mixture. This last register is measured in its standard basis. It may be set to the identity. For all reductions we draw the listed unitaries from the same family of signed cyclic shifts. This choice preserves real rational Choi data.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.99\linewidth]{list.pdf}
+\caption{One use of $\hh$. The list and the data arrive together. An encoder deciding on a displacement cannot see the list. The upper bound holds for arbitrary entangled inputs to many independent copies of this entire experiment.}
+\label{f:list}
+\end{figure}
+
+\begin{proposition}[Capacity bounds for a public list]\label{p:list}
+For the preceding channel put $v=v(\mn)$, $v_\alpha=v_\alpha(\mn)$ and $s=1-1/\alpha$. For $1<\alpha\le2$,
+\begin{align}
+ \max(0,bv-\log L)
+   \ \le\ C(\hh)&\ \le\
+  \frac{1}{s}\log\left(1+2^{1-2s}
+                   \big(2^{bv_\alpha}/L\big)^s\right), \label{e:main}\\
+ Q(\hh)&\ge bQ(\mn)-\log L,\qquad
+ \prv(\hh)\ge b\prv(\mn)-\log L . \label{e:q}
+\end{align}
+The upper bound in~\eqref{e:main} and both lower bounds in~\eqref{e:q} continue to hold without the final input control.
+\end{proposition}
+
+For $L=1$ the list contains one known unitary and there is no mixing. The classical lower bound is then exact, by the upper bound $C\le v$ applied to conditional data. More generally, if $b$ tends to infinity and $\log L/b\to u\ge0$, then
+\[
+             \lim_{b\to\infty}\frac{C(\hh)}{b}=(v-u)_+ .
+\]
+Indeed for fixed $\alpha$ the upper limit is at most $(v_\alpha-u)_+$, and Lemma~\ref{l:alpha} applies. When $u>v$ the \emph{unnormalized} $C(\hh)$ decays exponentially in $b$. Thus a single unit of hidden randomness per original use removes a unit of capacity in the positive limiting range. No assumption about short optimizing blocks is needed.
+
+\subsection{The tracial mean and the lower bounds}
+Here and below a flag is an input-independent classical output identifying a conditional trace-preserving channel. For $n$ independent lists write $Y_{F^n}$ for the joint conditional data output. Then
+\begin{equation}\label{e:twirl}
+          \chi_n(\hh)=n\log D-\min_\rho \E_{F^n} S(Y_{F^n}(\rho)).
+\end{equation}
+The right side bounds all ensemble information because $F^n$ is independent of the signals. Concavity allows the minimization on the right with fixed controls equal to the identity. For attainment, apply the last input controls independently and uniformly to the minimizing signal. The mean data output is tracial at every list, and the conditional entropies are unchanged. This argument also covers all auxiliary control inputs entangled with the main inputs, since measuring a control gives a mixture of controlled inputs.
+
+At any fixed list string the mixture of $L^n$ unitaries increases entropy by at most $n\log L$. Apply~\eqref{e:twirl} to an input attaining $h_{bn}(\mn)$ and pass to the limit. For coherent information, fix the controls to the identity and purify any input on a reference $R$. The change in $S(Y)-S(RY)$ is a mean over the lists, since their entropy cancels. The conditional $S(Y)$ cannot decrease and $S(RY)$ increases by at most $n\log L$. Hence the coherent information drops by at most $n\log L$. It cannot increase by data processing. Apply the drop bound to the mean input and nonincrease to every subtracted term in the private information formula. The two bounds in~\eqref{e:q} follow.
+
+\subsection{Interpolation and the all-block upper bound}
+Set $\zz_F=\randG_F-\rr$. For $k$ groups let $\zz^{[k]}$ be the map to functions of $k$ independent flags given by $\zz_{F_1}\ten\cdots\ten\zz_{F_k}$. For a function $Y$ of the flags write
+\[
+             \norm{Y}_{L_\alpha(S_\alpha)}
+             =\left(\E\Tr |Y|^\alpha\right)^{1/\alpha}.
+\]
+In the subscript of this norm, $S_\alpha$ denotes the Schatten class. Write $\norm{X}_\alpha=(\Tr |X|^\alpha)^{1/\alpha}$ for a single matrix.
+
+\begin{lemma}\label{l:interp}
+For all $k$ and $1<\alpha\le2$,
+\[
+             \norm{\zz^{[k]} X}_{L_\alpha(S_\alpha)}
+                \le\big(2^{1-2s}L^{-s}\big)^k\norm X_\alpha .
+\]
+\end{lemma}
+\begin{proof}
+At order one expand into $2^k$ trace-norm contractions. Each is a channel at fixed flags, hence contractive on all matrices by duality with a unital completely positive map. At order two view the maps as operators on Hilbert--Schmidt space. Since the mean conjugation is the orthogonal projection $\rr$ and the summands are independent,
+\[
+              \E_F\,\zz_F^*\zz_F=L^{-1}(I-\rr).
+\]
+The second moment for $k$ groups factors, giving norm at most $L^{-k/2}$. Complex interpolation at parameter $2s$ gives the assertion.
+
+For completeness, this interpolation follows directly from the three-lines theorem. Suppose $1<\alpha<2$ and put $\alpha'=1/s$. With unit input and dual output norms, write $X=U|X|$ and $Y=V|Y|$, where $Y$ is a matrix function of the flags and $\E\Tr|Y|^{\alpha'}=1$. Apply three-lines on $0\le\Re z\le1$ to
+\[
+       \E\Tr \Big[
+              |Y|^{\alpha'z/2}V^\dagger
+              \zz^{[k]}\big(U|X|^{\alpha(1-z/2)}\big)\Big].
+\]
+Use powers on the supports, set to zero on the kernels. On the first boundary the input has trace norm one and the test has operator norm at most one pointwise. On the second boundary both have Hilbert--Schmidt norm one, for the test in mean square. At $z=2s$ the expression is the dual pairing, as required.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Proposition~\ref{p:list}]
+Take any signal with the final controls fixed and let $\sigma$ be its output just before the randomizations. On any set $T$ of $k$ groups the marginal $\sigma_T$ is an output of $\mn^{\ten bk}$, whence
+\[
+                   \norm{\sigma_T}_\alpha
+                        \le 2^{-s bk h^{(\alpha)}(\mn)}.
+\]
+This step allows entangled inputs across the groups. Expand all $n$ maps $\randG_{F_i}$ as $\rr+\zz_{F_i}$. The term using the centered map on $T$ is $\zz^{[k]}(\sigma_T)$ tensored with tracial states elsewhere. By the triangle inequality and Lemma~\ref{l:interp},
+\begin{align*}
+ D^{sn}\norm{Y}_{L_\alpha(S_\alpha)}
+    &\le \sum_{T\subseteq[n]}D^{s|T|}
+              \left(2^{1-2s} L^{-s}2^{-sb h^{(\alpha)}(\mn)}\right)^{|T|}\\
+    &=\left(1+2^{1-2s}(2^{b v_\alpha}/L)^s\right)^n.
+\end{align*}
+Final fixed displacements preserve this norm. The mean entropy deficit is at most
+\[
+ n\log D-\E S(Y)
+       \le \frac1s\log\left(D^{sn}\norm Y_{L_\alpha(S_\alpha)}\right)
+\]
+by $S\ge S_\alpha$ and Jensen's inequality. This proves~\eqref{e:main} after division by $n$, by~\eqref{e:twirl} or its upper bound without the controls.
+\end{proof}

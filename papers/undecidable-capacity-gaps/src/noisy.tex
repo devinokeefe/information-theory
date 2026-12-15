@@ -1,0 +1,72 @@
+\section{Exact classical rates with positive definite Choi matrix}\label{s:noisy}
+
+The classical baseline in Section~\ref{s:exact} permits zero transition probabilities. We now replace it by a full-support classical channel. The same strictly superadditive conclusion will hold for the resulting positive definite quantum channels, although the proof by full support of every optimal digit law needs modification.
+
+\begin{theorem}\label{t:noisy}
+The classical exact-rate version of Theorem~\ref{t:interval} holds with positive definite Choi matrix. One can also impose the strict inequalities of Proposition~\ref{p:strict} after the first gain. In a separate version one can replace $A<C<B$ by $Q\ge A$ and keep the remaining classical promises.
+\end{theorem}
+
+\subsection{A cyclic noise distribution}
+Let $r=a$, and first prescribe an upper bound $B_0$ on the classical capacity of $\hh$ for the high points where we will use the argument. Take $m=2^s\ge4$. Use the additive noise law on $\mathbb Z/m\mathbb Z$
+\[
+                \nu=(2^{-1},2^{-2},\ldots,2^{-(m-1)},2^{-(m-1)}).
+\]
+Let $W_i$ denote the distribution translated by input digit $i$, with distinguished digit $1$. The transition matrix $W$ is invertible. Indeed, at a nontrivial character the last $m-1$ terms have modulus of their sum strictly below $1/2$ by strict triangle inequality, so cannot cancel the first term. Summing the dyadic masses times their exponents gives $H(\nu)=2-2^{2-m}<2$, a rational number. Put
+\[
+                   \delta=\log m-H(\nu),\qquad
+                   p=r/(2\delta),\qquad c_*=r/2 .
+\]
+Here $\delta$ is the capacity of $W$, reached by a uniform input. Choose $s$ sufficiently large that $p<1$ and
+\begin{equation}\label{e:derivative}
+                pD_{\rm KL}(W_{1+m/2}\Vert W_1)>B_0 .
+\end{equation}
+This is effective, since the divergence is at least $m/4-H(\nu)$ by keeping only the cross-entropy contribution from the atom of mass $1/2$. In particular $p$ is a positive rational.
+
+\subsection{The modified channel}
+Use a data dimension $D$ divisible by $m^2$ and $md$. Use the same independent flags $F,R$ as before, with the new value of $p$. In the baseline mode, measure two input digits and at $R=1$ pass them through two independent copies of $W$. At $R=0$ use the tracial data state. In the $\hh$ mode use the leading law $W_1$ at $R=1$ in place of the deterministic leading digit. Use the data of $\hh$ as before, with tensor-product tracial padding to fill the available space in all cases.
+
+Keep only flags of positive probability. At a mesh point with $\lambda<1$ on the data replacement path of Section~\ref{s:interval}, the Choi matrix of $\hh$ is positive definite. In fact the replacement term has the full-support flag distribution and the full tracial state independently of the input. Each measured input sector of the new channel gives a positive definite Choi block, because all the probabilities of $W$ and the flags are positive and the tracial padding has full rank. Hence their direct sum, the new Choi matrix, is positive definite. We denote this channel by $\kk_W$.
+
+With $Y^n$ generated from $S^n$ by independent uses of $W$, one has
+\begin{equation}\label{e:noisy}
+ \chi_n(\kk_W)= n c_*+
+   \max_{\mathcal L(S^n)}
+       \left\{\E_J I(S_J:Y_J)+\E_{S^n} b(w(S^n))\right\},
+\end{equation}
+where $b(w)=\max_{0\le k\le w}(\chi_k(\hh)-kc_*)$. Indeed, in~\eqref{e:letter} the deficit $p\log m$ of a marked leading digit becomes $p\delta$, and a baseline position contributes deficit $2p\delta=r$. The entropy of the mean has upper bound
+\[
+            \E_J H(Y_J)+n(\log D-p\log m).
+\]
+The difference $H(Y_J)-|J|H(\nu)$ equals $I(S_J:Y_J)$. In particular $p\delta=c_*$, so the constant remaining after subtraction is $nc_*$. The resulting bound is attained as before by optimizing ensembles for $\hh$ and by independent uniform second digits in the baseline. These choices give a conditional tracial mean on all remaining data even when conditioned on the noisy leading outputs.
+
+As in Corollary~\ref{c:exact}, with $c=\max\{c_*,C(\hh)\}$,
+\begin{align*}
+          C(\kk_W)&=G_W(c),\\
+          G_W(c)&=c_*+\max_{\pi}
+                  \{p I(\pi;W)+(c-c_*)\pi_1\}.
+\end{align*}
+Here $I(\pi;W)=H(W\pi)-H(\nu)$. The upper bound follows from $I(S_J:Y_J)\le\sum_{i\in J}I(S_i:Y_i)$, and independent digits of the maximizing law give the lower bound in the limit. If the rates of $\hh$ are at most $c_*$ up to a given length then all these rates of $\kk_W$ equal $r$, by~\eqref{e:noisy} and uniform digits. The function $G_W$ is computable by effective simplex nets and entropy continuity. It is continuous, satisfies $G_W(c_*)=r$ and $G_W(c)\ge c$, and is strictly increasing on $[c_*,\infty)$. Indeed a maximizer always has $\pi_1\ge 1/m$ by comparison with uniform digits and invertibility of $W$.
+
+\subsection{Strictness for the noisy channel}
+Suppose $\chi_1(\hh)\le c_*<C(\hh)\le B_0$ and set $t=\min\{k:\chi_k(\hh)>kc_*\}$. As before the rates are $r$ through $t-1$, with a gain at $t$ by uniform digits. We claim that
+\[
+          \chi_{i+j}(\kk_W)>\chi_i(\kk_W)+\chi_j(\kk_W)
+                     \quad(i,j\ge1,\ i+j\ge t).
+\]
+At every length $n$ the optimizing law in~\eqref{e:noisy} is unique. The objective includes $p^n H(W^{\ten n}\mu)$ for input law $\mu$ and a concave remainder. The first term is strictly concave by invertibility. Thus the optimizer is invariant under all coordinate permutations.
+
+Suppose equality held for a split $i+j=n\ge t$. By superadditivity of $b$ the product of optimizers would also optimize at length $n$. This product must be invariant under all permutations, so its coordinates are independent and identically distributed. To see this, all subsets of size $i$ are independent of their complements. Independence across these cuts implies independence across their common refinement. Indeed a product decomposition across one cut persists on taking marginals on either side of another. These cuts separate every pair of indices.
+
+The common digit law must put positive mass on digit $1$, since otherwise independent uniform digits strictly improve the mutual information and cannot reduce the $b$ term. Nor can it be supported on digit $1$ alone. The derivative of the objective from the all-ones string toward the constant opposite string is
+\[
+          np D_{\rm KL}(W_{1+m/2}\Vert W_1)-b(n)>0 .
+\]
+For fixed $J$ differentiate the entropy of the mixture of two product output laws of equal entropy, and use $b(n)\le n(C(\hh)-c_*)$ and~\eqref{e:derivative}. Consequently the common law has probability strictly between zero and one at digit $1$. Independence now implies that every count occurs in each of the two factors. Taking counts summing to $t$ as in Proposition~\ref{p:strict} proves the claimed strictness. In particular no finite length $j$ attains capacity. Such equality would force $\chi_{kj}=k\chi_j$ even for multiples $kj\ge t$ with $k\ge2$.
+
+\begin{proof}[Proof of Theorem~\ref{t:noisy}]
+For the bounded interval use $B_0=B$ and choose rational $c_*<u<v<B$ with $A<G_W(u)<G_W(v)<B$. Apply the final mesh argument of Section~\ref{s:exact} to $G_W$ on the data replacement path, always stopping short of $\lambda=1$. The strictness proof applies at the promised high points, and the cutoff is evaluated on the final positive definite channel.
+
+For the quantum alternative instead use Lemma~\ref{l:source} with an extra unit of slack in the high threshold and low threshold strictly below $r/2$. Mix in an effectively small positive tracial data replacement preserving the flags and losing less than one unit of $Q$. Choose $B_0$ for each resulting $\hh$ as an integer upper bound on its log output dimension, then build $\kk_W$. Its threshold $c_*=r/2$ is unchanged even as $m$ varies. The receiver can recover the $\hh$ output in that mode, so $Q(\kk_W)\ge Q(\hh)$. Use the same finite checks and parallel searches as for Theorem~\ref{t:exact}.
+\end{proof}
+
+Full rank is incompatible with the simultaneous \emph{exact} positive one-use equality of Theorem~\ref{t:exact}. By Remark~\ref{r:baseline} that would force the complementary channel to be constant on a nontrivial input subspace. For positive definite Choi matrix the Kraus operators span the entire matrix space. Their pairwise products $K_i^\dagger K_j$ span the input matrix algebra, so the complementary channel is injective.

@@ -1,0 +1,46 @@
+\section{From an unknown entropy to a large gap}\label{s:app}
+
+Fix $\mn=\mn_*$ once and for all as in Lemma~\ref{i:value}. No machine-indexed family of entropy instances is required. Choose $w$ as in Lemma~\ref{i:share} and put
+\[
+                       x=w-h(\mn)\in[0,w].
+\]
+Since $x=\sup_n(w-h_n(\mn))$, maximizing rational lower estimates over increasing lengths and precisions gives a computable increasing approximation to $x$. In particular, $x>t$ can be recognized by a search that halts whenever it is true.
+
+\begin{lemma}\label{l:source}
+For any rationals $0\le t<t+g\le w$, $0<a<A$, there is a computable sequence of channels $\hh_b$ for all $b$ beyond an effective starting point with the following properties.
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item If $x\le t$, then $C(\hh_b)\le a$ for all sufficiently large $b$.
+\item If $x\ge t+g$, then $Q(\hh_b)\ge A$ for every $b$ in the sequence.
+\end{enumerate}
+Each $\hh_b$ has the tracial averaging property~\eqref{e:twirl}, with a finite independent public flag. At each length some optimizing ensemble has tracial mean data conditional on each flag string.
+\end{lemma}
+\begin{proof}
+Take $j\ge2$ with $(w+1)/j<g/4$ and set $z=(2j-2)w$. Then~\eqref{e:share} gives
+\[
+             z+x\le Q(\bb_j)\le v(\bb_j)< z+x+g/4 .
+\]
+Apply Proposition~\ref{p:list} to $\bb_j$ with
+\[
+             L=2^{\lceil b(z+t+g/2)\rceil}.
+\]
+Use the starting point $b\ge\lceil 2(A+1)/g\rceil$. In case~(ii), $Q(\hh_b)\ge bg/2-1\ge A$. In case~(i), the limiting ratio $\log L/b$ exceeds $v(\bb_j)$ by at least $g/4$. Thus $C(\hh_b)$ decays exponentially. All earlier flags of $\bb_j$ are treated as part of its data for the randomization. Only the new list is the public flag in~\eqref{e:twirl}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:separate}]
+First omit the positive definiteness and finite-block promises. Suppose we can decide the two cases. On the sequence in Lemma~\ref{l:source} perform two searches in parallel.
+\begin{enumerate}[label=\arabic*.,leftmargin=*]
+\item Search for a finite witness to $x>t$.
+\item Run the decision procedure for all $b$ in parallel. Search for any answer that the classical capacity is at most $a$.
+\end{enumerate}
+A successful second search proves $x<t+g$, since otherwise every query would be a promised instance with the opposite answer. If $x\le t$, this search must succeed eventually. If $x>t$, the first search succeeds. These statements suffice even when the decision procedure is partial and may fail to halt outside the promise. Missing or malformed answers may simply be ignored.
+
+To approximate $x$, start with $[0,w]$. In a current interval $[l,u]$ take $t=l+(u-l)/3$ and $g=(u-l)/3$. A first-search certificate permits discarding the left third. A second-search certificate permits discarding the right third. The width shrinks by a factor of $2/3$ in either case. Thus we can approximate $h(\mn)=w-x$ uniformly to every tolerance. Lemma~\ref{i:value} now gives the halting problem. The only quantities that vary in this search are the precision, the comparison thresholds and the resulting finite channel parameters. Every rational returned within the specified accuracy suffices.
+
+For positive definiteness, start with thresholds $a/2$ and $A+1$, and postcompose with a sufficiently small rational mixture of the tracial replacer. The Choi matrix becomes positive definite. The perturbation can be chosen effectively so that every capacity changes by less than $\min(a/2,1)$. This follows from~\cite[Theorem~11 and Corollaries~13--15]{LS}. We also detail a bound in Section~\ref{s:interval}. The exact constructions below use a variant preserving the flag and tracial averaging.
+
+To impose the extra promise, run the preceding reduction with a smaller positive rational low threshold $a'<\min(a,\gamma/3)$, retaining positive definiteness if desired. Before asking about $M$, compute $f(M)$ and approximate every $c_j(M)$ through that index to within $\gamma/6$. If any estimate exceeds $2\gamma/3$, treat the answer as high without making a query. This never happens when $C(M)\le a'$. Otherwise all tested rates are below $\gamma$, and the query is valid whenever $M$ is in either source case. The same two searches prove hardness. The degree upper bound was given in Section~\ref{s:input}.
+\end{proof}
+
+\begin{remark}\label{r:onlyh}
+If the high alternative is $C\ge A$ alone, handle $d=1$ by returning $h=0$ in the approximation task. For $d\ge2$ omit the sharing channel and apply Proposition~\ref{p:list} directly to $\mn$, taking $x=\log d-h(\mn)$. Use the interval $[0,\lceil\log d\rceil]$ and take $L=2^{\lceil b(t+g/2)\rceil}$ with the same starting point. Now the lower bound on $C$ replaces the lower bound on $Q$. Thus the classical result, including its exact one-use version below, needs only the fixed source of Lemma~\ref{i:value}.
+\end{remark}

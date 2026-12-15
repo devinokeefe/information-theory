@@ -1,0 +1,33 @@
+\clearpage
+\section{Finite checks and limitations}\label{s:checks}
+
+For the original modes of Section~\ref{s:exact}, one can quantify the strictness argument without solving the optimization in~\eqref{e:finite}. Assume $\chi_1(\hh)\le c_*<C(\hh)$. Set $z=C(\hh)-c_*>0$, and let $\pi$ be the probability vector proportional to $(2^{z/p},1,\ldots,1)$. For a law $\mu$ of the digits, the difference between $nC(\kk)$ and its score in~\eqref{e:finite} equals
+\begin{equation}\label{e:loss}
+     \E_J D_{\rm KL}(\mu_J\Vert\pi^{\ten J})
+          +\E_{\mu}\big[zw(S^n)-b(w(S^n))\big].
+\end{equation}
+Here $b$ is as in Proposition~\ref{p:strict}. Indeed, writing $Z=m-1+2^{z/p}$, the mean cross-entropy of the selected digits against $\pi^{\ten J}$ is $np\log Z-z\E_\mu w(S^n)$. Subtract $\E_J H(S_J)$ and use $C(\kk)=c_*+p\log Z$ to obtain~\eqref{e:loss}. Both terms are nonnegative. Keeping only the full-set term of the divergence and the weight-one loss gives
+\[
+ nC(\kk)-\chi_n(\kk)
+    \ \ge\ -p^n\log\left[1-n\pi_1(1-\pi_1)^{n-1}
+                                      (1-2^{-z/p^n})\right]>0 .
+\]
+To see this, let $A$ be the weight-one event. Then $b(1)=0$. Tilt $\pi^{\ten n}$ by the factor $2^{-z/p^n}$ on $A$ and normalize. Denote the new law by $\tau$ and the total mass before normalization by $Z'$. We have
+\[
+   p^n D_{\rm KL}(\mu\Vert\pi^{\ten n})+z\mu(A)
+     =p^nD_{\rm KL}(\mu\Vert\tau)-p^n\log Z'.
+\]
+Now $\pi^{\ten n}(A)=n\pi_1(1-\pi_1)^{n-1}$ gives the displayed bound. This estimate is for each finite $n$ and can be extremely small. It supplies no convergence rate from above.
+
+\subsection{Finite calculations}
+The repository provides three reproducible tests.
+\begin{itemize}[leftmargin=*]
+\item \texttt{verify\_sharing.py} enumerates the real Pauli orbits and the supported labels in~\eqref{e:sharesurvival} for $(j,w)=(2,1),(3,1),(2,2),(4,1)$. It also detects failure of that bound at $(1,2)$, outside the hypotheses.
+\item \texttt{check\_exact.py} checks the cyclic noise at four alphabet sizes. For each of the two baseline modes and the noisy variant it also compares the Holevo information of three explicit two-use ensembles with the corresponding scores in~\eqref{e:finite} and~\eqref{e:noisy}. Factoring rational probabilities permits exact comparison of the coefficients of logarithms of primes. In the noisy example $m=4$ and $r=1/4$. The active channel measures its input digit and applies $W$. The resulting $20$-input, $32$-output channel has a diagonal Choi matrix with least eigenvalue $1/128$.
+\item \texttt{verify.py} checks the public-list second moment by integer arithmetic on all $64$ length-two lists of signed qubit shifts. It compares the subset expansion numerically to a direct unitary average for all $4096$ pairs of lists on an entangled input. It also tests~\eqref{e:loss} on synthetic scores over $81$ digit strings. We make no claim of a channel realizing those scores.
+\end{itemize}
+These tests cover selected inputs. The optimization over arbitrary entangled blocks and the capacity limits rest on the proofs.
+
+\subsection{Scope}
+
+The reduction never computes a blocklength that certifies the low case of Lemma~\ref{l:source}. Only eventual decay and the high-case bound at \emph{every} candidate length are used. Thus the proof does not require an effective speed of convergence in Lemma~\ref{l:alpha}. The constructions have no common dimension bound. We draw no conclusion for fixed input and output dimensions. The separate result on an individual rational capacity is Theorem~1.1 of~\cite{One}.

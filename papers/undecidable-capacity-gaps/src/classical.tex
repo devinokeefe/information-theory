@@ -1,0 +1,44 @@
+\subsection{Strict superadditivity at all lengths after the first gain}
+
+The mode construction has a further useful feature. A single failure of additivity at one scale propagates to every larger scale, including comparisons between unequal lengths.
+
+\begin{proposition}\label{p:strict}
+Suppose $\chi_1(\hh)\le c_*<C(\hh)$. Let $t=\min\{k:\chi_k(\hh)>kc_*\}$, so $2\le t<\infty$. For all positive integers $i,j$,
+\[
+ \begin{array}{ll}
+ \chi_{i+j}(\kk)=\chi_i(\kk)+\chi_j(\kk)&\text{if }i+j<t,\\
+ \chi_{i+j}(\kk)>\chi_i(\kk)+\chi_j(\kk)&\text{if }i+j\ge t.
+ \end{array}
+\]
+In particular $t$ is also the first length at which $c_t(\kk)>r$.
+\end{proposition}
+\begin{proof}
+Set $b(w)=\max_{0\le k\le w}(\chi_k(\hh)-kc_*)$. This is nonnegative and superadditive by product ensembles. It vanishes up to $t-1$ and $b(t)>0$. The inner maximum in~\eqref{e:finite} is $nc_*+b(w(S^n))$.
+
+At every $n$ an optimizing digit law has full support. Indeed, the entropy of the entire string occurs with positive coefficient $p^n$. Mixing in mass $\epsilon$ at an absent string gains at least $p^n h_2(\epsilon)$ from this term apart from an $O(\epsilon)$ loss. All other entropies can lose at most $O(\epsilon)$ by concavity and the remaining term is linear.
+
+If $i+j\ge t$, choose $1\le u\le i$, $1\le v\le j$ with $u+v=t$. Take the product of the two optimal digit laws. The expected subvector entropies add, and $b$ is superadditive. The event with counts $u,v$ has positive probability, and on that event $b(u+v)>b(u)+b(v)$. This proves strictness. For $i+j<t$ both sides equal $(i+j)r$ by Corollary~\ref{c:exact}.
+\end{proof}
+
+This proves the additional assertion following Theorem~\ref{t:exact}. For a single example with strict gain at every positive split, it suffices to find a real rational channel with $\chi_2>2\chi_1$ and tracial averaging. Wang~\cite[Theorem~1 with $N=\Delta=1$ and Eq.~(3)]{WangD} gives a related source via a two-use minimum entropy gap. Here is an argument using only Lemma~\ref{i:value}. The computable number $h_1(\mn_*)$ exceeds $h(\mn_*)$, and the dyadic subsequence $h_{2^k}(\mn_*)$ tends to $h(\mn_*)$ by subadditivity before normalization. Thus $h_{2b}(\mn_*)<h_b(\mn_*)$ for some $b=2^k$. Apply the real sender-controlled twirl of~\eqref{e:twirl} to $\mn_*^{\ten b}$ without any further randomization. With $d$ the original output dimension, this gives $\chi_i=ib(\log d-h_{ib}(\mn_*))$ for $i=1,2$, and hence the required strict inequality. In case (b) above, one may choose $c_*$ anywhere in the open interval $(\chi_1,\chi_2/2)$ at a rational point. Indeed take $l$ large and $p=c_* /(l-1)<1$. Then $t=2$, so strict superadditivity holds for \emph{every} pair of positive lengths for a single channel. Here $r=pl$ is rational, and $l>r$ since $p<1$.
+
+\Needspace{7\baselineskip}
+\subsection{The bounded classical interval}
+
+\begin{proof}[Proof for the exact classical version, allowing singular data]
+Take case (b) with $r=a$. The function $G$ in Corollary~\ref{c:exact} is continuous, strictly increasing, unbounded and computable, and $G(c_*)=a$. Choose rationals
+\[
+                  0<a'<c_*<u<v,\qquad A<G(u)<G(v)<B .
+\]
+Use Lemma~\ref{l:bounded} with low threshold $a'$, high interval $(u,v)$, $F=C$ and conditional tracial means. Its construction needs only Lemma~\ref{i:value} by Remark~\ref{r:onlyh}. For its finite-block promise take $\gamma=a'$ and the cutoff on $\hh$ to be $f(\kk(\hh))$. The constructed source family carries the flag dimensions and the control description explicitly. Equivalently, at each mesh point construct $\kk$ before making the finite check, as in the proof of Theorem~\ref{t:exact}. Use an initial low threshold smaller than $a'/3$ in that mesh reduction.
+
+At a low source $C(\kk)=a$. At a high source $A<C(\kk)<B$ and there is no finite attaining length, by Corollary~\ref{c:exact}. At every promised source the finite rates of $\kk$ up to the required cutoff equal $a$. All choices and all checks are effective on the actual final channel description. This finishes the reduction.
+\end{proof}
+
+\begin{remark}
+The set of channels with $C=\chi_1$ has computably enumerable complement, since a strict gain is witnessed at finite length. It therefore has degree $\Dzero$ by the bounded classical result. For the general question whether some length attains $C$, we have shown hardness and an upper bound of $\Sigma^0_2$ by the formula
+\[
+                 \exists n\ \forall k\quad c_k\le c_n .
+\]
+For each $k,n$, a strict violation is computably enumerable by approximation at increasing precision. Thus the inner universal condition has computably enumerable complement, uniformly in $n$. On the promise of either one-use or no finite attainment the degree is exactly $\Dzero$. The one-use equality test distinguishes those two cases.
+\end{remark}

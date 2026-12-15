@@ -1,0 +1,102 @@
+\section{Information measures and the hardness argument}\label{s:input}
+
+For a channel $\mn$ and its complement $\mn^c$ from the same isometry write
+\[
+ I_c(\rho,\mn)=S(\mn(\rho))-S(\mn^c(\rho)).
+\]
+Here $S$ is von Neumann entropy. For a finite ensemble $\mathcal E=\{p_x,\rho_x\}$ with mean $\bar\rho$, let $\chi(\mathcal E,\mn)=S(\mn(\bar\rho))-\sum_x p_x S(\mn(\rho_x))$. Define
+\begin{align*}
+ n q_n(\mn)&=\max_{\rho} I_c(\rho,\mn^{\ten n}),\\
+ n p_n(\mn)&=\max_{\mathcal E}
+ \left[I_c(\bar\rho,\mn^{\ten n})-\sum_x p_x I_c(\rho_x,\mn^{\ten n})\right],\\
+ \chi_n(\mn)=n c_n(\mn)&=\max_{\mathcal E}\chi(\mathcal E,\mn^{\ten n}).
+\end{align*}
+Set $\chi_0=0$. A pure decomposition of $\rho$ and the nonnegativity of the complementary Holevo information give $0\le q_n\le p_n\le c_n$. Devetak's formulas~\cite[Eqs.~(30)--(31), Theorem~5 and Proposition~7]{Devetak} give $Q=\sup_n q_n$ and $\prv=\sup_n p_n$. For $C=\sup_n c_n$, treat a whole block as one letter in the classical coding theorem~\cite{Holevo,SW}. Conversely the Holevo bound and Fano's inequality apply to the code at its own length. The three suprema are limits by superadditivity of the unnormalized quantities. All block optimizations allow entangled inputs across the uses and mixed letters.
+
+For each fixed $n$ these rates are computable on rational data. For the ensemble optimizations it suffices to preserve the mean input and one scalar. Carath\'eodory's theorem gives a bound of $d_{\rm in}^{2n}+1$ on the number of signals. One may use effective nets of purifications, ensembles with rational weights and entropy continuity. For $F=Q,\prv,C$ write $f_n=q_n,p_n,c_n$ respectively. For any rational $r$,
+\[
+                F>r\quad\Longleftrightarrow\quad\exists n\ f_n>r.
+\]
+Searching over lengths and accuracies in parallel recognizes this strict lower bound. Thus a halting oracle decides $F>r$ and permits bisection to any precision. See also~\cite[Theorem~2.1]{DM} for $Q$. This argument gives no decision procedure of the same kind for $F<r$. For Section~1 one test above a rational separator suffices, using $Q\le\prv\le C$ in the mixed comparison.
+
+Define the minimum output entropy per use and its regularization by
+\[
+ h_n(\mn)=\frac1n\min_\rho S(\mn^{\ten n}(\rho)),\qquad
+ h(\mn)=\inf_{n\ge1}h_n(\mn).
+\]
+For $\alpha>1$ write $h_n^{(\alpha)},h^{(\alpha)}$ for the corresponding minimum per use and infimum using
+$S_\alpha(\rho)=(1-\alpha)^{-1}\log\Tr\rho^\alpha$. The infima are limits by subadditivity before normalization. Pure inputs suffice in all these entropy minima by concavity of $S$ and convexity of the Schatten norm. For output dimension $d$ put
+\[
+        v(\mn)=\log d-h(\mn),\qquad
+        v_\alpha(\mn)=\log d-h^{(\alpha)}(\mn).
+\]
+Always $C(\mn)\le v(\mn)$. This inequality can be strict.
+
+\subsection{A single hard entropy value}
+
+The only external hardness theorem in the chain below is the effective tailored-game theorem of Bowen, Chapman and Vidick~\cite[Theorem~2.31 and Remark~5.8]{BCV}. We use it through two results of our companion manuscript~\cite{One}. We state exactly what enters from that paper. In particular we do not assume a channel hardness theorem of Wang or Xiao.
+
+\begin{lemma}[Fixed source]\label{i:value}
+There exists one finite channel $\mn_*$ with a real rational Choi matrix such that $h(\mn_*)$ has Turing degree $\Dzero$. An oracle approximating $h$ on real rational descriptions therefore computes the halting problem, even if it may return any rational within the requested tolerance.
+\end{lemma}
+\begin{proof}
+By~\cite[Corollary~36.2]{One} there is one Boolean function of finitely many fixed-point tests on words in three permutations whose supremum mean $V$ has degree $\Dzero$. Here a mean is over a uniform point of a nonempty finite action and the supremum ranges over all such actions. This is the subgroup-test setting of Bowen, Chapman, Lubotzky and Vidick~\cite{BCLV}. Section~36 of~\cite{One} constructs the test from the tailored games by testing all supported edges on finite orbits and encoding an enumeration in one fixed score. The score is fixed before the requested precision is given.
+
+Apply the entropy representation of~\cite[Theorem~3.1]{One} to that Boolean function, regarded as its rational multilinear polynomial. Convert the entropies there from nats to bits. The data system has dimension $d=7^l$. For rational $a,\lambda$ with $\lambda>0$, put
+\[
+            H=\log d-(a+\lambda V)\log 7 .
+\]
+There is a fixed rational distribution $p$ of a flag $s$ and, for each $s$, six channels $N_{\kappa,s}$ on the data, $1\le\kappa\le6$. Their Choi matrices are the conjugates of the first under $\zeta\mapsto\zeta^\kappa$ for $\zeta=\exp(2\pi i/7)$. For every predetermined string of these modes, the mean output entropy on $n$ uses with independent flags is at least $nH$ for every input. For constant mode one the infimum of the mean per use is $H$. In particular $H\le\log d$.
+
+We recall the rational selector of~\cite[Section~4]{One}. Measure an additional input in the orthonormal basis $u_\kappa=7^{-1/2}\sum_{i=0}^6\zeta^{i\kappa}|i\rangle$ for $0\le\kappa\le6$. Sample $s$ independently, apply $N_{\kappa,s}$ and report $s$, hiding $\kappa$. At $\kappa=0$ replace the data by $I/d$. With the output reordered, the Choi block at $s$ is
+\[
+      p_s\sum_{\kappa=0}^6
+           (|u_\kappa\rangle\langle u_\kappa|)^\top\ten J(N_{\kappa,s}).
+\]
+The transpose comes from the input-first Choi convention. Every automorphism of $\mathbb Q(\zeta)$ permutes the six nonzero terms and fixes the rational zero term. The entries are therefore real rational.
+
+Even for correlated controls and data, condition first on the full string of measured modes. At the $z$ zero positions, replacement contributes $z\log d$ and leaves the reduced input for the other positions. Their flags retain the independent law $p$. The mean data entropy is at least $z\log d+(n-z)H\ge nH$, also when all positions are zero. Concavity for each flag string preserves this lower bound when the modes are hidden. The flag entropy contributes exactly $nH(p)$. Choosing every control equal to $u_1$ gives the reverse bound in the infimum. Thus
+\[
+               h(\mn_*)=H(p)+\log d-(a+\lambda V)\log 7 .
+\]
+This is computably invertible in $V$, with a known nonzero slope for any fixed choice of the finite data. The channel description and those constants can be built into a Turing machine. The proof is existential and supplies no effective dimension threshold for the construction in~\cite{One}. No search for a suitable dimension as a function of a machine index is needed.
+
+For the reverse degree bound, $h(\mn)<q$ for rational $q$ is witnessed by $h_n(\mn)<q$ at some finite length. These strict tests are recognizable by finite-dimensional approximation. A halting oracle suffices for bisection, uniformly in $\mn$.
+\end{proof}
+
+\input{sharing}
+
+\subsection{Why orders just above one suffice}
+Wang~\cite[Proposition~6, pp.~25--27, and \S VIII.B, p.~29]{Wang} gives a quantitative version of the next limit. The projection method is related to Beigi and Tomamichel~\cite[Lemma~3]{BT}. We prove the qualitative estimate here using an explicit polynomial and a Schmidt-rank bound. Neither earlier estimate is required.
+
+\begin{lemma}\label{l:alpha}
+For every fixed finite channel $\mn$,
+$\lim_{\alpha\downarrow1}h^{(\alpha)}(\mn)=h(\mn)$.
+\end{lemma}
+\begin{proof}
+Let $\Pi$ project onto the image of an isometric dilation in $Y\ten Z$, with $Y$ the output. Then $nh_n$ is the least entanglement entropy of a unit vector in $\operatorname{im}\Pi^{\ten n}$, across $Y^n:Z^n$. Fix~$0<R<h$. We show that every rank-$\lfloor 2^{nR}\rfloor$ projection on $Y^n$ captures at most $e^{-\kappa n}$ of any output's probability, for some $\kappa>0$ and all sufficiently large $n$.
+
+The maximal such mass equals the largest squared projection onto $\operatorname{im}\Pi^{\ten n}$ of a unit vector of Schmidt rank at most $2^{nR}$. Indeed maximize the squared overlap of a unit range vector and a unit trial vector in either order. Optimizing the trial vector keeps the leading Schmidt coefficients. Mixed inputs follow by convexity.
+
+Let $K=\sum_{i=1}^n(I-\Pi_i)$ count the number of failed projections, and put $D=(\dim Y)^2$. Choose $0<\delta<1/2$ so that
+\[
+               R+h_2(\delta)+\delta\log D<h,
+\]
+with $h_2$ binary entropy. Every polynomial in $K$ of degree at most $\delta n$ is a linear combination of products of at most $\delta n$ distinct site projections. Its operator Schmidt rank is at most
+\[
+         \sum_{j\le\delta n}\binom nj D^j
+                     \le 2^{n[h_2(\delta)+\delta\log D]} .
+\]
+There are polynomials of this degree that approximate $\Pi^{\ten n}$ in operator norm within $e^{-\xi n}$, for a fixed $\xi>0$. Here are details. Choose a sufficiently small $0<\eta<\delta/3$, set $t=\lfloor\eta n\rfloor$, $s=\lfloor\delta n\rfloor-t$, and use the Chebyshev polynomial $T_s$ in
+\[
+ P(x)=\prod_{j=1}^t(1-x/j)
+ \frac{T_s((n+t-2x)/(n-t))}{T_s((n+t)/(n-t))}.
+\]
+Then $P(0)=1$ and $P$ vanishes on $1,\ldots,t$. At the remaining integers through $n$, the product has modulus $\binom{x-1}{t}\le 2^{n h_2(\eta)}$. The quotient has modulus at most $2\exp(-2s\sqrt{t/n})$ by the hyperbolic cosine expression for $T_s$ and $\operatorname{arcosh}((1+u)/(1-u))\ge 2\sqrt u$. Choose $\eta$ small enough that $h_2(\eta)\ln 2<2(\delta-\eta)\sqrt\eta$. This proves the approximation on the spectrum of $K$.
+
+If a trial vector had projected norm at least $e^{-\xi n/2}$, applying $P(K)$ and normalizing would approximate its normalized projection in norm to $o(1)$. Yet the approximant has entanglement entropy at most $n[R+h_2(\delta)+\delta\log D]$ by its Schmidt rank, and the range vector has at least $nh$. Entropy continuity gives a contradiction for large $n$. This proves the stated mass estimate.
+
+For any output, eigenvalues after the leading $\lfloor 2^{nR}\rfloor$ are at most $2^{-nR}$. Thus its $\alpha$-moment is at most $e^{-\kappa n}+2^{-(\alpha-1)nR}$. Taking the limit over $n$ yields $h^{(\alpha)}\ge R$ for $0<\alpha-1<\kappa/(R\ln 2)$. Let $R$ increase to $h$ and use $0\le h^{(\alpha)}\le h$, which also handles $h=0$.
+\end{proof}
+
+A stronger conclusion, uniform in $n$, follows from Cheng and Tomamichel~\cite[Lemma~9 and Proposition~14]{CT}. To see the implication, extend $\mn$ by a measured sender control for output Weyl displacements, obtaining $\mc$. Uniform displacements give $\chi_n(\mc)=n\log d-nh_n(\mn)$ as in~\eqref{e:twirl}. Apply~\cite[Eq.~(51), pp.~11--12]{CT} to the product Weyl orbit of an order-$\alpha$ minimizing output of $\mn^{\ten n}$. In that formula the maximum of the sandwiched norms is convex in the comparison state and invariant under those displacements. Averaging the comparison state makes it tracial, hence optimal. The resulting order-$\alpha$ information of this family is $n\log d-nh_n^{(\alpha)}(\mn)$, a lower bound on the order-$\alpha$ optimum for $\mc^{\ten n}$. Thus~\cite[Eq.~(120), pp.~19--20]{CT} gives $0\le h_n-h_n^{(\alpha)}\le\eps_c(\alpha)$ with $\eps_c(\alpha)\to0$ independently of $n$ for this fixed extension. The case $d=1$ is immediate. We only need Lemma~\ref{l:alpha}.
