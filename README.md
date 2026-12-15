@@ -40,7 +40,7 @@ The multiple-access paper gives one fixed degradable channel, with input dimensi
 
 The entanglement-assisted paper gives a two-sender channel, with input dimensions 2 and 6 and output dimension 4, for which no finite cutoff in the Hsieh–Devetak–Winter formula yields the full entanglement-assisted classical capacity region.
 
-The zero-error paper shows that a channel whose first $h$ uses cannot send one classical bit perfectly can still have quantum zero-error capacity $\log_2 d-o(1)$, uniformly in $h$, answering a question of Shirokov. The delayed-helper statement is an existence result for general $h$, with explicit channels for $h=1$.
+The zero-error paper shows that a channel whose first $h$ uses cannot send one classical bit perfectly can still have quantum zero-error capacity $\log_2 d-o(1)$, uniformly in $h$. The delayed-helper statement is an existence result for general $h$, with explicit channels for $h=1$.
 
 The Shannon capacity paper characterizes the sets of powers at which a graph attains its Shannon capacity as exactly the subsets of the positive integers closed under addition, and realizes every sufficiently late term $na+b$, for real algebraic $a>0$ and $b$, as the capacity of a finite connected graph.
 
