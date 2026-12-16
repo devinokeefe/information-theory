@@ -1,0 +1,145 @@
+\section{One Gaussian comparison for all channels}\label{sec:geo}
+
+The support calculation compares linear objectives. To obtain a
+single comparison for many channels and equality in all the input
+constraints we need convexity on the Gaussian side. A randomized
+choice between two Gaussian states could preserve the objectives
+but would leave an extra classical label in the memory. We give a
+construction within the profile space.
+
+\subsection{Interpolation at fixed covariance}
+For positive definite $P,T$ let
+\[
+ P\mathbin{\#}T
+   =P^{1/2}(P^{-1/2}TP^{-1/2})^{1/2}P^{1/2}.
+\]
+The use of this mean with log determinants and positive maps in
+Gaussian information theory goes back at least to
+\cite[(25)--(30)]{LHAW}. The issue here is feasibility at all
+values of $v$ with a single measure.
+
+\begin{lemma}\label{lem:means}
+For fixed $V$, the profiles of $\mathcal M_V$ are closed under
+pointwise arithmetic, harmonic and geometric means of two positive
+matrices, all with weights $1/2$.
+\end{lemma}
+\begin{proof}
+The harmonic mean is obtained by taking the arithmetic mean of the
+measures in \eqref{eq:profiles}. For the arithmetic mean first take
+finite supports without an atom at zero and realize the two pairs
+independently. Apply a balanced beam splitter to the two signals
+mode by mode. Keep the sum port and both memories, discarding the
+difference port. The retained covariance is $V$, the memory block
+of the complex pencil is block diagonal, and the two cross blocks
+are the original ones divided by $\sqrt 2$. Taking the Schur
+complement therefore averages the profiles. For general measures
+use the grids of Section~\ref{sec:measure}, then compactness to take
+one weakly convergent subsequence of the resulting measures.
+Evaluation of the profiles at each interior $v$ is continuous, so
+this same limit works at every $v$.
+
+Starting from the two given profiles, replace the pair at each
+step by their arithmetic and harmonic means. Both operations
+respect invertible congruence. At each $v$ normalize the first
+initial matrix to $I$ and diagonalize the other. In each scalar
+coordinate the two iterates have constant product and their
+nonnegative difference after the first step decreases by at least
+a factor two at each step. Their limit is the square root of the
+product. Undoing the congruence gives the geometric mean. Another
+weakly convergent subsequence realizes this limit for all $v$.
+\end{proof}
+
+For Hermitian $Z$ the condition
+\[
+ \begin{pmatrix}P&Z\\Z&T\end{pmatrix}\succeq0
+\]
+has largest solution $Z=P\mathbin{\#}T$. In the coordinates with
+$P=I$ the Schur complement gives $Z^2\preceq T$, whence
+$Z\preceq |Z|\preceq T^{1/2}$ by operator monotonicity of the
+square root, and equality is feasible. Take such blocks for the
+input profiles $D_i,\widetilde D_i$ and combine by direct sum,
+congruence on both copies by $B_j$, and addition of
+$Q_j-\ii v\Delta_j/2$ in all four blocks. The matrix added at the
+last step is positive semidefinite, as it is a tensor product
+of the all-ones two-by-two matrix with a positive semidefinite
+matrix. This proves, pointwise,
+\[
+ Y_j(D\mathbin{\#}\widetilde D)
+     \preceq Y_j(D)\mathbin{\#}Y_j(\widetilde D).
+\]
+Since $\ln\det(P\mathbin{\#}T)=(\ln\det P+\ln\det T)/2$,
+the input entropies average exactly and every output entropy is at
+most its average.
+
+\subsection{Separation and simultaneous choice}
+For a finite list put
+\begin{equation}\label{eq:upper}
+ \mathcal U=\{(s,t):\ \exists\,\mu_i\in\mathcal M_{V_i},\
+       s_i=\chi(D_i),\quad t_j\ge\chi(Y_j(D))\}.
+\end{equation}
+This is the sum of a compact set and the closed nonnegative
+orthant in the output coordinates alone. It is closed, and the
+preceding midpoint argument makes it convex. Any separating
+functional bounded below on $\mathcal U$ must have nonnegative
+output coefficients. Proposition~\ref{prop:support} therefore
+implies that every admissible vector lies in $\mathcal U$.
+Conversely every point of $\mathcal U$ is a limit of Gaussian
+product vectors with nonnegative increments in the output
+coordinates, by the grid construction.
+
+Now fix an actual state. In the compact product
+$\prod_i\mathcal M_{V_i}$ impose the equalities for its $s_i$ and
+one closed inequality for each quantum Gaussian channel, using
+its actual conditional output entropy as $t_j$. Every finite
+subcollection is feasible by the preceding argument. Compactness
+gives one tuple satisfying all these constraints. There is no
+uniform dimension constraint on the family of channels in this
+intersection.
+
+\subsection{Exact input entropies}
+The next elementary operation is useful when passing from a
+measure to finite systems.
+\begin{lemma}\label{lem:restore}
+Let independent finite-mode Gaussian pairs have signal covariances
+$V_i$ and input conditional entropies $a_i$. For any
+$|s_i|\le S(\gamma_{V_i})$ there are finite-mode Gaussian pairs
+with the same signal marginals and input conditional entropies
+$s_i$. For every channel on the signals the change in conditional
+output entropy is at most $\sum_i |a_i-s_i|$ in absolute value,
+whenever these entropies and the information differences below
+are finite.
+\end{lemma}
+\begin{proof}
+Modify one pair at a time. If $a_i<s_i$, attenuate the memory
+towards vacuum on a beam splitter, continuously up to complete
+erasure. At that endpoint the entropy is $S(\gamma_{V_i})$.
+Use continuity of finite-mode Gaussian entropy to stop at $s_i$.
+In a dilation write $L$ for the discarded port and $M'$ for all
+retained memories. For any output $Y$, including $Y=X$, the
+increase is $I(Y:L|M')$. This is nonnegative and at most
+$I(X:L|M')=s_i-a_i$ by data processing and independence of the
+pairs. The dilation with $L$ retained is an isometry on the
+original memory.
+
+If $a_i>s_i$, take a Gaussian purification of the pair and
+append its purifying system to the memory through an attenuator.
+Vary transmission from zero to one, reaching $-S(\gamma_{V_i})$
+at transmission one. At the desired transmission write $L$ for
+the additional memory and $M'$ for the original memories. The
+decrease is $I(Y:L|M')$, bounded by $a_i-s_i$ in the same way.
+When $s_i=a_i$ leave the pair unchanged. These operations preserve
+independence, which permits summing the bounds.
+\end{proof}
+
+For every actual state the desired input coordinates are in the
+stated intervals by the entropy bounds of Section~\ref{sec:measure}.
+The same holds for profiles by Gaussian approximation. Given a
+tuple of measures, approximate by finite grids and then apply
+Lemma~\ref{lem:restore}. The cost of restoration tends to zero
+for all outputs together. The corrected input coordinates are
+exact throughout, even for endpoints. Thus the closure assertion
+for \eqref{eq:upper} remains valid on any fixed slice of the input
+coordinates. Minimizing any of the objectives of
+\eqref{eq:support} on such a slice gives equality of the physical
+infimum and the corresponding profile minimum. Every approximating
+product has the exact Gaussian signal marginals.

@@ -1,0 +1,258 @@
+\section{Equality in the balanced bound}\label{ri:section}
+
+\begin{theorem}[Rigidity]\label{ri:rigidity}
+Let $m,N>0$ and let $W:\mathcal F\to L\otimes R$ be an isometry
+from the one-mode Fock space to two separable memories.
+Equality holds in \eqref{en:bound} if and only if there exist
+separable spaces $L_0,R_0$, a unit vector $\chi\in L_0\otimes R_0$
+and local isometries
+\[
+   J_L:\mathcal F\otimes L_0\longrightarrow L,\qquad
+   J_R:\mathcal F\otimes R_0\longrightarrow R
+\]
+such that, for every $\alpha\in\C$,
+\begin{equation}\label{ri:form}
+   W\ket{\alpha}=(J_L\otimes J_R)
+      \big(\ket{\alpha/\sqrt2}\otimes\ket{\alpha/\sqrt2}
+                          \otimes\chi\big),
+\end{equation}
+where each mode is grouped with its own ancillary space.
+Thus both memories must be infinite dimensional at equality.
+Their entropies may be infinite.
+\end{theorem}
+
+The key step is to test a witness on one memory against arbitrary
+contractions on the other. We give a quantitative version for use
+also in the finite-dimensional estimates. Identify $L\otimes R$
+with the Hilbert--Schmidt operators from $\overline R$ to $L$ by
+$\ell\otimes r\mapsto\ket{\ell}\bra{\bar r}$. In a matrix product
+a vector such as $\psi_z$ denotes its corresponding operator.
+An action on $R$ becomes right multiplication by the transpose.
+
+Use the notation of \eqref{re:parts} at energy $v>0$ in place of $m$.
+Put $V_z=e_z\otimes\psi_z$ and extend each bounded witness $O_i$
+on $Ei$ by the identity on the other memory. Write
+$\norm{X}_{\mu}^2=\int\norm{X(z)}^2\,d\mu(z)$ for fields of vectors.
+The witness value in \eqref{re:variational} is
+\[
+    \mathcal J_i(O_i)
+      =2\operatorname{Re} c_i-\norm{O_iV}_{\mu}^2
+                               -t\norm{O_i^*V}_{\mu}^2 .
+\]
+
+\begin{lemma}\label{ri:witness}
+For $0<t<1$ set
+\[
+   h=v+N/2,\qquad c_*=(1+t+t/h)^{-1},\qquad
+   \beta=\frac{\sqrt N\,c_*}{h},\qquad q=\frac{Nc_*}{2h}.
+\]
+Define the errors
+\begin{equation}\label{ri:errors}
+ \begin{aligned}
+    r_i(z)&=O_iV_z-c_*zV_z,\\
+    \widetilde r_i(z)&=O_i^*V_z-c_*\bar zV_z-e_z\otimes y_i(z)
+                       -\frac{\sqrt v\,c_*}{h} f_z\otimes\psi_z,\\
+    U(z)&=y_L(z)+y_R(z)-\beta\phi_z .
+ \end{aligned}
+\end{equation}
+Then
+\begin{equation}\label{ri:cost}
+   \sum_{i=L,R}\big[(1-t)\norm{r_i}_{\mu}^2
+                  +t\norm{\widetilde r_i}_{\mu}^2\big]
+       +t\norm{U}_{\mu}^2\ \le\ 2c_*-\sum_{i=L,R}\mathcal J_i(O_i).
+\end{equation}
+For every $w,z\in\C$ we also have
+\begin{equation}\label{ri:test}
+ \begin{aligned}
+   \norm{\psi_w^*y_L(z)-q(\bar w-\bar z)\psi_w^*\psi_z}_1
+      &\le\frac{\norm{\widetilde r_L(z)}+\norm{r_L(w)}}
+                       {|\langle e_w,e_z\rangle|},\\
+   \norm{y_R(z)\psi_w^*-q(\bar w-\bar z)\psi_z\psi_w^*}_1
+      &\le\frac{\norm{\widetilde r_R(z)}+\norm{r_R(w)}}
+                       {|\langle e_w,e_z\rangle|}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The centered symbols $M_i-u_i$ and their adjoints commute across
+the two memories. Hence
+$\langle y_L(z),y_R(z)\rangle=\langle x_R(z),x_L(z)\rangle$.
+Writing $\langle\cdot,\cdot\rangle_\mu$ for the integrated inner
+product, we have the exact identity
+\[
+   2c_*-\sum_i\mathcal J_i(O_i)
+      =\sum_i\big[\norm{r_i}_{\mu}^2+t\norm{\widetilde r_i}_{\mu}^2\big]
+           +t\norm{U}_{\mu}^2-2t\operatorname{Re}\langle x_R,x_L\rangle_\mu .
+\]
+Indeed, the $e_z$ component of $O_i^*V_z$ is
+$\bar u_i(z)\psi_z+y_i(z)$, and
+$\langle O_i^*V,f\otimes\psi\rangle_\mu=a_i/\sqrt v$
+by the symbol derivative. Thus expanding the squares of
+$\widetilde r_i$ contributes $-t\sum_i\norm{y_i}_\mu^2$,
+which combines with the quadratic terms in $y_L+y_R$ by commutation.
+The linear terms for each $i$ sum to
+\[
+  -2c_*\operatorname{Re}\big[(1+t)c_i+(t/h)(a_i+\sqrt N\,b_i)\big]
+  =-2\operatorname{Re}c_i
+\]
+by \eqref{re:parts}, and the constant is
+$2(1+t)c_*^2+2tv c_*^2/h^2+t\beta^2=2c_*$.
+Finally, $e_z\otimes x_i(z)$ is the orthogonal projection of
+$r_i(z)$ onto $e_z\otimes\{\psi_z\}^\perp$. Thus
+$2\operatorname{Re}\langle x_R,x_L\rangle_\mu
+\le\sum_i\norm{x_i}_{\mu}^2\le\sum_i\norm{r_i}_{\mu}^2$,
+which proves \eqref{ri:cost}.
+
+For any contraction $D$ on the opposite memory,
+\[
+   \langle V_w,D O_i^* V_z\rangle=\langle O_i V_w,D V_z\rangle .
+\]
+Substitute \eqref{ri:errors}. The two errors contribute at most
+$\norm{\widetilde r_i(z)}+\norm{r_i(w)}$, uniformly in $D$.
+Since $f_z=(a^\dagger-\sqrt v\,\bar z)e_z$,
+\[
+   \langle e_w,f_z\rangle
+          =\sqrt v(\bar w-\bar z)\langle e_w,e_z\rangle .
+\]
+Dividing by the nonzero coherent overlap leaves the pairing of
+$\psi_w$ with $D[y_i(z)-q(\bar w-\bar z)\psi_z]$, since
+$c_*(1-v/h)=q$. For $i=L$ the pairing tests the first matrix in
+\eqref{ri:test} against $D^{\mathsf T}$ in the trace. For $i=R$
+it tests the second against $D$. Taking the supremum over all
+contractions proves \eqref{ri:test} by trace norm duality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ri:rigidity}]
+An isometry of the form \eqref{ri:form} gives the balanced splitter,
+followed on each marginal by adjoining a fixed ancillary state and
+applying a local isometry. These two operations preserve mutual
+information with $E_m$ by data processing in both directions.
+Indeed, one may undo the isometry on its range, sending the
+complement to a fixed state, and discard the ancilla. This proves
+equality by Theorem~\ref{en:sharp} even for ancillary states of
+infinite entropy. For instance, squared Schmidt coefficients of
+$\chi$ proportional to $1/(j\log^2 j)$ for $j\ge2$ are summable
+and have infinite entropy by the integral test.
+
+\paragraph{Eliminating the witnesses.}
+Assume equality in \eqref{en:bound}. By strict convexity in the
+proof of Theorem~\ref{en:sharp}, both shares equal $N/2$ and both
+bounds \eqref{en:individual} are equalities. By \eqref{en:saturation}
+we can fix $0<v<m$ and $0<t<1$ with
+$\mathcal R_L(v,t)=\mathcal R_R(v,t)=c_*$.
+Choose bounded witnesses $O_{i,k}$ with
+$\mathcal J_i(O_{i,k})\to c_*$ for each $i$. Their operator norms
+need no common bound. By \eqref{ri:cost} all five errors in
+\eqref{ri:errors} tend to zero in $L^2(\mu)$. Take a subsequence
+along which the squared norms are summable, so all five converge
+to zero in norm pointwise on a common set $Z$ of full measure.
+
+Fix $w,z,p\in Z$. Multiply the first matrix difference in
+\eqref{ri:test} on the right by $\psi_p^*$, and the second,
+with $w$ replaced by $p$, on the left by $\psi_w^*$. The two
+differences tend to zero in trace norm at these fixed pairs.
+The multipliers have operator norm at most one. Add the two
+products and use $y_{L,k}(z)+y_{R,k}(z)\to\beta\phi_z$ in
+Hilbert--Schmidt norm. Since $q/\beta=\sqrt N/2$, we obtain
+\begin{equation}\label{ri:triple}
+  \psi_w^*\phi_z\psi_p^*
+    =\frac{\sqrt N}{2}(\bar w+\bar p-2\bar z)
+                             \psi_w^*\psi_z\psi_p^* .
+\end{equation}
+Continuity and density of $Z$ give \eqref{ri:triple} for all
+triples. This argument only uses convergence of the sum of the two
+$y$ fields.
+
+\paragraph{An entire operator identity.}
+Let $A(\alpha)$ be the matrix of the unnormalized coherent image
+\[
+   e^{|\alpha|^2/2}W\ket{\alpha}
+       =\sum_{n\ge0}\frac{\alpha^n}{\sqrt{n!}}W\ket n .
+\]
+The series is entire in Hilbert--Schmidt norm. At $\alpha=\sqrt N\,z$
+we have
+\[
+  \psi_z=e^{-|\alpha|^2/2}A(\alpha),\qquad
+  \phi_z=e^{-|\alpha|^2/2}\big[A'(\alpha)-\bar\alpha A(\alpha)\big],
+\]
+using $D(\alpha)\ket1=(a^\dagger-\bar\alpha)\ket\alpha$ on the
+source mode. Put $\xi=\sqrt N\,w$ and $\zeta=\sqrt N\,p$.
+In \eqref{ri:triple} the terms involving $\bar\alpha$ cancel, giving
+\[
+    \frac{d}{d\alpha}\big[A(\xi)^*A(\alpha)A(\zeta)^*\big]
+       =\frac{\bar\xi+\bar\zeta}{2}A(\xi)^*A(\alpha)A(\zeta)^* .
+\]
+Thus for $C=A(0)$ and all complex arguments,
+\begin{equation}\label{ri:entire}
+    A(\xi)^*A(\alpha)A(\zeta)^*
+       =e^{\alpha(\bar\xi+\bar\zeta)/2}A(\xi)^* C A(\zeta)^* .
+\end{equation}
+
+\paragraph{Recovering the local isometries.}
+Take a Schmidt expansion
+$W\ket0=\sum_{j\in I}\sigma_j\ell_j^0\otimes r_j^0$ with
+$\sigma_j>0$ and $\sum_j\sigma_j^2=1$. Here $I$ is finite or
+countable. For each $j$ define
+\[
+   \ell_j(\alpha)=\frac{A(\alpha)\overline{r_j^0}}{\sigma_j},
+   \qquad
+   r_j(\alpha)=\frac{\overline{A(\alpha)^*\ell_j^0}}{\sigma_j}.
+\]
+Only individual positive Schmidt coefficients occur as divisors.
+Putting $\xi=\zeta=0$ in \eqref{ri:entire} gives
+$C^*A(\alpha)C^*=C^*CC^*$. Taking matrix elements between
+$\overline{r_i^0}$ and $\ell_j^0$ yields
+\[
+  \langle\ell_i^0,A(\alpha)\overline{r_j^0}\rangle
+        =\delta_{ij}\sigma_j .
+\]
+Consequently $CA(\alpha)^*\ell_j^0=\sigma_j^2\ell_j^0$ and
+$C^*A(\alpha)\overline{r_j^0}=\sigma_j^2\overline{r_j^0}$.
+The cases with one outer argument zero in \eqref{ri:entire}
+and its adjoint give
+\begin{align*}
+   A(\xi)^*A(\alpha)C^*
+       &= e^{\alpha\bar\xi/2} A(\xi)^* CC^*,\\
+   A(\alpha)A(\xi)^*C
+       &= e^{\alpha\bar\xi/2} A(\alpha) C^*C .
+\end{align*}
+Apply the first to $\ell_j^0$ and the second to $\overline{r_i^0}$.
+Taking inner products with $\overline{r_i^0}$ and $\ell_j^0$,
+respectively, and using the reversal of inner products by
+conjugation gives
+\begin{equation}\label{ri:gram}
+  \langle\ell_i(\xi),\ell_j(\alpha)\rangle
+   =\langle r_i(\xi),r_j(\alpha)\rangle
+   =\delta_{ij}e^{\alpha\bar\xi/2}.
+\end{equation}
+Likewise, taking the matrix element of \eqref{ri:entire} between
+$\overline{r_i^0}$ and $\ell_j^0$ and dividing by $\sigma_i\sigma_j$
+gives
+\begin{equation}\label{ri:mixed}
+    \langle\ell_i(\xi),A(\alpha)\overline{r_j(\zeta)}\rangle
+       =\delta_{ij}\sigma_j e^{\alpha(\bar\xi+\bar\zeta)/2}.
+\end{equation}
+Indeed the matrix element of $A(\xi)^* C A(\zeta)^*$ is
+$\delta_{ij}\sigma_j^3$.
+
+Take $L_0,R_0$ to be copies of $\ell^2(I)$. By \eqref{ri:gram}
+the two assignments
+\[
+  J_L\big(\ket{\alpha/\sqrt2}\otimes\ket j\big)
+       =e^{-|\alpha|^2/4}\ell_j(\alpha),\qquad
+  J_R\big(\ket{\alpha/\sqrt2}\otimes\ket j\big)
+       =e^{-|\alpha|^2/4}r_j(\alpha)
+\]
+preserve all inner products. Coherent vectors span a dense
+subspace by their power series, so these assignments extend by
+linearity and continuity to isometries on the full tensor spaces.
+For fixed $\alpha$ the matched tensor products of their displayed
+images are orthonormal as $j$ varies. By \eqref{ri:mixed} with
+$\xi=\zeta=\alpha$, the coefficient of $W\ket\alpha$ along
+the $j$th such product is exactly $\sigma_j$. The squared
+coefficients sum to one, leaving no orthogonal component.
+This proves \eqref{ri:form} with
+$\chi=\sum_j\sigma_j\ket j\otimes\ket j$ and exhibits a full
+Fock space in each memory.
+\end{proof}

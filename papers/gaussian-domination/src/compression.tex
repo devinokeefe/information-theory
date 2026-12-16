@@ -1,0 +1,334 @@
+\section{A uniform bound on the number of memory modes}\label{sec:compress}
+
+We give one finite approximation that works for every output channel.
+The estimate uses a relative error for the input profiles. After the
+channel, the rank of the part coming from the signals controls the
+change of the log determinant.
+
+\begin{theorem}[Uniform memory bound]\label{th:compress}
+Let $\rho$ satisfy the covariance bounds of Theorem~\ref{th:main}
+and the conditional independence condition~\eqref{eq:ind}.
+Put $R=\sum_i r_i$ and let $0<\eps\le1$. There is a product
+$\sigma=\bigotimes_i\sigma_{X_iM_i}$ of centered Gaussian pairs
+with $m_i$ modes in each $M_i$ such that
+\[
+ \sigma_{X_i}=\gamma_{V_i},\qquad
+ S(X_i|M_i)_\sigma=S(X_i|M)_\rho,\qquad
+ m_i\le r_i\big\lfloor(1+\ln(1/\eps))^2\big\rfloor .
+\]
+With $M_G$ the collection of all $M_i$, the same product satisfies
+\begin{equation}\label{cp:uniform}
+ S(Y|M_G)_\sigma\le S(Y|M)_\rho+\eps R
+\end{equation}
+for every Gaussian channel on the joint signals with finitely many
+output modes and classical coordinates, including the classical and
+hybrid outputs of Section~\ref{sec:hybrid}.
+The output dimensions, matrices and energies may vary without a common
+bound. No uniform bound on the memory energy is asserted.
+\end{theorem}
+
+The coefficient one in the total bound $R(1+\ln(1/\eps))^2$ is
+necessary over the stated range of $\eps$. At $\eps=1$, take a mixed
+thermal signal of one mode with a purifying memory. Matching its negative
+conditional entropy requires at least one memory mode. For small $\eps$,
+Theorem~\ref{th:cost} proves necessity of the squared logarithm
+up to absolute factors.
+
+Z.~He~\cite[Proposition~13, pp.~42--43, (181)--(187)]{HePredict}
+constructs a Gaussian channel acting on a given finite-mode Gaussian
+memory. For a fixed faithful Gaussian source of $r$ modes and a fixed
+Gaussian relevance channel, the restriction preserves each of the two
+mutual informations of the memory, one with the source and one with
+the output, to accuracy $\delta$ using $O(r\ln^2(1/\delta))$ modes.
+The projection space in
+(185) there uses only the source and memory data. The error estimates
+in (182) involve the respective dimensions and covariances of the
+source and output. We also use a projection to approximate
+a resolvent. Here we compress the matrix measure of the signal and
+construct a new extension with the exact input conditional entropies.
+The theorem imposes no processing relation between the two memories.
+
+The rational trial space and the product controlling its error
+belong to a classical approximation method. Compare Newman's
+construction \cite{Newman}, separated approximation of the
+Hilbert kernel \cite{Oseledets} and rational Krylov projection
+for Stieltjes matrix functions \cite{MR}. Here the trial space
+must also preserve two moments and a reflection symmetry, and
+the mode count includes removing mass at zero.
+
+\subsection{Compression of a matrix measure}
+Write
+\[
+ a=\ln(1/\eps),\qquad n=\lfloor(1+a)^2\rfloor .
+\]
+For now choose any list $\alpha_1,\ldots,\alpha_n$ in $(-1,1)$
+invariant under negation, including multiplicities. Define
+\[
+ P(x)=\prod_{j=1}^n(1+\alpha_j x),\qquad
+ F(x)=\prod_{j=1}^n(x+\alpha_j),\qquad
+ b(v)=(-1)^n\prod_{j=1}^n\frac{v-\alpha_j}{1-v\alpha_j}.
+\]
+Thus $P$ is even and strictly positive on $[-1,1]$. Since
+$(1-v\alpha)^2-(v-\alpha)^2=(1-v^2)(1-\alpha^2)>0$ for
+$|v|,|\alpha|<1$, the error function
+$\ell(v)=-\ln(1-|b(v)|^2)$ is finite on $(-1,1)$.
+
+Consider one group with $d=2r$ and $\mu\in\mathcal M_V$. Use $A,L$
+for its two moments in~\eqref{eq:moments}. In the Hilbert space of
+vector functions with inner product $\int f^\dagger d\mu\,g$, modulo
+null vectors, take the subspace
+\[
+ \cH_\mu=\{p/P\mid p\text{ is a }\C^d\text{-valued polynomial of degree at most }n\}.
+\]
+It contains all constants and has dimension at most $d(n+1)$.
+Write $Ec$ for the constant function $c$ and $T$ for multiplication
+by $x$ compressed to $\cH_\mu$. This Hermitian contraction gives
+a finite matrix measure
+\begin{equation}\label{cp:spectral}
+ (\Pi\mu)(U)=E^\dagger\ind_U(T)E .
+\end{equation}
+Indeed $E^\dagger E=A$ and $E^\dagger T E=L$. The antiunitary
+involution $f(x)\mapsto\overline{f(-x)}$ preserves $\cH_\mu$,
+sends $Ec$ to $E\bar c$ and sends $T$ to $-T$. This proves the
+reflection property, so $\Pi\mu\in\mathcal M_V$. We allow a zero atom
+at this stage.
+
+\begin{lemma}\label{cp:projection}
+The information of the compressed measure satisfies
+\begin{equation}\label{cp:relative}
+ e^{-\ell(v)} I_\mu(v)\preceq I_{\Pi\mu}(v)\preceq I_\mu(v).
+\end{equation}
+For any $\mu_0,\mu_1\in\mathcal M_V$ the map
+$t\mapsto\chi(D_{\Pi((1-t)\mu_0+t\mu_1)})$ is continuous on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+For $c\in\C^d$ we have
+\begin{align}
+ \tfrac12 c^\dagger I_{\Pi\mu}(v)c
+ &=\langle TEc,(I+vT)^{-1}TEc\rangle \nonumber\\
+ &=\sup_{w\in\cH_\mu}
+ \left(2\operatorname{Re}\int (xc)^\dagger d\mu\,w
+             -\int(1+vx)w^\dagger d\mu\,w\right).
+ \label{cp:variational}
+\end{align}
+The projection in $TEc$ may be dropped when paired with $w$.
+Completing the square shows that the unrestricted optimum is
+$\tfrac12 c^\dagger I_\mu(v)c$, attained by $w_*(x)=xc/(1+vx)$.
+The loss at $w$ is the squared norm of $w-w_*$ for the measure
+$(1+vx)d\mu(x)$.
+
+For $v\ne0$ use
+\[
+ w(x)=\frac{xc}{1+vx}\left(1-b(v)\frac{F(x)}{P(x)}\right).
+\]
+The polynomial $P-b(v)F$ vanishes at $-1/v$. Dividing it by $1+vx$
+leaves degree at most $n-1$, so $w\in\cH_\mu$. Each factor of $F/P$
+has modulus at most one since
+$(1+\alpha x)^2-(x+\alpha)^2=(1-x^2)(1-\alpha^2)\ge0$.
+The loss is therefore at most $|b(v)|^2$ times the unrestricted
+optimum. This gives~\eqref{cp:relative}, also at zero by continuity.
+
+For a segment of measures the supremum in~\eqref{cp:variational}
+can be taken over the same class of rational functions $p/P$ for
+all $t$, even when the null space changes. It is a supremum of
+continuous affine functions of $t$. It is finite, convex and lower
+semicontinuous, hence continuous in the interior and also at the
+endpoints by the chord upper bound. Polarization gives continuity
+of the matrix at each $v$. The common envelope~\eqref{eq:envelope}
+then gives continuity of $\chi$ by dominated convergence.
+\end{proof}
+
+\subsection{Choice of the rational functions}
+\begin{lemma}\label{cp:grid}
+For $a<1$ take all $\alpha_j=0$. For $a\ge1$ put $s=a/2$,
+$h=a/(n-1)$ and
+\[
+ t_j=-s+(j-1)h,\qquad \alpha_j=\tanh t_j,\qquad 1\le j\le n .
+\]
+Then $\langle\ell\rangle\le15\eps/16$.
+\end{lemma}
+
+\begin{proof}
+By symmetry $\langle\ell\rangle=\int_0^1\ell(v)\,dv$. If $a<1$ then
+$n\in\{1,2,3\}$ and
+\[
+ \int_0^1-\ln(1-v^{2n})\,dv=\sum_{k\ge1}\frac1{k(2nk+1)} .
+\]
+For $n=1$ the integral is $2-2\ln2$. For $n\ge2$ it is at most
+$61/(72n)$ by $\sum k^{-2}\le1+1/4+1/9+1/3=61/36$.
+Thus for $n=1,2,3$ respectively, the bounds after division by $\eps$
+are
+\[
+ e^{\sqrt2-1}(2-2\ln2),\qquad
+ e^{\sqrt3-1}\frac{61}{144},\qquad e\frac{61}{216}.
+\]
+All are less than $15/16$. Indeed $\ln2\ge2(1/3+1/81+1/1215)>0.693$
+by the series for $\operatorname{arctanh}(1/3)$, and
+$e^x\le1+x+x^2/(2(1-x/3))$ for $0\le x\le1$ by the exponential
+series. Use $x=5/12,3/4,1$ as upper bounds on the three exponents.
+
+Suppose $a\ge1$. Then $n-1\ge a^2+2a-1\ge a(a+1)$ and
+$h\le1/(a+1)\le1/2$. Write $v=\tanh y$, $y\ge0$, and put
+$Z(y)=\sum_j e^{-2|y-t_j|}$. We have
+\begin{equation}\label{cp:product}
+ |b(\tanh y)|^2=\prod_j|\tanh(y-t_j)|^2\le e^{-4Z(y)} .
+\end{equation}
+In fact $-\ln|\tanh z|=\ln((1+u)/(1-u))\ge2u$ for
+$u=e^{-2|z|}$, with the limiting interpretation at zero.
+
+For $0\le y\le s$ integrate $e^{-2|y-t|}$ on the interval of width
+$h$ centered at $t_j$. The integral is at most
+$e^{-2|y-t_j|}\sinh h$, by
+$|y-t|\ge|y-t_j|-\sigma(t-t_j)$ with
+$\sigma\in\{-1,1\}$ chosen so $\sigma(y-t_j)=|y-t_j|$.
+The intervals cover $[-s,s]$. Hence
+\[
+ 4Z(y)\ge\frac4{\sinh h}\int_{-s}^s e^{-2|y-t|}\,dt
+ \ge\frac{2(1-e^{-4s})}{\sinh h}
+ \ge\tfrac32(a+1).
+\]
+The integral is $1-e^{-2s}\cosh(2y)$. The final estimate uses
+$e^2>7$ and $\sinh(h)/h\le1+\sum_{k\ge1}4^{-k}/6=19/18$.
+By~\eqref{cp:product} and $-\ln(1-u)\le u/(1-u)$,
+\[
+ \int_0^{\tanh s}\ell(v)\,dv
+ \le\frac{e^{-3(a+1)/2}}{1-e^{-3}}
+ \le\eps\frac{e^{-2}}{1-e^{-3}}<\eps/6 .
+\]
+
+For $y\ge s$ we have $Z(y)=C e^{-2(y-s)}$, where
+$C=\sum_{j=0}^{n-1}e^{-2jh}\ge1+e^{-1}>4/3$. Use
+$dv\le4e^{-2y}\,dy$ and substitute $z=e^{-2(y-s)}$ to obtain
+\begin{align*}
+ \int_{\tanh s}^1\ell(v)\,dv
+ &\le 2e^{-2s}\int_0^1-\ln(1-e^{-4Cz})\,dz\\
+ &\le\frac{\eps}{2C}\sum_{k\ge1}\frac1{k^2}
+ \le\frac{\eps}{C}<3\eps/4 .
+\end{align*}
+The middle inequality integrates the nonnegative logarithm series
+term by term and extends the integrals to infinity. The two estimates
+sum to less than $15\eps/16$.
+\end{proof}
+
+\subsection{Realization and the uniform output estimate}
+\begin{proof}[Proof of Theorem~\ref{th:compress}]
+By Theorem~\ref{th:profile} and Section~\ref{sec:hybrid} choose one
+tuple $\mu_i\in\mathcal M_{V_i}$ giving
+$\chi(D_{\mu_i})=s_i=S(X_i|M)_\rho$ and simultaneous output lower
+bounds for $\rho$. We first adjust each compressed measure so it
+can be realized with the stated number of modes. We keep its entropy
+slightly below the target whenever the target exceeds the minimum.
+This allows us to reach the target using only attenuation of the
+realized memory.
+
+\paragraph{Interpolation.}
+For one group suppress the index $i$ and write $s_X$ for $s_i$.
+Recall $|s_X|\le S(\gamma_V)$ from Section~\ref{sec:measure}.
+Let $\eta$ put masses $(A\pm L)/2$ at $\pm1$, respectively.
+In Lemma~\ref{lem:realize} these atoms use only vacuum modes, so
+the pair is pure and $\chi(D_\eta)=-S(\gamma_V)$. Also
+$I_\eta(v)\succeq I_\mu(v)$, since $2x^2/(1+vx)$ is convex in $x$
+with second derivative $4/(1+vx)^3$ and the integral of its chord
+depends only on the two prescribed moments. If
+$s_X=-S(\gamma_V)$, use $\eta$ directly. Its positive atom has rank
+at most $2r$, so the memory needs at most $r$ modes.
+
+In all other cases set $\mu_t=(1-t)\mu+t\eta$. By
+Lemma~\ref{cp:projection}, for every $t\in[0,1]$,
+\begin{equation}\label{cp:segment}
+ D_{\Pi\mu_t}(v)\preceq e^{\ell(v)}D_{\mu_t}(v)
+                    \preceq e^{\ell(v)}D_\mu(v).
+\end{equation}
+At $t=0$ we have $\chi(D_{\Pi\mu})\ge s_X$ by~\eqref{cp:relative}.
+At $t=1$ the compression is exact since linear vector polynomials
+divided by $P$ interpolate all data on $\{-1,1\}$. Continuity in
+Lemma~\ref{cp:projection} gives a $t$ with
+\begin{equation}\label{cp:undershoot}
+ s_X-r\eps/32<\chi(D_{\Pi\mu_t})<s_X .
+\end{equation}
+
+\paragraph{Removal of zero eigenvalues.}
+Use $T,E$ from~\eqref{cp:spectral} for $\mu_t$. Choose an
+orthonormal basis fixed by reflection-conjugation, so that $E$ is
+real and the Hermitian matrix $T$ is purely imaginary. Such a basis
+is obtained from the real fixed subspace by orthonormalization.
+Extend $T,E$ by zeros to ambient dimension $d(n+1)$. The range of
+$E$ has dimension $d$ since $E^\dagger E=A\succ0$. In real
+orthonormal coordinates adapted to this range, let $T_{00}$ be
+the compression of $T$ to the range. It is invertible because
+$E^\dagger T E=L=-\ii J$ is invertible.
+The orthogonal complement has even dimension $dn$. Put
+\[
+ T_\tau=(1-\tau)T+\tau\big(T_{00}\oplus\ii J_{dn/2}\big),
+ \qquad 0\le\tau\le1 .
+\]
+These are purely imaginary Hermitian contractions with
+$E^\dagger T_\tau E=L$. The determinant is a polynomial in $\tau$
+nonzero at one, so there are arbitrarily small positive $\tau$
+with $T_\tau$ invertible. For these choices
+\[
+ \nu_\tau(U)=E^\dagger\ind_U(T_\tau)E
+\]
+belongs to $\mathcal M_V$ and has no zero atom. Its sum of positive
+atom ranks is at most the dimension of the positive spectral subspace
+of $T_\tau$. Conjugation pairs the positive and negative eigenvalues,
+so this dimension is $d(n+1)/2=r(n+1)$. By Lemma~\ref{lem:realize},
+at most $rn$ modes remain for the memory after allocating the $r$
+signal modes.
+
+Write $D_*=D_{\Pi\mu_t}$. By finite-dimensional functional calculus
+$D_{\nu_\tau}(v)\to D_*(v)$ for every $-1<v<1$. The envelope
+\eqref{eq:envelope} gives convergence of $\chi$ and also
+\[
+ \langle\beta_\tau\rangle\longrightarrow0,\qquad
+ \beta_\tau(v)=\max\{0,\ln\lambda_{\max}
+      (D_*^{-1/2}D_{\nu_\tau}D_*^{-1/2})\}.
+\]
+Indeed $\beta_\tau(v)$ is bounded above by
+$\ln(2\norm A^2/(1-|v|))$, an integrable function independent of
+$\tau$. Choose the perturbations small enough that
+\eqref{cp:undershoot} holds with $\nu_\tau$ in place of $\Pi\mu_t$,
+and the sum $\beta$ of these nonnegative errors over all groups
+satisfies $\langle\beta\rangle\le\eps/32$. Use error zero for the
+groups realized directly by $\eta$.
+
+\paragraph{Comparison at every output.}
+Let $D=\bigoplus_iD_{\mu_i}$ and let $\widetilde D$ be the direct
+sum of the realized profiles. We have
+$\widetilde D\preceq e^{\ell+\beta}D$ by~\eqref{cp:segment} and
+the definition of $\beta$. For any channel in the theorem set
+\[
+ G=BDB^\top+Q-\ii v\Delta/2,\qquad
+ \widetilde G=B\widetilde D B^\top+Q-\ii v\Delta/2 .
+\]
+These are the output profiles of~\eqref{eq:outprofile} and its
+hybrid version. Any additive normalization for classical coordinates
+cancels in the difference of the two entropy formulas. At interior
+$v$ we have $Q-\ii v\Delta/2\succeq(1-|v|)Q$, and $G\succ0$ by
+$BB^\top+Q\succ0$. Thus
+\[
+ G^{-1/2}\widetilde G G^{-1/2}
+ \preceq I+(e^{\ell+\beta}-1)P_B,\qquad
+ 0\preceq P_B=G^{-1/2}BDB^\top G^{-1/2}\preceq I .
+\]
+At most $2R$ eigenvalues of $P_B$ are nonzero. Taking log
+determinants gives $\ln\det\widetilde G-\ln\det G\le2R(\ell+\beta)$.
+Thus the entropy increase over the profile bound for $\rho$ is at most
+\[
+ R\langle\ell+\beta\rangle
+ \le R\eps\left(\frac{15}{16}+\frac1{32}\right)
+\]
+by Lemma~\ref{cp:grid}, uniformly over the outputs.
+
+Finally, for every group whose entropy is below $s_i$, attenuate its
+memory continuously toward vacuum until the entropy reaches $s_i$.
+This is possible by~\eqref{cp:undershoot} and $s_i\le S(\gamma_{V_i})$.
+The attenuation in Lemma~\ref{lem:restore} keeps the same number of
+memory modes, discarding the other ports. The increase at any output
+is bounded by the sum of the individual entropy increases, at most
+$R\eps/32$. This proves~\eqref{cp:uniform} with the required mode
+bound and exact signal marginals.
+\end{proof}
+
+

@@ -1,0 +1,159 @@
+\section{Signal and memory}\label{sec:measure}
+
+\subsection{Conventions and elementary bounds}
+All systems are separable Hilbert spaces and states are normal. On $r$ modes write
+\[
+ R=(Q_1,P_1,\ldots,Q_r,P_r)^\top,\qquad
+ J=J_r=\bigoplus_{a=1}^r\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Thus $[R_a,R_b]=\ii J_{ab}$, the vacuum covariance is $I/2$, and the
+number operator is $(R^\top R-r)/2$. Covariances are centered and
+symmetrized. We suppress displacement vectors when computing entropies.
+A Gaussian state $\gamma_V$ is centered with characteristic function
+$\exp(-z^\top Vz/2)$ on $\exp(\ii z^\top R)$, where
+$V+\ii J/2\succeq0$. We use finite-mode symplectic
+diagonalization and implementation of symplectic maps by Gaussian
+unitaries, as in \cite{DPT,FDP}.
+
+Write $g(t)=(t+1)\ln(t+1)-t\ln t$ with $g(0)=0$.
+Maximal entropy at photon number $rN$ is $r g(N)$, by relative
+entropy to a product of thermal states. It follows that
+$S(\rho)\le S(\gamma_V)$ if the covariance is $V$. Indeed in
+symplectic coordinates each mode has its thermal energy, and
+any pure modes factor off. If the covariance is smaller one can
+first add a random displacement of the covariance difference.
+
+For finite $S(U)$ define
+$S(U|M)=S(U)-I(U:M)$ by relative entropy. We use
+$|S(U|M)|\le S(U)$, the chain rule, strong subadditivity, and data
+processing on the memory, also when $S(M)$ is infinite
+\cite{ShiCorr,Shi}. In these applications all unconditioned signal
+entropies are finite. We recall the uniform continuity fact that we
+need \cite{Winter}. On $r$ signal modes of bounded energy the
+conditional entropy is uniformly continuous in trace distance,
+independently of the memory. For instance, dephase across the cut
+at total photon number $K$. With tail mass $p$ the cost of dephasing
+is at most the binary entropy $h_2(p)$ by copying the cut to a
+binary register. The conditional entropy of the resulting block
+state is the average within blocks plus a term between $0$ and
+$h_2(p)$. If the total mean is at most $E$, the tail contribution
+has absolute value at most $p r g(E/(pr))$, with zero understood at
+$p=0$. Now $p\le E/(K+1)$. On the lower block the finite signal
+bound of \cite{Winter} applies. First fix a large $K$ and then take
+the trace distance sufficiently small. This also gives
+continuity along trace convergent sequences under a common energy
+bound. In particular one may compress $M$ to increasing finite-rank
+subspaces and normalize.
+
+\subsection{A space of matrix measures}
+Write $\langle f\rangle=\tfrac12\int_{-1}^1 f(v)\,dv$.
+For a positive definite matrix function $D$ of size $d$ put
+\begin{equation}\label{eq:chi}
+ \chi(D)=\frac d2+\frac12\langle\ln\det D(v)\rangle .
+\end{equation}
+Here and below positive definiteness is required only on $(-1,1)$.
+For $d=2r$, let $\mathcal M_V$ comprise the positive Hermitian matrix
+measures $\mu$ on $[-1,1]$ satisfying
+\begin{equation}\label{eq:moments}
+ \mu(-E)=\overline{\mu(E)},\qquad
+ \int d\mu=2JVJ^\top=:A,\qquad \int x\,d\mu=-\ii J=:L .
+\end{equation}
+The bar denotes entrywise conjugation. Define the matrix functions
+\begin{equation}\label{eq:profiles}
+ I_\mu(v)=\int\frac{2x^2}{1+v x}\,d\mu(x),\qquad
+ D_\mu(v)=I_\mu(v)^{-1}.
+\end{equation}
+We call $D_\mu$ the profile. For a single Gaussian source, He
+\cite[Appendices~F.2 and~O, (204)--(207)]{HePredict} already
+represents the memory dependence of a supporting objective by
+positive weights on paired spectral frequencies under one common
+constraint. The space $\mathcal M_V$ is a matrix-measure form of that
+idea with exact moment constraints. The endpoint masses $(A\pm L)/2$ at
+$\pm1$ are admissible by the uncertainty relation. Positivity,
+bounded trace mass and weakly closed constraints give compactness.
+In particular no bound on an auxiliary energy enters this parametrization.
+
+For a unit vector $z$ put $w=Lz$. Matrix measure Cauchy--Schwarz gives
+\[
+ 1=\left|w^\dagger\int x\,d\mu\,z\right|^2
+   \le (w^\dagger A w)\left(z^\dagger\int x^2\,d\mu\,z\right).
+\]
+Indeed this is ordinary Cauchy--Schwarz on vector functions with
+inner product induced by $\mu$. Bounding the denominator in
+\eqref{eq:profiles} gives
+\begin{equation}\label{eq:envelope}
+ \frac{1-|v|}{2\norm A}I_d\preceq D_\mu(v)\preceq \norm A I_d .
+\end{equation}
+Weak limits give pointwise convergence at every interior $v$,
+and the logarithm of the determinant is dominated by a constant
+times $1+|\ln(1-|v|)|$ on bounded covariance sets.
+These facts give continuity of \eqref{eq:chi}.
+
+Finitely supported measures with no atom at zero are dense even
+when $V+\ii J/2$ is singular. Take symmetric grids containing $\pm1$
+and omitting zero, with mesh going to zero. Divide the matrix
+mass at $x$ between neighboring nodes by affine interpolation
+so the weights are nonnegative and have barycenter $x$. This
+preserves both matrix moments and reflection. Testing against
+continuous functions proves weak convergence.
+
+\subsection{Physical realization}
+If a Gaussian covariance $W$ on $n$ modes has symplectic values
+$b_l\ge1/2$, then
+\begin{equation}\label{eq:entropy-integral}
+ S(\gamma_W)=\sum_{l=1}^n g(b_l-1/2)
+             =\chi(W-\ii vJ_n/2).
+\end{equation}
+Indeed symplectic diagonalization preserves the determinant,
+and $1+\langle\ln(b+v/2)\rangle=g(b-1/2)$ by integration.
+Consequently, for a Gaussian pair $XM$ of covariance $W$, its
+conditional entropy is $\chi(D)$ for the Schur complement $D$ of
+the memory block in $W-\ii vJ_n/2$.
+
+\begin{lemma}\label{lem:realize}
+For $\mu\in\mathcal M_V$ of finite support with no zero atom,
+$D_\mu$ is the Schur complement of a Gaussian pair with signal
+covariance exactly $V$. The total number of modes required is
+$\sum_{x>0}\rank\mu(\{x\})$.
+Conversely, every such Schur complement from finitely many modes
+has a representation of this form.
+\end{lemma}
+
+\begin{proof}
+At each $x>0$ split the mass into rank-one terms $zz^\dagger$,
+one per rank dimension, and use their conjugates at $-x$. For
+each term take an independent thermal mode of variance $1/(2x)$
+and form the real block
+\[
+ C_z=\sqrt{2x}\,[\,\operatorname{Re}z,\ \operatorname{Im}z\,].
+\]
+Concatenate horizontally to obtain $C$, and write $W_0,J_0$ for the
+total thermal covariance and commutation matrix. The moments give
+\[
+ C J_0 C^\top=J,\qquad C W_0 C^\top=J V J^\top .
+\]
+The two contributions of each block are respectively
+$\ii x(zz^\dagger-\overline{zz^\dagger})$ and
+$(zz^\dagger+\overline{zz^\dagger})/2$.
+Complete the rows $-JC$ to a symplectic matrix $S$ by taking a
+symplectic basis of their symplectic orthogonal complement.
+After $S$ the full covariance $W=SW_0S^\top$ has signal block $V$.
+The first $d$ columns of $S^{-1}=-J_0S^\top J_0$ are $J_0 C^\top$.
+Since $W_0$ commutes with $J_0$, the signal block of the inverse is
+\[
+ [(W-\ii vJ_0/2)^{-1}]_{XX}
+   =C(W_0-\ii vJ_0/2)^{-1}C^\top .
+\]
+A thermal block in the inverse on the right is
+\[
+ 2x\left(\frac{I_2-\ii J_1}{2(1+v x)}
+         +\frac{I_2+\ii J_1}{2(1-v x)}\right).
+\]
+As $C_z(I_2-\ii J_1)C_z^\top=2xzz^\dagger$, summation gives
+$I_\mu(v)$. Inverting proves the claim. For the converse use
+the symplectic diagonalization $W=SW_0S^\top$ and set $C=JS_X$
+where $S_X$ consists of the signal rows of $S$. Write each pair
+of columns in the displayed real block form using $x=1/(2b_l)$.
+The same calculations recover both moments and the desired
+Schur complement.
+\end{proof}

@@ -1,0 +1,149 @@
+\begin{abstract}
+We prove the finite-energy squashed entanglement formulas conjectured
+by De Palma for a squeezed thermal state and for the pure-loss and
+quantum-limited amplifier channels on two-mode squeezed inputs.
+These inputs maximize the channel quantity at each energy.
+The main inequality concerns two memories obtained by dividing a
+coherent signal by an arbitrary isometry. A single division of the
+mean photon number gives sharp lower bounds on both conditional
+entropies at every output energy. Equality in the sum at positive
+energies forces a balanced beam splitter up to local isometries
+and an independent ancillary state. We determine the exponential
+rate at which the optimum is approached as the dimension of one
+memory grows. The argument allows infinite memory entropies.
+\end{abstract}
+\maketitle
+\noindent{\small This manuscript was developed in an AI research session.
+It has not undergone journal peer review or formal verification.}
+
+\section{Finite-energy formulas}\label{in:section}
+
+Splitting a single optical mode equally with a vacuum port gives
+useful upper bounds on squashed entanglement. To show that a bound
+of this kind is exact, one must compare the splitter with every
+possible extension of the state. Equivalently, an adversary can
+divide a purifying mode between two quantum memories by any
+isometry. Here we obtain sharp conditional entropy bounds for
+both memories, with equality conditions and a quantitative
+limit on what a memory of a given dimension can do.
+
+Use natural logarithms, and write
+\[
+        g(x)=(x+1)\log(x+1)-x\log x,\qquad x\ge0 ,
+        \qquad 0\log0=0 .
+\]
+This is the entropy of the one-mode thermal state $\tau_x$ with
+mean photon number $x$. Write $\phi_x$ for its two-mode squeezed
+purification. All Hilbert spaces are separable. We take the ordinary
+squashed entanglement
+\[
+ E_{\rm sq}(\rho_{BE})=\tfrac12\inf_{\rho_{BEL}}I(B:E\mid L),
+\]
+where the infimum is over all normal extensions. We use the
+extended conditional mutual information of \cite[Theorem~2]{ShiCorr}
+and the extension definition in \cite{Shi}. The signal marginals and the references of pure input states
+used below have finite entropy.
+There is no energy, entropy or dimension restriction on $L$
+unless explicitly stated.
+
+\begin{theorem}[Squeezed thermal state]\label{in:state}
+Let $U_\kappa$ be the isometry of the quantum-limited amplifier
+of gain $\kappa\ge1$, with the second input in the vacuum and
+both outputs retained. For $N\ge0$,
+\begin{equation}\label{in:value}
+ E_{\rm sq}(U_\kappa\tau_N U_\kappa^*)
+     =g\big((\kappa-1)(N+1)+N/2\big)-g(N/2).
+\end{equation}
+The extension obtained by splitting the purifying mode equally
+with a vacuum mode and retaining either output attains this value.
+\end{theorem}
+
+Let $\mathcal L_\eta$ be the pure-loss channel with transmissivity
+$\eta\in[0,1]$, and $\mathcal A_\kappa$ the amplifier channel
+obtained by keeping the signal output of $U_\kappa$. For either
+channel $\mathcal N$ let
+\[
+ E_{\rm sq}(\mathcal N,E)
+   =\sup_{\psi_{AS}} E_{\rm sq}
+             \big((\id_A\otimes\mathcal N)(\psi_{AS})\big)
+\]
+where $S$ has mean photon number at most $E$ and $A$ is an
+arbitrary reference. Pure states suffice by purification and
+local monotonicity on $A$ \cite[(45)--(51)]{DSW}. We use $E$
+for the energy budget in channel formulas and for a mode label
+in state formulas.
+
+\begin{theorem}[Channel values]\label{in:channel}
+For every $0\le E<\infty$ the input $\phi_E$ attains the two
+suprema and
+\begin{align}
+ E_{\rm sq}(\mathcal L_\eta,E)
+   &= g\big((1+\eta)E/2\big)-g\big((1-\eta)E/2\big),\\
+ E_{\rm sq}(\mathcal A_\kappa,E)
+   &= g\big(E+(\kappa-1)(E+1)/2\big)
+                -g\big((\kappa-1)(E+1)/2\big).
+\end{align}
+\end{theorem}
+
+\subsection{What was known}
+
+The proposed values and the corresponding Gaussian extensions
+are due to earlier work. De Palma \cite[Theorem~1 and
+Corollary~1]{DP} conjectured equality in the upper bounds just
+after (22) and (41), respectively. Theorem~\ref{in:state} and the
+squeezed-input evaluations of Theorem~\ref{in:channel} give those
+equalities. The unconstrained channel values were already obtained
+in \cite[Theorem~2]{DP} by taking an infinite-energy limit.
+For related lower bounds by the conditional entropy power inequality
+see \cite[Theorem~6]{DPT} and \cite[Example~IV.9]{FDP}.
+
+The upper bounds for general inputs use the balanced squashing
+construction of Takeoka, Guha and Wilde \cite{TGW} and Goodenough,
+Elkouss and Wehner \cite{GEW}, with thermal optimization as in
+Davis, Shirokov and Wilde \cite[Theorem~5 and Remark~3]{DSW}.
+Section~\ref{ap:section} includes a direct proof and a consequence
+for every cut of a pure-loss broadcast channel. These statements
+determine squashed entanglement. They do not equate it to a
+two-way assisted communication capacity.
+
+A related optical compression problem was studied by He
+\cite[Theorem~6]{HePredict}. For a fixed Gaussian source with a
+Gaussian relevance channel, that result gives Gaussian choices
+for the supporting lines of a mutual information tradeoff.
+Here two complementary memories share one source. We bound
+the two conditional entropies individually by one common energy
+division, classify the optimal divisions at the level of the
+isometry, and quantify the cost of finite Hilbert-space dimension.
+For a different finite-dimensional input family, Ahmed and Smith
+\cite[Theorem~2]{AS} already establish strict improvement over
+each finite conditioning dimension. The rate below is for
+the squeezed thermal family at fixed positive parameters.
+
+\subsection{How to read the proof}
+
+Write $m=(\kappa-1)(N+1)$. Section~\ref{rd:section} converts the
+optimization into one on two coherent states of amplitudes
+$\sqrt m\,z$ and $\sqrt N\,z$ for the same complex Gaussian $z$.
+The second state is divided between two memories $L,R$.
+Section~\ref{re:section} assigns to each memory a nondecreasing
+function on the unit interval. The two functions at reflected
+arguments sum to one. Their integrals divide $N$ into shares
+$n_L,n_R$, independent of $m$. Theorem~\ref{en:sharp} proves
+\[
+ S(E_m\mid i)\ \ge\ g(m+n_i)-g(n_i),\qquad i=L,R ,
+\]
+where $E_m$ is the first mode. The two right sides sum to their
+least value at equal shares. This will prove Theorem~\ref{in:state}.
+
+For $m,N>0$, Theorem~\ref{ri:rigidity} determines all equality
+isometries. Sections~\ref{me:section} and \ref{ra:section} study
+the excess $\Delta_d$ in conditional mutual information under
+$\dim L\le d$. Theorem~\ref{ra:sharp} gives
+\[
+             \lim_{d\to\infty}-\frac1d\log\Delta_d
+                           =\log(1+2/N).
+\]
+The exponent is the thermal tail exponent of one output of
+the balanced splitter. The converse allows every isometry and
+places no restriction on the other memory.
+

@@ -1,0 +1,267 @@
+\section{Channel values and pure-loss broadcast cuts}\label{ap:section}
+
+We prove Theorem~\ref{in:channel} in two steps. First we compute
+the output squashed entanglement for the two-mode squeezed vacuum
+$\phi_E$. Then we show directly that an arbitrary input of mean
+photon number at most $E$ cannot give a larger value.
+
+\subsection{The squeezed input}
+
+Use $A$ for the reference, $B$ for the channel output and $C$ for
+the environment. We specify the order of the three modes by the
+subscripts on the vector in \eqref{rd:omega}. For the pure-loss
+channel $\mathcal L_\eta$ choose the phases of the beam splitter so
+that its vacuum-port isometry acts by
+\[
+ \ket{j}\longmapsto
+   \sum_{k=0}^j\sqrt{\binom jk\eta^k(1-\eta)^{j-k}}\,
+                       \ket{k}_B\ket{j-k}_C .
+\]
+The coefficient of $\ket{k+l}_A\ket{k}_B\ket{l}_C$ after applying
+this isometry to the input half of $\phi_E$ is
+\[
+ \sqrt{\binom{k+l}{k}
+       \frac{(\eta E)^k((1-\eta)E)^l}{(1+E)^{1+k+l}}}.
+\]
+The joint vector is therefore
+$\ket{\Omega_{\eta E,(1-\eta)E}}_{ABC}$.
+
+For the amplifier $\mathcal A_\kappa$, apply $U_\kappa$ to the
+input half of the same state. At
+$\ket{k+l}_B\ket{k}_A\ket{l}_C$ the squared amplitude is
+\[
+ \frac{E^k}{(1+E)^{k+1}}
+       \binom{k+l}{l}\frac{(\kappa-1)^l}{\kappa^{1+k+l}}
+   =\binom{k+l}{l}
+       \frac{E^k((\kappa-1)(E+1))^l}{(\kappa(E+1))^{1+k+l}} .
+\]
+With the nonnegative amplitudes of $U_\kappa$ the vector is
+$\ket{\Omega_{E,(\kappa-1)(E+1)}}_{BAC}$.
+Here the reference occupies the second position in
+\eqref{rd:omega}.
+
+In both cases we trace out the third mode. Theorem~\ref{in:state}
+now gives the respective values
+\begin{align}
+ F_\eta(E)
+    &=g\big((1+\eta)E/2\big)-g\big((1-\eta)E/2\big),
+                                                \label{ap:loss}\\
+ H_\kappa(E)
+    &=g\big(E+(\kappa-1)(E+1)/2\big)
+                   -g\big((\kappa-1)(E+1)/2\big).
+                                                \label{ap:amp}
+\end{align}
+Both upper bounds in De Palma's Corollary~1 \cite[(41)]{DP}
+are therefore exact, as conjectured there. These state values
+give lower bounds on the energy-constrained channel suprema.
+
+\subsection{An upper bound for every input}
+
+We use the balanced split of the environment from the pure-loss
+bound of Takeoka, Guha and Wilde \cite[(26), (39)--(42)]{TGW}
+and the Gaussian-channel construction of Goodenough, Elkouss
+and Wehner \cite[Fig.~3, (27), (86)]{GEW}. Davis, Shirokov and
+Wilde proved thermal maximization for the fixed Gaussian
+squashing isometries \cite[Theorem~5, (154)--(156)]{DSW}.
+Their Remark~3, (171)--(172), gives the resulting expressions
+for the bounds on secret-key agreement, in bits. We give a
+relative entropy proof for the two channels here.
+
+Let the pure reference-input state have input mean photon
+number $n\le E$. Split $C$ equally with a fresh vacuum to form
+$L,R$. The resulting state on $ABLR$ is pure and symmetric in
+$L,R$ with a suitable phase choice. All single-system entropies
+are finite. Indeed $S(A)$ equals the input entropy, at most
+$g(n)$, and each output mode has finite mean photon number by
+the transformations below. Hence
+\begin{equation}\label{ap:fixed}
+ E_{\rm sq}(A:B)
+ \le \tfrac12 I(A:B\mid L)
+ =\tfrac12\big[S(B\mid L)+S(B\mid R)\big]
+ =S(B\mid L).
+\end{equation}
+Write $\rho_{BL}$ for the actual marginal and $\omega_{BL}$
+for the marginal obtained from the thermal input $\tau_n$.
+We will exhibit a unitary on $BL$ that separates a vacuum
+factor for both states. The remaining mode has the same mean
+for the two states, and the same holds for the original $L$
+marginals.
+
+Write $a$ for the input annihilation operator and $v,w$ for
+the two independent vacuum inputs. Let $b,\ell$ denote the
+output annihilation operators on $B,L$ in the input picture.
+For clarity, the three types of modes we need and their means are
+\[
+\begin{array}{c|ccc}
+ \text{mode}&\sqrt{x}\,a+\sqrt{1-x}\,v
+   &\sqrt{1+x}\,a+\sqrt{x}\,v^\dagger
+   &\sqrt{x}\,a^\dagger+\sqrt{1+x}\,v\\
+ \text{mean}&xn&(1+x)n+x&x(n+1).
+\end{array}
+\]
+Here $x\ge0$, with $x\le1$ in the first column. For any input
+of mean $n$ these formulas follow by expanding the number
+operator as a quadratic form. The cross terms vanish because
+each contains a centered vacuum factor.
+
+For input $\tau_n$ each listed mode is thermal. Indeed the
+displacement expectation of $\tau_n$ at $\zeta$ is
+$\exp(-(n+1/2)|\zeta|^2)$, by averaging the coherent-state
+expectation against the thermal Gaussian measure. In the second
+column, for instance, the displacement is the product
+\[
+    D_a(\sqrt{1+x}\,\zeta)\,D_v(-\sqrt{x}\,\bar\zeta),
+\]
+where the subscript specifies the mode. Multiplying the input
+and vacuum expectations gives the thermal characteristic function
+of mean $(1+x)n+x$. The other two columns follow in the same
+way, with the negative conjugate on the input argument in the
+third column.
+
+\paragraph{Pure loss.}
+Set $d=(1-\eta)/2$ and $c=\eta+d=(1+\eta)/2$. The modes are
+\[
+  b=\sqrt\eta\,a+\sqrt{1-\eta}\,v,\qquad
+  \ell=\frac{\sqrt{1-\eta}\,a-\sqrt\eta\,v+w}{\sqrt2}.
+\]
+Apply a passive rotation on $BL$ to obtain
+\[
+ b'=\frac{\sqrt\eta\,b+\sqrt d\,\ell}{\sqrt c},
+ \qquad
+ \ell'=\frac{\sqrt d\,b-\sqrt\eta\,\ell}{\sqrt c}.
+\]
+The coefficients of $a$ are $\sqrt c$ and zero. The rows
+are orthonormal, so $\ell'$ is a vacuum mode and the vacuum
+part of $b'$ has squared norm $1-c$ and is orthogonal to
+$\ell'$. Thus $b'$ has mean $cn$ and $\ell$ has mean $dn$.
+Both are thermal for the comparison input. This includes
+$c=1$, when $b'$ has no vacuum contribution.
+
+\paragraph{Amplification.}
+Set $d=(\kappa-1)/2$ and $c=1+d=(\kappa+1)/2$. The two-mode
+squeezer followed by the balanced splitter gives
+\[
+ b=\sqrt\kappa\,a+\sqrt{\kappa-1}\,v^\dagger,\qquad
+ \ell=\frac{\sqrt{\kappa-1}\,a^\dagger+\sqrt\kappa\,v+w}{\sqrt2}.
+\]
+To check the phases, let $b_0,e_0$ act directly on the two
+outputs of $U_\kappa$ before the split. The inverse squeezing
+relations can be verified term by term from the number
+coefficients of $U_\kappa$. They give
+\begin{align*}
+ (\sqrt\kappa\,e_0-\sqrt{\kappa-1}\,b_0^\dagger)U_\kappa\ket{j}&=0,\\
+ (\sqrt\kappa\,b_0^\dagger-\sqrt{\kappa-1}\,e_0)U_\kappa\ket{j}
+    &=\sqrt{j+1}\,U_\kappa\ket{j+1}.
+\end{align*}
+Apply two-mode squeezing on $BL$ with
+$\tanh r=\sqrt{(\kappa-1)/(2\kappa)}$. Direct substitution gives
+\begin{align*}
+ b'&=(\cosh r)b-(\sinh r)\ell^\dagger
+    =\sqrt c\,a+\sqrt d\,
+             \frac{\sqrt\kappa\,v^\dagger-w^\dagger}{\sqrt{\kappa+1}},\\
+ \ell'&=(\cosh r)\ell-(\sinh r)b^\dagger
+    =\frac{v+\sqrt\kappa\,w}{\sqrt{\kappa+1}} .
+\end{align*}
+The two vacuum combinations are orthogonal. Hence $\ell'$ is
+vacuum, $b'$ has mean $cn+d$, and $\ell$ has mean $d(n+1)$.
+Again $b'$ and $\ell$ are thermal for the comparison input.
+
+\paragraph{Comparison at the actual mean.}
+Denote the means of $b',\ell$ by $u,s$, respectively. Since
+the marginal of $\ell'$ is pure for either input, the transformed
+states on $BL$ factor as
+$\rho_{B'}\otimes\proj{0}$ and $\tau_u\otimes\proj{0}$.
+In particular, the vacuum support is common to the two states.
+For a one-mode state $\gamma$ of mean $x$ we have
+\[
+ D(\gamma\Vert\tau_x)=g(x)-S(\gamma).
+\]
+For $x>0$ this follows from the affine dependence of
+$\log\tau_x$ on the number operator. For $x=0$ both states
+are vacuum. By unitary invariance and data processing for the
+partial trace over the original $B$,
+\[
+ g(u)-S(BL)_\rho=D(\rho_{BL}\Vert\omega_{BL})
+       \ \ge\ D(\rho_L\Vert\omega_L)=g(s)-S(L)_\rho .
+\]
+Together with \eqref{ap:fixed} this gives the respective upper
+bounds $F_\eta(n)$ and $H_\kappa(n)$. The comparison used
+only the input mean and the vacuum modes.
+
+\paragraph{Using the energy budget.}
+For $n>0$ the loss expression has derivative
+$c\log(1+1/(cn))-d\log(1+1/(dn))$ with the second term
+interpreted as zero when $d=0$. The function
+$x\mapsto x\log(1+1/(xn))$ is increasing for $x>0$ by
+$\log(1+y)\ge y/(1+y)$, and tends to zero as $x\downarrow0$.
+Thus $F_\eta$ is nondecreasing. For the amplifier with $d>0$
+the two terms in the derivative satisfy
+\[
+ -c\log\left(1-\frac1{c(n+1)}\right)
+     >\frac1{n+1}>
+ d\log\left(1+\frac1{d(n+1)}\right).
+\]
+The derivative of $H_\kappa$ is their difference. For $d=0$
+the function is $g(n)$. Continuity at zero thus gives both
+upper bounds at $E$, completing the proof of
+Theorem~\ref{in:channel}.
+
+\subsection{Bipartite cuts of a pure-loss broadcast channel}
+
+Consider a passive network with one input mode, vacuum at all
+other inputs and a finite set of receivers. Write $\eta_j$
+for the fraction of input power reaching receiver $j$ and
+$\lambda=1-\sum_j\eta_j$ for the fraction lost. Let $B_T$
+denote the outputs of a nonempty group $T$ of receivers,
+$\bar T$ its complement and $\eta_T=\sum_{j\in T}\eta_j$.
+For the earlier balanced-splitter bound with two receivers see
+\cite[Sec.~7, (7.12)--(7.17), (7.34)--(7.39)]{STW}. The expression used in the
+broadcast converse of
+\cite[Theorem~13, (252)--(256), (258)]{DSW} has the following
+exact interpretation for bipartite squashed entanglement.
+
+\begin{corollary}\label{ap:broadcast}
+For pure reference-input states of mean input photon number
+at most $E$, the maximum output squashed entanglement across
+$B_T$ versus $AB_{\bar T}$ is
+\[
+       g\big((\eta_T+\lambda/2)E\big)-g(\lambda E/2).
+\]
+The same source $\phi_E$ attains all these maxima simultaneously.
+\end{corollary}
+
+\begin{proof}
+We use the reduction of a cut to a single attenuator also used by
+Takeoka, Seshadreesan and Wilde in their relative-entropy converse
+\cite[Supplementary Material~1, Fig.~4 and (13)--(16)]{TSW}.
+Within each of the groups $T,\bar T$ and the lost outputs,
+rotate the input coefficient vector into a single mode,
+adjoining vacuum modes for empty groups if needed.
+All other modes are vacuum. The resulting passive network is
+equivalent to a first splitter sending fraction $\eta_{\bar T}$
+to $\bar T$ and the remaining fraction $q=1-\eta_{\bar T}$
+to a mode $D$, followed for $q>0$ by a pure-loss channel of
+transmissivity $\eta_T/q$ from $D$ to $T$. Indeed the two
+networks have the same input column up to output phases.
+Any difference in the other columns is a unitary on vacuum
+inputs. The output rotations are local for this cut.
+If $q=0$ then $B_T$ is vacuum and the claim follows.
+
+Immediately after the first splitter the system $AB_{\bar T}$
+purifies $D$, whose mean is at most $qE$. Apply
+Theorem~\ref{in:channel} to the second splitter. Since
+$q=\eta_T+\lambda$, formula \eqref{ap:loss} gives exactly the
+stated upper bound. For $\phi_E$ the marginal on $D$ is
+$\tau_{qE}$. Its purification agrees with $\phi_{qE}$ up to
+an isometry on the purifying support. Such local isometries
+preserve squashed entanglement, since every extension is
+supported on the image of the local support and can be pulled
+back there. The squeezed-input calculation therefore gives
+equality for every $T$.
+\end{proof}
+
+This corollary evaluates bipartite cuts. The operational
+broadcast capacity region remains a separate question.
+
+
+

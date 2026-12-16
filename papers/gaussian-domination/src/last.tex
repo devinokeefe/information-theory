@@ -1,0 +1,107 @@
+\section{Keeping the previous outputs}\label{sec:last}
+
+Here is the estimate on which the optimization rests. Suppose
+$\rho$ is a centered signal--memory pair with signal energy $rN$.
+Take $m$ copies. Rotate their signals by a real orthogonal matrix
+with last row $m^{-1/2}(1,\ldots,1)$, the same rotation on each
+quadrature. This is a symplectic transformation. Retain every
+memory and move all $m-1$ earlier physical outputs to the memory
+as well. Write $L_m(\rho)$ for the conditional entropy of the
+remaining signal with respect to this entire memory.
+
+\begin{lemma}\label{lem:last}
+For $\delta,T>0$ and integer $m\ge T/\delta$,
+\begin{equation}\label{eq:last}
+ L_m(\rho)\le \chi(D_{\rho_{2\delta}})
+    +r\ln\left(1+\frac{N+\delta+1}{T}\right)
+    +r\ln\left(1+\frac{T^2}{m\delta^2}\right),
+\end{equation}
+where $\rho_{2\delta}$ is the original pair heated for time
+$2\delta$. The estimate is uniform in the memory.
+\end{lemma}
+
+\begin{proof}
+Preheat every copy for time $\delta$. The heat commutes with the
+rotation, since the joint displacement law is invariant under it.
+The initial conditional entropy $L_m$ can only increase. Heat on
+the last signal is a mixture of unitaries, and the other heat
+channels discard information on the conditioning side. For the
+continuous mixture one may first use finite displacement bins
+and then pass to the limit at bounded mean energy, as in the
+heat argument above.
+
+Now add further heat of time $t\le T$ to the last signal only.
+In the original coordinates this acts by a \emph{common}
+displacement $Z/\sqrt m$ on all copies, $Z$ a centered Gaussian
+of covariance $tI$. Each copy has marginal $\rho_{\delta+t/m}$.
+Let $D_{\rm last}(v,t)$ denote the last profile, still with all
+other outputs available. We claim
+\begin{equation}\label{eq:hermite}
+ D_{\rm last}(v,t)\preceq
+ \left(1+\frac{T^2}{m\delta^2}\right) D_{\rho_{2\delta}}(v)+t I .
+\end{equation}
+
+Fix $v,t$. On a single marginal take a tuple $O$ of bounded
+centered tests of identity response with Gram matrix $G$ close
+to $D_{\rho_{\delta+t/m}}(v)$. Before changing coordinates,
+the tuple $m^{-1/2}\sum_{l=1}^m O^{(l)}$ has identity response
+to shifts of the last signal. After the rotation it is an
+available test because the entire rotated system is retained.
+The diagonal terms in its Gram matrix contribute $G$.
+Conditional on $Z$ the copies are independent. For any linear
+combination of the tests, every distinct-copy term therefore
+uses the squared modulus of the same conditional expectation.
+This is true in both orders defining $Q_u$.
+
+More precisely, put $W=Z/\sqrt m+\xi$ with
+$\xi\sim N(0,\delta I)$ independent. For a column vector $c$,
+let $h(w)$ be the expectation of $\sum_b c_b O_b$ in the
+original pair displaced by $w$. Then
+\[
+ \E h(W)=0,\qquad \E|h(W)|^2\le c^\dagger Gc,\qquad
+ \E[W h(W)]=(\delta+t/m)c.
+\]
+The middle inequality uses Schwarz in each order. The last identity
+follows by differentiating the density of $W$ under a mean shift
+and using identity response. The linear projection is $W^\top c$.
+In $\E[h(W)|Z]$ it becomes $Z^\top c/\sqrt m$.
+
+If $t>0$, standardize both $Z$ and $W$ to identity covariance.
+Their cross-covariance is $\beta I$, where
+$\beta^2=t/(m\delta+t)$. Conditional expectation onto $Z$
+multiplies Hermite polynomials of total degree $n$ by $\beta^n$
+in these coordinates. Indeed conditioning the generating function
+$\exp(s^\top W'-|s|^2/2)$ for the standardized $W'$ gives
+$\exp(\beta s^\top Z'-\beta^2 |s|^2/2)$. Comparing coefficients
+gives the assertion. Polynomials are dense in this Gaussian
+$L^2$, for a function orthogonal to all polynomials has
+identically vanishing Gaussian Laplace transform by its entire
+power series, hence vanishes by Fourier uniqueness. The squared
+norm from all terms above degree one is therefore at most
+$\beta^4 c^\dagger Gc$. At $t=0$ the conditional mean is zero.
+
+Summing the $m(m-1)$ off-diagonal terms with factor $1/m$
+and passing to the single-copy test infimum gives
+\[
+ D_{\rm last}(v,t)
+ \preceq\left[1+(m-1)\left(\frac{t}{m\delta+t}\right)^2\right]
+           D_{\rho_{\delta+t/m}}(v)
+            +\frac{m-1}{m}tI .
+\]
+Monotonicity \eqref{eq:stam} and $t/m\le\delta$ give
+\eqref{eq:hermite}. In particular, the first Hermite term
+produces the additive heat covariance in that bound.
+
+Set $P(v)=(1+T^2/(m\delta^2))D_{\rho_{2\delta}}(v)$.
+The mean photon number of the last signal per mode at time $T$
+is $N+\delta+T$ by centering and independence of the initial
+copies. Integrating \eqref{eq:heat} using
+$I_{\rm last}\succeq(P+tI)^{-1}$ gives
+\[
+ L_m(\rho)\le r g(N+\delta+T)
+      -\tfrac12\langle\ln\det(P+TI)-\ln\det P\rangle .
+\]
+Use $P+TI\succeq TI$ and $g(x)\le1+\ln(1+x)$ to obtain
+\eqref{eq:last}.
+\end{proof}
+

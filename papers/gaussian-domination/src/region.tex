@@ -1,0 +1,166 @@
+\section{Linear optimization with a covariance bound}\label{sec:support}
+
+Take signal groups $X_i$ of $r_i$ modes with covariance bounds
+$V_i$ and a common memory $M$. We call a state admissible when it
+satisfies these bounds and
+\begin{equation}\label{eq:ind}
+ S(X_1\cdots X_k|M)=\sum_{i=1}^k S(X_i|M).
+\end{equation}
+We may center each signal by a fixed displacement. This affects
+the outputs only by fixed displacements and leaves all the
+conditional entropies unchanged.
+
+Fix a finite list of quantum Gaussian channels $\Lambda_j$
+with data $B_j,Q_j,\Delta_j$ from \eqref{eq:channel}. Each acts on
+the entire input $X=X_1\cdots X_k$. Evaluate them separately.
+Write
+\[
+ s_i=S(X_i|M),\qquad y_j=S(\Lambda_j(X)|M).
+\]
+For input profiles $D_i=D_{\mu_i}$ with $\mu_i\in\mathcal M_{V_i}$
+put
+\begin{equation}\label{eq:outprofile}
+ Y_j(D)(v)= B_j\left(\bigoplus_iD_i(v)\right)B_j^\top
+                     +Q_j-\ii v\Delta_j/2.
+\end{equation}
+If $D$ consists of the actual individual profiles, then
+$y_j\ge\chi(Y_j(D))$ by Lemma~\ref{lem:block},
+\eqref{eq:transfer} and \eqref{eq:static}. To record a smaller
+covariance $V'_i$ in $\mathcal M_{V_i}$, just put the remaining
+mass $2J_i(V_i-V'_i)J_i^\top$ at zero. This does not change the
+profile. The difficulty is that $s_i\ge\chi(D_i)$ can be strict
+and the input coefficients can have either sign.
+
+\begin{proposition}\label{prop:support}
+For $c_j\ge0$ and arbitrary real $\lambda_i$,
+\begin{equation}\label{eq:support}
+ \inf_{\rm admissible}\left(\sum_j c_j y_j-\sum_i\lambda_i s_i\right)
+ =\min_{\mu_i\in\mathcal M_{V_i}}
+ \left(\sum_j c_j\chi(Y_j(D))-\sum_i\lambda_i\chi(D_i)\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The right side has a minimizer by compactness and continuity.
+Indeed the output bound after \eqref{eq:transfer} is uniform
+on the profile spaces. Finite grids, Lemma~\ref{lem:realize}
+and the equality for Gaussian pairs in \eqref{eq:transfer}
+show that the left side is at most the right side. For this
+direction one takes a product of independent Gaussian pairs
+and keeps all the memories.
+
+\paragraph{Selecting the entropy coordinates.}
+Let $\mathcal A$ be the closure of the vectors $(s,y)$ from
+admissible states. It is compact, since all signal energies
+are bounded, and a fixed Gaussian channel then has uniformly
+bounded output energy. It is convex by including the label of
+a finite mixture in the memory. Conditional entropies average
+over the branches, so \eqref{eq:ind} is preserved, and centering
+before mixing ensures the covariance bounds.
+Minimize the linear functional on $\mathcal A$. Among minimizers
+minimize $s_1$, among those minimize $s_2$, and continue through
+$s_k$. Denote a resulting point by $(s^*,y^*)$. Choose a sequence
+of actual centered states $\rho^n$ whose vectors tend to this
+point. We use the same sequence for every copy count below.
+
+\paragraph{Splitting into conditional problems.}
+Hold the integer $m$ fixed. Take $m$ independent copies of $\rho^n$
+and rotate the copies of every signal by the same orthogonal
+matrix as in Section~\ref{sec:last}. Write $X_{i,l}$ for the
+$l$th resulting signal in group $i$, $X_{\bullet,l}$ for the
+tuple at position $l$, and $M'=M^{\otimes m}$. At position $l$
+use memory $M_l=M'X_{\bullet,<l}$. All the individual covariances
+are unchanged, by centering, independence and unit row norms.
+The $k$ strings are conditionally independent given $M'$ by
+additivity and invariance under a unitary on each string.
+The chain rule gives
+\begin{align*}
+ \sum_{i,l} S(X_{i,l}|M'X_{i,<l})
+ &= S(X_{\bullet,1:m}|M')
+   =\sum_l S(X_{\bullet,l}|M_l)\\
+ &\le\sum_{i,l} S(X_{i,l}|M_l)
+   \le\sum_{i,l} S(X_{i,l}|M'X_{i,<l}).
+\end{align*}
+All the differences summed in either inequality are nonnegative.
+Each position thus satisfies \eqref{eq:ind}. For every $i,l$,
+the entropy $s_{i,l}^n=S(X_{i,l}|M_l)$ equals the one with
+only $M'X_{i,<l}$ in the conditioning system. In particular
+\begin{equation}\label{eq:children}
+ \sum_l s_{i,l}^n=m s_i^n,\qquad
+ s_{i,m}^n=L_m(\rho^n_{X_iM}).
+\end{equation}
+
+Apply $\Lambda_j$ separately at each position, suppressing
+fixed output displacements since these leave all the conditional
+entropies unchanged. This commutes
+with the copy rotation up to the same rotation on the outputs.
+In characteristic functions the signal matrix intertwines the
+two rotations, and the noise covariance $I_m\otimes Q_j$ is
+invariant. The identities also hold with a spectator $M'$,
+by testing against operators on it. Hence the output string
+has entropy $m y_j^n$ given $M'$. In its chain rule, the
+conditioning systems with earlier outputs can be produced by
+a channel from $M_l$. Data processing on the memory gives
+\[
+ \sum_l y_{j,l}^n\le m y_j^n,\qquad
+ y_{j,l}^n=S(\Lambda_j(X_{\bullet,l})|M_l).
+\]
+Thus the average of the $m$ costs is at most the original cost.
+Since each cost is at least the minimum, all tend to the minimum
+as $n\to\infty$ at this fixed $m$. On any convergent joint
+subsequence the $m$ limiting minimizers have average input vector
+$s^*$ by \eqref{eq:children}. Their first coordinates are at
+least $s_1^*$ and so are all equal to it. Repeating this argument
+in the selected order gives all of $s^*$ at every position.
+Compactness and \eqref{eq:children} now imply
+\begin{equation}\label{eq:lastlimit}
+ \lim_{n\to\infty} L_m(\rho^n_{X_iM})=s_i^*
+              \qquad\text{for every fixed }m.
+\end{equation}
+
+\paragraph{Removing the gap in the input entropies.}
+Fix $\delta>0$ and let $D_i^{n,\delta}$ be the individual profile
+after heat of time $2\delta$. For each $T>0$ and integer
+$m\ge T/\delta$ take $n\to\infty$ in \eqref{eq:last} using
+\eqref{eq:lastlimit}. With $N_i$ a common bound on the photon
+number per mode, this gives
+\[
+ \liminf_n\chi(D_i^{n,\delta})
+ \ge s_i^*
+    -r_i\ln\left(1+\frac{N_i+\delta+1}{T}\right)
+    -r_i\ln\left(1+\frac{T^2}{m\delta^2}\right).
+\]
+The left side is independent of $m,T$. First send $m$ to infinity,
+then $T$ to infinity. By \eqref{eq:static} the upper limit is
+at most $s_i^*+e(\delta)$ with $e(\delta)\to0$ as $\delta\downarrow0$.
+
+Here we used uniform continuity under small heat, also valid
+for each output entropy in our finite list. To see uniformity,
+a displacement by $w$ applied to a purification changes its
+vector by at most $\norm{w}\sqrt{\Tr \rho R^\top R}$, by the
+spectral bound $|e^{\ii x}-1|\le |x|$ and Cauchy--Schwarz.
+Averaging gives a trace distance tending uniformly to zero on
+bounded energy sets. This persists after each channel, and the
+energies remain bounded for $0<\delta\le1$. Apply the entropy
+continuity statement in Section~\ref{sec:measure}.
+
+\paragraph{A common limit.}
+Heat the $k$ inputs independently for time $2\delta$.
+Equation~\eqref{eq:ind} persists since its deficit is a sum of
+conditional mutual informations, each nonincreasing under the
+local channels on the two unconditioned sides. Take $\delta$
+down to zero along a sequence and choose $n$ large enough at each
+step to have all $\chi(D_i^{n,\delta})\to s_i^*$ and all the
+heated output entropies tending to $y_j^*$. Pad the individual
+measures at zero to covariance $V_i+2\delta I$. Their masses are
+bounded. Pass to a common weakly convergent subsequence. The
+moment constraints give limits $\mu_i\in\mathcal M_{V_i}$, and
+\eqref{eq:envelope} gives $\chi(D_i)=s_i^*$. The heated output
+inequality preceding the proposition passes to the limit, since
+the matrices in \eqref{eq:outprofile} are bounded above and
+bounded below by a fixed positive multiple of
+$(1-|v|)(B_jB_j^\top+2Q_j)$, with $B_jB_j^\top+2Q_j$ positive
+definite. Consequently $\chi(Y_j(D))\le y_j^*$ for each $j$.
+This is the required reverse inequality in \eqref{eq:support}.
+\end{proof}
+

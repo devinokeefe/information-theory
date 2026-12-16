@@ -1,0 +1,139 @@
+\section{Displacement tests}\label{sec:tests}
+
+\subsection{Information of a signal with a memory}
+Let $\rho$ be a state on $XM$, with $r$ modes in $X$ of finite
+mean energy. No generator acts on $M$. Take $T=JR$, so that
+$[R_a,T_b]=\ii\delta_{ab}$. A displacement by $z\in\R^{2r}$ is
+implemented by $\exp(-\ii z^\top T)$. Put $u=(1+v)/2$ and on
+bounded operators define
+\[
+ Q_u(O,P)=(1-u)\Tr\rho O^\dagger P+u\Tr\rho P O^\dagger .
+\]
+This is the linear mean underlying the $\beta$-logarithmic
+derivative metric at $\beta=v$ in \cite[(2.13)--(2.16)]{Yam}.
+See also \cite[(8)]{YTH} and, for bosonic operators and the
+paired means, \cite[(26)--(31)]{BM}. Take the Hilbert space
+completion modulo zero norm. The response of
+a test $O$ in direction $a$ is the derivative of its expectation at
+zero displacement, namely $-\ii\Tr\rho[O,T_a]$. The expression
+is a form pairing, well defined by finite energy. Indeed, on a
+purification the translated vector is norm differentiable at
+zero since the generator has finite second moment. Pairing
+that derivative with any bounded test gives the stated form.
+For a tuple
+$O=(O_b)$ write $G_u(O)=(Q_u(O_a,O_b))_{ab}$.
+
+\begin{lemma}\label{lem:test}
+For each interior $v$ the responses are continuous linear
+functionals. The Gram matrix $I_\rho(v)$ of their representing
+vectors has the form $I_\mu(v)$ in \eqref{eq:profiles} for a
+single $\mu\in\mathcal M_V$ whenever $V$ dominates the signal
+covariance. Moreover $D_\rho(v)=I_\rho(v)^{-1}$ is the minimum
+Gram matrix of tuples with identity response, in the completion.
+Bounded centered tests of identity response approach this minimum.
+\end{lemma}
+
+\begin{proof}
+In a full eigenbasis of $\rho$ with probabilities $p_k$, form
+\begin{align}
+ x_{kl}&=\frac{p_k-p_l}{p_k+p_l},\nonumber\\
+ (\mu_\rho)_{ab}
+ &=\sum_{k,l}(p_k+p_l)
+ \overline{(T_a)_{kl}}(T_b)_{kl}\,\delta_{x_{kl}}.
+ \label{eq:orderedsum}
+\end{align}
+Omit pairs with both weights zero. Every positive-weight vector
+belongs to the domains of all linear quadratures. For a zero column
+use the adjoint on the positive row. By Parseval the measure has
+finite mass, and it is positive with the required reflection.
+We may center the signal first, since adding constants to the
+generators does not affect commutators. If its covariance is $V_0$,
+integration gives the two matrices $2JV_0J^\top$ and $-\ii J$
+in~\eqref{eq:moments}. The former uses the anticommutator.
+The latter is the expectation of $[T_b,T_a]$ as a quadratic form.
+These commutation relations extend from finite Fock vectors by
+continuity in the form norm of the number operator plus identity.
+Add $2J(V-V_0)J^\top$ at zero to obtain $\mu\in\mathcal M_V$.
+
+The weight on each matrix entry for $Q_u$ is
+$u p_k+(1-u)p_l$. Thus the vector representing the functional
+$\Tr\rho[O,T_a]$ has entries
+\[
+ Z_{a,kl}=\frac{(p_k-p_l)(T_a)_{kl}}{u p_k+(1-u)p_l}.
+\]
+The weighted sum of their absolute squares is finite by
+\eqref{eq:orderedsum}. Finite submatrices converge in this norm.
+The common phase for the responses leaves their Gram matrix
+unchanged. Substituting the weights gives exactly
+\eqref{eq:profiles}. Projecting the tests onto the span of the
+representers proves the minimum property. More generally for any
+response matrix $P$ (directions in rows, tests in columns),
+\begin{equation}\label{eq:projection}
+ G_u(O)\succeq P^\dagger D_\rho(v)P.
+\end{equation}
+Indeed the projection has coefficient matrix $I_\rho^{-1}P$.
+The minimizers have mean zero because the identity has zero
+response. Take bounded approximants in the completed space, center
+them, then multiply the tuples on the right by the inverse of
+their response matrices. These matrices tend to the identity.
+\end{proof}
+
+The ordered-pair construction has a direct finite-dimensional
+antecedent in \cite[(8) and Lemma~C.5]{YT}, where the same
+family of information matrices is realized on thermal oscillators.
+Here the moment constraints fix the physical covariance as well.
+For the Gaussian shift formula compare \cite[(G.34)]{YT}.
+For a thermal state of mean $n$ the inverse information is
+$(n+1/2)I_2-\ii vJ_1/2$. One way to see this is to insert its
+geometric eigenvalues in \eqref{eq:orderedsum}. Only adjacent
+entries occur, at $x=\pm1/(2n+1)$, including $\pm1$ for vacuum.
+Mass and first moment then determine both matrix weights.
+The same formulas for a product give a direct sum. For a full
+Gaussian state a symplectic change of variables sends the inverse
+information to its congruence by the same matrix, by the response
+definition. Restricting translations to $X$ takes the physical
+principal block of the information. Thus $D_\rho$ for a Gaussian
+pair is precisely its Schur complement from Lemma~\ref{lem:realize}.
+
+\subsection{Passage through a channel}
+Use the real Gaussian channel data $B,Q$ so that the action on
+characteristic functions is
+\begin{equation}\label{eq:channel}
+ \varphi_Y(z)=\varphi_X(B^\top z)\exp(-z^\top Qz/2),\qquad
+ Q-\ii\Delta/2\succeq0,\qquad
+ \Delta=J_Y-BJ_XB^\top .
+\end{equation}
+Matrices $B$ need not be square. For the moment all outputs are
+quantum. With memory unchanged, we have
+\begin{equation}\label{eq:transfer}
+ D_{Y|M}(v)\succeq B D_{X|M}(v)B^\top+Q-\ii v\Delta/2.
+\end{equation}
+For clarity we write $D_{X|M}$ for $D_\rho$ computed by translating
+only $X$ in the joint state.
+
+To prove this, split $Q-\ii\Delta/2$ into rank-one terms $zz^\dagger$.
+Form a matrix $L$ by concatenating the blocks
+$\sqrt2[\operatorname{Re}z,\operatorname{Im}z]$. Then
+$LL^\top/2=Q$ and $LJ_{\rm env}L^\top=\Delta$. The rows of $[B,L]$
+can be completed to a symplectic matrix. Apply it with independent
+vacuum environment and discard the other outputs. This realizes
+\eqref{eq:channel}. The information of two independent pairs
+is block diagonal, since each centered score lifts to the
+product by tensoring with the identity. To verify the assertion,
+partial expectation over the other factor is a contraction for
+$Q_u$ by the two Schwarz inequalities of a unital completely
+positive map. The lifted representer acts on the partial
+expectation and thus gives the desired functional on all tests.
+
+Lift bounded output tests of identity response through this
+dilation. Their Gram matrix is unchanged, and their joint response
+matrix is $[B,L]^\top$ by displacement covariance. Apply
+\eqref{eq:projection} and the vacuum formula, and take the bounded
+test limit. This gives \eqref{eq:transfer}. For Gaussian pairs
+equality follows also from the Schur complement. In particular
+on the right the channel adds the positive noise pencil
+$Q-\ii v\Delta/2\succeq (1-|v|)Q$. Together with
+\eqref{eq:envelope} and full row rank of $[B,L]$, this gives an
+integrable logarithmic bound at both endpoints.
+
+

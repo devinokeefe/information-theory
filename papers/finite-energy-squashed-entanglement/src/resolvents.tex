@@ -1,0 +1,200 @@
+\section{Resolvent bounds for both memories}\label{re:section}
+
+We now divide the source energy $N$ between $L$ and $R$ in a
+way determined by the isometry. The division will bound the two
+conditional entropies individually, for all output energies $m$
+at once. An intermediate division depends on a parameter in the
+logarithm integral.
+
+\subsection{A variational formula}
+
+Let $a$ be the annihilation operator on $E$. Use an orthonormal
+eigenbasis $\ket j$ of $\rho_i=\rho_i(m)$, including its kernel,
+and write $\lambda_j$ for the eigenvalues. The number basis
+is not being used for these indices. For $\lambda_j>0$, put
+\begin{equation}\label{re:weights}
+  w_{jk}=\frac{\lambda_j}{m}\,|\langle k|a|j\rangle|^2,\qquad
+  \mathcal R_i(t)=\sum_{j,k:\,\lambda_j>0}
+           \frac{w_{jk}}{1+t\lambda_k/\lambda_j},\qquad t>0 .
+\end{equation}
+The weights form a probability distribution, since the mean photon
+number is $m$. Every eigenvector of positive eigenvalue is in the
+domains of $a$ and $a^\dagger$, by the same finite-energy bound.
+No assertion about the domains on the kernel is needed.
+
+For a bounded operator $O_i$ on $Ei$ define
+\begin{equation}\label{re:variational}
+ \begin{split}
+ \mathcal J_i(O_i)
+   &=2\operatorname{Re}\frac{\Tr\rho_i a^\dagger O_i}{\sqrt m}
+        -\Tr\rho_i(O_i^*O_i+tO_iO_i^*),\\
+ \mathcal R_i(t)&=\sup_{O_i}\mathcal J_i(O_i).
+ \end{split}
+\end{equation}
+The pairing in the first term is
+$\langle a\rho_i^{1/2},O_i\rho_i^{1/2}\rangle_{\HS}$.
+Throughout, inner products are linear in the second slot.
+Indeed the cost of a matrix entry $(O_i)_{kj}$ is
+$(\lambda_j+t\lambda_k)|(O_i)_{kj}|^2$. Completing the square gives
+the corresponding summand of \eqref{re:weights} as an upper bound.
+The maximizing entries on any finite rectangle, with all others
+set to zero, give a finite-rank bounded test. Increasing the
+rectangles proves the supremum identity.
+
+The scalar relation behind our use of this quantity is
+\begin{equation}\label{re:truncated}
+ \int_{1/T}^{T}\left(\frac{1}{1+t}-\mathcal R_i(t)\right)\frac{dt}{t}
+  =\sum_{j,k:\,\lambda_j>0}w_{jk}
+   \int_{1/T}^{T}\left(\frac1{1+t}
+      -\frac1{1+t\lambda_k/\lambda_j}\right)\frac{dt}{t},
+     \quad T\ge1 .
+\end{equation}
+This follows by absolute summability on the indicated interval.
+The scalar integral converges to $\log(\lambda_k/\lambda_j)$
+if $\lambda_k>0$. We postpone the infinite-interval passage and
+the entropy derivative to Section~\ref{en:section}.
+
+\subsection{The coherent derivative}
+
+Write $D(\alpha)$ for displacement by $\alpha$, and set
+\[
+   f_z=D(\sqrt m\,z)\ket1,\qquad
+   \phi_z=W D(\sqrt N\,z)\ket1 .
+\]
+Thus $(e_z,f_z)$ and $(\psi_z,\phi_z)$ are orthonormal pairs.
+For the test $O_i$ put $M_i(z)=\langle e_z|O_i|e_z\rangle$,
+a bounded operator on $i$, extended by the identity on the
+other memory. With $\partial_z=(\partial_x-\ii\partial_y)/2$
+at $z=x+\ii y$, define
+\begin{align*}
+  u_i(z)&=\langle\psi_z,M_i(z)\psi_z\rangle,\qquad
+         c_i=\int\bar z\,u_i(z)\,d\mu(z),\\
+  x_i(z)&=(M_i(z)-u_i(z))\psi_z,\qquad
+  y_i(z)=(M_i(z)^*-\overline{u_i(z)})\psi_z,\\
+  a_i&=\int\langle\psi_z,(\partial_zM_i(z))\psi_z\rangle\,d\mu(z),
+  \qquad b_i=\int\langle y_i(z),\phi_z\rangle\,d\mu(z).
+\end{align*}
+By $ae_z=\sqrt m\,z e_z$, the linear pairing in
+\eqref{re:variational}, divided by $\sqrt m$, is $c_i$. This can
+also be seen by cutting $a$ off in the number basis and using
+the finite thermal first moment. We have
+\begin{equation}\label{re:parts}
+      \partial_zM_i(z)=\sqrt m\,\langle e_z|O_i|f_z\rangle,
+      \qquad c_i=a_i+\sqrt N\, b_i .
+\end{equation}
+In fact, differentiating the coherent expansion gives
+\[
+   \partial_z\proj{\alpha z}
+      =\alpha D(\alpha z)\ket1\bra{\alpha z},\qquad \alpha\ge0.
+\]
+The derivative holds in trace norm. The symbols and their
+derivatives here are bounded for fixed $m,N,O_i$. Integration
+by parts against $\mu$ gives $\int\bar z\,u_i\,d\mu=
+\int\partial_z u_i\,d\mu$, with vanishing boundary term, proving
+\eqref{re:parts}.
+
+Project $O_i(e_z\otimes\psi_z)$ on its $e_z$ component and
+$O_i^*(e_z\otimes\psi_z)$ on its $e_z$ and $f_z$ components.
+The scalar components along $\psi_z$ in the two $e_z$ projections
+have integrated squared norm $\int|u_i|^2\,d\mu\ge |c_i|^2$
+by $\int|z|^2\,d\mu=1$. The $f_z$ projection contributes at least
+$|a_i|^2/m$ by Cauchy--Schwarz. Thus
+\begin{equation}\label{re:cost}
+ \Tr\rho_i(O_i^*O_i+tO_iO_i^*)
+ \ge(1+t)|c_i|^2+\int(\norm{x_i}^2+t\norm{y_i}^2)\,d\mu
+                +\frac tm|a_i|^2 .
+\end{equation}
+
+\subsection{Complementary shares}
+
+For each $z$ let $P_z$ and $Q_z$ be the reduced density operators
+of the vector $\psi_z$ on $L$ and $R$, respectively. For $0<u<1$
+and $p,q\ge0$ define
+\[
+ b_u(p,q)=\frac{u q}{(1-u)p+u q}
+     \quad(p+q>0),\qquad b_u(0,0)=u.
+\]
+Use the commuting pair $P_z\otimes I,I\otimes Q_z$ as the arguments
+of $b_u$ for $L$, interchanging them for $R$. Denote the two
+resulting operators by $B_{i,u}(z)$ and set
+\[
+ s_i(u)=\int \langle\phi_z,B_{i,u}(z)\phi_z\rangle\,d\mu(z).
+\]
+All the required functions are measurable. In fact replacing both
+arguments by their translates by $\varepsilon I$ gives continuous
+functions of $z$ in this formula, bounded by one, with the displayed
+limit as $\varepsilon\downarrow0$ by bounded spectral
+convergence. On the joint kernel the approximants are equal
+to $u$ for every $\varepsilon>0$. In particular
+\begin{equation}\label{re:shares}
+  0\le s_i(u)\le1,\qquad s_i\text{ is nondecreasing},\qquad
+  s_L(u)+s_R(1-u)=1.
+\end{equation}
+These shares depend on $W,N$, with no dependence on $m$.
+
+\begin{lemma}\label{re:resolvents}
+For $t>0$, put $u=t/(1+t)$. The individual resolvents satisfy
+\begin{equation}\label{re:individual}
+  \mathcal R_i(t)\le\frac1{1+t+t/(m+Ns_i(u))}.
+\end{equation}
+In particular $\mathcal R_i(t)\le 1/(1+t)$.
+\end{lemma}
+
+\begin{proof}
+For fixed $z$ take a Schmidt basis of $\psi_z$ with probabilities
+$p_j$, appending zeros to the lists as needed. One can embed the
+two spaces in countably infinite spaces with infinite-dimensional
+unused complements, extending the local tests by zero. In these
+coordinates $\psi_z=\sum_j\sqrt{p_j}\ket j\ket j$. For $i=L$
+and $M=M_L(z)-u_L(z)$, one has
+\[
+    (x_L)_{kj}=\sqrt{p_j}\,M_{kj},\qquad
+    (y_L)_{jk}=\sqrt{p_k}\,\overline{M_{kj}} .
+\]
+For $i=R$ the corresponding entries are
+$(x_R)_{kj}=\sqrt{p_k}\,M_{jk}$ and
+$(y_R)_{jk}=\sqrt{p_j}\,\overline{M_{jk}}$, using the centered
+right symbol. Thus in $\norm{x_L}^2+t\norm{y_L}^2$ each
+$|(y_L)_{jk}|^2$ with $p_k>0$ has weight $t+p_j/p_k$.
+Entries with $p_k=0$ vanish in $y_L$, and any unused term from
+$x_L$ is nonnegative. The reciprocal weight is
+$b_u(p_j,p_k)/t$. For $R$ the roles of $p_j,p_k$ are interchanged.
+On a joint zero eigenspace both $y$ entries vanish, so the
+choice $b_u(0,0)=u$ is admissible. Applying Cauchy--Schwarz
+first to these entries and then to the integral gives
+\[
+    |b_i|^2\le\frac{s_i(u)}{t}
+          \int (\norm{x_i}^2+t\norm{y_i}^2)\,d\mu .
+\]
+Only the proof of the pointwise inequality used a Schmidt basis.
+No measurable choice of bases is needed.
+
+Together with \eqref{re:parts}, the last two terms in
+\eqref{re:cost} therefore sum to at least
+\[
+      t\left(\frac{|a_i|^2}{m}+
+                       \frac{|b_i|^2}{s_i(u)}\right)
+             \ge \frac{t|c_i|^2}{m+Ns_i(u)} .
+\]
+When $s_i(u)=0$ we have $b_i=0$ and omit its term.
+Maximizing twice the real part of $c_i$ minus the resulting
+quadratic cost proves \eqref{re:individual}.
+\end{proof}
+
+We record a paired version for the dimension estimates.
+Write $h=m+N/2$ and
+$D(m,t)=2/(1+t+t/h)-\mathcal R_L(t)-\mathcal R_R(t)$.
+The function $x\mapsto x/((1+t)x+t)$ is concave for $x>0$.
+Using its tangent at $h$ and summing \eqref{re:individual} gives
+\begin{equation}\label{re:delta}
+   D(m,t)\ge \frac{Nt(1-s_L(u)-s_R(u))}{(h+(h+1)t)^2}.
+\end{equation}
+For $0<t\le1$ the numerator is nonnegative by
+\eqref{re:shares}. Replacing $t$ by $1/t$ changes $u$ to $1-u$,
+so the right side becomes the negative of the same numerator
+divided by $(h+1+ht)^2$. Consequently
+\begin{equation}\label{re:paired}
+     D(m,t)\ge0,\qquad D(m,t)+D(m,1/t)\ge0
+                            \qquad (0<t\le1).
+\end{equation}
+

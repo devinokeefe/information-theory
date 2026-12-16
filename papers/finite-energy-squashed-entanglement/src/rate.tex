@@ -1,0 +1,569 @@
+\section{The sharp exponential rate}\label{ra:section}
+
+\begin{theorem}\label{ra:sharp}
+Fix $m,N>0$ and set $\nu=N/2$, $\lambda=\nu/(1+\nu)$.
+For the state $\sigma_{BE}(m,N)$ in \eqref{rd:omega}, let
+\[
+ \Delta_d=\inf_{\dim L\le d} I(B:E\mid L)
+                     -2[g(m+\nu)-g(\nu)]
+\]
+where the infimum is over all extensions to $BEL$. For all
+sufficiently large integers $d$,
+\begin{equation}\label{ra:bounds}
+     d^{-64}\lambda^d\ \le\ \Delta_d
+       \ \le\ 2g\!\left(\frac{\lambda^d}{1-\lambda^d}\right)
+       \ \le\ C_{m,N}d\lambda^d .
+\end{equation}
+In particular
+\[
+     \lim_{d\to\infty}\frac{-\log\Delta_d}{d}=\log(1+2/N).
+\]
+The least dimension $d_{\min}(\tau)$ of a conditioning system
+allowing excess at most $\tau$ satisfies
+\[
+      d_{\min}(\tau)
+      =\frac{\log(1/\tau)}{\log(1+2/N)}
+                   +O_{m,N}\big(\log\log(1/\tau)\big)
+              \qquad(\tau\downarrow0).
+\]
+\end{theorem}
+
+The upper bound is \eqref{me:upper} and the entropy estimate
+following \eqref{me:lower}. For the lower bound we will find $d+1$
+almost orthonormal vectors in $L$ if the excess is too small. They
+are obtained from angular Fourier coefficients of a family of
+vectors in $L$. The radius used for each frequency balances the
+coherent coefficient against the Gaussian weight in
+\eqref{me:errors}. This choice gives the rate $\log(1+2/N)$.
+The power $64$ leaves room for polynomial losses in the estimates.
+
+\paragraph{Setup for the lower bound.}
+Suppose that for arbitrarily large $d$ some extension with
+$\dim L\le d$ has excess strictly less than
+\[
+       \delta=d^{-64}\lambda^d .
+\]
+Use its purifying isometry $W$ and choose $v,t$ and bounded
+witnesses as in the proof of Theorem~\ref{me:rate}, taking
+$v_0=d^{-3}\le m$. In particular
+$v_0/3\le v\le2v_0/3$, $1/3\le t\le2/3$ and
+$C_0=O_{m,N}(d^3)$ in \eqref{me:errors}. With the notation
+of \eqref{ri:errors} put
+\begin{equation}\label{ra:eps}
+ \eps(z)=\norm{U(z)}+
+          \sum_{i=L,R}\big(\norm{r_i(z)}+\norm{\widetilde r_i(z)}\big),
+ \qquad
+ \norm{\eps}_\mu\le C d^{3/2}\sqrt{\delta}.
+\end{equation}
+Here and below constants denoted by $C$ can increase from line to
+line and depend only on $m,N$. The estimates are uniform in the
+extension and the witnesses. Write
+\[
+     b=1+\nu,\qquad r_*=\sqrt{d/b},\qquad
+     D(r)=\sqrt\delta\, e^{r^2/2}.
+\]
+Since $\log(1/\lambda)=\log(1+1/\nu)>1/b$, the quantity
+$D(r_*+3)$ is exponentially small in $d$. We use operator norm
+for matrices unless specified otherwise, and Hilbert space norm
+for vectors.
+
+\begin{lemma}[Local interpolation]\label{ra:local}
+Let $F$ be a matrix function of $p=1$ or $2$ complex arguments
+$z_1,\ldots,z_p$. At the point under consideration put
+$r=\max_j|z_j|\le r_*+2$. Suppose that on a real neighborhood
+of radius one
+\[
+              \norm{F(z_1,\ldots,z_p)}
+                     \le C d^k\sum_{j=1}^p\eps(z_j),\qquad k\ge0.
+\]
+Assume that $F$ extends holomorphically in the $2p$ real coordinates
+complexified, to a polydisk of radius $c d^{-2}$ about the point,
+with norm at most $C d^K$. Here $c>0$ and $K$ are fixed.
+Then at the point, for any first real partial derivative $\partial$,
+\begin{equation}\label{ra:interpolation}
+               \norm F+\norm{\partial F}\le C' d^{15+k}D(r).
+\end{equation}
+The estimate holds for all sufficiently large $d$, with constants
+also allowed to depend on $c,K,k$.
+\end{lemma}
+
+\begin{proof}
+Use the real cube of half-side $s=d^{-4}$ about the point, with
+uniform probability measure. On this cube approximate $F$ by
+its Taylor polynomial retaining powers at most $d$ in each
+coordinate. The uniform error is at most $e^{-d\log d}$ for large
+$d$. Indeed, by Cauchy's estimates the coefficient of multi-index
+$\gamma$ has norm at most $C d^K(2d^2/c)^{|\gamma|}$.
+Sum the resulting geometric majorant on the cube over indices with
+some coordinate above $d$. At the center both the value and the
+first derivatives are unchanged.
+
+Each summand $\eps(z_j)$ uses just two coordinates. Comparing the
+uniform density on this square to the Gaussian density and using
+\eqref{ra:eps}, the root mean square of $\norm F$ is bounded by
+\[
+      C d^k s^{-1} e^{(r+2s)^2/2} d^{3/2}\sqrt\delta
+               \le C' d^{k+11/2}D(r).
+\]
+This also bounds the polynomial up to a constant since the
+uniform error is $o(D(0))$.
+
+Pair the polynomial with any norm-one linear functional. In each
+coordinate rescale to $[-1,1]$ and use the orthonormal polynomials
+$\sqrt{2n+1}\,P_n$ for uniform probability measure, where $P_n$
+is the Legendre polynomial with $P_n(1)=1$. The coefficients
+in Rodrigues' formula give $P_{2j+1}(0)=0$,
+$P_{2j}(0)=(-1)^j\binom{2j}{j}/4^j$ and
+$P_n'(0)=nP_{n-1}(0)$ for $n\ge1$. Thus
+$|P_n(0)|\le1$ and $|P_n'(0)|\le n$.
+In the product basis, Cauchy--Schwarz
+bounds evaluation at zero by the $L^2$ norm times
+$(d+1)^{2p}\le(d+1)^4$, since $\sum_{n=0}^d(2n+1)=(d+1)^2$.
+For one derivative the additional factor is at most $d/s=d^5$.
+Taking the supremum over the functionals proves
+\eqref{ra:interpolation}.
+\end{proof}
+
+We next construct the family used for the Fourier analysis.
+Let $\mathcal E(z):L\to E\otimes L$ send $u$ to $e_z\otimes u$,
+and write
+\[
+ K(w,z)=\langle e_w,e_z\rangle
+       =\exp[-v(|w|^2+|z|^2)/2+v\bar w z],\qquad
+ \kappa=\sqrt N/\beta=h/c_*
+\]
+with $\beta,h,c_*$ from Lemma~\ref{ri:witness}. Thus $\kappa\le C$.
+
+\begin{lemma}\label{ra:family}
+On $|z|\le r_*+1$ there is a smooth family of unit vectors
+$\ell(z)\in L$ such that
+\begin{equation}\label{ra:dbar}
+ \partial_{\bar z}\ell(z)=-\tfrac{\nu}2 z\ell(z)+\omega(z),
+ \qquad \norm{\omega(z)}\le C d^{24}D(|z|).
+\end{equation}
+There are vector fields $g_0(z)\in L$ and $f_1(z),f_2(z)\in E\otimes L$
+satisfying
+\begin{equation}\label{ra:fields}
+ \norm{g_0(z)}+\norm{f_1(z)}+\norm{f_2(z)}
+              \le C\big[d^4\eps(z)+d^{24}D(|z|)\big]
+\end{equation}
+such that for every $w,z$ in this disk
+\begin{equation}\label{ra:scalar}
+ \begin{aligned}
+  \ell(w)^*\big[(\partial_z+\tfrac{\nu}2\bar z)\ell(z)
+                           -\nu\bar w\ell(z)\big]
+     &=\ell(w)^*g_0(z)\\
+     &\quad+\frac{\kappa}{K(w,z)}
+       \big[f_1(w)^*\mathcal E(z)\ell(z)
+                    -(\mathcal E(w)\ell(w))^* f_2(z)\big].
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first write the witness identities as matrix equations.
+Use the identification in Section~\ref{ri:section} and put
+\[
+ P(z)=\psi_z,\quad \sigma(z)=P(z)P(z)^*,\quad
+ A(z)=\kappa y_L(z),\quad B(z)=\kappa y_R(z).
+\]
+Let $X(z),Y(z):\overline R\to E\otimes L$ be the matrices of
+$r_L(z),\widetilde r_L(z)$, respectively. We retain both errors
+in the proof of \eqref{ri:test}. As matrices from $\overline R$
+to $E\otimes L$ the vectors $V_z$ are $\mathcal E(z)P(z)$.
+Expanding $(O_L V_w)^* V_z=V_w^*(O_L^*V_z)$ by \eqref{ri:errors}
+and using $\kappa q=\nu$ gives
+\begin{equation}\label{ra:matrix}
+ \begin{aligned}
+ &P(w)^* A(z)-\nu(\bar w-\bar z)P(w)^* P(z)\\
+ &\qquad=\frac{\kappa}{K(w,z)}
+       \big[X(w)^*\mathcal E(z)P(z)-P(w)^*\mathcal E(w)^*Y(z)\big].
+ \end{aligned}
+\end{equation}
+At coincident arguments \eqref{ri:test} yields
+$\norm{P^*A}+\norm{B P^*}\le C\eps(z)$. Since
+$\partial_z\sigma=\sqrt N\,\phi_z P^*=(A+B-\kappa U)P^*$,
+we obtain
+\begin{equation}\label{ra:deriv}
+      \norm{\partial_z\sigma-A P^*}
+                 +\norm{\sigma\partial_z\sigma}\le C\eps(z).
+\end{equation}
+
+\paragraph{A separated part of the spectrum.}
+The matrix $\sigma$ has a holomorphic extension in the two real
+coordinates $x,y$ complexified. In fact, writing
+$u=x+\ii y$ and $u'=x-\ii y$, the source projector before the
+isometry and partial trace extends to
+\[
+ e^{-Nuu'}
+ \left(\sum_{n\ge0}\frac{(\sqrt N\,u)^n}{\sqrt{n!}}\ket n\right)
+ \left(\sum_{j\ge0}\frac{(\sqrt N\,u')^j}{\sqrt{j!}}\bra j\right).
+\]
+This is entire in trace norm and its trace norm is
+$\exp[2N((\operatorname{Im}x)^2+(\operatorname{Im}y)^2)]$.
+The isometry and partial trace are trace norm contractions by
+duality. Thus $\sigma$ and its first derivatives are uniformly
+bounded in complex polydisks of radius one around all real points,
+using Cauchy's estimates on slightly larger polydisks. Wirtinger
+derivatives here extend as fixed linear combinations of
+coordinate derivatives.
+
+By \eqref{ra:deriv} and Lemma~\ref{ra:local},
+$\norm{\sigma\partial_z\sigma}\le C d^{15}D(|z|)$ on
+$|z|\le r_*+2$. Each ordered eigenvalue $\eta_j$ of $\sigma$
+satisfies there
+\begin{equation}\label{ra:eigen}
+        |\eta_j(z)^2-\eta_j(0)^2|\le C d^{16}D(|z|).
+\end{equation}
+Indeed, along a radial segment parametrized by arclength the
+ordered eigenvalues are Lipschitz by the min--max principle.
+At a point of differentiability the derivative is the expectation
+of the radial derivative of $\sigma$ in some unit eigenvector
+for that eigenvalue. To see this also at a multiple eigenvalue,
+take unit eigenvectors at neighboring points converging along a
+subsequence. Test their eigenvalue equations against the limit
+eigenvector, subtract the equation at the point and take
+difference quotients. Multiplying the derivative by $2\eta_j$
+and using $\partial_{\bar z}\sigma=(\partial_z\sigma)^*$ bounds
+the absolute derivative of the square by
+$4\norm{\sigma\partial_z\sigma}$. Integrating over length
+$O(\sqrt d)$ proves \eqref{ra:eigen}.
+
+Choose $\theta\in[1/(4d),1/(2d)]$ at distance at least
+$1/(16d^2)$ from all eigenvalues at zero. Deleting intervals
+around at most $d$ points leaves such a choice. By
+\eqref{ra:eigen} and $|x-y|\le\sqrt{|x^2-y^2|}$ for $x,y\ge0$,
+the distance from $\theta$ to the spectrum is at least
+$1/(32d^2)$ throughout $|z|\le r_*+2$. Let
+\[
+   T(z)=\one_{(\theta,\infty)}(\sigma(z)),\qquad
+   G(z)=\sigma(z)^{-1}T(z),\qquad H(z)=P(z)^*G(z),
+\]
+where the inverse is taken only on the range of $T(z)$.
+The projection has positive rank since the top eigenvalue is
+at least $1/d$. We have $P H=T$, $H T=H$,
+$\norm G\le4d$ and $\norm H\le2\sqrt d$ since $H^*H=G$.
+
+To control derivatives, express $T$ by the contour integral of
+$(\zeta I-\sigma)^{-1}/(2\pi\ii)$ around the rectangle with
+vertical sides at $\theta,2$ and horizontal sides at imaginary
+parts $\pm1$. On the contour the resolvent at real coordinates
+has norm at most $32d^2$. In complex polydisks of radius
+$c d^{-2}$ around these points the change of $\sigma$ has
+norm at most $C c d^{-2}$ by the derivative bound. For
+sufficiently small fixed $c>0$ a Neumann series thus extends
+the resolvent with norm at most $64d^2$. Hence $T$ is smooth of
+constant rank and extends holomorphically to these polydisks
+with norm at most $C d^2$. On half their radius its first
+derivatives have norm at most $C d^4$.
+
+\paragraph{Differentiating the projection.}
+We claim
+\begin{equation}\label{ra:proj}
+               \norm{\partial_z T-AH}\le C d^4\eps(z).
+\end{equation}
+Write $Z=\partial_z\sigma$. By \eqref{ra:deriv} it suffices to
+compare $\partial_z T$ with $ZG$, since
+$\norm{ZG-AH}\le C d\eps(z)$. Differentiate $T^2=T$ and
+$\sigma T=T\sigma$, then use an eigenbasis of $\sigma$ at the point.
+The two diagonal blocks of $\partial_z T$ vanish, and in the
+off-diagonal blocks
+\[
+       (\partial_z T)_{ij}
+            =\frac{T_{jj}-T_{ii}}{\eta_j-\eta_i}Z_{ij}.
+\]
+For every row with $\eta_i>\theta$ we have
+$|Z_{ij}|\le C d\eps(z)$ by $\norm{\sigma Z}\le C\eps(z)$,
+so the entries of both $\partial_z T$ and $ZG$ in these rows
+are bounded by $C d^3\eps(z)$. When $\eta_i<\theta<\eta_j$,
+the difference from $(ZG)_{ij}$ is
+$\eta_i Z_{ij}/[(\eta_j-\eta_i)\eta_j]$, with the same bound.
+Both matrices vanish on the remaining block. Passing to
+operator norm costs at most $d$, proving \eqref{ra:proj}.
+
+Also $\norm{TA}=\norm{G P(P^*A)}\le C d\eps(z)$, so
+$\norm{(\partial_{\bar z}T)T}=\norm{T\partial_z T}\le C d^4\eps(z)$.
+The holomorphic extensions just proved allow us to apply
+Lemma~\ref{ra:local} to the product $(\partial_{\bar z}T)T$,
+giving on $|z|\le r_*+1$
+\begin{equation}\label{ra:small}
+                \norm{(\partial_{\bar z}T)T}\le C d^{19}D(|z|).
+\end{equation}
+
+\paragraph{Curvature of the projected subspaces.}
+Set $J=(\partial_z T)T-AH$, which satisfies the bound in
+\eqref{ra:proj} because $HT=H$. Multiply \eqref{ra:matrix} by
+$H(w)^*$ on the left and $H(z)$ on the right. This gives
+\begin{equation}\label{ra:projected}
+ \begin{aligned}
+ F(w,z)&=T(w)(\partial_z T(z))T(z)-\nu(\bar w-\bar z)T(w)T(z)\\
+       &=T(w)J(z)+\frac{\kappa}{K(w,z)}
+        \big[(X(w)H(w))^*\mathcal E(z)T(z)\\
+       &\hspace{42mm}{}-T(w)\mathcal E(w)^*Y(z)H(z)\big].
+ \end{aligned}
+\end{equation}
+On the disk of radius $r_*+2$ we have
+$|K(w,z)|^{-1}\le e^{2v(r_*+2)^2}\le C$.
+Thus the second line and its continuation bound $\norm F$ by
+$C d^4[\eps(w)+\eps(z)]$. The first line gives a holomorphic
+extension in the four real coordinates complexified with a
+polynomial bound, using the extension of $T$ and its derivatives.
+Applying the derivative estimate of Lemma~\ref{ra:local} to $F$
+for $\partial_{\bar w}$ at $w=z$ therefore gives on $|z|\le r_*+1$
+\[
+    \norm{(\partial_{\bar z}T)(\partial_z T)T-\nu T}
+                           \le C d^{19}D(|z|).
+\]
+Here only the first line of \eqref{ra:projected} is differentiated.
+Since $[\partial_x T,\partial_y T]=2\ii[\partial_{\bar z}T,\partial_z T]$,
+the last bound, \eqref{ra:small} and $\norm{\partial_z T}\le C d^4$
+give
+\begin{equation}\label{ra:curvature}
+ \norm{T[\partial_x T,\partial_y T]T-2\ii\nu T}
+                           \le C d^{23}D(|z|).
+\end{equation}
+
+\paragraph{A radial frame.}
+Let $S(z)$ be a smooth orthonormal frame for the range of $T(z)$,
+viewed as an isometry from a fixed space onto this range.
+Construct it by fixing $S(0)$ and solving along $0\le u\le1$
+\[
+     \frac{d S(uz)}{du}=
+          \left[\frac{d T(uz)}{du},T(uz)\right]S(uz).
+\]
+The coefficient is skew adjoint, and $[[T',T],T]=T'$ follows
+from $T^2=T$. Thus the solution remains isometric, with
+$SS^*=T$ by uniqueness of the equation for this projection.
+Solutions agree along common portions of rays and depend smoothly
+on the Cartesian endpoint coordinates by smooth dependence in
+the differential equation.
+
+Write $\Gamma_j=S^*\partial_j S$ for $j=x,y$. Then
+$x\Gamma_x+y\Gamma_y=0$ since the derivative along each ray is
+perpendicular to the range of $S$. Differentiation gives
+\[
+ \mathcal K_{xy}
+   :=\partial_x\Gamma_y-\partial_y\Gamma_x+[\Gamma_x,\Gamma_y]
+       =S^*[\partial_x T,\partial_y T]S .
+\]
+Indeed $\partial_j S=(\partial_j T)S+S\Gamma_j$, with
+$\Gamma_j^*=-\Gamma_j$, so the terms from the second summands
+in $(\partial_x S)^*\partial_y S-(\partial_y S)^*\partial_x S$
+cancel the commutator of the two $\Gamma$'s.
+Put $\mathcal K_{yx}=-\mathcal K_{xy}$ and
+$\mathcal K_{xx}=\mathcal K_{yy}=0$. With $z_x=x,z_y=y$,
+\[
+       \Gamma_j(z)=\int_0^1 u\sum_{k=x,y}z_k\mathcal K_{kj}(uz)\,du .
+\]
+In fact the integrand is the derivative of $u\Gamma_j(uz)$
+by $x\Gamma_x+y\Gamma_y=0$ and its coordinate derivatives.
+Using \eqref{ra:curvature} and $|z|=O(\sqrt d)$ gives
+\[
+      \norm{\Gamma_x+\ii\nu y I}
+            +\norm{\Gamma_y-\ii\nu x I}
+                    \le C d^{24}D(|z|).
+\]
+Take the first column $\ell(z)$ of $S(z)$. Returning to Wirtinger
+derivatives now gives \eqref{ra:dbar} by \eqref{ra:small}, and
+\[
+   \partial_z\ell=(\partial_z T)\ell+\tfrac\nu2\bar z\ell+\xi,
+            \qquad \norm{\xi(z)}\le C d^{24}D(|z|).
+\]
+Take $g_0=J\ell+\xi$, $f_1=XH\ell$ and $f_2=YH\ell$.
+They satisfy \eqref{ra:fields}, and testing \eqref{ra:projected}
+between $\ell(w)$ and $\ell(z)$ proves \eqref{ra:scalar}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ra:sharp}]
+Continue with the putative extension of excess below $\delta$
+and the unit vectors from Lemma~\ref{ra:family}.
+
+\paragraph{Choosing the circles.}
+For $j=0,\ldots,d$ choose a radius $r_j$ such that
+\begin{equation}\label{ra:radii}
+ \sqrt{j/b}+d^{-2}\le r_j\le\sqrt{j/b}+2d^{-2},\qquad
+ \int_0^{2\pi}\eps(r_j e^{\ii\theta})^2\,\frac{d\theta}{2\pi}
+                                     \le C d^7 D(r_j)^2.
+\end{equation}
+Such a point exists by \eqref{ra:eps} in polar coordinates.
+Indeed the interval has measure at least $d^{-4}$ against $r\,dr$,
+and $D(r)^2 e^{-r^2}=\delta$. The intervals are ordered and lie
+in $[0,r_*+1]$ for large $d$, since successive values of
+$\sqrt{j/b}$ differ by at least $1/(2\sqrt{bd})$.
+Write $D_j=D(r_j)$. By
+\eqref{ra:dbar} and \eqref{ra:fields}, the mean norms of
+$f_1,f_2,g_0,\omega$ on each selected circle are at most
+$C d^{24}D_j$.
+
+For $j\in\Z$ let $L_j(r)$ be the $j$th Fourier coefficient
+of $\ell$ on the circle of radius $r$, and likewise for $\omega$.
+For $j\ge0$ define $p_j(r)$ by the coherent expansion. Explicitly,
+\[
+ L_j(r)=\int_0^{2\pi}\ell(r e^{\ii\theta})e^{-\ii j\theta}
+                 \frac{d\theta}{2\pi},\qquad
+ p_j(r)=e^{-\nu r^2/2}\frac{(\sqrt\nu\,r)^j}{\sqrt{j!}}.
+\]
+For $r>0$, \eqref{ra:dbar} gives
+\begin{equation}\label{ra:polar}
+ \begin{aligned}
+    L'_j(r)-(j/r-\nu r)L_j(r)&=2\omega_{j+1}(r),\\
+    \big[(\partial_z+\tfrac\nu2\bar z)\ell\big]_{j-1}(r)
+                        &=(j/r)L_j(r)+\omega_{j+1}(r).
+ \end{aligned}
+\end{equation}
+These follow by writing
+$\partial_{\bar z}=e^{\ii\theta}(\partial_r+\ii r^{-1}\partial_\theta)/2$
+and using the conjugate formula for $\partial_z$.
+
+\paragraph{Normalized Fourier coefficients.}
+For $0\le j\le d$ write $p_j=p_j(r_j)$ and define
+\[
+       u_j=L_j(r_j)/p_j,\qquad M_*=\max_{0\le j\le d}\norm{u_j}.
+\]
+The radii \eqref{ra:radii} are near the minima of
+$e^{r^2/2}/p_j(r)$ and give
+\begin{equation}\label{ra:scale}
+            D_j/p_j\le C d^{-32+1/4}.
+\end{equation}
+In fact $r_j^2=j/b+O(d^{-3/2})$ and $r_j^2\ge j/b$,
+so Stirling's bound gives, for $j\ge1$,
+\[
+ \frac{e^{r_j^2/2}}{p_j}
+     =\frac{e^{b r_j^2/2}\sqrt{j!}}{(\sqrt\nu\,r_j)^j}
+                  \le C j^{1/4}(b/\nu)^{j/2}.
+\]
+Multiply by $\sqrt\delta=d^{-32}\lambda^{d/2}$, using
+$\lambda=\nu/b$. For $j=0$ the estimate is immediate.
+
+By the first equation of \eqref{ra:polar},
+$(L_j/p_j)'=2\omega_{j+1}/p_j$ as functions of the radius.
+Since $D(r)/p_j(r)$ is nondecreasing for $r\ge\sqrt{j/b}$,
+integration from $r_j$ to $r_n$ using \eqref{ra:dbar} gives
+\begin{equation}\label{ra:low}
+ \norm{L_j(r_n)-p_j(r_n)u_j}\le C d^{25}D_n,\qquad
+                                  0\le j\le n\le d .
+\end{equation}
+Here the integration length is $O(\sqrt d)$ and the integrand
+has norm at most $C d^{24}D_n/p_j(r_n)$.
+Integration from zero to $r_0$ for $j=0$ gives
+$\norm{u_0-\ell(0)}\le C d^{25}D_0$. For $j=-1$ use the
+integrating factor $r e^{\nu r^2/2}$ in \eqref{ra:polar}
+from zero to $r_0$. Since $L_{-1}$ is bounded,
+$\norm{L_{-1}(r_0)}\le C d^{25}D_0$ as well.
+
+For some constant $C_1>1$ we obtain, for $0\le n\le d$ and
+all integers $k\ge0$,
+\begin{equation}\label{ra:shift}
+             \norm{L_{n-k}(r_n)}\le C p_n C_1^k(1+M_*).
+\end{equation}
+Indeed, when $k\le n$ use \eqref{ra:low} and \eqref{ra:scale},
+together with $p_{n-k}(r_n)/p_n\le(b/\nu)^{k/2}$ by the
+factorial ratio. When $k>n$ use $\norm{L_{n-k}(r_n)}\le1$ and
+$p_n\ge c(\sqrt{\nu/b}\,e^{-\nu/(2b)})^n$ for a constant $c>0$.
+This last inequality follows from $n!\le n^n$ when $n\ge1$
+and the bounds on the radii.
+
+\paragraph{A recurrence for the Gram matrix.}
+Take $0\le j\le n\le d$ with $n\ge1$. On the circles
+$w=r_j e^{\ii\theta}$ and $z=r_n e^{\ii\varphi}$, extract the
+coefficient of $e^{-\ii j\theta+\ii(n-1)\varphi}$ in
+\eqref{ra:scalar}. We claim
+\begin{equation}\label{ra:recurrence}
+ \begin{aligned}
+ &\left|\frac n{r_n} L_j(r_j)^* L_n(r_n)
+              -\nu r_j L_{j-1}(r_j)^*L_{n-1}(r_n)\right|\\
+ &\hspace{25mm}\le C d^{24}(1+M_*)\big[D_j p_n+D_n p_j\big].
+ \end{aligned}
+\end{equation}
+The left side follows from \eqref{ra:polar}, up to the term
+$L_j(r_j)^*\omega_{n+1}(r_n)$. This term and the coefficient
+of $\ell(w)^*g_0(z)$ have modulus at most $C d^{24}M_* p_j D_n$
+by the mean norm bounds above.
+
+For the remaining terms in \eqref{ra:scalar}, we need a factor
+$p_n$ alongside $D_j$, and $p_j$ alongside $D_n$. Denote the
+photon components in $E$ of $f_1,f_2$ by $f_{1,s},f_{2,s}$.
+The coherent series gives
+\begin{equation}\label{ra:series}
+  \frac{f_1(w)^*\mathcal E(z)\ell(z)}{K(w,z)}
+    =e^{v r_j^2/2}
+       \sum_{k,s\ge0}
+          \frac{(-v)^k(\sqrt v)^s\bar w^k z^{k+s}}{k!\sqrt{s!}}\,
+                        f_{1,s}(w)^*\ell(z).
+\end{equation}
+The frequency of $f_{1,s}$ before conjugation is $j-k$.
+Its coefficient has norm at most $C d^{24}D_j$.
+The coefficient of $\ell(z)$ is
+$L_{n-1-k-s}(r_n)$, bounded by \eqref{ra:shift}. Thus the
+extracted coefficient of \eqref{ra:series} has modulus at most
+\[
+    C d^{24}D_j p_n(1+M_*) e^{v r_j^2/2}
+     \sum_{k,s\ge0}
+       \frac{(C_1v r_j r_n)^k(C_1\sqrt v\,r_n)^s}{k!\sqrt{s!}}
+                \le C' d^{24}D_j p_n(1+M_*).
+\]
+The series is uniformly bounded because $v\le d^{-3}$ and the
+radii are $O(\sqrt d)$. In the expansion of
+$(\mathcal E(w)\ell(w))^* f_2(z)/K(w,z)$ the powers are instead
+$\bar w^{k+s}z^k$, with scalar prefactor $e^{v r_n^2/2}$.
+This tests $L_{j-k-s}(r_j)^*$ against the coefficient of
+$f_{2,s}(z)$ at frequency $n-1-k$, of norm at most $C d^{24}D_n$.
+Interchanging the radii in the series estimate gives the bound
+$C d^{24}D_n p_j(1+M_*)$. Both termwise integrations are
+justified by absolute convergence using $\norm{\ell}=1$ and
+the finite mean norms of $f_1,f_2$. This proves
+\eqref{ra:recurrence}.
+
+When $j\ge1$, substitute \eqref{ra:low} for $L_{j-1}(r_j)$
+and $L_{n-1}(r_n)$ in \eqref{ra:recurrence}. Each change in
+a vector is at most $C d^{25}D_j$ or $C d^{25}D_n$.
+The other vector has norm at most $C p_n(1+M_*)$ or
+$C p_j(1+M_*)$ by \eqref{ra:shift} and
+\[
+       \frac{p_{j-1}(r_j)}{p_j}
+            =\frac{\sqrt j}{\sqrt\nu\,r_j}\le\sqrt{b/\nu},
+\]
+and likewise for $n$. Since $\nu r_j=O(\sqrt d)$, the right
+side of \eqref{ra:recurrence} now suffices with $d^{26}$ in
+place of $d^{24}$. When $j=0$, the bound for $L_{-1}(r_0)$
+allows us to absorb the entire second term with this same cost.
+Divide by $(n/r_n)p_j p_n$ and use \eqref{ra:scale} and
+$r_n/n\le C$ to get
+\begin{equation}\label{ra:gram}
+ \left|\langle u_j,u_n\rangle
+     -\sqrt{j/n}\,\langle u_{j-1},u_{n-1}\rangle\right|
+               \le C d^{-23/4}(1+M_*),
+\end{equation}
+where the second term is zero for $j=0$.
+The coefficient for $j\ge1$ follows from
+\[
+       \frac{\nu r_j r_n p_{j-1}(r_j)p_{n-1}(r_n)}{n p_j p_n}
+              =\sqrt{j/n}.
+\]
+
+The multiplier $\sqrt{j/n}$ is at most one. Iterating at most
+$d$ times, using the bound for $u_0-\ell(0)$ and then conjugate
+symmetry, gives
+\[
+    |\langle u_j,u_n\rangle-\delta_{jn}|
+              \le C d^{-19/4}(1+M_*)\qquad (0\le j,n\le d).
+\]
+The diagonal bound implies
+$M_*^2\le1+C d^{-19/4}(1+M_*)$, so $M_*\le2$ for large $d$.
+The operator norm distance of the Gram matrix to the identity
+is then $O(d^{-15/4})$. It is invertible for large $d$, which
+contradicts $\dim L\le d$. This proves the lower bound in
+\eqref{ra:bounds}, since a strictly smaller infimum would give
+an extension with strictly smaller excess.
+
+Taking logarithms yields
+$-\log\Delta_d=d\log(1/\lambda)+O_{m,N}(\log d)$.
+For $x=\log(1/\tau)$ and $K>64$, round
+$(x\pm K\log x)/\log(1/\lambda)$ outward to integers $d_\pm$.
+At $d_-$ the lower bound in \eqref{ra:bounds} is at least
+$c\tau x^{K-64}>\tau$ for large $x$. Monotonicity of $\Delta_d$
+excludes all smaller dimensions. At $d_+$ the explicit extension
+of \eqref{me:upper} has excess at most $C\tau x^{1-K}\le\tau$.
+This proves the dimension estimate.
+\end{proof}
+

@@ -1,0 +1,761 @@
+\section{Squashing Gaussian channels}\label{sec:channel}
+
+We now optimize the input as well as the extension. The main point for
+unbounded input energy is to construct \emph{one} Gaussian squashing
+channel that works to a prescribed accuracy at every energy.
+
+Let $\cN:A\to B$ be a Gaussian channel with $r$ input and $b$ output
+modes. They may differ. We assume $r,b\ge1$, since an empty input or
+output gives zero. Fix a finite-mode pure Gaussian isometric dilation
+$U:A\to BE$. We suppress fixed displacements. Such a dilation exists
+also for singular noise. Indeed, for gain $X_B$ and noise $Q$, factor
+\[
+  2Q-\ii(J_b-X_BJ_rX_B^\top)
+     =\sum_j (u_j+\ii v_j)(u_j+\ii v_j)^* .
+\]
+With real columns $Z=[u_1\ v_1\ \cdots\ u_s\ v_s]$ we have
+$ZZ^\top=2Q$ and $ZJ_s Z^\top=J_b-X_BJ_rX_B^\top$. Complete the rows of
+$[X_B\ Z]$ to a symplectic matrix and use $s$ fresh vacuum modes.
+Write $X_E$ for the corresponding displacement gain to the environment.
+We take any such pure dilation, including dilations padded by vacua,
+and denote the stacked gain by $X=(X_B^\top\ X_E^\top)^\top$.
+
+For a purification $\psi_{RA}$ of $\rho_A$ write
+\[
+  e_{\cN}(\rho)=E_{\rm sq}\big((\id_R\otimes\cN)(\psi_{RA})\big).
+\]
+The channel quantity is the supremum of $e_{\cN}$ over inputs,
+with any energy constraint imposed on the signal $A$
+\cite[Definition~1]{TGW}, \cite[(45)--(51)]{DSW}. We allow arbitrary
+separable references. Purifications give the same value by local
+isometric invariance. Any mixed input on $RA$ can be purified with
+the extra system on the reference side. Discarding it can only decrease
+the value by data processing on the reference
+\cite[Theorem~2, property C3]{ShiCorr}. Throughout this section
+$\Lambda:E\to L_1L_2$ ranges over finite-mode Gaussian isometries, with
+no common bound on the numbers of modes or their energies. Tracing out
+$L_2$ gives the Gaussian squashing channel. Write $\omega$ for the
+state after applying $U$ and then $\Lambda$ to the purified input, and set
+\begin{equation}\label{ch:F}
+ F_\Lambda(\rho)=\tfrac12 I(R:B\mid L_1)_\omega .
+\end{equation}
+We use the lower semicontinuous conditional mutual information
+\cite[Theorem~2]{ShiCorr}. For finite signal energy, purity gives the
+representation in \cite[Lemma~4]{TGW} and \cite[(47)--(51)]{DSW},
+\begin{equation}\label{ch:dual}
+ F_\Lambda(\rho)
+   =\tfrac12\big[S(B\mid L_1)+S(B\mid L_2)\big].
+\end{equation}
+Indeed the joint output modes have finite energy, hence finite entropy,
+and $S(R)=S(A)<\infty$. In general $e_{\cN}(\rho)\le F_\Lambda(\rho)$.
+
+\begin{theorem}[Gaussian channel values]\label{th:channel}
+Write $\gamma_V$ for the centered Gaussian state of covariance $V$ and
+$\theta_n=\gamma_{(n+1/2)I_{2r}}$. For $V+\ii J_r/2\succeq0$ one has
+\begin{equation}\label{ch:cap}
+ \sup_{\operatorname{Cov}\rho\preceq V} e_{\cN}(\rho)
+ =e_{\cN}(\gamma_V)
+ =\inf_\Lambda F_\Lambda(\gamma_V)
+ =\inf_\Lambda\sup_{\operatorname{Cov}\rho\preceq V}F_\Lambda(\rho).
+\end{equation}
+For each $\eps>0$ there is one Gaussian isometry $\Lambda$
+depending on $V$ and $\eps$ such that
+$F_\Lambda(\rho)\le e_{\cN}(\gamma_V)+\eps$ throughout the
+covariance class.
+The function $V\mapsto e_{\cN}(\gamma_V)$ is continuous, concave and
+nondecreasing in matrix order. At total photon budget $P\ge0$ the
+channel value is
+\begin{equation}\label{ch:budget}
+  \max_{V+\ii J_r/2\succeq0,\ \Tr V\le 2P+r} e_{\cN}(\gamma_V).
+\end{equation}
+A thermal input optimizes every one-mode channel carrying all
+input phase rotations $R_\phi$ to the same rotations or to the
+opposite rotations at the output. More precisely, for one fixed
+sign and all $\phi$ we require
+$\cN(R_\phi\rho R_\phi^*)=R_{\pm\phi}\cN(\rho)R_{\pm\phi}^*$
+after suppressing fixed displacements.
+
+Without a budget, both optimization orders give
+\begin{equation}\label{ch:unbounded}
+ \begin{aligned}
+ E_{\rm sq}(\cN)
+   &=\sup_\rho e_{\cN}(\rho)
+     =\lim_{n\to\infty} e_{\cN}(\theta_n)
+     =\lim_{n\to\infty}\inf_\Lambda F_\Lambda(\theta_n)\\
+   &=\sup_\rho\inf_\Lambda F_\Lambda(\rho)
+     =\inf_\Lambda\sup_\rho F_\Lambda(\rho).
+ \end{aligned}
+\end{equation}
+The two limits are taken along nondecreasing functions of $n$. All three suprema over $\rho$ have
+the same value over all states and over finite-energy states. When the value is finite, for each $\eps>0$ one Gaussian
+isometry $\Lambda$ satisfies
+$F_\Lambda(\rho)\le E_{\rm sq}(\cN)+\eps$ for every normal input
+$\rho$. This compares with the common supremum. The optimizing
+isometry for an individual input may be different.
+The Gaussian infima need not be attained.
+
+The precise finiteness criterion is
+\begin{equation}\label{ch:rank}
+ E_{\rm sq}(\cN)<\infty
+ \quad\Longleftrightarrow\quad \rank X_E=2r
+ \quad\Longleftrightarrow\quad Q\succ0 .
+\end{equation}
+In the finite case, as $n\to\infty$,
+\begin{equation}\label{ch:rates}
+ 0\le E_{\rm sq}(\cN)-e_{\cN}(\theta_n)
+  =\begin{cases}
+       O_{\cN}((\ln n)/n) & \text{in general},\\
+       O_{\cN}(1/n) & \text{if }\rank X_B=2r .
+    \end{cases}
+\end{equation}
+Explicit bounds are given in \eqref{ch:rate-explicit} and
+\eqref{ch:rate-injective}.
+\end{theorem}
+
+\paragraph{Relation to the conjecture.}
+We use the numbering of arXiv:2410.14472v2 throughout this
+comparison. Falco and De Palma \cite{FDP} assume finite average energy
+(p.~3, before Definition~II.4), without a common energy budget in the
+channel supremum. Their parametrization uses equal numbers of input
+and output modes (Proposition~II.14, (42)--(43)).
+Equation~(157) on p.~15 takes the supremum over the input
+\emph{outside} the infimum over the squashing channel.
+Equation~(158) specifies the dilated state. Section~V.D studies a
+lower bound for extreme channels. Conjecture~V.9 on p.~16 says
+for \emph{any} bosonic Gaussian channel that \textquotedblleft the
+optimal squashing channel in Equation (158) is always a bosonic
+Gaussian channel.\textquotedblright{}
+Formula~\eqref{ch:unbounded} proves the value version of that
+conjecture. The inner Gaussian restriction preserves the channel
+value. We also prove equality for the reversed order, allow unequal
+mode counts and include infinite-energy signals. We make no claim
+of a pointwise Gaussian reduction at arbitrary non-Gaussian inputs
+or of optimality of any particular splitter. Even for a Gaussian
+signal maximizing the outer problem, the inner infimum may fail to
+be attained, as Example~\ref{ch:unattained} shows.
+
+\subsection{Continuity with an arbitrary conditioning system}
+
+We give the estimate needed to keep the bounds uniform as $\Lambda$
+varies. The finite-dimensional estimate is Winter's
+\cite[Lemma~2]{Winter}. For the energy-constrained version compare
+\cite[Meta-Lemma~17]{Winter}. We include the cutoff argument to
+track the dependence on energy. Write $h$ for binary entropy in nats
+and $g(x)=(x+1)\ln(x+1)-x\ln x$ with continuous endpoint values.
+
+\begin{lemma}\label{ch:continuity}
+For two states of $BX$ at trace distance $\delta$ (half the trace norm),
+suppose the mean photon number of $B$ is at most $H$ for both.
+The difference of their conditional entropies $S(B\mid X)$ tends to
+zero uniformly in $X$ as $\delta\to0$ for fixed $H$. It also tends
+to zero if $\delta=O(\sqrt t)$ and $H=O(1/t)$ as $t\downarrow0$.
+\end{lemma}
+
+\begin{proof}
+Map the number vectors of $B$ of total photon count at most $K$
+isometrically to their copies in $B_0$ tensored with a flag in $T$.
+Map higher vectors to an extra flag in $B_0$ tensored with their copies
+in $T$, orthogonal to its flag. Then $\dim B_0\le D_K=1+(K+1)^b$.
+For each state the change from $S(B\mid X)$ to $S(B_0\mid X)$ has
+absolute value at most
+\[
+  S(T)\le h(p)+pb\,g\big(H/(pb)\big),
+   \qquad p=\Pr\{\widehat n_B>K\}\le H/(K+1).
+\]
+Indeed the difference is $S(T\mid B_0X)$, and the marginal of $T$
+is block diagonal with tail energy at most $H/p$ conditional on the
+tail. The estimate follows by thermal maximal entropy, with zero tail
+term for $p=0$.
+
+The difference for $B_0$ is at most
+\[
+  2\delta\ln D_K+(1+\delta)h\big(\delta/(1+\delta)\big).
+\]
+For this, decompose the difference of the two $B_0X$ states into
+positive and negative parts of equal trace $\delta_0\le\delta$.
+Adding the negative part to the first state and the positive part to
+the second, then dividing by $1+\delta_0$, gives two mixtures for
+the same state. Each conditional entropy of a mixture lies between
+the average of the conditional entropies and that average plus the
+entropy of the mixture label, by the chain rule with a classical flag.
+Each constituent conditional has absolute value at most $\ln D_K$.
+This gives the displayed bound first with $\delta_0$, hence with
+$\delta$. These arguments require only finite entropy on the
+unconditioned system.
+
+For fixed $H$ take $K$ large and then $\delta$ small. In the second
+regime take $K=\lceil t^{-2}\rceil$. The tail probabilities are
+$O(t)$ and $p\,g(H/(pb))$ is nondecreasing in $p$, so both tail
+errors and the finite-dimensional error vanish.
+\end{proof}
+
+\subsection{Covariance classes and energy budgets}
+
+\begin{proof}[Proof of Theorem~\ref{th:channel} at finite energy]
+For $\gamma_V$ take a finite-mode Gaussian purification. Every
+finite-mode Gaussian extension of the resulting $RB$ state comes from
+a Gaussian isometry on $E$. To see this, purify the extension by
+Gaussian modes, adding vacuum modes to either purifier until their
+sizes agree. Two pure Gaussian purifications with the same $RB$
+marginal differ by a Gaussian unitary on the purifier alone.
+
+Here is the covariance argument for this last assertion. Use the
+same Williamson basis on $RB$ in both purifications. Pure marginal
+modes factor out. For the remaining diagonal covariance
+$D=\bigoplus_j\nu_j I_2$, $\nu_j>1/2$, let $C$ be its cross block
+with the purifier. The purity identity $V_{\rm pure}J V_{\rm pure}=J/4$
+gives, writing $J_{\rm p}$ for the purifier form,
+\[
+       C J_{\rm p} C^\top
+        =-\bigoplus_j(\nu_j^2-1/4) J_1 .
+\]
+Thus a symplectic change on the purifier, obtained by completing the
+rescaled row pairs of $C$ to a symplectic basis, makes this cross block
+\[
+  \left[\,\bigoplus_j\sqrt{\nu_j^2-1/4}\,\diag(1,-1)\ \ \ 0\,\right].
+\]
+The off-diagonal purity equation $D J C+C J_{\rm p}V_{\rm p}=0$
+then fixes the paired purifier modes to covariance $D$ with no cross
+terms to the rest. The remaining modes are pure and can be made
+vacua. First moments on the purifier can be matched by a displacement.
+This proves the assertion, with any additional output vacua assigned
+to $L_2$. Corollary~\ref{cor:sq} therefore gives
+\begin{equation}\label{ch:gaussian}
+       e_{\cN}(\gamma_V)=\inf_\Lambda F_\Lambda(\gamma_V).
+\end{equation}
+
+For a fixed Gaussian squasher we use the comparisons of Falco
+and De Palma \cite[Lemma~B.22 and Proposition~B.24]{FDP}.
+For the conditional entropy argument see Eisert and Wolf
+\cite[Sec.~3.3, (21)--(23)]{EW}. Wolf, P\'erez-Garc\'ia and Giedke
+\cite[(9)--(11)]{WPGG} use the same method and covariance concavity
+for degradable coherent information. Here, if
+$\omega_{BX}$ and a Gaussian $\gamma_{BX}$ have the same first two
+moments, then
+\[
+   S(B\mid X)_\gamma-S(B\mid X)_\omega
+       =D(\omega_{BX}\Vert\gamma_{BX})-D(\omega_X\Vert\gamma_X)\ge0 .
+\]
+Indeed in Williamson coordinates the logarithm on the mixed modes
+is a constant plus a quadratic form. Every vacuum factor of the
+Gaussian has zero photon number also in the other state, hence
+factors out of both. This proves the identity even at a pure-mode
+boundary, and data processing gives the sign. Apply the comparison
+to each term in~\eqref{ch:dual}. Gaussian channels preserve equality
+of first and second moments, and input displacements act by local
+output displacements. Furthermore, for $W\preceq V$, $\gamma_V$
+is the mixture of displacements of $\gamma_W$ with centered Gaussian
+noise of covariance $V-W$. By concavity and displacement invariance,
+\begin{equation}\label{ch:domination}
+ F_\Lambda(\rho)\le F_\Lambda(\gamma_W)\le F_\Lambda(\gamma_V)
+ \qquad\text{if }\operatorname{Cov}\rho=W\preceq V .
+\end{equation}
+For the mixture, one can use finite quantizations of the noise
+converging pointwise with uniformly bounded second moments and then
+Lemma~\ref{ch:continuity}. All the states in the approximation
+converge in trace norm by continuity of displacements and dominated
+convergence.
+
+Equations~\eqref{ch:gaussian} and~\eqref{ch:domination} imply
+\eqref{ch:cap}, including the uniform assertion by choosing a
+near-minimizer at $V$. Apply the first inequality of
+\eqref{ch:domination} to a mixture of two centered Gaussian inputs.
+Together with concavity of conditional entropy this proves concavity
+of $V\mapsto F_\Lambda(\gamma_V)$. For concavity in the density
+operator see \cite[Lemma~5 and Corollary~6]{TGW}. Taking an infimum preserves
+concavity and monotonicity. It also preserves continuity here.
+Indeed covariance convergence gives trace-norm convergence of the
+centered Gaussian states. Bounded photon number gives relative
+compactness by finite number cutoffs, and the characteristic
+functions identify each subsequential limit. The $B$-energy is
+locally bounded independently of $\Lambda$, and trace distance
+contracts. Hence Lemma~\ref{ch:continuity} gives continuity uniform
+in $\Lambda$ in~\eqref{ch:gaussian}.
+
+For first moment $d$ and covariance $W$ the signal photon number is
+$(\Tr W+\norm d^2-r)/2$. The covariance set in~\eqref{ch:budget}
+is compact and every member occurs at the stated budget with zero
+first moment. This proves~\eqref{ch:budget}. Davis, Shirokov and Wilde
+\cite[Theorem~5, (154)--(156)]{DSW} proved thermal optimality for a
+particular relaxation of the one-mode phase-insensitive problem. Here we can
+apply symmetry directly to the optimized value. For a one-mode channel
+covariant under rotations, or carrying them to opposite rotations,
+$e_{\cN}$ is invariant under input rotations. Averaging the covariance
+over rotations improves or preserves the value by concavity.
+Monotonicity then allows the full budget in the isotropic covariance.
+\end{proof}
+
+
+\subsection{One Gaussian squashing channel for all energies}
+
+Falco and De Palma \cite[Theorem~V.6, (159)--(166)]{FDP} take the
+large-covariance limit for a fixed balanced attenuator with a pure
+Gaussian auxiliary. Their argument using covariance order works
+for any fixed Gaussian squasher. We must also control the infimum
+as energy grows. We divert a small fraction of each environmental
+mode to each side. Each side can then estimate and remove a large
+coherent displacement, at the price of a residual error independent
+of the original displacement.
+
+\begin{proof}[Proof of \eqref{ch:unbounded}, \eqref{ch:rank} and the general rate in \eqref{ch:rates}]
+Let
+\[
+    C_*=\lim_{n\to\infty} e_{\cN}(\theta_n)
+        =\lim_{n\to\infty}\inf_\Lambda F_\Lambda(\theta_n).
+\]
+This is the finite-energy supremum of $e_{\cN}$ by~\eqref{ch:cap},
+since the increasing covariances of $\theta_n$ eventually dominate
+any fixed covariance. The inequalities
+\begin{equation}\label{ch:orders}
+ C_*\le\sup_\rho e_{\cN}(\rho)
+ \le\sup_\rho\inf_\Lambda F_\Lambda(\rho)
+ \le\inf_\Lambda\sup_\rho F_\Lambda(\rho)
+\end{equation}
+hold for either input convention.
+
+First, for each \emph{fixed} finite Gaussian $\Lambda$,
+\begin{equation}\label{ch:fixed}
+ \sup_{\rho\ \rm arbitrary} F_\Lambda(\rho)
+ =\sup_{\rho\ \rm finite\ energy} F_\Lambda(\rho)
+ =\lim_{m\to\infty}F_\Lambda(\theta_m).
+\end{equation}
+The last equality follows from~\eqref{ch:domination}.
+For the first one take any purifying vector on $RA$, project $A$
+onto increasing finite photon-number cutoffs and normalize. These
+pure inputs converge in trace norm, hence so do the extensions given
+by $U$ and $\Lambda$. Lower semicontinuity of conditional mutual
+information \cite[Theorem~2]{ShiCorr} bounds the value in~\eqref{ch:F}
+at the limiting input by the finite-energy supremum. This uses lower
+semicontinuity only for a fixed extension map.
+
+\paragraph{The rank criterion.}
+The equivalence between full column rank of $X_E$ and positive
+definiteness of $Q$ is the complementary-channel relation of
+Shirokov \cite[Lemma~2, (21)--(23), and Sec.~IV.2]{ShiRev}.
+In our coordinates let $S$ be the symplectic matrix of the dilation,
+so its top block row is $[X_B\ Z]$. For $u\ne0$ the vector
+$S^{-1}(u,0)$ has zero auxiliary component exactly when
+$Z^\top J_b u=0$, by the symplectic inverse formula.
+Such a vector is a nonzero signal direction $(v,0)$ with
+$X_Ev=0$. Conversely any such direction gives $u=X_Bv\ne0$
+since $S$ is invertible. Now use $2Q=ZZ^\top$.
+
+If $X_Ev=0$ for some $v\ne0$, take the Gaussian mixture of
+coherent inputs with real displacement $xv$, where $x$ is centered
+Gaussian of variance tending to infinity. This argument has a
+one-mode precedent in Holevo's case B1 \cite[Sec.~2, (6)--(7)]{H1}.
+The environment marginal is fixed. The $B$ covariance gains the
+unbounded rank-one term $\var(x)(X_Bv)(X_Bv)^\top$, so its
+determinant diverges. Hence $S(B)\to\infty$ by
+$\Tr\rho_B^2=\det(2V_B)^{-1/2}$ and $S(B)\ge-\ln\Tr\rho_B^2$.
+The purity formula follows by multiplying thermal purities in
+Williamson coordinates. For either side of any squasher,
+$I(B:L_i)\le I(B:E)\le2S(E)$. Consequently
+$F_\Lambda\ge S(B)-2S(E)$, whence~\eqref{ch:gaussian} gives
+$C_*=\infty$. This proves~\eqref{ch:unbounded} in this case.
+
+\paragraph{Two weak taps.}
+Now suppose $X_E$ has full column rank and fix a real left inverse
+$G X_E=I_{2r}$. Let $e$ be the number of environment modes and $p=b+e$.
+Let $\iota:\R^{2e}\to\R^{2p}$ be the inclusion into the $E$ coordinates
+of $BE$, and $W$ the covariance of $\ket{\Psi}=U\ket0$.
+Use the following constants, with operator norms throughout,
+\begin{equation}\label{ch:constants}
+ \begin{aligned}
+ D&=W-I_{2p}/2,\qquad \Pi=I_{2p}-XG\iota^\top,\\
+ K&=1+(4+\norm D)\norm G^2,\\
+ C&=2\norm\Pi^2\norm D+\norm G^2\norm D^2+4\norm{X_E G}^2,
+   \qquad \beta=\frac{CK\Tr(W^{-1})}{4p}.
+ \end{aligned}
+\end{equation}
+Given $n>2K$ set $\eta=K/n$. Split $E$ passively with two sets of
+vacuum modes into $E_0,E_1,E_2$, with respective amplitude gains
+\[
+            a=\sqrt{1-\eta},\qquad c=\sqrt{\eta/2},\qquad c
+\]
+on each mode. These gains form the first column of a real orthogonal
+mixing. Send $E_0$ through an arbitrary Gaussian isometry
+$\Lambda:E_0\to L_1L_2$ with displacement gains $Y_1,Y_2$.
+The new isometry $\widetilde\Lambda$ has sides $L_1 E_1$ and
+$L_2 E_2$. We will prove
+\begin{equation}\label{ch:taps}
+  \sup_\rho F_{\widetilde\Lambda}(\rho)
+       \le F_\Lambda(\theta_n)+p\,g(\beta/n).
+\end{equation}
+It suffices by~\eqref{ch:fixed} to test $\theta_m$ on the left
+at every finite $m$, with a bound independent of $m$ and $\Lambda$.
+
+To upper bound $S(B\mid L_i E_i)$ for each $i$ separately, heterodyne
+$E_i$ in real displacement units, so a vacuum outcome has covariance
+$I$. For outcome $y$ set $\widehat x=Gy/c$. Displace $B$ and
+$L_i$ by $-X_B\widehat x$ and $-Y_i a X_E\widehat x$, respectively,
+and forget the outcome. The resulting conditional entropy of $B$
+given $L_i$ is an upper bound on $S(B\mid L_iE_i)$. Indeed measuring part of the
+conditioning system increases or preserves conditional entropy.
+Given a classical outcome, the local displacements preserve that
+conditional entropy. Forgetting the outcome again increases or
+preserves it.
+
+First use a finite quantization of the heterodyne outcome and
+control the displacements by that finite label. Take quantizations
+converging pointwise to $y$ with norm at most $1+\norm y$.
+The corrected states converge in trace norm by dominated convergence
+applied to the outcome integral. At fixed $\eta,m$ the mean
+$B$-energy stays bounded along this approximation, since the
+square of a translated quadrature is bounded by twice its square plus
+twice the squared shift and $y$ has finite second moment.
+Lemma~\ref{ch:continuity} gives the ideal outcome comparison.
+The two measurements are used only to estimate the entropies.
+The isometry $\widetilde\Lambda$ keeps both taps quantum.
+
+\paragraph{Cancellation of arbitrary signal displacements.}
+We can apply the corrections to $B,E_0$ \emph{before} $\Lambda$,
+using shifts $-X_B\widehat x,-a X_E\widehat x$. This gives the
+same corrected marginal on $BL_i$ by displacement covariance,
+since the measurement on $E_i$ commutes with the operation on $E_0$.
+For a coherent input of displacement $x\in\R^{2r}$ the tapped
+state is the tapped vacuum output displaced by
+\[
+   (X_B x,\ a X_E x,\ c X_E x,\ c X_E x).
+\]
+By covariance of heterodyne detection the outcome is
+$y=c X_E x+y_0$, where $y_0$ has the vacuum-input outcome law.
+For this shifted outcome the conditional state of $BE_0$ is
+the vacuum-input conditional state at $y_0$ displaced by the first
+two entries above. Since $\widehat x=x+Gy_0/c$, the corrections
+remove $x$ exactly. The corrected state of $BE_0$, averaged over
+outcomes, is independent of $x$. This includes the mixture giving
+$\theta_m$ for every $m$.
+
+\paragraph{Covariance comparison.}
+Put $A=I-(1-a)\iota\iota^\top$. For the vacuum signal the retained
+$BE_0$ covariance, its cross block with one tap, and the heterodyne
+outcome covariance are, respectively,
+\[
+     I/2+A D A^\top,\qquad c A D\iota,\qquad
+     I+c^2\iota^\top D\iota .
+\]
+Indeed passive mixing preserves the vacuum covariance, and the
+displacement gains from $BE$ to the retained block and one tap
+are $A$ and $c\iota^\top$. Heterodyning adds $I/2$ on the measured
+modes and leaves the cross block unchanged. For instance, the
+measurement of each mode can be realized by mixing with vacuum
+and reading its two quadratures on separate outputs with the
+appropriate rescaling. This gives a joint Gaussian characteristic
+function for the retained quadratures and the classical outcome.
+Subtracting $c^{-1}AXGy$ from the retained quadratures thus gives
+a centered Gaussian state $\gamma_{V_\eta}$ on $BE_0$, with
+\begin{equation}\label{ch:seed}
+ V_\eta=I/2+A\Pi D\Pi^\top A^\top
+            +(2/\eta)AXGG^\top X^\top A^\top.
+\end{equation}
+The two sides yield the same corrected covariance.
+
+We claim
+\begin{equation}\label{ch:young}
+              V_\eta\preceq W+(K/\eta)XX^\top+C\eta I .
+\end{equation}
+Since $\norm{A-I}=1-a\le\eta$ and $\norm A\le1$, the replacement
+of $A\Pi D\Pi^\top A^\top$ by $\Pi D\Pi^\top$ costs at most
+$2\eta\norm\Pi^2\norm D$ in norm. Write $H=G\iota^\top D$. Then
+\[
+ \begin{aligned}
+ \Pi D\Pi^\top-D
+    &=-XH-H^\top X^\top+XG\iota^\top D\iota G^\top X^\top\\
+    &\preceq(\eta^{-1}+\norm G^2\norm D)XX^\top
+                        +\eta\norm G^2\norm D^2 I ,
+ \end{aligned}
+\]
+by expanding $T T^\top\succeq0$ for
+$T=\eta^{-1/2}X+\eta^{1/2}H^\top$.
+Also $AXG=XG-(1-a)\iota X_E G$, so
+\[
+  (2/\eta)AXGG^\top X^\top A^\top
+          \preceq (4/\eta)\norm G^2 XX^\top
+                          +4\eta\norm{X_EG}^2 I .
+\]
+These estimates prove~\eqref{ch:young} since $\eta<1$.
+
+\paragraph{The entropy cost of the residual noise.}
+Let $\Phi_Z$ denote random displacement on $BE$ by a centered
+Gaussian of covariance $Z\succeq0$. Set $\sigma=\proj{\Psi}$ and
+$f_i(\xi)=S(B\mid L_i)$ after applying $\Lambda$ to the environment
+part of $\xi$. This functional on Gaussian states is nondecreasing
+in the covariance by the same displacement argument as
+\eqref{ch:domination}. With $s=C\eta$ and $n=K/\eta$, the measurement
+comparison and~\eqref{ch:young} imply
+\[
+ S(B\mid L_iE_i)_{\widetilde\Lambda,\theta_m}
+   \le f_i(\gamma_{V_\eta})
+   \le f_i(\Phi_{nXX^\top}\Phi_{sI}(\sigma)).
+\]
+We next bound the effect of the small noise \emph{before} adding the
+possibly large classical signal. Specifically,
+\begin{equation}\label{ch:holevo}
+ f_i(\Phi_{nXX^\top}\Phi_{sI}(\sigma))
+       -f_i(\Phi_{nXX^\top}(\sigma))\le S(\Phi_{sI}(\sigma)).
+\end{equation}
+Consider the ensemble of pure displacements of $\sigma$ with covariance
+$sI$ of the shifts. Its Holevo information is the right hand side.
+Apply $\Phi_{nXX^\top}$, then $\Lambda$ and discard the other side.
+Each $BL_i$ output is a local displacement of the corresponding
+output with zero shift. The increase in $S(BL_i)$ upon averaging
+is the output Holevo information, bounded by the input Holevo
+information by data processing. The increase in $S(L_i)$ is
+nonnegative by concavity. This proves~\eqref{ch:holevo}.
+For these statements one may first quantize the displacements
+to finite ensembles as above. At each fixed $n,\Lambda$ all
+relevant energies stay bounded under this approximation, so
+Lemma~\ref{ch:continuity} also gives convergence of the ordinary
+entropies by taking the conditioning system trivial.
+
+Since $W$ is pure, write $W=S_0 S_0^\top/2$ for a symplectic $S_0$.
+Undoing $S_0$ takes $\Phi_{sI}(\sigma)$ to covariance
+$I/2+s S_0^{-1} S_0^{-\top}$, with total photon number
+$s\Tr(W^{-1})/4$. Hence
+\[
+ S(\Phi_{sI}(\sigma))\le p\,g\big(s\Tr(W^{-1})/(4p)\big)
+                    =p\,g(\beta/n).
+\]
+The other state $\Phi_{nXX^\top}(\sigma)$ equals $U\theta_n U^*$
+by its coherent displacement mixture. Averaging the two bounds and
+using~\eqref{ch:fixed} proves~\eqref{ch:taps}.
+
+\paragraph{Conclusion.}
+For each $n>2K$, taking the infimum over $\Lambda$ in~\eqref{ch:taps}
+and applying~\eqref{ch:gaussian} gives
+\[
+     \inf_{\Lambda'}\sup_\rho F_{\Lambda'}(\rho)
+       \le e_{\cN}(\theta_n)+p\,g(\beta/n)<\infty .
+\]
+This proves finiteness for full column rank of $X_E$. Letting
+$n\to\infty$ in this inequality and using~\eqref{ch:orders}
+proves~\eqref{ch:unbounded} and completes~\eqref{ch:rank}.
+We have also obtained the explicit bound
+\begin{equation}\label{ch:rate-explicit}
+   0\le E_{\rm sq}(\cN)-e_{\cN}(\theta_n)
+      \le p\,g(\beta/n)=O_{\cN}((\ln n)/n),\qquad n>2K .
+\end{equation}
+For a prescribed $\eps>0$, take $n$ so the error is below $\eps/2$
+and a Gaussian squasher within $\eps/2$ of optimal at $\theta_n$.
+Its modification in~\eqref{ch:taps} gives the claimed common
+upper bound $E_{\rm sq}(\cN)+\eps$ for every input, including
+signals of infinite energy.
+\end{proof}
+
+\begin{remark}\label{ch:trace-check}
+One can also obtain a qualitative uniform approximation directly
+in trace distance. In the corrected vacuum experiment replace the
+tapped state by $\ket{\Psi}$ with two vacuum taps. Their trace
+distance is $O(\sqrt\eta)$, since the overlap is
+$\bra{\Psi}a^{\widehat n_E}\ket{\Psi}$ by the number-state expansion
+of the splitter and $1-a^k\le k(1-a)$. The same bound holds after
+measurement and correction. For the replacement, the outcome $y_0$
+is standard Gaussian independent of $BE_0$, giving the mixture of
+$\ket{\Psi}$ displaced by $(X_B\xi,a X_E\xi)$ with $\xi=-Gy_0/c$.
+Removing $a$ from the last shift costs another $O(\sqrt\eta)$ in
+trace distance. Indeed $(1-a)\E\norm{X_E\xi}=O(\sqrt\eta)$, and
+$\norm{(D_E(v)-I)\ket{\Psi}}\le
+\norm v(\sum_j\norm{R_{E,j}\ket{\Psi}}^2)^{1/2}$
+by the spectral theorem for the displacement generator with
+environment quadratures $R_{E,j}$. This gives a comparison input
+of covariance $I/2+c^{-2}GG^\top$. Both $B$-energies are
+$O(1/\eta)$ by the translated-quadrature bound on the vacuum
+experiment. Lemma~\ref{ch:continuity} after $\Lambda$ then gives
+uniform $o(1)$ error. The covariance and Holevo estimates above
+quantify the error on the isotropic family $\theta_n$.
+\end{remark}
+
+\subsection{A faster rate for injective receiver gain}
+
+\begin{proof}[Proof of the sharper bound in~\eqref{ch:rates}]
+Suppose $X_E$ and $X_B$ both have full column rank. We show that a
+squasher with bounded cost at a sufficiently large thermal input
+has a uniform bound on its remaining increase.
+
+We use the Gaussian entropy identity
+\begin{equation}\label{ch:integral}
+    S(Z)=k_Z+\int_0^{1/2}\ln\det(V_Z+\ii s J_{k_Z})\,ds
+\end{equation}
+for a Gaussian state of $k_Z$ modes and covariance $V_Z$.
+It follows in Williamson coordinates by integrating $\ln(\nu^2-s^2)$
+for each symplectic eigenvalue $\nu\ge1/2$, with at most integrable
+logarithmic endpoint singularities. See also
+\cite[(3)--(7)]{HeSign}.
+
+For a fixed $\Lambda$, let $V_Z$ and $Y_Z$ be the vacuum output
+covariance and the gain from the signal to $Z$, for
+$Z=B,L_i,BL_i$. Thus $Y_B=X_B$, $Y_{L_i}=Y_iX_E$ and $Y_{BL_i}$
+stacks the corresponding two matrices. The covariance at $\theta_n$
+is $V_Z+nY_ZY_Z^\top$. For $0\le s<1/2$ put
+\[
+       A_Z(s)=Y_Z^\top(V_Z+\ii s J_{k_Z})^{-1}Y_Z .
+\]
+For an empty register use $A_Z=0$.
+These matrices are positive semidefinite of size $2r$.
+The matrix determinant lemma, \eqref{ch:dual}, \eqref{ch:integral}
+and $F_\Lambda(\theta_0)=0$ for the pure signal give
+\begin{equation}\label{ch:ratio}
+ F_\Lambda(\theta_n)=\frac12\sum_{i=1}^2\int_0^{1/2}
+   \ln\frac{\det(I+n A_{BL_i}(s))}{\det(I+n A_{L_i}(s))}\,ds .
+\end{equation}
+By Schur complementation $A_{BL_i}(s)$ dominates both $A_{L_i}(s)$
+and $A_B(s)$. Thus the integrands are nonnegative. Also the uncertainty
+inequalities $-2V_Z\preceq\ii J_{k_Z}\preceq2V_Z$ and inversion give
+\[
+  (1+2s)^{-1} A_Z(0)\preceq A_Z(s)
+                  \preceq(1-2s)^{-1}A_Z(0).
+\]
+
+Set $M=E_{\rm sq}(\cN)+1$ and let $\alpha>0$ be the least eigenvalue
+of $A_B(0)=X_B^\top V_B^{-1}X_B$, independent of $\Lambda$.
+One may replace $M$ by any larger upper bound, for instance
+$1+F_{\Lambda_0}(\theta_{3K})+p\,g(\beta/(3K))$ for any fixed
+$\Lambda_0$ by~\eqref{ch:rate-explicit}.
+If $F_\Lambda(\theta_n)\le M$, then for each $i$ there is an
+$s_i\in[0,1/4]$ where the logarithm in~\eqref{ch:ratio} is at most
+$8M$. Every eigenvalue of $I+nA_{BL_i}(s_i)$ relative to
+$I+nA_{L_i}(s_i)$ is at least one. Their product is at most $e^{8M}$,
+so
+\[
+ I+nA_B(s_i)\preceq I+nA_{BL_i}(s_i)
+                  \preceq e^{8M}(I+nA_{L_i}(s_i)).
+\]
+For $n\ge 3 e^{8M}/\alpha$ this implies
+\[
+  2 A_{L_i}(0)\succeq
+       \big((2/3)e^{-8M}\alpha-1/n\big)I
+       \succeq (e^{-8M}\alpha/3)I .
+\]
+It follows that $A_{L_i}(s)\succeq d I$ throughout $0\le s<1/2$,
+where $d=e^{-8M}\alpha/12$.
+
+For $P=A_{BL_i}(s)\succeq T=A_{L_i}(s)\succeq d I$, the difference
+between the limiting logarithm and the one at $n$ is
+\[
+ \ln\det(I+T^{-1}/n)-\ln\det(I+P^{-1}/n)
+                \ \in\ [0,\,2r\ln(1+1/(dn))] .
+\]
+In particular the limiting logarithm bounds the one at every larger
+energy. Integrating in~\eqref{ch:ratio} and using~\eqref{ch:fixed}
+gives $\sup_\rho F_\Lambda(\rho)\le F_\Lambda(\theta_n)
++r\ln(1+1/(dn))$. At fixed $n$ take a sequence approaching
+the infimum in~\eqref{ch:gaussian}. It eventually satisfies
+$F_\Lambda(\theta_n)\le M$, with the same $d$ throughout.
+Consequently
+\begin{equation}\label{ch:rate-injective}
+   E_{\rm sq}(\cN)-e_{\cN}(\theta_n)
+       \le r\ln(1+1/(dn)),\qquad n\ge 3 e^{8M}/\alpha .
+\end{equation}
+\end{proof}
+
+\subsection{Failure of Gaussian attainment}
+
+
+\begin{example}\label{ch:unattained}
+Consider the one-mode channel that heterodynes the input and prepares
+the coherent state of the measured amplitude. It is entanglement
+breaking and Gaussian, with unit gain and noise $I_2$ (heterodyne
+and preparation each add $I_2/2$). This is the unit-gain
+entanglement-breaking threshold channel treated in
+\cite[Theorem~1, Sec.~V]{SIGS}. On half of a two-mode squeezed
+vacuum of signal mean $n>0$ the reference and output have state
+\begin{equation}\label{ch:coherent}
+ \int_{\C}\proj{\sqrt n\,\bar z}_R\otimes\proj{\sqrt{n+1}\,z}_B\,
+               e^{-|z|^2}\,\frac{d^2z}{\pi}.
+\end{equation}
+Here the kets are coherent states. Indeed the signal heterodyne
+amplitude $\alpha$ has complex variance $n+1$, and contraction with
+$\bra{\alpha}$ in the number expansion with Schmidt coefficients
+$\sqrt{n^k/(n+1)^{k+1}}$ leaves the reference coherent amplitude
+$\sqrt{n/(n+1)}\,\bar\alpha$. Take $z=\alpha/\sqrt{n+1}$.
+
+Appending $\proj{Tz}_L$ inside the integral gives a Gaussian
+extension for each $T>0$. By conditional concavity $S(R\mid BL)\ge0$,
+since the integrand is product. One can approximate this integral by
+finite mixtures of bounded mean energy and use
+Lemma~\ref{ch:continuity}. Heterodyning $L$ gives an observation
+$Tz$ plus independent complex Gaussian noise of variance one.
+The posterior variance of $z$ is $1/(1+T^2)$. Displacing $R$ by
+minus its posterior mean amplitude and forgetting the observation
+leaves a thermal state of mean $n/(1+T^2)$. By the same measurement
+comparison used above,
+\[
+    I(R:B\mid L)\le S(R\mid L)\le g\big(n/(1+T^2)\big)\longrightarrow0 .
+\]
+Thus the infimum is zero.
+
+He proved that in any finite-mode Gaussian extension, zero
+conditional mutual information forces a product outer marginal
+\cite[Theorem~2, (11)--(13)]{HeSign}. This already excludes
+Gaussian attainment here.
+For gauge-invariant quasifree states with invertible positive symbol
+and finite entropy see Petz and Pitrik \cite[Theorem~2.1, (11)--(13)]{PP}.
+We recall the determinant argument from \cite[(3)--(7), (13)]{HeSign}.
+Let $V$ be the covariance of a finite-mode quantum Gaussian extension
+and write $C_{XY}$ for its cross blocks. The constants in
+\eqref{ch:integral} cancel in the conditional mutual information.
+For $0<s<1/2$ the full matrix $V+\ii sJ$ is strictly positive.
+After taking the Schur complement at $L$, the integrand for
+$I(R:B\mid L)$ is the logarithm of the product of its two diagonal
+block determinants divided by its determinant. This is nonnegative,
+with equality precisely when the off-diagonal block vanishes,
+by a second Schur complement. Zero conditional mutual information
+would therefore give, by continuity for all such $s$,
+\[
+      C_{RB}=C_{RL}(V_L+\ii sJ_{k_L})^{-1}C_{LB}.
+\]
+This is a rational identity. As $s\to\infty$ the right hand side
+tends to zero since $J_{k_L}$ is invertible. An empty $L$ likewise
+requires $C_{RB}=0$. In~\eqref{ch:coherent} the cross block is
+$\sqrt{n(n+1)}\,\diag(1,-1)$, excluding any such attaining extension.
+
+There is a stronger obstruction for this particular state.
+Sabapathy, Ivan, Garc\'ia-Patr\'on and Simon
+\cite[Theorem~1, Lemma~1 and (5.1)--(5.9)]{SIGS} derived the
+coherent product decomposition at the threshold and its uniqueness
+by reversing a passive splitter and using partial transposition.
+Muoi and Sze \cite[Sec.~4, after (4.5)]{SEB} explicitly deduce
+failure of strong entanglement breaking for the nontrivial
+threshold channels. We detail the consequence for the fixed
+positive-energy input in~\eqref{ch:coherent}.
+
+Suppose this state were a countable product mixture. Transpose
+the reference in the number basis in each term. This gives a
+countable product mixture for the state with amplitudes
+$(\sqrt n\,z,\sqrt{n+1}\,z)$ in~\eqref{ch:coherent}. Indeed,
+both representations after transposition define states and agree
+entrywise, so no trace-norm continuity of partial transposition
+is needed. Writing $a_R,a_B$ for the annihilators, the mode
+\[
+     \frac{\sqrt{n+1}\,a_R-\sqrt n\,a_B}{\sqrt{2n+1}}
+\]
+is in the vacuum. Every product term of positive weight has finite
+energy and zero photon number in this mode. With mean amplitudes
+$\alpha_R,\alpha_B$, that photon number times $2n+1$ is
+\[
+ (n+1)\langle (a_R-\alpha_R)^*(a_R-\alpha_R)\rangle
+ + n\langle(a_B-\alpha_B)^*(a_B-\alpha_B)\rangle
+ +\big|\sqrt{n+1}\,\alpha_R-\sqrt n\,\alpha_B\big|^2 .
+\]
+Each term vanishes. The annihilation eigenspaces are one-dimensional,
+so both factors are coherent states with the specified amplitude
+ratio. The reference marginal would therefore be a countable
+coherent mixture. Its heterodyne law determines the mixing law
+uniquely by convolution with a Gaussian of nowhere-zero Fourier
+transform. The required law is the nonatomic complex Gaussian of
+variance $n>0$, a contradiction. Corollary~\ref{cor:normal} now
+excludes attainment by \emph{any} normal extension on a separable
+Hilbert space. An exactly readable continuous classical amplitude
+in a commutative probability model would condition the systems
+to a product.
+
+Since the same zero infimum holds at every $\theta_n$,
+\eqref{ch:unbounded} gives zero channel value. Thus every signal
+is optimal in the outer supremum. At each positive thermal energy
+the inner infimum is unattained, and no single squasher attains
+the reverse-order infimum. A pure signal has a trivial reference
+and does give an attaining pair.
+\end{example}
+
+

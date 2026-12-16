@@ -1,0 +1,390 @@
+\section{Sharp cost for two fixed channels}\label{sec:cost}
+
+Does the squared logarithm in Theorem~\ref{th:compress} come from
+approximating many channels at once? In fact two channels suffice
+to force it. We can also separate the costs of signal energy and
+memory size, including their joint dependence.
+
+Let $\mathcal L$ be pure loss of transmissivity $1/3$ and
+$\mathcal G$ the quantum-limited amplifier of gain $2$. Use
+$r$ copies of each on the same $r$ signal modes $X$, in separate
+experiments. Define
+\begin{align}
+ \mathcal J(\rho)&=\frac1r\left[
+ S(\mathcal L^{\otimes r}(X)|M)+S(\mathcal G^{\otimes r}(X)|M)
+                -S(X|M)\right], \nonumber\\
+ j_*&=1+\ln(2/3)+\int_{-1}^1
+             \ln\left(\sqrt{1+v}+\tfrac12\sqrt{1-v}\right)dv .
+ \label{mc:star}
+\end{align}
+Here $\rho=\rho_{XM}$ and $\mathcal J$ is already normalized
+per signal mode. In closed form,
+\[
+ j_*=\ln(4/3)+\tfrac25(\pi-\ln 2).
+\]
+Indeed replace $1/2$ in the integrand by $b>0$. With
+$z=\sqrt{(1-v)/(1+v)}$, the integral is
+\[
+ \ln 2-1+2b\int_0^\infty\frac{dz}{(1+z^2)(1+bz)}
+ =\ln 2-1+2b\,\frac{\pi/2+b\ln b}{1+b^2},
+\]
+by integration by parts on the term $\ln(1+bz)$ and partial fractions. A memory with $m$ modes may be correlated across
+all $r$ signals.
+
+\begin{theorem}[Joint energy and memory cost]\label{th:cost}
+Write $j_{r,m}(N)$ for the infimum of $\mathcal J$ over joint
+Gaussian states of total signal photon number at most $rN$ and
+at most $m$ memory modes. For $r\ge1$, $m\ge0$ and $N\ge0$, set
+\[
+ E=\pi(2N+1),\qquad F=\pi\sqrt{6(1+m/r)} .
+\]
+With absolute positive comparison constants,
+\begin{equation}\label{mc:joint}
+ j_{r,m}(N)-j_*\ \asymp\ e^{-E}+F e^{-F}.
+\end{equation}
+The same estimate holds if one also requires $S(X|M)=0$ and
+a product thermal signal marginal of common mean at most $N$.
+Over all states with signal photon number at most $rN$ and
+arbitrary quantum memory, the infimum minus $j_*$ is comparable
+to $e^{-E}$, with or without the two extra restrictions.
+\end{theorem}
+
+In particular $j_*$ is the unrestricted infimum. For large $m/r$
+the excess when energy is unrestricted has negative logarithm
+$F-\ln F+O(1)$. The order $r\ln^2(1/\eps)$ in
+Theorem~\ref{th:compress} is necessary in the worst case, even for
+Gaussian source pairs and just these two outputs. Indeed take
+a source with $\mathcal J\le j_*+\eps$ and zero input conditional
+entropy. A replacement with the specified input entropy and at most
+$\eps r$ increase on each output has $\mathcal J\le j_*+3\eps$.
+The second term of \eqref{mc:joint} applies regardless of the
+replacement energy. This is a lower bound for jointly Gaussian
+replacement states, with the source allowed to depend on $\eps$.
+
+\subsection{A determinant measuring the excess}
+Let the actual number of memory modes be $m$ for now. For joint
+covariance $W$ write $V$ for the signal block and $D=D(v)$ for
+the signal Schur complement in $W-\ii vJ_{r+m}/2$. Set
+\[
+ t=\sqrt{1-v^2},\quad h=t/2,\quad A=I-\ii vJ_r,\quad
+ R=(D-hI)(D+hI)^{-1},\quad T=(A-hI)(A+hI)^{-1}.
+\]
+Both $R,T$ are Hermitian strict contractions for $|v|<1$.
+The two channel profiles are $(D+A)/3$ and $2(D+h^2A^{-1})$.
+Indeed their noise covariances are $I/3$ and $I/2$, and
+$h^2A^{-1}=(I+\ii vJ_r)/4$.
+
+The formal substitution $D=hI$ gives $j_*$ by
+\eqref{eq:chi}, using the eigenvalues $1\pm v$ of $A$.
+At general $D$ the ratio of
+$\det(D+A)\det(D+h^2 A^{-1})/\det D$ to its value at $hI$ is
+$\det(I-(RT)^2)/\det(I-R^2)$. To check this, multiply $D+A$
+by $I-R$ on the left and $I-T$ on the right to get
+$2h(I-RT)$. Replacing $A$ by $h^2 A^{-1}$ sends $T$ to $-T$.
+It follows that
+\begin{align}
+ \mathcal J-j_*&=\frac1{2r}\langle H\rangle,\qquad
+ H=\ln\frac{\det(I-(RT)^2)}{\det(I-R^2)} ,\label{mc:log}\\
+ H&=\sum_{k\ge1}\frac{\Tr R^{2k}-\Tr(RT)^{2k}}{k}
+ \ \ge\ (1-\norm T^2)\Tr R^2
+ \ \ge\ \frac{t}{4}\,2r\,|\det R|^{1/r} . \label{mc:ct}
+\end{align}
+The series converges at each interior point. Its terms are
+nonnegative since trace H\"older gives
+$|\Tr(RT)^{2k}|\le\norm T^{2k}\Tr R^{2k}$ with operator norm
+on $T$. For an eigenvalue $y$ of $A/h$ one has
+$t/4\le y\le 4/t$, hence $4y/(1+y)^2\ge t/4$.
+The last estimate uses the arithmetic-geometric mean inequality.
+
+\subsection{Counting roots and charging the energy}
+Let $\Pi$ be the orthogonal projection on the signal coordinates,
+and put
+\[
+ P(t)=\det(W-\ii vJ_{r+m}/2+t\Pi/2),\qquad v^2=1-t^2 .
+\]
+Transposition makes the determinant even in $v$. Thus $P$ is
+a real polynomial of degree at most $2(r+m)$. Schur complementation
+gives $\det R=P(-t)/P(t)$.
+
+We need two facts about its roots $-z_j$, counted with multiplicity.
+\begin{equation}\label{mc:roots}
+ \operatorname{Re}z_j\ge0,\qquad
+ \sum_j\operatorname{Re}z_j=\Tr V\le r(2N+1).
+\end{equation}
+For $\operatorname{Re}t>0$ choose either $v$ solving the equation
+above. With $w=(1+v)/t$ one has
+$2/t=w+1/w$ and $2v/t=w-1/w$. Hence $\operatorname{Re}w>0$.
+The Hermitian part of
+\[
+ \frac{W-\ii vJ_{r+m}/2}{t}
+ =\frac w2(W-\ii J_{r+m}/2)+\frac1{2w}(W+\ii J_{r+m}/2)
+\]
+is positive definite by the uncertainty relation and $W\succ0$.
+Adding $\Pi/2$ preserves this property, proving the half-plane
+claim. For large real $t$ take $v=\ii\sqrt{t^2-1}$. The leading
+matrix is $t(J_{r+m}+\Pi)/2$, with invertible coefficient.
+The subleading coefficient of $P$ divided by its leading one is
+$2\Tr((J_{r+m}+\Pi)^{-1}W)=\Tr V$, since the inverse has blocks
+$(I-J_r)/2$ and $-J_m$ and $W$ is symmetric. This proves
+\eqref{mc:roots}, including the root sum by the coefficient identity for polynomials.
+
+We give the scalar estimates explicitly. The first is Newman's
+root bound \cite[Lemmas~3--4]{Newman}. The weighted Jensen step
+below is the polynomial quotient estimate in
+\cite[Lemma~1, (7)]{Vyach}. For $q=\operatorname{Re}z\ge0$ write
+\[
+ b_z(t)=\ln\left|\frac{t+z}{t-z}\right|,\qquad
+ 0\le b_z(t)\le b_q(t)\quad (t>0).
+\]
+The upper comparison follows by dropping $(\operatorname{Im}z)^2$
+from the numerator and denominator of the squared ratio. Then
+\begin{equation}\label{mc:integrals}
+ \int_0^1 b_z(t)\,\frac{dt}t\le\frac{\pi^2}{2},\qquad
+ \int_0^1 b_z(t)\,\frac{t\,dt}{\sqrt{1-t^2}}\le\pi q .
+\end{equation}
+For the first bound and $q>0$ extend to the positive half-line,
+rescale by $q$, and invert the part above one. The integral becomes
+$2\int_0^1\ln((1+x)/(1-x))\,dx/x
+=4\sum_{j\ge0}(2j+1)^{-2}=\pi^2/2$. The zero case is immediate.
+For the second bound it suffices to take $0\le q\le1$, as
+$b_q(t)$ decreases for $q>1$ on the interval of integration.
+Write $q=\cos\theta_0$. The integral for the real root equals
+\[
+ \int_0^\pi \cos\theta \ln|\cos\theta+q|\,d\theta
+   =\pi\cos\theta_0 .
+\]
+For instance factor $2|\cos\theta+\cos\theta_0|$ as the product
+of $|1+e^{\ii(\theta+\theta_0)}|$ and
+$|1+e^{\ii(\theta-\theta_0)}|$. The first cosine coefficient of
+the sum of their logarithms is $2\cos\theta_0$. The power series
+with radius parameter increasing to one passes to the integral
+by domination by a constant plus the absolute logarithm of the
+distance to the zeros.
+
+Put $B_0(t)=-\ln|\det R|=\sum_j b_{z_j}(t)$, ignoring the finite
+set of zeros in integrals. By \eqref{mc:ct} and symmetry,
+\begin{equation}\label{mc:lower}
+ \mathcal J-j_*\ge
+ \frac14\int_0^1 t\exp(-B_0(t)/r)\,\frac{t\,dt}{\sqrt{1-t^2}} .
+\end{equation}
+The last measure is a probability measure and the mean of
+$\ln t$ is $\ln2-1$. Jensen, \eqref{mc:integrals} and
+\eqref{mc:roots} give the lower bound $e^{-E}/(2\mathrm e)$.
+For the mode count restrict to $e^{-L}\le t\le1$, drop the
+denominator $\sqrt{1-t^2}$ and use $dt/(Lt)$ as probability
+measure. Jensen now gives
+\[
+ \mathcal J-j_*\ \ge\ \frac L4
+   \exp\left(-\frac{3L}{2}-\frac{\pi^2(1+m/r)}{L}\right).
+\]
+Taking $L=F/3$ gives $(F/12)e^{-F}$. Using fewer memory modes
+only improves this bound. For arbitrary states at bounded signal
+energy, Theorem~\ref{th:main} with the actual covariance gives
+Gaussian pairs of no higher signal energy and arbitrarily small
+increase in $\mathcal J$. Thus the energy lower bound holds in
+full generality.
+
+\subsection{Finite Gaussian pairs with exactly zero conditional entropy}
+We next construct physical profiles giving the matching upper bound.
+Put $v=\tanh s$, $t=1/\cosh s$, $w=e^s$, so that $1/h=w+1/w$.
+Choose $2k+1$ real nodes $s_j$ symmetric about zero, with
+multiplicities allowed. Put $a_j=e^{s_j}$ and
+\begin{equation}\label{mc:prod}
+ B(w)=(-1)^k\prod_j\frac{w-a_j}{w+a_j}
+       =(-1)^k\prod_j\tanh\big((s-s_j)/2\big)
+       \quad(w=e^s).
+\end{equation}
+The symmetry and the sign ensure
+$B(1/w)=-B(w)$, $B(-w)=1/B(w)$ and $B(\ii)=\ii$.
+For the last identity, a reciprocal pair of nodes in $w$ gives
+$-1$ and the middle node gives $\ii$.
+
+\begin{lemma}\label{mc:realize}
+There is a Gaussian pair with one signal and $k$ memory modes,
+thermal signal covariance $(\sum_j 1/\cosh s_j)I_2/2$, and
+signal profile diagonal in the eigenspaces of $-\ii J_1$, with
+respective entries
+\begin{equation}\label{mc:exact}
+ D_+(v)=h\,\frac{1+B(w)}{1-B(w)},\qquad
+ D_-(v)=h\,\frac{1-B(w)}{1+B(w)} .
+\end{equation}
+The input conditional entropy is zero.
+\end{lemma}
+
+\begin{proof}
+We exhibit the positive scalar measure for $D_+^{-1}$ in
+\eqref{sc:profile}. Its transform is
+\[
+ I(v)=(w+1/w)\frac{1-B(w)}{1+B(w)},\qquad
+ v=\frac{w^2-1}{w^2+1}.
+\]
+This is rational in $v$ since it is even in $w$. For
+$\operatorname{Re}w>0$ all factors in the product have modulus
+less than one. In the left half-plane use $B(-w)=1/B(w)$.
+The poles away from zero and infinity in $w$ can therefore occur
+only on the imaginary axis, where $B=-1$. The poles of $B$ itself
+are removable in the quotient.
+
+For $y>0$ the phase of $B(\ii y)$ is
+$k\pi+2\sum_j\arctan(a_j/y)$, decreasing strictly from
+$(3k+1)\pi$ to $k\pi$. There are precisely $k$ odd multiples of
+$\pi$ strictly between these values. Each gives a simple pole
+of $I$ at $v_0=(y^2+1)/(y^2-1)$, with $y\ne1$.
+Indeed $B'(\ii y)=2\sum_j a_j/(y^2+a_j^2)>0$ at a crossing,
+so the residue in $v$ is
+\[
+             \frac{8}{(1-y^2)B'(\ii y)} .
+\]
+The sign agrees with that of $x=-1/v_0$. The conjugate crossing
+gives the same pole in $v$. At the endpoints, $B(0)=(-1)^{k+1}$
+and $B(\infty)=(-1)^k$. For $k$ even, writing $a=\sum_j a_j=
+\sum_j 1/a_j$, one has $B(w)=-1+2aw+O(w^2)$ at zero.
+Thus $I(v)$ has a pole of residue $2/a$ at $v=-1$ and is
+bounded at $v=1$. For $k$ odd,
+$B(w)=-1+2a/w+O(w^{-2})$ at infinity. There is a pole of
+residue $-2/a$ at $v=1$ and no pole at $v=-1$.
+
+The expansion at $v=\infty$ is
+\begin{equation}\label{mc:mass}
+ v I(v)=2-\frac2v\sum_j\frac1{\cosh s_j}+O(v^{-2}).
+\end{equation}
+Indeed $v I(v)=(w-1/w)(1-B)/(1+B)$, $B(\ii)=\ii$ and
+$B'(\ii)=-\ii\sum_j 1/\cosh s_j$, while
+$1/v=-\ii(w-\ii)+O((w-\ii)^2)$. Partial fractions now give
+\[
+ I(v)=\sum_x \frac{2x^2 p_x}{1+vx},\qquad
+ p_x=\frac{\operatorname{Res}_{v=-1/x} I}{2x}>0 .
+\]
+There are $k+1$ atoms, all nonzero and in $[-1,1]$. By
+\eqref{mc:mass} they have first moment one and the claimed mass.
+For the negative eigenspace take the reflected measure since
+$D_-^{-1}(v)=I(-v)$. In the construction of
+Lemma~\ref{lem:realize} the total positive-atom rank is $k+1$,
+including both eigenspaces. This leaves $k$ memory modes.
+Finally $D_+D_-=h^2$ and $\langle\ln h\rangle=-1$,
+giving $\chi(D)=0$.
+\end{proof}
+
+\subsection{Choosing the nodes for both budgets}
+The scalar approximation has an important precedent. In the
+classical rational approximation of the absolute value, the
+squared $L^2$ error has order
+$\sqrt n\exp(-\pi\sqrt{6n})$ for degree $n$. The construction
+in \cite[\S2, nos.~3--6, (16)--(21)]{Vyach} uses nodes whose
+density tapers on a logarithmic scale. Here we adapt that
+principle to two budgets, retaining exact physical realization
+and the zero input entropy condition. For the single-taper
+discretization of the logarithmic potential see Ganelius
+\cite[\S5.2, Theorem~4]{Ganelius} and the symmetric product
+in \cite[Lemma~3.6 and Appendix~B]{TOS}. In particular, with
+$d=\pi/2$ and $\mu=3$, the latter gives the exponent relevant
+to the mode budget. We give the details for a density that
+incorporates the energy restriction as well.
+
+We use absolute constants in the estimates below. Put
+\[
+ k_0=\lfloor m/r\rfloor,\qquad F_0=\pi\sqrt{3(2k_0+1)},\qquad
+ E_0=E-2\pi .
+\]
+If $\min(F_0,E_0)$ is bounded above by a fixed sufficiently large
+constant, the product vacuum with no memory gives the desired
+upper bound after increasing the absolute constant. Indeed
+$0\le F-F_0\le9\pi^2/(2F_0)$. Here $F^2-F_0^2=(3+6\{m/r\})\pi^2$, with braces denoting the
+fractional part. We may thus suppose $\min(F_0,E_0)>13$. Use a symmetric density of nodes
+\begin{equation}\label{mc:density}
+ \lambda(s)=\pi^{-2}\big[\min\{f-3|s|,\,e-2|s|\}\big]_+,\qquad
+ f=F_0-b,\qquad e=E_0-b.
+\end{equation}
+Choose $0\le b\le 3$ so its integral is an odd integer $2k+1$.
+Indeed at $b=0$ the integral is at most $F_0^2/(3\pi^2)=2k_0+1$.
+It is continuous and decreases by more than two on $[0,3]$ when
+the two parameters are large, as is seen on their common
+positive interval. Thus $k\le k_0$. Put
+$H_0=\min(f/3,e/2)$, the right endpoint of the support.
+Divide $[-H_0,H_0]$ into consecutive cells of mass one and use
+their centroids as the nodes $s_j$. They are symmetric.
+The sum of $1/\cosh s_j$ differs from the integral of
+$\lambda(s)/\cosh s$ by at most the total variation $2$ of
+$1/\cosh s$. Hence
+\[
+ \sum_j\frac1{\cosh s_j}\le e/\pi+2\le E/\pi=2N+1.
+\]
+Here $\int_{\R}1/\cosh s\,ds=\pi$. The thermal signal of
+Lemma~\ref{mc:realize} satisfies the energy budget.
+
+We record the quadrature estimate that keeps the prefactor
+in \eqref{mc:joint}. Define
+\[
+ K(x)=-2\ln|\tanh(x/2)|,\qquad
+ -\ln B(e^s)^2=\sum_j K(s-s_j).
+\]
+The kernel has integral $\pi^2$ by the first calculation in
+\eqref{mc:integrals} with $t=e^x$, and finite absolute first
+moment. Since $\lambda$ is $3/\pi^2$-Lipschitz, we have
+\begin{equation}\label{mc:mesh}
+ \sum_j K(s-s_j)\ge \int K(s-y)\lambda(y)\,dy-O(1)
+                  \ge \pi^2\lambda(s)-O(1)
+\end{equation}
+uniformly in $s$ and both budgets.
+
+Here are details of the first inequality. On either half of the
+support, the density lies between $2/\pi^2$ and $3/\pi^2$ times
+the distance from the outer endpoint. Consequently the $j$th
+whole cell counted from that endpoint has length
+$d_j\asymp j^{-1/2}$. To see this, the distance through $j$
+cells is comparable to $\sqrt j$ by integration, and on the
+$j$th cell the average density is comparable to $\sqrt j$.
+The central cell has length comparable to $(k+1)^{-1/2}$.
+On every cell of length $d$ its density is bounded by $C/d$
+for an absolute constant $C$.
+
+For any cell the integral of $K(s-y)$ over it with this density
+minus its centroid value is bounded above by a constant. Indeed,
+$|K'(x)|\le2/|x|$ away from zero, and if $s$ is within $d$ of
+the cell the positive part of the difference is bounded by
+$2[\ln(2d/|s-y|)]_+$, integrable with the asserted uniform bound.
+A centroid exactly at $s$ already proves \eqref{mc:mesh}.
+At distance $D>0$ from the cell the error is at most $C'd^2/D^2$
+by centroid cancellation and $|K''(x)|\le C'/x^2$.
+These estimates sum to a constant. In fact project $s$ onto
+the interval of whole cells on one half, and let $l$ be the
+index containing this projection. Treat $l$ and its immediate
+neighbors by the constant bound. For $j>l+1$ the intervening
+length is at least a constant times $(j-l-1)/\sqrt j$.
+For $j<l-1$ it is at least a constant times $(l-j-1)/\sqrt l$.
+The two error sums are therefore bounded by constants times
+\[
+ \sum_{j>l+1}\frac1{(j-l-1)^2}
+   +\sum_{j<l-1}\frac{l}{j(l-j-1)^2}=O(1),
+\]
+where the second sum is split at $l/2$. Apply the argument to
+both halves and treat the central cell separately. This proves
+\eqref{mc:mesh}.
+
+\subsection{Finishing the upper bound}
+For the pair in Lemma~\ref{mc:realize}, $R$ has eigenvalues
+$B(e^s),-B(e^s)$ in the same basis as $T$. The latter has
+eigenvalues $T_\pm=(2e^{\pm s}-1)/(2e^{\pm s}+1)$. Thus
+\[
+ H=\sum_{\pm}\ln\left(1+
+             (1-T_\pm^2)\frac{B(e^s)^2}{1-B(e^s)^2}\right).
+\]
+Both $1-T_\pm^2$ are at most $8e^{-|s|}$. Also
+$(1-B(e^s)^2)^{-1}\le C\exp((|s|-H_0)_+)$ by using just
+the nearest factor in \eqref{mc:prod}, since the cell lengths
+are uniformly bounded. With $dv=ds/\cosh^2s$,
+\eqref{mc:mesh} bounds the contribution on $0\le s\le H_0$
+by a constant times
+\[
+ \int_0^{H_0}\exp(-3s-\pi^2\lambda(s))\,ds
+ \le H_0 e^{-f}+e^{-e}.
+\]
+The contribution beyond $H_0$ is $O(e^{-3H_0})$ using
+$B(e^s)^2\le1$. The negative half gives the same bound. Taking
+$r$ independent copies uses at most $m$ memory modes and retains
+zero input conditional entropy. Since $F-f$ and $E-e$ are bounded
+by absolute constants, the result is $O(F e^{-F}+e^{-E})$.
+Letting the mode budget tend to infinity proves the upper bound
+for arbitrary quantum memory and completes Theorem~\ref{th:cost}.
+
+

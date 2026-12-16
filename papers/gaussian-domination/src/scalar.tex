@@ -1,0 +1,247 @@
+\section{A scalar formula for separate photon budgets}\label{sc:section}
+
+Consider \(k\) input ports \(X_i\), each with \(r\) modes. Fix
+\(\eta_i>0\) and \(\sigma_i\in\{1,-1\}\) with
+\(\sum_i\sigma_i\eta_i=1\). The retained register \(Y\) has annihilators
+\begin{equation}\label{sc:channel}
+ y_\ell=\sum_{i=1}^k\sqrt{\eta_i}\,a_{i,\ell}^{(\sigma_i)},
+ \qquad a^{(1)}=a,\quad a^{(-1)}=a^\dagger,\qquad 1\le\ell\le r .
+\end{equation}
+The signed sum condition gives the canonical commutation relations.
+We allow a common separable memory \(M\) of arbitrary entropy and require
+\(S(X_1\cdots X_k|M)=\sum_i S(X_i|M)\).
+Prescribe separately
+\begin{equation}\label{sc:data}
+ n_i=\frac1r\sum_{\ell=1}^r\Tr\rho\,a_{i,\ell}^\dagger a_{i,\ell}
+       \le N_i<\infty,\qquad
+ \frac1r S(X_i|M)=s_i\in[-g(N_i),g(N_i)],
+\end{equation}
+where \(g(N)=(N+1)\ln(N+1)-N\ln N\), with \(0\ln0=0\).
+
+Let \(\mathcal P_N\) consist of positive scalar measures on \([-1,1]\)
+of mass \(2N+1\) and first moment one. For \(\mu\in\mathcal P_N\) put
+\begin{equation}\label{sc:profile}
+ D_\mu(v)=\left(\int_{-1}^1\frac{2x^2}{1+vx}\,d\mu(x)\right)^{-1},
+ \quad -1<v<1,\qquad
+ \chi(\mu)=1+\frac12\int_{-1}^1\ln D_\mu(v)\,dv .
+\end{equation}
+
+Here \(\chi(\mu)\) denotes the entropy of the two-dimensional profile
+associated with the scalar measure by \eqref{sc:lift} below.
+
+\begin{theorem}\label{sc:formula}
+For every \(r\ge1\), the infimum subject to \eqref{sc:data} is
+\begin{equation}\label{sc:ports}
+ \inf_{\rho,M}\frac1r S(Y|M)
+ =
+ \min_{\substack{\mu_i\in\mathcal P_{N_i}\\ \chi(\mu_i)=s_i,\ 1\le i\le k}}
+ \left[1+\frac12\int_{-1}^1
+       \ln\left(\sum_{i=1}^k\eta_i D_{\mu_i}(\sigma_i v)\right)dv\right].
+\end{equation}
+The minimum is over a compact set. Restricting to finitely supported
+measures gives the same infimum. The physical value is approached by
+\(r\) copies of a product of independent Gaussian pairs, each with one
+signal mode and finitely many memory modes. Every member of this sequence
+has the prescribed input entropies and \(n_i=N_i\) for every \(i\).
+\end{theorem}
+
+In particular, let \(p>0\), \(p\ne1\), \(q=|1-p|\) and
+\(\epsilon=\operatorname{sign}(1-p)\). Taking the two ports
+\((\eta_A,\sigma_A)=(p,1)\) and \((\eta_B,\sigma_B)=(q,\epsilon)\)
+gives the beam splitter for \(p<1\) and the two-mode squeezer for \(p>1\).
+For both,
+\begin{equation}\label{sc:two}
+ \inf_{\rho,M}\frac1r S(Y|M)
+ =
+ \min_{\substack{\mu_i\in\mathcal P_{N_i}\\ \chi(\mu_i)=s_i,\ i=A,B}}
+ \left[1+\frac12\int_{-1}^1
+ \ln\bigl(pD_{\mu_A}(v)+qD_{\mu_B}(\epsilon v)\bigr)\,dv\right].
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{sc:formula}]
+\emph{Scalar feasibility.}
+Write \(u=(1+v)/2\) and \(m=2N+1\). The kernel
+\(2x^2/(1+vx)\) has second derivative \(4/(1+vx)^3>0\).
+Jensen's inequality and the secant joining the endpoints give
+\begin{equation}\label{sc:bounds}
+ \frac{u(1-u)}{N+1-u}\ \le\ D_\mu(v)\ \le\ N+u .
+\end{equation}
+The two bounds are attained respectively by
+\((N+1)\delta_1+N\delta_{-1}\) and \(m\delta_{1/m}\).
+Strict convexity gives uniqueness in each case, and integrating the
+logarithms gives respectively \(-g(N)\) and \(g(N)\).
+The measures coincide for \(N=0\).
+The set \(\mathcal P_N\) is weakly compact. At each interior parameter
+the profile is continuous in the measure. The bounds \eqref{sc:bounds}
+dominate the absolute logarithms in \eqref{sc:profile} and
+\eqref{sc:ports} by a constant plus \(|\ln u|+|\ln(1-u)|\).
+Thus the entropy constraints are closed, each target is feasible by
+interpolating the two extremizers, and the objective is continuous.
+
+For an interior entropy target use grids containing both endpoints
+and omitting zero. Split the mass at each \(x\) between adjacent grid
+points with barycenter \(x\). This preserves the moments and gives weak
+convergence as the mesh vanishes. Convexity of the kernel makes the new
+entropy at most the target. Mix each approximant with \(m\delta_{1/m}\)
+to restore the exact target. The mixing weights tend to zero since any
+fixed positive weight strictly raises the limiting entropy. At an extreme
+target use the extremizer itself. Applying this argument separately to
+every port proves the finite-support assertion, even with zero excluded
+from the supports.
+
+\emph{From mean energy to isotropic covariance.}
+Theorem~\ref{th:main} allows Gaussian comparison at fixed covariance.
+Here we can take the caps
+\(V_i=(N_i+1/2)I_{2r}\) without changing the physical infimum.
+First displace each input to make \(n_i=N_i\). A displacement can
+increase the squared length of its quadrature mean by any prescribed
+nonnegative amount, and induces only a displacement of \(Y\).
+Let \(\mathcal G\) be the finite group of mode permutations and
+independent phases in \(\{1,\ii,-1,-\ii\}\). Choose a single uniform
+\(U\in\mathcal G\), apply \(U\) to the annihilator column on each
+positive port and \(\overline U\) on each negative port, and retain
+the label in the memory. By \eqref{sc:channel} the output transforms by
+\(U\). Conditional entropy given a finite flag is the average over its
+branches, by the mutual information chain rule. Hence the operation
+preserves all input and output conditional entropies and the conditional
+independence identity, even if \(S(M)=\infty\).
+
+The phase average makes the means and all second moments between
+distinct modes of one port vanish. In each mode it makes the two quadrature
+variances equal and the symmetrized cross moment zero. The permutation
+average equalizes the modes, giving precisely \(V_i\) by the total
+energy. Conversely a centered state with covariance at most \(V_i\)
+obeys the photon budget, and removing first moments preserves all the
+entropies in question.
+
+\emph{An invariant minimizer.}
+Write \(J=J_r\), and let \(C_1=I_{2r}\) and \(C_{-1}\) be the
+reflection of every momentum, so \(C_\sigma J C_\sigma^\top=\sigma J\).
+The channel matrices are \(B_i=\sqrt{\eta_i}C_{\sigma_i}\),
+\(Q=0\), with \(\Delta=0\) by the signed sum condition.
+By Theorem~\ref{th:profile} it suffices to minimize the matrix profile
+objective for these caps under the exact constraints \(f_i=r s_i\).
+Use \(\Sigma_i\in\mathcal M_{V_i}\) for the matrix measures,
+\(D_i\) for their profiles, and
+\[
+ D'(v)=\sum_i B_iD_i(v)B_i^\top
+\]
+for the output profile. The objective is
+\(r+\tfrac14\int_{-1}^1\ln\det D'(v)\,dv\) before division by \(r\).
+Feasibility also follows directly from the scalar measures by the
+construction below.
+
+Let \(O\) be the real quadrature matrix of \(U\in\mathcal G\) and
+put \(O_i=C_{\sigma_i}O C_{\sigma_i}\). Each \(O_i\) is orthogonal
+and symplectic. Conjugating the measures by \(O_i\) preserves their
+moments and conjugates their profiles by \(O_i\). Since \(B_iO_i=O B_i\),
+the resulting output profile is \(O D' O^\top\).
+Thus every such conjugation preserves the constraints and the objective.
+
+Among all minimizing tuples choose one minimizing also
+\[
+ \sum_i\int_{-1}^1\Tr D_i(v)\,dv .
+\]
+This continuous functional attains a minimum by compactness and the
+uniform upper bound \eqref{eq:envelope} at fixed covariance.
+By Section~\ref{sec:geo}, taking the pointwise matrix geometric
+mean of each input profile with its conjugate gives another admissible
+tuple, preserves the input entropies, and can only decrease the output
+entropy. The resulting tuple is therefore also minimizing.
+For positive definite \(P,Q\),
+\[
+ P\mathbin{\#}Q\preceq (P+Q)/2
+\]
+with equality only for \(P=Q\), by conjugating the scalar inequality
+\(\sqrt{x}\le(1+x)/2\) applied to \(P^{-1/2}QP^{-1/2}\).
+If some \(D_i\) differed from its conjugate at an interior parameter,
+continuity would give strict decrease of the integrated trace on a
+nonempty interval. This contradicts the second minimization.
+Consequently every \(D_i\) is invariant under the indicated action.
+
+\emph{Reduction to scalar measures.}
+Average the matrix measures themselves over the group.
+Their profiles stay fixed because the inverse profiles are linear in the
+measures and are invariant. Define the two rank-\(r\) projections
+\[
+ P_+=\tfrac12(I_{2r}-\ii J),\qquad
+ P_-=\tfrac12(I_{2r}+\ii J).
+\]
+The independent quarter-turns act with distinct characters on the
+\(2r\) complex lines spanned by \(e_{Q_\ell}\pm\ii e_{P_\ell}\),
+where \(e_{Q_\ell},e_{P_\ell}\) are the quadrature coordinate vectors.
+An invariant matrix is diagonal on these lines. Permutations equalize
+its entries for each sign separately. This argument also applies to
+the conjugate group action.
+The reality condition \(\Sigma_i(-E)=\overline{\Sigma_i(E)}\)
+therefore gives the form
+\begin{equation}\label{sc:lift}
+ \Sigma_i(E)=\mu_i(E)P_++\mu_i(-E)P_-
+\end{equation}
+with a positive scalar measure \(\mu_i\).
+The total mass matrix is \((2N_i+1)I_{2r}\) and the first
+moment matrix is \(-\ii J=P_+-P_-\), so
+\(\mu_i\in\mathcal P_{N_i}\). Conversely \eqref{sc:lift} maps every
+such scalar measure into \(\mathcal M_{V_i}\).
+
+The profiles of the lifted measures satisfy
+\[
+ \begin{aligned}
+ D_i(v)&=D_{\mu_i}(v)P_++D_{\mu_i}(-v)P_-,\\
+ D'(v)&=d(v)P_++d(-v)P_-,
+ &d(v)&=\sum_i\eta_i D_{\mu_i}(\sigma_i v),
+ \end{aligned}
+\]
+since \(C_{-1}\) exchanges \(P_+\) and \(P_-\).
+Taking determinants on the two rank-\(r\) subspaces and changing
+\(v\) to \(-v\) in the second integral gives
+\(f_i=r\chi(\mu_i)\) and reduces the output objective divided by \(r\)
+to the right side of \eqref{sc:ports}. This proves equality of the
+two minima.
+
+Finally approximate a scalar minimizer by the finite measures above
+with exact entropies and no zero atoms. Use \eqref{sc:lift} with just
+one mode per port. Lemma~\ref{lem:realize} gives Gaussian
+signal--memory pairs with centered signal covariances \((N_i+1/2)I_2\).
+For their product the output Schur complement is exactly \(D'\), since
+the memory covariance is block diagonal and the channel has no added
+noise. The input entropies are therefore exact and the output entropy
+approaches the minimum. Taking \(r\) independent copies multiplies all
+conditional entropies by \(r\), because \eqref{sc:channel} acts separately
+in each coordinate.
+\end{proof}
+
+\begin{corollary}\label{sc:strict}
+The minimum in \eqref{sc:ports} is at least
+\(\ln\bigl(\sum_i\eta_i e^{s_i}\bigr)\).
+Equality holds exactly when every \(\sigma_i=1\) and all the
+\(s_i\) are equal. In every other case the gap is strictly positive
+for the prescribed data, independently of \(r\) and the memory.
+\end{corollary}
+
+\begin{proof}
+The lower bound has the form of the conditional entropy power
+inequalities in \cite{DPT,FDP}. Here it follows by Jensen's inequality for
+\(\ln\bigl(\sum_i\eta_i e^{z_i}\bigr)\) with
+\(z_i(v)=\ln D_{\mu_i}(\sigma_i v)\) under \(dv/2\).
+The Hessian quadratic form is a variance with strictly positive weights,
+so equality requires all differences \(z_i-z_j\) to be constant
+almost everywhere, hence throughout the open interval by continuity.
+Apply this to a minimizing tuple. Its reflected profiles are pairwise
+proportional by positive constants.
+
+Let \(\nu_i\) be the image of \(\mu_i\) under \(x\mapsto\sigma_i x\).
+The reciprocal profiles are the transforms of \(2x^2\,d\nu_i(x)\)
+against \((1+vx)^{-1}\). Proportional transforms imply proportional
+measures with the same factor, by the power series at zero and polynomial
+density on \([-1,1]\). Thus the \(\nu_i\) are proportional off zero.
+Their first moments are \(\sigma_i\), so all signs must agree and the
+proportionality factors are one. The signed sum condition forces the
+common sign to be positive, and the input entropies are equal.
+
+Conversely, if every sign is positive and \(s_i=s\), put
+\(N_*=\min_i N_i\). Choose a measure in \(\mathcal P_{N_*}\) with
+entropy \(s\) and add mass \(2(N_i-N_*)\) at zero for port \(i\).
+This leaves every profile the same and gives equality in Jensen's
+inequality.
+\end{proof}

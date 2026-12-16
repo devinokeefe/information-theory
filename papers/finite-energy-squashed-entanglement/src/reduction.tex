@@ -1,0 +1,98 @@
+\section{Two descriptions of the same three modes}\label{rd:section}
+
+Let $\mathcal F$ denote the one-mode bosonic Fock space, with number basis
+$\ket j$, $j\ge0$.
+Choose phases for the amplifier isometry so that
+\begin{equation}\label{rd:amplifier}
+ U_\kappa\ket n
+    =\sum_{k\ge0}
+       \sqrt{\binom{n+k}{k}\frac{(\kappa-1)^k}{\kappa^{1+n+k}}}
+                   \ket{n+k}_B\ket k_E .
+\end{equation}
+The negative binomial series gives unit norm, and the difference
+of the photon counts is $n$. Write
+\[
+ \tau_N=\sum_{n\ge0}\frac{N^n}{(1+N)^{n+1}}\proj n,\qquad
+ \ket{\phi_N}=\sum_{n\ge0}\sqrt{\frac{N^n}{(1+N)^{n+1}}}\ket n\ket n.
+\]
+We use the same letter for a unit vector and its pure state when
+applying a channel to the state.
+
+For $m,N\ge0$, define
+\begin{equation}\label{rd:omega}
+ \begin{aligned}
+ \ket{\Omega_{m,N}}_{BEQ}
+  &=\sum_{k,n\ge0}
+   \sqrt{\binom{k+n}{k}\frac{m^k N^n}{(1+m+N)^{k+n+1}}}\,
+                       \ket{k+n}_B\ket k_E\ket n_Q,\\
+ \sigma_{BE}(m,N)&=\Tr_Q\proj{\Omega_{m,N}} .
+ \end{aligned}
+\end{equation}
+A power $0^0$ here means one. For $m=(\kappa-1)(N+1)$ the vector
+is precisely $(U_\kappa\otimes\id_Q)\ket{\phi_N}$.
+In particular the $Q$ marginal is thermal of mean $N$.
+The $EQ$ marginal has a different useful description. Write
+\[
+ \ket{\alpha}=e^{-|\alpha|^2/2}
+             \sum_{j\ge0}\frac{\alpha^j}{\sqrt{j!}}\ket j,
+ \qquad d\mu(z)=e^{-|z|^2}\frac{d^2z}{\pi},
+\]
+where amplitudes in kets denote coherent states and integer
+photon indices denote number states. In particular the fixed
+$\ket0,\ket1$ in the derivative argument are number states.
+The $EQ$ marginal is
+\begin{equation}\label{rd:coherent}
+    \int_{\C}\proj{\sqrt m\,z}_E\otimes\proj{\sqrt N\,z}_Q\,d\mu(z).
+\end{equation}
+Indeed the $(k,n),(l,p)$ entry on either side vanishes unless
+$k+n=l+p$. For a common sum $j$ the angular integral is constant
+and the remaining integral is
+$\int_0^\infty x^j e^{-(1+m+N)x}dx=j!/(1+m+N)^{j+1}$.
+Multiplying by
+$m^{(k+l)/2}N^{(n+p)/2}/\sqrt{k!l!n!p!}$
+gives exactly the entry from tracing out $B$. In particular $E$
+is thermal of mean $m$.
+
+\subsection{From extensions to a division of the coherent signal}
+
+Every extension to $BEL$ can be purified by a separable system $R$.
+The two purifications of $\sigma_{BE}(m,N)$ are related by an
+isometry $W:Q\to L\otimes R$ on the support of $\tau_N$, as is
+seen by taking a Schmidt decomposition across $BE$ and the rest.
+If $N=0$ we can enlarge $R$ by unused dimensions and extend the map
+to all of $Q$. Conversely every such isometry gives an extension.
+The resulting marginal on $ELR$ is
+\begin{equation}\label{rd:source}
+ \rho_{ELR}(m)=\int_{\C}\proj{e_z}\otimes\proj{\psi_z}\,d\mu(z),
+ \qquad e_z=\ket{\sqrt m\,z},\qquad
+       \psi_z=W\ket{\sqrt N\,z}.
+\end{equation}
+We identify a memory $i=L,R$ with its own tensor factor. Write
+$\rho_i(m)$ for $\rho_{Ei}(m)$ when using a two-system marginal.
+
+The extended definitions agree here with
+$S(E\mid L)=S(E)-I(E:L)$ and
+$I(B:E\mid L)=I(E:BL)-I(E:L)$, since $S(E)=g(m)<\infty$
+\cite[Theorem~2]{ShiCorr}. Purity gives
+$I(E:BL)+I(E:R)=2S(E)$ even when the entropy of $L$ or $R$ is
+infinite. Here is one way to justify the identity. Use the
+isometry on $E$ that sends each $\ket j$, $j\le K$, to
+$\ket j_{E_0}\ket0_T$ and each $\ket j$, $j>K$, to
+$\ket{K+1}_{E_0}\ket{j-K}_T$. The tail register has entropy at
+most $h_2(p)+pg(m/p)$, where $p$ is the thermal tail probability
+and $h_2$ is binary entropy. This tends to zero, with the usual
+zero convention. For $E_0$ the pure-state identity reads
+$I(E_0:BLT)+I(E_0:R)=2S(E_0)$. It follows from the finite-system
+identity by approximating the pure vector in finite-dimensional
+subspaces of the other registers and applying conditional entropy
+continuity with fixed $E_0$ \cite[Lemma~2]{Win}. By the chain rule,
+deleting $T$ from either argument of a mutual information costs
+at most $2S(T)$, and $|S(E_0)-S(E)|\le S(T)$. Taking $K$ to
+infinity proves the identity. It follows that
+\begin{equation}\label{rd:dual}
+ I(B:E\mid L)=S(E\mid L)+S(E\mid R).
+\end{equation}
+For $m=0$ both terms vanish. For the remainder of the resolvent
+argument take $m>0$. The isometry $W$ is held fixed as $m$ varies.
+
+

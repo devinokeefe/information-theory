@@ -1,0 +1,131 @@
+\section{Classical and quantum coordinates in the same output}\label{sec:hybrid}
+
+Write $Y=(W,Z)$ for an output consisting of $b$ quantum modes and
+$m$ real classical coordinates. Either count may be zero. Use
+\eqref{eq:channel} with $J_Y$ replaced by $\Omega=J_b\oplus0_m$,
+and require $BB^\top+Q\succ0$. This condition excludes nonzero linear combinations of
+output coordinates that are identically constant. For the hybrid channel framework see
+\cite[Proposition~24 and Theorem~34]{DW}. As in \cite[(1)]{GSSA},
+use the reference measure $dz/(2\pi)^{m/2}$, so a centered
+classical Gaussian of covariance $V_Z\succ0$ has entropy
+$m/2+\tfrac12\ln\det V_Z$. With Lebesgue measure one adds
+$\tfrac m2\ln(2\pi)$ to the formulas for this output. We use
+\begin{equation}\label{eq:hybrid}
+ S(Y|M)=S(W|M)+H(Z)-I(Z:WM).
+\end{equation}
+In particular vanishing $m$ recovers the quantum convention.
+
+To implement the channel form $[B,L]$ as in the proof of
+\eqref{eq:transfer}. Its rows are independent since
+$BB^\top+2Q\succ0$. The quantum rows span a symplectic subspace.
+The classical rows belong to its symplectic complement and are
+isotropic there. Extend them to a basis of a Lagrangian subspace
+and choose the conjugate momenta to complete a symplectic basis.
+One can therefore retain $W$ and measure positions on separate
+modes for $Z$. In position representation, a trace-class state
+gives a density for the measured coordinates, including a
+trace-class-valued density on the remaining systems. This follows
+first for pure vectors by taking the outer product of each
+wave-function slice, then by summing a spectral decomposition in
+integrated trace norm. The second moments of $Z$ and the energy
+of $W$ are finite. In particular $H(Z)$ is bounded above, and
+$I(Z:WM)$ is finite by data processing. Indeed, immediately before
+measurement the group of measured modes has finite entropy, and
+its mutual information with the rest is at most twice that
+entropy. We will also get a finite lower bound on $H(Z)$.
+
+\paragraph{Gaussian formula.}
+For finite Gaussian memories, the measured coordinates have an
+ordinary Gaussian density. Conditional on them the covariance of
+$WM$ is the Schur complement of the $Z$ block of the covariance
+and the mean depends affinely on $Z$, by Fourier inversion in the
+classical variables. The joint entropy is the entropy of $Z$ plus
+the average quantum entropy of the conditional states. Consequently
+\[
+ S(WZM)=\chi\big(V_{WZM}-\ii v(\Omega\oplus J_M)/2\big)
+\]
+by the block determinant formula and \eqref{eq:entropy-integral}.
+Here $J_M$ denotes the symplectic matrix on the Gaussian memory
+modes. Subtracting $S(M)$ takes the Schur complement of the
+memory block. For product Gaussian inputs this gives precisely
+$\chi(Y(D))$ from \eqref{eq:outprofile}, now with the hybrid
+commutation matrix. The logarithmic envelope used there is
+valid by the same rank condition.
+
+\paragraph{Using a fixed tuple for every hybrid channel.}
+Take the single tuple from Section~\ref{sec:geo} which works
+for \emph{every} quantum output of the given input state. We
+show it works without change for each hybrid output. For odd
+$m$ append one independent classical Gaussian coordinate of
+variance one. This adds $1/2$ to both quantities, so write
+$m=2l$ below. We may take $l>0$.
+
+Keep $W$. From a classical outcome $z$, prepare $l$ coherent modes
+$G_a$ with quadrature centers $z/\sqrt a$, for $a>0$. The
+resulting channel has only quantum outputs and is Gaussian,
+since its characteristic function applies the indicated scaling
+and multiplies by a vacuum factor. For its output profile $Y_a(D)$,
+congruence by $\diag(I_{2b},\sqrt a I_{2l})$ gives
+\[
+ Y(D)(v)+\diag\big(0_{2b},a(I_{2l}-\ii v J_l)/2\big).
+\]
+This congruence adds $l\ln a$ to $\chi$. For $a\downarrow0$,
+dominated convergence with the logarithmic envelope therefore
+gives
+\begin{equation}\label{eq:hybridlimit}
+ \chi(Y_a(D))+l\ln a\longrightarrow \chi(Y(D)).
+\end{equation}
+
+For the actual state, heterodyne the prepared modes and rescale
+the outcome by $\sqrt a$. The result has law $Z+\sqrt a\,G$
+jointly with $WM$, with $G$ a standard real Gaussian independent
+of everything else. This follows from the coherent-state overlap
+$|\langle x|y\rangle|^2=\exp(-\norm{x-y}^2/2)$ in quadrature
+coordinates. Before rescaling, the heterodyne entropy dominates
+the quantum entropy of $G_a$. In fact $-\langle x|\rho|x\rangle
+\ln\langle x|\rho|x\rangle\ge\langle x|(-\rho\ln\rho)|x\rangle$
+by scalar Jensen in an eigenbasis. Integrate using the coherent
+resolution of the identity with our reference measure. Mutual
+information with $WM$ cannot increase on measurement. Thus
+\begin{align*}
+ \chi(Y_a(D))+l\ln a
+ &\le S(WG_a|M)+l\ln a\\
+ &\le S(W|M)+H(Z+\sqrt a\,G)-I(Z+\sqrt a\,G:WM).
+\end{align*}
+The noisy joint density converges in integrated trace norm by the
+Gaussian approximate identity. The classical second moments
+converge, so $H$ is upper semicontinuous here by lower
+semicontinuity of relative entropy to a fixed nondegenerate
+Gaussian. Mutual information is lower semicontinuous as well.
+For example one may first apply any fixed finite partition of
+the classical register, use lower semicontinuity for the resulting
+quantum state, and take the supremum over refining partitions.
+To see that the supremum recovers the full information, write
+$F(z)$ for the positive trace-class density of the joint state
+relative to a fixed nondegenerate Gaussian probability measure
+$\nu$, $p=\Tr F$ and $\sigma=\int F\,d\nu$. Let $F_n$ be its
+conditional expectations for increasing finite partitions
+generating the Borel sets. They converge to $F$ in integrated
+trace norm by approximation by simple functions, hence along a
+subsequence in trace norm almost everywhere. Put $p_n=\Tr F_n$.
+The partition information is the integral of
+$p_n D(F_n/p_n\Vert\sigma)$, with value zero on $p_n=0$.
+By lower semicontinuity of ordinary quantum relative entropy
+and Fatou's lemma its lower limit along this subsequence is
+at least the integral of $pD(F/p\Vert\sigma)$. The reverse bound
+for every partition follows by convexity, proving the assertion.
+
+Taking the upper limit on the right and using
+\eqref{eq:hybridlimit} proves
+$\chi(Y(D))\le S(Y|M)$ and rules out $H(Z)=-\infty$.
+Thus the very same measures work for all hybrid outputs.
+The information differences in Lemma~\ref{lem:restore} have
+the same interpretation here by the chain rule in
+\eqref{eq:hybrid}. They are finite, being bounded by mutual
+information with finite-energy signals or finite Gaussian
+memory systems. The geometric-mean argument, grid approximation
+and restoration now give \eqref{eq:upper} and its fixed slices
+for these channels too. This proves the profile assertion
+of Theorem~\ref{th:profile}.
+
+

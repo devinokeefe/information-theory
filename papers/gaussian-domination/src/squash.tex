@@ -1,0 +1,148 @@
+\section{Squashed entanglement of Gaussian states}\label{sec:sq}
+
+We take the ordinary squashed entanglement in nats,
+\[
+ E_{\rm sq}(\rho_{AB})=\tfrac12\inf_{\rho_{ABM}} I(A:B|M).
+\]
+The extensions are normal states on separable Hilbert spaces,
+with no energy bound on $M$. We use the extended conditional
+mutual information of \cite[Theorem~2]{ShiCorr} and the
+extension definition in \cite{Shi}. For finite signal energies
+the expression inside the infimum is
+$S(A|M)+S(B|M)-S(AB|M)$, even at infinite memory entropy.
+
+\begin{corollary}\label{cor:sq}
+Let $V$ be a covariance on the finite-mode bipartite signal $AB$.
+The squashed entanglement of $\gamma_V$ is the infimum over
+finite-mode Gaussian extensions and has the compact formula
+\begin{equation}\label{eq:sq}
+ E_{\rm sq}(\gamma_V)=
+ \min_{\mu\in\mathcal M_V}
+ \frac18\int_{-1}^1\ln
+ \frac{\det D_{\mu,A}(v)\det D_{\mu,B}(v)}
+      {\det D_\mu(v)}\,dv ,
+\end{equation}
+where $D_{\mu,A},D_{\mu,B}$ are the diagonal principal blocks.
+The value is a lower bound on $E_{\rm sq}(\rho)$ for every
+signal state of covariance at most $V$.
+\end{corollary}
+
+\begin{proof}
+Use a single group $X=AB$ and the two output channels tracing
+out $B$ and $A$, respectively. Their profiles are precisely the
+two principal blocks. Theorem~\ref{th:profile} preserves the
+input conditional entropy and bounds both output entropies from
+below by the same tuple. Taking their sum minus the input
+entropy and dividing by two gives the right side as a lower
+bound. Conversely the approximating Gaussian pairs supplied
+by that theorem have signal marginal exactly $\gamma_V$, and
+the three entropies converge to the indicated values.
+The size terms in \eqref{eq:chi} cancel.
+\end{proof}
+
+At fixed physical moments Gaussian extremality is already known
+from the principle of Wolf, Giedke and Cirac \cite{WGC}.
+The last assertion also follows from the fixed-moment case by
+adding random displacements with shared randomness. The question
+about the \emph{extension} appears for particular classes in
+\cite[Sec.~VII]{LHAW}, where the authors solve a Gaussian
+R\'enyi-2 problem, and for general Gaussian states in
+\cite[Sec.~V]{DP}. Equation~\eqref{eq:sq} gives equality of
+the infima for the von Neumann quantity. It does not identify it
+with the entanglement of formation. The fixed-source argument in
+\cite[Theorem~6 and Appendices~B--D]{HePredict} is close to this
+special case, as discussed in Section~\ref{sec:main}.
+
+\subsection{The distinction between an infimum and a minimum}
+The compact measure in \eqref{eq:sq} can be a limit object.
+Even the value zero need not be attained by a normal extension.
+Here is a useful consequence of exact recovery and the structure
+of information obtainable without disturbance. It also answers
+the question in \cite[Remark~1, p.~21]{Shi}. The countable
+label behind it follows from \cite[Theorem~1 and Sec.~3.3]{Kur}
+by taking as the statistical experiment the states of the
+memory steered by effects on $A$. We include the argument to make
+the normality and entropy hypotheses explicit. For related
+Markov decompositions see \cite[Lemma~2.1 and Appendix~A]{HZH}.
+
+\begin{corollary}\label{cor:normal}
+A state $\rho_{AB}$ has a normal extension with $I(A:B|M)=0$
+if and only if it is a countable convex combination of product
+states. No marginal entropy assumption is required.
+\end{corollary}
+
+\begin{proof}
+For a countable mixture keep an orthogonal record of the index.
+One can recover $B$ by reading the index and preparing its factor.
+For arbitrary entropies, compress $A$ by any finite-rank projection
+of positive probability and normalize. The same recovery works,
+so the two finite mutual informations $I(A:MB)$ and $I(A:M)$
+on the compression agree. The finite-projection definition of
+extended conditional mutual information gives zero
+\cite[Theorem~2]{ShiCorr}.
+
+Conversely restrict $M$ to the support of its reduced state $\nu$.
+Exact recovery gives a channel $\mathcal R:M\to MB$ taking
+$\rho_{AM}$ to $\rho_{AMB}$ with $A$ untouched
+\cite[Proposition~13]{ShiCorr}. On the bounded operators on $M$
+define
+\[
+ T(Y)=\mathcal R^*(Y\otimes I_B),\qquad
+ F_Z=\mathcal R^*(I_M\otimes Z),\qquad
+ \mathfrak A=\{Y:T(Y)=Y\}.
+\]
+The unital completely positive map $T$ is normal and preserves
+the faithful normal state $\nu$. For $Y\in\mathfrak A$ the two
+Schwarz defects $T(Y^*Y)-Y^*Y$ and $T(YY^*)-YY^*$ are positive
+and have zero mean, hence vanish. The Schwarz inequality applied
+to $Y\otimes I_B$ plus an arbitrary complex multiple of any
+operator, in both orders, gives the multiplicative-domain
+identities for $\mathcal R^*$ at $Y\otimes I_B$.
+Thus $\mathfrak A$ is a von Neumann algebra, $T$ is bimodular
+over it and $F_Z$ commutes with it.
+
+Take a pointwise ultraweak cluster point $P$ of the Ces{\`a}ro
+averages of $T^l$, $0\le l<n$. Such a subnet exists by compactness
+of the product of the corresponding bounded ultraweakly compact
+balls. Telescoping and normality of $T$ give $TP=P$, and $P$
+fixes $\mathfrak A$, preserves $\nu$ and is bimodular. In particular
+$P(F_Z)$ is central in $\mathfrak A$. For any bounded $W$ on $A$,
+the normal functional $Y\mapsto\rho_{AM}(W\otimes Y)$ is
+$T$-invariant, so
+\[
+ \rho_{AB}(W\otimes Z)
+   =\rho_{AM}(W\otimes F_Z)
+   =\rho_{AM}(W\otimes P(F_Z)).
+\]
+Here a state evaluated on a bounded operator denotes its expectation.
+
+Each central $e$ satisfies
+$\nu(eY)=\nu(eP(Y))=\nu(P(Y)e)=\nu(Ye)$ and thus commutes
+with the density operator of $\nu$. The positive eigenspaces of
+that density operator are finite dimensional and span $M$ by
+faithfulness. Simultaneously diagonalize the abelian center on
+each of these eigenspaces. The center is now a von Neumann
+subalgebra of the diagonal algebra on a countable set. Its atoms
+$e_j$ are the classes of indices agreeing on every element of
+the center. Indeed the projection onto each class is obtained by
+intersecting the spectral projections that separate it from the
+other classes. Writing $P(F_Z)$ in these atoms gives
+\[
+ \rho_{AB}(W\otimes Z)=
+ \sum_j \nu(e_j)\,
+  \frac{\rho_{AM}(W\otimes e_j)}{\nu(e_j)}
+  \frac{\nu(e_j F_Z)}{\nu(e_j)}.
+\]
+The coefficients follow from bimodularity and invariance of
+$\nu$. Both displayed functionals in the product are normal states,
+the second because $F_Z$ commutes with $e_j$ and $\mathcal R$
+is a channel. This is the required countable mixture.
+\end{proof}
+
+Thus the Markov extension sought for a separable state with no
+countable product decomposition cannot exist in this model.
+This conclusion concerns exact equality. It leaves open here the
+behavior of the infimum for general infinite-entropy marginals.
+Example~\ref{ch:unattained} below gives a finite-energy Gaussian
+example where the infimum is zero and every normal extension
+gives a strictly positive value.

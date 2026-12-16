@@ -1,0 +1,239 @@
+\begin{abstract}
+Suppose several groups of bosonic modes are independent given a
+quantum memory. We replace them by independent Gaussian pairs,
+each consisting of a signal and a memory. The replacement matches
+every input conditional entropy exactly and can have any prescribed
+signal covariances dominating the original ones. A single choice
+makes the conditional entropy at the output of every Gaussian
+channel at most the original value plus $\eps$ per input mode.
+The memory requires at most $(1+\ln(1/\eps))^2$ modes per input
+mode for $0<\eps\le1$. This order is necessary even for two fixed
+channels, for which we determine the joint cost in signal energy
+and memory modes up to absolute factors. Outputs may include
+classical coordinates. We give the
+exact joint lower boundary by compact optimization over positive
+matrix measures on an interval. It follows that finite-mode
+Gaussian extensions give the value of ordinary squashed entanglement
+for every Gaussian state. For Gaussian channels the two orders of
+optimization over signals and Gaussian squashing channels agree,
+even without an energy bound. The infima need not be attained.
+For passive and active mixing at separate photon budgets we reduce
+the sharp conditional entropy bound to a scalar problem independent
+of the number of modes per port.
+\end{abstract}
+\maketitle
+\noindent{\small This manuscript was developed in an AI research session.
+It has not undergone journal peer review or formal verification.}
+
+\section{A single replacement for many experiments}\label{sec:main}
+
+Consider an optical signal correlated with a quantum memory. We
+want to minimize the uncertainty remaining after transmission,
+given the memory, while fixing how much uncertainty there was at
+the input. A family of alternative channels gives a family of
+such comparisons. Optimizing separately could require a different
+memory for each channel. We show that one Gaussian replacement
+works for all of them, including measurements. A further feature
+is that several input signals can share a memory and can have
+different covariance and entropy constraints.
+
+Use natural logarithms and vacuum covariance $I/2$. All signals
+have finitely many modes. We assume finite signal second moments
+except in the unrestricted channel problem of
+Section~\ref{sec:channel}. The memory
+can be any separable quantum system, with no entropy constraint.
+For a signal $U$ we use $S(U|M)=S(U)-I(U:M)$. Write $\gamma_V$
+for the centered Gaussian state of covariance $V$.
+
+\begin{theorem}[Simultaneous Gaussian domination]\label{th:main}
+Let $X_i$ have $r_i\ge1$ modes, $1\le i\le k$, let $X=X_1\cdots X_k$
+and $R=\sum_i r_i$. Suppose $\rho_{XM}$ satisfies
+\[
+ S(X|M)_\rho=\sum_i S(X_i|M)_\rho,\qquad
+ \operatorname{Cov}(\rho_{X_i})\preceq V_i .
+\]
+For any $0<\eps\le1$ there is a product
+$\sigma=\bigotimes_i \sigma_{X_iM_i}$ of centered finite-mode
+Gaussian states such that, with $M_G=M_1\cdots M_k$,
+\begin{align*}
+ \sigma_{X_i}&=\gamma_{V_i},\qquad
+ S(X_i|M_i)_\sigma=S(X_i|M)_\rho,\\
+ S(\Lambda(X)|M_G)_\sigma&\le S(\Lambda(X)|M)_\rho+\eps R
+                  \qquad\text{for every Gaussian channel }\Lambda .
+\end{align*}
+The channels have arbitrary finite output mode counts. One may
+also allow classical or hybrid outputs subject to the
+nondegeneracy condition in Section~\ref{sec:hybrid}. Each $M_i$
+can be taken to have at most
+$r_i\lfloor(1+\ln(1/\eps))^2\rfloor$ modes.
+\end{theorem}
+
+Here $\Lambda(X)$ denotes the output when only the signals are
+passed through $\Lambda$. The channels are evaluated separately.
+For one group the independence assumption is void. Even then,
+the theorem allows non-Gaussian signal marginals and arbitrarily
+large side information. The construction chooses a new extension
+of the specified Gaussian state. It imposes no channel relation
+between the old and new memories, and supplies no bound on the
+energy of the new memory.
+
+There is an exact form using a matrix function of one real
+variable per input. Let $\mathcal M_V$ be the compact set of
+positive matrix measures specified by \eqref{eq:moments}. For
+$\mu\in\mathcal M_V$ the profile is
+\[
+ D_\mu(v)=\left(\int_{-1}^1\frac{2x^2}{1+vx}\,d\mu(x)\right)^{-1},
+ \qquad -1<v<1.
+\]
+For a $d$-dimensional matrix function set
+$\chi(D)=d/2+\tfrac14\int_{-1}^1\ln\det D(v)\,dv$.
+For a list of channels let $B_j$ be the gain, $Q_j$ the added
+covariance and $\Delta_j$ the commutation matrix at the output
+minus the transported commutation matrix, as in \eqref{eq:channel}.
+Write
+\[
+ f_i=\chi(D_{\mu_i}),\qquad
+ g_j=\chi\left(B_j\left(\bigoplus_i D_{\mu_i}\right) B_j^\top
+                         +Q_j-\ii v\Delta_j/2\right).
+\]
+
+\begin{theorem}[Conditional entropy region]\label{th:profile}
+Under the hypotheses of Theorem~\ref{th:main}, one tuple
+$\mu_i\in\mathcal M_{V_i}$ gives
+\[
+ f_i=S(X_i|M)_\rho,\qquad g_j\le S(\Lambda_j(X)|M)_\rho
+\]
+for all the allowed channels simultaneously. Conversely each tuple
+gives the limit of product Gaussian comparisons, with the input
+entropies exactly $f_i$ and the signal marginals exactly
+$\gamma_{V_i}$ throughout the sequence.
+
+For a finite list, close the attainable vectors after allowing
+nonnegative increases in the output coordinates alone. The result
+is the closed convex set of $(s,t)$ for which some tuple has
+$s_i=f_i$ and $t_j\ge g_j$. This also holds with any subset of the
+input entropy coordinates fixed in advance at feasible values,
+i.e., $|s_i|\le S(\gamma_{V_i})$ on those coordinates.
+In particular, for
+$c_j\ge0$, $\lambda_i\in\R$ one has
+\[
+ \inf_{\rho,M}\left[
+  \sum_j c_j S(\Lambda_j(X)|M)-\sum_i\lambda_i S(X_i|M)\right]
+ =\min_{\mu_1,\ldots,\mu_k}
+       \left[\sum_j c_jg_j-\sum_i\lambda_i f_i\right]
+\]
+with the same prescribed input entropy coordinates on both sides.
+The left side is unchanged if the signals must have the stated
+Gaussian marginals.
+\end{theorem}
+
+\subsection{What goes into the comparison}
+The profiles have two interpretations. They encode a continuum
+of inverse information matrices for displacement estimation with a
+quantum memory. On Gaussian extensions they are Schur complements
+of a complex covariance matrix, and their integrated log determinants
+give precisely the conditional entropy. The information inequality
+for a general state has a direction useful for output entropies.
+It can lose information on the prescribed input coordinates.
+
+We remove this loss in Sections~\ref{sec:last}--\ref{sec:support}.
+Mix several copies and retain every preceding signal when examining
+the last output. Two facts then work together. Near a suitably
+selected minimum all the conditional problems inherit the same
+input entropies. On the last output the common displacement can
+be estimated using a sum of tests on the original copies. A short
+independent heating step controls terms of Hermite degree at
+least two, uniformly in the memory. This gives the supporting
+inequalities. The profiles at a fixed covariance are closed under
+pointwise geometric means. Section~\ref{sec:geo} uses this property
+to obtain one tuple for the whole family. Section~\ref{sec:hybrid}
+incorporates commuting coordinates. Theorem~\ref{th:compress}
+proves Theorem~\ref{th:main} by approximating the measures, with
+an output error controlled by the input dimension.
+
+The order of the memory bound is sharp. Consider pure loss at
+transmissivity $1/3$ and quantum-limited amplification at gain $2$.
+For joint Gaussian states with $r$ signal modes, total signal
+photon budget $rN$ and at most $m$ memory modes,
+Theorem~\ref{th:cost} gives the excess
+over the unrestricted optimum of the sum of their two output
+conditional entropies minus the input conditional entropy. Per
+signal mode it has order
+\[
+  e^{-\pi(2N+1)}+F e^{-F},\qquad F=\pi\sqrt{6(1+m/r)}.
+\]
+Even when the input conditional entropy is fixed at zero and
+the signal is thermal, both terms have the same orders as in
+the unconstrained entropy problem. The first term persists for
+arbitrary states with unrestricted quantum memory.
+
+\subsection{Scope relative to previous work}
+For independent classical vectors, Anantharam, Jog and Nair
+\cite[Theorem~3]{AJN} treat weighted entropy differences, and
+Aras and Courtade \cite[Theorem~1]{AC} match individual input
+entropies in Gaussian comparisons with constraints on couplings.
+Liu, Courtade, Cuff and Verd\'u \cite[Theorems~14--15]{LCCV}
+give classical conditional covariance and fixed-source support
+formulas. The interpolation used by Stiles and Wornell
+\cite[Proposition~1 and Appendix~A]{SW} makes the input information
+affine and the output log determinants convex along one path.
+In the strictly noisy classical fixed-source setting the supporting
+inequalities and this convexity already give a simultaneous choice
+by separation.
+
+For bosonic systems compare the geometric case in
+\cite[Proposition~III.4]{BSW} and the conditional Brascamp--Lieb
+inequality of De Palma and Trevisan \cite[Theorem~1]{GSSA}.
+The latter handles multiple noiseless canonical or commuting
+outputs at scale balance. Our bounds keep the separate finite
+covariance budgets and input entropy constraints. The gains can
+be singular, both quantum and classical coordinates can occur
+in a given output, and no balance is required.
+
+The closest fixed-source precursor is He's work on optical
+predictive compression \cite[Theorem~6]{HePredict}. For a faithful
+Gaussian source and one Gaussian relevance channel, that theorem
+evaluates every supporting line of the information tradeoff by
+Gaussian encoders. Its budget formula (23) allows a retained
+flag between two Gaussian choices. Appendices~F.2 and~O there
+\cite[(93), (204)--(207)]{HePredict} also contain a single-source
+precursor of the matrix measures of Section~\ref{sec:measure}. After
+whitening a Gaussian memory, the Gaussian entropy integral reduces
+the memory dependence to one Schur function, written with positive
+source-sized weights on paired spectral frequencies under a single
+constraint shared by all values of the integration variable.
+Appendix~L there \cite[(178), (188)]{HePredict} applies the same
+entropy integral to mutual informations. He does not treat several
+relevance channels, weighted sums of output terms, non-Gaussian
+sources, several signal groups sharing a memory or squashed
+entanglement. Here the last-output proof handles arbitrary input
+marginals, independent groups given a common memory and individual
+covariance caps. The resulting exact-budget approximants are single
+Gaussian products, with no flag. We give an output-independent
+memory bound and use it even for unbounded families of channels.
+
+\subsection{Consequences}
+Corollary~\ref{cor:sq} gives a compact formula for the ordinary
+squashed entanglement of a Gaussian state. Theorem~\ref{th:channel}
+proves the value assertion in Falco and De Palma's
+Conjecture~V.9 \cite{FDP} for Gaussian channels, including a
+uniform choice of squashing channel to any positive accuracy.
+A channel has finite squashed entanglement exactly when its added
+covariance is positive definite. In the finite case the gap from
+the thermal-input values is $O((\ln n)/n)$ at $n$ photons per
+mode. Example~\ref{ch:unattained} explains why an assertion of
+attainment requires care.
+
+For passive and active mixing, Theorem~\ref{sc:formula} gives
+a scalar variational formula at prescribed conditional entropies and
+separate photon budgets. Corollary~\ref{sc:strict} characterizes
+strictness in the corresponding exponential entropy power bound
+\cite{DPT,FDP}. Independent inputs without a memory have thermal
+comparisons in the entropy photon-number inequalities
+\cite{OAI,HeActive,HeActiveLong}. In particular
+\cite[Appendices~B--C]{HeActiveLong} covers several scalar ports
+and shows by example why direct substitution of conditional
+entropies in the active formula fails. Fixing conditional entropy
+zero in our theorem still allows correlation with a memory.
+
+

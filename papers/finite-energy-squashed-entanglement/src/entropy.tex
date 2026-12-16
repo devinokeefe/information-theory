@@ -1,0 +1,295 @@
+\section{From the resolvents to conditional entropy}\label{en:section}
+
+Write $E_m$ to indicate the mean $m$ of the thermal marginal on $E$.
+We use
+\[
+   S(E_m\mid i)=g(m)-I(E_m:i),\qquad i=L,R,
+\]
+where mutual information is defined by relative entropy. Since
+$0\le I(E_m:i)\le 2g(m)$, both conditional entropies are finite even
+when the memories have infinite entropy \cite[pp.~5--6, (2)--(5)]{Shi}.
+
+\begin{theorem}[Sharp conditional entropy bounds]\label{en:sharp}
+For every $N\ge0$ and every isometry $W$ from the source mode to
+the two separable memories $L,R$, the shares
+$n_i=N\int_0^1s_i(u)\,du$ satisfy $n_L+n_R=N$ and, simultaneously
+for all $m\ge0$,
+\begin{equation}\label{en:individual}
+   S(E_m\mid i)\ \ge\ g(m+n_i)-g(n_i),\qquad i=L,R.
+\end{equation}
+Every division of $N$ into two nonnegative shares is realized with
+equality in both bounds by a beam splitter with vacuum at its second
+input. In particular,
+\begin{equation}\label{en:bound}
+   S(E_m\mid L)+S(E_m\mid R)
+      \ \ge\ 2\big[g(m+N/2)-g(N/2)\big].
+\end{equation}
+The balanced splitter attains \eqref{en:bound}.
+\end{theorem}
+
+\begin{proof}
+We work with one memory $i$ at a time. We will keep track of the
+gap in \eqref{en:individual} for use in the equality analysis.
+
+\paragraph{Compression on the memory.}
+The preceding resolvent upper bound remains valid when any channel
+$\Lambda$ is applied to $i$, with the original $s_i$ and $n_i$.
+Indeed, write $\Phi=\id_E\otimes\Lambda$. Given a bounded output
+witness $O$, lift it to $Y=\Phi^*(O)$ on the input. The linear
+term in the variational formula is unchanged. To see this, cut
+off the annihilation operator at photon number $\ell$, writing
+$a_\ell=a\one_{[0,\ell]}(a^\dagger a)$. Then
+\[
+    \Tr\Phi(\rho_i)a_\ell^* O=\Tr\rho_i a_\ell^*Y
+\]
+because $\Phi$ acts trivially on $E$. For either state $\sigma$
+in this identity, $\norm{(a-a_\ell)\sigma^{1/2}}_{\HS}^2$ is the
+tail of the thermal first moment, which tends to zero.
+The unital completely positive adjoint satisfies
+\[
+     Y^*Y\le\Phi^*(O^*O),\qquad YY^*\le\Phi^*(OO^*),
+\]
+as follows by applying it entrywise to the positive block matrix
+with rows $(O^*O,O^*)$ and $(O,I)$, and likewise for $O^*$.
+Thus the cost of the lift is no larger. Taking suprema gives
+\begin{equation}\label{en:compression}
+    \mathcal R_{\Lambda(i)}(m,t)\le\mathcal R_i(m,t)
+        \le \frac{1}{1+t+t/(m+Ns_i(u))},\qquad
+             u=\frac{t}{1+t}.
+\end{equation}
+Here and below we write $\mathcal R_i(m,t)$ for $\mathcal R_i(t)$
+when displaying its energy argument. In the next two steps the
+memory may also be a compressed one, with $\rho_i(m)$ and the
+resolvent taken on the resulting state.
+
+\paragraph{The logarithmic moment.}
+Fix $m>0$. Use an eigenbasis of $\rho_i=\rho_{Ei}(m)$
+and the probability weights $w_{jk}$ in \eqref{re:weights}, with
+$\lambda_j>0$. Write $x_{jk}=\lambda_k/\lambda_j$, allowing $x_{jk}=0$.
+The thermal marginal gives
+\begin{align*}
+  \sum_{j,k} w_{jk}x_{jk}
+   &=\frac1m\sum_{k:\lambda_k>0}\lambda_k
+           \sum_{j:\lambda_j>0}|\langle k|a|j\rangle|^2\\
+   &\le \frac1m\sum_{k:\lambda_k>0}\lambda_k
+                         \norm{a^\dagger\ket{k}}^2
+    =\frac{m+1}{m}.
+\end{align*}
+Only eigenvectors of positive eigenvalue are needed in the domain
+of $a^\dagger$. With $\log^+0=0$, Jensen's inequality gives
+\[
+ \sum_{j,k} w_{jk}\log^+ x_{jk}
+ \le \sum_{j,k} w_{jk}\log(1+x_{jk})\le\log(2+1/m).
+\]
+
+For $T\ge1$ put
+\[
+   l_T(x)=\int_{1/T}^T
+          \left(\frac1{1+t}-\frac1{1+tx}\right)\frac{dt}{t}.
+\]
+For $x\ge0$ this has the sign of $x-1$ when $T>1$, and its
+magnitude increases to $|\log x|$, infinite at zero. On a bounded
+integration interval away from zero the integrand in parentheses
+is bounded by one in absolute value. Hence the truncated integral
+for memory $i$ is $\sum_{j,k}w_{jk}l_T(x_{jk})$.
+By \eqref{re:truncated} and \eqref{en:compression} this is
+nonnegative for every $T$. Its negative part, taken term by term,
+therefore has magnitude at most $\log(2+1/m)$.
+Monotone convergence of each part shows that no transition of
+positive weight has $\lambda_k=0$, and that
+\begin{equation}\label{en:moment}
+  \mathcal D_i(m)=\sum_{j,k:w_{jk}>0}w_{jk}\log x_{jk}
+    =\int_0^\infty
+        \left(\frac1{1+t}-\mathcal R_i(m,t)\right)\frac{dt}{t}.
+\end{equation}
+The absolute sum is bounded by $2\log(2+1/m)$, integrable in $m$
+down to zero. The integrand in parentheses is nonnegative. It is
+jointly measurable in $(m,t)$ because the resolvent is a supremum
+of continuous functions for fixed bounded witnesses. Continuity
+of the linear term follows from its coherent integral by dominated
+convergence.
+
+\paragraph{An integrated entropy derivative.}
+Suppose first that the memory has finite entropy. This covers
+both original memories when $L$ has finite-dimensional support.
+Indeed, the state on $LR$ is an isometric image of the thermal
+state of mean $N$, so $S(LR)=g(N)$ and $S(R)\le S(L)+g(N)$ by
+purification and subadditivity. It also covers every compression
+to finite-dimensional support. In each case $S(\rho_i)$ is finite
+by subadditivity and the memory marginal is independent of $m$.
+
+Fix $0<m_0<m_1<\infty$. On $[m_0,m_1]$ each $\rho_i(m)$ is
+continuously differentiable in trace norm. Indeed, in the vector
+$v=\ket{e_z}\psi_z$ only the coherent factor depends on $m$, and
+the trace norm of the derivative of its projector is
+$|z|/\sqrt m$. This is integrably dominated against the Gaussian
+measure. With $\widehat n=a^\dagger a$ we have
+\begin{equation}\label{en:generator}
+   m\rho_i'(m)=\tfrac12(\widehat n\rho_i+\rho_i\widehat n)
+                         -a\rho_i a^\dagger .
+\end{equation}
+In fact the $(j,k)$ number-basis entry of the coherent projector
+depends on $m$ through $e^{-m|z|^2}m^{(j+k)/2}$, and
+$a\ket{e_z}=\sqrt m\,z\ket{e_z}$. This verifies the identity on
+matrix entries. All terms define trace-class operators. The finite
+second photon-number moment makes $\widehat n\rho_i^{1/2}$
+Hilbert--Schmidt, so $\widehat n\rho_i$ is trace class and we use its
+adjoint for $\rho_i\widehat n$. The final term is
+$(a\rho_i^{1/2})(a\rho_i^{1/2})^*$, of trace $m$.
+
+For $0<\delta<1$ let $f_\delta(x)=-\int_0^x\log(y+\delta)\,dy$.
+Then
+\begin{equation}\label{en:regular}
+   \frac{d}{dm}\Tr f_\delta(\rho_i(m))
+   =-\Tr\!\left[\log(\rho_i(m)+\delta I)\rho_i'(m)\right].
+\end{equation}
+To see this, approximate $f_\delta'$ uniformly on $[0,1]$ by
+polynomials and use their primitives vanishing at zero. The trace
+derivative formula for each primitive follows by cyclicity. If the
+derivative approximation error is at most $\eps$, the primitive error
+at $x$ is at most $\eps x$, so the trace error is at most $\eps$.
+The derivatives converge uniformly as well, since
+$\sup_{[m_0,m_1]}\norm{\rho_i'}_1<\infty$.
+
+In the eigenbasis of $\rho_i(m)$, substituting \eqref{en:generator}
+in \eqref{en:regular} gives
+\[
+   \frac{d}{dm}\Tr f_\delta(\rho_i(m))
+      =\sum_{j,k:w_{jk}>0} w_{jk}
+                      \log\frac{\lambda_k+\delta}{\lambda_j+\delta}.
+\]
+Here $\bra{j}\widehat n\ket{j}=\sum_k|\langle k|a|j\rangle|^2$
+for $\lambda_j>0$. For zero eigenvalues the diagonal entries of
+$\widehat n\rho_i$ and its adjoint vanish, so no domain condition
+on the kernel vectors is needed. The regularized logarithm has
+magnitude at most $|\log x_{jk}|$ on the positive weights. Thus the
+derivatives converge pointwise to $\mathcal D_i(m)$, with the
+integrable bound above. Also $f_\delta(x)+x\log 2$ increases
+through nonnegative values to $x(1-\log x)+x\log 2$ as $\delta$
+decreases to zero. Monotone convergence gives
+$\Tr f_\delta(\rho_i)\to S(\rho_i)+1$. Integrating first and
+then taking this limit yields
+\[
+   S(\rho_i(m_1))-S(\rho_i(m_0))
+                =\int_{m_0}^{m_1}\mathcal D_i(m)\,dm .
+\]
+Subtract the same memory entropy from both endpoints. Since
+$|S(E_{m_0}\mid i)|\le g(m_0)$ and the bound on the absolute
+sum is integrable at zero, taking $m_0\downarrow0$ gives
+\begin{equation}\label{en:integral}
+   S(E_m\mid i)=\int_0^m \mathcal D_i(v)\,dv .
+\end{equation}
+Here $v$ denotes the running energy. This includes $m=0$, when $E$
+is in the vacuum.
+
+\paragraph{Arbitrary memories.}
+Choose finite-rank projections $P_d$ increasing strongly to the
+identity on $i$. Append one orthogonal vector $\ket{*}$ to this
+memory and compress to a finite-dimensional subspace by the channel
+\[
+  \Lambda_d(\omega)=P_d\omega P_d+\Tr((I-P_d)\omega)\proj{*}.
+\]
+Write $i_d$ for its output. The states on $E i_d$ converge in
+trace norm to the original state in this common space. In fact,
+if $q_d$ is the original probability of $I-P_d$, we have
+\[
+ \norm{\rho_i-P_d\rho_i P_d}_1
+ \le\norm{(I-P_d)\rho_i}_1+\norm{P_d\rho_i(I-P_d)}_1
+ \le 2\sqrt{q_d}
+\]
+by Hilbert--Schmidt Cauchy--Schwarz on the two square-root
+factors of $\rho_i$. The flag adds $q_d$ and
+$q_d\to0$. By data processing and lower semicontinuity of mutual
+information \cite[pp.~6--7, after (2) and proof of Lemma~3]{Shi},
+$I(E_m:i_d)\to I(E_m:i)$.
+
+At each $m,t>0$ we likewise have
+$\mathcal R_{i_d}(m,t)\to\mathcal R_i(m,t)$.
+The upper bound is \eqref{en:compression}. For the lower limit,
+extend any bounded original witness by zero on the flag. The
+quadratic terms converge by trace-norm convergence. In the coherent
+integral for the linear term the compressed memory state at each
+$z$ converges in trace norm, and the integrand is dominated by
+$|z|$ times the witness norm. Take the limit for this witness
+and then the supremum. Finally,
+\[
+  0\le\frac1{1+t}-\mathcal R_{i_d}(m,t)
+     \le\min\left\{\frac1{1+t},\,t\frac{m+1}{m}\right\},
+\]
+since $1-\mathcal R_{i_d}(m,t)\le t\sum_{j,k} w_{jk}x_{jk}$ for
+the compressed weights. The majorant is integrable against $dt/t$
+for each $m>0$. Dominated convergence in \eqref{en:moment} and
+then in \eqref{en:integral}, using $2\log(2+1/v)$ in the latter,
+proves \eqref{en:integral} for every memory.
+
+\paragraph{The individual gaps.}
+For $v>0$, $0<u<1$ and $t=u/(1-u)$, put
+\[
+    p_i(u)=Ns_i(u),\qquad
+    H_i(v,u)=\frac{1/(1+t)-\mathcal R_i(v,t)}{u(1-u)} .
+\]
+The change of variables in \eqref{en:moment} gives
+$\mathcal D_i(v)=\int_0^1 H_i(v,u)\,du$, and
+\eqref{en:compression} gives $H_i(v,u)\ge 1/(v+u+p_i(u))$.
+Define the three nonnegative quantities
+\begin{align*}
+   A_i(v)&=\int_0^1
+       \left(H_i(v,u)-\frac1{v+u+p_i(u)}\right)du,\\
+   B_i(v)&=\int_0^1
+       \frac{(p_i(u)-n_i)^2}{(v+u+n_i)^2(v+u+p_i(u))}\,du,\\
+   C_i(v)&=-\int_0^1\frac{p_i(u)-n_i}{(v+u+n_i)^2}\,du.
+\end{align*}
+For the last sign, $p_i$ is nondecreasing with mean $n_i$.
+Writing $k(u)=(v+u+n_i)^{-2}$, we have
+\[
+  2C_i(v)=\int_0^1\int_0^1
+   (p_i(u)-p_i(w))(k(w)-k(u))\,dw\,du\ \ge\ 0.
+\]
+Expanding the reciprocal about $p_i(u)=n_i$ with exact quadratic
+remainder gives
+\[
+  \mathcal D_i(v)=\log(1+1/(v+n_i))+A_i(v)+B_i(v)+C_i(v).
+\]
+All terms are integrable down to zero by \eqref{en:moment}.
+Since $g'(x)=\log(1+1/x)$ for $x>0$ and $g$ is continuous at
+zero, \eqref{en:integral} yields
+\begin{equation}\label{en:residual}
+   S(E_m\mid i)-g(m+n_i)+g(n_i)
+         =\int_0^m \big[A_i(v)+B_i(v)+C_i(v)\big]\,dv .
+\end{equation}
+This proves \eqref{en:individual}. Equality for $m>0$ forces
+$Ns_i(u)=n_i$ almost everywhere by $B_i$, and then by $A_i$
+\begin{equation}\label{en:saturation}
+   \mathcal R_i(v,t)=\frac{1}{1+t+t/(v+n_i)}
+      \quad\text{for almost every }(v,t)\in(0,m)\times(0,\infty).
+\end{equation}
+
+\paragraph{The sum and attainability.}
+For $m>0$ the function $x\mapsto g(m+x)-g(x)$ is strictly decreasing
+and strictly convex on $[0,\infty)$. This follows from
+$g''(x)=-1/(x(x+1))$ for $x>0$ and continuity at zero.
+Since $n_L+n_R=N$, Jensen's inequality gives \eqref{en:bound}.
+Equality for $m>0$ requires $n_L=n_R=N/2$ and equality for both
+memories in \eqref{en:individual}.
+
+For any $b_L,b_R\ge0$ with $b_L+b_R=N$, choose a splitter with
+output phases giving
+\[
+   W\ket{\sqrt N\,z}
+        =\ket{\sqrt{b_L}\,z}_L\ket{\sqrt{b_R}\,z}_R .
+\]
+For either $i$ a passive rotation on $Ei$ combines the amplitudes
+into $\sqrt{m+b_i}\,z$ and zero. The averaged state is then thermal
+in one mode and vacuum in the other. Since $i$ alone is thermal of
+mean $b_i$, we have $S(E_m\mid i)=g(m+b_i)-g(b_i)$.
+Applying \eqref{en:individual} at any positive $m$ and using strict
+decrease shows $b_i\le n_i$ for both memories. The two sums agree,
+so $b_i=n_i$, proving simultaneous attainability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{in:state}]
+For the state in \eqref{rd:omega}, apply \eqref{rd:dual} and
+Theorem~\ref{en:sharp}. The minimum conditional mutual information
+is $2[g(m+N/2)-g(N/2)]$, attained by the balanced splitter.
+Substituting $m=(\kappa-1)(N+1)$ gives \eqref{in:value}.
+\end{proof}

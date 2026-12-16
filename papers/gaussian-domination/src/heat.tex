@@ -1,0 +1,181 @@
+\section{Entropy from displacement information}\label{sec:heat}
+
+Let $\rho_t$ be the result of applying heat on $X$, meaning
+independent real displacements with covariance $t I_{2r}$. We
+retain the entire memory. Write $I_t=I_{\rho_t}$, $D_t=D_{\rho_t}$
+and $S_t=S(X|M)_{\rho_t}$. The identity below is a resolvent form
+of the conditional de Bruijn relation. For earlier formulations
+and conditional Stam inequalities see \cite{DPT,DPH,FDP}.
+For the displacement scores, their integration in the metric
+parameter and the lifted-test projection in passive convolution,
+see \cite[Sec.~3.1, Lemma~5 and Proposition~6]{BM}.
+
+\begin{lemma}\label{lem:heat}
+For arbitrary memory and finite signal energy,
+\begin{align}
+ D_{t+h}(v)&\succeq D_t(v)+hI \quad (t,h\ge0),\label{eq:stam}\\
+ S_b-S_a&=\frac12\int_a^b \langle\Tr I_t(v)\rangle\,dt
+                \quad (0\le a<b),\label{eq:heat}\\
+ S_0&\ge\chi(D_0). \label{eq:static}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The first assertion is \eqref{eq:transfer} with $B=I$, $Q=hI$.
+In particular $I_t(v)\preceq I/t$ on positive times.
+
+\paragraph{The derivative on finite input cutoffs.}
+First take a finite memory and an input with finite Fock support
+on $X$. We do not cut off the heat output. At positive times,
+differentiating the Gaussian density gives a trace-norm derivative
+\[
+ \rho'_t=-\tfrac12\sum_a[T_a,[T_a,\rho_t]] .
+\]
+For instance the Gaussian heat equation gives this equality on
+testing with Weyl operators times memory matrices, since each
+commutator supplies the corresponding frequency. All terms are
+trace class by Hilbert--Schmidt factorization. Indeed the second
+moment of the total number stays bounded on compact time
+intervals by the displacement formula and the fourth moments
+of the Gaussian. In particular a product of two quadratures
+acting on $\rho_t^{1/2}$ is Hilbert--Schmidt.
+
+For $0<\ell<1$ put $f_\ell(y)=-\int_0^y\ln(x+\ell)\,dx$.
+For $0<a<b$ the change in $\Tr f_\ell(\rho_t)$ is the integral
+of $-\Tr\rho'_t\ln(\rho_t+\ell)$. To justify this, approximate
+$f_\ell'$ uniformly by polynomials on $[0,1]$ and use primitives
+vanishing at zero. The endpoint trace errors are at most the
+uniform derivative error times $\Tr\rho_t$. The integrated
+derivative error is at most that error times
+$\int_a^b\norm{\rho'_t}_1\,dt$. For polynomials use the trace
+product rule.
+
+For one generator $T$ the trace of $[T,[T,\rho_t]]$ against
+$\ln(\rho_t+\ell)$ equals
+\[
+ \sum_{k,l}|T_{kl}|^2(p_k-p_l)
+           \bigl(\ln(p_k+\ell)-\ln(p_l+\ell)\bigr)
+\]
+in an eigenbasis of $\rho_t$, with the zero-weight convention
+of \eqref{eq:orderedsum}. One may first truncate $T$ on both sides
+at total photon number $K$. The truncated generators and their
+squares applied to $\rho_t^{1/2}$ converge in Hilbert--Schmidt
+norm by the second number moment, since a quadrature changes
+the total number by one. Thus the bounded logarithm permits
+passage to the limit. The matrix sums converge by weighted
+Cauchy--Schwarz with weight $p_k+p_l$. As $\ell$ decreases to
+zero, the summands increase to the corresponding averages in
+\eqref{eq:profiles}, since
+\[
+ (p-q)\bigl(\ln(p+\ell)-\ln(q+\ell)\bigr)
+  =\int_0^1\frac{(p-q)^2}{u p+(1-u)q+\ell}\,du.
+\]
+Use monotone convergence, including for the time integration.
+At the endpoints $\Tr f_\ell(\rho_t)\to S(\rho_t)+1$, by
+$-y\ln 2\le f_\ell(y)\le-y\ln y+y$. The memory marginal is
+unchanged. This proves \eqref{eq:heat} on the cutoffs.
+
+\paragraph{Removing both cutoffs.}
+Approximate the original state by compressions to increasing
+finite Fock and memory subspaces and normalize. These states
+converge in trace norm with convergence of energy. The same is
+true at fixed heat time since the energy increment is $rt$.
+Conditional entropies converge by the bounds of
+Section~\ref{sec:measure}. We justify pointwise convergence of
+the information matrices as well.
+
+For a fixed interior $u$ each quadratic form of $I_\rho(v)$
+is the squared norm given by the spectral sum with weights
+$(p_k-p_l)^2/(u p_k+(1-u)p_l)$ on a complex linear combination
+of the generators. The weights are at most $C_u(p_k+p_l)$.
+Cut the generator on both sides in Fock space, leaving the
+memory unchanged. The resulting error in the square root of
+the quadratic form tends to zero uniformly along the sequence,
+by the triangle inequality and the weighted bound. Indeed the
+discarded second moments for the generator and its adjoint are
+bounded by a constant times the number-plus-one tail starting
+one level below the cut. The tails vanish uniformly by trace
+and energy convergence, first comparing total and truncated
+energies and then taking the cut large.
+
+For a bounded generator use the identity
+\[
+ \frac{(p-q)^2}{up+(1-u)q}
+ =\frac p u+\frac q{1-u}
+    -\frac{pq}{u(1-u)(up+(1-u)q)} .
+\]
+The linear terms depend continuously on the state. The last
+weight is bounded by $C'_u\min(p,q)$. Restrict both indices for
+this term to eigenvalues above a positive cut outside the
+spectrum of the limiting state. Summation along rows and columns
+bounds the error by a constant times the discarded trace mass
+and the squared operator norm. On the retained spaces continuity
+follows from finite-dimensional functional calculus and convergence
+of the spectral projections across a gap. Let the cut decrease
+to zero. This proves the assertion, including at nonfaithful
+states. It also gives measurability by continuity along a heat
+trajectory and interior continuity in $v$.
+
+On a compact interval $[a,b]$ with $a>0$, use $I_t\preceq I/a$
+for dominated convergence. Finally let $a\downarrow0$ by
+energy-constrained continuity and monotone convergence.
+
+\paragraph{Integration to high temperature.}
+By \eqref{eq:stam} and \eqref{eq:heat},
+\[
+ S_T-S_0\le
+ \tfrac12\langle\ln\det(D_0+TI)-\ln\det D_0\rangle .
+\]
+If the initial mean photon number per mode is $N$, then
+\[
+ r g(T-1)\le S_T\le r g(T+N)\qquad(T\ge1).
+\]
+The upper bound is thermal maximality. For the lower, heat at
+$T\ge1$ is heterodyne measurement followed by preparation of
+a displaced product thermal of mean $T-1$ per mode. Indeed each
+of measurement and coherent preparation adds half a unit of
+quadrature noise, as follows from the vacuum characteristic
+function. The extra thermal noise contributes $T-1$. Apply
+conditional entropy concavity to this mixture. Finite bins and
+truncation of the displacement tails to zero suffice, since
+the second moments stay bounded and the states converge in
+trace norm. Thus $S_T=r+r\ln T+o(1)$ as $T\to\infty$.
+The envelope \eqref{eq:envelope} now gives \eqref{eq:static}.
+\end{proof}
+
+\subsection{Conditional independence}
+\begin{lemma}\label{lem:block}
+Suppose the total signal $X=X_1\cdots X_k$ satisfies
+$S(X|M)=\sum_i S(X_i|M)$. Then
+\[
+ D_{X|M}(v)=\bigoplus_i D_{X_i|M}(v).
+\]
+\end{lemma}
+\begin{proof}
+For every $i$ the given identity implies
+$I(X_i:X_{\ne i}|M)=0$ by strong subadditivity. By equality in
+data processing there is a channel from $M$ to $M X_{\ne i}$
+which recovers the full state from $X_iM$, leaving $X_i$ untouched
+\cite[Proposition~13]{ShiCorr}. Here $I(X_i:X_{\ne i}M)$ is
+finite. The same channel recovers every translation on $X_i$.
+Its adjoint is a contraction for the corresponding test norms
+by the two Schwarz inequalities. Hence the norm of every
+$i$-response functional on the full state is at most its norm
+on $X_iM$. The reverse holds by inclusion of the $X_iM$ tests
+as a subspace. Thus the representing vectors for $i$ belong to
+that closed subspace, since orthogonal projection preserves
+their norms. The representing vectors for every $j\ne i$ are
+orthogonal to it by zero response there. This proves the direct
+sum first for $I$ and then for $D$.
+\end{proof}
+\begin{remark}
+One may avoid recovery in this lemma. Heat just $X_i$. At every
+time, data processing gives $S(X_{i,t}|M X_{\ne i})=S(X_{i,t}|M)$.
+The information with the larger memory dominates that with the
+smaller one, by inclusion of tests. Equation~\eqref{eq:heat}
+applied to both memories shows the trace of the difference
+integrates to zero on every positive time interval and in $v$.
+Continuity proved above gives equality pointwise, also at time
+zero. The same projection argument finishes the proof.
+\end{remark}
+

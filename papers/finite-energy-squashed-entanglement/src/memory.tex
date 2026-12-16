@@ -1,0 +1,226 @@
+\section{The dimension of a conditioning system}\label{me:section}
+
+For the state $\sigma_{BE}(m,N)$ of \eqref{rd:omega}, how large must
+the conditioning system be to approach the infimum? Coherently keeping
+the photon number modulo $d$ on one output of the balanced splitter
+gives an upper bound. For the converse we compare the overlaps of the
+conditional memory states with a Gaussian kernel. The average overlap
+has a lower bound depending only on the dimension.
+
+Fix $m,N>0$, put $\nu=N/2$ and, for a positive integer $d$, define
+\[
+ \Delta_d=\inf_{\dim L\le d} I(B:E\mid L)
+                -2\big[g(m+\nu)-g(\nu)\big].
+\]
+The infimum is over extensions of $\sigma_{BE}(m,N)$ to $BEL$.
+There is no bound on the dimension of a system purifying the extension.
+We first give a short proof with explicit finite-dimensional bounds.
+Theorem~\ref{ra:sharp} in Section~\ref{ra:section} will determine the
+exact exponential rate.
+
+\begin{theorem}\label{me:rate}
+For fixed $m,N>0$ one has
+\begin{equation}\label{me:asymptotic}
+ \log(1+2/N)
+ \ \le\ \liminf_{d\to\infty}\frac{-\log\Delta_d}{d}
+ \ \le\ \limsup_{d\to\infty}\frac{-\log\Delta_d}{d}
+ \ \le\ 2/N .
+\end{equation}
+In particular there are effective constants $0<c\le C$ depending
+only on $m,N$ such that
+\[
+             e^{-Cd}\le\Delta_d\le e^{-cd}
+\]
+for all sufficiently large $d$. The least conditioning dimension
+that allows additive error at most $\delta$ in the conditional mutual
+information is $\Theta_{m,N}(\log(1/\delta))$ as $\delta\downarrow0$.
+\end{theorem}
+
+\begin{proof}
+We give bounds for each $d$ before passing to the exponential rates.
+
+\paragraph{Compressing the balanced splitter.}
+Start from the balanced splitter attaining \eqref{en:bound}. Its
+memory $L$ is thermal of mean $\nu$. Isometrically send $L$ into
+$L_d\otimes J$, where $\dim L_d=d$, by the rule
+\[
+ \ket{jd+k}\longmapsto\ket k\ket j,\qquad
+ j\ge0,\quad 0\le k<d.
+\]
+This is the quotient and remainder decomposition of the number
+basis, as in \cite[(5)--(9)]{Cza}. For $d$ a power of two,
+Chen, Han and Jiang \cite[(13)--(15), (20)--(21)]{CHJ} already
+give the coherent decomposition up to local phases, including the
+thermal quotient law. Put $\lambda=\nu/(1+\nu)$. Summing $(1-\lambda)\lambda^{jd+k}$
+over $k$ gives $(1-\lambda^d)\lambda^{jd}$, so $J$ is thermal
+of mean $\lambda^d/(1-\lambda^d)$.
+Compare the tail reset in He \cite[Appendix~J, (157)--(161)]{HePredict}.
+That construction gives a discarded entropy
+$h_2(\lambda^d)+\lambda^d g(\nu)$, already sufficient for an upper
+bound of order $d\lambda^d$ in the argument below. Retaining the
+remainder coherently gives the geometric quotient distribution
+used here.
+
+All marginal entropies used here are finite by subadditivity.
+After discarding $J$, the chain rule and strong subadditivity give
+\begin{align}
+ \Delta_d
+ &\le I(B:E\mid L_d)-I(B:E\mid L_dJ)\notag\\
+ &= I(B:J\mid L_d)-I(B:J\mid EL_d)\notag\\
+ &\le 2S(J)=2g\!\left(\frac{\lambda^d}{1-\lambda^d}\right).       \label{me:upper}
+\end{align}
+
+\paragraph{Choosing a resolvent.}
+For the converse take any extension with $\dim L\le d$ and purify it
+by an isometry $W:Q\to L\otimes R$. By conditional entropy duality,
+$I(B:E\mid L)=S(E\mid L)+S(E\mid R)$. Let $\Delta$ be the gap in
+\eqref{en:bound} and fix $\delta>\Delta$. Choose any
+$0<v_0\le m$ and set
+\[
+ M=2m+N+1,\qquad C_0=1+\frac{18M}{v_0\log 2}.
+\]
+For the running energy $v$ let $h=v+\nu$ and write
+\[
+ D(v,t)=\frac{2}{1+t+t/h}-\mathcal R_L(v,t)-\mathcal R_R(v,t).
+\]
+By \eqref{en:moment} and \eqref{en:integral}, integrating
+$D(v,t)+D(v,1/t)$ over $0<v<m$, $0<t<1$ against $dv\,dt/t$
+gives $\Delta$. Here we used $g'(h)=\log(1+1/h)$ and changed
+variables on the second half of the $t$ integral.
+The integrand is nonnegative by \eqref{re:paired}.
+There is therefore a point
+\[
+ v_0/3\le v\le2v_0/3,\qquad 1/3\le t\le2/3
+\]
+where the paired sum is at most $6\delta/(v_0\log2)$,
+since this rectangle has measure $v_0\log(2)/3$.
+
+At this point $D(v,t)\ge0$ and
+\begin{equation}\label{me:pair}
+ D(v,t)+D(v,1/t)
+ \ \ge\
+ \left[1-\left(\frac{h+(h+1)t}{h+1+ht}\right)^2\right]D(v,t).
+\end{equation}
+Indeed, set $u=t/(1+t)$ and $b=Nt(1-s_L(u)-s_R(u))\ge0$.
+The two tangent estimates in \eqref{re:delta} give
+\[
+  D(v,t)\ge \frac{b}{(h+(h+1)t)^2},\qquad
+  D(v,1/t)\ge-\frac{b}{(h+1+ht)^2}.
+\]
+The bracket in \eqref{me:pair} is at least $(1-t)/(h+1+ht)\ge1/(3M)$.
+Put $c_*=(1+t+t/h)^{-1}$ and take bounded witnesses $O_L,O_R$
+with total variational value within $\delta$ of the sum of their
+two resolvents. Their deficit from $2c_*$ is at most $C_0\delta$.
+
+\paragraph{Witness errors.}
+Use Lemma~\ref{ri:witness} at this $v,t$.
+Write $r_i(z),\widetilde r_i(z),U(z)$ for the errors
+in \eqref{ri:errors}, and $\beta=\sqrt N\,c_*/h$.
+The sum of squares in \eqref{ri:cost} gives
+\[
+ \sum_{i=L,R}
+   \left((1-t)\norm{r_i}_\mu^2
+             +t\norm{\widetilde r_i}_\mu^2\right)
+          +t\norm{U}_\mu^2 \le C_0\delta .
+\]
+Since both $t$ and $1-t$ are at least $1/3$,
+\begin{equation}\label{me:errors}
+ \sum_{i=L,R}\left(\norm{r_i}_\mu^2
+                   +\norm{\widetilde r_i}_\mu^2\right)
+                   +\norm{U}_\mu^2\le3C_0\delta .
+\end{equation}
+This estimate has no dependence on the operator norms of the witnesses.
+
+\paragraph{Overlaps on the left memory.}
+Represent the two-memory vectors as Hilbert--Schmidt coefficient
+matrices from the conjugate of $R$ into $L$. Put
+\[
+       \sigma(z)=\psi_z\psi_z^*,\qquad
+       F(z,w)=\Tr\big(\sigma(z)\sigma(w)\big).
+\]
+The coherent derivatives
+$\partial_z\psi_z=\sqrt N\,\phi_z+\nu\bar z\psi_z$ and
+$\partial_z\psi_z^*=-\nu\bar z\psi_z^*$ give
+$\partial_z\sigma(z)=\sqrt N\,\phi_z\psi_z^*$.
+For $|z|,|w|\le r$, write
+\[
+ H(z,w)=\norm{U(z)}+\norm{\widetilde r_L(z)}+\norm{r_L(w)}
+                  +\norm{\widetilde r_R(z)}+\norm{r_R(z)} .
+\]
+We claim
+\begin{equation}\label{me:derivative}
+ \big|\partial_z F(z,w)-\nu(\bar w-\bar z) F(z,w)\big|
+       \le M e^{2v_0 r^2} H(z,w).
+\end{equation}
+Indeed substitute $\beta\phi_z=y_L(z)+y_R(z)-U(z)$ into the
+derivative. The term involving $y_L(z)$ tests $\psi_w^* y_L(z)$
+against the contraction $\psi_z^*\psi_w$ in the trace.
+Apply the first bound in \eqref{ri:test}. The main term after
+multiplication by $\sqrt N/\beta=h/c_*$ is
+$\nu(\bar w-\bar z) F(z,w)$. The term involving $y_R(z)$ tests
+$y_R(z)\psi_z^*$ against $\sigma(w)$, so use \eqref{ri:test}
+with coinciding arguments and the contraction $\sigma(w)$ on $L$.
+This has no main term. The last trace is bounded by
+$\norm{U(z)}$ before multiplication. Now $h/c_*\le M$ and
+$|\langle e_w,e_z\rangle|^{-1}=e^{v|w-z|^2/2}\le e^{2v_0r^2}$,
+proving \eqref{me:derivative}.
+
+\paragraph{Averaging on a disk.}
+Take $z,w$ independently uniform on the disk of radius $r>0$
+and set $z_s=(1-s)w+sz$ for $0\le s\le1$. Since $F$ is real,
+\[
+ \frac{d}{ds}F(z_s,w)=2\operatorname{Re}
+                       \big[(z-w)\partial_z F(z_s,w)\big].
+\]
+The main term in \eqref{me:derivative} gives
+$-2\nu s|z-w|^2 F(z_s,w)$.
+Integrating the differential inequality, using $F(w,w)\le1$
+and bounding the error multipliers
+$e^{-\nu(1-s^2)|z-w|^2}$ by one, yields
+\[
+ F(z,w)\le e^{-\nu|z-w|^2}
+        +4r M e^{2v_0 r^2}\int_0^1 H(z_s,w)\,ds .
+\]
+At every $s$, the density of $z_s$ is at most four times the
+uniform disk density. Indeed, condition on the variable with
+the smaller coefficient. The other is scaled by at least $1/2$.
+Thus for any of the five error functions $f$,
+\[
+ \E\norm{f(z_s)}\le \frac{2e^{r^2/2}}{r}\norm f_\mu,
+\]
+by Cauchy--Schwarz and comparison of the uniform and Gaussian
+densities. The same bound holds for $f(w)$.
+By \eqref{me:errors} the sum of these five $L^2$ norms is at most
+$\sqrt{15 C_0\delta}$.
+
+The mean of $\sigma(z)$ is a density operator of rank at most $d$.
+Bounding the integral of the Gaussian kernel in $z$ by its integral
+over the plane gives
+\begin{align*}
+ \frac1d
+ &\le \Tr\big[(\E_z\sigma(z))^2\big]=\E_{z,w}F(z,w)\\
+ &\le\frac{1}{\nu r^2}
+          +8M e^{(1/2+2v_0)r^2}\sqrt{15 C_0\delta}.
+\end{align*}
+Set $r^2=(d+1)/\nu$, let $\delta$ decrease to the excess $\Delta$
+of this extension and then take the infimum. We obtain
+\begin{equation}\label{me:lower}
+ \Delta_d\ge
+ \frac{\exp[-(1+4v_0)(d+1)/\nu]}{960 M^2 C_0\,d^2(d+1)^2}.
+\end{equation}
+
+With $v_0=\min(m,1/d)$ we have $C_0=O_{m,N}(d)$.
+This gives the upper limit in \eqref{me:asymptotic}.
+For the lower limit use \eqref{me:upper} and, for $0<x<1$,
+\[
+ g\!\left(\frac{x}{1-x}\right)
+ =-\log(1-x)+\frac{x\log(1/x)}{1-x}
+ \le\frac{x(1+\log(1/x))}{1-x}.
+\]
+For example, $c=\tfrac12\log(1+2/N)$ and $C=4/N$ work for
+all sufficiently large $d$. Taking logarithms gives the dimension
+estimate. Its upper bound uses the explicit compressed extension,
+so attainment of the infimum at fixed dimension is unnecessary.
+\end{proof}
+
+
