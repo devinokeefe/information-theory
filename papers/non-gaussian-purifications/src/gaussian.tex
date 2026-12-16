@@ -1,0 +1,120 @@
+\section{Every Gaussian split}\label{s:gaussian}
+
+\paragraph{The reference modes exhaust the freedom.}
+Start with the displayed purification on $ABR$ in each of $n$
+copies. To obtain a general Gaussian purification it suffices to add
+vacua to $R^n$ and change coordinates on the enlarged purifying
+system. For the present state this follows directly from purity.
+We detail the argument to cover degeneracies and the pure modes
+in the target. Compare \cite[Propositions~4.1--4.2 and Appendix~A]{Lin}.
+
+Undo the beam splitters on the physical modes, purely as a change of
+coordinates for this argument. The $ED$ pairs have a pure marginal,
+so they factor from any extension. What remains is a pure Gaussian
+extension of $n$ thermal modes of the same occupation $p$.
+Put the purifying side in local normal form. For bosons write its
+covariance as $D$ and the cross block as $C_0$. The cross equation
+of purity is
+\[
+ uJ_n C_0+C_0 J D=0,
+\]
+where $J$ is the canonical skew matrix on the purifying side.
+Applying this equation twice gives $C_0 D^2=u^2 C_0$. Only the
+blocks of variance $u$ can couple. On these blocks $C_0$ anticommutes
+with the complex structures. The two diagonal equations of purity give
+$C_0 C_0^\top=(u^2-1)I$ and $C_0^\top C_0=D^2-I$.
+Hence there are exactly $n$ matching modes, and all remaining modes
+are vacua. The normalized cross map is orthogonal and antilinear.
+Its composition with the standard conjugation is a complex unitary.
+A passive rotation on the purifying side alone therefore brings the
+cross map to the displayed pair form.
+
+For fermions write the reference skew normal form as $J D$, with
+$D$ nonnegative and scalar on each pair. The cross equation is again
+$uJ_n C_0+C_0 J D=0$. Here $\Gamma^2=-I$ gives
+$C_0 C_0^\top=(1-u^2)I$ and $C_0^\top C_0=I-D^2$. Since $0<u<1$,
+there are $n$ matching blocks and the normalized cross map on them
+is orthogonal antilinear. It can be rotated into a sum of $X$ blocks
+on the purifying side. The other modes are pure. Allowing the full
+orthogonal group also covers either global parity. Reapplying the
+fixed physical beam splitters proves the claim for the original
+$AB$ marginal.
+
+\paragraph{Compression.}
+Write $L$ for the $2m$ real rows that give the modes retained in
+$A'$ from the $n$ reference modes and the added vacua. They satisfy
+\begin{equation}\label{e:rows}
+ L J L^\top=J_m\ \text{for bosons},\qquad
+ L L^\top=I_{2m}\ \text{for fermions}.
+\end{equation}
+Here $J$ includes the added modes. The case $m=0$ gives
+$nS(A)$ immediately. For $m>0$ set $G=L L^\top$ and
+$Q=G^{-1/2}L$, so $Q Q^\top=I$. For bosons
+$QJQ^\top=G^{-1/2}J_m G^{-1/2}$ is a contraction. Taking
+determinants gives $\det G\ge1$. For fermions $\det G=1$.
+
+Let $K(v)$ be the Schur complement of $H_A(v)$ in $H_{AR}(v)$,
+and let $F(v)$ denote one normalized vacuum block. Denote the
+direct sum of $n$ copies of $K(v)$ and all added $F(v)$ by $D(v)$.
+Taking the Schur complement after retaining the selected rows yields
+\begin{equation}\label{e:ratio}
+ \frac{\det H_{A^n A'}(v)}{(\det H_A(v))^n}
+      =\det\!\big(LD(v)L^\top\big).
+\end{equation}
+Indeed the off-diagonal blocks are multiplied by $L$ or $L^\top$
+on the reference index, and the lower block is transformed by
+congruence. Equation~\eqref{e:rows} ensures this even for the
+$J$ or identity term in the pencil.
+
+For the blocks in \eqref{e:block} one obtains
+\begin{equation}\label{e:schur}
+ \begin{array}{c|cc}
+   & K(v)& F(v)\\[2pt] \hline
+ \text{bosons}
+ &\displaystyle\frac{w^2-v^2}{u^2-v^2}\frac{uI_2-\ii v j}{c_v}
+ &\displaystyle\frac{I_2-\ii v j}{c_v}\\[9pt]
+ \text{fermions}
+ &\displaystyle\frac{1-v^2w^2}{1-v^2u^2}\frac{I_2+\ii v u j}{c_v}
+ &\displaystyle\frac{I_2+\ii v j}{c_v}
+ \end{array}
+\end{equation}
+To see the first row, conjugating $(uI_2-\ii v j)^{-1}$ by $Z$
+gives $(uI_2-\ii v j)/(u^2-v^2)$. In the second row $X$ reverses
+$j$ and the two cross factors have product $v^2\kappa^2$.
+In particular each block has the form $a I_2+b\ii j$ with $a,b$
+real and $a>|b|$. The real part of its matrix logarithm, taken
+entrywise, is $\tfrac12\ln\det(\text{block})$ times $I_2$, by
+diagonalizing $\ii j$. Also $\det F(v)=1$.
+
+\begin{proof}[Proof of Theorem~\ref{t:gauss}]
+For each $v$, scalar Jensen applied to $\ln$ gives
+\begin{align*}
+ \ln\det(LD(v)L^\top)
+ &=\ln\det G+\ln\det(QD(v)Q^\top)\\
+ &\ge \Tr\!\big(Q\ln D(v) Q^\top\big).
+\end{align*}
+Indeed lift an orthonormal eigenbasis of $QD(v)Q^\top$ through
+$Q^\top$. The logarithm of each lifted unit vector's expectation
+of $D(v)$ is at least its expectation of $\ln D(v)$.
+Write $Q_R$ for the first $2n$ columns of $Q$, and put
+$\theta=\Tr(Q_R^\top Q_R)/2$. This number is independent of $v$,
+with $0\le\theta\le n$ since $Q^\top Q$ is a projection. The
+imaginary skew part of the logarithm gives zero trace against a
+real symmetric matrix. By \eqref{e:schur} the last trace is exactly
+$\theta\ln\det K(v)$.
+
+Integrating \eqref{e:ratio} by Lemma~\ref{l:integral} now gives
+\begin{align}
+ S(A^nA')-n S(A)
+ &\ge \frac{\theta}{2}\int_0^1 \ln\det K(v)\,d\mu_\epsilon(v)
+ \nonumber\\
+ &=\theta\big(S(AR)-S(A)\big)
+  =\theta\big(S(B)-S(A)\big).\label{e:floor}
+\end{align}
+In the fermionic integral the skew part has canceled pointwise,
+before using the weight $v^{-2}$. All remaining logarithmic
+determinants are integrable by the lemma and the Schur identity.
+The right side of \eqref{e:floor} is at least
+$n\min\{0,S(B)-S(A)\}$. Giving all of $R^n$ to the same party
+achieves the smaller marginal entropy times $n$.
+\end{proof}

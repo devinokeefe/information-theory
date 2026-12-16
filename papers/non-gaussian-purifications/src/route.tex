@@ -1,0 +1,145 @@
+\section{A non-Gaussian purification with a binary record}\label{s:route}
+
+Write $N_x=x^\dagger x$ for a number operator. Let $V_0$ be the
+isometry from $C$ to $AB$ that appends $\ket{\phi_p}_{ED}$ and
+implements \eqref{e:split}. Write $\sigma_k$ for the pure output on
+the number state $\ket{k}$. In the fermionic case the isometry
+preserves parity, since the appended vector is even and the beam
+splitter preserves total occupation. Thus
+\[
+ \rho=\rho_\epsilon(p,\eta)=\sum_k q_p(k)\sigma_k
+\]
+is an orthogonal mixture, and $\sigma_k$ has parity $(-1)^k$
+in the fermionic example.
+
+\begin{lemma}[Two entropy bounds]\label{l:slopes}
+Set
+\begin{equation}\label{e:slopes}
+ \alpha=\eta g_\epsilon'(p),\qquad
+ \beta=(1-\eta)\frac{1+2\epsilon p}{1+2\epsilon t}\,g_\epsilon'(t).
+\end{equation}
+For $Y=A,B$ the expectations of the negative log densities are
+\begin{align}
+ \Tr\big((\sigma_k)_A(-\ln\rho_A)\big)
+   &= S(A)+\alpha(k-p),\label{e:a}\\
+ \Tr\big((\sigma_k)_B(-\ln\rho_B)\big)
+   &= S(B)+\beta(k-p).\label{e:b}
+\end{align}
+Consequently, if $K_1,\ldots,K_n$ are independent with law $q_p$,
+$T=\sum_i K_i$, and $\rho^D$ is the normalized mixture of output
+words conditional on any event $D$ of positive probability, then
+\begin{equation}\label{e:upper}
+ S\big((\rho^D)_{Y^n}\big)
+ \le n S(Y)+s_Y\,\E[T-np\mid D],
+ \qquad s_A=\alpha,\quad s_B=\beta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The negative log density of a thermal mode of mean $x>0$ is a
+constant plus $g_\epsilon'(x)$ times its number operator. For input
+$k$ instead of the thermal mixture, \eqref{e:split} changes the
+expectations of $N_a$ and $N_b$ by $\eta(k-p)$ and $(1-\eta)(k-p)$,
+respectively. All moments of $D$ are unchanged. So are the cross
+second moments between $b$ and $D$, since the terms involving $c$
+and $D$ vanish and the $ED$ state is fixed. The first identity
+follows at once. For the second, $-\ln\rho_B$ is a constant plus
+$g_\epsilon'(t)$ times the sum of the two number operators in
+normal coordinates. We compute how this sum changes.
+
+For bosons let $S_0 V_B S_0^\top=wI$ be a Williamson reduction.
+The sum of number operators in these coordinates is
+$\tfrac12 r^\top S_0^\top S_0 r-1$, where $r$ denotes the four
+physical coordinates of $B$. Since $S_0^\top S_0=w V_B^{-1}$,
+\eqref{e:block} gives $(u/w)I_2$ for its first diagonal block.
+For fermions take $O\Gamma_B O^\top=wJ_2$ with $O$ orthogonal.
+The sum is $1+\tfrac{\ii}{2}r^\top O^\top J_2 O r$, since
+$N_b=1/2+\ii r_1r_2$. Now $O^\top J_2 O=\Gamma_B/w$ has first
+diagonal block $(u/w)j$. In either case the expectation of the
+sum changes by $(u/w)(1-\eta)(k-p)$. This proves \eqref{e:b}.
+The constant terms in \eqref{e:a} and \eqref{e:b} follow by averaging
+over $k$.
+
+Apply $S(\xi)\le\Tr(\xi(-\ln\zeta))$ with
+$\zeta=\rho_Y^{\otimes n}$. Both reference marginals are faithful.
+The expectation on the right is finite, even for the upper tail
+of the bosonic number distribution, by the two affine identities.
+For clarity, the entropy bound in this generality follows by
+diagonalizing $\zeta$. The Shannon entropy of the diagonal of
+$\xi$ is bounded by its cross entropy against the eigenvalues of
+$\zeta$ by the classical Gibbs inequality. It dominates $S(\xi)$ by
+concavity of $-x\ln x$ applied in an eigenbasis of $\xi$, summing
+nonnegative terms. The logarithm of the product reference is
+additive, so conditional averaging gives \eqref{e:upper}. All local
+observables used for fermions here are even.
+\end{proof}
+
+\paragraph{Routing by total occupation.}
+Let $H=\{T\ge np\}$ and $L=\{T<np\}$, and write $q=\Pr(H)$.
+In the high branch give the entire reference to Alice, so the
+entropy of Bob's physical modes is the cost. In the low branch
+give it to Bob. To make this choice coherently, use a register of
+$n$ modes and one flag mode at each party. For each word
+$\mathbf k$ write $p_{\mathbf k}=\prod_i q_p(k_i)$ and let
+$\ket{v_{\mathbf k}}$ be its output vector on $A^nB^n$. We may
+choose the occupation basis in the order $A^n,B^n,A',B'$.
+Use the vector
+\begin{align}
+ &\sum_{\mathbf k\in H}\sqrt{p_{\mathbf k}}\,
+ \ket{v_{\mathbf k}}\ket{\mathbf k,1}_{A'}\ket{\mathbf 0,1}_{B'}
+ \nonumber\\[-1mm]
+ &\quad+\sum_{\mathbf k\in L}\sqrt{p_{\mathbf k}}\,
+ \ket{v_{\mathbf k}}\ket{\mathbf 0,0}_{A'}\ket{\mathbf k,0}_{B'} .
+ \label{e:vector}
+\end{align}
+The subscripts $H,L$ on word sets mean that the event is evaluated
+on that word. The ancillary word vectors are mutually orthogonal,
+so the physical state is exactly $\rho^{\otimes n}$. Each term has
+even total parity for fermions. For bosons the ancillary mean
+occupation is $np+2q$ in total.
+
+Both parties have orthogonal flag sectors, so the reduced entropy
+of \eqref{e:vector} is
+\begin{equation}\label{e:cost}
+ h_2(q)+q S\big((\rho^H)_{B^n}\big)
+       +(1-q)S\big((\rho^L)_{A^n}\big),
+ \qquad h_2(q)=-q\ln q-(1-q)\ln(1-q).
+\end{equation}
+Here the subscript denotes a binary law and the units are nats.
+In the high branch Bob's ancillary modes are fixed, and in the low
+branch Alice's are fixed. The branch entropies can therefore be
+computed on opposite sides of the respective pure states.
+
+For fermions, moving $A'$ across $B^n$ multiplies each occupation
+amplitude by $(-1)^{N_{A'}N_{B^n}}$, where the exponents denote
+total occupations of that basis vector. The flag subspaces still
+separate both branches. In the low branch $A'$ is vacuum. In the
+high branch tracing out $A'$ removes cross terms between different
+words. For each remaining word the sign only conjugates the
+$B^n$ marginal by a power of its parity operator. This leaves it
+unchanged since the physical word has definite parity. The fixed
+$B'$ state factors off in this branch. This verifies
+\eqref{e:cost} for the signed mode restriction as well.
+
+Combining \eqref{e:cost} and \eqref{e:upper} gives, with
+$d=\alpha-\beta$ and $\Delta=S(B)-S(A)$,
+\begin{equation}\label{e:saving}
+ E_P(\rho^{\otimes n})
+ \le n S(A)+h_2(q)+qn\Delta-d\,\E[(T-np)_+] .
+\end{equation}
+Indeed the two unnormalized conditional deviations are opposites
+because $\E T=np$. When $\Delta$ is zero or small and $d>0$, the
+expected positive deviation can pay for the binary record.
+
+\begin{remark}\label{r:embed}
+In the two examples of Theorem~\ref{t:main} the record can even
+be encoded in $n$ modes per side. In \eqref{e:vector} omit the flag
+modes. Keep Alice's high words and Bob's low words, with the sole
+exception that Bob relabels the all-zero word by a fixed word of
+total occupation at least $np$ and even parity. Use $(2n,0,\ldots,0)$
+for bosons and the fully occupied word for fermions. Then each side
+distinguishes a received word from an idle vacuum. The relabeling
+preserves parity. The same orthogonality and sign calculation gives
+\eqref{e:cost}. Adding vacua on Bob's side now gives auxiliary counts
+equal to the respective physical counts.
+\end{remark}

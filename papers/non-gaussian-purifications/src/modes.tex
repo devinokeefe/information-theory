@@ -1,0 +1,133 @@
+\section{Thermal modes and a determinant formula}\label{s:modes}
+
+We give the details for both statistics. Write
+\[
+ j=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad J_m=I_m\ten j,\qquad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+For each annihilator $c$, take the consecutive self-adjoint
+coordinates $(c+c^\dagger)/\sqrt2$ and
+$(c-c^\dagger)/(\ii\sqrt2)$. Denote the column of all such
+coordinates by $r$. In the bosonic case we center the coordinates,
+since displacements can be made locally. Our covariances satisfy
+\[
+ 2\langle rr^\top\rangle=
+ \begin{cases}
+  V+\ii J_m &\text{for bosons},\\
+  I+\ii\Gamma &\text{for fermions}.
+ \end{cases}
+\]
+Thus $V$ is real symmetric with vacuum covariance $I$, and
+$\Gamma$ is real skew with vacuum covariance $J_m$. We use
+fermionic Gaussian densities with Wick factorization and zero odd
+moments. Pure Gaussian vectors have definite parity.
+A signed permutation of modes gives the usual tensor representation
+for any desired bipartition. Specifically, exchanging two occupied
+fermionic modes incurs a minus sign. The covariance of a restriction
+is the corresponding principal submatrix
+\cite[pp.~17, 40 and 44--45]{Windt}.
+
+We recall the elementary normal-form facts used below
+\cite{BR,BRF,Windt}. A symplectic change of bosonic coordinates
+brings $V$ to Williamson form with blocks $(1+2x)I_2$, $x\ge0$.
+An orthogonal change of Majorana coordinates brings $\Gamma$ to
+blocks $(1-2x)j$, $0\le x\le1/2$. The latter convention folds the
+occupation by exchanging a particle and a hole if required. It is
+a choice of coordinates, including reflections, and does not
+require an odd physical gate. In these coordinates a Gaussian
+density factors into thermal modes, as seen from the Gaussian
+characteristic function or Wick's rule. Its entropy is the sum
+of the one-mode functions
+\begin{equation}\label{e:g}
+ g_\epsilon(x)=\epsilon(1+\epsilon x)\ln(1+\epsilon x)-x\ln x,
+ \qquad
+ g_\epsilon'(x)=\ln\frac{1+\epsilon x}{x}\quad(x>0).
+\end{equation}
+We take $0\ln0=0$. Purity means $VJ_mV=J_m$ or $\Gamma^2=-I$,
+respectively, by the same normal forms.
+
+\paragraph{The two reductions.}
+Set
+\[
+ u=1+2\epsilon p,\qquad w=1+2\epsilon t,\qquad
+ \kappa=2\sqrt{\eta p(1+\epsilon p)} .
+\]
+The $A$ marginal is $\tau_p$. Both $AR$ and $B=bD$ have, in
+their respective mode orders, the covariances below up to
+changes of pair phase.
+\begin{equation}\label{e:block}
+ V_{AR}=\begin{pmatrix}u I_2&\kappa Z\\ \kappa Z&u I_2\end{pmatrix},
+ \qquad
+ \Gamma_{AR}=\begin{pmatrix}u j&\kappa X\\-\kappa X&u j\end{pmatrix}.
+\end{equation}
+The first matrix applies to bosons and the second to fermions.
+Indeed the pair state has zero mixed normal moment and
+$\langle c r_0\rangle=\epsilon\sqrt{p(1+\epsilon p)}$ for the
+two annihilators $c,r_0$ in the indicated order. This follows
+by summing successive number amplitudes for bosons and from
+$c r_0\ket{11}=-\ket{00}$ for fermions. Equation~\eqref{e:split}
+multiplies the pair correlation on either retained pair by
+$\sqrt\eta$. The input occupations agree, so the beam splitter
+leaves the separate output occupations unchanged. The two matrices
+in \eqref{e:block} obey
+\[
+ (J_2 V_{AR})^2=-(u^2-\kappa^2)I_4,\qquad
+ \Gamma_{AR}^2=-(u^2+\kappa^2)I_4 .
+\]
+Since $w^2=u^2-\epsilon\kappa^2$, each reduction has two
+normal occupations equal to $t$. Thus
+\begin{equation}\label{e:marginal}
+ S(A)=g_\epsilon(p),\qquad S(B)=S(AR)=2g_\epsilon(t).
+\end{equation}
+
+\begin{lemma}[Entropy integral]\label{l:integral}
+For $0<v<1$ put $c_v=\sqrt{1-v^2}$ and, on any $m$-mode
+Gaussian marginal $Y$, define
+\[
+ H_Y(v)=
+ \begin{cases}
+ (V_Y-\ii vJ_m)/c_v &\text{for bosons},\\
+ (I+\ii v\Gamma_Y)/c_v &\text{for fermions}.
+ \end{cases}
+ \qquad
+ d\mu_\epsilon(v)=
+ \begin{cases}
+ dv &\text{for bosons},\\
+ dv/v^2 &\text{for fermions}.
+ \end{cases}
+\]
+Then $H_Y(v)$ is positive definite, and
+\begin{equation}\label{e:integral}
+ S(Y)=\frac12\int_0^1\ln\det H_Y(v)\,d\mu_\epsilon(v).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The canonical changes of coordinates just described act by
+congruence and have determinant of modulus one. Thus it suffices
+to consider one normal mode, where positivity follows directly.
+For bosons with $\nu=1+2x$ the integrand, including the factor $1/2$,
+is $\tfrac12\ln((\nu^2-v^2)/(1-v^2))$. The integral vanishes
+at $\nu=1$, and its derivative for $\nu>1$ is
+$\tfrac12\ln((\nu+1)/(\nu-1))$. For fermions with $\nu=1-2x$
+the integrand relative to $dv$ is
+$\tfrac1{2v^2}\ln((1-\nu^2 v^2)/(1-v^2))$. The integral vanishes
+at $\nu=1$, and its derivative for $0<\nu<1$ is
+$-\tfrac12\ln((1+\nu)/(1-\nu))$. Both agree with \eqref{e:g}.
+These differentiations are dominated on compact subintervals of
+the open parameter ranges. The endpoint values follow by continuity
+under the integral. The logarithmic singularity at $v=1$ is
+integrable and the fermionic logarithm is $O(v^2)$ at zero.
+\end{proof}
+
+For the bosonic representation and related Schur complements see
+\cite[(339)]{Rubboli}, \cite[Appendices F and O]{HePredict}
+and \cite[Supplemental Material, (S10)--(S23)]{Mele}.
+The fermionic formula follows also from \cite[Appendix A]{Fanizza}
+by the substitution $v=1/(2s+1)$ in the integral over $s>0$.
+For the same weight and Schur complements in fermionic conditional
+information see \cite[Section~2]{HeF}.
+For related trace logarithms for free fields see
+\cite[Section~2]{CasiniHuerta}. The proof above fixes both
+normalizations independently.

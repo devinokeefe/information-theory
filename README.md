@@ -87,6 +87,16 @@ The squashed-entanglement paper computes the squashed entanglement of a single e
 
 The qubit PPT key paper gives a qubit–ququart state with positive partial transpose and positive two-way distillable key, the smallest possible product of local dimensions; earlier examples were two qutrits or larger. It proves positive two-way key and zero one-way key in both directions throughout the family of Augusiak, Grabowski, Kuś and Lewenstein and throughout P. Horodecki's 1997 qubit–ququart family. The question whether such states exist in 2⊗4 was asked by Augusiak and P. Horodecki.
 
+## Gaussian entanglement of purification
+
+Dated 16 December 2026.
+
+| Paper | Pages | Materials |
+| --- | ---: | --- |
+| [Non-Gaussian Purifications Can Use Less Entanglement](papers/non-gaussian-purifications/non-gaussian-purifications.pdf) | 10 | [Source, prior work and checks](papers/non-gaussian-purifications/) |
+
+A single binary record lets a purification use less entanglement than any Gaussian split, giving bosonic and fermionic counterexamples to Conjecture 1 of Windt, Jahn, Eisert and Hackl. Each example uses 4,096 independent copies of a three-mode state. The proof gives the Gaussian minimum at every copy count and exact arithmetic bounds for the strict savings.
+
 ## Reproducing the entropy manuscripts
 
 Each of the three entropy papers has its own directory. From that directory, run the following command three times to resolve the contents and cross-references.

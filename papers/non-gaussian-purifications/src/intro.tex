@@ -1,0 +1,134 @@
+\begin{abstract}
+We give bosonic and fermionic counterexamples to the Gaussian
+optimality conjecture for entanglement of purification. Each state
+consists of 4096 identical three-mode blocks. A beam splitter mixes
+two thermal modes of equal mean occupation, and one party also
+receives a purification of the second input. For every tensor power
+of this family, the minimum over Gaussian purifications is the
+smaller marginal entropy, even with arbitrarily many additional
+modes. A non-Gaussian purification records one bit on both sides.
+The bit says whether the total occupation of the first input reaches
+its mean. Using this bit to assign all the purifying modes to one
+party or the other saves more entanglement than the bit costs.
+The fermionic purification has definite even parity. Local thermal
+noise of sufficiently small strength gives faithful examples as well.
+\end{abstract}
+\maketitle
+\noindent{\small This manuscript was developed and checked in an AI
+research session. It has not undergone journal peer review or formal
+proof verification.}
+
+\section{A choice of side}\label{s:intro}
+
+The entanglement of purification of a state $\rho_{AB}$ is
+\begin{equation}\label{e:def}
+ E_P(\rho)=\inf_{\psi} S(AA')_\psi,\qquad
+        \psi_{AB}=\rho_{AB},\quad \psi_{AA'BB'}\ \text{pure}.
+\end{equation}
+The division of the purifying system between $A'$ and $B'$ is part
+of the optimization \cite{THLD}. Giving it all to one party costs
+the entropy of the other party. Thus $E_P(\rho)\le\min\{S(A),S(B)\}$.
+For a Gaussian target let $E_P^G$ denote the infimum over pure
+Gaussian purifications with any finite numbers of auxiliary modes
+on either side. Throughout, $S$ uses natural logarithms.
+For fermions all restrictions are to mode subsystems, with the
+fermionic signs when reordering modes.
+
+Windt, Jahn, Eisert and Hackl asked whether $E_P=E_P^G$ for every
+Gaussian state \cite[Conjecture~1, p.~43]{Windt}. We give a negative
+answer for both kinds of modes. In each example, even allowing
+Gaussian transformations that mix all copies and auxiliary modes
+cannot improve on giving the full purifier to one party. A single
+binary choice of that party, made coherently, does improve the value.
+
+\paragraph{The state.}
+Use a sign $\epsilon=+1$ for bosons and $\epsilon=-1$ for fermions.
+Let $\tau_p$ be the one-mode thermal state of mean occupation $p$,
+with number probabilities
+\[
+ q_p(k)=
+ \begin{cases}
+  p^k/(1+p)^{k+1},\quad k=0,1,\ldots &(\epsilon=+1),\\
+  1-p,\ p\quad\text{at }k=0,1 &(\epsilon=-1).
+ \end{cases}
+\]
+Write $g_\epsilon(p)=S(\tau_p)$ and
+$\ket{\phi_p}=\sum_k\sqrt{q_p(k)}\ket{k,k}$. In the fermionic case
+the order of the two creation operators is the order of the two
+modes displayed. We use $p>0$, with $p<1/2$ for fermions.
+
+Start with independent pairs $\ket{\phi_p}_{CR}$ and
+$\ket{\phi_p}_{ED}$. Mix the input $C$ with the environment $E$
+at a beam splitter of intensity transmission $\eta$, so the output
+annihilators are
+\begin{equation}\label{e:split}
+ a=\sqrt\eta\,c+\sqrt{1-\eta}\,e,\qquad
+ b=-\sqrt{1-\eta}\,c+\sqrt\eta\,e .
+\end{equation}
+Here and below $0<\eta<1$. Alice gets $A$, the mode $a$.
+Bob gets $B$, the mode $b$ together with $D$. Discard $R$.
+Call the resulting three-mode Gaussian state $\rho_\epsilon(p,\eta)$.
+A tensor power means independent copies. For fermions this specifies
+the even product state, or equivalently a direct sum of covariance
+blocks with the modes then grouped by party.
+
+\begin{theorem}[Strict advantage]\label{t:main}
+For each row of the table let $\omega=\rho_\epsilon(p,\eta)^{\otimes n}$
+with $n=4096$. Then
+\[
+      E_P(\omega)< n g_\epsilon(p)-\delta,\qquad
+      E_P^G(\omega)=n g_\epsilon(p).
+\]
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Modes & $p$ & $\eta$ & $\delta$ in nats\\
+\midrule
+Bosonic & $2$ & $7/8$ & $0.023$\\
+Fermionic & $1/4$ & $3040/5041$ & $0.245$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unrestricted upper bounds use $n+1$ ancillary modes on each
+side. The bosonic vector has finite mean energy. The fermionic
+vector has even total parity.
+\end{theorem}
+
+Each three-mode state has one mixed normal mode and two pure
+normal modes. This is the boundary case explicitly included in
+the Gaussian purification discussion of \cite[Section~2.6,
+pp.~17--18]{Windt}. Section~\ref{s:faithful} also gives faithful
+examples. The copy count is a convenient common choice, with no
+minimality assertion.
+
+\begin{theorem}[Gaussian benchmark]\label{t:gauss}
+Define $t$ by
+\begin{equation}\label{e:t}
+      t(1+\epsilon t)=(1-\eta)p(1+\epsilon p),\qquad 0<t<p .
+\end{equation}
+For every positive integer $n$,
+\[
+ E_P^G\big(\rho_\epsilon(p,\eta)^{\otimes n}\big)
+       =n\min\{g_\epsilon(p),2g_\epsilon(t)\}.
+\]
+The two terms are the one-copy marginal entropies of $A$ and $B$.
+\end{theorem}
+
+Section~\ref{s:modes} gives the entropy and covariance conventions.
+The Gaussian lower bound in Section~\ref{s:gaussian} comes from
+compressing a positive matrix with a common eigenbasis as a scalar
+parameter varies. Section~\ref{s:route} builds the unrestricted
+purification, and Section~\ref{s:numbers} verifies the strict
+inequalities. We compare with earlier work in Section~\ref{s:scope}.
+No numerical optimization is used.
+
+\paragraph{Scope.}
+The question concerns optimality \emph{within the set of all
+purifications}. Windt et al.\ separately conjectured that matching
+the auxiliary mode counts to the physical counts suffices for the
+Gaussian optimization \cite[Conjecture~2]{Windt}. Lin
+\cite[Theorem~2.1]{Lin} gives such a mode bound. Our argument
+compares directly with every finite Gaussian split. All witnesses
+use finite numbers of modes, as in the finite-mode conjecture.
+The unrestricted upper bounds also apply if one permits arbitrary
+separable purifying systems.

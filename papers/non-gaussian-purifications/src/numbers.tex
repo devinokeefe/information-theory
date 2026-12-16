@@ -1,0 +1,90 @@
+\section{Exact margins at a finite copy count}\label{s:numbers}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take $n=4096$. The number $m=np$ is an integer in both examples.
+Let $P_k=\Pr(T=k)$. The geometric and Bernoulli laws give
+\[
+ P_k=
+ \begin{cases}
+ \displaystyle\binom{n+k-1}{k}\frac{p^k}{(1+p)^{n+k}}
+       &\text{for bosons},\\[6pt]
+ \displaystyle\binom nk p^k(1-p)^{n-k}
+       &\text{for fermions, }0\le k\le n .
+ \end{cases}
+\]
+In the second case extend by zero beyond $n$. In both cases
+$(1+\epsilon p)(k+1)P_{k+1}=p(n+\epsilon k)P_k$.
+Consequently
+\[
+ (k-m)P_k=(1+\epsilon p)\big(k P_k-(k+1)P_{k+1}\big).
+\]
+Summing from $m$ and using $kP_k\to0$ gives the exact rational value
+\begin{equation}\label{e:excess}
+    E=\E[(T-m)_+]=(1+\epsilon p)mP_m.
+\end{equation}
+
+For bosons $p=2$ and $\eta=7/8$ give $t=1/2$ by \eqref{e:t}.
+Both marginal entropies equal $3\ln3-2\ln2$. Here
+\[
+ d=\tfrac78\ln(3/2)-\tfrac5{16}\ln3
+   =\tfrac1{16}\ln(19683/16384),\qquad
+ E=8192\binom{12288}{4096}(4/27)^{4096}.
+\]
+For fermions $p=1/4$ and $\eta=3040/5041$ give $t=23/284$,
+since $t(1-t)=6003/80656$. Thus
+\[
+ \begin{split}
+ d&=\frac{3040}{5041}\ln 3-
+       \frac{2001}{5041}\frac{71}{119}\ln(261/23),\\
+ E&=768\binom{4096}{1024}3^{3072}/4^{4096}.
+ \end{split}
+\]
+In particular the small difference $\Delta=2g_-(23/284)-g_-(1/4)$
+must be included. Its sign is positive, as can also be seen by
+comparing the numerator and denominator of
+\[
+       \exp(284\Delta)=
+       \frac{284^{568}3^{213}}{23^{46}261^{522}4^{284}}>1 .
+\]
+By Theorem~\ref{t:gauss}, the Gaussian value in each example is
+$nS(A)$. Since $h_2(q)\le\ln 2$ and $\Delta\ge0$, \eqref{e:saving}
+gives a saving of at least $G=d E-\ln 2-n\Delta$.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Bosons & Fermions\\
+\midrule
+$E$ & $>62.539637$ & $>11.054838$\\
+$d$ & $>0.01146562$ & $>0.08725059$\\
+$\Delta$ & $0$ & $0<\Delta<0.000006337$\\
+$G$ & $>0.02390912$ & $>0.24543856$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are separate rational bounds. To reproduce the last
+row without rounding intermediate quantities, keep \eqref{e:excess}
+exact. For each logarithm of a rational $x>0$, set $z=(x-1)/(x+1)$
+and let $C_x$ and $B_x$ be the center and error below.
+\begin{equation}\label{e:log}
+ C_x=2\sum_{j=0}^{159}\frac{z^{2j+1}}{2j+1},\qquad
+ \big|\ln x-C_x\big|\le
+ B_x=\frac{2|z|^{321}}{321(1-z^2)} .
+\end{equation}
+This is the integral of a geometric series with the remaining
+denominators bounded below by $321$. For a linear combination
+$\sum c_x\ln x$ use $\sum c_x C_x\pm\sum |c_x|B_x$.
+For the fermionic entropy difference, use \eqref{e:g} with
+logarithm arguments $23/284$, $261/284$, $1/4$ and $3/4$.
+Substitute the lower endpoint for $d$, the upper endpoints for
+$\ln2$ and the fermionic $\Delta$, and zero for the bosonic
+$\Delta$. This gives the stated bounds by integer arithmetic.
+The accompanying \texttt{verify\_thresholds.py} implements these
+operations. Both entries for $G$ strictly exceed the respective
+$\delta$ in the theorem.
+\end{proof}
+
+The value $G$ lower bounds the improvement. We have not evaluated
+the unrestricted minimum. The argument treats each tensor power
+as a single finite-mode state and does not require passage to a
+regularized quantity.

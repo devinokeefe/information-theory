@@ -1,0 +1,86 @@
+\section{Faithful examples}\label{s:faithful}
+
+The pure normal modes in the explicit states are convenient for
+the calculation. The separation also persists if every normal mode
+is mixed.
+
+\begin{corollary}\label{c:noise}
+In each example of Theorem~\ref{t:main}, mix each physical mode
+with a fresh independent thermal mode of mean $1/4$ at a local
+beam splitter of transmission $1-\lambda$, and keep the transmitted
+modes. For all sufficiently small $\lambda>0$ the resulting
+Gaussian state is faithful and satisfies $E_P<E_P^G$.
+\end{corollary}
+
+\begin{proof}
+We first show that $E_P^G$ is lower semicontinuous in the covariance
+at fixed finite physical sizes. We include the argument to avoid
+any need for uniform bounds on the original auxiliary systems.
+It uses the same mode compression principle as
+\cite[Lemma~3.1 and Section~5]{Lin} on just one side.
+
+Let the number of physical modes of Alice be $a_0$. For a convergent
+sequence of physical covariances, pass to a subsequence along which
+the Gaussian costs approach their lower limit. Choose purifications
+within $1/j$ of the respective infima at step $j$. The costs are
+bounded since the entropy of Alice's physical marginal bounds
+them from above up to $1/j$. Put the entire left marginal in local
+normal coordinates, folding fermionic occupations into $[0,1/2]$.
+This is a coordinate description of that marginal. We keep track
+of the original physical fields in these coordinates.
+
+Each of Alice's $2a_0$ physical fields has one complex row of
+coefficients of the annihilators, with the conjugate row for the
+creators. A unitary change of the annihilators makes all these
+rows supported on at most $2a_0$ modes. Keep those modes on the
+left and assign the others to the right. Indeed the excluded modes
+are entirely ancillary, since their fields are symplectically
+orthogonal, or respectively orthogonal, to all physical fields on
+the left. The physical rows in the retained modes can be completed
+to a canonical basis there.
+
+This change cannot increase the left entropy. In the original
+normal coordinates the number matrix is diagonal and the anomalous
+moments vanish. On the retained modes these moments still vanish,
+and the number matrix is a compression of the diagonal one.
+Its eigenvalues are the new occupations, still at most $1/2$
+for fermions. In decreasing order each is at most the corresponding
+original occupation by the min--max principle. Use \eqref{e:g}.
+
+Pad the retained side by vacua to $2a_0$ modes and put it in
+normal coordinates again. Its covariance is bounded. For bosons
+this uses $g_+(x)\to\infty$ with $x$, and for fermions the
+normal parameters are bounded by one. The real rows $P$ of
+Alice's physical fields remain bounded as well. In bosonic
+coordinates $V_A=P D P^\top\succeq P P^\top$ for normal covariance
+$D\succeq I$. In fermionic coordinates the rows are orthonormal.
+Keep only these $2a_0$ modes and Bob's physical modes. Their joint
+covariance is bounded by positivity of the ordered two-point
+matrix and the bounds on its diagonal.
+
+Pass to a convergent subsequence of these finite matrices and
+physical rows. The uncertainty and canonical row relations are
+closed. The limiting covariance therefore defines a Gaussian
+state containing exactly the limiting physical marginal, by
+completion of the limiting physical rows. Purify that entire state
+by adding finitely many modes to Bob, one partner per normal mode.
+The left entropy is continuous in these fixed-size bounded normal
+coordinates. Its limiting value is at most the lower limit of the
+original costs. This proves the claimed lower semicontinuity.
+An ancillary reflection can adjust fermionic total parity if
+needed, leaving the physical modes and entropy unchanged.
+
+The local mixing in the statement replaces the bosonic covariance
+$V$ by $(1-\lambda)V+\lambda(3/2)I$ and the fermionic covariance
+$\Gamma$ by $(1-\lambda)\Gamma+\lambda J/2$. For $0<\lambda<1$,
+the first satisfies strict uncertainty and the second has norm
+strictly below one. Thus the physical state is faithful in either
+case. For an unrestricted purification, prepare the thermal
+partners with their purifiers locally and keep both the unused
+output ports and the purifiers on the same respective sides.
+The operations are local isometries, even in the fermionic case,
+and preserve the original entanglement across the cut. Hence the
+unrestricted upper bound in Theorem~\ref{t:main} still holds.
+Lower semicontinuity keeps the Gaussian cost strictly above it
+for all sufficiently small positive $\lambda$.
+\end{proof}
